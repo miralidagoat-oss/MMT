@@ -370,9 +370,18 @@ def r9_followup():
     DL = json.load(open(os.path.join(R9, "dll.json")))["asbuilt | risk"]    # Lucid's $600 soft daily limit at 25K
     facts += [("dll_sessions", DL["sessions_with_a_leg"], "count"), ("dll_reached", DL["sessions_reaching_600"], "count"),
               ("dll_change_usd", f"{DL['flattening_gain_usd']:.2f}", "usd")]
+    # the other assistant's account designs (36- and 12-month monthly starts), blind, Lucid 25K: keep vs skip under the
+    # indicator's budget (min($600, cushion - $10), no trading below a $200 cushion) and under a flat $600
+    DS = json.load(open(os.path.join(R9, "design.json")))["pools"]
+    cells = lambda sfxs: [(DS[f"B60|on|{z}{x}"]["lucid25_40"][mo]["mean"], DS[f"B60|off|{z}{x}"]["lucid25_40"][mo]["mean"])  # noqa: E731
+                          for x in sfxs for z in ("adr", "one") for mo in ("36 months", "12 months")]
+    ind, flat = cells([""]), cells(["|flat", "|flat-noabandon"])
+    facts += [("design_ind_keep", sum(1 for a, b in ind if a > b), "count"), ("design_ind_cells", len(ind), "count"),
+              ("design_flat_skip", sum(1 for a, b in flat if b > a), "count"), ("design_flat_cells", len(flat), "count")]
     f = {a: b for a, b, _ in facts}
     assert (f["sharpe_as_read"], f["usd_day_as_read"], f["oct_blind60_usd"], f["b500_reached_without"]) == ("0.126", "56.05", "2069.09", 195)
     assert (f["dll_sessions"], f["dll_reached"], f["dll_change_usd"]) == (1694, 2, "54.71")
+    assert (f["design_ind_keep"], f["design_ind_cells"], f["design_flat_skip"], f["design_flat_cells"]) == (4, 4, 7, 8)
     return rows, [dict(metric=a, value=b, unit=c) for a, b, c in facts]
 
 

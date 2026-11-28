@@ -1,0 +1,862 @@
+{
+ "pools": {
+  "B60|on|adr": {
+   "topstep": {
+    "36 months": {
+     "mean": 184421.15,
+     "median": 180916.75,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 69978.07,
+     "median": 71001.12,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 151029.2,
+     "median": 149915.92,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 59621.54,
+     "median": 60883.15,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 66551.01,
+     "median": 64422.66,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 28586.93,
+     "median": 30373.89,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 133329.48,
+     "median": 133915.24,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 58588.75,
+     "median": 58893.59,
+     "n": 23
+    }
+   }
+  },
+  "B60|on|adr|flat": {
+   "topstep": {
+    "36 months": {
+     "mean": 193503.43,
+     "median": 193635.7,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 71717.25,
+     "median": 70163.9,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 161528.06,
+     "median": 156603.5,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 59751.56,
+     "median": 59784.55,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 63766.42,
+     "median": 62637.29,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 26602.69,
+     "median": 26518.2,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 145461.1,
+     "median": 139711.36,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 58879.26,
+     "median": 59423.71,
+     "n": 23
+    }
+   }
+  },
+  "B60|on|adr|flat-noabandon": {
+   "topstep": {
+    "36 months": {
+     "mean": 199298.69,
+     "median": 202469.13,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 73812.36,
+     "median": 73199.22,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 171987.5,
+     "median": 172451.06,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 60559.82,
+     "median": 57102.63,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 68216.59,
+     "median": 69201.74,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 28325.47,
+     "median": 28428.29,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 162414.39,
+     "median": 161699.49,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 59156.63,
+     "median": 58335.99,
+     "n": 23
+    }
+   }
+  },
+  "B60|off|adr": {
+   "topstep": {
+    "36 months": {
+     "mean": 187514.85,
+     "median": 179814.58,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 71588.22,
+     "median": 73696.18,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 121598.23,
+     "median": 120145.05,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 51893.06,
+     "median": 41981.72,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 60808.8,
+     "median": 59332.76,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 24569.69,
+     "median": 22803.67,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 129780.14,
+     "median": 130038.64,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 50110.05,
+     "median": 44534.13,
+     "n": 23
+    }
+   }
+  },
+  "B60|off|adr|flat": {
+   "topstep": {
+    "36 months": {
+     "mean": 204277.67,
+     "median": 192742.61,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 77133.98,
+     "median": 83658.24,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 155095.01,
+     "median": 159303.07,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 58273.62,
+     "median": 60877.09,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 68941.34,
+     "median": 71133.4,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 28072.86,
+     "median": 27572.13,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 150333.83,
+     "median": 154205.15,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 54396.28,
+     "median": 56493.1,
+     "n": 23
+    }
+   }
+  },
+  "B60|off|adr|flat-noabandon": {
+   "topstep": {
+    "36 months": {
+     "mean": 209101.18,
+     "median": 202680.3,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 79329.37,
+     "median": 82289.24,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 164922.73,
+     "median": 164149.07,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 63802.84,
+     "median": 69509.99,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 77298.11,
+     "median": 78336.58,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 30420.76,
+     "median": 31055.81,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 160518.0,
+     "median": 162106.67,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 59219.47,
+     "median": 66137.43,
+     "n": 23
+    }
+   }
+  },
+  "B60|on|one": {
+   "topstep": {
+    "36 months": {
+     "mean": 81587.5,
+     "median": 76426.59,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 41975.67,
+     "median": 38226.8,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 66674.96,
+     "median": 65084.85,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 36349.6,
+     "median": 32994.02,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 54682.48,
+     "median": 52814.51,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 26264.04,
+     "median": 26704.3,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 56370.73,
+     "median": 57006.11,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 33390.42,
+     "median": 30500.77,
+     "n": 23
+    }
+   }
+  },
+  "B60|on|one|flat": {
+   "topstep": {
+    "36 months": {
+     "mean": 97807.47,
+     "median": 99533.17,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 45092.69,
+     "median": 39508.98,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 84624.0,
+     "median": 80275.43,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 41311.88,
+     "median": 37900.25,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 55348.36,
+     "median": 55842.12,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 23292.01,
+     "median": 20976.16,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 73345.63,
+     "median": 72922.56,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 39065.54,
+     "median": 36180.59,
+     "n": 23
+    }
+   }
+  },
+  "B60|on|one|flat-noabandon": {
+   "topstep": {
+    "36 months": {
+     "mean": 115711.06,
+     "median": 115854.7,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 52069.96,
+     "median": 52889.45,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 91084.85,
+     "median": 91556.27,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 42319.02,
+     "median": 39840.12,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 80339.12,
+     "median": 80310.06,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 26742.12,
+     "median": 25654.21,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 96215.42,
+     "median": 97192.37,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 43192.7,
+     "median": 42555.21,
+     "n": 23
+    }
+   }
+  },
+  "B60|off|one": {
+   "topstep": {
+    "36 months": {
+     "mean": 76685.7,
+     "median": 75820.73,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 33125.6,
+     "median": 35884.36,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 67790.72,
+     "median": 67155.29,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 30513.16,
+     "median": 31620.0,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 53852.78,
+     "median": 55354.58,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 22613.53,
+     "median": 23500.87,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 71814.27,
+     "median": 69417.25,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 28542.35,
+     "median": 30769.97,
+     "n": 23
+    }
+   }
+  },
+  "B60|off|one|flat": {
+   "topstep": {
+    "36 months": {
+     "mean": 74486.15,
+     "median": 72824.68,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 31909.77,
+     "median": 33030.45,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 66834.19,
+     "median": 65007.61,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 31021.83,
+     "median": 31746.88,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 60139.97,
+     "median": 60954.62,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 24698.97,
+     "median": 23826.82,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 71454.79,
+     "median": 69560.3,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 28953.86,
+     "median": 30769.97,
+     "n": 23
+    }
+   }
+  },
+  "B60|off|one|flat-noabandon": {
+   "topstep": {
+    "36 months": {
+     "mean": 88091.93,
+     "median": 88842.28,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 36347.68,
+     "median": 38624.99,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 81195.55,
+     "median": 80990.18,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 33221.27,
+     "median": 32887.71,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 71094.38,
+     "median": 70148.0,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 28779.64,
+     "median": 29970.98,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 80917.9,
+     "median": 79775.03,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 32865.27,
+     "median": 34377.56,
+     "n": 23
+    }
+   }
+  },
+  "asbuilt|on|adr": {
+   "topstep": {
+    "36 months": {
+     "mean": 207174.44,
+     "median": 210209.43,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 73882.87,
+     "median": 76462.62,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 169536.29,
+     "median": 169007.49,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 58364.92,
+     "median": 53076.13,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 87112.15,
+     "median": 87561.07,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 33073.96,
+     "median": 31457.74,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 158252.9,
+     "median": 160190.95,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 55305.01,
+     "median": 59468.4,
+     "n": 23
+    }
+   }
+  },
+  "asbuilt|off|adr": {
+   "topstep": {
+    "36 months": {
+     "mean": 208526.08,
+     "median": 207325.5,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 71747.41,
+     "median": 63649.28,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 157104.37,
+     "median": 157547.04,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 55867.7,
+     "median": 48228.6,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 80972.1,
+     "median": 80803.8,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 30325.45,
+     "median": 32695.69,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 160327.14,
+     "median": 159670.42,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 55125.34,
+     "median": 53220.21,
+     "n": 23
+    }
+   }
+  },
+  "asbuilt|on|one": {
+   "topstep": {
+    "36 months": {
+     "mean": 84661.26,
+     "median": 82045.73,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 32421.95,
+     "median": 30391.83,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 63944.16,
+     "median": 63186.98,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 26011.38,
+     "median": 22483.68,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 72145.18,
+     "median": 72396.37,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 25876.16,
+     "median": 24985.38,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 63671.22,
+     "median": 63217.15,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 26905.98,
+     "median": 26083.27,
+     "n": 23
+    }
+   }
+  },
+  "asbuilt|off|one": {
+   "topstep": {
+    "36 months": {
+     "mean": 66571.26,
+     "median": 66169.72,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 24721.11,
+     "median": 23882.15,
+     "n": 23
+    }
+   },
+   "lucid_addon": {
+    "36 months": {
+     "mean": 44295.47,
+     "median": 44106.47,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 19627.06,
+     "median": 18179.93,
+     "n": 23
+    }
+   },
+   "lucid25_40": {
+    "36 months": {
+     "mean": 53558.47,
+     "median": 54211.89,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 21802.25,
+     "median": 22213.46,
+     "n": 23
+    }
+   },
+   "lucid40": {
+    "36 months": {
+     "mean": 45581.65,
+     "median": 44179.88,
+     "n": 25
+    },
+    "12 months": {
+     "mean": 20841.88,
+     "median": 22108.59,
+     "n": 23
+    }
+   }
+  }
+ },
+ "refusals_25k": {
+  "B60 | adr | Nov 2021 - Nov 2026": {
+   "overnight_trades": 283,
+   "drive_signals": 203,
+   "drive_refused": 203,
+   "ib_signals": 171,
+   "ib_refused": 163
+  },
+  "B60 | adr | Jan 2024 - Nov 2026": {
+   "overnight_trades": 133,
+   "drive_signals": 93,
+   "drive_refused": 93,
+   "ib_signals": 83,
+   "ib_refused": 80
+  },
+  "B60 | one | Nov 2021 - Nov 2026": {
+   "overnight_trades": 283,
+   "drive_signals": 203,
+   "drive_refused": 174,
+   "ib_signals": 171,
+   "ib_refused": 123
+  },
+  "B60 | one | Jan 2024 - Nov 2026": {
+   "overnight_trades": 133,
+   "drive_signals": 93,
+   "drive_refused": 87,
+   "ib_signals": 83,
+   "ib_refused": 67
+  },
+  "asbuilt | adr | Nov 2021 - Nov 2026": {
+   "overnight_trades": 444,
+   "drive_signals": 206,
+   "drive_refused": 93,
+   "ib_signals": 310,
+   "ib_refused": 131
+  },
+  "asbuilt | adr | Jan 2024 - Nov 2026": {
+   "overnight_trades": 220,
+   "drive_signals": 98,
+   "drive_refused": 51,
+   "ib_signals": 161,
+   "ib_refused": 73
+  },
+  "asbuilt | one | Nov 2021 - Nov 2026": {
+   "overnight_trades": 444,
+   "drive_signals": 206,
+   "drive_refused": 42,
+   "ib_signals": 310,
+   "ib_refused": 76
+  },
+  "asbuilt | one | Jan 2024 - Nov 2026": {
+   "overnight_trades": 220,
+   "drive_signals": 98,
+   "drive_refused": 33,
+   "ib_signals": 161,
+   "ib_refused": 47
+  }
+ }
+}

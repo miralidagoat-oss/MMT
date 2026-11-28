@@ -8,6 +8,8 @@ usage: python3 -I r9_honest.py FUT_DATA_DIR OUT_DIR            # checks, every v
        python3 -I r9_honest.py unit FUT_DATA_DIR OUT_DIR       # the note's headline measure: 1 MNQ a leg, daily Sharpe
        python3 -I r9_honest.py theirs FUT_DATA_DIR OUT_DIR     # the pools with ONR-B read the other assistant's way
        python3 -I r9_honest.py limits FUT_DATA_DIR OUT_DIR     # keep vs skip under three day-budget rules (follow-up 2)
+       python3 -I r9_honest.py design FUT_DATA_DIR OUT_DIR     # the other assistant's account design (follow-up 4)
+       python3 -I r9_honest.py acctlog FUT_DATA_DIR OUT_DIR [ISO]  # one funded Lucid 25K account day by day
 
 Funded accounts (evaluations and Combines trade as built in every version):
 - as built: v2.6.6's legs (round 7's per-contract legs, results identical to the published account classes);
@@ -178,9 +180,12 @@ class Funded9(A.FundedAccount):
     """round 7's Funded7 with a choice of leg set (r9src) and of overnight trade (r9on: "book" as built, "blind" =
     ONR-B's capped 1.0 ADR stop at thr, None = skipped)."""
 
-    def __init__(self, S, r9src="asbuilt", r9on="book", r9lim="risk", **kw):
+    def __init__(self, S, r9src="asbuilt", r9on="book", r9lim="risk", r9fix1=False, r9flat=None, **kw):
         super().__init__(S, **kw)
-        self.r9src, self.r9on, self.r9lim = r9src, r9on, r9lim
+        self.r9src, self.r9on, self.r9lim, self.r9fix1, self.r9flat = r9src, r9on, r9lim, r9fix1, r9flat
+        # r9flat (follow-up 4): "flat" = a flat $600 x M day budget, not the indicator's min($600 x M, cushion - $10 x M);
+        # "flat-noabandon" = that, and the account keeps trading below a $200 x M cushion until it fails
+        # r9fix1 (follow-up 4): 1 MNQ a leg, the other assistant's sizing, instead of the indicator's contracts by ADR
         # r9lim (follow-up 2): "risk" = the indicator's day budget (each leg's planned risk held all day, from the 18:00
         # open); "net" = a loss limit on the trading day's net P&L (a leg is taken if the open legs' risk plus its own,
         # less the day's realized P&L, fits the budget); "fresh" = the overnight trade not charged to the day's RTH legs
@@ -191,19 +196,20 @@ class Funded9(A.FundedAccount):
     def step(self, d):
         S, r = self.S, self.S.S[d]
         m = self.m
+        self._took, self._refused = [], []          # the day's legs (name, P&L) and the legs the budget refused
         if self.npay > 0:
             fl = self.lock_after_pay
         else:
             fl = self.lock if self.peak >= self.R["mll"] + self.lock else self.peak - self.R["mll"]
         cushion = self.pnl - fl
-        if cushion < self.abandon * m:
+        if cushion < self.abandon * m and self.r9flat != "flat-noabandon":
             return "dead", 0.0
-        room = min(self.day_budget * m, cushion - 10.0 * m)
+        room = self.day_budget * m if self.r9flat else min(self.day_budget * m, cushion - 10.0 * m)
         used = day = 0.0
         adr = r["adr"]
         half = self.improved and is_half(d)
         if not np.isnan(adr):
-            n = funded_size(adr, self.adr_ref * m, nmax=self.R["fundmax"])
+            n = 1 if self.r9fix1 else funded_size(adr, self.adr_ref * m, nmax=self.R["fundmax"])
             lg = LEGS[self.r9src][int(d)]
             if self.r9on == "book":
                 side = S.on_side(d) if self.thr is None else S.on_side(d, self.thr)
@@ -211,12 +217,14 @@ class Funded9(A.FundedAccount):
                 if side != 0 and used + rk <= room and not (self.on_long_only and side < 0):
                     day += n * LEGS["asbuilt"][int(d)]["on"][side]
                     used += rk
+                    self._took.append(("overnight", n * LEGS["asbuilt"][int(d)]["on"][side]))
             elif self.r9on == "blind":
                 side = S.on_side(d, self.thr)
                 if side != 0 and room - used > 0:
                     dist = min(B["on_stop"] * adr, (room - used) / (n * PV))
                     day += n * funded_on(S, d, side, 0.0, dist / adr, n=1, comm=COMM_RT)[0]
                     used += dist * n * PV
+                    self._took.append(("overnight", day))
             on_real = day                 # the overnight trade is closed by 09:30, before any RTH leg
             if self.r9lim == "fresh":
                 used = 0.0
@@ -230,14 +238,17 @@ class Funded9(A.FundedAccount):
                 if self.r9lim == "net":
                     real = on_real + sum(p for tk, ts, tx, r_, p in taken if tx <= key)
                     if sum(r_ for tk, ts, tx, r_, p in taken if tx > key) + rk - real > room:
+                        self._refused.append(nm)
                         continue
                 elif used + rk > room:
+                    self._refused.append(nm)
                     continue
                 if any(ts != side and tk <= key < tx for tk, ts, tx, r_, p in taken):
                     continue
                 day += n * pnl1
                 used += rk
                 taken.append((key, side, xkey, rk, n * pnl1))
+                self._took.append((nm, n * pnl1))
         self.pnl += day
         if self.pnl <= fl:
             return "blown", 0.0
@@ -287,7 +298,7 @@ def kwargs9(acct, v):
         ek = dict(R4.E_KW, cons=0.5) if acct == "lucid_addon" else dict(R4.E_KW)
         fk = dict(R4.F_KW, max_pay=4)
     ek, fk = dict(ek, slip=0.0, r7trigger=None), dict(fk, slip=0.0)
-    for key in ("r9src", "r9on", "thr", "adr_ref", "r9lim"):
+    for key in ("r9src", "r9on", "thr", "adr_ref", "r9lim", "r9fix1", "r9flat"):
         if key in v:
             fk[key] = v[key]
     return ek, fk
@@ -323,6 +334,16 @@ def job3(a):
     S = X.G["D"].S
     ek, fk = kwargs9(acct, VERS[v])
     k1 = int(np.searchsorted(S.days, S.days[k0] + int(3 * 365.25)))
+    ev = R4.sim_pool(S, 5, 10, k0, k1, ek, fk)
+    return a, float(cash(S, k0, ev, acct)[: k1 - k0].sum())
+
+
+def jobm(a):
+    """One start, MONTHS months (12 / 36; 36 is job3's span), total net to the trader."""
+    v, acct, k0, months = a
+    S = X.G["D"].S
+    ek, fk = kwargs9(acct, VERS[v])
+    k1 = int(np.searchsorted(S.days, S.days[k0] + int(months / 12 * 365.25)))
     ev = R4.sim_pool(S, 5, 10, k0, k1, ek, fk)
     return a, float(cash(S, k0, ev, acct)[: k1 - k0].sum())
 
@@ -657,6 +678,136 @@ def limits(fd, out):
         print(k, v)
 
 
+def design(fd, out):
+    """Round 9 follow-up 4 (reported, not decided on): the other assistant's account design in our engine, after its
+    engine adopted the indicator's day budget. Monthly starts, 36 months from Nov 2021 - Nov 2023 and 12 months from Jan
+    2024 - Nov 2025; total net to the trader per start (5 funded + 5 evaluations, every fee), the mean; keep vs skip the
+    funded overnight trade under the indicator's budget; the blind rebuild (ONR's IB) and as built; contracts by ADR (the
+    indicator's) and 1 MNQ a leg (the other assistant's). And, for a fresh 25K account, how often the budget refuses the
+    drive and the IB on the nights the overnight trade is taken."""
+    D = init(fd)
+    S = D.S
+    names = []
+    for src, on in (("B60", "blind"), ("asbuilt", "book")):
+        for size in ("adr", "one"):
+            for o in ("on", "off"):
+                v = dict(r9src=src, r9on=on if o == "on" else None, r9fix1=size == "one")
+                if on == "blind" and o == "on":
+                    v["thr"] = THR_B
+                VERS[f"{src}|{o}|{size}"] = v
+                names.append(f"{src}|{o}|{size}")
+                if src == "B60":         # the other assistant's budget as it described it: a flat $600
+                    for fl_ in ("flat", "flat-noabandon"):
+                        VERS[f"{src}|{o}|{size}|{fl_}"] = dict(v, r9flat=fl_)
+                        names.append(f"{src}|{o}|{size}|{fl_}")
+
+    def monthly(a, b):
+        ks = []
+        for k in range(len(S.days)):
+            mth = str(np.datetime64(int(S.days[k]), "D"))[:7]
+            if a <= mth <= b and (not ks or str(np.datetime64(int(S.days[ks[-1]]), "D"))[:7] != mth):
+                ks.append(k)
+        return ks
+    k36, k12 = monthly("2021-11", "2023-11"), monthly("2024-01", "2025-11")
+    jobs = [(v, a, k, 36) for v in names for a in ACCTS9 for k in k36] + [(v, a, k, 12) for v in names for a in ACCTS9 for k in k12]
+    with get_context("fork").Pool(4) as p:
+        res = p.map(jobm, jobs, chunksize=4)
+    tot = {}
+    for (v, a, k, mo), x in res:
+        tot.setdefault(v, {}).setdefault(a, {}).setdefault(mo, []).append(x)
+    tab = {v: {a: {f"{mo} months": dict(mean=round(float(np.mean(x)), 2), median=round(float(np.median(x)), 2), n=len(x))
+                   for mo, x in d2.items()} for a, d2 in d1.items()} for v, d1 in tot.items()}
+    t3 = json.load(open(os.path.join(out, "threeyear.json")))
+    for src in ("B60", "asbuilt"):
+        for o in ("on", "off"):
+            for a in ACCTS9:
+                assert abs(tab[f"{src}|{o}|adr"][a]["36 months"]["mean"] - t3[f"{src}|{o}"][a]["mean"]) < 0.01, (src, o, a)
+    print("contracts by ADR, 36 months: round 9's 3-year design (threeyear.json), every account", flush=True)
+    # the budget's refusals after an overnight trade, a fresh 25K account (budget $600)
+    ref = {}
+    for src, on in (("B60", "blind"), ("asbuilt", "book")):
+        for size in ("adr", "one"):
+            for w, a_, b_ in (("Nov 2021 - Nov 2026", "2021-11-01", "2026-12-31"), ("Jan 2024 - Nov 2026", "2024-01-01", "2026-12-31")):
+                c = dict(overnight_trades=0, drive_signals=0, drive_refused=0, ib_signals=0, ib_refused=0)
+                for i, d in enumerate(D.days):
+                    d = int(d)
+                    iso = str(np.datetime64(d, "D"))
+                    if d not in S.S or np.isnan(D.adr[i]) or not a_ <= iso <= b_:
+                        continue
+                    adr = D.adr[i]
+                    n = 1 if size == "one" else funded_size(adr, 350.0, nmax=10)
+                    side = S.on_side(d) if on == "book" else S.on_side(d, THR_B)
+                    if side == 0:
+                        continue
+                    used = 0.5 * adr * PV * n if on == "book" else min(adr, 600.0 / (n * PV)) * PV * n
+                    if used > 600.0:
+                        continue
+                    c["overnight_trades"] += 1
+                    if is_half(d):
+                        continue
+                    lg = LEGS[src][d]
+                    taken = []
+                    for key, nm, sd_, rk1, pnl1, xk in sorted([x for x in (lg["pyr"], lg["ib"]) if x is not None], key=lambda x: x[0]):
+                        nm2 = "drive" if nm == "pyr" else "ib"
+                        c[nm2 + "_signals"] += 1
+                        if used + rk1 * n > 600.0:
+                            c[nm2 + "_refused"] += 1
+                            continue
+                        if any(ts != sd_ and tk <= key < tx for tk, ts, tx in taken):
+                            continue
+                        used += rk1 * n
+                        taken.append((key, sd_, xk))
+                ref[f"{src} | {size} | {w}"] = c
+    json.dump(dict(pools=tab, refusals_25k=ref), open(os.path.join(out, "design.json"), "w"), indent=1)
+    for src, sfx in (("B60", ""), ("B60", "|flat"), ("B60", "|flat-noabandon"), ("asbuilt", "")):
+        for size in ("adr", "one"):
+            print(src + sfx, size, {a: {mo: (round(tab[f"{src}|on|{size}{sfx}"][a][mo]["mean"]), round(tab[f"{src}|off|{size}{sfx}"][a][mo]["mean"]))
+                                        for mo in ("36 months", "12 months")} for a in ACCTS9}, flush=True)
+    for k, v in ref.items():
+        print(k, v)
+
+
+def acctlog(fd, out, iso="2024-01-02"):
+    """Round 9 follow-up 4: one fresh funded Lucid 25K account (40% rule, the indicator's day budget, the blind rebuild
+    with ONR's IB, 1 MNQ a leg as the other assistant sizes it), keep and skip, from ISO until it closes after its 4th
+    payout or fails: every session's legs, refused legs, P&L, balance, floor, qualifying days and payout, for a
+    day-by-day comparison of the two engines' account simulations (account_log_<iso>.csv)."""
+    D = init(fd)
+    S = D.S
+    k0 = int(np.searchsorted(S.days, np.datetime64(iso, "D").astype(int)))
+    rows, summ = [], {}
+    for tag, v in (("keep", dict(r9src="B60", r9on="blind", thr=THR_B, r9fix1=True)), ("skip", dict(r9src="B60", r9on=None, r9fix1=True))):
+        ek, fk = kwargs9("lucid25_40", v)
+        acc = Funded9(S, **fk)
+        pays, end = [], "data end"
+        for k in range(k0, len(S.days)):
+            d = int(S.days[k])
+            if d not in S.S:
+                continue
+            before = acc.pnl
+            ev, pay = acc.step(d)
+            pay = pay if pay > 1e-6 else 0.0
+            fl = acc.lock_after_pay if acc.npay > 0 else (acc.lock if acc.peak >= acc.R["mll"] + acc.lock else acc.peak - acc.R["mll"])
+            rows.append(dict(version=tag, date=str(np.datetime64(d, "D")), legs="; ".join(f"{nm} {p:+.2f}" for nm, p in acc._took),
+                             refused="; ".join(acc._refused), day_pnl=round(acc.pnl - before + pay, 2), balance=round(acc.pnl, 2),
+                             floor=round(fl, 2), qualifying_days=acc.q, payout=round(pay, 2), event=ev or ""))
+            if pay:
+                pays.append((str(np.datetime64(d, "D")), round(pay, 2)))
+            if ev in ("blown", "done", "dead"):
+                end = f"{ev} {np.datetime64(d, 'D')}"
+                break
+        summ[tag] = dict(payouts=pays, gross=round(sum(p for _, p in pays), 2), to_you_90pct=round(0.9 * sum(p for _, p in pays), 2), end=end,
+                         sessions=sum(1 for r in rows if r["version"] == tag))
+    name = f"account_log_{iso}.csv"
+    with open(os.path.join(out, name), "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    json.dump(summ, open(os.path.join(out, f"account_log_{iso}.json"), "w"), indent=1)
+    for k, v in summ.items():
+        print(k, v, flush=True)
+
+
 def unit(fd, out):
     """The note's headline measure: every leg at 1 MNQ, no account rules, daily P&L over all sessions (zero days
     included): daily Sharpe, t, $ a day, for as built and ONR-B (both IBs), with and without the overnight trade."""
@@ -700,6 +851,10 @@ if __name__ == "__main__":
         facts(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "unit":
         unit(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "acctlog":
+        acctlog(sys.argv[2], sys.argv[3], *(sys.argv[4:5] or ["2024-01-02"]))
+    elif sys.argv[1] == "design":
+        design(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "limits":
         limits(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "theirs":

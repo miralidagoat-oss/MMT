@@ -981,6 +981,116 @@ python3 -I r9_compare.py dll FUT_DATA_DIR results_r9      # Lucid's $600 soft da
 python3 -I r9_compare.py nights FUT_DATA_DIR results_r9   # the overnight nights of 2024-26, and 1 MNQ in Mar 2021 - Dec 2023
 ```
 
+## Round 9 follow-up 4 (Nov 28 2026): the account simulations, and the budget's cushion cap
+
+**What the other assistant reported:**
+- Its day engine had no planned-risk reservation. It now uses the indicator's budget as it read it: the overnight
+  trade reserves its capped stop (up to $595) from 18:00, the drive 0.50 ADR, the IB 0.25 ADR. A leg enters only if
+  the risk already used plus its own fits $600, and realized P&L frees nothing.
+- **Per unit, the two engines now agree.** Blind, drive-side IB60, 1 MNQ, actual prices, Mar 2021 - Dec 2023, with →
+  without the overnight trade, a day:
+
+  | Budget | Its engine | Ours |
+  |---|---|---|
+  | None | $26.75 → $29.79 | $31.70 → $30.40 |
+  | The indicator's | $30.68 → $28.64 | $32.61 → $29.29 |
+
+  Under the budget its $600 limit is never reached, as here.
+- **Its account simulation:** 5 funded + 5 evals, max payouts, fees, in actual and today's dollars; 36-month starts
+  Nov 2021 - Nov 2023 and 12-month starts 2024 - Nov 2025. Skipping won 11 of 12 cells (Lucid 25K, Lucid 50K, Topstep
+  50K). Lucid 25K, keep → skip:
+
+  | Dollars | 36 months | 12 months |
+  |---|---|---|
+  | Actual | $52.2k → $65.9k | $17.6k → $24.4k |
+  | Today's | $69.5k → $79.3k | $20.5k → $34.4k |
+
+  The one exception was Lucid 50K, actual dollars, 36 months ($127k → $119k). Its mechanism: the blind overnight
+  trade's stop of about $595 fills the budget, so the drive is refused on 92-221 sessions and the IB on 70-170 a
+  window. The trade's single-night swings against a $1,000 trailing max loss cost more paid months than its extra
+  $2 a day.
+- **Its overnight scores**, rebuilt from ES (its old S&P feed dropped the weeks of the daylight-saving gap):
+  - 136 trades at 0.8985 in 2024-26 (121 with its expanding cutoff). 115 nights are shared with ours, all on the same
+    side, P&L correlation 0.94.
+  - Of our 18 other nights: 6 are after its NQ file ends (Nov 3 2026), and 7 are sessions it marks invalid (holidays,
+    and a thin stretch of its NQ feed, Jul 23 - Aug 7 2026). Oct 26 has no score, and 3 are below its cutoff.
+  - Its score runs above ours on both signs (Apr 7 2025: +2.99 against our +2.74; May 10 2024: -0.81 against -0.90).
+
+**Its designs in our engine** (`r9_honest.py design` → `results_r9/design.json`). Monthly starts, total net to you a
+start (mean), keep → skip, under the indicator's budget. Contracts by ADR are the indicator's: round(350 x size / ADR),
+1-10 MNQ at 25K, so 2 on many 2021-23 days and 1 today. The other sizing is its own, 1 MNQ a leg. With contracts by
+ADR, 36 months reproduces round 9's 3-year design exactly.
+
+| Version, account, contracts | 36 months from Nov 2021 - Nov 2023 (25 starts) | 12 months from Jan 2024 - Nov 2025 (23 starts) |
+|---|---|---|
+| Blind, Lucid 25K, by ADR | $66,551 → $60,809 | $28,587 → $24,570 |
+| Blind, Lucid 25K, 1 MNQ | $54,682 → $53,853 | $26,264 → $22,614 |
+| Blind, Lucid 50K add-on, by ADR | $151,029 → $121,598 | $59,622 → $51,893 |
+| Blind, Lucid 50K add-on, 1 MNQ | $66,675 → $67,791 | $36,350 → $30,513 |
+| Blind, Lucid 50K 40%, by ADR | $133,329 → $129,780 | $58,589 → $50,110 |
+| Blind, Lucid 50K 40%, 1 MNQ | $56,371 → $71,814 | $33,390 → $28,542 |
+| Blind, Topstep 50K, by ADR | $184,421 → $187,515 | $69,978 → $71,588 |
+| Blind, Topstep 50K, 1 MNQ | $81,588 → $76,686 | $41,976 → $33,126 |
+| As built, Lucid 25K, by ADR | $87,112 → $80,972 | $33,074 → $30,325 |
+| As built, Lucid 25K, 1 MNQ | $72,145 → $53,558 | $25,876 → $21,802 |
+| As built, Lucid 50K add-on, by ADR | $169,536 → $157,104 | $58,365 → $55,868 |
+| As built, Lucid 50K 40%, by ADR | $158,253 → $160,327 | $55,305 → $55,125 |
+| As built, Topstep 50K, by ADR | $207,174 → $208,526 | $73,883 → $71,747 |
+
+Our refusal counts agree with its mechanism. For a fresh 25K account, on the nights the overnight trade was taken
+from Nov 2021 to Nov 2026:
+- **Blind:** the budget refused the drive on 203 of the 203 nights with a drive signal (174 at 1 MNQ), and the IB on
+  163 of 171 (123 at 1 MNQ).
+- **As built:** the drive on 93 of 206, the IB on 131 of 310 (by ADR).
+
+**The cushion cap.** The indicator's day budget is min($600, cushion - $10) at 25K, and below a $200 cushion it takes
+no funded trade (`room` in the Pine and in the round 9 account class). So the overnight trade's capped stop shrinks
+with the cushion, and one overnight loss cannot take an account through its floor. The other assistant described a
+flat $600. Run that way in our engine (blind, Lucid 25K, keep → skip):
+
+| Budget, contracts | 36 months | 12 months |
+|---|---|---|
+| The indicator's, by ADR | $66,551 → $60,809 | $28,587 → $24,570 |
+| The indicator's, 1 MNQ | $54,682 → $53,853 | $26,264 → $22,614 |
+| Flat $600, by ADR | $63,766 → $68,941 | $26,603 → $28,073 |
+| Flat $600, 1 MNQ | $55,348 → $60,140 | $23,292 → $24,699 |
+| Flat $600 and no $200 stop, by ADR | $68,217 → $77,298 | $28,325 → $30,421 |
+| Flat $600 and no $200 stop, 1 MNQ | $80,339 → $71,094 | $26,742 → $28,780 |
+
+- With the indicator's budget, keeping won in 4 of 4 cases.
+- With a flat $600, skipping won in 7 of 8, as in its engine.
+- So the Lucid 25K disagreement left is the budget's cushion cap. Its engine needs the indicator's min($600, cushion
+  - $10) and the $200 stop.
+
+**One account day by day** (`r9_honest.py acctlog` → `results_r9/account_log_2024-01-02.csv` and `.json`). A fresh
+funded Lucid 25K account from Jan 2 2024: blind, the indicator's budget, 1 MNQ, keep and skip. Every session's legs,
+refused legs, P&L, balance, floor, qualifying days and payout, for the other assistant to compare session by
+session.
+- Both paid out on Jan 19 2024 ($695.67 keeping the trade, $684.42 skipping it; half the profit). That left about
+  $590 above the floor, now locked at +$100.
+- Three losing sessions (Jan 22-24) took the cushion under $200, and it stopped trading on Jan 25.
+- On Jan 24, keeping: the overnight trade lost $230.58 and the drive was refused. Skipping: the drive lost $40.45.
+
+**Its score source.** Our score comes from an S&P 500 CFD:
+- the research used HistData's SPXUSD 1-minute bars (gaps filled from Dukascopy), in 30-minute buckets of the
+  09:30-16:00 session;
+- the indicator reads OANDA:SPX500USD on 30-minute bars.
+
+ES futures can shift it.
+
+**Its units point.** It argues that today's dollars are the right model for the future. Agreed that actual dollars
+show what the account would have done then. The indicator sizes funded legs by ADR, so its dollar risk a trade stays
+near today's in every year. Actual-dollar runs with that sizing therefore already model today's risk against the
+fixed-dollar limits.
+
+**For your plan: nothing changes.** Under the indicator's budget, keeping the overnight trade came out ahead at Lucid
+25K in every design, blind or as built, and the funded skip switch stays off by default.
+
+```bash
+python3 -I r9_honest.py design FUT_DATA_DIR results_r9            # its account designs, both sizings, flat budgets
+python3 -I r9_honest.py acctlog FUT_DATA_DIR results_r9 2024-01-02 # one funded Lucid 25K account, day by day
+```
+
 ## Data (history: the research's earlier series)
 
 *Everything from here to the end describes the research on its earlier series (the Nasdaq-100 CFD from 2011, the user's earlier NQ export, Yahoo's MNQ bars). Since Nov 23 2026 no published figure comes from them: see* Your MNQ file only *above.*
