@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The website's research tab (Nov 28 2026): research round 7, indicator v2.7 / v2.7.1, the two outside proposals,
-research rounds 8 and 9 (with the follow-up), and your plan rerun with v2.7.2's defaults, as the CSV files the site attaches.
+research rounds 8 and 9 (with the follow-up), your plan rerun with v2.7.2's defaults, and the book on your NQ futures of
+Jan 2017 - Jun 2019 (results_nq1719/, Nov 28-29 2026), as the CSV files the site attaches.
 
 usage: python3 -I site_r8.py OUT_DIR
 Every number is copied from a result file (results_r7/, results_r9/, results_plan_search/, results_plan_v27/ and its switch25k/); this script only
@@ -220,14 +221,14 @@ def r8():
 PV = os.path.join(HERE, "results_plan_v27")
 _RP = json.load(open(os.path.join(PUB, "reserves.json")))["reserve"]    # the plan's steps (plan_search.py)
 _RN = json.load(open(os.path.join(PV, "reserves.json")))["reserve"]     # the same measure with the ORB leg (plan_v27.py)
-STEP150 = f"${_RP['T150n']:,.0f}"   # the plan's Topstep 150K step, where v2.7.2's Auto starts the ORB leg ($26,000 since Nov 28 2026)
+STEP150 = f"${_RP['T150n']:,.0f}"   # the plan's Topstep 150K step, where Auto starts the ORB leg ($26,000 in v2.7.3, $25,000 in v2.7.2)
 SWITCH = f"ORB switched on at {STEP150}"
 # row ids stay as the page reads them ("orb-25k": the leg from the 150K step, whatever its amount)
 VAR = {"published (ORB off)": ("published", "Without the ORB leg (the published plan)"),
        "ORB on, its own amounts": ("orb-own", f"ORB leg from day one, at the amounts measured with it (150K at ${_RN['T150n']:,.0f}, "
                                               f"car at ${_RN['L50a'] + _RN['T150n'] + 15000:,.0f})"),
        "ORB on, published amounts": ("orb-pub", "ORB leg from day one, at the published amounts"),
-       SWITCH: ("orb-25k", f"ORB leg from {STEP150} (v2.7.2)")}
+       SWITCH: ("orb-25k", f"ORB leg from {STEP150} (v2.7.3)")}
 
 
 def plan_variants():
@@ -415,6 +416,41 @@ def r9_limits():
     return rows
 
 
+NQ = os.path.join(HERE, "results_nq1719")
+NQ_LEGS = (("overnight", "overnight trade (as built)", "Overnight trade (as built, stop 0.5 ADR)"), ("pyramid", "09:35 pyramid", "09:35 pyramid"),
+           ("ib", "IB breakout", "IB breakout"), ("orb", "5-minute ORB (round 7's F1)", "5-minute ORB (round 7's F1)"),
+           ("f8", "volatility breakout (round 7's F8)", "Volatility breakout (round 7's F8)"))
+NQ_ACCTS = (("topstep", "Topstep 50K (Standard, No Activation Fee path)"), ("lucid_addon", "Lucid 50K, add-on, closed after the 4th payout"),
+            ("lucid40", "Lucid 50K, 40% rule, the same"), ("lucid25_40", "Lucid 25K, 40% rule, the same"))
+NQ_VERS = (("keep", "keep"), ("skip", "skip"), ("keep+ORB", "keep_orb"), ("skip+ORB", "skip_orb"), ("F8 for overnight", "f8"))
+
+
+def nq1719():
+    """Each funded leg at 1 MNQ by year and over Jan 2017 - Jun 2019, and the 5 + 5 pools' net a year and worst full
+    year, from results_nq1719/legs.csv and pools.csv (nq1719.py)."""
+    lg = {(r["leg"], r["window"]): r for r in rd(NQ, "legs.csv")}
+    W = "2017 - Jun 2019"
+    legs = []
+    for i, k, lab in NQ_LEGS:
+        a = lg[(k, W)]
+        legs.append(dict(id=i, leg=lab, usd_2017=lg[(k, "2017")]["usd"], usd_2018=lg[(k, "2018")]["usd"],
+                         usd_2019h1=lg[(k, "Jan - Jun 2019")]["usd"], trades=a["trades"], usd=a["usd"],
+                         usd_per_trade=a["usd_per_trade"], r_per_trade=a["r_per_trade"], t=a["t"], years_up=a["years_up"]))
+    pl = {(r["account"], r["version"]): r for r in rd(NQ, "pools.csv")}
+    pools = []
+    for a, lab in NQ_ACCTS:
+        row = dict(id=a, account=lab)
+        for v, c in NQ_VERS:
+            r = pl.get((a, v))
+            row[c], row[c + "_worst"] = (r["net_per_year"], r["worst_full_year"]) if r else ("", "")
+        pools.append(row)
+    x = {r["id"]: r for r in pools}
+    assert (x["topstep"]["keep"], x["topstep"]["f8"], x["lucid25_40"]["skip"]) == ("32050", "60855", "23207")
+    assert {r["id"]: r["usd"] for r in legs}["overnight"] == "-602.18"
+    assert all(float(r[c + "_worst"]) > 0 for r in pools for _, c in NQ_VERS if r[c])
+    return legs, pools
+
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     wr(out, "r7_strategies.csv", r7_strategies())
@@ -455,6 +491,9 @@ def main(out):
     wr(out, "r9_plan_skip.csv", ps)
     wr(out, "r9_followup.csv", fx)
     wr(out, "r9_limits.csv", r9_limits())
+    nl, npl = nq1719()
+    wr(out, "nq1719_legs.csv", nl)
+    wr(out, "nq1719_pools.csv", npl)
 
 
 if __name__ == "__main__":

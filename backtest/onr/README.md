@@ -9,15 +9,15 @@ futures, including several Lucid accounts side by side.
 - **Your MNQ file and real S&P 500 futures (Nov 23-28 2026):** every published figure comes from your futures files and nothing else for prices: your MNQ file (Dec 2019 - Nov 20 2026) for every trade and, since Nov 28, your S&P 500 futures file for the overnight signal's S&P input (it was an S&P 500 CFD). Over the last 5 years your Topstep plan (50K, 5 XFAs + 5 Combines, Standard payouts, No Activation Fee path) made $71,651 a year after every cost, worst full year $39,333, and your Lucid plan (5 funded + 5 evals with the add-on, each closed after its 4th payout) $58,958. On the CFD input they were $73,075 ($47,523) and $58,262: the score is 99.86% correlated across the two inputs, but the pools follow one path and a few overnight trades that cross the cutoff move them. See *Your MNQ file and real S&P 500 futures* below. The next two bullets give what the futures changed; the round 7 to 9 bullets after them are as first published, on the S&P 500 CFD input, and the rest are the research's findings on its earlier series.
 - **The research rechecked on the S&P 500 futures (Nov 28 2026):** the decisions of rounds 7 to 9 hold. The 5-minute ORB leg passes rule 5Y at Topstep 50K and 150K on both S&P inputs (where the indicator's Auto runs it), though no longer at Lucid; round 7's F8 in place of the overnight trade is now the one change that passes in all three account types (on the CFD it failed with the Lucid add-on), so it is reported, not adopted; skipping the funded overnight trade still fails rule 5Y in every pool, on the as-built book and on round 9's blind rebuild; round 8's actual-loss charge is still not adopted. Your plan moved: its Topstep 150K step is now $26,000 (indicator v2.7.3), and a slow start from $1,000 without the ORB leg ran out of money in 12 of 153 starts (2 on the CFD). Skipping the overnight trade in that slow start ran out in 0 (keeping it, 12), but made less for a typical start and ran out more often in the $500 Lucid 25K starts (66.8% against 53.2%). See *Real S&P 500 futures: the research rechecked* below.
 - **NQ futures before your MNQ file (Jan 2017 - Jun 2019, Nov 28 2026):** on your NQ export the overnight trade lost money (-$602 at 1 MNQ over 204 trades; on the CFD for the same sessions -$565), while the 09:35 pyramid, the IB breakout and the ORB leg made money, and every 5 + 5 pool made money in every full year. Nothing was tuned on these years and no decision changes. See *NQ futures before your MNQ file* below.
-- **Research round 7 (Nov 27 2026):** 1,556 configurations of 13 published strategy families on your MNQ file, picked on
+- **Research round 7 (Nov 27 2026; as first published, on the S&P 500 CFD input; rechecked on the futures above):** 1,556 configurations of 13 published strategy families on your MNQ file, picked on
   2019-2022 and judged once on 2023-2026. Four passed (a 5-minute ORB, the noise area, Crabel's stretch breakout,
   Mondays); three are the book's own intraday-momentum edge. In the prop pools, only adding the 5-minute ORB as a fourth
   funded leg passes rule 5Y in all three account types. Indicator v2.7 adds it as an optional leg, on by default for
   Topstep 50K and 150K only. See "Research round 7" below.
-- **Research round 8 (Nov 28 2026):** charging the overnight trade only its actual loss (variant AL) passed the
+- **Research round 8 (Nov 28 2026; as first published, on the S&P 500 CFD input; rechecked on the futures above):** charging the overnight trade only its actual loss (variant AL) passed the
   pre-registered rule in Topstep 150K and Lucid 50K with the add-on but failed Topstep 50K; not adopted. See "Research
   round 8" below.
-- **Research round 9 (Nov 28 2026):** another assistant's blind rebuild of the book (settings re-chosen on data before
+- **Research round 9 (Nov 28 2026; as first published, on the S&P 500 CFD input; rechecked on the futures above):** another assistant's blind rebuild of the book (settings re-chosen on data before
   2024) was run in our pools. Skipping the funded overnight trade fails there too, in all three accounts tested
   (Topstep 50K, Lucid 50K add-on, Lucid 25K), so the trade stays. On our data the blind rebuild made 79-93% of the
   as-built book's 2024-26 daily Sharpe at 1 MNQ a leg. See "Research round 9" below. Follow-ups: the other engine's
@@ -25,7 +25,7 @@ futures, including several Lucid accounts side by side.
   engines nearly agree. Skipping the overnight trade in your own plan ran out of money more often and made less in
   every start size, and under the other engine's day-limit rule our pools still keep the trade at both Lucid sizes
   (see "Round 9 follow-up" and "Round 9 follow-up 2").
-- **Your plan rerun with the ORB leg (Nov 28 2026; indicator v2.7.2):** with the leg in Topstep 50K / 150K XFAs from
+- **Your plan rerun with the ORB leg (Nov 28 2026; indicator v2.7.2; as first published, on the S&P 500 CFD input; rechecked on the futures above):** with the leg in Topstep 50K / 150K XFAs from
   day one, the full plan made more ($310,621 for a typical start after 3 years against $259,137), but a slow start
   with $1,000 ran out of money in 21 of 153 starts against 2 without the leg. Switched on once the spare cash reaches
   $25,000 (the plan's 150K step), it made the most in both: $313,381 for a typical start (worst start $223,013), and
@@ -283,11 +283,12 @@ python3 -I r9_honest.py limits $FD results_r9
 python3 -I r9_honest.py design $FD results_r9
 python3 -I r9_honest.py acctlog $FD results_r9 2024-01-02
 python3 -I r9_compare.py export $FD results_r9 2026-10 && python3 -I r9_compare.py readings $FD results_r9 && python3 -I r9_compare.py cutoff $FD results_r9 && python3 -I r9_compare.py dll $FD results_r9 && python3 -I r9_compare.py nights $FD results_r9
-python3 -I site_r8.py results_site_r8
 # NQ futures, Jan 2017 - Jun 2019 (the S&P input there is the CFD: the futures file starts in Nov 2019)
 python3 -I prep_nq1m.py NASDAQ100_futures_1m_2016-12-21_2019-06-28.parquet ../../data_nq1619/NQFUT.npz
 cp ../../data_nq1619/NQFUT.npz ../../data_nq1619/NQFUT_V.npz && cp ../../data_mnq/SPXUSD.npz* ../../data_nq1619/
 python3 -I nq1719.py ../../data_nq1619 results_nq1719 && python3 -I nq1719.py --vs-cfd ../../data_nq1619 ../../data_cfd results_nq1719
+# the website's research and NQ tables (reads results_r7, results_r9, results_plan_*, results_nq1719)
+python3 -I site_r8.py results_site_r8
 ```
 
 ## Real S&P 500 futures: the research rechecked (Nov 28 2026)

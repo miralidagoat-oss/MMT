@@ -1,0 +1,6 @@
+id,leg,usd_2017,usd_2018,usd_2019h1,trades,usd,usd_per_trade,r_per_trade,t,years_up
+overnight,"Overnight trade (as built, stop 0.5 ADR)",-225.82,42.14,-418.5,204,-602.18,-2.95,-0.085,-1.66,1 of 3
+pyramid,09:35 pyramid,357.02,770.1,753.49,283,1880.62,6.65,0.129,1.65,3 of 3
+ib,IB breakout,493.34,639.77,231.23,477,1364.34,2.86,0.04,0.68,3 of 3
+orb,5-minute ORB (round 7's F1),503.76,877.89,237.66,445,1619.31,3.64,0.292,1.88,3 of 3
+f8,Volatility breakout (round 7's F8),476.15,4119.85,266.43,475,4862.43,10.24,0.263,2.78,3 of 3

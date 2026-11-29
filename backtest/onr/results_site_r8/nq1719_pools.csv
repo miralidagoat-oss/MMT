@@ -1,0 +1,5 @@
+id,account,keep,keep_worst,skip,skip_worst,keep_orb,keep_orb_worst,skip_orb,skip_orb_worst,f8,f8_worst
+topstep,"Topstep 50K (Standard, No Activation Fee path)",32050,22803,26850,21308,35696,35214,43690,31455,60855,29788
+lucid_addon,"Lucid 50K, add-on, closed after the 4th payout",38979,38857,39869,43176,,,,,46099,43632
+lucid40,"Lucid 50K, 40% rule, the same",43598,42242,39647,42203,,,,,52933,45254
+lucid25_40,"Lucid 25K, 40% rule, the same",21772,21960,23207,25717,,,,,28222,27308
