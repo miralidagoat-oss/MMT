@@ -9,6 +9,7 @@ usage: python3 -I r9_compare.py export FUT_DATA_DIR OUT_DIR [YYYY-MM]    # every
        python3 -I r9_compare.py nights FUT_DATA_DIR OUT_DIR             # the blind overnight nights of 2024-26
        python3 -I r9_compare.py driveib FUT_DATA_DIR OUT_DIR            # drive + IB per session, Mar 2021 - Dec 2023
        python3 -I r9_compare.py f8 FUT_DATA_DIR OUT_DIR                 # round 7's F8, every trade on the MNQ file
+       python3 -I r9_compare.py outcomes FUT_DATA_DIR OUT_DIR           # paid months and dry spells: book, skip, F8
 
 export: one row per trade of each version ("blind60" = ONR-B with ONR's 60-minute IB, as round 9 ran it; "asbuilt" =
 the book; "their_reading" = ONR-B with the other assistant's reading of its settings, see VER), 1 MNQ a leg (each
@@ -20,6 +21,7 @@ here must give the same P&L. taken_50k / taken_25k: whether a fresh funded accou
 version, then each leg in entry order if its risk still fits) would have taken the trade at 1 MNQ a leg.
 """
 import csv
+import datetime as dt
 import json
 import math
 import os
@@ -723,6 +725,78 @@ def f8(fd, out):
     print(json.dumps(summ, indent=1))
 
 
+OUT_VAR = {"book": dict(), "skip": dict(legs=("pyr", "ib")), "on->F8": dict(legs=("F8", "pyr", "ib"))}
+
+
+def _outcome_job(a):
+    """One pool run (round 7's classes, last 5 years): its net a year, worst full year, paid months, gaps between payouts,
+    payouts, funded accounts and the daily standard deviation of its cash."""
+    import research4 as R4
+    import topstep_sim as T
+    from account import USER_ADDON, USER_EVAL
+    vname, acct, off = a
+    S = X.G["D"].S
+    ek, fk = X.kwargs(acct, OUT_VAR[vname], 0.0)
+    k0 = X.start_k(S, "5y", off)
+    ev = R4.sim_pool(S, 5, 10, k0, len(S.days), ek, fk)
+    if acct == "topstep":
+        cash = T.cash_flows(S, k0, ev, "noact", 50)
+    else:
+        cash = T.cash_flows(S, k0, ev, "standard", 50, fee_per_buy=USER_EVAL[50] + (USER_ADDON if acct == "lucid_addon" else 0.0))
+    per, fy = X.WINDOWS["5y"]
+    res = T.summarise_run(S, k0, cash, ev, per, fy)
+    p = res["periods"]["last 5y"]
+    cal = [T.iso(S, k) for k in range(k0, len(S.days))]
+    _, a_, b_ = per[0]
+    idx = [i for i, d in enumerate(cal) if a_ <= d <= b_]
+    i0, i1 = idx[0], idx[-1]
+    pays = sorted({k - k0 for k, kind, _, _ in ev if kind == "payout" and i0 <= k - k0 <= i1})
+    pts = [dt.date.fromisoformat(cal[i0])] + [dt.date.fromisoformat(cal[i]) for i in pays] + [dt.date.fromisoformat(cal[i1])]
+    gaps = [(pts[j + 1] - pts[j]).days / 30.44 for j in range(len(pts) - 1)]
+    x = np.asarray(cash[i0:i1 + 1], float)
+    return a, dict(M=p["M"], W=p["W"], months_paid=p["months_paid"], gap=p["gap"], dry4=sum(g >= 4.0 for g in gaps),
+                   payouts=sum(1 for k, kind, _, _ in ev if kind == "payout" and i0 <= k - k0 <= i1), sd_day=float(x.std(ddof=1)))
+
+
+def outcomes(fd, out):
+    """The other assistant's Lucid outcome measures on our 5 + 5 pools (last 5 years, 12 start dates): the book, the book
+    without the funded overnight trade, and F8 in place of it. A dry spell is a stretch of 4 x 30.44 days or longer
+    from the window's start or a payout to the next payout or the window's end, counted on the pool (any account's
+    payout ends it). Net a year and the worst full year are checked against results_r7/accounts.csv and
+    results_site_r8/skip_pools.csv."""
+    from multiprocessing import get_context
+    import research4 as R4
+    X.init(fd, 0.0)
+    jobs = [(v, a, o) for v in OUT_VAR for a in X.ACCTS for o in R4.OFFSETS]
+    with get_context("fork").Pool(4) as pool:
+        res = pool.map(_outcome_job, jobs, chunksize=3)
+    agg = {}
+    for (v, a, o), r in res:
+        agg.setdefault((v, a), []).append(r)
+    summ = {}
+    for (v, a), rs in agg.items():
+        summ[f"{v} | {a}"] = dict(starts=len(rs), net_per_year=round(float(np.mean([r["M"] for r in rs]))),
+                                  worst_full_year=round(float(np.mean([r["W"] for r in rs]))),
+                                  months_with_payout_pct=round(float(np.mean([r["months_paid"] for r in rs])), 1),
+                                  longest_gap_months=round(float(np.mean([r["gap"] for r in rs])), 1),
+                                  longest_gap_months_max=round(float(np.max([r["gap"] for r in rs])), 1),
+                                  dry_spells_4m=round(float(np.mean([r["dry4"] for r in rs])), 2),
+                                  payouts=round(float(np.mean([r["payouts"] for r in rs])), 1),
+                                  pool_daily_sd_usd=round(float(np.mean([r["sd_day"] for r in rs])), 1))
+    here = os.path.dirname(os.path.abspath(__file__))
+    acc = {(r["variant"], r["account"]): r for r in csv.DictReader(open(os.path.join(here, "results_r7", "accounts.csv")))}
+    for v in ("book", "on->F8"):
+        for a in X.ACCTS:
+            s_ = summ[f"{v} | {a}"]
+            assert (s_["net_per_year"], s_["worst_full_year"]) == (int(acc[(v, a)]["net_5y"]), int(acc[(v, a)]["worst_year_5y"])), (v, a)
+    sk = {r["id"]: r for r in csv.DictReader(open(os.path.join(here, "results_site_r8", "skip_pools.csv")))}
+    for a, k in (("topstep", "topstep-book"), ("lucid40", "lucid40-book"), ("lucid_addon", "lucid_addon-book")):
+        s_ = summ[f"skip | {a}"]
+        assert (s_["net_per_year"], s_["worst_full_year"]) == (int(sk[k]["without_5y"]), int(sk[k]["without_worst"])), a
+    json.dump(summ, open(os.path.join(out, "f8_outcomes.json"), "w"), indent=1)
+    print(json.dumps(summ, indent=1))
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "export":
         export(sys.argv[2], sys.argv[3], *(sys.argv[4:5] or ["2026-10"]))
@@ -736,5 +810,7 @@ if __name__ == "__main__":
         drive_ib(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "f8":
         f8(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "outcomes":
+        outcomes(sys.argv[2], sys.argv[3])
     else:
         readings(sys.argv[2], sys.argv[3])

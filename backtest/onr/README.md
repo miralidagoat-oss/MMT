@@ -282,7 +282,7 @@ python3 -I r9_honest.py theirs $FD results_r9
 python3 -I r9_honest.py limits $FD results_r9
 python3 -I r9_honest.py design $FD results_r9
 python3 -I r9_honest.py acctlog $FD results_r9 2024-01-02
-python3 -I r9_compare.py export $FD results_r9 2026-10 && python3 -I r9_compare.py readings $FD results_r9 && python3 -I r9_compare.py cutoff $FD results_r9 && python3 -I r9_compare.py dll $FD results_r9 && python3 -I r9_compare.py nights $FD results_r9 && python3 -I r9_compare.py driveib $FD results_r9 && python3 -I r9_compare.py f8 $FD results_r9
+python3 -I r9_compare.py export $FD results_r9 2026-10 && python3 -I r9_compare.py readings $FD results_r9 && python3 -I r9_compare.py cutoff $FD results_r9 && python3 -I r9_compare.py dll $FD results_r9 && python3 -I r9_compare.py nights $FD results_r9 && python3 -I r9_compare.py driveib $FD results_r9 && python3 -I r9_compare.py f8 $FD results_r9 && python3 -I r9_compare.py outcomes $FD results_r9
 # NQ futures, Jan 2017 - Jun 2019 (the S&P input there is the CFD: the futures file starts in Nov 2019)
 python3 -I prep_nq1m.py NASDAQ100_futures_1m_2016-12-21_2019-06-28.parquet ../../data_nq1619/NQFUT.npz
 cp ../../data_nq1619/NQFUT.npz ../../data_nq1619/NQFUT_V.npz && cp ../../data_mnq/SPXUSD.npz* ../../data_nq1619/
@@ -1331,6 +1331,27 @@ first 5 minutes in ADR, ADR, every price and time, and a note.
   traded; trading them would make it $30.19.
 - Where engines usually part: stops, targets, adds and trails are not rounded to the tick; the IB target needs a
   trade-through; a stop inside the fill bar counts; gap fills at the open; the ADR (14 full sessions, RTH only).
+
+**The other assistant's Lucid outcome measures on our pools** (`r9_compare.py outcomes` → `results_r9/f8_outcomes.json`;
+5 funded + 5 evals, last 5 years, 12 start dates, which converge to one path within months). A dry spell is 4 months
+(4 x 30.44 days) or more between pool payouts, counted from the window's start; "Months paid" is the share of months
+with a payout.
+
+| Pool | Version | Net a year | Months paid | Dry spells >= 4 months | Longest gap (months) | Daily SD of the pool's cash |
+|---|---|---|---|---|---|---|
+| Lucid 50K, 40% rule | as built | $46,408 | 60.3% | 2 | 6.4 | $968 |
+| | without the overnight trade | $54,137 | 63.6% | 0 | 3.7 | $1,170 |
+| | F8 in place of it | $66,092 | 68.6% | 1 | 6.7 | $1,305 |
+| Lucid 50K, add-on | as built | $58,958 | 66.8% | 2 | 6.1 | $1,160 |
+| | without the overnight trade | $56,295 | 70.2% | 0 | 4.0 | $1,090 |
+| | F8 in place of it | $69,231 | 75.3% | 1 | 4.6 | $1,233 |
+| Topstep 50K | as built | $71,651 | 72.0% | 1 | 6.4 | $1,299 |
+| | without the overnight trade | $70,630 | 68.5% | 0 | 4.0 | $1,213 |
+| | F8 in place of it | $105,242 | 77.0% | 1 | 4.6 | $1,723 |
+
+Against the book as built, F8 in place of the overnight trade paid in more months and had fewer or as many 4-month
+dry spells, with a larger daily swing. Against the book without the overnight trade, which had no 4-month dry spell
+at all, F8 added money and brought one dry spell back.
 
 ## Data (history: the research's earlier series)
 

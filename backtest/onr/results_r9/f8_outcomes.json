@@ -1,0 +1,101 @@
+{
+ "book | lucid40": {
+  "starts": 12,
+  "net_per_year": 46408,
+  "worst_full_year": 10854,
+  "months_with_payout_pct": 60.3,
+  "longest_gap_months": 6.4,
+  "longest_gap_months_max": 6.4,
+  "dry_spells_4m": 2.0,
+  "payouts": 207.0,
+  "pool_daily_sd_usd": 968.4
+ },
+ "book | lucid_addon": {
+  "starts": 12,
+  "net_per_year": 58958,
+  "worst_full_year": 37109,
+  "months_with_payout_pct": 66.8,
+  "longest_gap_months": 6.1,
+  "longest_gap_months_max": 6.1,
+  "dry_spells_4m": 2.0,
+  "payouts": 251.8,
+  "pool_daily_sd_usd": 1159.9
+ },
+ "book | topstep": {
+  "starts": 12,
+  "net_per_year": 71651,
+  "worst_full_year": 39333,
+  "months_with_payout_pct": 72.0,
+  "longest_gap_months": 6.4,
+  "longest_gap_months_max": 6.4,
+  "dry_spells_4m": 1.0,
+  "payouts": 273.4,
+  "pool_daily_sd_usd": 1299.4
+ },
+ "skip | lucid40": {
+  "starts": 12,
+  "net_per_year": 54137,
+  "worst_full_year": 21529,
+  "months_with_payout_pct": 63.6,
+  "longest_gap_months": 3.6,
+  "longest_gap_months_max": 3.7,
+  "dry_spells_4m": 0.0,
+  "payouts": 229.0,
+  "pool_daily_sd_usd": 1169.6
+ },
+ "skip | lucid_addon": {
+  "starts": 12,
+  "net_per_year": 56295,
+  "worst_full_year": 34073,
+  "months_with_payout_pct": 70.2,
+  "longest_gap_months": 4.0,
+  "longest_gap_months_max": 4.0,
+  "dry_spells_4m": 0.0,
+  "payouts": 248.9,
+  "pool_daily_sd_usd": 1089.7
+ },
+ "skip | topstep": {
+  "starts": 12,
+  "net_per_year": 70630,
+  "worst_full_year": 41542,
+  "months_with_payout_pct": 68.5,
+  "longest_gap_months": 4.0,
+  "longest_gap_months_max": 4.0,
+  "dry_spells_4m": 0.0,
+  "payouts": 267.9,
+  "pool_daily_sd_usd": 1213.1
+ },
+ "on->F8 | lucid40": {
+  "starts": 12,
+  "net_per_year": 66092,
+  "worst_full_year": 39345,
+  "months_with_payout_pct": 68.6,
+  "longest_gap_months": 6.7,
+  "longest_gap_months_max": 6.7,
+  "dry_spells_4m": 1.0,
+  "payouts": 227.0,
+  "pool_daily_sd_usd": 1305.1
+ },
+ "on->F8 | lucid_addon": {
+  "starts": 12,
+  "net_per_year": 69231,
+  "worst_full_year": 44368,
+  "months_with_payout_pct": 75.3,
+  "longest_gap_months": 4.6,
+  "longest_gap_months_max": 4.6,
+  "dry_spells_4m": 1.0,
+  "payouts": 245.0,
+  "pool_daily_sd_usd": 1232.8
+ },
+ "on->F8 | topstep": {
+  "starts": 12,
+  "net_per_year": 105242,
+  "worst_full_year": 34346,
+  "months_with_payout_pct": 77.0,
+  "longest_gap_months": 4.6,
+  "longest_gap_months_max": 4.6,
+  "dry_spells_4m": 1.0,
+  "payouts": 309.0,
+  "pool_daily_sd_usd": 1722.9
+ }
+}
