@@ -1,0 +1,22 @@
+{
+ "window": "2021-03-01 to 2023-12-31",
+ "sessions": 735,
+ "usd_total": 22344.56,
+ "usd_per_session": 30.4008,
+ "pyramid_usd": 12745.96,
+ "ib_usd": 9598.6,
+ "counts": {
+  "drive_days": 532,
+  "adds": 438,
+  "ib_trades": 434,
+  "ib_stop_in_fill_bar": 6,
+  "ib_both_in_one_bar": 0,
+  "ib_no_fill": 277,
+  "half_days": 22
+ },
+ "half_days_if_traded": {
+  "legs_usd": -153.52,
+  "usd_per_session": 30.1919
+ },
+ "checks": "every pyramid equals engine.pyramid (fix_gap) and every IB engine.ib_breakout to the cent; every day equals r9_honest.unit_day without the overnight trade and with no budget; the mean equals unit_mar2021.json"
+}

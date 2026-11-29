@@ -282,7 +282,7 @@ python3 -I r9_honest.py theirs $FD results_r9
 python3 -I r9_honest.py limits $FD results_r9
 python3 -I r9_honest.py design $FD results_r9
 python3 -I r9_honest.py acctlog $FD results_r9 2024-01-02
-python3 -I r9_compare.py export $FD results_r9 2026-10 && python3 -I r9_compare.py readings $FD results_r9 && python3 -I r9_compare.py cutoff $FD results_r9 && python3 -I r9_compare.py dll $FD results_r9 && python3 -I r9_compare.py nights $FD results_r9
+python3 -I r9_compare.py export $FD results_r9 2026-10 && python3 -I r9_compare.py readings $FD results_r9 && python3 -I r9_compare.py cutoff $FD results_r9 && python3 -I r9_compare.py dll $FD results_r9 && python3 -I r9_compare.py nights $FD results_r9 && python3 -I r9_compare.py driveib $FD results_r9 && python3 -I r9_compare.py f8 $FD results_r9
 # NQ futures, Jan 2017 - Jun 2019 (the S&P input there is the CFD: the futures file starts in Nov 2019)
 python3 -I prep_nq1m.py NASDAQ100_futures_1m_2016-12-21_2019-06-28.parquet ../../data_nq1619/NQFUT.npz
 cp ../../data_nq1619/NQFUT.npz ../../data_nq1619/NQFUT_V.npz && cp ../../data_mnq/SPXUSD.npz* ../../data_nq1619/
@@ -1264,6 +1264,73 @@ fixed-dollar limits.
 python3 -I r9_honest.py design FUT_DATA_DIR results_r9            # its account designs, both sizings, flat budgets
 python3 -I r9_honest.py acctlog FUT_DATA_DIR results_r9 2024-01-02 # one funded Lucid 25K account, day by day
 ```
+
+## Exports for the other engine (Nov 29 2026): F8's exact rule, its trades, and the drive + IB per session
+
+`r9_compare.py f8` and `r9_compare.py driveib` (results in `results_r9/`). Every row is checked against the engine:
+each F8 trade's P&L equals `r7_accounts.precompute`'s leg (the one the account pools trade), and the screen's totals
+are reproduced to the cent (design 593 trades, $13,828.45; out of sample 775 trades, $27,260.72); each drive + IB
+leg equals `engine.pyramid` / `engine.ib_breakout`, each day equals `r9_honest.unit_day`, and the mean is the
+published $30.40.
+
+**F8, as the account pools trade it** (round 7's selected setting `F8|stretch|k0.2|until13:00|stop_0.25adr`):
+
+- **Stretch X:** for each session, min(RTH high - RTH open, RTH open - RTH low) on the 09:30-16:00 ET 5-minute
+  bars; X is its mean over the 10 most recent earlier sessions that have all 78 RTH bars (half days and sessions
+  missing a bar are passed over). Prices as recorded.
+- **Reference:** the open of the 09:30-09:35 bar.
+- **Orders:** a buy stop at open + 0.2 X rounded up to the 0.25 tick and a sell stop at open - 0.2 X rounded down,
+  OCO, live on the 5-minute bars from 09:35 through 12:55 (09:35:00-13:00:00). The first touch fills at the level,
+  or at the bar's open if it opened beyond it; the other order is cancelled; one trade a day at most; a bar that
+  touches both levels before either filled means no trade that day.
+- **Stop:** 0.25 ADR from the fill price, not rounded to the tick, live from the fill bar itself (reached inside
+  the fill bar: out at the stop there); a later bar that opens beyond it fills at its open. ADR is the mean RTH range
+  of the last 14 sessions with all 13 half-hour RTH buckets.
+- **Target:** none. **Exit:** the 15:55 bar's close (16:00). The screen used the 16:00 bar's open.
+- **Costs:** $1.00 per contract round turn, no slippage in the pools; the screen, and the pools' 1-tick run, add 1
+  tick on each fill. Half days are not traded in the pools (the screen traded them).
+- **Size:** round(350 x m / ADR) MNQ, at least 1, at most the account's cap: the same contracts as the book's
+  other legs that day. m = 2 at 50K (cap 20 at Lucid 50K, 6 at Topstep 50K), m = 1 at Lucid 25K (cap 10; F8 ran at
+  25K only in the NQ 2017-19 pools).
+- **Day budget:** $600 x m ($1,200 at 50K, $600 at 25K), never more than the cushion above the loss limit less
+  $10 x m. Legs are taken in the order of their entries (the pyramid at 09:35, F8 and the IB at their fill bars),
+  each only if its planned risk still fits - F8's is 0.25 ADR x $2 x n, held for the rest of the day, win or lose - and
+  no taken position is open on the other side at its entry.
+- **Evaluations:** F8 is not traded in them. In "F8 in place of the overnight trade" the funded accounts trade
+  F8, the pyramid and the IB, and the evaluations trade as built. (Round 7 reported F8 as an eval trigger separately.)
+
+**Where F8 was picked:** on the user's MNQ file alone (no S&P input). Design period: from the first session it could
+trade (Dec 24 2019) to Dec 30 2022, 593 trades. Of 60 F8 settings (X the prior RTH range, ADR or the stretch; k 0.2
+to 0.6; live until 13:00 or 15:30; stop at the open or 0.25 ADR), the one with the highest t of daily net P&L in
+ADR units (days without a trade as 0; 1 tick a fill) was chosen: t 3.19, $13,828 at 1 MNQ. Out of sample, looked at
+once: Jan 3 2023 - Nov 20 2026, 775 trades, t 3.45 in ADR units, $27,261 at 1 MNQ with 1 tick a fill ($27.10 a
+session over 1,006 sessions, daily Sharpe in dollars 0.099), up in all four years; without slippage and out at the
+15:55 close, $28,058 ($27.89 a session). Two limits on that label: replacing the overnight trade with F8 was allowed
+because F8 beat it in that same out-of-sample window (PREREG_R7.md, addendum 2), and the account tests ran over the
+last 5 years and since Dec 2019, which include the design period. So F8's setting is out of sample from Jan 3 2023;
+the swap is out of sample only on data no decision used, your NQ Jan 2017 - Jun 2019 (above).
+
+`f8_trades.csv`: every F8 trade on the file (1,368, Dec 24 2019 - Nov 20 2026): side, the 09:30 open, X, both
+stop levels, fill bar, entry, stop, exit time, price and reason, P&L at 1 MNQ as the pools trade it, its risk, ADR,
+half day, and the screen's P&L.
+
+**Drive + IB per session** (`drive_ib_2021-03_2023-12.csv`): Mar 1 2021 - Dec 31 2023, the blind rebuild as round 9
+ran it, 1 MNQ a leg, $1.00 a round turn, no slippage, no overnight trade, no budget; one row per session (735, days
+without a trade included): date, pyramid $, add filled, IB side, IB entry bar, IB $, the day, then the drive, the
+first 5 minutes in ADR, ADR, every price and time, and a note.
+
+- Drive: the 09:30 bar's move (09:35 close - 09:30 open) of at least 0.05 ADR. The pyramid enters at the 09:35
+  close, stop 0.50 ADR, one add at +0.10 ADR (at the level, or the bar's open on a gap), the stop to breakeven after
+  the add, a trail 0.50 ADR behind the best price, out at the 15:55 close. In each bar the stop is checked first,
+  then the best price, the add and the trail.
+- IB: the 09:30-10:30 range; stop orders 1 tick beyond it, live on the 10:30-12:55 bars; on drive days the drive's
+  side only, otherwise both (first touch); stop 0.25 ADR, target 0.50 ADR filled only on a 1-tick trade-through, a
+  stop reached inside the fill bar counts (6 trades), out at 16:00.
+- $22,344.56 over 735 sessions, $30.40 a session: the pyramid $12,745.96 on 532 drive days (438 adds), the IB
+  $9,598.60 on 434 trades (277 days without a fill, none with both sides in one bar). Half days (22) are not
+  traded; trading them would make it $30.19.
+- Where engines usually part: stops, targets, adds and trails are not rounded to the tick; the IB target needs a
+  trade-through; a stop inside the fill bar counts; gap fills at the open; the ADR (14 full sessions, RTH only).
 
 ## Data (history: the research's earlier series)
 

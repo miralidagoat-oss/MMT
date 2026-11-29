@@ -1,0 +1,58 @@
+{
+ "config": "F8|stretch|k0.2|until13:00|stop_0.25adr",
+ "trades": 1368,
+ "half_day_trades": 52,
+ "stops": 787,
+ "by_year": {
+  "2019": {
+   "trades": 5,
+   "pool_usd": 207.4,
+   "screen_usd": 202.4
+  },
+  "2020": {
+   "trades": 198,
+   "pool_usd": 1427.63,
+   "screen_usd": 1228.13
+  },
+  "2021": {
+   "trades": 197,
+   "pool_usd": 5667.08,
+   "screen_usd": 5464.08
+  },
+  "2022": {
+   "trades": 193,
+   "pool_usd": 7115.35,
+   "screen_usd": 6933.85
+  },
+  "2023": {
+   "trades": 196,
+   "pool_usd": 3340.71,
+   "screen_usd": 3140.21
+  },
+  "2024": {
+   "trades": 200,
+   "pool_usd": 5546.62,
+   "screen_usd": 5351.12
+  },
+  "2025": {
+   "trades": 208,
+   "pool_usd": 7887.22,
+   "screen_usd": 7677.72
+  },
+  "2026": {
+   "trades": 171,
+   "pool_usd": 11283.19,
+   "screen_usd": 11091.69
+  }
+ },
+ "design": {
+  "trades": 593,
+  "t": 3.19,
+  "screen_usd": 13828.45
+ },
+ "out_of_sample": {
+  "trades": 775,
+  "t": 3.45,
+  "screen_usd": 27260.72
+ }
+}

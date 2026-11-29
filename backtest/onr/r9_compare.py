@@ -7,6 +7,8 @@ usage: python3 -I r9_compare.py export FUT_DATA_DIR OUT_DIR [YYYY-MM]    # every
        python3 -I r9_compare.py cutoff FUT_DATA_DIR OUT_DIR             # the overnight cutoff, fixed vs expanding
        python3 -I r9_compare.py dll FUT_DATA_DIR OUT_DIR                # Lucid's $600 soft daily limit at 25K
        python3 -I r9_compare.py nights FUT_DATA_DIR OUT_DIR             # the blind overnight nights of 2024-26
+       python3 -I r9_compare.py driveib FUT_DATA_DIR OUT_DIR            # drive + IB per session, Mar 2021 - Dec 2023
+       python3 -I r9_compare.py f8 FUT_DATA_DIR OUT_DIR                 # round 7's F8, every trade on the MNQ file
 
 export: one row per trade of each version ("blind60" = ONR-B with ONR's 60-minute IB, as round 9 ran it; "asbuilt" =
 the book; "their_reading" = ONR-B with the other assistant's reading of its settings, see VER), 1 MNQ a leg (each
@@ -19,12 +21,14 @@ version, then each leg in entry order if its risk still fits) would have taken t
 """
 import csv
 import json
+import math
 import os
 import sys
 
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import r7_accounts as X  # noqa: E402
 import r9_honest as H  # noqa: E402
 import research7 as R7  # noqa: E402
 from account import COMM_RT, funded_size, is_half  # noqa: E402
@@ -543,6 +547,182 @@ def nights(fd, out):
         print(k, v)
 
 
+# ------------------------------------------------------------------------------------------------ Nov 29: two exports
+DRIVE_IB_FIELDS = ["date", "pyramid_usd", "add_filled", "ib_side", "ib_entry_time", "ib_usd", "day_usd", "drive", "first_5min_adr",
+                   "adr", "pyr_entry_price", "add_time", "add_price", "pyr_exit_time", "pyr_exit_price", "pyr_exit_reason",
+                   "ib_low", "ib_high", "ib_entry_price", "ib_exit_time", "ib_exit_price", "ib_exit_reason", "note"]
+
+
+def drive_ib(fd, out, a="2021-03-01", b="2023-12-31"):
+    """Every session of Mar 2021 - Dec 2023 (the other assistant's window) at 1 MNQ a leg: the blind rebuild's drive
+    pyramid and ONR's 60-minute IB as round 9 ran them ("blind60"), no overnight trade, no day budget, $1.00 a round
+    turn, no slippage; one row per session, days without a trade included. Each leg's P&L is the engine's own
+    (engine.pyramid with fix_gap / engine.ib_breakout), each day equals r9_honest.unit_day without the overnight trade
+    and with no budget, and the window's mean equals unit_mar2021.json's "blind | none | without"."""
+    D = H.init(fd)
+    S = D.S
+    O, H_, L, C = D.O, D.H, D.L, D.C
+    p = VER["blind60"]
+    LG = {"asbuilt": H.LEGS["asbuilt"], "B60": H.LEGS["B60"]}
+    rows, days = [], []
+    n = dict(drive_days=0, adds=0, ib_trades=0, ib_stop_in_fill_bar=0, ib_both_in_one_bar=0, ib_no_fill=0, half_days=0)
+    tot = dict(pyramid=0.0, ib=0.0, half_day_legs_not_traded=0.0)
+    for i, d in enumerate(D.days):
+        d = int(d)
+        date = str(np.datetime64(d, "D"))
+        if not (a <= date <= b) or d not in S.S or np.isnan(S.S[d]["adr"]):
+            continue
+        A_ = D.adr[i]
+        assert A_ == S.S[d]["adr"]
+        half = is_half(d)
+        sd = S.od_side(d, p["k"])
+        lg = LG["B60"][d]
+        mv = (C[i, 186] - S.S[d]["rOpen"]) / A_ if "rOpen" in S.S[d] else np.nan
+        r = {k: "" for k in DRIVE_IB_FIELDS}
+        r.update(date=date, drive="BUY" if sd == 1 else "SELL" if sd == -1 else "none",
+                 first_5min_adr=round(float(mv), 4) if np.isfinite(mv) else "", adr=round(A_, 2))
+        x_pyr = x_ib = 0.0
+        if half:
+            n["half_days"] += 1
+            r["note"] = "half day: no pyramid or IB (the indicator's rule)"
+            tot["half_day_legs_not_traded"] += sum(lg[k][4] for k in ("pyr", "ib") if lg[k] is not None)
+        if sd != 0 and not half:
+            x_pyr = pyramid(S, d, sd, 0.0, stop=p["stop"], add=p["add"], trail=p["trail"], n=1, comm=COMM_RT, fix_gap=True)[0]
+            ja, pa, jx, px, why, pnl2 = _pyr(O, H_, L, C, i, sd, A_, p["stop"], p["add"], p["trail"])
+            assert abs(x_pyr - pnl2) < 1e-6 and abs(x_pyr - lg["pyr"][4]) < 1e-6, (date, x_pyr, pnl2, lg["pyr"])
+            n["drive_days"] += 1
+            n["adds"] += ja is not None
+            r.update(add_filled="yes" if ja is not None else "no", pyr_entry_price=C[i, 186],
+                     add_time="" if ja is None else clock(d, ja)[11:] + " bar", add_price="" if ja is None else f"{pa:.2f}",
+                     pyr_exit_time=clock(d, jx, True)[11:] if why.startswith("time") else clock(d, jx)[11:] + " bar",
+                     pyr_exit_price=round(px, 2), pyr_exit_reason=why)
+        else:
+            r["add_filled"] = ""
+        if "ib" in S.S[d] and not half:
+            ib = S.S[d]["ib"]
+            r.update(ib_low=ib["L"], ib_high=ib["H"])
+            res = ib_breakout(S, d, 0.0, stop=0.25, tgt=0.50, n=1, comm=COMM_RT, only_side=sd)
+            if res is None:
+                n["ib_no_fill"] += 1
+                assert lg["ib"] is None
+                r["note"] = "IB: no fill 10:30-13:00" + ("" if sd == 0 else " (drive's side only)")
+            elif res[1] == "both-skip":
+                n["ib_both_in_one_bar"] += 1
+                assert lg["ib"] is None
+                r["note"] = "IB: both stop orders inside one 5-minute bar, no trade"
+            else:
+                buy, sell = ib["H"] + 0.25, ib["L"] - 0.25
+                s_, j, E = R7._stop_entry(O, H_, L, i, buy if sd >= 0 else np.nan, sell if sd <= 0 else np.nan, 198, 227)
+                assert s_ == res[2]
+                if res[1] == "stop-fillbar":
+                    px, why, jj = E - s_ * 0.25 * A_, 1, j
+                    n["ib_stop_in_fill_bar"] += 1
+                else:
+                    px, why, jj = R7._manage(O, H_, L, C, i, s_, E, E - s_ * 0.25 * A_, E + s_ * 0.50 * A_, j, 264, 1, 1)
+                x_ib = res[0]
+                assert abs((px - E) * s_ * PV - COMM_RT - x_ib) < 1e-6 and abs(x_ib - lg["ib"][4]) < 1e-6, (date, x_ib, lg["ib"])
+                n["ib_trades"] += 1
+                r.update(ib_side="BUY" if s_ == 1 else "SELL", ib_entry_time=clock(d, j)[11:] + " bar", ib_entry_price=round(E, 2),
+                         ib_exit_time=clock(d, jj)[11:] + " bar" if why in (1, 2) else clock(d, jj, True)[11:],
+                         ib_exit_price=round(px, 2),
+                         ib_exit_reason=("stop in the fill bar" if res[1] == "stop-fillbar" else "stop") if why == 1
+                         else "target" if why == 2 else "time 16:00")
+        day = H.unit_day(S, LG, d, "B60", None, "risk", 1e9)[0]
+        assert abs(day - (x_pyr + x_ib)) < 1e-6, (date, day, x_pyr, x_ib)
+        tot["pyramid"] += x_pyr
+        tot["ib"] += x_ib
+        days.append(day)
+        r.update(pyramid_usd=round(x_pyr, 2), ib_usd=round(x_ib, 2), day_usd=round(day, 2))
+        rows.append(r)
+    ref = json.load(open(os.path.join(out, "unit_mar2021.json")))["blind | none | without | Mar 2021 - Dec 2023"]
+    mean = float(np.mean(days))
+    assert len(days) == ref["sessions"] and round(mean, 2) == ref["usd_per_day"], (len(days), mean, ref)
+    tag = f"{a[:7]}_{b[:7]}"
+    with open(os.path.join(out, f"drive_ib_{tag}.csv"), "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=DRIVE_IB_FIELDS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    summ = dict(window=f"{a} to {b}", sessions=len(days), usd_total=round(float(np.sum(days)), 2), usd_per_session=round(mean, 4),
+                pyramid_usd=round(tot["pyramid"], 2), ib_usd=round(tot["ib"], 2), counts=n,
+                half_days_if_traded=dict(legs_usd=round(tot["half_day_legs_not_traded"], 2),
+                                         usd_per_session=round((float(np.sum(days)) + tot["half_day_legs_not_traded"]) / len(days), 4)),
+                checks="every pyramid equals engine.pyramid (fix_gap) and every IB engine.ib_breakout to the cent; every day equals "
+                       "r9_honest.unit_day without the overnight trade and with no budget; the mean equals unit_mar2021.json")
+    json.dump(summ, open(os.path.join(out, f"drive_ib_{tag}_summary.json"), "w"), indent=1)
+    print(json.dumps(summ, indent=1))
+
+
+F8_ID = "F8|stretch|k0.2|until13:00|stop_0.25adr"
+F8_FIELDS = ["date", "period", "side", "open_0930", "stretch", "buy_stop", "sell_stop", "fill_bar", "entry_price", "stop_price",
+             "exit_time", "exit_price", "exit_reason", "pnl_usd", "risk_usd", "adr", "half_day", "screen_pnl_usd"]
+
+
+def f8(fd, out):
+    """Round 7's F8 (the selected configuration, F8_ID) trade by trade on the user's MNQ file. pnl_usd: as the account
+    pools trade it (r7_accounts.precompute) at 1 MNQ, no slippage, $1.00 a round turn, out at the 15:55 bar's close;
+    screen_pnl_usd: the screen's convention (research7.k_f8: 1 tick on each fill, out at the 16:00 bar's open). The
+    pools skip half days; the screen does not. The screen's design and out-of-sample totals are checked against
+    results_r7/all_configs.json."""
+    D = H.init(fd)
+    P = R7.Inputs(D)
+    S = D.S
+    O, H_, L, C = D.O, D.H, D.L, D.C
+    legs = X.G["legs"]
+    cfg = [c for c in R7.configs() if c["id"] == F8_ID]
+    assert len(cfg) == 1
+    rr = R7.run(P, cfg[0])
+    scr = R7.net_pts(rr, R7.SLIP1) * PV
+    st = P.f8x["stretch"]
+    rows = []
+    for i, d in enumerate(D.days):
+        d = int(d)
+        lg = legs.get(d)
+        pool = lg["F8"] if lg is not None else []
+        if not pool and rr["rt"][i] == 0:
+            continue
+        A_, op, X_ = D.adr[i], O[i, 186], st[i]
+        buy = math.ceil((op + 0.2 * X_) / 0.25) * 0.25
+        sell = math.floor((op - 0.2 * X_) / 0.25) * 0.25
+        s_, j, px = R7._stop_entry(O, H_, L, i, buy, sell, 187, 227)
+        assert s_ != 0 and rr["rt"][i] == 1 and len(pool) == 1 and rr["side"][i] == s_ and rr["es"][i] == j and rr["ep"][i] == px, (d, s_, pool)
+        key, nm, s2, rk, pnl, xk = pool[0]
+        assert s2 == s_ and key == j + 0.5 and abs(rk - 0.25 * A_ * PV) < 1e-9
+        ex, why, jj = R7._manage(O, H_, L, C, i, s_, px, px - s_ * 0.25 * A_, np.nan, j, 264, 1, 1)
+        assert abs((ex - px) * s_ * PV - COMM_RT - pnl) < 1e-6, (d, ex, px, pnl)
+        date = str(np.datetime64(d, "D"))
+        per = "design" if date <= R7.DESIGN_END else "out of sample" if R7.OOS_START <= date <= R7.OOS_END else "neither"
+        rows.append(dict(date=date, period=per,
+                         side="BUY" if s_ == 1 else "SELL", open_0930=op, stretch=round(float(X_), 4), buy_stop=buy, sell_stop=sell,
+                         fill_bar=clock(d, j)[11:], entry_price=px, stop_price=round(px - s_ * 0.25 * A_, 4),
+                         exit_time=clock(d, jj)[11:] + " bar" if why == 1 else clock(d, jj, True)[11:],
+                         exit_price=round(float(ex), 4), exit_reason={1: "stop", 0: "time 16:00"}.get(why, "session end (half day)"),
+                         pnl_usd=round(pnl, 2), risk_usd=round(0.25 * A_ * PV, 2), adr=round(A_, 2), half_day="yes" if is_half(d) else "",
+                         screen_pnl_usd=round(float(scr[i]), 2)))
+    ref = {r["id"]: r for r in json.load(open(os.path.join(os.path.dirname(out.rstrip("/")) or ".", "results_r7", "all_configs.json")))}[F8_ID]
+    for per, lab in (("design", "design"), ("oos", "out of sample")):
+        got = sum(r["screen_pnl_usd"] for r in rows if r["period"] == lab)
+        assert abs(got - ref[per]["usd_1mnq"]) < 0.05 * ref[per]["trades"] + 0.01, (per, got, ref[per]["usd_1mnq"])
+        assert sum(1 for r in rows if r["period"] == lab) == ref[per]["trades"], (per, ref[per]["trades"])
+    with open(os.path.join(out, "f8_trades.csv"), "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=F8_FIELDS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    by = {}
+    for r in rows:
+        y = r["date"][:4]
+        b = by.setdefault(y, dict(trades=0, pool_usd=0.0, screen_usd=0.0))
+        b["trades"] += 1
+        b["pool_usd"] += r["pnl_usd"]
+        b["screen_usd"] += r["screen_pnl_usd"]
+    summ = dict(config=F8_ID, trades=len(rows), half_day_trades=sum(1 for r in rows if r["half_day"]),
+                stops=sum(1 for r in rows if r["exit_reason"] == "stop"),
+                by_year={y: {k: round(v, 2) if isinstance(v, float) else v for k, v in b.items()} for y, b in sorted(by.items())},
+                design=dict(trades=ref["design"]["trades"], t=round(ref["design"]["t"], 2), screen_usd=round(ref["design"]["usd_1mnq"], 2)),
+                out_of_sample=dict(trades=ref["oos"]["trades"], t=round(ref["oos"]["t"], 2), screen_usd=round(ref["oos"]["usd_1mnq"], 2)))
+    json.dump(summ, open(os.path.join(out, "f8_trades_summary.json"), "w"), indent=1)
+    print(json.dumps(summ, indent=1))
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "export":
         export(sys.argv[2], sys.argv[3], *(sys.argv[4:5] or ["2026-10"]))
@@ -552,5 +732,9 @@ if __name__ == "__main__":
         dll(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "nights":
         nights(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "driveib":
+        drive_ib(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "f8":
+        f8(sys.argv[2], sys.argv[3])
     else:
         readings(sys.argv[2], sys.argv[3])
