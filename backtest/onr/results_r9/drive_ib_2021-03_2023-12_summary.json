@@ -12,7 +12,8 @@
   "ib_stop_in_fill_bar": 6,
   "ib_both_in_one_bar": 0,
   "ib_no_fill": 277,
-  "half_days": 22
+  "half_days": 22,
+  "add_bar_back_to_entry": 348
  },
  "ib_by_exit": {
   "stop": {

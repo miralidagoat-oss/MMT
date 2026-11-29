@@ -1404,6 +1404,21 @@ order. Both engines report the same rules, so we put the other $878 down to the 
 (MNQ's front contract as traded, 5-minute bars), the other's NQ in 1-minute bars. A join on the date will show it day
 by day (`drive_ib_2021-03_2023-12_fillbar_stops.csv` has the 6 fill bars).
 
+**Day by day with the other engine** (Nov 29 2026; it sent its rows as text for the 11 months whose counts differ and
+for 2023-06; they are not in this repo). Of 261 sessions, 244 traded alike, and 229 of those are within $20 on both
+legs (the other engine minus ours: -$38.59 on the pyramid, +$2.83 on the IB). The 17 that traded differently: 5
+drives within 1 point of the 0.05 ADR line; 4 adds where our 5-minute high or low got 0 to 3 ticks past the add level;
+3 IB fills a tick or a few minutes apart with the same outcome; 3 IB days where the two series' IB extremes or the
+prints that filled us differ by 2.75 to 6.50 points (2021-04-26, 2021-04-28, 2022-09-29); and 2 open: 2021-04-27,
+where our 09:30 move is 5.16 points short of the line, and 2022-06-21, which the other engine did not trade (our half
+day is 2022-06-20, Juneteenth observed). Of the 15 days that traded alike but ended more than $20 apart, 14 are the
+pyramid's add bar: the breakeven stop the add sets works from the next bar, and in 348 of our 438 adds
+(79.5%) the add bar also traded back to the entry, which a 5-minute bar cannot order (the engine counts
+the trip as before the add); the 15th is an IB target our lowest low missed by 1.26 points. The other engine's own
+5-minute run of the same NQ data reads the pyramid $595.55 (4.7%) above its 1-minute run and the IB $520.54
+(4.8%) below it: our 5-minute engine likely flatters the pyramid and understates the IB by about as much, and
+drive + IB nets to $+75.01. The counts are in `drive_ib_2021-03_2023-12_summary.json`.
+
 ## Data (history: the research's earlier series)
 
 *Everything from here to the end describes the research on its earlier series (the Nasdaq-100 CFD from 2011, the user's earlier NQ export, Yahoo's MNQ bars). Since Nov 23 2026 no published figure comes from them: see* Your MNQ file and real S&P 500 futures *above.*

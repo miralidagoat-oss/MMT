@@ -594,6 +594,10 @@ def drive_ib(fd, out, a="2021-03-01", b="2023-12-31"):
             assert abs(x_pyr - pnl2) < 1e-6 and abs(x_pyr - lg["pyr"][4]) < 1e-6, (date, x_pyr, pnl2, lg["pyr"])
             n["drive_days"] += 1
             n["adds"] += ja is not None
+            # the add bar also traded at or through the entry, where the breakeven stop the add sets would sit: a
+            # 5-minute bar cannot say whether that came before or after the add (the engine assumes before)
+            if ja is not None and ((sd == 1 and L[i, ja] <= C[i, 186]) or (sd == -1 and H_[i, ja] >= C[i, 186])):
+                n["add_bar_back_to_entry"] = n.get("add_bar_back_to_entry", 0) + 1
             r.update(add_filled="yes" if ja is not None else "no", pyr_entry_price=C[i, 186],
                      add_time="" if ja is None else clock(d, ja)[11:] + " bar", add_price="" if ja is None else f"{pa:.2f}",
                      pyr_exit_time=clock(d, jx, True)[11:] if why.startswith("time") else clock(d, jx)[11:] + " bar",
