@@ -1417,7 +1417,7 @@ pyramid's add bar: the breakeven stop the add sets works from the next bar, and 
 the trip as before the add); the 15th is an IB target our lowest low missed by 1.26 points. The other engine's own
 5-minute run of the same NQ data reads the pyramid $595.55 (4.7%) above its 1-minute run and the IB $520.54
 (4.8%) below it: our 5-minute engine likely flatters the pyramid and understates the IB by about as much, and
-drive + IB nets to $+75.01. The counts are in `drive_ib_2021-03_2023-12_summary.json`.
+drive + IB nets to +$75.01. The counts are in `drive_ib_2021-03_2023-12_summary.json`.
 
 ## Data (history: the research's earlier series)
 
