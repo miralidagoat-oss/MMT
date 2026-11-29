@@ -15,12 +15,15 @@ is the indicator's (v2.7.2) and round 7's ORB leg as published.
 - legs: each funded leg at 1 MNQ, no account rules, by year (2017, 2018, Jan - Jun 2019) and over the window: trades,
   dollars a trade, t on trades in R (the trade's dollars over its planned risk), years up, dollars a session; the
   overnight trade as built (score +/-0.7187, stop 0.5 ADR), the 09:35 pyramid, the IB (the drive's side on drive
-  days), and the 5-minute ORB leg (round 7's F1).
+  days), the 5-minute ORB leg (round 7's F1) and round 7's volatility breakout (F8, Crabel's stretch: stop orders at the
+  open +/- 0.2 x stretch until 13:00, stop 0.25 ADR).
 - pools: 5 funded + 5 evaluations, 12 start dates every 5 sessions from Jan 3 2017, run to Jun 28 2019 (2.5 years):
   net to you a year, the worst full year (2017 or 2018), the deepest drop, months with a payout; Topstep 50K (Standard
   payouts, No Activation Fee path), Lucid 50K with the add-on, Lucid 50K with the 40% rule, Lucid 25K with the 40%
-  rule; each with and without the funded overnight trade; Topstep 50K also with the ORB leg. Evaluations trade as
-  built. Every fee at the user's prices.
+  rule; each with and without the funded overnight trade; Topstep 50K also with the ORB leg; and every account with F8
+  in place of the overnight trade (round 7's "on->F8", which passed rule 5Y in all three account types on the S&P 500
+  futures input and failed with the Lucid add-on on the CFD input: reported here on years no decision used, not
+  decided on). Evaluations trade as built. Every fee at the user's prices.
 - vs_cfd (--vs-cfd; CFD_DATA_DIR holds NSXUSD.npz, HistData's Nasdaq-100 CFD in 1-minute bars, and SPXUSD.npz): the
   overnight trade (its funded form at 1 MNQ, check_proposals.overnight_trades) and the 5-minute ORB
   (check_proposals.orb_trades) on NQ futures and on the CFD made into 5-minute bars as check_orb_cfd5.py makes them, both
@@ -47,7 +50,7 @@ PER = [("2017 - Jun 2019", "2017-01-01", "2019-12-31")]
 FY = {"2017 - Jun 2019": ["2017", "2018"]}
 BOOK, SKIP = ("on", "pyr", "ib"), ("pyr", "ib")
 ACCTS = ("topstep", "lucid_addon", "lucid40", "lucid25_40")
-VARS = {"keep": BOOK, "skip": SKIP, "keep+ORB": BOOK + ("F1",), "skip+ORB": SKIP + ("F1",)}
+VARS = {"keep": BOOK, "skip": SKIP, "keep+ORB": BOOK + ("F1",), "skip+ORB": SKIP + ("F1",), "F8 for overnight": ("F8",) + SKIP}
 
 
 def kwargs(acct, legs):
@@ -99,10 +102,12 @@ def legs(D):
             x = L[d][nm]
             if x is not None:
                 rows.setdefault(nm, []).append((y, x[4], x[4] / x[3]))
-        for x in L[d]["F1"]:
-            rows.setdefault("F1", []).append((y, x[4], x[4] / x[3]))
+        for k in ("F1", "F8"):
+            for x in L[d][k]:
+                rows.setdefault(k, []).append((y, x[4], x[4] / x[3]))
     out = {}
-    names = {"overnight": "overnight trade (as built)", "pyr": "09:35 pyramid", "ib": "IB breakout", "F1": "5-minute ORB (round 7's F1)"}
+    names = {"overnight": "overnight trade (as built)", "pyr": "09:35 pyramid", "ib": "IB breakout", "F1": "5-minute ORB (round 7's F1)",
+             "F8": "volatility breakout (round 7's F8)"}
     for k, lab in names.items():
         v = rows.get(k, [])
         for w, ys in (("2017", ("2017",)), ("2018", ("2018",)), ("Jan - Jun 2019", ("2019",)), ("2017 - Jun 2019", ("2017", "2018", "2019"))):

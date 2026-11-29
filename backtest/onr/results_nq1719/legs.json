@@ -142,5 +142,41 @@
   "r_per_trade": 0.292,
   "t": 1.88,
   "years_up": "3 of 3"
+ },
+ "volatility breakout (round 7's F8) | 2017": {
+  "trades": 186,
+  "usd": 476.15,
+  "usd_per_trade": 2.56,
+  "usd_per_session": 1.9,
+  "r_per_trade": 0.118,
+  "t": 0.88,
+  "years_up": "1 of 1"
+ },
+ "volatility breakout (round 7's F8) | 2018": {
+  "trades": 191,
+  "usd": 4119.85,
+  "usd_per_trade": 21.57,
+  "usd_per_session": 15.97,
+  "r_per_trade": 0.499,
+  "t": 2.9,
+  "years_up": "1 of 1"
+ },
+ "volatility breakout (round 7's F8) | Jan - Jun 2019": {
+  "trades": 98,
+  "usd": 266.43,
+  "usd_per_trade": 2.72,
+  "usd_per_session": 2.1,
+  "r_per_trade": 0.078,
+  "t": 0.44,
+  "years_up": "1 of 1"
+ },
+ "volatility breakout (round 7's F8) | 2017 - Jun 2019": {
+  "trades": 475,
+  "usd": 4862.43,
+  "usd_per_trade": 10.24,
+  "usd_per_session": 7.66,
+  "r_per_trade": 0.263,
+  "t": 2.78,
+  "years_up": "3 of 3"
  }
 }

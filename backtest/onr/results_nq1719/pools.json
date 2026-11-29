@@ -40,6 +40,16 @@
   "evals_per_year": 73.7
  },
  {
+  "account": "topstep",
+  "version": "F8 for overnight",
+  "starts": 12,
+  "net_per_year": 60855,
+  "worst_full_year": 29788,
+  "deepest_drop": -6650,
+  "months_with_payout_pct": 68.6,
+  "evals_per_year": 52.5
+ },
+ {
   "account": "lucid_addon",
   "version": "keep",
   "starts": 12,
@@ -58,6 +68,16 @@
   "deepest_drop": -7029,
   "months_with_payout_pct": 61.8,
   "evals_per_year": 110.0
+ },
+ {
+  "account": "lucid_addon",
+  "version": "F8 for overnight",
+  "starts": 12,
+  "net_per_year": 46099,
+  "worst_full_year": 43632,
+  "deepest_drop": -9681,
+  "months_with_payout_pct": 51.5,
+  "evals_per_year": 111.3
  },
  {
   "account": "lucid40",
@@ -80,6 +100,16 @@
   "evals_per_year": 98.2
  },
  {
+  "account": "lucid40",
+  "version": "F8 for overnight",
+  "starts": 12,
+  "net_per_year": 52933,
+  "worst_full_year": 45254,
+  "deepest_drop": -8169,
+  "months_with_payout_pct": 51.5,
+  "evals_per_year": 104.4
+ },
+ {
   "account": "lucid25_40",
   "version": "keep",
   "starts": 12,
@@ -98,5 +128,15 @@
   "deepest_drop": -3156,
   "months_with_payout_pct": 54.9,
   "evals_per_year": 82.0
+ },
+ {
+  "account": "lucid25_40",
+  "version": "F8 for overnight",
+  "starts": 12,
+  "net_per_year": 28222,
+  "worst_full_year": 27308,
+  "deepest_drop": -3123,
+  "months_with_payout_pct": 61.8,
+  "evals_per_year": 91.9
  }
 ]
