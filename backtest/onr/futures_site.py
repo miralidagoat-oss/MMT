@@ -300,8 +300,9 @@ def _spans(days):
 
 
 def mnq_data(out, fd):
-    """fut_data.csv: the user's MNQ file (prep_mnq.py's notes) and the S&P input of the overnight signal (spx_clock.py,
-    then fill_spx.py). Each row's count is of what it names: 5-minute bars, restarts, sessions or 1-minute bars."""
+    """fut_data.csv: the user's MNQ file (prep_mnq.py's notes) and the S&P input of the overnight signal (since Nov 28
+    2026 real S&P 500 futures, prep_es.py; before, the CFD after spx_clock.py and fill_spx.py). Each row's count is of
+    what it names: 5-minute bars, restarts, sessions, rolls, weeks or 1-minute bars."""
     from engine import rth_sessions, sess_cols
     info = json.load(open(os.path.join(fd, "NQFUT.npz.json")))
     spx = json.load(open(os.path.join(fd, "SPXUSD.npz.json")))
@@ -325,9 +326,27 @@ def mnq_data(out, fd):
              ", ".join(f"{d}" + (f" ({n})" if n > 1 else "") for d, n in sorted(per_day.items()))],
             ["short", "  day sessions with fewer than 78 five-minute bars", "", "", len(short),
              f"{len(short) - len(big)} holidays and early closes (42 to 46 bars); {len(big)} days missing a bar or two: {', '.join(big)}"],
-            ["spx", "S&P 500 for the overnight signal: HistData's CFD, then Dukascopy's after the Nov 13 2026 session",
-             iso(a), iso(last), int(((sday >= a) & (sday <= last)).sum()),
-             "1-minute bars; each score reads the 60 full day sessions to its day; the signal's input only, no trade is on the S&P"]]
+            ]
+    if "rolls" in spx:   # real S&P 500 futures (prep_es.py, since Nov 28 2026)
+        js = spx["join"]
+        rj = [r["jump"] for r in spx["rolls"]]
+        rows.append(["spx", f"S&P 500 for the overnight signal: real S&P 500 futures, your file ({spx['source']}); the S&P 500 CFD before "
+                     f"{js['futures_from'][:10]}, for the first scores' 60 sessions", iso(a), iso(last), int(((sday >= a) & (sday <= last)).sum()),
+                     "5-minute bars (the CFD's 1-minute before the futures start); each score reads the 60 full day sessions to its day; "
+                     "the signal's input only, no trade is on the S&P"])
+        pc = spx["premium_change_across_18:00_after_adjustment"]
+        rows.append(["rolls", "  quarterly contract rolls, back-adjusted", "", "", len(rj),
+                     f"each at an 18:00 open, {min(rj):+.2f} to {max(rj):+.2f} points, found from the futures' premium over the S&P 500 "
+                     f"CFD; every bar before a roll moves by its size, so the latest contract keeps its prices; after adjustment the premium "
+                     f"moves at most {pc['max']:.2f} points across any 18:00 open"])
+        ck = spx["clock_correlation_at_0"]
+        rows.append(["clock", "  clock check against your MNQ file, week by week", "", "", spx["clock_weeks_checked"],
+                     f"every week matches MNQ best with no shift (5-minute returns, median correlation {ck['median']:.3f}, lowest "
+                     f"{ck['lowest']:.3f}; at most {ck['highest_at_60_either_way']:.2f} an hour either way)"])
+    else:
+        rows.append(["spx", "S&P 500 for the overnight signal: HistData's CFD, then Dukascopy's after the Nov 13 2026 session",
+                     iso(a), iso(last), int(((sday >= a) & (sday <= last)).sum()),
+                     "1-minute bars; each score reads the 60 full day sessions to its day; the signal's input only, no trade is on the S&P"])
     fills = [f["day"] for f in spx.get("filled_sessions", [])]
     if fills:
         nb = spx["check_neighbours"]["summary"]
@@ -336,7 +355,7 @@ def mnq_data(out, fd):
         rows.append(["fill", "  day sessions HistData's CFD lacks or has an hour off, taken from Dukascopy's S&P 500 CFD", "", "",
                      len(fills), f"{_spans(fills)}; on {nb['sessions']} complete sessions both have, the two sources are "
                      f"identical to the cent on {100 * nb['identical']:.1f}% of shared minutes ({lev})"])
-    for m in spx["moved_weeks"]:
+    for m in spx.get("moved_weeks", []):
         if m.get("sessions") and m.get("sessions_filled", 0) >= m["sessions"]:
             continue  # every session of the week was replaced by the fill: nothing of the moved bars is left
         sh = m["shift_minutes"]

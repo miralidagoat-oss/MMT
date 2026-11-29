@@ -40,7 +40,10 @@ from account import COMM_RT, USER_ADDON, USER_EVAL, funded_size, is_half  # noqa
 from engine import PV, THR, Sessions, funded_on, ib_breakout, load_npz, pyramid, rth_sessions, score_series  # noqa: E402
 
 B = dict(k=0.05, stop=0.50, add=0.10, trail=0.50, on_stop=1.0)
-THR_B = 0.8985                       # the 0.80 quantile of |score| on S&P sessions Feb 2011 - Dec 2023 (checked in main)
+# the 0.80 quantile of |score| on S&P sessions Feb 2011 - Dec 2023 (checked in main): 0.8932 on the S&P input since
+# Nov 28 2026 (the CFD to Nov 27 2019, then real S&P 500 futures, prep_es.py); it was 0.8985 on the CFD alone
+THR_B = 0.8932
+PLACEBO_THR = tuple(round(THR_B + x, 4) for x in (-0.0065, -0.0035, 0.0035, 0.0065))   # the pre-registered spread
 LEGS = {}                            # "asbuilt" (round 7's), "B60" (honest IB), "B90" (ONR-B's IB)
 IB90 = dict(ib=1020, ibend=1200)     # 11:00 and 14:00, minutes after 18:00
 
@@ -278,7 +281,7 @@ class Funded9(A.FundedAccount):
 VERS = {"asbuilt|on": dict(r9src="asbuilt", r9on="book"), "asbuilt|off": dict(r9src="asbuilt", r9on=None),
         "B90|on": dict(r9src="B90", r9on="blind", thr=THR_B), "B90|off": dict(r9src="B90", r9on=None),
         "B60|on": dict(r9src="B60", r9on="blind", thr=THR_B), "B60|off": dict(r9src="B60", r9on=None)}
-for _t in (0.8920, 0.8950, 0.9020, 0.9050):
+for _t in PLACEBO_THR:
     VERS[f"placebo thr {_t}"] = dict(r9src="B60", r9on="blind", thr=_t)
 for _a in (340, 345, 355, 360):
     VERS[f"placebo size {_a}"] = dict(r9src="B60", r9on="blind", thr=THR_B, adr_ref=_a)
@@ -516,7 +519,10 @@ def facts(dd, out):
                     years_up=f"{up} of {len(yrs)}")
     ib = {"both sides every day (v1 as received)": [], "drive's side on drive days, both sides otherwise (v2.1 onward)": [],
           "drive's side on drive days only": []}
-    on = {"as built (score 0.7187, stop 0.5 ADR)": [], "ONR-B (score 0.8985, stop 1.0 ADR, 1 MNQ uncapped)": []}
+    # the blind cutoff on this input (the CFD alone here): its own 0.80 quantile of |score| before 2024 (0.8985)
+    sc = np.array([v for k, v in sorted(S.score_raw.items()) if k < np.datetime64("2024-01-01").astype(int) and not np.isnan(v)])
+    thr_cfd = round(float(np.quantile(np.abs(sc), 0.80)), 4)
+    on = {"as built (score 0.7187, stop 0.5 ADR)": [], f"ONR-B (score {thr_cfd}, stop 1.0 ADR, 1 MNQ uncapped)": []}
     for d in S.days:
         A_ = S.S[d]["adr"]
         if np.isnan(A_):
@@ -528,7 +534,7 @@ def facts(dd, out):
                 res = ib_breakout(S, d, 0.0, n=1, comm=COMM_RT, only_side=side)
                 if res and res[1] != "both-skip":
                     ib[name].append((y, res[0], res[0] / (0.25 * A_ * PV)))
-        for name, thr, st in ((list(on)[0], THR, 0.5), (list(on)[1], THR_B, 1.0)):
+        for name, thr, st in ((list(on)[0], THR, 0.5), (list(on)[1], thr_cfd, 1.0)):
             s = S.on_side(d, thr)
             if s:
                 p = funded_on(S, d, s, 0.0, st, n=1, comm=COMM_RT)[0]

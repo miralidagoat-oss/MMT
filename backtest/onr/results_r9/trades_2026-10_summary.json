@@ -28,7 +28,7 @@
  "asbuilt": {
   "overnight": {
    "trades": 3,
-   "pnl_usd": 675.11
+   "pnl_usd": -76.89
   },
   "pyramid": {
    "trades": 8,
@@ -40,15 +40,15 @@
   },
   "all": {
    "trades": 26,
-   "pnl_usd": 1779.46
+   "pnl_usd": 1027.46
   },
   "taken_50k": {
    "trades": 26,
    "blocked": 0
   },
   "taken_25k": {
-   "trades": 25,
-   "blocked": 1
+   "trades": 24,
+   "blocked": 2
   }
  },
  "their_reading": {

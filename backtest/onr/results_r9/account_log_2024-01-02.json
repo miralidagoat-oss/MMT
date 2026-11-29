@@ -3,13 +3,13 @@
   "payouts": [
    [
     "2024-01-19",
-    695.67
+    521.16
    ]
   ],
-  "gross": 695.67,
-  "to_you_90pct": 626.1,
-  "end": "dead 2024-01-25",
-  "sessions": 18
+  "gross": 521.16,
+  "to_you_90pct": 469.04,
+  "end": "dead 2024-01-24",
+  "sessions": 17
  },
  "skip": {
   "payouts": [

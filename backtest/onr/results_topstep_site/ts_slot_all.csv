@@ -20,210 +20,199 @@ date,phase,account_pnl_usd,payout_usd,eval_bought,your_cash_usd,event
 2020-04-22,Combine 10,3027.0,0.0,0,2459.32,Combine passed
 2020-05-11,XFA 10,1066.38,1066.38,0,3419.06,payout 1 requested
 2020-05-14,XFA 10,247.84,0.0,0,3419.06,XFA abandoned (cushion below $400)
-2020-05-15,Combine 11,-1200.0,0.0,1,3324.06,
-2020-06-09,Combine 11,3025.0,0.0,0,3324.06,Combine passed
-2020-06-24,XFA 11,1603.85,1603.85,0,4767.52,payout 1 requested
-2020-07-06,XFA 11,2659.59,2000.0,0,6567.52,payout 2 requested
-2020-07-23,XFA 11,1677.89,1677.89,0,8077.62,payout 3 requested
-2020-07-31,XFA 11,91.69,0.0,0,8077.62,XFA abandoned (cushion below $400)
-2020-08-03,Combine 12,261.0,0.0,1,7982.62,
-2020-08-27,Combine 12,3024.0,0.0,0,7982.62,Combine passed
-2020-09-02,XFA 12,-1956.62,0.0,0,7982.62,XFA abandoned (cushion below $400)
-2020-09-03,Combine 13,1492.0,0.0,1,7887.62,
-2020-09-09,Combine 14,1495.0,0.0,1,7792.62,Combine 13 ended (less than $50 above its max loss)
-2020-09-14,Combine 14,3028.0,0.0,0,7792.62,Combine passed
-2020-10-14,XFA 14,-887.74,0.0,0,7792.62,XFA abandoned (cushion below $400)
-2020-10-15,Combine 15,1025.5,0.0,1,7697.62,
-2020-10-27,Combine 16,-1200.0,0.0,1,7602.62,Combine 15 ended (less than $50 above its max loss)
-2020-11-05,Combine 17,-705.0,0.0,1,7507.62,Combine 16 ended (less than $50 above its max loss)
-2020-11-09,Combine 18,-1200.0,0.0,1,7412.62,Combine 17 ended (less than $50 above its max loss)
-2020-12-09,Combine 18,-1280.0,0.0,0,7317.62,Combine 18's 30-day fee
-2020-12-10,Combine 19,-1200.0,0.0,1,7222.62,Combine 18 ended (less than $50 above its max loss)
-2020-12-18,Combine 20,-495.0,0.0,1,7127.62,Combine 19 ended (less than $50 above its max loss)
-2020-12-23,Combine 21,675.0,0.0,1,7032.62,Combine 20 ended (less than $50 above its max loss)
-2021-01-07,Combine 21,3022.0,0.0,0,7032.62,Combine passed
-2021-01-28,XFA 21,-1684.7,0.0,0,7032.62,XFA abandoned (cushion below $400)
-2021-01-29,Combine 22,0.0,0.0,1,6937.62,
-2021-02-15,Combine 23,0.0,0.0,1,6842.62,Combine 22 ended (less than $50 above its max loss)
-2021-02-24,Combine 24,0.0,0.0,1,6747.62,Combine 23 ended (less than $50 above its max loss)
-2021-03-08,Combine 24,3027.0,0.0,0,6747.62,Combine passed
-2021-03-23,XFA 24,-1646.45,0.0,0,6747.62,XFA abandoned (cushion below $400)
-2021-03-24,Combine 25,1495.0,0.0,1,6652.62,
-2021-04-23,Combine 25,3024.0,0.0,0,6557.62,Combine 25's 30-day fee; Combine passed
-2021-05-10,XFA 25,1643.58,1643.58,0,8036.84,payout 1 requested
-2021-05-20,XFA 25,2899.85,2000.0,0,9836.84,payout 2 requested
-2021-06-15,XFA 25,2513.5,2000.0,0,11636.84,payout 3 requested
-2021-06-28,XFA 25,4469.02,2000.0,0,13436.84,payout 4 requested
-2021-08-23,XFA 25,2931.91,2000.0,0,15236.84,payout 5 requested
-2021-09-14,XFA 25,3037.44,2000.0,0,17036.84,payout 6 requested
-2021-09-22,XFA 25,4516.5,2000.0,0,18836.84,payout 7 requested
-2021-10-11,XFA 25,5018.17,2000.0,0,20636.84,payout 8 requested
-2021-11-09,XFA 25,324.73,0.0,0,20636.84,XFA abandoned (cushion below $400)
-2021-11-10,Combine 26,-1200.0,0.0,1,20541.84,
-2021-11-22,Combine 27,1492.0,0.0,1,20446.84,Combine 26 ended (less than $50 above its max loss)
-2021-11-25,Combine 28,0.0,0.0,1,20351.84,Combine 27 ended (less than $50 above its max loss)
-2021-12-10,Combine 29,-1200.0,0.0,1,20256.84,Combine 28 ended (less than $50 above its max loss)
-2022-01-03,Combine 30,-1200.0,0.0,1,20161.84,Combine 29 ended (less than $50 above its max loss)
-2022-01-06,Combine 31,-1200.0,0.0,1,20066.84,Combine 30 ended (less than $50 above its max loss)
-2022-01-10,Combine 32,-1200.0,0.0,1,19971.84,Combine 31 ended (less than $50 above its max loss)
-2022-01-13,Combine 33,0.0,0.0,1,19876.84,Combine 32 ended (less than $50 above its max loss)
-2022-01-20,Combine 34,0.0,0.0,1,19781.84,Combine 33 ended (less than $50 above its max loss)
-2022-01-26,Combine 35,1497.0,0.0,1,19686.84,Combine 34 ended (less than $50 above its max loss)
-2022-01-28,Combine 35,3033.0,0.0,0,19686.84,Combine passed
-2022-02-10,XFA 35,607.38,607.38,0,20233.49,payout 1 requested
-2022-02-22,XFA 35,2167.76,2000.0,0,22033.49,payout 2 requested
-2022-03-09,XFA 35,2202.42,2000.0,0,23833.49,payout 3 requested
-2022-03-21,XFA 35,1975.1,1975.1,0,25611.07,payout 4 requested
-2022-03-29,XFA 35,383.12,0.0,0,25611.07,XFA abandoned (cushion below $400)
-2022-03-30,Combine 36,324.0,0.0,1,25516.07,
-2022-04-12,Combine 36,3026.0,0.0,0,25516.07,Combine passed
-2022-04-27,XFA 36,1145.43,1145.43,0,26546.96,payout 1 requested
-2022-05-02,XFA 36,335.18,0.0,0,26546.96,XFA abandoned (cushion below $400)
-2022-05-03,Combine 37,180.0,0.0,1,26451.96,
-2022-05-26,Combine 37,3028.0,0.0,0,26451.96,Combine passed
-2022-06-06,XFA 37,1346.68,1346.68,0,27663.97,payout 1 requested
-2022-06-10,XFA 37,232.56,0.0,0,27663.97,XFA abandoned (cushion below $400)
-2022-06-13,Combine 38,-1200.0,0.0,1,27568.97,
-2022-06-24,Combine 39,1495.0,0.0,1,27473.97,Combine 38 ended (less than $50 above its max loss)
-2022-06-30,Combine 40,1495.0,0.0,1,27378.97,Combine 39 ended (less than $50 above its max loss)
-2022-07-13,Combine 40,3028.0,0.0,0,27378.97,Combine passed
-2022-07-27,XFA 40,1298.35,1298.35,0,28547.49,payout 1 requested
-2022-08-04,XFA 40,56.83,0.0,0,28547.49,XFA abandoned (cushion below $400)
-2022-08-05,Combine 41,475.0,0.0,1,28452.49,
-2022-08-12,Combine 42,0.0,0.0,1,28357.49,Combine 41 ended (less than $50 above its max loss)
-2022-08-30,Combine 43,1494.0,0.0,1,28262.49,Combine 42 ended (less than $50 above its max loss)
-2022-09-02,Combine 43,3027.0,0.0,0,28262.49,Combine passed
-2022-09-14,XFA 43,973.6,973.6,0,29138.72,payout 1 requested
-2022-09-20,XFA 43,242.11,0.0,0,29138.72,XFA abandoned (cushion below $400)
-2022-09-21,Combine 44,0.0,0.0,1,29043.72,
-2022-10-04,Combine 45,1495.0,0.0,1,28948.72,Combine 44 ended (less than $50 above its max loss)
-2022-10-07,Combine 46,0.0,0.0,1,28853.72,Combine 45 ended (less than $50 above its max loss)
-2022-10-24,Combine 46,3028.0,0.0,0,28853.72,Combine passed
-2022-11-28,XFA 46,587.61,587.61,0,29382.57,payout 1 requested
-2022-11-29,XFA 46,236.96,0.0,0,29382.57,XFA abandoned (cushion below $400)
-2022-11-30,Combine 47,1494.0,0.0,1,29287.57,
-2022-12-06,Combine 47,3026.0,0.0,0,29287.57,Combine passed
-2022-12-20,XFA 47,-97.26,0.0,0,29287.57,XFA abandoned (cushion below $400)
-2022-12-21,Combine 48,-27.0,0.0,1,29192.57,
-2023-01-03,Combine 49,0.0,0.0,1,29097.57,Combine 48 ended (less than $50 above its max loss)
-2023-01-11,Combine 50,0.0,0.0,1,29002.57,Combine 49 ended (less than $50 above its max loss)
-2023-01-16,Combine 50,3027.0,0.0,0,29002.57,Combine passed
-2023-01-31,XFA 50,1134.06,1134.06,0,30023.23,payout 1 requested
-2023-02-02,XFA 50,380.36,0.0,0,30023.23,XFA abandoned (cushion below $400)
-2023-02-03,Combine 51,1494.0,0.0,1,29928.23,
-2023-02-15,Combine 52,1432.5,0.0,1,29833.23,Combine 51 ended (less than $50 above its max loss)
-2023-03-01,Combine 52,3024.0,0.0,0,29833.23,Combine passed
-2023-03-23,XFA 52,-1260.7,0.0,0,29833.23,XFA abandoned (cushion below $400)
-2023-03-24,Combine 53,0.0,0.0,1,29738.23,
-2023-04-19,Combine 53,3023.0,0.0,0,29738.23,Combine passed
-2023-05-12,XFA 53,567.01,567.01,0,30248.54,payout 1 requested
-2023-05-26,XFA 53,3819.13,2000.0,0,32048.54,payout 2 requested
-2023-06-19,XFA 53,2270.55,2000.0,0,33848.54,payout 3 requested
-2023-07-06,XFA 53,1636.69,1636.69,0,35321.56,payout 4 requested
-2023-07-12,XFA 53,256.44,0.0,0,35321.56,XFA abandoned (cushion below $400)
-2023-07-13,Combine 54,0.0,0.0,1,35226.56,
-2023-07-19,Combine 55,-900.0,0.0,1,35131.56,Combine 54 ended (less than $50 above its max loss)
-2023-07-21,Combine 56,-1200.0,0.0,1,35036.56,Combine 55 ended (less than $50 above its max loss)
-2023-07-25,Combine 57,1493.0,0.0,1,34941.56,Combine 56 ended (less than $50 above its max loss)
-2023-07-28,Combine 58,0.0,0.0,1,34846.56,Combine 57 ended (less than $50 above its max loss)
-2023-08-17,Combine 59,1493.0,0.0,1,34751.56,Combine 58 ended (less than $50 above its max loss)
-2023-08-25,Combine 59,3025.0,0.0,0,34751.56,Combine passed
-2023-09-15,XFA 59,5258.21,2000.0,0,36551.56,payout 1 requested
-2023-09-29,XFA 59,3555.45,2000.0,0,38351.56,payout 2 requested
-2023-10-23,XFA 59,307.91,0.0,0,38351.56,XFA abandoned (cushion below $400)
-2023-10-24,Combine 60,387.5,0.0,1,38256.56,
-2023-11-16,Combine 61,0.0,0.0,1,38161.56,Combine 60 ended (less than $50 above its max loss)
-2023-12-04,Combine 62,0.0,0.0,1,38066.56,Combine 61 ended (less than $50 above its max loss)
-2023-12-15,Combine 63,-1200.0,0.0,1,37971.56,Combine 62 ended (less than $50 above its max loss)
-2023-12-20,Combine 64,604.0,0.0,1,37876.56,Combine 63 ended (less than $50 above its max loss)
-2024-01-02,Combine 64,3024.0,0.0,0,37876.56,Combine passed
-2024-01-05,XFA 64,-1924.88,0.0,0,37876.56,XFA abandoned (cushion below $400)
-2024-01-08,Combine 65,-1200.0,0.0,1,37781.56,
-2024-01-18,Combine 66,-1200.0,0.0,1,37686.56,Combine 65 ended (less than $50 above its max loss)
-2024-01-23,Combine 67,-350.0,0.0,1,37591.56,Combine 66 ended (less than $50 above its max loss)
-2024-01-29,Combine 68,0.0,0.0,1,37496.56,Combine 67 ended (less than $50 above its max loss)
-2024-02-12,Combine 69,-248.5,0.0,1,37401.56,Combine 68 ended (less than $50 above its max loss)
-2024-02-23,Combine 70,-1200.0,0.0,1,37306.56,Combine 69 ended (less than $50 above its max loss)
-2024-03-01,Combine 71,1493.0,0.0,1,37211.56,Combine 70 ended (less than $50 above its max loss)
-2024-03-05,Combine 71,3024.0,0.0,0,37211.56,Combine passed
-2024-03-21,XFA 71,-1270.19,0.0,0,37211.56,XFA abandoned (cushion below $400)
-2024-03-22,Combine 72,396.0,0.0,1,37116.56,
-2024-04-03,Combine 73,1492.0,0.0,1,37021.56,Combine 72 ended (less than $50 above its max loss)
-2024-04-15,Combine 73,3027.0,0.0,0,37021.56,Combine passed
-2024-04-30,XFA 73,853.38,853.38,0,37789.6,payout 1 requested
-2024-05-14,XFA 73,92.72,0.0,0,37789.6,XFA abandoned (cushion below $400)
-2024-05-15,Combine 74,0.0,0.0,1,37694.6,
-2024-05-23,Combine 74,3024.0,0.0,0,37694.6,Combine passed
-2024-06-11,XFA 74,1153.13,1153.13,0,38732.42,payout 1 requested
-2024-06-25,XFA 74,109.92,0.0,0,38732.42,XFA abandoned (cushion below $400)
-2024-06-26,Combine 75,0.0,0.0,1,38637.42,
-2024-07-01,Combine 76,-1200.0,0.0,1,38542.42,Combine 75 ended (less than $50 above its max loss)
-2024-07-22,Combine 76,3026.0,0.0,0,38542.42,Combine passed
-2024-08-07,XFA 76,1774.23,1774.23,0,40139.22,payout 1 requested
-2024-08-19,XFA 76,1663.27,1663.27,0,41636.16,payout 2 requested
-2024-09-09,XFA 76,1361.7,1361.7,0,42861.69,payout 3 requested
-2024-09-19,XFA 76,269.65,0.0,0,42861.69,XFA abandoned (cushion below $400)
-2024-09-20,Combine 77,0.0,0.0,1,42766.69,
-2024-10-03,Combine 77,3025.0,0.0,0,42766.69,Combine passed
-2024-10-25,XFA 77,850.35,850.35,0,43532.01,payout 1 requested
-2024-11-08,XFA 77,2090.69,2000.0,0,45332.01,payout 2 requested
-2024-11-21,XFA 77,4212.2,2000.0,0,47132.01,payout 3 requested
-2024-12-06,XFA 77,3870.74,2000.0,0,48932.01,payout 4 requested
-2024-12-19,XFA 77,4184.88,2000.0,0,50732.01,payout 5 requested
-2025-01-07,XFA 77,4728.7,2000.0,0,52532.01,payout 6 requested
-2025-02-05,XFA 77,3265.1,2000.0,0,54332.01,payout 7 requested
-2025-03-10,XFA 77,297.46,0.0,0,54332.01,XFA abandoned (cushion below $400)
-2025-03-11,Combine 78,-1200.0,0.0,1,54237.01,
-2025-03-28,Combine 78,3027.0,0.0,0,54237.01,Combine passed
-2025-04-28,XFA 78,242.73,0.0,0,54237.01,XFA abandoned (cushion below $400)
-2025-04-29,Combine 79,0.0,0.0,1,54142.01,
-2025-05-13,Combine 80,-494.0,0.0,1,54047.01,Combine 79 ended (less than $50 above its max loss)
-2025-05-29,Combine 80,3026.0,0.0,0,54047.01,Combine passed
-2025-06-13,XFA 80,-789.04,0.0,0,54047.01,XFA abandoned (cushion below $400)
-2025-06-16,Combine 81,982.5,0.0,1,53952.01,
-2025-07-10,Combine 82,1494.0,0.0,1,53857.01,Combine 81 ended (less than $50 above its max loss)
-2025-07-15,Combine 82,3027.0,0.0,0,53857.01,Combine passed
-2025-07-24,XFA 82,1742.6,1742.6,0,55425.35,payout 1 requested
-2025-08-05,XFA 82,4780.24,2000.0,0,57225.35,payout 2 requested
-2025-08-20,XFA 82,3739.92,2000.0,0,59025.35,payout 3 requested
-2025-09-03,XFA 82,347.21,0.0,0,59025.35,XFA abandoned (cushion below $400)
-2025-09-04,Combine 83,-1200.0,0.0,1,58930.35,
-2025-09-22,Combine 83,3025.0,0.0,0,58930.35,Combine passed
-2025-10-01,XFA 83,930.49,930.49,0,59767.8,payout 1 requested
-2025-10-14,XFA 83,1675.84,1675.84,0,61276.05,payout 2 requested
-2025-10-21,XFA 83,205.28,0.0,0,61276.05,XFA abandoned (cushion below $400)
-2025-10-22,Combine 84,1496.0,0.0,1,61181.05,
-2025-10-31,Combine 85,1496.0,0.0,1,61086.05,Combine 84 ended (less than $50 above its max loss)
-2025-11-06,Combine 86,0.0,0.0,1,60991.05,Combine 85 ended (less than $50 above its max loss)
-2025-11-12,Combine 86,3029.0,0.0,0,60991.05,Combine passed
-2025-11-19,XFA 86,-636.64,0.0,0,60991.05,XFA abandoned (cushion below $400)
-2025-11-20,Combine 87,0.0,0.0,1,60896.05,
-2025-12-16,Combine 87,3026.0,0.0,0,60896.05,Combine passed
-2025-12-31,XFA 87,1423.22,1423.22,0,62176.95,payout 1 requested
-2026-01-09,XFA 87,231.01,0.0,0,62176.95,XFA abandoned (cushion below $400)
-2026-01-12,Combine 88,1494.0,0.0,1,62081.95,
-2026-01-15,Combine 89,1495.0,0.0,1,61986.95,Combine 88 ended (less than $50 above its max loss)
-2026-01-22,Combine 90,44.0,0.0,1,61891.95,Combine 89 ended (less than $50 above its max loss)
-2026-02-03,Combine 90,3026.0,0.0,0,61891.95,Combine passed
-2026-02-25,XFA 90,792.6,792.6,0,62605.29,payout 1 requested
-2026-03-12,XFA 90,352.16,0.0,0,62605.29,XFA abandoned (cushion below $400)
-2026-03-13,Combine 91,499.5,0.0,1,62510.29,
-2026-03-24,Combine 92,-1200.0,0.0,1,62415.29,Combine 91 ended (less than $50 above its max loss)
-2026-03-30,Combine 93,1496.0,0.0,1,62320.29,Combine 92 ended (less than $50 above its max loss)
-2026-04-10,Combine 94,-394.5,0.0,1,62225.29,Combine 93 ended (less than $50 above its max loss)
-2026-04-15,Combine 95,-128.0,0.0,1,62130.29,Combine 94 ended (less than $50 above its max loss)
-2026-04-21,Combine 96,-2.0,0.0,1,62035.29,Combine 95 ended (less than $50 above its max loss)
-2026-04-28,Combine 97,1496.0,0.0,1,61940.29,Combine 96 ended (less than $50 above its max loss)
-2026-05-01,Combine 98,810.0,0.0,1,61845.29,Combine 97 ended (less than $50 above its max loss)
-2026-05-06,Combine 98,3026.0,0.0,0,61845.29,Combine passed
-2026-05-15,XFA 98,2690.97,2000.0,0,63645.29,payout 1 requested
-2026-06-05,XFA 98,1743.01,1743.01,0,65214.0,payout 2 requested
-2026-06-22,XFA 98,2921.2,2000.0,0,67014.0,payout 3 requested
-2026-07-30,XFA 98,2029.08,2000.0,0,68814.0,payout 4 requested
-2026-08-19,XFA 98,1707.66,1707.66,0,70350.89,payout 5 requested
-2026-09-03,XFA 98,1540.89,1540.89,0,71737.7,payout 6 requested
-2026-09-17,XFA 98,2440.82,2000.0,0,73537.7,payout 7 requested
-2026-10-07,XFA 98,8359.19,2000.0,0,75337.7,payout 8 requested
-2026-10-21,XFA 98,8635.32,2000.0,0,77137.7,payout 9 requested
-2026-11-05,XFA 98,9834.9,2000.0,0,78937.7,payout 10 requested
-2026-11-20,XFA 98,11280.55,0.0,0,78937.7,
+2020-05-15,Combine 11,0.0,0.0,1,3324.06,
+2020-06-02,Combine 11,3027.0,0.0,0,3324.06,Combine passed
+2020-06-12,XFA 11,1917.98,1917.98,0,5050.24,payout 1 requested
+2020-06-25,XFA 11,2008.58,2000.0,0,6850.24,payout 2 requested
+2020-07-09,XFA 11,2979.59,2000.0,0,8650.24,payout 3 requested
+2020-08-12,XFA 11,3059.51,2000.0,0,10450.24,payout 4 requested
+2020-09-10,XFA 11,1850.93,1850.93,0,12116.07,payout 5 requested
+2020-09-25,XFA 11,1469.99,1469.99,0,13439.07,payout 6 requested
+2020-10-01,XFA 11,251.06,0.0,0,13439.07,XFA abandoned (cushion below $400)
+2020-10-02,Combine 12,-1200.0,0.0,1,13344.07,
+2020-10-14,Combine 13,-252.0,0.0,1,13249.07,Combine 12 ended (less than $50 above its max loss)
+2020-10-27,Combine 14,-1200.0,0.0,1,13154.07,Combine 13 ended (less than $50 above its max loss)
+2020-11-05,Combine 15,-705.0,0.0,1,13059.07,Combine 14 ended (less than $50 above its max loss)
+2020-11-09,Combine 16,-1200.0,0.0,1,12964.07,Combine 15 ended (less than $50 above its max loss)
+2020-12-09,Combine 16,-1280.0,0.0,0,12869.07,Combine 16's 30-day fee
+2020-12-10,Combine 17,-1200.0,0.0,1,12774.07,Combine 16 ended (less than $50 above its max loss)
+2020-12-18,Combine 18,-495.0,0.0,1,12679.07,Combine 17 ended (less than $50 above its max loss)
+2020-12-23,Combine 19,675.0,0.0,1,12584.07,Combine 18 ended (less than $50 above its max loss)
+2021-01-07,Combine 19,3022.0,0.0,0,12584.07,Combine passed
+2021-01-28,XFA 19,-1684.7,0.0,0,12584.07,XFA abandoned (cushion below $400)
+2021-01-29,Combine 20,0.0,0.0,1,12489.07,
+2021-02-15,Combine 21,0.0,0.0,1,12394.07,Combine 20 ended (less than $50 above its max loss)
+2021-02-24,Combine 22,0.0,0.0,1,12299.07,Combine 21 ended (less than $50 above its max loss)
+2021-03-08,Combine 22,3027.0,0.0,0,12299.07,Combine passed
+2021-03-23,XFA 22,-1646.45,0.0,0,12299.07,XFA abandoned (cushion below $400)
+2021-03-24,Combine 23,1495.0,0.0,1,12204.07,
+2021-04-23,Combine 23,3024.0,0.0,0,12109.07,Combine 23's 30-day fee; Combine passed
+2021-05-10,XFA 23,1643.58,1643.58,0,13588.29,payout 1 requested
+2021-05-20,XFA 23,2899.85,2000.0,0,15388.29,payout 2 requested
+2021-06-15,XFA 23,2513.5,2000.0,0,17188.29,payout 3 requested
+2021-06-28,XFA 23,4469.02,2000.0,0,18988.29,payout 4 requested
+2021-08-23,XFA 23,3674.68,2000.0,0,20788.29,payout 5 requested
+2021-09-14,XFA 23,3780.21,2000.0,0,22588.29,payout 6 requested
+2021-09-22,XFA 23,5259.27,2000.0,0,24388.29,payout 7 requested
+2021-10-11,XFA 23,5760.94,2000.0,0,26188.29,payout 8 requested
+2021-11-11,XFA 23,366.32,0.0,0,26188.29,XFA abandoned (cushion below $400)
+2021-11-12,Combine 24,0.0,0.0,1,26093.29,
+2021-11-22,Combine 25,1492.0,0.0,1,25998.29,Combine 24 ended (less than $50 above its max loss)
+2021-11-25,Combine 26,0.0,0.0,1,25903.29,Combine 25 ended (less than $50 above its max loss)
+2021-12-10,Combine 27,-1200.0,0.0,1,25808.29,Combine 26 ended (less than $50 above its max loss)
+2022-01-03,Combine 28,-1200.0,0.0,1,25713.29,Combine 27 ended (less than $50 above its max loss)
+2022-01-06,Combine 29,-1200.0,0.0,1,25618.29,Combine 28 ended (less than $50 above its max loss)
+2022-01-10,Combine 30,-1200.0,0.0,1,25523.29,Combine 29 ended (less than $50 above its max loss)
+2022-01-13,Combine 31,0.0,0.0,1,25428.29,Combine 30 ended (less than $50 above its max loss)
+2022-01-20,Combine 32,0.0,0.0,1,25333.29,Combine 31 ended (less than $50 above its max loss)
+2022-01-26,Combine 33,1497.0,0.0,1,25238.29,Combine 32 ended (less than $50 above its max loss)
+2022-01-28,Combine 33,3033.0,0.0,0,25238.29,Combine passed
+2022-02-10,XFA 33,607.38,607.38,0,25784.93,payout 1 requested
+2022-02-22,XFA 33,2167.76,2000.0,0,27584.93,payout 2 requested
+2022-03-09,XFA 33,2202.42,2000.0,0,29384.93,payout 3 requested
+2022-03-21,XFA 33,1975.1,1975.1,0,31162.51,payout 4 requested
+2022-03-29,XFA 33,383.12,0.0,0,31162.51,XFA abandoned (cushion below $400)
+2022-03-30,Combine 34,324.0,0.0,1,31067.51,
+2022-04-12,Combine 34,3026.0,0.0,0,31067.51,Combine passed
+2022-04-27,XFA 34,1145.43,1145.43,0,32098.4,payout 1 requested
+2022-05-02,XFA 34,335.18,0.0,0,32098.4,XFA abandoned (cushion below $400)
+2022-05-03,Combine 35,180.0,0.0,1,32003.4,
+2022-05-26,Combine 35,3028.0,0.0,0,32003.4,Combine passed
+2022-06-06,XFA 35,1346.68,1346.68,0,33215.42,payout 1 requested
+2022-06-10,XFA 35,232.56,0.0,0,33215.42,XFA abandoned (cushion below $400)
+2022-06-13,Combine 36,-1200.0,0.0,1,33120.42,
+2022-06-24,Combine 37,1495.0,0.0,1,33025.42,Combine 36 ended (less than $50 above its max loss)
+2022-06-30,Combine 38,1495.0,0.0,1,32930.42,Combine 37 ended (less than $50 above its max loss)
+2022-07-13,Combine 38,3028.0,0.0,0,32930.42,Combine passed
+2022-07-27,XFA 38,1298.35,1298.35,0,34098.93,payout 1 requested
+2022-08-04,XFA 38,56.83,0.0,0,34098.93,XFA abandoned (cushion below $400)
+2022-08-05,Combine 39,475.0,0.0,1,34003.93,
+2022-08-12,Combine 40,0.0,0.0,1,33908.93,Combine 39 ended (less than $50 above its max loss)
+2022-08-30,Combine 41,1494.0,0.0,1,33813.93,Combine 40 ended (less than $50 above its max loss)
+2022-09-02,Combine 41,3027.0,0.0,0,33813.93,Combine passed
+2022-09-14,XFA 41,973.6,973.6,0,34690.16,payout 1 requested
+2022-09-20,XFA 41,242.11,0.0,0,34690.16,XFA abandoned (cushion below $400)
+2022-09-21,Combine 42,0.0,0.0,1,34595.16,
+2022-10-04,Combine 43,1495.0,0.0,1,34500.16,Combine 42 ended (less than $50 above its max loss)
+2022-10-07,Combine 44,0.0,0.0,1,34405.16,Combine 43 ended (less than $50 above its max loss)
+2022-10-24,Combine 44,3028.0,0.0,0,34405.16,Combine passed
+2022-12-01,XFA 44,-711.96,0.0,0,34405.16,XFA abandoned (cushion below $400)
+2022-12-02,Combine 45,1105.0,0.0,1,34310.16,
+2022-12-14,Combine 45,3027.0,0.0,0,34310.16,Combine passed
+2022-12-29,XFA 45,1653.86,1653.86,0,35798.64,payout 1 requested
+2023-01-11,XFA 45,83.55,0.0,0,35798.64,XFA abandoned (cushion below $400)
+2023-01-12,Combine 46,1494.0,0.0,1,35703.64,
+2023-01-16,Combine 46,3027.0,0.0,0,35703.64,Combine passed
+2023-01-31,XFA 46,688.56,688.56,0,36323.34,payout 1 requested
+2023-02-09,XFA 46,1555.43,1555.43,0,37723.23,payout 2 requested
+2023-02-16,XFA 46,97.4,0.0,0,37723.23,XFA abandoned (cushion below $400)
+2023-02-17,Combine 47,0.0,0.0,1,37628.23,
+2023-03-09,Combine 47,3024.0,0.0,0,37628.23,Combine passed
+2023-03-30,XFA 47,-1575.26,0.0,0,37628.23,XFA abandoned (cushion below $400)
+2023-03-31,Combine 48,1494.0,0.0,1,37533.23,
+2023-04-19,Combine 48,3023.0,0.0,0,37533.23,Combine passed
+2023-05-12,XFA 48,567.01,567.01,0,38043.54,payout 1 requested
+2023-05-26,XFA 48,3819.13,2000.0,0,39843.54,payout 2 requested
+2023-06-19,XFA 48,2270.55,2000.0,0,41643.54,payout 3 requested
+2023-07-28,XFA 48,110.75,0.0,0,41643.54,XFA abandoned (cushion below $400)
+2023-07-31,Combine 49,0.0,0.0,1,41548.54,
+2023-08-15,Combine 50,0.0,0.0,1,41453.54,Combine 49 ended (less than $50 above its max loss)
+2023-08-25,Combine 50,3024.0,0.0,0,41453.54,Combine passed
+2023-09-15,XFA 50,5121.71,2000.0,0,43253.54,payout 1 requested
+2023-10-19,XFA 50,395.74,0.0,0,43253.54,XFA abandoned (cushion below $400)
+2023-10-20,Combine 51,192.5,0.0,1,43158.54,
+2023-11-16,Combine 52,0.0,0.0,1,43063.54,Combine 51 ended (less than $50 above its max loss)
+2023-12-04,Combine 53,0.0,0.0,1,42968.54,Combine 52 ended (less than $50 above its max loss)
+2023-12-15,Combine 54,-1200.0,0.0,1,42873.54,Combine 53 ended (less than $50 above its max loss)
+2023-12-20,Combine 55,604.0,0.0,1,42778.54,Combine 54 ended (less than $50 above its max loss)
+2024-01-02,Combine 55,3023.0,0.0,0,42778.54,Combine passed
+2024-01-05,XFA 55,-1924.88,0.0,0,42778.54,XFA abandoned (cushion below $400)
+2024-01-08,Combine 56,-1200.0,0.0,1,42683.54,
+2024-01-18,Combine 57,-1200.0,0.0,1,42588.54,Combine 56 ended (less than $50 above its max loss)
+2024-01-23,Combine 58,-350.0,0.0,1,42493.54,Combine 57 ended (less than $50 above its max loss)
+2024-01-29,Combine 59,0.0,0.0,1,42398.54,Combine 58 ended (less than $50 above its max loss)
+2024-02-12,Combine 60,-248.5,0.0,1,42303.54,Combine 59 ended (less than $50 above its max loss)
+2024-02-23,Combine 61,-1200.0,0.0,1,42208.54,Combine 60 ended (less than $50 above its max loss)
+2024-03-01,Combine 62,1493.0,0.0,1,42113.54,Combine 61 ended (less than $50 above its max loss)
+2024-03-05,Combine 62,3024.0,0.0,0,42113.54,Combine passed
+2024-04-03,XFA 62,857.15,857.15,0,42884.98,payout 1 requested
+2024-04-15,XFA 62,1552.25,1552.25,0,44282.0,payout 2 requested
+2024-04-17,XFA 62,376.84,0.0,0,44282.0,XFA abandoned (cushion below $400)
+2024-04-18,Combine 63,880.0,0.0,1,44187.0,
+2024-05-20,Combine 64,1085.0,0.0,1,43997.0,Combine 63's 30-day fee; Combine 63 ended (less than $50 above its max loss)
+2024-05-23,Combine 64,3024.0,0.0,0,43997.0,Combine passed
+2024-06-11,XFA 64,1153.13,1153.13,0,45034.81,payout 1 requested
+2024-06-25,XFA 64,109.92,0.0,0,45034.81,XFA abandoned (cushion below $400)
+2024-06-26,Combine 65,0.0,0.0,1,44939.81,
+2024-07-01,Combine 66,-1200.0,0.0,1,44844.81,Combine 65 ended (less than $50 above its max loss)
+2024-07-22,Combine 66,3026.0,0.0,0,44844.81,Combine passed
+2024-08-07,XFA 66,1774.23,1774.23,0,46441.62,payout 1 requested
+2024-08-19,XFA 66,1663.27,1663.27,0,47938.56,payout 2 requested
+2024-09-09,XFA 66,1361.7,1361.7,0,49164.09,payout 3 requested
+2024-09-19,XFA 66,115.9,0.0,0,49164.09,XFA abandoned (cushion below $400)
+2024-09-20,Combine 67,0.0,0.0,1,49069.09,
+2024-10-03,Combine 67,3025.0,0.0,0,49069.09,Combine passed
+2024-10-25,XFA 67,850.35,850.35,0,49834.41,payout 1 requested
+2024-11-08,XFA 67,2090.69,2000.0,0,51634.41,payout 2 requested
+2024-11-21,XFA 67,4212.2,2000.0,0,53434.41,payout 3 requested
+2024-12-06,XFA 67,3870.74,2000.0,0,55234.41,payout 4 requested
+2024-12-19,XFA 67,4184.88,2000.0,0,57034.41,payout 5 requested
+2025-01-14,XFA 67,2630.86,2000.0,0,58834.41,payout 6 requested
+2025-02-05,XFA 67,1876.02,1876.02,0,60522.83,payout 7 requested
+2025-02-13,XFA 67,269.12,0.0,0,60522.83,XFA abandoned (cushion below $400)
+2025-02-14,Combine 68,0.0,0.0,1,60427.83,
+2025-02-25,Combine 68,3028.0,0.0,0,60427.83,Combine passed
+2025-03-04,XFA 68,-1312.27,0.0,0,60427.83,XFA abandoned (cushion below $400)
+2025-03-05,Combine 69,-858.0,0.0,1,60332.83,
+2025-03-10,Combine 70,1497.0,0.0,1,60237.83,Combine 69 ended (less than $50 above its max loss)
+2025-03-18,Combine 70,3028.0,0.0,0,60237.83,Combine passed
+2025-04-02,XFA 70,3643.28,2000.0,0,62037.83,payout 1 requested
+2025-06-20,XFA 70,327.75,0.0,0,62037.83,XFA abandoned (cushion below $400)
+2025-06-23,Combine 71,1494.0,0.0,1,61942.83,
+2025-07-10,Combine 72,1494.0,0.0,1,61847.83,Combine 71 ended (less than $50 above its max loss)
+2025-07-16,Combine 72,3027.0,0.0,0,61847.83,Combine passed
+2025-07-24,XFA 72,1801.05,1801.05,0,63468.78,payout 1 requested
+2025-08-05,XFA 72,4838.69,2000.0,0,65268.78,payout 2 requested
+2025-08-20,XFA 72,3243.6,2000.0,0,67068.78,payout 3 requested
+2025-08-29,XFA 72,44.93,0.0,0,67068.78,XFA abandoned (cushion below $400)
+2025-09-01,Combine 73,0.0,0.0,1,66973.78,
+2025-09-05,Combine 74,1495.0,0.0,1,66878.78,Combine 73 ended (less than $50 above its max loss)
+2025-09-12,Combine 74,3027.0,0.0,0,66878.78,Combine passed
+2025-09-19,XFA 74,-243.94,0.0,0,66878.78,XFA abandoned (cushion below $400)
+2025-09-22,Combine 75,1493.0,0.0,1,66783.78,
+2025-09-25,Combine 75,3027.0,0.0,0,66783.78,Combine passed
+2025-10-10,XFA 75,929.7,929.7,0,67620.51,payout 1 requested
+2025-10-23,XFA 75,806.74,806.74,0,68346.57,payout 2 requested
+2025-11-06,XFA 75,967.22,967.22,0,69217.07,payout 3 requested
+2025-11-24,XFA 75,1038.22,1038.22,0,70151.48,payout 4 requested
+2025-12-17,XFA 75,1371.78,1371.78,0,71386.08,payout 5 requested
+2026-01-16,XFA 75,303.57,0.0,0,71386.08,XFA abandoned (cushion below $400)
+2026-01-19,Combine 76,0.0,0.0,1,71291.08,
+2026-01-22,Combine 77,44.0,0.0,1,71196.08,Combine 76 ended (less than $50 above its max loss)
+2026-02-03,Combine 77,3026.0,0.0,0,71196.08,Combine passed
+2026-02-18,XFA 77,33.27,0.0,0,71196.08,XFA abandoned (cushion below $400)
+2026-02-19,Combine 78,0.0,0.0,1,71101.08,
+2026-02-27,Combine 78,3028.0,0.0,0,71101.08,Combine passed
+2026-03-09,XFA 78,-1218.4,0.0,0,71101.08,XFA abandoned (cushion below $400)
+2026-03-10,Combine 79,0.0,0.0,1,71006.08,
+2026-03-16,Combine 80,1497.0,0.0,1,70911.08,Combine 79 ended (less than $50 above its max loss)
+2026-03-23,Combine 81,-1200.0,0.0,1,70816.08,Combine 80 ended (less than $50 above its max loss)
+2026-03-25,Combine 82,-122.0,0.0,1,70721.08,Combine 81 ended (less than $50 above its max loss)
+2026-04-10,Combine 83,-394.5,0.0,1,70626.08,Combine 82 ended (less than $50 above its max loss)
+2026-04-15,Combine 84,-128.0,0.0,1,70531.08,Combine 83 ended (less than $50 above its max loss)
+2026-04-21,Combine 85,-2.0,0.0,1,70436.08,Combine 84 ended (less than $50 above its max loss)
+2026-04-28,Combine 86,1496.0,0.0,1,70341.08,Combine 85 ended (less than $50 above its max loss)
+2026-05-01,Combine 87,810.0,0.0,1,70246.08,Combine 86 ended (less than $50 above its max loss)
+2026-05-06,Combine 87,3026.0,0.0,0,70246.08,Combine passed
+2026-05-15,XFA 87,2690.97,2000.0,0,72046.08,payout 1 requested
+2026-06-05,XFA 87,1921.02,1921.02,0,73775.0,payout 2 requested
+2026-06-22,XFA 87,3100.71,2000.0,0,75575.0,payout 3 requested
+2026-07-28,XFA 87,2786.46,2000.0,0,77375.0,payout 4 requested
+2026-08-06,XFA 87,3497.75,2000.0,0,79175.0,payout 5 requested
+2026-09-01,XFA 87,1897.87,1897.87,0,80883.08,payout 6 requested
+2026-09-16,XFA 87,1575.87,1575.87,0,82301.36,payout 7 requested
+2026-10-05,XFA 87,7869.08,2000.0,0,84101.36,payout 8 requested
+2026-10-19,XFA 87,7920.81,2000.0,0,85901.36,payout 9 requested
+2026-11-02,XFA 87,6576.24,2000.0,0,87701.36,payout 10 requested
+2026-11-19,XFA 87,9719.53,2000.0,0,89501.36,payout 11 requested
+2026-11-20,XFA 87,8790.37,0.0,0,89501.36,

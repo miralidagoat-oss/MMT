@@ -1,14 +1,14 @@
 item_id,setup,item,real_60d_usd,last_5y_usd,all_years_usd
-book_gross,"One funded account, every session",Trading profit before commission,17105,114431,160105
-book_comm,"One funded account, every session",Commission at $1.00 per MNQ round turn,-168,-5498,-8887
-book_net,"One funded account, every session",Trading profit after commission,16937,108933,151218
-slot_payouts,One account slot (new eval whenever one ends),Payouts requested,566,63314,85779
-slot_lucid,One account slot (new eval whenever one ends),Lucid's 10% share,-57,-6331,-8578
-slot_fees,One account slot (new eval whenever one ends),Eval fees at $98.20,-491,-7660,-11293
-slot_net,One account slot (new eval whenever one ends),Net to you,18,49323,65908
-slot_comm,One account slot (new eval whenever one ends),Commission paid in the accounts (already taken out before the payouts),-122,-4511,-7284
-pool_payouts,5 funded accounts + evals,Payouts requested,5463,370604,504396
-pool_lucid,5 funded accounts + evals,Lucid's 10% share,-546,-37060,-50440
-pool_fees,5 funded accounts + evals,Eval fees at $98.20,-2455,-49886,-71097
-pool_net,5 funded accounts + evals,Net to you,2461,283658,382860
-pool_comm,5 funded accounts + evals,Commission paid in the accounts (already taken out before the payouts),-866,-29384,-47333
+book_gross,"One funded account, every session",Trading profit before commission,15885,110038,157293
+book_comm,"One funded account, every session",Commission at $1.00 per MNQ round turn,-166,-5483,-8863
+book_net,"One funded account, every session",Trading profit after commission,15719,104555,148430
+slot_payouts,One account slot (new eval whenever one ends),Payouts requested,557,58066,86302
+slot_lucid,One account slot (new eval whenever one ends),Lucid's 10% share,-56,-5807,-8630
+slot_fees,One account slot (new eval whenever one ends),Eval fees at $98.20,-393,-8052,-11489
+slot_net,One account slot (new eval whenever one ends),Net to you,109,44207,66182
+slot_comm,One account slot (new eval whenever one ends),Commission paid in the accounts (already taken out before the payouts),-125,-4517,-7300
+pool_payouts,5 funded accounts + evals,Payouts requested,12787,374506,515829
+pool_lucid,5 funded accounts + evals,Lucid's 10% share,-1279,-37451,-51583
+pool_fees,5 funded accounts + evals,Eval fees at $98.20,-2062,-49591,-71097
+pool_net,5 funded accounts + evals,Net to you,9446,287465,393149
+pool_comm,5 funded accounts + evals,Commission paid in the accounts (already taken out before the payouts),-869,-29641,-47406

@@ -1,0 +1,11 @@
+account,version,starts,net_per_year,worst_full_year,deepest_drop,months_with_payout_pct,evals_per_year
+topstep,keep,12,32050,22803,-6389,54.9,92.6
+topstep,skip,12,26850,21308,-6032,54.9,90.3
+topstep,keep+ORB,12,35696,35214,-6840,65.2,100.1
+topstep,skip+ORB,12,43690,31455,-6492,58.3,73.7
+lucid_addon,keep,12,38979,38857,-7676,54.9,114.4
+lucid_addon,skip,12,39869,43176,-7029,61.8,110.0
+lucid40,keep,12,43598,42242,-6578,54.9,104.5
+lucid40,skip,12,39647,42203,-6262,61.8,98.2
+lucid25_40,keep,12,21772,21960,-3613,54.9,97.8
+lucid25_40,skip,12,23207,25717,-3156,54.9,82.0

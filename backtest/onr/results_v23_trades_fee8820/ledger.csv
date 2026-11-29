@@ -255,1258 +255,1250 @@ session,account,event,gross_usd,to_you_usd
 2022-07-11,E114,Eval bought,-88.2,-88.2
 2022-07-12,E115,Eval bought,-88.2,-88.2
 2022-07-13,E116,Eval bought,-88.2,-88.2
+2022-07-13,F106,Payout,1094.96,985.47
 2022-07-14,E108,Eval passed,0.0,0.0
 2022-07-14,E113,Eval passed,0.0,0.0
 2022-07-14,E114,Eval passed,0.0,0.0
-2022-07-15,F106,Payout,502.95,452.65
+2022-07-18,F106,Stopped: cushion below $400,0.0,0.0
+2022-07-19,F117,Funded account started,0.0,0.0
+2022-07-19,E118,Eval bought,-88.2,-88.2
+2022-07-20,F109,Payout,891.54,802.39
+2022-07-20,F110,Payout,891.54,802.39
+2022-07-20,F111,Payout,891.54,802.39
+2022-07-20,F112,Payout,891.54,802.39
 2022-07-25,E115,Eval failed,0.0,0.0
 2022-07-25,E116,Eval failed,0.0,0.0
-2022-07-26,E117,Eval bought,-88.2,-88.2
-2022-07-26,F109,Payout,921.08,828.97
-2022-07-26,F110,Payout,921.08,828.97
-2022-07-26,F111,Payout,921.08,828.97
-2022-07-26,F112,Payout,921.08,828.97
-2022-07-27,E118,Eval bought,-88.2,-88.2
-2022-08-02,E117,Eval passed,0.0,0.0
-2022-08-03,F106,Payout,1194.7,1075.23
-2022-08-03,E118,Eval passed,0.0,0.0
-2022-08-05,F109,Stopped: cushion below $400,0.0,0.0
-2022-08-05,F110,Stopped: cushion below $400,0.0,0.0
-2022-08-05,F111,Stopped: cushion below $400,0.0,0.0
-2022-08-05,F112,Stopped: cushion below $400,0.0,0.0
-2022-08-08,F119,Funded account started,0.0,0.0
-2022-08-08,F120,Funded account started,0.0,0.0
-2022-08-08,F121,Funded account started,0.0,0.0
-2022-08-08,F122,Funded account started,0.0,0.0
-2022-08-08,E123,Eval bought,-88.2,-88.2
-2022-08-09,E124,Eval bought,-88.2,-88.2
-2022-08-10,E125,Eval bought,-88.2,-88.2
-2022-08-11,E126,Eval bought,-88.2,-88.2
-2022-08-12,F106,Stopped: cushion below $400,0.0,0.0
-2022-08-12,E123,Eval failed,0.0,0.0
-2022-08-12,E124,Eval failed,0.0,0.0
-2022-08-12,E125,Eval failed,0.0,0.0
-2022-08-15,F127,Funded account started,0.0,0.0
-2022-08-15,E128,Eval bought,-88.2,-88.2
-2022-08-16,E129,Eval bought,-88.2,-88.2
-2022-08-17,E130,Eval bought,-88.2,-88.2
-2022-08-17,F119,Payout,577.73,519.95
-2022-08-17,F120,Payout,577.73,519.95
-2022-08-17,F121,Payout,577.73,519.95
-2022-08-17,F122,Payout,577.73,519.95
-2022-08-17,E126,Eval passed,0.0,0.0
-2022-08-18,E131,Eval bought,-88.2,-88.2
-2022-08-24,F119,Stopped: cushion below $400,0.0,0.0
-2022-08-24,F120,Stopped: cushion below $400,0.0,0.0
-2022-08-24,F121,Stopped: cushion below $400,0.0,0.0
-2022-08-24,F122,Stopped: cushion below $400,0.0,0.0
-2022-08-25,F132,Funded account started,0.0,0.0
-2022-08-25,E133,Eval bought,-88.2,-88.2
-2022-08-25,E130,Eval failed,0.0,0.0
-2022-08-25,E131,Eval failed,0.0,0.0
-2022-08-26,E134,Eval bought,-88.2,-88.2
-2022-08-29,E135,Eval bought,-88.2,-88.2
-2022-08-30,E136,Eval bought,-88.2,-88.2
-2022-08-30,F127,Payout,856.03,770.43
-2022-08-30,E128,Eval failed,0.0,0.0
-2022-08-30,E129,Eval failed,0.0,0.0
-2022-08-31,E137,Eval bought,-88.2,-88.2
-2022-08-31,E134,Eval passed,0.0,0.0
-2022-08-31,E135,Eval passed,0.0,0.0
-2022-09-01,F138,Funded account started,0.0,0.0
-2022-09-01,F139,Funded account started,0.0,0.0
-2022-09-01,E140,Eval bought,-88.2,-88.2
-2022-09-02,E141,Eval bought,-88.2,-88.2
-2022-09-02,E136,Eval passed,0.0,0.0
-2022-09-05,F142,Funded account started,0.0,0.0
-2022-09-05,E143,Eval bought,-88.2,-88.2
-2022-09-05,F132,Payout,973.7,876.33
-2022-09-09,F127,Payout,1117.89,1006.1
-2022-09-09,F132,Stopped: cushion below $400,0.0,0.0
-2022-09-12,E144,Eval bought,-88.2,-88.2
-2022-09-13,F138,Payout,595.42,535.88
-2022-09-13,F139,Payout,595.42,535.88
-2022-09-14,F142,Payout,973.6,876.24
-2022-09-15,F138,Stopped: cushion below $400,0.0,0.0
-2022-09-15,F139,Stopped: cushion below $400,0.0,0.0
-2022-09-16,E145,Eval bought,-88.2,-88.2
-2022-09-19,E146,Eval bought,-88.2,-88.2
-2022-09-21,F142,Stopped: cushion below $400,0.0,0.0
-2022-09-21,E133,Eval failed,0.0,0.0
-2022-09-21,E137,Eval failed,0.0,0.0
-2022-09-21,E140,Eval failed,0.0,0.0
-2022-09-21,E141,Eval failed,0.0,0.0
-2022-09-21,E143,Eval failed,0.0,0.0
-2022-09-21,E144,Eval failed,0.0,0.0
-2022-09-21,E145,Eval failed,0.0,0.0
-2022-09-22,E147,Eval bought,-88.2,-88.2
-2022-09-22,F127,Stopped: cushion below $400,0.0,0.0
-2022-09-23,E148,Eval bought,-88.2,-88.2
-2022-09-26,E149,Eval bought,-88.2,-88.2
-2022-09-26,E146,Eval failed,0.0,0.0
-2022-09-27,E150,Eval bought,-88.2,-88.2
-2022-09-28,E151,Eval bought,-88.2,-88.2
-2022-09-29,E152,Eval bought,-88.2,-88.2
-2022-09-30,E153,Eval bought,-88.2,-88.2
-2022-10-03,E154,Eval bought,-88.2,-88.2
-2022-10-04,E155,Eval bought,-88.2,-88.2
-2022-10-04,E147,Eval failed,0.0,0.0
-2022-10-04,E148,Eval failed,0.0,0.0
-2022-10-04,E149,Eval failed,0.0,0.0
-2022-10-04,E150,Eval failed,0.0,0.0
-2022-10-04,E151,Eval failed,0.0,0.0
-2022-10-05,E156,Eval bought,-88.2,-88.2
-2022-10-05,E154,Eval passed,0.0,0.0
-2022-10-06,F157,Funded account started,0.0,0.0
-2022-10-06,E158,Eval bought,-88.2,-88.2
-2022-10-07,E159,Eval bought,-88.2,-88.2
-2022-10-07,E152,Eval failed,0.0,0.0
-2022-10-07,E153,Eval failed,0.0,0.0
-2022-10-07,E155,Eval failed,0.0,0.0
-2022-10-07,E156,Eval failed,0.0,0.0
-2022-10-10,E160,Eval bought,-88.2,-88.2
-2022-10-11,E161,Eval bought,-88.2,-88.2
-2022-10-12,E162,Eval bought,-88.2,-88.2
-2022-10-12,E158,Eval failed,0.0,0.0
-2022-10-13,E163,Eval bought,-88.2,-88.2
-2022-10-14,E164,Eval bought,-88.2,-88.2
-2022-10-17,E165,Eval bought,-88.2,-88.2
-2022-10-17,F157,Stopped: cushion below $400,0.0,0.0
-2022-10-18,E166,Eval bought,-88.2,-88.2
-2022-10-19,E167,Eval bought,-88.2,-88.2
-2022-10-20,E168,Eval bought,-88.2,-88.2
-2022-10-20,E162,Eval passed,0.0,0.0
-2022-10-20,E163,Eval passed,0.0,0.0
-2022-10-20,E164,Eval passed,0.0,0.0
-2022-10-21,F169,Funded account started,0.0,0.0
-2022-10-21,F170,Funded account started,0.0,0.0
-2022-10-21,F171,Funded account started,0.0,0.0
-2022-10-24,E159,Eval passed,0.0,0.0
-2022-10-24,E160,Eval passed,0.0,0.0
-2022-10-24,E165,Eval passed,0.0,0.0
-2022-10-25,F172,Funded account started,0.0,0.0
-2022-10-25,F173,Funded account started,0.0,0.0
-2022-11-02,E161,Eval passed,0.0,0.0
-2022-11-07,E166,Eval failed,0.0,0.0
-2022-11-07,E167,Eval failed,0.0,0.0
-2022-11-07,E168,Eval failed,0.0,0.0
-2022-11-08,E174,Eval bought,-88.2,-88.2
-2022-11-09,E175,Eval bought,-88.2,-88.2
-2022-11-10,E176,Eval bought,-88.2,-88.2
-2022-11-10,F169,Payout,658.92,593.03
-2022-11-10,F170,Payout,658.92,593.03
-2022-11-10,F171,Payout,658.92,593.03
-2022-11-14,F169,Stopped: cushion below $400,0.0,0.0
-2022-11-14,F170,Stopped: cushion below $400,0.0,0.0
-2022-11-14,F171,Stopped: cushion below $400,0.0,0.0
-2022-11-15,F177,Funded account started,0.0,0.0
-2022-11-15,F178,Funded account started,0.0,0.0
-2022-11-15,E179,Eval bought,-88.2,-88.2
-2022-11-16,E180,Eval bought,-88.2,-88.2
-2022-11-17,E181,Eval bought,-88.2,-88.2
-2022-11-18,E175,Eval passed,0.0,0.0
-2022-11-21,F182,Funded account started,0.0,0.0
-2022-11-25,E174,Eval passed,0.0,0.0
-2022-11-25,E176,Eval passed,0.0,0.0
-2022-11-25,E179,Eval passed,0.0,0.0
-2022-11-25,E180,Eval passed,0.0,0.0
-2022-11-25,E181,Eval passed,0.0,0.0
-2022-11-28,F172,Payout,587.61,528.85
-2022-11-28,F173,Payout,587.61,528.85
-2022-11-30,F172,Stopped: cushion below $400,0.0,0.0
-2022-11-30,F173,Stopped: cushion below $400,0.0,0.0
-2022-12-01,F183,Funded account started,0.0,0.0
-2022-12-01,F184,Funded account started,0.0,0.0
-2022-12-01,E185,Eval bought,-88.2,-88.2
-2022-12-02,E186,Eval bought,-88.2,-88.2
-2022-12-13,F177,Payout,623.12,560.81
-2022-12-13,F178,Payout,623.12,560.81
-2022-12-13,F182,Payout,904.58,814.12
-2022-12-14,E185,Eval passed,0.0,0.0
-2022-12-14,E186,Eval passed,0.0,0.0
-2022-12-15,F177,Stopped: cushion below $400,0.0,0.0
-2022-12-15,F178,Stopped: cushion below $400,0.0,0.0
-2022-12-16,F187,Funded account started,0.0,0.0
-2022-12-16,F188,Funded account started,0.0,0.0
-2022-12-16,E189,Eval bought,-88.2,-88.2
-2022-12-19,E190,Eval bought,-88.2,-88.2
-2022-12-21,F187,Stopped: cushion below $400,0.0,0.0
-2022-12-21,F188,Stopped: cushion below $400,0.0,0.0
-2022-12-21,E189,Eval failed,0.0,0.0
-2022-12-22,F191,Funded account started,0.0,0.0
-2022-12-22,F192,Funded account started,0.0,0.0
-2022-12-22,E193,Eval bought,-88.2,-88.2
-2022-12-22,F183,Payout,2000.0,1800.0
-2022-12-22,F184,Payout,2000.0,1800.0
-2022-12-23,E194,Eval bought,-88.2,-88.2
-2022-12-27,E195,Eval bought,-88.2,-88.2
-2022-12-29,F182,Payout,2000.0,1800.0
-2023-01-03,E190,Eval failed,0.0,0.0
-2023-01-03,E193,Eval failed,0.0,0.0
-2023-01-03,E194,Eval failed,0.0,0.0
-2023-01-03,E195,Eval failed,0.0,0.0
-2023-01-04,E196,Eval bought,-88.2,-88.2
-2023-01-05,E197,Eval bought,-88.2,-88.2
-2023-01-06,E198,Eval bought,-88.2,-88.2
-2023-01-09,E199,Eval bought,-88.2,-88.2
-2023-01-11,E196,Eval failed,0.0,0.0
-2023-01-11,E197,Eval failed,0.0,0.0
-2023-01-11,E198,Eval failed,0.0,0.0
-2023-01-12,E200,Eval bought,-88.2,-88.2
-2023-01-12,F182,Stopped: cushion below $400,0.0,0.0
-2023-01-12,F191,Payout,804.28,723.85
-2023-01-12,F192,Payout,804.28,723.85
-2023-01-13,F201,Funded account started,0.0,0.0
-2023-01-13,E202,Eval bought,-88.2,-88.2
-2023-01-13,E199,Eval failed,0.0,0.0
-2023-01-16,E203,Eval bought,-88.2,-88.2
-2023-01-16,E200,Eval passed,0.0,0.0
-2023-01-17,E204,Eval bought,-88.2,-88.2
-2023-01-18,E205,Eval bought,-88.2,-88.2
-2023-01-23,F183,Payout,1660.06,1494.05
-2023-01-23,F184,Payout,1660.06,1494.05
+2022-07-26,E119,Eval bought,-88.2,-88.2
+2022-07-27,E120,Eval bought,-88.2,-88.2
+2022-08-02,E119,Eval passed,0.0,0.0
+2022-08-03,F117,Payout,1147.97,1033.18
+2022-08-03,E120,Eval passed,0.0,0.0
+2022-08-05,F109,Payout,1729.3,1556.37
+2022-08-05,F110,Payout,1729.3,1556.37
+2022-08-05,F111,Payout,1729.3,1556.37
+2022-08-05,F112,Payout,1729.3,1556.37
+2022-08-05,E118,Eval passed,0.0,0.0
+2022-08-12,F117,Stopped: cushion below $400,0.0,0.0
+2022-08-15,F121,Funded account started,0.0,0.0
+2022-08-15,E122,Eval bought,-88.2,-88.2
+2022-08-17,F109,Payout,1442.38,1298.14
+2022-08-17,F110,Payout,1442.38,1298.14
+2022-08-17,F111,Payout,1442.38,1298.14
+2022-08-17,F112,Payout,1442.38,1298.14
+2022-08-30,F121,Payout,856.03,770.43
+2022-08-30,E122,Eval failed,0.0,0.0
+2022-08-31,E123,Eval bought,-88.2,-88.2
+2022-08-31,F109,Payout,1575.9,1418.31
+2022-08-31,F109,Closed after its 4th payout,0.0,0.0
+2022-08-31,F110,Payout,1575.9,1418.31
+2022-08-31,F110,Closed after its 4th payout,0.0,0.0
+2022-08-31,F111,Payout,1575.9,1418.31
+2022-08-31,F111,Closed after its 4th payout,0.0,0.0
+2022-08-31,F112,Payout,1575.9,1418.31
+2022-08-31,F112,Closed after its 4th payout,0.0,0.0
+2022-09-01,F124,Funded account started,0.0,0.0
+2022-09-01,F125,Funded account started,0.0,0.0
+2022-09-01,F126,Funded account started,0.0,0.0
+2022-09-01,F127,Funded account started,0.0,0.0
+2022-09-01,E128,Eval bought,-88.2,-88.2
+2022-09-02,E129,Eval bought,-88.2,-88.2
+2022-09-05,E130,Eval bought,-88.2,-88.2
+2022-09-06,E131,Eval bought,-88.2,-88.2
+2022-09-09,F121,Payout,1117.89,1006.1
+2022-09-13,F124,Payout,595.42,535.88
+2022-09-13,F125,Payout,595.42,535.88
+2022-09-13,F126,Payout,595.42,535.88
+2022-09-13,F127,Payout,595.42,535.88
+2022-09-15,F124,Stopped: cushion below $400,0.0,0.0
+2022-09-15,F125,Stopped: cushion below $400,0.0,0.0
+2022-09-15,F126,Stopped: cushion below $400,0.0,0.0
+2022-09-15,F127,Stopped: cushion below $400,0.0,0.0
+2022-09-16,E132,Eval bought,-88.2,-88.2
+2022-09-19,E133,Eval bought,-88.2,-88.2
+2022-09-20,E134,Eval bought,-88.2,-88.2
+2022-09-21,E135,Eval bought,-88.2,-88.2
+2022-09-21,E123,Eval failed,0.0,0.0
+2022-09-21,E128,Eval failed,0.0,0.0
+2022-09-21,E129,Eval failed,0.0,0.0
+2022-09-21,E130,Eval failed,0.0,0.0
+2022-09-21,E131,Eval failed,0.0,0.0
+2022-09-21,E132,Eval failed,0.0,0.0
+2022-09-22,E136,Eval bought,-88.2,-88.2
+2022-09-22,F121,Stopped: cushion below $400,0.0,0.0
+2022-09-23,E137,Eval bought,-88.2,-88.2
+2022-09-26,E138,Eval bought,-88.2,-88.2
+2022-09-26,E133,Eval failed,0.0,0.0
+2022-09-26,E134,Eval failed,0.0,0.0
+2022-09-27,E139,Eval bought,-88.2,-88.2
+2022-09-28,E140,Eval bought,-88.2,-88.2
+2022-09-29,E141,Eval bought,-88.2,-88.2
+2022-09-30,E142,Eval bought,-88.2,-88.2
+2022-10-03,E143,Eval bought,-88.2,-88.2
+2022-10-04,E144,Eval bought,-88.2,-88.2
+2022-10-04,E135,Eval failed,0.0,0.0
+2022-10-04,E136,Eval failed,0.0,0.0
+2022-10-04,E137,Eval failed,0.0,0.0
+2022-10-04,E138,Eval failed,0.0,0.0
+2022-10-04,E139,Eval failed,0.0,0.0
+2022-10-04,E140,Eval failed,0.0,0.0
+2022-10-05,E145,Eval bought,-88.2,-88.2
+2022-10-05,E143,Eval passed,0.0,0.0
+2022-10-06,F146,Funded account started,0.0,0.0
+2022-10-06,E147,Eval bought,-88.2,-88.2
+2022-10-07,E148,Eval bought,-88.2,-88.2
+2022-10-07,E141,Eval failed,0.0,0.0
+2022-10-07,E142,Eval failed,0.0,0.0
+2022-10-07,E144,Eval failed,0.0,0.0
+2022-10-07,E145,Eval failed,0.0,0.0
+2022-10-10,E149,Eval bought,-88.2,-88.2
+2022-10-11,E150,Eval bought,-88.2,-88.2
+2022-10-12,E151,Eval bought,-88.2,-88.2
+2022-10-12,E147,Eval failed,0.0,0.0
+2022-10-13,E152,Eval bought,-88.2,-88.2
+2022-10-14,E153,Eval bought,-88.2,-88.2
+2022-10-17,E154,Eval bought,-88.2,-88.2
+2022-10-17,F146,Stopped: cushion below $400,0.0,0.0
+2022-10-18,E155,Eval bought,-88.2,-88.2
+2022-10-19,E156,Eval bought,-88.2,-88.2
+2022-10-20,E157,Eval bought,-88.2,-88.2
+2022-10-20,E151,Eval passed,0.0,0.0
+2022-10-20,E152,Eval passed,0.0,0.0
+2022-10-20,E153,Eval passed,0.0,0.0
+2022-10-21,F158,Funded account started,0.0,0.0
+2022-10-21,F159,Funded account started,0.0,0.0
+2022-10-21,F160,Funded account started,0.0,0.0
+2022-10-24,E148,Eval passed,0.0,0.0
+2022-10-24,E149,Eval passed,0.0,0.0
+2022-10-24,E154,Eval passed,0.0,0.0
+2022-10-25,F161,Funded account started,0.0,0.0
+2022-10-25,F162,Funded account started,0.0,0.0
+2022-11-02,E150,Eval passed,0.0,0.0
+2022-11-07,E155,Eval failed,0.0,0.0
+2022-11-07,E156,Eval failed,0.0,0.0
+2022-11-07,E157,Eval failed,0.0,0.0
+2022-11-08,E163,Eval bought,-88.2,-88.2
+2022-11-09,E164,Eval bought,-88.2,-88.2
+2022-11-10,E165,Eval bought,-88.2,-88.2
+2022-11-10,F158,Payout,658.92,593.03
+2022-11-10,F159,Payout,658.92,593.03
+2022-11-10,F160,Payout,658.92,593.03
+2022-11-14,F158,Stopped: cushion below $400,0.0,0.0
+2022-11-14,F159,Stopped: cushion below $400,0.0,0.0
+2022-11-14,F160,Stopped: cushion below $400,0.0,0.0
+2022-11-15,F166,Funded account started,0.0,0.0
+2022-11-15,F167,Funded account started,0.0,0.0
+2022-11-15,E168,Eval bought,-88.2,-88.2
+2022-11-16,E169,Eval bought,-88.2,-88.2
+2022-11-17,E170,Eval bought,-88.2,-88.2
+2022-11-18,E164,Eval passed,0.0,0.0
+2022-11-21,F171,Funded account started,0.0,0.0
+2022-11-28,E168,Eval passed,0.0,0.0
+2022-11-28,E169,Eval passed,0.0,0.0
+2022-11-28,E170,Eval passed,0.0,0.0
+2022-12-02,F161,Stopped: cushion below $400,0.0,0.0
+2022-12-02,F162,Stopped: cushion below $400,0.0,0.0
+2022-12-02,E163,Eval passed,0.0,0.0
+2022-12-02,E165,Eval passed,0.0,0.0
+2022-12-05,F172,Funded account started,0.0,0.0
+2022-12-05,F173,Funded account started,0.0,0.0
+2022-12-05,E174,Eval bought,-88.2,-88.2
+2022-12-06,E175,Eval bought,-88.2,-88.2
+2022-12-09,F166,Stopped: cushion below $400,0.0,0.0
+2022-12-09,F167,Stopped: cushion below $400,0.0,0.0
+2022-12-09,F171,Stopped: cushion below $400,0.0,0.0
+2022-12-09,E174,Eval failed,0.0,0.0
+2022-12-09,E175,Eval failed,0.0,0.0
+2022-12-12,F176,Funded account started,0.0,0.0
+2022-12-12,F177,Funded account started,0.0,0.0
+2022-12-12,F178,Funded account started,0.0,0.0
+2022-12-12,E179,Eval bought,-88.2,-88.2
+2022-12-13,E180,Eval bought,-88.2,-88.2
+2022-12-14,E181,Eval bought,-88.2,-88.2
+2022-12-15,E182,Eval bought,-88.2,-88.2
+2022-12-16,E183,Eval bought,-88.2,-88.2
+2022-12-21,F176,Stopped: cushion below $400,0.0,0.0
+2022-12-21,F177,Stopped: cushion below $400,0.0,0.0
+2022-12-21,F178,Stopped: cushion below $400,0.0,0.0
+2022-12-21,E180,Eval failed,0.0,0.0
+2022-12-21,E181,Eval failed,0.0,0.0
+2022-12-21,E182,Eval failed,0.0,0.0
+2022-12-21,E183,Eval failed,0.0,0.0
+2022-12-22,E184,Eval bought,-88.2,-88.2
+2022-12-22,F172,Payout,2000.0,1800.0
+2022-12-22,F173,Payout,2000.0,1800.0
+2022-12-23,E185,Eval bought,-88.2,-88.2
+2022-12-27,E186,Eval bought,-88.2,-88.2
+2022-12-28,E187,Eval bought,-88.2,-88.2
+2022-12-29,E188,Eval bought,-88.2,-88.2
+2022-12-30,E189,Eval bought,-88.2,-88.2
+2023-01-03,E190,Eval bought,-88.2,-88.2
+2023-01-03,E184,Eval failed,0.0,0.0
+2023-01-03,E185,Eval failed,0.0,0.0
+2023-01-03,E186,Eval failed,0.0,0.0
+2023-01-03,E187,Eval failed,0.0,0.0
+2023-01-04,E191,Eval bought,-88.2,-88.2
+2023-01-04,E179,Eval passed,0.0,0.0
+2023-01-05,F192,Funded account started,0.0,0.0
+2023-01-05,E193,Eval bought,-88.2,-88.2
+2023-01-06,E194,Eval bought,-88.2,-88.2
+2023-01-09,E195,Eval bought,-88.2,-88.2
+2023-01-11,E188,Eval failed,0.0,0.0
+2023-01-11,E189,Eval failed,0.0,0.0
+2023-01-11,E190,Eval failed,0.0,0.0
+2023-01-11,E191,Eval failed,0.0,0.0
+2023-01-11,E193,Eval failed,0.0,0.0
+2023-01-11,E194,Eval failed,0.0,0.0
+2023-01-12,E196,Eval bought,-88.2,-88.2
+2023-01-13,E197,Eval bought,-88.2,-88.2
+2023-01-13,E195,Eval failed,0.0,0.0
+2023-01-16,E198,Eval bought,-88.2,-88.2
+2023-01-16,E196,Eval passed,0.0,0.0
+2023-01-17,F199,Funded account started,0.0,0.0
+2023-01-17,E200,Eval bought,-88.2,-88.2
+2023-01-18,E201,Eval bought,-88.2,-88.2
+2023-01-19,E202,Eval bought,-88.2,-88.2
+2023-01-20,E203,Eval bought,-88.2,-88.2
+2023-01-23,F172,Payout,1825.97,1643.37
+2023-01-23,F173,Payout,1825.97,1643.37
+2023-01-23,F192,Payout,644.32,579.89
+2023-01-26,E197,Eval failed,0.0,0.0
+2023-01-26,E198,Eval failed,0.0,0.0
+2023-01-26,E200,Eval failed,0.0,0.0
+2023-01-26,E201,Eval failed,0.0,0.0
 2023-01-26,E202,Eval failed,0.0,0.0
-2023-01-26,E203,Eval failed,0.0,0.0
-2023-01-26,E204,Eval failed,0.0,0.0
-2023-01-26,E205,Eval failed,0.0,0.0
-2023-01-27,E206,Eval bought,-88.2,-88.2
-2023-01-30,E207,Eval bought,-88.2,-88.2
-2023-01-30,F201,Payout,1309.49,1178.54
-2023-01-31,E208,Eval bought,-88.2,-88.2
-2023-01-31,F191,Payout,1516.98,1365.29
-2023-01-31,F192,Payout,1516.98,1365.29
-2023-01-31,E206,Eval passed,0.0,0.0
-2023-02-01,E209,Eval bought,-88.2,-88.2
-2023-02-01,E207,Eval passed,0.0,0.0
-2023-02-03,E208,Eval passed,0.0,0.0
-2023-02-07,F183,Payout,1457.88,1312.09
-2023-02-07,F184,Payout,1457.88,1312.09
-2023-02-08,F201,Payout,1549.44,1394.5
-2023-02-10,E209,Eval passed,0.0,0.0
-2023-02-15,F191,Payout,1223.7,1101.33
-2023-02-15,F192,Payout,1223.7,1101.33
-2023-02-20,F191,Stopped: cushion below $400,0.0,0.0
-2023-02-20,F192,Stopped: cushion below $400,0.0,0.0
-2023-02-21,F210,Funded account started,0.0,0.0
-2023-02-21,F211,Funded account started,0.0,0.0
-2023-02-21,E212,Eval bought,-88.2,-88.2
-2023-02-22,E213,Eval bought,-88.2,-88.2
-2023-02-23,F183,Payout,1498.63,1348.77
-2023-02-23,F183,Closed after its 4th payout,0.0,0.0
-2023-02-23,F184,Payout,1498.63,1348.77
-2023-02-23,F184,Closed after its 4th payout,0.0,0.0
-2023-02-24,F214,Funded account started,0.0,0.0
-2023-02-24,F215,Funded account started,0.0,0.0
-2023-02-24,E216,Eval bought,-88.2,-88.2
-2023-02-27,E217,Eval bought,-88.2,-88.2
-2023-03-01,F201,Stopped: cushion below $400,0.0,0.0
-2023-03-02,F218,Funded account started,0.0,0.0
-2023-03-02,E219,Eval bought,-88.2,-88.2
-2023-03-02,E217,Eval passed,0.0,0.0
-2023-03-09,E212,Eval passed,0.0,0.0
-2023-03-09,E213,Eval passed,0.0,0.0
-2023-03-10,F210,Payout,529.38,476.45
-2023-03-10,F211,Payout,529.38,476.45
-2023-03-13,E216,Eval passed,0.0,0.0
-2023-03-13,E219,Eval passed,0.0,0.0
-2023-03-14,F210,Stopped: cushion below $400,0.0,0.0
-2023-03-14,F211,Stopped: cushion below $400,0.0,0.0
-2023-03-14,F214,Stopped: cushion below $400,0.0,0.0
-2023-03-14,F215,Stopped: cushion below $400,0.0,0.0
-2023-03-15,F220,Funded account started,0.0,0.0
-2023-03-15,F221,Funded account started,0.0,0.0
-2023-03-15,F222,Funded account started,0.0,0.0
-2023-03-15,F223,Funded account started,0.0,0.0
-2023-03-15,E224,Eval bought,-88.2,-88.2
-2023-03-16,E225,Eval bought,-88.2,-88.2
-2023-03-17,E226,Eval bought,-88.2,-88.2
-2023-03-20,E227,Eval bought,-88.2,-88.2
-2023-03-21,E224,Eval failed,0.0,0.0
-2023-03-22,E228,Eval bought,-88.2,-88.2
-2023-03-22,E225,Eval failed,0.0,0.0
-2023-03-22,E226,Eval failed,0.0,0.0
-2023-03-22,E227,Eval failed,0.0,0.0
-2023-03-23,E229,Eval bought,-88.2,-88.2
-2023-03-24,E230,Eval bought,-88.2,-88.2
-2023-03-24,F218,Stopped: cushion below $400,0.0,0.0
-2023-03-27,F231,Funded account started,0.0,0.0
-2023-03-27,E232,Eval bought,-88.2,-88.2
-2023-03-27,F220,Stopped: cushion below $400,0.0,0.0
-2023-03-27,F221,Stopped: cushion below $400,0.0,0.0
-2023-03-27,F222,Stopped: cushion below $400,0.0,0.0
-2023-03-27,F223,Stopped: cushion below $400,0.0,0.0
-2023-03-28,E233,Eval bought,-88.2,-88.2
-2023-03-29,E234,Eval bought,-88.2,-88.2
-2023-03-30,E235,Eval bought,-88.2,-88.2
-2023-03-31,E236,Eval bought,-88.2,-88.2
-2023-04-03,E237,Eval bought,-88.2,-88.2
-2023-04-19,F231,Payout,2000.0,1800.0
-2023-04-19,E228,Eval passed,0.0,0.0
-2023-04-19,E229,Eval passed,0.0,0.0
+2023-01-27,E204,Eval bought,-88.2,-88.2
+2023-01-27,F192,Stopped: cushion below $400,0.0,0.0
+2023-01-30,E205,Eval bought,-88.2,-88.2
+2023-01-31,E206,Eval bought,-88.2,-88.2
+2023-01-31,F199,Payout,688.56,619.7
+2023-02-01,E207,Eval bought,-88.2,-88.2
+2023-02-02,E208,Eval bought,-88.2,-88.2
+2023-02-02,F199,Stopped: cushion below $400,0.0,0.0
+2023-02-03,E209,Eval bought,-88.2,-88.2
+2023-02-03,E204,Eval passed,0.0,0.0
+2023-02-03,E205,Eval passed,0.0,0.0
+2023-02-03,E206,Eval passed,0.0,0.0
+2023-02-06,F210,Funded account started,0.0,0.0
+2023-02-06,F211,Funded account started,0.0,0.0
+2023-02-06,F212,Funded account started,0.0,0.0
+2023-02-06,E213,Eval bought,-88.2,-88.2
+2023-02-06,E208,Eval passed,0.0,0.0
+2023-02-07,F172,Payout,1261.83,1135.65
+2023-02-07,F173,Payout,1261.83,1135.65
+2023-02-09,E203,Eval passed,0.0,0.0
+2023-02-10,E207,Eval passed,0.0,0.0
+2023-02-14,E213,Eval failed,0.0,0.0
+2023-02-15,E214,Eval bought,-88.2,-88.2
+2023-02-15,E209,Eval failed,0.0,0.0
+2023-02-16,E215,Eval bought,-88.2,-88.2
+2023-02-23,F172,Payout,1400.61,1260.55
+2023-02-23,F172,Closed after its 4th payout,0.0,0.0
+2023-02-23,F173,Payout,1400.61,1260.55
+2023-02-23,F173,Closed after its 4th payout,0.0,0.0
+2023-02-23,F210,Payout,516.49,464.84
+2023-02-23,F211,Payout,516.49,464.84
+2023-02-23,F212,Payout,516.49,464.84
+2023-02-24,F216,Funded account started,0.0,0.0
+2023-02-24,F217,Funded account started,0.0,0.0
+2023-02-24,E218,Eval bought,-88.2,-88.2
+2023-02-27,E219,Eval bought,-88.2,-88.2
+2023-02-27,F210,Stopped: cushion below $400,0.0,0.0
+2023-02-27,F211,Stopped: cushion below $400,0.0,0.0
+2023-02-27,F212,Stopped: cushion below $400,0.0,0.0
+2023-02-28,F220,Funded account started,0.0,0.0
+2023-02-28,E221,Eval bought,-88.2,-88.2
+2023-03-01,E222,Eval bought,-88.2,-88.2
+2023-03-01,E214,Eval passed,0.0,0.0
+2023-03-02,F223,Funded account started,0.0,0.0
+2023-03-02,E224,Eval bought,-88.2,-88.2
+2023-03-02,E219,Eval passed,0.0,0.0
+2023-03-03,F225,Funded account started,0.0,0.0
+2023-03-09,E215,Eval passed,0.0,0.0
+2023-03-13,E218,Eval passed,0.0,0.0
+2023-03-13,E221,Eval passed,0.0,0.0
+2023-03-13,E222,Eval passed,0.0,0.0
+2023-03-13,E224,Eval passed,0.0,0.0
+2023-03-14,F216,Stopped: cushion below $400,0.0,0.0
+2023-03-14,F217,Stopped: cushion below $400,0.0,0.0
+2023-03-15,F226,Funded account started,0.0,0.0
+2023-03-15,F227,Funded account started,0.0,0.0
+2023-03-15,E228,Eval bought,-88.2,-88.2
+2023-03-16,E229,Eval bought,-88.2,-88.2
+2023-03-21,E228,Eval failed,0.0,0.0
+2023-03-22,E230,Eval bought,-88.2,-88.2
+2023-03-22,E229,Eval failed,0.0,0.0
+2023-03-23,E231,Eval bought,-88.2,-88.2
+2023-03-23,F220,Stopped: cushion below $400,0.0,0.0
+2023-03-24,F232,Funded account started,0.0,0.0
+2023-03-24,E233,Eval bought,-88.2,-88.2
+2023-03-24,F223,Stopped: cushion below $400,0.0,0.0
+2023-03-24,F225,Stopped: cushion below $400,0.0,0.0
+2023-03-27,F234,Funded account started,0.0,0.0
+2023-03-27,F235,Funded account started,0.0,0.0
+2023-03-27,E236,Eval bought,-88.2,-88.2
+2023-03-27,F226,Stopped: cushion below $400,0.0,0.0
+2023-03-27,F227,Stopped: cushion below $400,0.0,0.0
+2023-03-28,E237,Eval bought,-88.2,-88.2
+2023-03-29,E238,Eval bought,-88.2,-88.2
+2023-03-30,E239,Eval bought,-88.2,-88.2
+2023-04-19,F232,Payout,1801.3,1621.17
+2023-04-19,F234,Payout,2000.0,1800.0
+2023-04-19,F235,Payout,2000.0,1800.0
 2023-04-19,E230,Eval passed,0.0,0.0
-2023-04-19,E232,Eval passed,0.0,0.0
+2023-04-19,E231,Eval passed,0.0,0.0
 2023-04-19,E233,Eval passed,0.0,0.0
-2023-04-19,E234,Eval passed,0.0,0.0
-2023-04-19,E235,Eval passed,0.0,0.0
 2023-04-19,E236,Eval passed,0.0,0.0
-2023-04-20,F238,Funded account started,0.0,0.0
-2023-04-20,F239,Funded account started,0.0,0.0
+2023-04-19,E237,Eval passed,0.0,0.0
+2023-04-19,E238,Eval passed,0.0,0.0
+2023-04-19,E239,Eval passed,0.0,0.0
 2023-04-20,F240,Funded account started,0.0,0.0
 2023-04-20,F241,Funded account started,0.0,0.0
-2023-04-20,E237,Eval passed,0.0,0.0
-2023-05-12,F231,Payout,1692.75,1523.48
-2023-05-12,F238,Payout,567.01,510.31
-2023-05-12,F239,Payout,567.01,510.31
+2023-05-12,F232,Payout,1590.29,1431.26
+2023-05-12,F234,Payout,1692.75,1523.48
+2023-05-12,F235,Payout,1692.75,1523.48
 2023-05-12,F240,Payout,567.01,510.31
 2023-05-12,F241,Payout,567.01,510.31
-2023-05-26,F231,Payout,2000.0,1800.0
-2023-05-26,F238,Payout,2000.0,1800.0
-2023-05-26,F239,Payout,2000.0,1800.0
+2023-05-26,F232,Payout,2000.0,1800.0
+2023-05-26,F234,Payout,2000.0,1800.0
+2023-05-26,F235,Payout,2000.0,1800.0
 2023-05-26,F240,Payout,2000.0,1800.0
 2023-05-26,F241,Payout,2000.0,1800.0
-2023-06-19,F231,Payout,2000.0,1800.0
-2023-06-19,F231,Closed after its 4th payout,0.0,0.0
-2023-06-19,F238,Payout,2000.0,1800.0
-2023-06-19,F239,Payout,2000.0,1800.0
+2023-06-19,F232,Payout,2000.0,1800.0
+2023-06-19,F232,Closed after its 4th payout,0.0,0.0
+2023-06-19,F234,Payout,2000.0,1800.0
+2023-06-19,F234,Closed after its 4th payout,0.0,0.0
+2023-06-19,F235,Payout,2000.0,1800.0
+2023-06-19,F235,Closed after its 4th payout,0.0,0.0
 2023-06-19,F240,Payout,2000.0,1800.0
 2023-06-19,F241,Payout,2000.0,1800.0
 2023-06-20,F242,Funded account started,0.0,0.0
-2023-06-20,E243,Eval bought,-88.2,-88.2
-2023-07-06,F238,Payout,1636.69,1473.02
-2023-07-06,F238,Closed after its 4th payout,0.0,0.0
-2023-07-06,F239,Payout,1636.69,1473.02
-2023-07-06,F239,Closed after its 4th payout,0.0,0.0
-2023-07-06,F240,Payout,1636.69,1473.02
-2023-07-06,F240,Closed after its 4th payout,0.0,0.0
-2023-07-06,F241,Payout,1636.69,1473.02
-2023-07-06,F241,Closed after its 4th payout,0.0,0.0
-2023-07-07,F244,Funded account started,0.0,0.0
-2023-07-07,F245,Funded account started,0.0,0.0
-2023-07-07,F246,Funded account started,0.0,0.0
-2023-07-07,F247,Funded account started,0.0,0.0
-2023-07-07,E248,Eval bought,-88.2,-88.2
-2023-07-10,E249,Eval bought,-88.2,-88.2
-2023-07-11,E250,Eval bought,-88.2,-88.2
-2023-07-12,E251,Eval bought,-88.2,-88.2
-2023-07-19,E243,Eval failed,0.0,0.0
-2023-07-19,E248,Eval failed,0.0,0.0
-2023-07-19,E249,Eval failed,0.0,0.0
-2023-07-19,E250,Eval failed,0.0,0.0
-2023-07-19,E251,Eval failed,0.0,0.0
-2023-07-20,E252,Eval bought,-88.2,-88.2
-2023-07-21,E253,Eval bought,-88.2,-88.2
-2023-07-24,E254,Eval bought,-88.2,-88.2
-2023-07-24,E252,Eval failed,0.0,0.0
-2023-07-25,E255,Eval bought,-88.2,-88.2
-2023-07-25,E253,Eval failed,0.0,0.0
-2023-07-26,E256,Eval bought,-88.2,-88.2
-2023-07-27,E257,Eval bought,-88.2,-88.2
-2023-07-28,E258,Eval bought,-88.2,-88.2
-2023-07-28,E254,Eval failed,0.0,0.0
-2023-07-28,E255,Eval failed,0.0,0.0
-2023-07-28,E256,Eval failed,0.0,0.0
-2023-07-31,E259,Eval bought,-88.2,-88.2
+2023-06-20,F243,Funded account started,0.0,0.0
+2023-06-20,F244,Funded account started,0.0,0.0
+2023-06-20,E245,Eval bought,-88.2,-88.2
+2023-06-21,E246,Eval bought,-88.2,-88.2
+2023-06-22,E247,Eval bought,-88.2,-88.2
+2023-06-28,E245,Eval passed,0.0,0.0
+2023-07-05,E246,Eval passed,0.0,0.0
+2023-07-05,E247,Eval passed,0.0,0.0
+2023-07-31,F240,Stopped: cushion below $400,0.0,0.0
+2023-07-31,F241,Stopped: cushion below $400,0.0,0.0
 2023-07-31,F242,Stopped: cushion below $400,0.0,0.0
+2023-07-31,F243,Stopped: cushion below $400,0.0,0.0
 2023-07-31,F244,Stopped: cushion below $400,0.0,0.0
-2023-07-31,F245,Stopped: cushion below $400,0.0,0.0
-2023-07-31,F246,Stopped: cushion below $400,0.0,0.0
-2023-07-31,F247,Stopped: cushion below $400,0.0,0.0
-2023-08-01,E260,Eval bought,-88.2,-88.2
-2023-08-02,E261,Eval bought,-88.2,-88.2
-2023-08-03,E262,Eval bought,-88.2,-88.2
-2023-08-04,E263,Eval bought,-88.2,-88.2
-2023-08-07,E264,Eval bought,-88.2,-88.2
-2023-08-08,E265,Eval bought,-88.2,-88.2
-2023-08-09,E266,Eval bought,-88.2,-88.2
-2023-08-17,E257,Eval failed,0.0,0.0
-2023-08-17,E258,Eval failed,0.0,0.0
-2023-08-17,E259,Eval failed,0.0,0.0
-2023-08-17,E260,Eval failed,0.0,0.0
-2023-08-17,E261,Eval failed,0.0,0.0
-2023-08-17,E262,Eval failed,0.0,0.0
-2023-08-17,E263,Eval failed,0.0,0.0
-2023-08-18,E267,Eval bought,-88.2,-88.2
-2023-08-21,E268,Eval bought,-88.2,-88.2
-2023-08-22,E269,Eval bought,-88.2,-88.2
-2023-08-23,E270,Eval bought,-88.2,-88.2
-2023-08-24,E271,Eval bought,-88.2,-88.2
-2023-08-25,E272,Eval bought,-88.2,-88.2
-2023-08-25,E268,Eval passed,0.0,0.0
-2023-08-28,F273,Funded account started,0.0,0.0
-2023-08-28,E274,Eval bought,-88.2,-88.2
+2023-08-01,F248,Funded account started,0.0,0.0
+2023-08-01,F249,Funded account started,0.0,0.0
+2023-08-01,F250,Funded account started,0.0,0.0
+2023-08-01,F251,Funded account started,0.0,0.0
+2023-08-01,F252,Funded account started,0.0,0.0
+2023-08-01,E253,Eval bought,-88.2,-88.2
+2023-08-02,E254,Eval bought,-88.2,-88.2
+2023-08-03,E255,Eval bought,-88.2,-88.2
+2023-08-04,E256,Eval bought,-88.2,-88.2
+2023-08-07,E257,Eval bought,-88.2,-88.2
+2023-08-15,E253,Eval failed,0.0,0.0
+2023-08-15,E254,Eval failed,0.0,0.0
+2023-08-15,E255,Eval failed,0.0,0.0
+2023-08-15,E256,Eval failed,0.0,0.0
+2023-08-15,E257,Eval failed,0.0,0.0
+2023-08-16,E258,Eval bought,-88.2,-88.2
+2023-08-17,E259,Eval bought,-88.2,-88.2
+2023-08-18,E260,Eval bought,-88.2,-88.2
+2023-08-18,F248,Stopped: cushion below $400,0.0,0.0
+2023-08-18,F249,Stopped: cushion below $400,0.0,0.0
+2023-08-18,F250,Stopped: cushion below $400,0.0,0.0
+2023-08-18,F251,Stopped: cushion below $400,0.0,0.0
+2023-08-18,F252,Stopped: cushion below $400,0.0,0.0
+2023-08-21,E261,Eval bought,-88.2,-88.2
+2023-08-22,E262,Eval bought,-88.2,-88.2
+2023-08-23,E263,Eval bought,-88.2,-88.2
+2023-08-24,E264,Eval bought,-88.2,-88.2
+2023-08-25,E265,Eval bought,-88.2,-88.2
+2023-08-25,E258,Eval passed,0.0,0.0
+2023-08-25,E259,Eval passed,0.0,0.0
+2023-08-25,E261,Eval passed,0.0,0.0
+2023-08-28,F266,Funded account started,0.0,0.0
+2023-08-28,F267,Funded account started,0.0,0.0
+2023-08-28,F268,Funded account started,0.0,0.0
+2023-08-28,E269,Eval bought,-88.2,-88.2
+2023-08-29,E270,Eval bought,-88.2,-88.2
+2023-08-29,E260,Eval passed,0.0,0.0
+2023-08-29,E262,Eval passed,0.0,0.0
+2023-08-29,E263,Eval passed,0.0,0.0
 2023-08-29,E264,Eval passed,0.0,0.0
-2023-08-29,E265,Eval passed,0.0,0.0
-2023-08-29,E266,Eval passed,0.0,0.0
-2023-08-29,E267,Eval passed,0.0,0.0
-2023-08-29,E269,Eval passed,0.0,0.0
-2023-08-29,E270,Eval passed,0.0,0.0
-2023-08-29,E271,Eval passed,0.0,0.0
-2023-08-30,F275,Funded account started,0.0,0.0
-2023-08-30,F276,Funded account started,0.0,0.0
-2023-08-30,F277,Funded account started,0.0,0.0
-2023-08-30,F278,Funded account started,0.0,0.0
-2023-08-30,E272,Eval passed,0.0,0.0
-2023-09-06,E274,Eval passed,0.0,0.0
-2023-09-15,F273,Payout,2000.0,1800.0
-2023-09-20,F275,Payout,1426.88,1284.19
-2023-09-20,F276,Payout,1426.88,1284.19
-2023-09-20,F277,Payout,1426.88,1284.19
-2023-09-20,F278,Payout,1426.88,1284.19
-2023-09-25,F275,Stopped: cushion below $400,0.0,0.0
-2023-09-25,F276,Stopped: cushion below $400,0.0,0.0
-2023-09-25,F277,Stopped: cushion below $400,0.0,0.0
-2023-09-25,F278,Stopped: cushion below $400,0.0,0.0
-2023-09-26,F279,Funded account started,0.0,0.0
-2023-09-26,F280,Funded account started,0.0,0.0
-2023-09-26,F281,Funded account started,0.0,0.0
-2023-09-26,F282,Funded account started,0.0,0.0
-2023-09-26,E283,Eval bought,-88.2,-88.2
-2023-09-27,E284,Eval bought,-88.2,-88.2
-2023-09-28,E285,Eval bought,-88.2,-88.2
-2023-09-29,E286,Eval bought,-88.2,-88.2
-2023-09-29,F273,Payout,2000.0,1800.0
-2023-10-02,E284,Eval passed,0.0,0.0
-2023-10-03,E285,Eval passed,0.0,0.0
-2023-10-03,E286,Eval passed,0.0,0.0
-2023-10-05,F279,Stopped: cushion below $400,0.0,0.0
-2023-10-05,F280,Stopped: cushion below $400,0.0,0.0
-2023-10-05,F281,Stopped: cushion below $400,0.0,0.0
-2023-10-05,F282,Stopped: cushion below $400,0.0,0.0
-2023-10-05,E283,Eval failed,0.0,0.0
-2023-10-06,F287,Funded account started,0.0,0.0
-2023-10-06,F288,Funded account started,0.0,0.0
-2023-10-06,F289,Funded account started,0.0,0.0
-2023-10-06,F290,Funded account started,0.0,0.0
-2023-10-06,E291,Eval bought,-88.2,-88.2
-2023-10-09,E292,Eval bought,-88.2,-88.2
-2023-10-10,E293,Eval bought,-88.2,-88.2
-2023-10-11,E294,Eval bought,-88.2,-88.2
-2023-10-12,E295,Eval bought,-88.2,-88.2
-2023-10-12,E291,Eval failed,0.0,0.0
-2023-10-12,E292,Eval failed,0.0,0.0
-2023-10-13,E296,Eval bought,-88.2,-88.2
-2023-10-16,E297,Eval bought,-88.2,-88.2
-2023-10-20,F273,Stopped: cushion below $400,0.0,0.0
-2023-10-23,E298,Eval bought,-88.2,-88.2
-2023-10-23,F287,Stopped: cushion below $400,0.0,0.0
-2023-10-23,F288,Stopped: cushion below $400,0.0,0.0
-2023-10-23,F289,Stopped: cushion below $400,0.0,0.0
-2023-10-23,F290,Stopped: cushion below $400,0.0,0.0
-2023-10-23,E293,Eval failed,0.0,0.0
-2023-10-23,E294,Eval failed,0.0,0.0
-2023-10-24,E299,Eval bought,-88.2,-88.2
-2023-10-24,E295,Eval failed,0.0,0.0
-2023-10-24,E296,Eval failed,0.0,0.0
-2023-10-24,E297,Eval failed,0.0,0.0
-2023-10-25,E300,Eval bought,-88.2,-88.2
-2023-10-26,E301,Eval bought,-88.2,-88.2
-2023-10-27,E302,Eval bought,-88.2,-88.2
-2023-10-30,E303,Eval bought,-88.2,-88.2
-2023-10-31,E304,Eval bought,-88.2,-88.2
-2023-11-01,E305,Eval bought,-88.2,-88.2
-2023-11-02,E306,Eval bought,-88.2,-88.2
-2023-11-03,E307,Eval bought,-88.2,-88.2
-2023-11-16,E298,Eval failed,0.0,0.0
-2023-11-16,E299,Eval failed,0.0,0.0
-2023-11-16,E300,Eval failed,0.0,0.0
-2023-11-16,E301,Eval failed,0.0,0.0
-2023-11-16,E302,Eval failed,0.0,0.0
-2023-11-16,E303,Eval failed,0.0,0.0
-2023-11-16,E304,Eval failed,0.0,0.0
-2023-11-16,E305,Eval failed,0.0,0.0
-2023-11-16,E306,Eval failed,0.0,0.0
-2023-11-16,E307,Eval failed,0.0,0.0
-2023-11-17,E308,Eval bought,-88.2,-88.2
-2023-11-20,E309,Eval bought,-88.2,-88.2
-2023-11-21,E310,Eval bought,-88.2,-88.2
-2023-11-22,E311,Eval bought,-88.2,-88.2
-2023-11-23,E312,Eval bought,-88.2,-88.2
-2023-11-24,E313,Eval bought,-88.2,-88.2
-2023-11-27,E314,Eval bought,-88.2,-88.2
-2023-11-28,E315,Eval bought,-88.2,-88.2
-2023-11-29,E316,Eval bought,-88.2,-88.2
-2023-11-30,E317,Eval bought,-88.2,-88.2
-2023-12-04,E308,Eval failed,0.0,0.0
-2023-12-04,E309,Eval failed,0.0,0.0
-2023-12-04,E310,Eval failed,0.0,0.0
-2023-12-04,E311,Eval failed,0.0,0.0
-2023-12-04,E312,Eval failed,0.0,0.0
-2023-12-04,E313,Eval failed,0.0,0.0
-2023-12-04,E314,Eval failed,0.0,0.0
-2023-12-04,E315,Eval failed,0.0,0.0
-2023-12-04,E316,Eval failed,0.0,0.0
-2023-12-05,E318,Eval bought,-88.2,-88.2
-2023-12-06,E319,Eval bought,-88.2,-88.2
-2023-12-07,E320,Eval bought,-88.2,-88.2
-2023-12-08,E321,Eval bought,-88.2,-88.2
-2023-12-11,E322,Eval bought,-88.2,-88.2
-2023-12-12,E323,Eval bought,-88.2,-88.2
-2023-12-13,E324,Eval bought,-88.2,-88.2
-2023-12-14,E325,Eval bought,-88.2,-88.2
-2023-12-15,E326,Eval bought,-88.2,-88.2
-2023-12-15,E317,Eval failed,0.0,0.0
-2023-12-15,E318,Eval failed,0.0,0.0
-2023-12-15,E319,Eval failed,0.0,0.0
-2023-12-15,E320,Eval failed,0.0,0.0
-2023-12-15,E321,Eval failed,0.0,0.0
-2023-12-15,E322,Eval failed,0.0,0.0
-2023-12-15,E323,Eval failed,0.0,0.0
-2023-12-18,E327,Eval bought,-88.2,-88.2
-2023-12-18,E324,Eval failed,0.0,0.0
-2023-12-18,E325,Eval failed,0.0,0.0
-2023-12-19,E328,Eval bought,-88.2,-88.2
-2023-12-20,E329,Eval bought,-88.2,-88.2
-2023-12-20,E326,Eval failed,0.0,0.0
-2023-12-21,E330,Eval bought,-88.2,-88.2
-2023-12-22,E331,Eval bought,-88.2,-88.2
-2023-12-26,E332,Eval bought,-88.2,-88.2
-2023-12-27,E333,Eval bought,-88.2,-88.2
-2023-12-28,E334,Eval bought,-88.2,-88.2
-2023-12-29,E335,Eval bought,-88.2,-88.2
-2024-01-02,E336,Eval bought,-88.2,-88.2
-2024-01-02,E328,Eval passed,0.0,0.0
-2024-01-02,E329,Eval passed,0.0,0.0
-2024-01-02,E330,Eval passed,0.0,0.0
-2024-01-02,E331,Eval passed,0.0,0.0
-2024-01-02,E332,Eval passed,0.0,0.0
-2024-01-03,F337,Funded account started,0.0,0.0
-2024-01-03,F338,Funded account started,0.0,0.0
-2024-01-03,F339,Funded account started,0.0,0.0
-2024-01-03,F340,Funded account started,0.0,0.0
-2024-01-03,F341,Funded account started,0.0,0.0
-2024-01-04,E327,Eval passed,0.0,0.0
-2024-01-04,E333,Eval passed,0.0,0.0
-2024-01-04,E334,Eval passed,0.0,0.0
-2024-01-04,E335,Eval passed,0.0,0.0
-2024-01-05,E336,Eval passed,0.0,0.0
-2024-01-08,F337,Stopped: cushion below $400,0.0,0.0
-2024-01-08,F338,Stopped: cushion below $400,0.0,0.0
-2024-01-08,F339,Stopped: cushion below $400,0.0,0.0
-2024-01-08,F340,Stopped: cushion below $400,0.0,0.0
-2024-01-08,F341,Stopped: cushion below $400,0.0,0.0
-2024-01-09,F342,Funded account started,0.0,0.0
-2024-01-09,F343,Funded account started,0.0,0.0
-2024-01-09,F344,Funded account started,0.0,0.0
-2024-01-09,F345,Funded account started,0.0,0.0
-2024-01-09,F346,Funded account started,0.0,0.0
-2024-01-09,E347,Eval bought,-88.2,-88.2
-2024-01-10,E348,Eval bought,-88.2,-88.2
-2024-01-11,E349,Eval bought,-88.2,-88.2
-2024-01-11,E347,Eval passed,0.0,0.0
-2024-01-12,E350,Eval bought,-88.2,-88.2
-2024-01-15,E351,Eval bought,-88.2,-88.2
-2024-01-18,E348,Eval failed,0.0,0.0
-2024-01-18,E349,Eval failed,0.0,0.0
-2024-01-19,E352,Eval bought,-88.2,-88.2
-2024-01-19,E350,Eval failed,0.0,0.0
-2024-01-19,E351,Eval failed,0.0,0.0
-2024-01-22,E353,Eval bought,-88.2,-88.2
-2024-01-23,E354,Eval bought,-88.2,-88.2
-2024-01-24,E355,Eval bought,-88.2,-88.2
-2024-01-25,E352,Eval failed,0.0,0.0
-2024-01-25,E353,Eval failed,0.0,0.0
-2024-01-26,E356,Eval bought,-88.2,-88.2
-2024-01-26,F342,Stopped: cushion below $400,0.0,0.0
-2024-01-26,F343,Stopped: cushion below $400,0.0,0.0
-2024-01-26,F344,Stopped: cushion below $400,0.0,0.0
-2024-01-26,F345,Stopped: cushion below $400,0.0,0.0
-2024-01-26,F346,Stopped: cushion below $400,0.0,0.0
-2024-01-29,F357,Funded account started,0.0,0.0
-2024-01-29,E358,Eval bought,-88.2,-88.2
-2024-01-29,E354,Eval failed,0.0,0.0
-2024-01-30,E359,Eval bought,-88.2,-88.2
-2024-01-31,E360,Eval bought,-88.2,-88.2
-2024-02-01,E361,Eval bought,-88.2,-88.2
-2024-02-02,E362,Eval bought,-88.2,-88.2
-2024-02-05,E363,Eval bought,-88.2,-88.2
-2024-02-06,E364,Eval bought,-88.2,-88.2
-2024-02-12,E355,Eval failed,0.0,0.0
-2024-02-12,E356,Eval failed,0.0,0.0
-2024-02-12,E358,Eval failed,0.0,0.0
-2024-02-12,E359,Eval failed,0.0,0.0
-2024-02-12,E360,Eval failed,0.0,0.0
-2024-02-12,E361,Eval failed,0.0,0.0
-2024-02-12,E362,Eval failed,0.0,0.0
-2024-02-12,E363,Eval failed,0.0,0.0
-2024-02-12,E364,Eval failed,0.0,0.0
-2024-02-13,E365,Eval bought,-88.2,-88.2
-2024-02-14,E366,Eval bought,-88.2,-88.2
-2024-02-14,F357,Stopped: cushion below $400,0.0,0.0
-2024-02-15,E367,Eval bought,-88.2,-88.2
-2024-02-16,E368,Eval bought,-88.2,-88.2
-2024-02-19,E369,Eval bought,-88.2,-88.2
-2024-02-20,E370,Eval bought,-88.2,-88.2
-2024-02-21,E371,Eval bought,-88.2,-88.2
-2024-02-22,E372,Eval bought,-88.2,-88.2
-2024-02-23,E373,Eval bought,-88.2,-88.2
-2024-02-23,E365,Eval failed,0.0,0.0
-2024-02-23,E366,Eval failed,0.0,0.0
-2024-02-23,E367,Eval failed,0.0,0.0
-2024-02-23,E368,Eval failed,0.0,0.0
-2024-02-23,E369,Eval failed,0.0,0.0
-2024-02-23,E370,Eval failed,0.0,0.0
-2024-02-26,E374,Eval bought,-88.2,-88.2
-2024-02-26,E371,Eval failed,0.0,0.0
-2024-02-26,E372,Eval failed,0.0,0.0
-2024-02-27,E375,Eval bought,-88.2,-88.2
-2024-02-28,E376,Eval bought,-88.2,-88.2
-2024-02-29,E377,Eval bought,-88.2,-88.2
-2024-03-01,E378,Eval bought,-88.2,-88.2
-2024-03-01,E373,Eval failed,0.0,0.0
-2024-03-04,E379,Eval bought,-88.2,-88.2
-2024-03-04,E374,Eval failed,0.0,0.0
-2024-03-05,E380,Eval bought,-88.2,-88.2
-2024-03-05,E378,Eval passed,0.0,0.0
-2024-03-06,F381,Funded account started,0.0,0.0
-2024-03-06,E382,Eval bought,-88.2,-88.2
-2024-03-07,E383,Eval bought,-88.2,-88.2
-2024-03-08,E384,Eval bought,-88.2,-88.2
-2024-03-08,E375,Eval passed,0.0,0.0
-2024-03-08,E376,Eval passed,0.0,0.0
-2024-03-08,E377,Eval passed,0.0,0.0
-2024-03-11,F385,Funded account started,0.0,0.0
-2024-03-11,F386,Funded account started,0.0,0.0
-2024-03-11,F387,Funded account started,0.0,0.0
-2024-03-11,E388,Eval bought,-88.2,-88.2
-2024-03-12,E379,Eval failed,0.0,0.0
-2024-03-12,E380,Eval failed,0.0,0.0
-2024-03-12,E382,Eval failed,0.0,0.0
-2024-03-12,E383,Eval failed,0.0,0.0
-2024-03-12,E384,Eval failed,0.0,0.0
-2024-03-13,E389,Eval bought,-88.2,-88.2
-2024-03-13,E388,Eval failed,0.0,0.0
-2024-03-14,E390,Eval bought,-88.2,-88.2
-2024-03-15,E391,Eval bought,-88.2,-88.2
-2024-03-18,E392,Eval bought,-88.2,-88.2
-2024-03-19,E393,Eval bought,-88.2,-88.2
-2024-03-20,E394,Eval bought,-88.2,-88.2
-2024-03-22,F381,Stopped: cushion below $400,0.0,0.0
-2024-03-25,E395,Eval bought,-88.2,-88.2
-2024-03-27,E393,Eval passed,0.0,0.0
-2024-03-27,E394,Eval passed,0.0,0.0
-2024-03-28,F396,Funded account started,0.0,0.0
-2024-03-28,F397,Funded account started,0.0,0.0
-2024-04-01,E389,Eval passed,0.0,0.0
-2024-04-03,F385,Payout,892.42,803.18
-2024-04-03,F386,Payout,892.42,803.18
-2024-04-03,F387,Payout,892.42,803.18
-2024-04-03,E390,Eval failed,0.0,0.0
-2024-04-03,E391,Eval failed,0.0,0.0
-2024-04-03,E392,Eval failed,0.0,0.0
-2024-04-03,E395,Eval failed,0.0,0.0
-2024-04-04,E398,Eval bought,-88.2,-88.2
-2024-04-05,E399,Eval bought,-88.2,-88.2
-2024-04-08,E400,Eval bought,-88.2,-88.2
-2024-04-09,E401,Eval bought,-88.2,-88.2
-2024-04-12,F396,Payout,1924.88,1732.4
-2024-04-12,F397,Payout,1924.88,1732.4
-2024-04-15,F385,Payout,1569.88,1412.89
-2024-04-15,F386,Payout,1569.88,1412.89
-2024-04-15,F387,Payout,1569.88,1412.89
-2024-04-16,E398,Eval passed,0.0,0.0
-2024-04-16,E399,Eval passed,0.0,0.0
-2024-04-16,E400,Eval passed,0.0,0.0
-2024-04-16,E401,Eval passed,0.0,0.0
-2024-04-18,F385,Stopped: cushion below $400,0.0,0.0
-2024-04-18,F386,Stopped: cushion below $400,0.0,0.0
-2024-04-18,F387,Stopped: cushion below $400,0.0,0.0
-2024-04-19,F402,Funded account started,0.0,0.0
-2024-04-19,F403,Funded account started,0.0,0.0
-2024-04-19,F404,Funded account started,0.0,0.0
-2024-04-19,E405,Eval bought,-88.2,-88.2
-2024-04-22,E406,Eval bought,-88.2,-88.2
-2024-04-23,E407,Eval bought,-88.2,-88.2
-2024-04-26,F396,Payout,1687.16,1518.44
-2024-04-26,F397,Payout,1687.16,1518.44
-2024-04-30,F402,Payout,1106.02,995.42
-2024-04-30,F403,Payout,1106.02,995.42
-2024-04-30,F404,Payout,1106.02,995.42
-2024-05-08,E406,Eval passed,0.0,0.0
-2024-05-14,F402,Stopped: cushion below $400,0.0,0.0
-2024-05-14,F403,Stopped: cushion below $400,0.0,0.0
-2024-05-14,F404,Stopped: cushion below $400,0.0,0.0
-2024-05-15,F408,Funded account started,0.0,0.0
-2024-05-15,F409,Funded account started,0.0,0.0
-2024-05-15,F410,Funded account started,0.0,0.0
-2024-05-15,E411,Eval bought,-88.2,-88.2
-2024-05-15,F396,Payout,1340.0,1206.0
-2024-05-15,F397,Payout,1340.0,1206.0
-2024-05-16,E412,Eval bought,-88.2,-88.2
-2024-05-17,E413,Eval bought,-88.2,-88.2
-2024-05-20,E405,Eval failed,0.0,0.0
-2024-05-21,E414,Eval bought,-88.2,-88.2
-2024-05-21,E407,Eval passed,0.0,0.0
-2024-05-23,E411,Eval passed,0.0,0.0
-2024-05-23,E412,Eval passed,0.0,0.0
-2024-05-23,E413,Eval passed,0.0,0.0
-2024-05-24,F408,Payout,1522.59,1370.33
-2024-05-24,F409,Payout,1522.59,1370.33
-2024-05-24,F410,Payout,1522.59,1370.33
-2024-05-29,E414,Eval passed,0.0,0.0
-2024-06-03,F396,Payout,2000.0,1800.0
-2024-06-03,F396,Closed after its 4th payout,0.0,0.0
-2024-06-03,F397,Payout,2000.0,1800.0
-2024-06-03,F397,Closed after its 4th payout,0.0,0.0
-2024-06-04,F415,Funded account started,0.0,0.0
-2024-06-04,F416,Funded account started,0.0,0.0
-2024-06-04,E417,Eval bought,-88.2,-88.2
-2024-06-05,E418,Eval bought,-88.2,-88.2
-2024-06-10,E417,Eval failed,0.0,0.0
-2024-06-11,E419,Eval bought,-88.2,-88.2
-2024-06-11,F408,Payout,1760.87,1584.78
-2024-06-11,F409,Payout,1760.87,1584.78
-2024-06-11,F410,Payout,1760.87,1584.78
-2024-06-17,F415,Payout,980.69,882.62
-2024-06-17,F416,Payout,980.69,882.62
-2024-06-20,E418,Eval passed,0.0,0.0
-2024-06-20,E419,Eval passed,0.0,0.0
-2024-06-21,F415,Stopped: cushion below $400,0.0,0.0
-2024-06-21,F416,Stopped: cushion below $400,0.0,0.0
-2024-06-24,F420,Funded account started,0.0,0.0
-2024-06-24,F421,Funded account started,0.0,0.0
-2024-06-24,E422,Eval bought,-88.2,-88.2
-2024-06-24,F408,Stopped: cushion below $400,0.0,0.0
-2024-06-24,F409,Stopped: cushion below $400,0.0,0.0
-2024-06-24,F410,Stopped: cushion below $400,0.0,0.0
-2024-06-25,F423,Funded account started,0.0,0.0
-2024-06-25,F424,Funded account started,0.0,0.0
-2024-06-25,F425,Funded account started,0.0,0.0
-2024-06-25,E426,Eval bought,-88.2,-88.2
-2024-06-26,E427,Eval bought,-88.2,-88.2
-2024-06-27,E428,Eval bought,-88.2,-88.2
-2024-06-28,E429,Eval bought,-88.2,-88.2
-2024-06-28,E422,Eval failed,0.0,0.0
-2024-07-01,E430,Eval bought,-88.2,-88.2
-2024-07-01,E426,Eval failed,0.0,0.0
-2024-07-01,E427,Eval failed,0.0,0.0
-2024-07-01,E428,Eval failed,0.0,0.0
-2024-07-02,E431,Eval bought,-88.2,-88.2
-2024-07-02,E429,Eval failed,0.0,0.0
-2024-07-03,E432,Eval bought,-88.2,-88.2
-2024-07-04,E433,Eval bought,-88.2,-88.2
-2024-07-05,E434,Eval bought,-88.2,-88.2
-2024-07-11,F420,Stopped: cushion below $400,0.0,0.0
-2024-07-11,F421,Stopped: cushion below $400,0.0,0.0
-2024-07-11,F423,Stopped: cushion below $400,0.0,0.0
-2024-07-11,F424,Stopped: cushion below $400,0.0,0.0
-2024-07-11,F425,Stopped: cushion below $400,0.0,0.0
-2024-07-12,E435,Eval bought,-88.2,-88.2
-2024-07-15,E436,Eval bought,-88.2,-88.2
-2024-07-16,E437,Eval bought,-88.2,-88.2
-2024-07-17,E438,Eval bought,-88.2,-88.2
-2024-07-18,E439,Eval bought,-88.2,-88.2
-2024-07-22,E430,Eval passed,0.0,0.0
-2024-07-22,E431,Eval passed,0.0,0.0
-2024-07-22,E435,Eval passed,0.0,0.0
-2024-07-22,E436,Eval passed,0.0,0.0
-2024-07-22,E437,Eval passed,0.0,0.0
-2024-07-22,E438,Eval passed,0.0,0.0
-2024-07-23,F440,Funded account started,0.0,0.0
-2024-07-23,F441,Funded account started,0.0,0.0
-2024-07-23,F442,Funded account started,0.0,0.0
-2024-07-23,F443,Funded account started,0.0,0.0
-2024-07-23,F444,Funded account started,0.0,0.0
-2024-07-24,E432,Eval passed,0.0,0.0
-2024-07-24,E433,Eval passed,0.0,0.0
-2024-07-24,E434,Eval passed,0.0,0.0
-2024-07-24,E439,Eval passed,0.0,0.0
-2024-08-07,F440,Payout,1774.23,1596.81
-2024-08-07,F441,Payout,1774.23,1596.81
-2024-08-07,F442,Payout,1774.23,1596.81
-2024-08-07,F443,Payout,1774.23,1596.81
-2024-08-07,F444,Payout,1774.23,1596.81
-2024-08-19,F440,Payout,1663.27,1496.94
-2024-08-19,F441,Payout,1663.27,1496.94
-2024-08-19,F442,Payout,1663.27,1496.94
-2024-08-19,F443,Payout,1663.27,1496.94
-2024-08-19,F444,Payout,1663.27,1496.94
-2024-09-09,F440,Payout,1361.7,1225.53
-2024-09-09,F441,Payout,1361.7,1225.53
-2024-09-09,F442,Payout,1361.7,1225.53
-2024-09-09,F443,Payout,1361.7,1225.53
-2024-09-09,F444,Payout,1361.7,1225.53
-2024-09-19,F440,Stopped: cushion below $400,0.0,0.0
-2024-09-19,F441,Stopped: cushion below $400,0.0,0.0
-2024-09-19,F442,Stopped: cushion below $400,0.0,0.0
-2024-09-19,F443,Stopped: cushion below $400,0.0,0.0
-2024-09-19,F444,Stopped: cushion below $400,0.0,0.0
-2024-09-20,F445,Funded account started,0.0,0.0
-2024-09-20,F446,Funded account started,0.0,0.0
-2024-09-20,F447,Funded account started,0.0,0.0
-2024-09-20,F448,Funded account started,0.0,0.0
-2024-09-20,F449,Funded account started,0.0,0.0
-2024-09-20,E450,Eval bought,-88.2,-88.2
-2024-09-23,E451,Eval bought,-88.2,-88.2
-2024-09-24,E452,Eval bought,-88.2,-88.2
-2024-09-25,E453,Eval bought,-88.2,-88.2
-2024-09-26,E454,Eval bought,-88.2,-88.2
-2024-10-03,E450,Eval passed,0.0,0.0
-2024-10-03,E451,Eval passed,0.0,0.0
-2024-10-03,E452,Eval passed,0.0,0.0
-2024-10-03,E453,Eval passed,0.0,0.0
-2024-10-03,E454,Eval passed,0.0,0.0
-2024-10-09,F445,Payout,1305.34,1174.81
-2024-10-09,F446,Payout,1305.34,1174.81
-2024-10-09,F447,Payout,1305.34,1174.81
-2024-10-09,F448,Payout,1305.34,1174.81
-2024-10-09,F449,Payout,1305.34,1174.81
-2024-10-31,F445,Payout,2000.0,1800.0
-2024-10-31,F446,Payout,2000.0,1800.0
-2024-10-31,F447,Payout,2000.0,1800.0
-2024-10-31,F448,Payout,2000.0,1800.0
-2024-10-31,F449,Payout,2000.0,1800.0
-2024-11-12,F445,Payout,2000.0,1800.0
-2024-11-12,F446,Payout,2000.0,1800.0
-2024-11-12,F447,Payout,2000.0,1800.0
-2024-11-12,F448,Payout,2000.0,1800.0
-2024-11-12,F449,Payout,2000.0,1800.0
-2024-11-27,F445,Payout,2000.0,1800.0
-2024-11-27,F445,Closed after its 4th payout,0.0,0.0
-2024-11-27,F446,Payout,2000.0,1800.0
-2024-11-27,F446,Closed after its 4th payout,0.0,0.0
-2024-11-27,F447,Payout,2000.0,1800.0
-2024-11-27,F447,Closed after its 4th payout,0.0,0.0
-2024-11-27,F448,Payout,2000.0,1800.0
-2024-11-27,F448,Closed after its 4th payout,0.0,0.0
-2024-11-27,F449,Payout,2000.0,1800.0
-2024-11-27,F449,Closed after its 4th payout,0.0,0.0
-2024-11-28,F455,Funded account started,0.0,0.0
-2024-11-28,F456,Funded account started,0.0,0.0
-2024-11-28,F457,Funded account started,0.0,0.0
-2024-11-28,F458,Funded account started,0.0,0.0
-2024-11-28,F459,Funded account started,0.0,0.0
-2024-11-28,E460,Eval bought,-88.2,-88.2
-2024-11-29,E461,Eval bought,-88.2,-88.2
-2024-12-02,E462,Eval bought,-88.2,-88.2
-2024-12-03,E463,Eval bought,-88.2,-88.2
-2024-12-04,E464,Eval bought,-88.2,-88.2
-2024-12-06,E460,Eval passed,0.0,0.0
-2024-12-06,E461,Eval passed,0.0,0.0
-2024-12-06,E462,Eval passed,0.0,0.0
-2024-12-09,E463,Eval passed,0.0,0.0
-2024-12-10,F455,Payout,1006.19,905.57
-2024-12-10,F456,Payout,1006.19,905.57
-2024-12-10,F457,Payout,1006.19,905.57
-2024-12-10,F458,Payout,1006.19,905.57
-2024-12-10,F459,Payout,1006.19,905.57
-2024-12-16,E464,Eval passed,0.0,0.0
-2024-12-27,F455,Payout,1893.18,1703.86
-2024-12-27,F456,Payout,1893.18,1703.86
-2024-12-27,F457,Payout,1893.18,1703.86
-2024-12-27,F458,Payout,1893.18,1703.86
-2024-12-27,F459,Payout,1893.18,1703.86
-2025-01-14,F455,Payout,1211.51,1090.35
-2025-01-14,F456,Payout,1211.51,1090.35
-2025-01-14,F457,Payout,1211.51,1090.35
-2025-01-14,F458,Payout,1211.51,1090.35
-2025-01-14,F459,Payout,1211.51,1090.35
-2025-01-31,F455,Stopped: cushion below $400,0.0,0.0
-2025-01-31,F456,Stopped: cushion below $400,0.0,0.0
-2025-01-31,F457,Stopped: cushion below $400,0.0,0.0
-2025-01-31,F458,Stopped: cushion below $400,0.0,0.0
-2025-01-31,F459,Stopped: cushion below $400,0.0,0.0
-2025-02-03,F465,Funded account started,0.0,0.0
-2025-02-03,F466,Funded account started,0.0,0.0
-2025-02-03,F467,Funded account started,0.0,0.0
-2025-02-03,F468,Funded account started,0.0,0.0
-2025-02-03,F469,Funded account started,0.0,0.0
-2025-02-03,E470,Eval bought,-88.2,-88.2
-2025-02-04,E471,Eval bought,-88.2,-88.2
-2025-02-05,E472,Eval bought,-88.2,-88.2
-2025-02-06,E473,Eval bought,-88.2,-88.2
-2025-02-07,E474,Eval bought,-88.2,-88.2
-2025-02-13,E470,Eval passed,0.0,0.0
-2025-02-13,E471,Eval passed,0.0,0.0
-2025-02-14,F465,Stopped: cushion below $400,0.0,0.0
-2025-02-14,F466,Stopped: cushion below $400,0.0,0.0
-2025-02-14,F467,Stopped: cushion below $400,0.0,0.0
-2025-02-14,F468,Stopped: cushion below $400,0.0,0.0
-2025-02-14,F469,Stopped: cushion below $400,0.0,0.0
-2025-02-17,F475,Funded account started,0.0,0.0
-2025-02-17,F476,Funded account started,0.0,0.0
-2025-02-17,E477,Eval bought,-88.2,-88.2
-2025-02-18,E478,Eval bought,-88.2,-88.2
-2025-02-19,E479,Eval bought,-88.2,-88.2
-2025-02-20,E480,Eval bought,-88.2,-88.2
-2025-02-20,E472,Eval passed,0.0,0.0
-2025-02-20,E473,Eval passed,0.0,0.0
-2025-02-20,E474,Eval passed,0.0,0.0
-2025-02-21,F481,Funded account started,0.0,0.0
-2025-02-21,F482,Funded account started,0.0,0.0
-2025-02-21,F483,Funded account started,0.0,0.0
-2025-02-21,E484,Eval bought,-88.2,-88.2
-2025-02-25,E477,Eval passed,0.0,0.0
-2025-02-25,E478,Eval passed,0.0,0.0
-2025-02-25,E479,Eval passed,0.0,0.0
-2025-02-25,E480,Eval passed,0.0,0.0
-2025-03-03,E484,Eval failed,0.0,0.0
-2025-03-04,E485,Eval bought,-88.2,-88.2
-2025-03-05,F481,Stopped: cushion below $400,0.0,0.0
-2025-03-05,F482,Stopped: cushion below $400,0.0,0.0
-2025-03-05,F483,Stopped: cushion below $400,0.0,0.0
-2025-03-06,F486,Funded account started,0.0,0.0
-2025-03-06,F487,Funded account started,0.0,0.0
-2025-03-06,F488,Funded account started,0.0,0.0
-2025-03-06,E489,Eval bought,-88.2,-88.2
-2025-03-06,F475,Stopped: cushion below $400,0.0,0.0
-2025-03-06,F476,Stopped: cushion below $400,0.0,0.0
-2025-03-06,E485,Eval failed,0.0,0.0
-2025-03-07,F490,Funded account started,0.0,0.0
-2025-03-07,E491,Eval bought,-88.2,-88.2
-2025-03-10,E492,Eval bought,-88.2,-88.2
-2025-03-11,E493,Eval bought,-88.2,-88.2
-2025-03-11,F486,Stopped: cushion below $400,0.0,0.0
-2025-03-11,F487,Stopped: cushion below $400,0.0,0.0
-2025-03-11,F488,Stopped: cushion below $400,0.0,0.0
-2025-03-12,E494,Eval bought,-88.2,-88.2
-2025-03-13,E495,Eval bought,-88.2,-88.2
-2025-03-14,E496,Eval bought,-88.2,-88.2
-2025-03-17,E497,Eval bought,-88.2,-88.2
-2025-03-17,E494,Eval passed,0.0,0.0
-2025-03-18,F498,Funded account started,0.0,0.0
-2025-03-18,E499,Eval bought,-88.2,-88.2
-2025-03-18,E492,Eval passed,0.0,0.0
-2025-03-19,F500,Funded account started,0.0,0.0
-2025-03-20,E489,Eval passed,0.0,0.0
-2025-03-20,E491,Eval passed,0.0,0.0
-2025-03-21,F501,Funded account started,0.0,0.0
-2025-03-21,F502,Funded account started,0.0,0.0
-2025-03-28,F490,Payout,2000.0,1800.0
-2025-03-28,E493,Eval passed,0.0,0.0
-2025-03-28,E495,Eval passed,0.0,0.0
-2025-03-28,E496,Eval passed,0.0,0.0
-2025-04-01,E497,Eval passed,0.0,0.0
-2025-04-02,F498,Payout,2000.0,1800.0
-2025-04-02,F500,Payout,2000.0,1800.0
-2025-04-02,F501,Payout,2000.0,1800.0
-2025-04-02,F502,Payout,2000.0,1800.0
-2025-04-02,E499,Eval passed,0.0,0.0
-2025-04-22,F490,Payout,1765.61,1589.05
-2025-05-09,F490,Stopped: cushion below $400,0.0,0.0
-2025-05-12,F503,Funded account started,0.0,0.0
-2025-05-12,E504,Eval bought,-88.2,-88.2
-2025-05-15,E504,Eval failed,0.0,0.0
-2025-05-16,E505,Eval bought,-88.2,-88.2
-2025-05-26,E505,Eval passed,0.0,0.0
-2025-05-30,F503,Payout,504.18,453.77
-2025-06-06,F503,Stopped: cushion below $400,0.0,0.0
-2025-06-09,F506,Funded account started,0.0,0.0
-2025-06-09,E507,Eval bought,-88.2,-88.2
-2025-06-16,F506,Stopped: cushion below $400,0.0,0.0
-2025-06-17,F508,Funded account started,0.0,0.0
-2025-06-17,E509,Eval bought,-88.2,-88.2
-2025-06-23,F498,Stopped: cushion below $400,0.0,0.0
-2025-06-23,F500,Stopped: cushion below $400,0.0,0.0
-2025-06-23,F501,Stopped: cushion below $400,0.0,0.0
-2025-06-23,F502,Stopped: cushion below $400,0.0,0.0
-2025-06-24,F510,Funded account started,0.0,0.0
-2025-06-24,F511,Funded account started,0.0,0.0
-2025-06-24,F512,Funded account started,0.0,0.0
-2025-06-24,E513,Eval bought,-88.2,-88.2
-2025-06-25,E514,Eval bought,-88.2,-88.2
-2025-06-26,E515,Eval bought,-88.2,-88.2
-2025-06-27,E516,Eval bought,-88.2,-88.2
-2025-07-04,F508,Payout,537.46,483.71
-2025-07-04,F510,Payout,669.2,602.28
-2025-07-04,F511,Payout,669.2,602.28
-2025-07-04,F512,Payout,669.2,602.28
-2025-07-08,F508,Stopped: cushion below $400,0.0,0.0
-2025-07-08,F510,Stopped: cushion below $400,0.0,0.0
-2025-07-08,F511,Stopped: cushion below $400,0.0,0.0
-2025-07-08,F512,Stopped: cushion below $400,0.0,0.0
-2025-07-09,E517,Eval bought,-88.2,-88.2
-2025-07-10,E518,Eval bought,-88.2,-88.2
-2025-07-10,E507,Eval failed,0.0,0.0
+2023-08-30,F271,Funded account started,0.0,0.0
+2023-08-30,F272,Funded account started,0.0,0.0
+2023-08-31,E265,Eval passed,0.0,0.0
+2023-09-06,E269,Eval passed,0.0,0.0
+2023-09-06,E270,Eval passed,0.0,0.0
+2023-09-15,F266,Payout,2000.0,1800.0
+2023-09-15,F267,Payout,2000.0,1800.0
+2023-09-15,F268,Payout,2000.0,1800.0
+2023-09-22,F271,Payout,1132.24,1019.01
+2023-09-22,F272,Payout,1132.24,1019.01
+2023-09-26,F271,Stopped: cushion below $400,0.0,0.0
+2023-09-26,F272,Stopped: cushion below $400,0.0,0.0
+2023-09-27,F273,Funded account started,0.0,0.0
+2023-09-27,F274,Funded account started,0.0,0.0
+2023-09-27,E275,Eval bought,-88.2,-88.2
+2023-09-28,E276,Eval bought,-88.2,-88.2
+2023-10-04,E275,Eval failed,0.0,0.0
+2023-10-04,E276,Eval failed,0.0,0.0
+2023-10-05,E277,Eval bought,-88.2,-88.2
+2023-10-06,E278,Eval bought,-88.2,-88.2
+2023-10-06,F273,Stopped: cushion below $400,0.0,0.0
+2023-10-06,F274,Stopped: cushion below $400,0.0,0.0
+2023-10-09,F279,Funded account started,0.0,0.0
+2023-10-09,F280,Funded account started,0.0,0.0
+2023-10-09,E281,Eval bought,-88.2,-88.2
+2023-10-10,E282,Eval bought,-88.2,-88.2
+2023-10-12,E277,Eval failed,0.0,0.0
+2023-10-12,E278,Eval failed,0.0,0.0
+2023-10-12,E281,Eval failed,0.0,0.0
+2023-10-13,E283,Eval bought,-88.2,-88.2
+2023-10-16,E284,Eval bought,-88.2,-88.2
+2023-10-17,E285,Eval bought,-88.2,-88.2
+2023-10-20,F266,Stopped: cushion below $400,0.0,0.0
+2023-10-20,F267,Stopped: cushion below $400,0.0,0.0
+2023-10-20,F268,Stopped: cushion below $400,0.0,0.0
+2023-10-23,F286,Funded account started,0.0,0.0
+2023-10-23,E287,Eval bought,-88.2,-88.2
+2023-10-23,F279,Stopped: cushion below $400,0.0,0.0
+2023-10-23,F280,Stopped: cushion below $400,0.0,0.0
+2023-10-23,E282,Eval failed,0.0,0.0
+2023-10-24,E288,Eval bought,-88.2,-88.2
+2023-10-24,E283,Eval failed,0.0,0.0
+2023-10-24,E284,Eval failed,0.0,0.0
+2023-10-24,E285,Eval failed,0.0,0.0
+2023-10-25,E289,Eval bought,-88.2,-88.2
+2023-10-26,E290,Eval bought,-88.2,-88.2
+2023-10-27,E291,Eval bought,-88.2,-88.2
+2023-10-30,E292,Eval bought,-88.2,-88.2
+2023-10-31,E293,Eval bought,-88.2,-88.2
+2023-11-01,E294,Eval bought,-88.2,-88.2
+2023-11-02,E295,Eval bought,-88.2,-88.2
+2023-11-09,F286,Stopped: cushion below $400,0.0,0.0
+2023-11-10,E296,Eval bought,-88.2,-88.2
+2023-11-16,E287,Eval failed,0.0,0.0
+2023-11-16,E288,Eval failed,0.0,0.0
+2023-11-16,E289,Eval failed,0.0,0.0
+2023-11-16,E290,Eval failed,0.0,0.0
+2023-11-16,E291,Eval failed,0.0,0.0
+2023-11-16,E292,Eval failed,0.0,0.0
+2023-11-16,E293,Eval failed,0.0,0.0
+2023-11-16,E294,Eval failed,0.0,0.0
+2023-11-16,E295,Eval failed,0.0,0.0
+2023-11-17,E297,Eval bought,-88.2,-88.2
+2023-11-20,E298,Eval bought,-88.2,-88.2
+2023-11-21,E299,Eval bought,-88.2,-88.2
+2023-11-22,E300,Eval bought,-88.2,-88.2
+2023-11-23,E301,Eval bought,-88.2,-88.2
+2023-11-24,E302,Eval bought,-88.2,-88.2
+2023-11-27,E303,Eval bought,-88.2,-88.2
+2023-11-28,E304,Eval bought,-88.2,-88.2
+2023-11-29,E305,Eval bought,-88.2,-88.2
+2023-12-04,E296,Eval failed,0.0,0.0
+2023-12-04,E297,Eval failed,0.0,0.0
+2023-12-04,E298,Eval failed,0.0,0.0
+2023-12-04,E299,Eval failed,0.0,0.0
+2023-12-04,E300,Eval failed,0.0,0.0
+2023-12-04,E301,Eval failed,0.0,0.0
+2023-12-04,E302,Eval failed,0.0,0.0
+2023-12-04,E303,Eval failed,0.0,0.0
+2023-12-04,E304,Eval failed,0.0,0.0
+2023-12-04,E305,Eval failed,0.0,0.0
+2023-12-05,E306,Eval bought,-88.2,-88.2
+2023-12-06,E307,Eval bought,-88.2,-88.2
+2023-12-07,E308,Eval bought,-88.2,-88.2
+2023-12-08,E309,Eval bought,-88.2,-88.2
+2023-12-11,E310,Eval bought,-88.2,-88.2
+2023-12-12,E311,Eval bought,-88.2,-88.2
+2023-12-13,E312,Eval bought,-88.2,-88.2
+2023-12-14,E313,Eval bought,-88.2,-88.2
+2023-12-15,E314,Eval bought,-88.2,-88.2
+2023-12-15,E306,Eval failed,0.0,0.0
+2023-12-15,E307,Eval failed,0.0,0.0
+2023-12-15,E308,Eval failed,0.0,0.0
+2023-12-15,E309,Eval failed,0.0,0.0
+2023-12-15,E310,Eval failed,0.0,0.0
+2023-12-15,E311,Eval failed,0.0,0.0
+2023-12-18,E315,Eval bought,-88.2,-88.2
+2023-12-18,E312,Eval failed,0.0,0.0
+2023-12-18,E313,Eval failed,0.0,0.0
+2023-12-19,E316,Eval bought,-88.2,-88.2
+2023-12-20,E317,Eval bought,-88.2,-88.2
+2023-12-20,E314,Eval failed,0.0,0.0
+2023-12-21,E318,Eval bought,-88.2,-88.2
+2023-12-22,E319,Eval bought,-88.2,-88.2
+2023-12-26,E320,Eval bought,-88.2,-88.2
+2023-12-27,E321,Eval bought,-88.2,-88.2
+2023-12-28,E322,Eval bought,-88.2,-88.2
+2023-12-29,E323,Eval bought,-88.2,-88.2
+2024-01-02,E324,Eval bought,-88.2,-88.2
+2024-01-02,E316,Eval passed,0.0,0.0
+2024-01-02,E317,Eval passed,0.0,0.0
+2024-01-03,F325,Funded account started,0.0,0.0
+2024-01-03,F326,Funded account started,0.0,0.0
+2024-01-04,E315,Eval passed,0.0,0.0
+2024-01-04,E318,Eval passed,0.0,0.0
+2024-01-04,E319,Eval passed,0.0,0.0
+2024-01-04,E320,Eval passed,0.0,0.0
+2024-01-04,E321,Eval passed,0.0,0.0
+2024-01-04,E322,Eval passed,0.0,0.0
+2024-01-05,F327,Funded account started,0.0,0.0
+2024-01-05,F328,Funded account started,0.0,0.0
+2024-01-05,F329,Funded account started,0.0,0.0
+2024-01-05,E323,Eval passed,0.0,0.0
+2024-01-05,E324,Eval passed,0.0,0.0
+2024-01-08,F325,Stopped: cushion below $400,0.0,0.0
+2024-01-08,F326,Stopped: cushion below $400,0.0,0.0
+2024-01-09,F330,Funded account started,0.0,0.0
+2024-01-09,F331,Funded account started,0.0,0.0
+2024-01-09,E332,Eval bought,-88.2,-88.2
+2024-01-09,F327,Stopped: cushion below $400,0.0,0.0
+2024-01-09,F328,Stopped: cushion below $400,0.0,0.0
+2024-01-09,F329,Stopped: cushion below $400,0.0,0.0
+2024-01-10,F333,Funded account started,0.0,0.0
+2024-01-10,F334,Funded account started,0.0,0.0
+2024-01-10,F335,Funded account started,0.0,0.0
+2024-01-10,E336,Eval bought,-88.2,-88.2
+2024-01-11,E337,Eval bought,-88.2,-88.2
+2024-01-11,E332,Eval passed,0.0,0.0
+2024-01-12,E338,Eval bought,-88.2,-88.2
+2024-01-15,E339,Eval bought,-88.2,-88.2
+2024-01-18,E336,Eval failed,0.0,0.0
+2024-01-18,E337,Eval failed,0.0,0.0
+2024-01-19,E340,Eval bought,-88.2,-88.2
+2024-01-19,E338,Eval failed,0.0,0.0
+2024-01-19,E339,Eval failed,0.0,0.0
+2024-01-22,E341,Eval bought,-88.2,-88.2
+2024-01-23,E342,Eval bought,-88.2,-88.2
+2024-01-24,E343,Eval bought,-88.2,-88.2
+2024-01-25,E340,Eval failed,0.0,0.0
+2024-01-25,E341,Eval failed,0.0,0.0
+2024-01-26,E344,Eval bought,-88.2,-88.2
+2024-01-26,F330,Stopped: cushion below $400,0.0,0.0
+2024-01-26,F331,Stopped: cushion below $400,0.0,0.0
+2024-01-26,F333,Stopped: cushion below $400,0.0,0.0
+2024-01-26,F334,Stopped: cushion below $400,0.0,0.0
+2024-01-26,F335,Stopped: cushion below $400,0.0,0.0
+2024-01-29,F345,Funded account started,0.0,0.0
+2024-01-29,E346,Eval bought,-88.2,-88.2
+2024-01-29,E342,Eval failed,0.0,0.0
+2024-01-30,E347,Eval bought,-88.2,-88.2
+2024-01-31,E348,Eval bought,-88.2,-88.2
+2024-02-01,E349,Eval bought,-88.2,-88.2
+2024-02-02,E350,Eval bought,-88.2,-88.2
+2024-02-05,E351,Eval bought,-88.2,-88.2
+2024-02-06,E352,Eval bought,-88.2,-88.2
+2024-02-12,E343,Eval failed,0.0,0.0
+2024-02-12,E344,Eval failed,0.0,0.0
+2024-02-12,E346,Eval failed,0.0,0.0
+2024-02-12,E347,Eval failed,0.0,0.0
+2024-02-12,E348,Eval failed,0.0,0.0
+2024-02-12,E349,Eval failed,0.0,0.0
+2024-02-12,E350,Eval failed,0.0,0.0
+2024-02-12,E351,Eval failed,0.0,0.0
+2024-02-12,E352,Eval failed,0.0,0.0
+2024-02-13,E353,Eval bought,-88.2,-88.2
+2024-02-14,E354,Eval bought,-88.2,-88.2
+2024-02-14,F345,Stopped: cushion below $400,0.0,0.0
+2024-02-15,E355,Eval bought,-88.2,-88.2
+2024-02-16,E356,Eval bought,-88.2,-88.2
+2024-02-19,E357,Eval bought,-88.2,-88.2
+2024-02-20,E358,Eval bought,-88.2,-88.2
+2024-02-21,E359,Eval bought,-88.2,-88.2
+2024-02-22,E360,Eval bought,-88.2,-88.2
+2024-02-23,E361,Eval bought,-88.2,-88.2
+2024-02-23,E353,Eval failed,0.0,0.0
+2024-02-23,E354,Eval failed,0.0,0.0
+2024-02-23,E355,Eval failed,0.0,0.0
+2024-02-23,E356,Eval failed,0.0,0.0
+2024-02-23,E357,Eval failed,0.0,0.0
+2024-02-23,E358,Eval failed,0.0,0.0
+2024-02-26,E362,Eval bought,-88.2,-88.2
+2024-02-26,E359,Eval failed,0.0,0.0
+2024-02-26,E360,Eval failed,0.0,0.0
+2024-02-27,E363,Eval bought,-88.2,-88.2
+2024-02-28,E364,Eval bought,-88.2,-88.2
+2024-02-29,E365,Eval bought,-88.2,-88.2
+2024-03-01,E366,Eval bought,-88.2,-88.2
+2024-03-01,E361,Eval failed,0.0,0.0
+2024-03-04,E367,Eval bought,-88.2,-88.2
+2024-03-04,E362,Eval failed,0.0,0.0
+2024-03-05,E368,Eval bought,-88.2,-88.2
+2024-03-05,E366,Eval passed,0.0,0.0
+2024-03-06,F369,Funded account started,0.0,0.0
+2024-03-06,E370,Eval bought,-88.2,-88.2
+2024-03-07,E371,Eval bought,-88.2,-88.2
+2024-03-08,E372,Eval bought,-88.2,-88.2
+2024-03-08,E363,Eval passed,0.0,0.0
+2024-03-08,E364,Eval passed,0.0,0.0
+2024-03-08,E365,Eval passed,0.0,0.0
+2024-03-11,F373,Funded account started,0.0,0.0
+2024-03-11,F374,Funded account started,0.0,0.0
+2024-03-11,F375,Funded account started,0.0,0.0
+2024-03-11,E376,Eval bought,-88.2,-88.2
+2024-03-12,E367,Eval failed,0.0,0.0
+2024-03-12,E368,Eval failed,0.0,0.0
+2024-03-12,E370,Eval failed,0.0,0.0
+2024-03-12,E371,Eval failed,0.0,0.0
+2024-03-12,E372,Eval failed,0.0,0.0
+2024-03-13,E377,Eval bought,-88.2,-88.2
+2024-03-13,E376,Eval failed,0.0,0.0
+2024-03-14,E378,Eval bought,-88.2,-88.2
+2024-03-15,E379,Eval bought,-88.2,-88.2
+2024-03-18,E380,Eval bought,-88.2,-88.2
+2024-03-19,E381,Eval bought,-88.2,-88.2
+2024-03-20,E382,Eval bought,-88.2,-88.2
+2024-03-27,F373,Payout,500.41,450.37
+2024-03-27,F374,Payout,500.41,450.37
+2024-03-27,F375,Payout,500.41,450.37
+2024-03-27,E381,Eval passed,0.0,0.0
+2024-03-27,E382,Eval passed,0.0,0.0
+2024-03-28,F383,Funded account started,0.0,0.0
+2024-04-01,E377,Eval passed,0.0,0.0
+2024-04-03,F369,Payout,857.15,771.44
+2024-04-03,E378,Eval failed,0.0,0.0
+2024-04-03,E379,Eval failed,0.0,0.0
+2024-04-03,E380,Eval failed,0.0,0.0
+2024-04-04,E384,Eval bought,-88.2,-88.2
+2024-04-04,F373,Stopped: cushion below $400,0.0,0.0
+2024-04-04,F374,Stopped: cushion below $400,0.0,0.0
+2024-04-04,F375,Stopped: cushion below $400,0.0,0.0
+2024-04-05,F385,Funded account started,0.0,0.0
+2024-04-05,F386,Funded account started,0.0,0.0
+2024-04-05,E387,Eval bought,-88.2,-88.2
+2024-04-05,F369,Stopped: cushion below $400,0.0,0.0
+2024-04-08,E388,Eval bought,-88.2,-88.2
+2024-04-09,E389,Eval bought,-88.2,-88.2
+2024-04-10,E390,Eval bought,-88.2,-88.2
+2024-04-11,E391,Eval bought,-88.2,-88.2
+2024-04-12,E392,Eval bought,-88.2,-88.2
+2024-04-12,F383,Payout,1924.88,1732.4
+2024-04-15,F385,Payout,1818.71,1636.84
+2024-04-15,F386,Payout,1818.71,1636.84
+2024-04-16,E384,Eval passed,0.0,0.0
+2024-04-16,E387,Eval passed,0.0,0.0
+2024-04-16,E388,Eval passed,0.0,0.0
+2024-04-16,E389,Eval passed,0.0,0.0
+2024-04-17,F393,Funded account started,0.0,0.0
+2024-04-17,F394,Funded account started,0.0,0.0
+2024-04-19,E390,Eval failed,0.0,0.0
+2024-04-19,E391,Eval failed,0.0,0.0
+2024-04-19,E392,Eval failed,0.0,0.0
+2024-04-22,E395,Eval bought,-88.2,-88.2
+2024-04-23,E396,Eval bought,-88.2,-88.2
+2024-04-24,E397,Eval bought,-88.2,-88.2
+2024-04-26,F383,Payout,1687.16,1518.44
+2024-04-30,F385,Payout,1762.73,1586.46
+2024-04-30,F386,Payout,1762.73,1586.46
+2024-04-30,F393,Payout,1075.27,967.74
+2024-04-30,F394,Payout,1075.27,967.74
+2024-05-14,F393,Stopped: cushion below $400,0.0,0.0
+2024-05-14,F394,Stopped: cushion below $400,0.0,0.0
+2024-05-15,F398,Funded account started,0.0,0.0
+2024-05-15,F399,Funded account started,0.0,0.0
+2024-05-15,E400,Eval bought,-88.2,-88.2
+2024-05-16,E401,Eval bought,-88.2,-88.2
+2024-05-20,E396,Eval failed,0.0,0.0
+2024-05-20,E397,Eval failed,0.0,0.0
+2024-05-21,E402,Eval bought,-88.2,-88.2
+2024-05-21,F383,Payout,1672.21,1504.99
+2024-05-21,F385,Payout,1692.18,1522.96
+2024-05-21,F386,Payout,1692.18,1522.96
+2024-05-21,E395,Eval passed,0.0,0.0
+2024-05-22,E403,Eval bought,-88.2,-88.2
+2024-05-23,E400,Eval passed,0.0,0.0
+2024-05-23,E401,Eval passed,0.0,0.0
+2024-05-24,F398,Payout,1522.59,1370.33
+2024-05-24,F399,Payout,1522.59,1370.33
+2024-05-29,E402,Eval passed,0.0,0.0
+2024-05-30,E403,Eval passed,0.0,0.0
+2024-06-10,F383,Payout,1832.33,1649.09
+2024-06-10,F383,Closed after its 4th payout,0.0,0.0
+2024-06-10,F385,Payout,1842.31,1658.08
+2024-06-10,F385,Closed after its 4th payout,0.0,0.0
+2024-06-10,F386,Payout,1842.31,1658.08
+2024-06-10,F386,Closed after its 4th payout,0.0,0.0
+2024-06-11,F404,Funded account started,0.0,0.0
+2024-06-11,F405,Funded account started,0.0,0.0
+2024-06-11,F406,Funded account started,0.0,0.0
+2024-06-11,E407,Eval bought,-88.2,-88.2
+2024-06-11,F398,Payout,1760.87,1584.78
+2024-06-11,F399,Payout,1760.87,1584.78
+2024-06-12,E408,Eval bought,-88.2,-88.2
+2024-06-13,E409,Eval bought,-88.2,-88.2
+2024-06-20,E407,Eval passed,0.0,0.0
+2024-06-20,E408,Eval passed,0.0,0.0
+2024-06-24,F398,Stopped: cushion below $400,0.0,0.0
+2024-06-24,F399,Stopped: cushion below $400,0.0,0.0
+2024-06-24,F404,Stopped: cushion below $400,0.0,0.0
+2024-06-24,F405,Stopped: cushion below $400,0.0,0.0
+2024-06-24,F406,Stopped: cushion below $400,0.0,0.0
+2024-06-25,F410,Funded account started,0.0,0.0
+2024-06-25,F411,Funded account started,0.0,0.0
+2024-06-25,F412,Funded account started,0.0,0.0
+2024-06-25,F413,Funded account started,0.0,0.0
+2024-06-25,E414,Eval bought,-88.2,-88.2
+2024-06-26,E415,Eval bought,-88.2,-88.2
+2024-06-27,E416,Eval bought,-88.2,-88.2
+2024-06-28,E417,Eval bought,-88.2,-88.2
+2024-06-28,E409,Eval failed,0.0,0.0
+2024-07-01,E418,Eval bought,-88.2,-88.2
+2024-07-01,E414,Eval failed,0.0,0.0
+2024-07-01,E415,Eval failed,0.0,0.0
+2024-07-01,E416,Eval failed,0.0,0.0
+2024-07-02,E419,Eval bought,-88.2,-88.2
+2024-07-02,E417,Eval failed,0.0,0.0
+2024-07-03,E420,Eval bought,-88.2,-88.2
+2024-07-04,E421,Eval bought,-88.2,-88.2
+2024-07-05,E422,Eval bought,-88.2,-88.2
+2024-07-08,E423,Eval bought,-88.2,-88.2
+2024-07-11,F410,Stopped: cushion below $400,0.0,0.0
+2024-07-11,F411,Stopped: cushion below $400,0.0,0.0
+2024-07-11,F412,Stopped: cushion below $400,0.0,0.0
+2024-07-11,F413,Stopped: cushion below $400,0.0,0.0
+2024-07-12,E424,Eval bought,-88.2,-88.2
+2024-07-15,E425,Eval bought,-88.2,-88.2
+2024-07-16,E426,Eval bought,-88.2,-88.2
+2024-07-17,E427,Eval bought,-88.2,-88.2
+2024-07-22,E418,Eval passed,0.0,0.0
+2024-07-22,E419,Eval passed,0.0,0.0
+2024-07-22,E424,Eval passed,0.0,0.0
+2024-07-22,E425,Eval passed,0.0,0.0
+2024-07-22,E426,Eval passed,0.0,0.0
+2024-07-22,E427,Eval passed,0.0,0.0
+2024-07-23,F428,Funded account started,0.0,0.0
+2024-07-23,F429,Funded account started,0.0,0.0
+2024-07-23,F430,Funded account started,0.0,0.0
+2024-07-23,F431,Funded account started,0.0,0.0
+2024-07-23,F432,Funded account started,0.0,0.0
+2024-07-24,E420,Eval passed,0.0,0.0
+2024-07-24,E421,Eval passed,0.0,0.0
+2024-07-24,E422,Eval passed,0.0,0.0
+2024-07-24,E423,Eval passed,0.0,0.0
+2024-08-07,F428,Payout,1774.23,1596.81
+2024-08-07,F429,Payout,1774.23,1596.81
+2024-08-07,F430,Payout,1774.23,1596.81
+2024-08-07,F431,Payout,1774.23,1596.81
+2024-08-07,F432,Payout,1774.23,1596.81
+2024-08-19,F428,Payout,1663.27,1496.94
+2024-08-19,F429,Payout,1663.27,1496.94
+2024-08-19,F430,Payout,1663.27,1496.94
+2024-08-19,F431,Payout,1663.27,1496.94
+2024-08-19,F432,Payout,1663.27,1496.94
+2024-09-09,F428,Payout,1361.7,1225.53
+2024-09-09,F429,Payout,1361.7,1225.53
+2024-09-09,F430,Payout,1361.7,1225.53
+2024-09-09,F431,Payout,1361.7,1225.53
+2024-09-09,F432,Payout,1361.7,1225.53
+2024-09-19,F428,Stopped: cushion below $400,0.0,0.0
+2024-09-19,F429,Stopped: cushion below $400,0.0,0.0
+2024-09-19,F430,Stopped: cushion below $400,0.0,0.0
+2024-09-19,F431,Stopped: cushion below $400,0.0,0.0
+2024-09-19,F432,Stopped: cushion below $400,0.0,0.0
+2024-09-20,F433,Funded account started,0.0,0.0
+2024-09-20,F434,Funded account started,0.0,0.0
+2024-09-20,F435,Funded account started,0.0,0.0
+2024-09-20,F436,Funded account started,0.0,0.0
+2024-09-20,F437,Funded account started,0.0,0.0
+2024-09-20,E438,Eval bought,-88.2,-88.2
+2024-09-23,E439,Eval bought,-88.2,-88.2
+2024-09-24,E440,Eval bought,-88.2,-88.2
+2024-09-25,E441,Eval bought,-88.2,-88.2
+2024-09-26,E442,Eval bought,-88.2,-88.2
+2024-10-03,E438,Eval passed,0.0,0.0
+2024-10-03,E439,Eval passed,0.0,0.0
+2024-10-03,E440,Eval passed,0.0,0.0
+2024-10-03,E441,Eval passed,0.0,0.0
+2024-10-03,E442,Eval passed,0.0,0.0
+2024-10-09,F433,Payout,1305.34,1174.81
+2024-10-09,F434,Payout,1305.34,1174.81
+2024-10-09,F435,Payout,1305.34,1174.81
+2024-10-09,F436,Payout,1305.34,1174.81
+2024-10-09,F437,Payout,1305.34,1174.81
+2024-10-31,F433,Payout,2000.0,1800.0
+2024-10-31,F434,Payout,2000.0,1800.0
+2024-10-31,F435,Payout,2000.0,1800.0
+2024-10-31,F436,Payout,2000.0,1800.0
+2024-10-31,F437,Payout,2000.0,1800.0
+2024-11-12,F433,Payout,2000.0,1800.0
+2024-11-12,F434,Payout,2000.0,1800.0
+2024-11-12,F435,Payout,2000.0,1800.0
+2024-11-12,F436,Payout,2000.0,1800.0
+2024-11-12,F437,Payout,2000.0,1800.0
+2024-11-27,F433,Payout,2000.0,1800.0
+2024-11-27,F433,Closed after its 4th payout,0.0,0.0
+2024-11-27,F434,Payout,2000.0,1800.0
+2024-11-27,F434,Closed after its 4th payout,0.0,0.0
+2024-11-27,F435,Payout,2000.0,1800.0
+2024-11-27,F435,Closed after its 4th payout,0.0,0.0
+2024-11-27,F436,Payout,2000.0,1800.0
+2024-11-27,F436,Closed after its 4th payout,0.0,0.0
+2024-11-27,F437,Payout,2000.0,1800.0
+2024-11-27,F437,Closed after its 4th payout,0.0,0.0
+2024-11-28,F443,Funded account started,0.0,0.0
+2024-11-28,F444,Funded account started,0.0,0.0
+2024-11-28,F445,Funded account started,0.0,0.0
+2024-11-28,F446,Funded account started,0.0,0.0
+2024-11-28,F447,Funded account started,0.0,0.0
+2024-11-28,E448,Eval bought,-88.2,-88.2
+2024-11-29,E449,Eval bought,-88.2,-88.2
+2024-12-02,E450,Eval bought,-88.2,-88.2
+2024-12-03,E451,Eval bought,-88.2,-88.2
+2024-12-04,E452,Eval bought,-88.2,-88.2
+2024-12-06,E448,Eval passed,0.0,0.0
+2024-12-06,E449,Eval passed,0.0,0.0
+2024-12-06,E450,Eval passed,0.0,0.0
+2024-12-09,E451,Eval passed,0.0,0.0
+2024-12-10,F443,Payout,1006.19,905.57
+2024-12-10,F444,Payout,1006.19,905.57
+2024-12-10,F445,Payout,1006.19,905.57
+2024-12-10,F446,Payout,1006.19,905.57
+2024-12-10,F447,Payout,1006.19,905.57
+2024-12-16,E452,Eval passed,0.0,0.0
+2024-12-27,F443,Payout,1893.18,1703.86
+2024-12-27,F444,Payout,1893.18,1703.86
+2024-12-27,F445,Payout,1893.18,1703.86
+2024-12-27,F446,Payout,1893.18,1703.86
+2024-12-27,F447,Payout,1893.18,1703.86
+2025-01-14,F443,Stopped: cushion below $400,0.0,0.0
+2025-01-14,F444,Stopped: cushion below $400,0.0,0.0
+2025-01-14,F445,Stopped: cushion below $400,0.0,0.0
+2025-01-14,F446,Stopped: cushion below $400,0.0,0.0
+2025-01-14,F447,Stopped: cushion below $400,0.0,0.0
+2025-01-15,F453,Funded account started,0.0,0.0
+2025-01-15,F454,Funded account started,0.0,0.0
+2025-01-15,F455,Funded account started,0.0,0.0
+2025-01-15,F456,Funded account started,0.0,0.0
+2025-01-15,F457,Funded account started,0.0,0.0
+2025-01-15,E458,Eval bought,-88.2,-88.2
+2025-01-16,E459,Eval bought,-88.2,-88.2
+2025-01-17,E460,Eval bought,-88.2,-88.2
+2025-01-20,E461,Eval bought,-88.2,-88.2
+2025-01-21,E462,Eval bought,-88.2,-88.2
+2025-01-31,E458,Eval failed,0.0,0.0
+2025-01-31,E459,Eval failed,0.0,0.0
+2025-01-31,E460,Eval failed,0.0,0.0
+2025-01-31,E461,Eval failed,0.0,0.0
+2025-01-31,E462,Eval failed,0.0,0.0
+2025-02-03,E463,Eval bought,-88.2,-88.2
+2025-02-04,E464,Eval bought,-88.2,-88.2
+2025-02-05,E465,Eval bought,-88.2,-88.2
+2025-02-05,F453,Payout,768.84,691.96
+2025-02-05,F454,Payout,768.84,691.96
+2025-02-05,F455,Payout,768.84,691.96
+2025-02-05,F456,Payout,768.84,691.96
+2025-02-05,F457,Payout,768.84,691.96
+2025-02-06,E466,Eval bought,-88.2,-88.2
+2025-02-07,E467,Eval bought,-88.2,-88.2
+2025-02-10,E463,Eval failed,0.0,0.0
+2025-02-10,E464,Eval failed,0.0,0.0
+2025-02-11,E468,Eval bought,-88.2,-88.2
+2025-02-11,F453,Stopped: cushion below $400,0.0,0.0
+2025-02-11,F454,Stopped: cushion below $400,0.0,0.0
+2025-02-11,F455,Stopped: cushion below $400,0.0,0.0
+2025-02-11,F456,Stopped: cushion below $400,0.0,0.0
+2025-02-11,F457,Stopped: cushion below $400,0.0,0.0
+2025-02-12,E469,Eval bought,-88.2,-88.2
+2025-02-13,E470,Eval bought,-88.2,-88.2
+2025-02-13,E468,Eval passed,0.0,0.0
+2025-02-14,F471,Funded account started,0.0,0.0
+2025-02-14,E472,Eval bought,-88.2,-88.2
+2025-02-17,E473,Eval bought,-88.2,-88.2
+2025-02-18,E474,Eval bought,-88.2,-88.2
+2025-02-19,E475,Eval bought,-88.2,-88.2
+2025-02-20,E465,Eval passed,0.0,0.0
+2025-02-20,E466,Eval passed,0.0,0.0
+2025-02-20,E467,Eval passed,0.0,0.0
+2025-02-20,E469,Eval passed,0.0,0.0
+2025-02-21,F476,Funded account started,0.0,0.0
+2025-02-21,F477,Funded account started,0.0,0.0
+2025-02-21,F478,Funded account started,0.0,0.0
+2025-02-21,F479,Funded account started,0.0,0.0
+2025-02-21,E470,Eval passed,0.0,0.0
+2025-02-25,E472,Eval passed,0.0,0.0
+2025-02-25,E473,Eval passed,0.0,0.0
+2025-02-25,E474,Eval passed,0.0,0.0
+2025-02-25,E475,Eval passed,0.0,0.0
+2025-03-05,F476,Stopped: cushion below $400,0.0,0.0
+2025-03-05,F477,Stopped: cushion below $400,0.0,0.0
+2025-03-05,F478,Stopped: cushion below $400,0.0,0.0
+2025-03-05,F479,Stopped: cushion below $400,0.0,0.0
+2025-03-06,F480,Funded account started,0.0,0.0
+2025-03-06,F481,Funded account started,0.0,0.0
+2025-03-06,F482,Funded account started,0.0,0.0
+2025-03-06,F483,Funded account started,0.0,0.0
+2025-03-06,E484,Eval bought,-88.2,-88.2
+2025-03-06,F471,Stopped: cushion below $400,0.0,0.0
+2025-03-07,F485,Funded account started,0.0,0.0
+2025-03-07,E486,Eval bought,-88.2,-88.2
+2025-03-10,E487,Eval bought,-88.2,-88.2
+2025-03-11,E488,Eval bought,-88.2,-88.2
+2025-03-11,F480,Stopped: cushion below $400,0.0,0.0
+2025-03-11,F481,Stopped: cushion below $400,0.0,0.0
+2025-03-11,F482,Stopped: cushion below $400,0.0,0.0
+2025-03-11,F483,Stopped: cushion below $400,0.0,0.0
+2025-03-12,E489,Eval bought,-88.2,-88.2
+2025-03-13,E490,Eval bought,-88.2,-88.2
+2025-03-14,E491,Eval bought,-88.2,-88.2
+2025-03-17,E492,Eval bought,-88.2,-88.2
+2025-03-17,E489,Eval passed,0.0,0.0
+2025-03-18,F493,Funded account started,0.0,0.0
+2025-03-18,E494,Eval bought,-88.2,-88.2
+2025-03-18,E487,Eval passed,0.0,0.0
+2025-03-19,F495,Funded account started,0.0,0.0
+2025-03-20,E484,Eval passed,0.0,0.0
+2025-03-20,E486,Eval passed,0.0,0.0
+2025-03-21,F496,Funded account started,0.0,0.0
+2025-03-21,F497,Funded account started,0.0,0.0
+2025-03-28,F485,Payout,2000.0,1800.0
+2025-03-28,E488,Eval passed,0.0,0.0
+2025-03-28,E490,Eval passed,0.0,0.0
+2025-03-28,E491,Eval passed,0.0,0.0
+2025-04-01,E492,Eval passed,0.0,0.0
+2025-04-02,F493,Payout,2000.0,1800.0
+2025-04-02,F495,Payout,2000.0,1800.0
+2025-04-02,F496,Payout,2000.0,1800.0
+2025-04-02,F497,Payout,2000.0,1800.0
+2025-04-02,E494,Eval passed,0.0,0.0
+2025-04-22,F485,Payout,1765.61,1589.05
+2025-05-09,F485,Stopped: cushion below $400,0.0,0.0
+2025-05-12,F498,Funded account started,0.0,0.0
+2025-05-12,E499,Eval bought,-88.2,-88.2
+2025-05-15,E499,Eval failed,0.0,0.0
+2025-05-16,E500,Eval bought,-88.2,-88.2
+2025-05-26,E500,Eval passed,0.0,0.0
+2025-06-03,F498,Payout,517.93,466.14
+2025-06-05,F498,Stopped: cushion below $400,0.0,0.0
+2025-06-06,F501,Funded account started,0.0,0.0
+2025-06-06,E502,Eval bought,-88.2,-88.2
+2025-06-17,F501,Stopped: cushion below $400,0.0,0.0
+2025-06-18,F503,Funded account started,0.0,0.0
+2025-06-18,E504,Eval bought,-88.2,-88.2
+2025-06-23,F493,Stopped: cushion below $400,0.0,0.0
+2025-06-23,F495,Stopped: cushion below $400,0.0,0.0
+2025-06-23,F496,Stopped: cushion below $400,0.0,0.0
+2025-06-23,F497,Stopped: cushion below $400,0.0,0.0
+2025-06-24,F505,Funded account started,0.0,0.0
+2025-06-24,F506,Funded account started,0.0,0.0
+2025-06-24,F507,Funded account started,0.0,0.0
+2025-06-24,E508,Eval bought,-88.2,-88.2
+2025-06-25,E509,Eval bought,-88.2,-88.2
+2025-06-26,E510,Eval bought,-88.2,-88.2
+2025-06-27,E511,Eval bought,-88.2,-88.2
+2025-07-04,F503,Payout,545.0,490.5
+2025-07-04,F505,Payout,669.2,602.28
+2025-07-04,F506,Payout,669.2,602.28
+2025-07-04,F507,Payout,669.2,602.28
+2025-07-08,F503,Stopped: cushion below $400,0.0,0.0
+2025-07-08,F505,Stopped: cushion below $400,0.0,0.0
+2025-07-08,F506,Stopped: cushion below $400,0.0,0.0
+2025-07-08,F507,Stopped: cushion below $400,0.0,0.0
+2025-07-09,E512,Eval bought,-88.2,-88.2
+2025-07-10,E513,Eval bought,-88.2,-88.2
+2025-07-10,E502,Eval failed,0.0,0.0
+2025-07-10,E504,Eval failed,0.0,0.0
+2025-07-10,E508,Eval failed,0.0,0.0
 2025-07-10,E509,Eval failed,0.0,0.0
-2025-07-10,E513,Eval failed,0.0,0.0
-2025-07-10,E514,Eval failed,0.0,0.0
-2025-07-10,E515,Eval failed,0.0,0.0
-2025-07-10,E516,Eval failed,0.0,0.0
-2025-07-11,E519,Eval bought,-88.2,-88.2
-2025-07-14,E520,Eval bought,-88.2,-88.2
-2025-07-15,E521,Eval bought,-88.2,-88.2
-2025-07-15,E518,Eval passed,0.0,0.0
-2025-07-16,F522,Funded account started,0.0,0.0
-2025-07-16,E523,Eval bought,-88.2,-88.2
-2025-07-16,E517,Eval passed,0.0,0.0
-2025-07-16,E519,Eval passed,0.0,0.0
-2025-07-17,F524,Funded account started,0.0,0.0
-2025-07-17,F525,Funded account started,0.0,0.0
-2025-07-17,E526,Eval bought,-88.2,-88.2
-2025-07-18,E527,Eval bought,-88.2,-88.2
-2025-07-21,E528,Eval bought,-88.2,-88.2
-2025-07-21,E520,Eval passed,0.0,0.0
-2025-07-21,E521,Eval passed,0.0,0.0
-2025-07-22,F529,Funded account started,0.0,0.0
-2025-07-22,F530,Funded account started,0.0,0.0
-2025-07-22,E531,Eval bought,-88.2,-88.2
-2025-07-22,E523,Eval passed,0.0,0.0
-2025-07-23,E526,Eval passed,0.0,0.0
-2025-07-23,E527,Eval passed,0.0,0.0
-2025-07-23,E528,Eval passed,0.0,0.0
-2025-07-24,F522,Payout,1742.6,1568.34
-2025-07-24,F524,Payout,1801.05,1620.95
-2025-07-24,F525,Payout,1801.05,1620.95
-2025-07-31,F529,Payout,1514.39,1362.95
-2025-07-31,F530,Payout,1514.39,1362.95
-2025-08-01,E531,Eval failed,0.0,0.0
-2025-08-04,E532,Eval bought,-88.2,-88.2
-2025-08-05,F522,Payout,2000.0,1800.0
-2025-08-05,F524,Payout,2000.0,1800.0
-2025-08-05,F525,Payout,2000.0,1800.0
-2025-08-06,E532,Eval passed,0.0,0.0
-2025-08-07,F529,Payout,2000.0,1800.0
-2025-08-07,F530,Payout,2000.0,1800.0
-2025-08-20,F522,Payout,2000.0,1800.0
-2025-08-20,F524,Payout,2000.0,1800.0
-2025-08-20,F525,Payout,2000.0,1800.0
+2025-07-10,E510,Eval failed,0.0,0.0
+2025-07-10,E511,Eval failed,0.0,0.0
+2025-07-11,E514,Eval bought,-88.2,-88.2
+2025-07-14,E515,Eval bought,-88.2,-88.2
+2025-07-15,E516,Eval bought,-88.2,-88.2
+2025-07-16,E517,Eval bought,-88.2,-88.2
+2025-07-16,E513,Eval passed,0.0,0.0
+2025-07-17,F518,Funded account started,0.0,0.0
+2025-07-17,E519,Eval bought,-88.2,-88.2
+2025-07-18,E520,Eval bought,-88.2,-88.2
+2025-07-21,E521,Eval bought,-88.2,-88.2
+2025-07-21,E512,Eval passed,0.0,0.0
+2025-07-21,E514,Eval passed,0.0,0.0
+2025-07-21,E515,Eval passed,0.0,0.0
+2025-07-21,E516,Eval passed,0.0,0.0
+2025-07-22,F522,Funded account started,0.0,0.0
+2025-07-22,F523,Funded account started,0.0,0.0
+2025-07-22,F524,Funded account started,0.0,0.0
+2025-07-22,F525,Funded account started,0.0,0.0
+2025-07-22,E526,Eval bought,-88.2,-88.2
+2025-07-22,E517,Eval passed,0.0,0.0
+2025-07-23,E519,Eval passed,0.0,0.0
+2025-07-23,E520,Eval passed,0.0,0.0
+2025-07-23,E521,Eval passed,0.0,0.0
+2025-07-24,F518,Payout,1801.05,1620.95
+2025-07-31,F522,Payout,1514.39,1362.95
+2025-07-31,F523,Payout,1514.39,1362.95
+2025-07-31,F524,Payout,1514.39,1362.95
+2025-07-31,F525,Payout,1514.39,1362.95
+2025-08-01,E526,Eval failed,0.0,0.0
+2025-08-04,E527,Eval bought,-88.2,-88.2
+2025-08-05,F518,Payout,2000.0,1800.0
+2025-08-06,E527,Eval passed,0.0,0.0
+2025-08-07,F522,Payout,2000.0,1800.0
+2025-08-07,F523,Payout,2000.0,1800.0
+2025-08-07,F524,Payout,2000.0,1800.0
+2025-08-07,F525,Payout,2000.0,1800.0
+2025-08-20,F518,Payout,2000.0,1800.0
+2025-08-29,F518,Stopped: cushion below $400,0.0,0.0
+2025-09-01,F528,Funded account started,0.0,0.0
+2025-09-01,E529,Eval bought,-88.2,-88.2
+2025-09-05,E529,Eval failed,0.0,0.0
+2025-09-08,E530,Eval bought,-88.2,-88.2
 2025-09-08,F522,Stopped: cushion below $400,0.0,0.0
+2025-09-08,F523,Stopped: cushion below $400,0.0,0.0
 2025-09-08,F524,Stopped: cushion below $400,0.0,0.0
 2025-09-08,F525,Stopped: cushion below $400,0.0,0.0
+2025-09-09,F531,Funded account started,0.0,0.0
+2025-09-09,F532,Funded account started,0.0,0.0
 2025-09-09,F533,Funded account started,0.0,0.0
 2025-09-09,F534,Funded account started,0.0,0.0
-2025-09-09,F535,Funded account started,0.0,0.0
-2025-09-09,E536,Eval bought,-88.2,-88.2
-2025-09-09,F529,Stopped: cushion below $400,0.0,0.0
-2025-09-09,F530,Stopped: cushion below $400,0.0,0.0
-2025-09-10,F537,Funded account started,0.0,0.0
-2025-09-10,F538,Funded account started,0.0,0.0
-2025-09-10,E539,Eval bought,-88.2,-88.2
-2025-09-11,E540,Eval bought,-88.2,-88.2
-2025-09-12,E541,Eval bought,-88.2,-88.2
-2025-09-15,E542,Eval bought,-88.2,-88.2
+2025-09-09,E535,Eval bought,-88.2,-88.2
+2025-09-10,E536,Eval bought,-88.2,-88.2
+2025-09-10,F528,Stopped: cushion below $400,0.0,0.0
+2025-09-11,E537,Eval bought,-88.2,-88.2
+2025-09-12,E538,Eval bought,-88.2,-88.2
+2025-09-15,E539,Eval bought,-88.2,-88.2
+2025-09-22,F531,Stopped: cushion below $400,0.0,0.0
+2025-09-22,F532,Stopped: cushion below $400,0.0,0.0
 2025-09-22,F533,Stopped: cushion below $400,0.0,0.0
 2025-09-22,F534,Stopped: cushion below $400,0.0,0.0
-2025-09-22,F535,Stopped: cushion below $400,0.0,0.0
-2025-09-22,F537,Stopped: cushion below $400,0.0,0.0
-2025-09-22,F538,Stopped: cushion below $400,0.0,0.0
+2025-09-22,E530,Eval passed,0.0,0.0
+2025-09-22,E535,Eval passed,0.0,0.0
 2025-09-22,E536,Eval passed,0.0,0.0
-2025-09-22,E539,Eval passed,0.0,0.0
-2025-09-23,F543,Funded account started,0.0,0.0
-2025-09-23,F544,Funded account started,0.0,0.0
-2025-09-23,E545,Eval bought,-88.2,-88.2
-2025-09-24,E546,Eval bought,-88.2,-88.2
-2025-09-25,E547,Eval bought,-88.2,-88.2
+2025-09-23,F540,Funded account started,0.0,0.0
+2025-09-23,F541,Funded account started,0.0,0.0
+2025-09-23,F542,Funded account started,0.0,0.0
+2025-09-23,E543,Eval bought,-88.2,-88.2
+2025-09-24,E544,Eval bought,-88.2,-88.2
+2025-09-25,E545,Eval bought,-88.2,-88.2
+2025-09-25,E537,Eval passed,0.0,0.0
+2025-09-25,E538,Eval passed,0.0,0.0
+2025-09-25,E539,Eval passed,0.0,0.0
+2025-09-26,F546,Funded account started,0.0,0.0
+2025-09-26,F547,Funded account started,0.0,0.0
 2025-09-26,E548,Eval bought,-88.2,-88.2
-2025-09-29,E549,Eval bought,-88.2,-88.2
-2025-09-29,E540,Eval failed,0.0,0.0
-2025-09-29,E541,Eval failed,0.0,0.0
-2025-09-29,E542,Eval failed,0.0,0.0
+2025-09-29,E543,Eval failed,0.0,0.0
+2025-09-29,E544,Eval failed,0.0,0.0
 2025-09-29,E545,Eval failed,0.0,0.0
-2025-09-29,E546,Eval failed,0.0,0.0
-2025-09-29,E547,Eval failed,0.0,0.0
-2025-09-30,E550,Eval bought,-88.2,-88.2
+2025-09-30,E549,Eval bought,-88.2,-88.2
 2025-09-30,E548,Eval failed,0.0,0.0
-2025-10-01,E551,Eval bought,-88.2,-88.2
-2025-10-01,F543,Payout,930.49,837.44
-2025-10-01,F544,Payout,930.49,837.44
-2025-10-01,E549,Eval failed,0.0,0.0
-2025-10-02,E552,Eval bought,-88.2,-88.2
-2025-10-02,E550,Eval failed,0.0,0.0
-2025-10-03,E553,Eval bought,-88.2,-88.2
-2025-10-06,E554,Eval bought,-88.2,-88.2
-2025-10-07,E555,Eval bought,-88.2,-88.2
-2025-10-07,E551,Eval failed,0.0,0.0
-2025-10-08,E556,Eval bought,-88.2,-88.2
-2025-10-09,E557,Eval bought,-88.2,-88.2
-2025-10-10,E558,Eval bought,-88.2,-88.2
-2025-10-13,E559,Eval bought,-88.2,-88.2
-2025-10-14,F543,Payout,1675.84,1508.26
-2025-10-14,F544,Payout,1675.84,1508.26
+2025-10-01,E550,Eval bought,-88.2,-88.2
+2025-10-01,F540,Payout,930.49,837.44
+2025-10-01,F541,Payout,930.49,837.44
+2025-10-01,F542,Payout,930.49,837.44
+2025-10-02,E551,Eval bought,-88.2,-88.2
+2025-10-02,E549,Eval failed,0.0,0.0
+2025-10-03,E552,Eval bought,-88.2,-88.2
+2025-10-06,E553,Eval bought,-88.2,-88.2
+2025-10-07,E550,Eval failed,0.0,0.0
+2025-10-08,E554,Eval bought,-88.2,-88.2
+2025-10-10,F546,Payout,929.7,836.73
+2025-10-10,F547,Payout,929.7,836.73
+2025-10-14,F540,Payout,1675.84,1508.26
+2025-10-14,F541,Payout,1675.84,1508.26
+2025-10-14,F542,Payout,1675.84,1508.26
+2025-10-14,E551,Eval passed,0.0,0.0
 2025-10-14,E552,Eval passed,0.0,0.0
 2025-10-14,E553,Eval passed,0.0,0.0
 2025-10-14,E554,Eval passed,0.0,0.0
-2025-10-14,E555,Eval passed,0.0,0.0
-2025-10-14,E556,Eval passed,0.0,0.0
-2025-10-15,F560,Funded account started,0.0,0.0
-2025-10-15,F561,Funded account started,0.0,0.0
-2025-10-15,F562,Funded account started,0.0,0.0
-2025-10-16,E557,Eval failed,0.0,0.0
-2025-10-16,E558,Eval failed,0.0,0.0
-2025-10-16,E559,Eval failed,0.0,0.0
-2025-10-17,E563,Eval bought,-88.2,-88.2
-2025-10-20,E564,Eval bought,-88.2,-88.2
-2025-10-21,E565,Eval bought,-88.2,-88.2
-2025-10-22,F543,Stopped: cushion below $400,0.0,0.0
-2025-10-22,F544,Stopped: cushion below $400,0.0,0.0
-2025-10-22,F560,Stopped: cushion below $400,0.0,0.0
-2025-10-22,F561,Stopped: cushion below $400,0.0,0.0
-2025-10-22,F562,Stopped: cushion below $400,0.0,0.0
-2025-10-22,E563,Eval passed,0.0,0.0
-2025-10-23,F566,Funded account started,0.0,0.0
-2025-10-23,F567,Funded account started,0.0,0.0
-2025-10-23,F568,Funded account started,0.0,0.0
-2025-10-23,E569,Eval bought,-88.2,-88.2
-2025-10-24,E570,Eval bought,-88.2,-88.2
-2025-10-27,E571,Eval bought,-88.2,-88.2
-2025-10-28,E572,Eval bought,-88.2,-88.2
-2025-10-29,E573,Eval bought,-88.2,-88.2
-2025-10-31,F566,Payout,612.78,551.51
-2025-10-31,F567,Payout,612.78,551.51
-2025-10-31,F568,Payout,612.78,551.51
-2025-10-31,E564,Eval passed,0.0,0.0
-2025-10-31,E565,Eval failed,0.0,0.0
-2025-10-31,E569,Eval failed,0.0,0.0
-2025-10-31,E570,Eval failed,0.0,0.0
-2025-10-31,E571,Eval failed,0.0,0.0
-2025-10-31,E572,Eval failed,0.0,0.0
-2025-11-03,F574,Funded account started,0.0,0.0
-2025-11-03,E575,Eval bought,-88.2,-88.2
-2025-11-04,E576,Eval bought,-88.2,-88.2
-2025-11-04,F566,Stopped: cushion below $400,0.0,0.0
-2025-11-04,F567,Stopped: cushion below $400,0.0,0.0
-2025-11-04,F568,Stopped: cushion below $400,0.0,0.0
-2025-11-05,E577,Eval bought,-88.2,-88.2
-2025-11-06,E578,Eval bought,-88.2,-88.2
-2025-11-06,E573,Eval failed,0.0,0.0
-2025-11-06,E575,Eval failed,0.0,0.0
-2025-11-06,E576,Eval failed,0.0,0.0
-2025-11-07,E579,Eval bought,-88.2,-88.2
-2025-11-10,E580,Eval bought,-88.2,-88.2
-2025-11-11,E581,Eval bought,-88.2,-88.2
-2025-11-12,E582,Eval bought,-88.2,-88.2
-2025-11-12,E577,Eval passed,0.0,0.0
-2025-11-12,E578,Eval passed,0.0,0.0
-2025-11-12,E579,Eval passed,0.0,0.0
-2025-11-13,F583,Funded account started,0.0,0.0
-2025-11-13,F584,Funded account started,0.0,0.0
-2025-11-13,F585,Funded account started,0.0,0.0
-2025-11-13,E586,Eval bought,-88.2,-88.2
-2025-11-13,E580,Eval passed,0.0,0.0
-2025-11-14,F587,Funded account started,0.0,0.0
-2025-11-14,E588,Eval bought,-88.2,-88.2
-2025-11-17,E589,Eval bought,-88.2,-88.2
-2025-11-18,E586,Eval failed,0.0,0.0
-2025-11-18,E588,Eval failed,0.0,0.0
-2025-11-19,E590,Eval bought,-88.2,-88.2
-2025-11-19,E581,Eval failed,0.0,0.0
-2025-11-19,E582,Eval failed,0.0,0.0
-2025-11-19,E589,Eval failed,0.0,0.0
-2025-11-20,E591,Eval bought,-88.2,-88.2
+2025-10-22,F540,Stopped: cushion below $400,0.0,0.0
+2025-10-22,F541,Stopped: cushion below $400,0.0,0.0
+2025-10-22,F542,Stopped: cushion below $400,0.0,0.0
+2025-10-22,F546,Stopped: cushion below $400,0.0,0.0
+2025-10-22,F547,Stopped: cushion below $400,0.0,0.0
+2025-10-23,F555,Funded account started,0.0,0.0
+2025-10-23,F556,Funded account started,0.0,0.0
+2025-10-23,F557,Funded account started,0.0,0.0
+2025-10-23,F558,Funded account started,0.0,0.0
+2025-10-23,F559,Funded account started,0.0,0.0
+2025-10-23,E560,Eval bought,-88.2,-88.2
+2025-10-24,E561,Eval bought,-88.2,-88.2
+2025-10-27,E562,Eval bought,-88.2,-88.2
+2025-10-28,E563,Eval bought,-88.2,-88.2
+2025-10-29,E564,Eval bought,-88.2,-88.2
+2025-10-31,F555,Payout,612.78,551.51
+2025-10-31,F556,Payout,612.78,551.51
+2025-10-31,F557,Payout,612.78,551.51
+2025-10-31,F558,Payout,612.78,551.51
+2025-10-31,F559,Payout,612.78,551.51
+2025-10-31,E560,Eval failed,0.0,0.0
+2025-10-31,E561,Eval failed,0.0,0.0
+2025-10-31,E562,Eval failed,0.0,0.0
+2025-10-31,E563,Eval failed,0.0,0.0
+2025-11-03,E565,Eval bought,-88.2,-88.2
+2025-11-04,E566,Eval bought,-88.2,-88.2
+2025-11-04,F555,Stopped: cushion below $400,0.0,0.0
+2025-11-04,F556,Stopped: cushion below $400,0.0,0.0
+2025-11-04,F557,Stopped: cushion below $400,0.0,0.0
+2025-11-04,F558,Stopped: cushion below $400,0.0,0.0
+2025-11-04,F559,Stopped: cushion below $400,0.0,0.0
+2025-11-05,E567,Eval bought,-88.2,-88.2
+2025-11-06,E568,Eval bought,-88.2,-88.2
+2025-11-06,E564,Eval failed,0.0,0.0
+2025-11-06,E565,Eval failed,0.0,0.0
+2025-11-06,E566,Eval failed,0.0,0.0
+2025-11-07,E569,Eval bought,-88.2,-88.2
+2025-11-10,E570,Eval bought,-88.2,-88.2
+2025-11-11,E571,Eval bought,-88.2,-88.2
+2025-11-12,E572,Eval bought,-88.2,-88.2
+2025-11-12,E567,Eval passed,0.0,0.0
+2025-11-12,E568,Eval passed,0.0,0.0
+2025-11-12,E569,Eval passed,0.0,0.0
+2025-11-13,F573,Funded account started,0.0,0.0
+2025-11-13,F574,Funded account started,0.0,0.0
+2025-11-13,F575,Funded account started,0.0,0.0
+2025-11-13,E576,Eval bought,-88.2,-88.2
+2025-11-13,E570,Eval passed,0.0,0.0
+2025-11-14,F577,Funded account started,0.0,0.0
+2025-11-14,E578,Eval bought,-88.2,-88.2
+2025-11-17,E579,Eval bought,-88.2,-88.2
+2025-11-18,E580,Eval bought,-88.2,-88.2
+2025-11-18,E576,Eval failed,0.0,0.0
+2025-11-18,E578,Eval failed,0.0,0.0
+2025-11-19,E581,Eval bought,-88.2,-88.2
+2025-11-19,E571,Eval failed,0.0,0.0
+2025-11-19,E572,Eval failed,0.0,0.0
+2025-11-19,E579,Eval failed,0.0,0.0
+2025-11-20,E582,Eval bought,-88.2,-88.2
+2025-11-20,F573,Stopped: cushion below $400,0.0,0.0
 2025-11-20,F574,Stopped: cushion below $400,0.0,0.0
-2025-11-20,F583,Stopped: cushion below $400,0.0,0.0
-2025-11-20,F584,Stopped: cushion below $400,0.0,0.0
-2025-11-20,F585,Stopped: cushion below $400,0.0,0.0
-2025-11-20,F587,Stopped: cushion below $400,0.0,0.0
-2025-11-21,E592,Eval bought,-88.2,-88.2
-2025-11-24,E593,Eval bought,-88.2,-88.2
-2025-11-25,E594,Eval bought,-88.2,-88.2
-2025-11-26,E595,Eval bought,-88.2,-88.2
-2025-11-27,E596,Eval bought,-88.2,-88.2
-2025-11-28,E597,Eval bought,-88.2,-88.2
-2025-12-01,E598,Eval bought,-88.2,-88.2
-2025-12-02,E599,Eval bought,-88.2,-88.2
-2025-12-16,E591,Eval passed,0.0,0.0
-2025-12-16,E592,Eval passed,0.0,0.0
-2025-12-17,F600,Funded account started,0.0,0.0
-2025-12-17,F601,Funded account started,0.0,0.0
-2025-12-19,E590,Eval passed,0.0,0.0
-2025-12-22,F602,Funded account started,0.0,0.0
-2025-12-26,E593,Eval passed,0.0,0.0
-2025-12-29,F603,Funded account started,0.0,0.0
-2025-12-29,E594,Eval passed,0.0,0.0
-2025-12-29,E595,Eval passed,0.0,0.0
-2025-12-29,E596,Eval passed,0.0,0.0
-2025-12-29,E597,Eval passed,0.0,0.0
-2025-12-29,E598,Eval passed,0.0,0.0
-2025-12-29,E599,Eval passed,0.0,0.0
-2025-12-30,F604,Funded account started,0.0,0.0
-2025-12-31,F600,Payout,1423.22,1280.9
-2025-12-31,F601,Payout,1423.22,1280.9
-2026-01-13,F600,Stopped: cushion below $400,0.0,0.0
-2026-01-13,F601,Stopped: cushion below $400,0.0,0.0
-2026-01-14,F605,Funded account started,0.0,0.0
-2026-01-14,F606,Funded account started,0.0,0.0
-2026-01-14,E607,Eval bought,-88.2,-88.2
-2026-01-14,F602,Stopped: cushion below $400,0.0,0.0
-2026-01-14,F603,Stopped: cushion below $400,0.0,0.0
-2026-01-14,F604,Stopped: cushion below $400,0.0,0.0
-2026-01-15,F608,Funded account started,0.0,0.0
-2026-01-15,F609,Funded account started,0.0,0.0
-2026-01-15,F610,Funded account started,0.0,0.0
-2026-01-15,E611,Eval bought,-88.2,-88.2
-2026-01-16,E612,Eval bought,-88.2,-88.2
-2026-01-19,E613,Eval bought,-88.2,-88.2
-2026-01-20,E614,Eval bought,-88.2,-88.2
-2026-01-21,F605,Stopped: cushion below $400,0.0,0.0
-2026-01-21,F606,Stopped: cushion below $400,0.0,0.0
-2026-01-21,F608,Stopped: cushion below $400,0.0,0.0
-2026-01-21,F609,Stopped: cushion below $400,0.0,0.0
-2026-01-21,F610,Stopped: cushion below $400,0.0,0.0
-2026-01-22,E615,Eval bought,-88.2,-88.2
-2026-01-22,E607,Eval failed,0.0,0.0
-2026-01-22,E611,Eval failed,0.0,0.0
-2026-01-22,E612,Eval failed,0.0,0.0
-2026-01-22,E613,Eval failed,0.0,0.0
-2026-01-22,E614,Eval failed,0.0,0.0
-2026-01-23,E616,Eval bought,-88.2,-88.2
-2026-01-26,E617,Eval bought,-88.2,-88.2
-2026-01-27,E618,Eval bought,-88.2,-88.2
-2026-01-28,E619,Eval bought,-88.2,-88.2
-2026-01-29,E620,Eval bought,-88.2,-88.2
-2026-01-30,E621,Eval bought,-88.2,-88.2
-2026-02-02,E622,Eval bought,-88.2,-88.2
-2026-02-03,E623,Eval bought,-88.2,-88.2
-2026-02-03,E615,Eval passed,0.0,0.0
-2026-02-03,E616,Eval passed,0.0,0.0
-2026-02-03,E617,Eval passed,0.0,0.0
-2026-02-03,E618,Eval passed,0.0,0.0
-2026-02-03,E619,Eval passed,0.0,0.0
-2026-02-03,E620,Eval passed,0.0,0.0
-2026-02-04,F624,Funded account started,0.0,0.0
-2026-02-04,F625,Funded account started,0.0,0.0
-2026-02-04,F626,Funded account started,0.0,0.0
-2026-02-04,F627,Funded account started,0.0,0.0
-2026-02-04,F628,Funded account started,0.0,0.0
-2026-02-04,E629,Eval bought,-88.2,-88.2
-2026-02-04,E621,Eval passed,0.0,0.0
-2026-02-04,E622,Eval passed,0.0,0.0
-2026-02-05,E623,Eval passed,0.0,0.0
-2026-02-25,F624,Payout,792.6,713.34
-2026-02-25,F625,Payout,792.6,713.34
-2026-02-25,F626,Payout,792.6,713.34
-2026-02-25,F627,Payout,792.6,713.34
-2026-02-25,F628,Payout,792.6,713.34
-2026-02-26,E629,Eval passed,0.0,0.0
-2026-03-13,F624,Stopped: cushion below $400,0.0,0.0
-2026-03-13,F625,Stopped: cushion below $400,0.0,0.0
-2026-03-13,F626,Stopped: cushion below $400,0.0,0.0
-2026-03-13,F627,Stopped: cushion below $400,0.0,0.0
-2026-03-13,F628,Stopped: cushion below $400,0.0,0.0
-2026-03-16,F630,Funded account started,0.0,0.0
-2026-03-16,F631,Funded account started,0.0,0.0
-2026-03-16,F632,Funded account started,0.0,0.0
-2026-03-16,F633,Funded account started,0.0,0.0
-2026-03-16,F634,Funded account started,0.0,0.0
-2026-03-16,E635,Eval bought,-88.2,-88.2
-2026-03-17,E636,Eval bought,-88.2,-88.2
-2026-03-18,E637,Eval bought,-88.2,-88.2
-2026-03-19,E638,Eval bought,-88.2,-88.2
-2026-03-20,E639,Eval bought,-88.2,-88.2
-2026-03-23,F630,Stopped: cushion below $400,0.0,0.0
-2026-03-23,F631,Stopped: cushion below $400,0.0,0.0
-2026-03-23,F632,Stopped: cushion below $400,0.0,0.0
-2026-03-23,F633,Stopped: cushion below $400,0.0,0.0
-2026-03-23,F634,Stopped: cushion below $400,0.0,0.0
-2026-03-23,E635,Eval failed,0.0,0.0
-2026-03-23,E636,Eval failed,0.0,0.0
-2026-03-23,E637,Eval failed,0.0,0.0
-2026-03-23,E638,Eval failed,0.0,0.0
-2026-03-24,E640,Eval bought,-88.2,-88.2
-2026-03-24,E639,Eval failed,0.0,0.0
-2026-03-25,E641,Eval bought,-88.2,-88.2
-2026-03-26,E642,Eval bought,-88.2,-88.2
-2026-03-27,E643,Eval bought,-88.2,-88.2
-2026-03-30,E644,Eval bought,-88.2,-88.2
-2026-03-30,E640,Eval failed,0.0,0.0
-2026-03-31,E645,Eval bought,-88.2,-88.2
-2026-04-01,E646,Eval bought,-88.2,-88.2
-2026-04-02,E647,Eval bought,-88.2,-88.2
-2026-04-03,E648,Eval bought,-88.2,-88.2
-2026-04-06,E649,Eval bought,-88.2,-88.2
-2026-04-07,E650,Eval bought,-88.2,-88.2
-2026-04-10,E641,Eval failed,0.0,0.0
-2026-04-10,E642,Eval failed,0.0,0.0
+2025-11-20,F575,Stopped: cushion below $400,0.0,0.0
+2025-11-20,F577,Stopped: cushion below $400,0.0,0.0
+2025-11-20,E580,Eval failed,0.0,0.0
+2025-11-21,E583,Eval bought,-88.2,-88.2
+2025-11-24,E584,Eval bought,-88.2,-88.2
+2025-11-25,E585,Eval bought,-88.2,-88.2
+2025-11-26,E586,Eval bought,-88.2,-88.2
+2025-11-27,E587,Eval bought,-88.2,-88.2
+2025-11-28,E588,Eval bought,-88.2,-88.2
+2025-12-01,E589,Eval bought,-88.2,-88.2
+2025-12-02,E590,Eval bought,-88.2,-88.2
+2025-12-16,E582,Eval passed,0.0,0.0
+2025-12-16,E583,Eval passed,0.0,0.0
+2025-12-17,F591,Funded account started,0.0,0.0
+2025-12-17,F592,Funded account started,0.0,0.0
+2025-12-19,E581,Eval passed,0.0,0.0
+2025-12-22,F593,Funded account started,0.0,0.0
+2025-12-29,E584,Eval passed,0.0,0.0
+2025-12-29,E585,Eval passed,0.0,0.0
+2025-12-29,E586,Eval passed,0.0,0.0
+2025-12-29,E587,Eval passed,0.0,0.0
+2025-12-29,E588,Eval passed,0.0,0.0
+2025-12-29,E589,Eval passed,0.0,0.0
+2025-12-29,E590,Eval passed,0.0,0.0
+2025-12-30,F594,Funded account started,0.0,0.0
+2025-12-30,F595,Funded account started,0.0,0.0
+2025-12-31,F591,Payout,1452.22,1307.0
+2025-12-31,F592,Payout,1452.22,1307.0
+2026-01-12,F591,Stopped: cushion below $400,0.0,0.0
+2026-01-12,F592,Stopped: cushion below $400,0.0,0.0
+2026-01-13,F596,Funded account started,0.0,0.0
+2026-01-13,F597,Funded account started,0.0,0.0
+2026-01-13,E598,Eval bought,-88.2,-88.2
+2026-01-14,E599,Eval bought,-88.2,-88.2
+2026-01-14,F593,Stopped: cushion below $400,0.0,0.0
+2026-01-14,F594,Stopped: cushion below $400,0.0,0.0
+2026-01-14,F595,Stopped: cushion below $400,0.0,0.0
+2026-01-15,F600,Funded account started,0.0,0.0
+2026-01-15,F601,Funded account started,0.0,0.0
+2026-01-15,F602,Funded account started,0.0,0.0
+2026-01-15,E603,Eval bought,-88.2,-88.2
+2026-01-15,E598,Eval failed,0.0,0.0
+2026-01-16,E604,Eval bought,-88.2,-88.2
+2026-01-19,E605,Eval bought,-88.2,-88.2
+2026-01-19,F596,Stopped: cushion below $400,0.0,0.0
+2026-01-19,F597,Stopped: cushion below $400,0.0,0.0
+2026-01-20,E606,Eval bought,-88.2,-88.2
+2026-01-21,E607,Eval bought,-88.2,-88.2
+2026-01-21,F600,Stopped: cushion below $400,0.0,0.0
+2026-01-21,F601,Stopped: cushion below $400,0.0,0.0
+2026-01-21,F602,Stopped: cushion below $400,0.0,0.0
+2026-01-22,E608,Eval bought,-88.2,-88.2
+2026-01-22,E599,Eval failed,0.0,0.0
+2026-01-22,E603,Eval failed,0.0,0.0
+2026-01-22,E604,Eval failed,0.0,0.0
+2026-01-22,E605,Eval failed,0.0,0.0
+2026-01-22,E606,Eval failed,0.0,0.0
+2026-01-23,E609,Eval bought,-88.2,-88.2
+2026-01-26,E610,Eval bought,-88.2,-88.2
+2026-01-27,E611,Eval bought,-88.2,-88.2
+2026-01-28,E612,Eval bought,-88.2,-88.2
+2026-01-29,E613,Eval bought,-88.2,-88.2
+2026-01-30,E614,Eval bought,-88.2,-88.2
+2026-02-02,E615,Eval bought,-88.2,-88.2
+2026-02-03,E616,Eval bought,-88.2,-88.2
+2026-02-03,E608,Eval passed,0.0,0.0
+2026-02-03,E609,Eval passed,0.0,0.0
+2026-02-03,E610,Eval passed,0.0,0.0
+2026-02-03,E611,Eval passed,0.0,0.0
+2026-02-03,E612,Eval passed,0.0,0.0
+2026-02-03,E613,Eval passed,0.0,0.0
+2026-02-04,F617,Funded account started,0.0,0.0
+2026-02-04,F618,Funded account started,0.0,0.0
+2026-02-04,F619,Funded account started,0.0,0.0
+2026-02-04,F620,Funded account started,0.0,0.0
+2026-02-04,F621,Funded account started,0.0,0.0
+2026-02-04,E607,Eval passed,0.0,0.0
+2026-02-04,E614,Eval passed,0.0,0.0
+2026-02-04,E615,Eval passed,0.0,0.0
+2026-02-05,E616,Eval passed,0.0,0.0
+2026-02-19,F617,Stopped: cushion below $400,0.0,0.0
+2026-02-19,F618,Stopped: cushion below $400,0.0,0.0
+2026-02-19,F619,Stopped: cushion below $400,0.0,0.0
+2026-02-19,F620,Stopped: cushion below $400,0.0,0.0
+2026-02-19,F621,Stopped: cushion below $400,0.0,0.0
+2026-02-20,F622,Funded account started,0.0,0.0
+2026-02-20,F623,Funded account started,0.0,0.0
+2026-02-20,F624,Funded account started,0.0,0.0
+2026-02-20,F625,Funded account started,0.0,0.0
+2026-02-20,F626,Funded account started,0.0,0.0
+2026-02-20,E627,Eval bought,-88.2,-88.2
+2026-02-23,E628,Eval bought,-88.2,-88.2
+2026-02-24,E629,Eval bought,-88.2,-88.2
+2026-02-25,E630,Eval bought,-88.2,-88.2
+2026-02-26,E631,Eval bought,-88.2,-88.2
+2026-02-27,E627,Eval passed,0.0,0.0
+2026-02-27,E630,Eval passed,0.0,0.0
+2026-03-02,E628,Eval passed,0.0,0.0
+2026-03-02,E629,Eval passed,0.0,0.0
+2026-03-02,E631,Eval passed,0.0,0.0
+2026-03-11,F622,Stopped: cushion below $400,0.0,0.0
+2026-03-11,F623,Stopped: cushion below $400,0.0,0.0
+2026-03-11,F624,Stopped: cushion below $400,0.0,0.0
+2026-03-11,F625,Stopped: cushion below $400,0.0,0.0
+2026-03-11,F626,Stopped: cushion below $400,0.0,0.0
+2026-03-12,F632,Funded account started,0.0,0.0
+2026-03-12,F633,Funded account started,0.0,0.0
+2026-03-12,F634,Funded account started,0.0,0.0
+2026-03-12,F635,Funded account started,0.0,0.0
+2026-03-12,F636,Funded account started,0.0,0.0
+2026-03-12,E637,Eval bought,-88.2,-88.2
+2026-03-13,E638,Eval bought,-88.2,-88.2
+2026-03-16,E639,Eval bought,-88.2,-88.2
+2026-03-17,E640,Eval bought,-88.2,-88.2
+2026-03-18,E641,Eval bought,-88.2,-88.2
+2026-03-23,E639,Eval failed,0.0,0.0
+2026-03-23,E640,Eval failed,0.0,0.0
+2026-03-23,E641,Eval failed,0.0,0.0
+2026-03-24,E642,Eval bought,-88.2,-88.2
+2026-03-24,F632,Stopped: cushion below $400,0.0,0.0
+2026-03-24,F633,Stopped: cushion below $400,0.0,0.0
+2026-03-24,F634,Stopped: cushion below $400,0.0,0.0
+2026-03-24,F635,Stopped: cushion below $400,0.0,0.0
+2026-03-24,F636,Stopped: cushion below $400,0.0,0.0
+2026-03-24,E637,Eval failed,0.0,0.0
+2026-03-24,E638,Eval failed,0.0,0.0
+2026-03-25,E643,Eval bought,-88.2,-88.2
+2026-03-26,E644,Eval bought,-88.2,-88.2
+2026-03-27,E645,Eval bought,-88.2,-88.2
+2026-03-30,E646,Eval bought,-88.2,-88.2
+2026-03-30,E642,Eval failed,0.0,0.0
+2026-03-31,E647,Eval bought,-88.2,-88.2
+2026-04-01,E648,Eval bought,-88.2,-88.2
+2026-04-02,E649,Eval bought,-88.2,-88.2
+2026-04-03,E650,Eval bought,-88.2,-88.2
+2026-04-06,E651,Eval bought,-88.2,-88.2
+2026-04-07,E652,Eval bought,-88.2,-88.2
 2026-04-10,E643,Eval failed,0.0,0.0
 2026-04-10,E644,Eval failed,0.0,0.0
 2026-04-10,E645,Eval failed,0.0,0.0
@@ -1514,194 +1506,194 @@ session,account,event,gross_usd,to_you_usd
 2026-04-10,E647,Eval failed,0.0,0.0
 2026-04-10,E648,Eval failed,0.0,0.0
 2026-04-10,E649,Eval failed,0.0,0.0
-2026-04-13,E651,Eval bought,-88.2,-88.2
-2026-04-14,E652,Eval bought,-88.2,-88.2
-2026-04-14,E650,Eval failed,0.0,0.0
-2026-04-15,E653,Eval bought,-88.2,-88.2
-2026-04-15,E651,Eval failed,0.0,0.0
-2026-04-16,E654,Eval bought,-88.2,-88.2
-2026-04-17,E655,Eval bought,-88.2,-88.2
-2026-04-20,E656,Eval bought,-88.2,-88.2
-2026-04-20,E652,Eval failed,0.0,0.0
-2026-04-21,E657,Eval bought,-88.2,-88.2
-2026-04-21,E653,Eval failed,0.0,0.0
-2026-04-21,E654,Eval failed,0.0,0.0
+2026-04-10,E650,Eval failed,0.0,0.0
+2026-04-10,E651,Eval failed,0.0,0.0
+2026-04-13,E653,Eval bought,-88.2,-88.2
+2026-04-14,E654,Eval bought,-88.2,-88.2
+2026-04-14,E652,Eval failed,0.0,0.0
+2026-04-15,E655,Eval bought,-88.2,-88.2
+2026-04-15,E653,Eval failed,0.0,0.0
+2026-04-16,E656,Eval bought,-88.2,-88.2
+2026-04-17,E657,Eval bought,-88.2,-88.2
+2026-04-20,E658,Eval bought,-88.2,-88.2
+2026-04-20,E654,Eval failed,0.0,0.0
+2026-04-21,E659,Eval bought,-88.2,-88.2
 2026-04-21,E655,Eval failed,0.0,0.0
-2026-04-22,E658,Eval bought,-88.2,-88.2
-2026-04-23,E659,Eval bought,-88.2,-88.2
-2026-04-23,E656,Eval failed,0.0,0.0
-2026-04-24,E660,Eval bought,-88.2,-88.2
-2026-04-27,E661,Eval bought,-88.2,-88.2
-2026-04-28,E662,Eval bought,-88.2,-88.2
-2026-04-28,E657,Eval failed,0.0,0.0
-2026-04-28,E658,Eval failed,0.0,0.0
-2026-04-29,E663,Eval bought,-88.2,-88.2
-2026-04-30,E664,Eval bought,-88.2,-88.2
-2026-05-01,E665,Eval bought,-88.2,-88.2
-2026-05-01,E659,Eval failed,0.0,0.0
-2026-05-01,E660,Eval failed,0.0,0.0
+2026-04-21,E656,Eval failed,0.0,0.0
+2026-04-21,E657,Eval failed,0.0,0.0
+2026-04-22,E660,Eval bought,-88.2,-88.2
+2026-04-23,E661,Eval bought,-88.2,-88.2
+2026-04-23,E658,Eval failed,0.0,0.0
+2026-04-24,E662,Eval bought,-88.2,-88.2
+2026-04-27,E663,Eval bought,-88.2,-88.2
+2026-04-28,E664,Eval bought,-88.2,-88.2
+2026-04-28,E659,Eval failed,0.0,0.0
+2026-04-28,E660,Eval failed,0.0,0.0
+2026-04-29,E665,Eval bought,-88.2,-88.2
+2026-04-30,E666,Eval bought,-88.2,-88.2
+2026-05-01,E667,Eval bought,-88.2,-88.2
 2026-05-01,E661,Eval failed,0.0,0.0
 2026-05-01,E662,Eval failed,0.0,0.0
 2026-05-01,E663,Eval failed,0.0,0.0
-2026-05-04,E666,Eval bought,-88.2,-88.2
-2026-05-05,E667,Eval bought,-88.2,-88.2
-2026-05-05,E664,Eval passed,0.0,0.0
-2026-05-06,F668,Funded account started,0.0,0.0
-2026-05-06,E669,Eval bought,-88.2,-88.2
-2026-05-06,E665,Eval passed,0.0,0.0
-2026-05-07,F670,Funded account started,0.0,0.0
-2026-05-07,E671,Eval bought,-88.2,-88.2
-2026-05-08,E672,Eval bought,-88.2,-88.2
-2026-05-08,E666,Eval passed,0.0,0.0
-2026-05-08,E667,Eval passed,0.0,0.0
-2026-05-11,F673,Funded account started,0.0,0.0
-2026-05-11,F674,Funded account started,0.0,0.0
-2026-05-11,E675,Eval bought,-88.2,-88.2
-2026-05-11,E669,Eval passed,0.0,0.0
-2026-05-12,F676,Funded account started,0.0,0.0
-2026-05-12,E677,Eval bought,-88.2,-88.2
-2026-05-13,E678,Eval bought,-88.2,-88.2
-2026-05-14,F668,Payout,1721.81,1549.63
-2026-05-14,E671,Eval passed,0.0,0.0
-2026-05-14,E672,Eval passed,0.0,0.0
-2026-05-15,F670,Payout,2000.0,1800.0
-2026-05-15,E675,Eval passed,0.0,0.0
+2026-05-01,E664,Eval failed,0.0,0.0
+2026-05-01,E665,Eval failed,0.0,0.0
+2026-05-04,E668,Eval bought,-88.2,-88.2
+2026-05-05,E669,Eval bought,-88.2,-88.2
+2026-05-05,E666,Eval passed,0.0,0.0
+2026-05-06,F670,Funded account started,0.0,0.0
+2026-05-06,E671,Eval bought,-88.2,-88.2
+2026-05-06,E667,Eval passed,0.0,0.0
+2026-05-07,F672,Funded account started,0.0,0.0
+2026-05-07,E673,Eval bought,-88.2,-88.2
+2026-05-08,E674,Eval bought,-88.2,-88.2
+2026-05-08,E668,Eval passed,0.0,0.0
+2026-05-08,E669,Eval passed,0.0,0.0
+2026-05-11,F675,Funded account started,0.0,0.0
+2026-05-11,F676,Funded account started,0.0,0.0
+2026-05-11,E677,Eval bought,-88.2,-88.2
+2026-05-11,E671,Eval passed,0.0,0.0
+2026-05-12,F678,Funded account started,0.0,0.0
+2026-05-12,E679,Eval bought,-88.2,-88.2
+2026-05-13,E680,Eval bought,-88.2,-88.2
+2026-05-14,F670,Payout,1721.81,1549.63
+2026-05-14,E673,Eval passed,0.0,0.0
+2026-05-14,E674,Eval passed,0.0,0.0
+2026-05-15,F672,Payout,2000.0,1800.0
 2026-05-15,E677,Eval passed,0.0,0.0
-2026-05-18,F673,Payout,2000.0,1800.0
-2026-05-18,F674,Payout,2000.0,1800.0
+2026-05-15,E679,Eval passed,0.0,0.0
+2026-05-18,F675,Payout,2000.0,1800.0
 2026-05-18,F676,Payout,2000.0,1800.0
-2026-05-18,E678,Eval passed,0.0,0.0
-2026-06-04,F668,Payout,1713.88,1542.49
-2026-06-05,F670,Payout,1743.01,1568.71
-2026-06-08,F673,Payout,2000.0,1800.0
-2026-06-08,F674,Payout,2000.0,1800.0
+2026-05-18,F678,Payout,2000.0,1800.0
+2026-05-18,E680,Eval passed,0.0,0.0
+2026-06-04,F670,Payout,1891.89,1702.7
+2026-06-05,F672,Payout,1921.02,1728.92
+2026-06-08,F675,Payout,2000.0,1800.0
 2026-06-08,F676,Payout,2000.0,1800.0
-2026-06-16,F668,Payout,2000.0,1800.0
-2026-06-22,F670,Payout,2000.0,1800.0
-2026-06-25,F673,Payout,2000.0,1800.0
-2026-06-25,F674,Payout,2000.0,1800.0
+2026-06-08,F678,Payout,2000.0,1800.0
+2026-06-16,F670,Payout,2000.0,1800.0
+2026-06-22,F672,Payout,2000.0,1800.0
+2026-06-25,F675,Payout,2000.0,1800.0
 2026-06-25,F676,Payout,2000.0,1800.0
-2026-07-28,F668,Payout,2000.0,1800.0
-2026-07-28,F668,Closed after its 4th payout,0.0,0.0
-2026-07-29,F679,Funded account started,0.0,0.0
-2026-07-29,E680,Eval bought,-88.2,-88.2
-2026-07-30,F670,Payout,2000.0,1800.0
-2026-07-30,F670,Closed after its 4th payout,0.0,0.0
-2026-07-31,F681,Funded account started,0.0,0.0
-2026-07-31,E682,Eval bought,-88.2,-88.2
-2026-08-04,F673,Payout,2000.0,1800.0
-2026-08-04,F673,Closed after its 4th payout,0.0,0.0
-2026-08-04,F674,Payout,2000.0,1800.0
-2026-08-04,F674,Closed after its 4th payout,0.0,0.0
-2026-08-04,F676,Payout,2000.0,1800.0
-2026-08-04,F676,Closed after its 4th payout,0.0,0.0
-2026-08-05,F683,Funded account started,0.0,0.0
-2026-08-05,F684,Funded account started,0.0,0.0
-2026-08-05,F685,Funded account started,0.0,0.0
-2026-08-05,E686,Eval bought,-88.2,-88.2
-2026-08-05,E680,Eval failed,0.0,0.0
-2026-08-05,E682,Eval failed,0.0,0.0
-2026-08-06,E687,Eval bought,-88.2,-88.2
-2026-08-06,F679,Payout,1355.65,1220.08
-2026-08-07,E688,Eval bought,-88.2,-88.2
-2026-08-10,E689,Eval bought,-88.2,-88.2
-2026-08-10,E686,Eval failed,0.0,0.0
-2026-08-11,E690,Eval bought,-88.2,-88.2
-2026-08-12,E691,Eval bought,-88.2,-88.2
-2026-08-14,F679,Stopped: cushion below $400,0.0,0.0
-2026-08-17,E692,Eval bought,-88.2,-88.2
-2026-08-19,F683,Stopped: cushion below $400,0.0,0.0
-2026-08-19,F684,Stopped: cushion below $400,0.0,0.0
-2026-08-19,F685,Stopped: cushion below $400,0.0,0.0
-2026-08-20,E693,Eval bought,-88.2,-88.2
-2026-08-21,E694,Eval bought,-88.2,-88.2
-2026-08-24,E695,Eval bought,-88.2,-88.2
-2026-08-24,F681,Payout,656.05,590.45
-2026-08-24,E689,Eval passed,0.0,0.0
-2026-08-24,E690,Eval passed,0.0,0.0
-2026-08-25,F696,Funded account started,0.0,0.0
+2026-06-25,F678,Payout,2000.0,1800.0
+2026-07-20,F670,Payout,2000.0,1800.0
+2026-07-20,F670,Closed after its 4th payout,0.0,0.0
+2026-07-21,F681,Funded account started,0.0,0.0
+2026-07-21,E682,Eval bought,-88.2,-88.2
+2026-07-27,E682,Eval failed,0.0,0.0
+2026-07-28,E683,Eval bought,-88.2,-88.2
+2026-07-28,F672,Payout,2000.0,1800.0
+2026-07-28,F672,Closed after its 4th payout,0.0,0.0
+2026-07-29,F684,Funded account started,0.0,0.0
+2026-07-29,E685,Eval bought,-88.2,-88.2
+2026-08-03,F675,Payout,2000.0,1800.0
+2026-08-03,F675,Closed after its 4th payout,0.0,0.0
+2026-08-03,F676,Payout,2000.0,1800.0
+2026-08-03,F676,Closed after its 4th payout,0.0,0.0
+2026-08-03,F678,Payout,2000.0,1800.0
+2026-08-03,F678,Closed after its 4th payout,0.0,0.0
+2026-08-04,F686,Funded account started,0.0,0.0
+2026-08-04,F687,Funded account started,0.0,0.0
+2026-08-04,F688,Funded account started,0.0,0.0
+2026-08-04,E689,Eval bought,-88.2,-88.2
+2026-08-04,F681,Payout,2000.0,1800.0
+2026-08-05,E690,Eval bought,-88.2,-88.2
+2026-08-05,E683,Eval failed,0.0,0.0
+2026-08-05,E685,Eval failed,0.0,0.0
+2026-08-06,E691,Eval bought,-88.2,-88.2
+2026-08-06,F684,Payout,1355.65,1220.08
+2026-08-07,E692,Eval bought,-88.2,-88.2
+2026-08-10,E693,Eval bought,-88.2,-88.2
+2026-08-10,E689,Eval failed,0.0,0.0
+2026-08-10,E690,Eval failed,0.0,0.0
+2026-08-11,E694,Eval bought,-88.2,-88.2
+2026-08-12,E695,Eval bought,-88.2,-88.2
+2026-08-14,F684,Stopped: cushion below $400,0.0,0.0
+2026-08-17,E696,Eval bought,-88.2,-88.2
+2026-08-24,F681,Payout,1790.9,1611.81
+2026-08-24,F686,Payout,648.99,584.09
+2026-08-24,F687,Payout,648.99,584.09
+2026-08-24,F688,Payout,648.99,584.09
+2026-08-24,E693,Eval passed,0.0,0.0
+2026-08-24,E694,Eval passed,0.0,0.0
 2026-08-25,F697,Funded account started,0.0,0.0
-2026-08-25,E694,Eval passed,0.0,0.0
-2026-08-26,F698,Funded account started,0.0,0.0
-2026-08-26,E691,Eval passed,0.0,0.0
-2026-08-26,E692,Eval passed,0.0,0.0
-2026-08-27,F699,Funded account started,0.0,0.0
-2026-09-03,F681,Stopped: cushion below $400,0.0,0.0
-2026-09-03,E687,Eval failed,0.0,0.0
-2026-09-03,E688,Eval failed,0.0,0.0
-2026-09-03,E693,Eval failed,0.0,0.0
-2026-09-03,E695,Eval failed,0.0,0.0
+2026-08-26,E695,Eval passed,0.0,0.0
+2026-08-26,E696,Eval passed,0.0,0.0
+2026-09-03,F686,Stopped: cushion below $400,0.0,0.0
+2026-09-03,F687,Stopped: cushion below $400,0.0,0.0
+2026-09-03,F688,Stopped: cushion below $400,0.0,0.0
+2026-09-03,E691,Eval failed,0.0,0.0
+2026-09-03,E692,Eval failed,0.0,0.0
+2026-09-04,F698,Funded account started,0.0,0.0
+2026-09-04,F699,Funded account started,0.0,0.0
 2026-09-04,F700,Funded account started,0.0,0.0
 2026-09-04,E701,Eval bought,-88.2,-88.2
 2026-09-07,E702,Eval bought,-88.2,-88.2
 2026-09-08,E703,Eval bought,-88.2,-88.2
 2026-09-09,E704,Eval bought,-88.2,-88.2
 2026-09-10,E705,Eval bought,-88.2,-88.2
-2026-09-11,F696,Payout,722.24,650.01
+2026-09-11,F681,Payout,1416.62,1274.96
 2026-09-11,F697,Payout,722.24,650.01
-2026-09-14,F698,Payout,839.11,755.2
-2026-09-14,F699,Payout,927.39,834.66
 2026-09-15,E702,Eval passed,0.0,0.0
 2026-09-15,E703,Eval passed,0.0,0.0
-2026-09-16,F698,Stopped: cushion below $400,0.0,0.0
-2026-09-16,F699,Stopped: cushion below $400,0.0,0.0
-2026-09-17,F706,Funded account started,0.0,0.0
-2026-09-17,F707,Funded account started,0.0,0.0
-2026-09-17,E708,Eval bought,-88.2,-88.2
-2026-09-17,F696,Stopped: cushion below $400,0.0,0.0
 2026-09-17,F697,Stopped: cushion below $400,0.0,0.0
+2026-09-17,F698,Payout,1650.77,1485.69
+2026-09-17,F699,Payout,1650.77,1485.69
 2026-09-17,F700,Payout,1650.77,1485.69
-2026-09-18,E709,Eval bought,-88.2,-88.2
-2026-09-21,E710,Eval bought,-88.2,-88.2
-2026-09-22,E711,Eval bought,-88.2,-88.2
+2026-09-18,F706,Funded account started,0.0,0.0
+2026-09-18,E707,Eval bought,-88.2,-88.2
+2026-09-22,F681,Payout,2000.0,1800.0
+2026-09-22,F681,Closed after its 4th payout,0.0,0.0
+2026-09-23,F708,Funded account started,0.0,0.0
+2026-09-23,E709,Eval bought,-88.2,-88.2
 2026-09-28,E704,Eval passed,0.0,0.0
 2026-09-28,E705,Eval passed,0.0,0.0
-2026-09-28,E709,Eval passed,0.0,0.0
-2026-09-28,E710,Eval passed,0.0,0.0
-2026-09-29,F712,Funded account started,0.0,0.0
-2026-09-29,F713,Funded account started,0.0,0.0
+2026-09-28,E707,Eval passed,0.0,0.0
 2026-09-29,E701,Eval passed,0.0,0.0
-2026-09-30,E708,Eval passed,0.0,0.0
-2026-10-05,F706,Payout,2000.0,1800.0
-2026-10-05,F707,Payout,2000.0,1800.0
-2026-10-05,E711,Eval passed,0.0,0.0
+2026-10-01,F708,Stopped: cushion below $400,0.0,0.0
+2026-10-02,F710,Funded account started,0.0,0.0
+2026-10-02,E711,Eval bought,-88.2,-88.2
+2026-10-07,F698,Payout,2000.0,1800.0
+2026-10-07,F699,Payout,2000.0,1800.0
 2026-10-07,F700,Payout,2000.0,1800.0
-2026-10-16,F712,Payout,566.05,509.45
-2026-10-16,F713,Payout,566.05,509.45
-2026-10-19,F706,Payout,2000.0,1800.0
-2026-10-19,F707,Payout,2000.0,1800.0
-2026-10-20,F712,Stopped: cushion below $400,0.0,0.0
-2026-10-20,F713,Stopped: cushion below $400,0.0,0.0
-2026-10-21,F714,Funded account started,0.0,0.0
-2026-10-21,F715,Funded account started,0.0,0.0
-2026-10-21,E716,Eval bought,-88.2,-88.2
+2026-10-07,F706,Payout,2000.0,1800.0
+2026-10-08,E709,Eval passed,0.0,0.0
+2026-10-16,F710,Payout,733.8,660.42
+2026-10-19,E711,Eval passed,0.0,0.0
+2026-10-20,F710,Stopped: cushion below $400,0.0,0.0
+2026-10-21,F712,Funded account started,0.0,0.0
+2026-10-21,E713,Eval bought,-88.2,-88.2
+2026-10-21,F698,Payout,2000.0,1800.0
+2026-10-21,F699,Payout,2000.0,1800.0
 2026-10-21,F700,Payout,2000.0,1800.0
-2026-10-22,E717,Eval bought,-88.2,-88.2
-2026-10-28,E716,Eval failed,0.0,0.0
-2026-10-28,E717,Eval failed,0.0,0.0
-2026-10-29,E718,Eval bought,-88.2,-88.2
-2026-10-30,E719,Eval bought,-88.2,-88.2
-2026-11-02,F706,Payout,2000.0,1800.0
-2026-11-02,F707,Payout,2000.0,1800.0
-2026-11-02,E718,Eval failed,0.0,0.0
-2026-11-03,E720,Eval bought,-88.2,-88.2
+2026-10-21,F706,Payout,2000.0,1800.0
+2026-10-28,E713,Eval failed,0.0,0.0
+2026-10-29,E714,Eval bought,-88.2,-88.2
+2026-10-30,F712,Stopped: cushion below $400,0.0,0.0
+2026-11-02,F715,Funded account started,0.0,0.0
+2026-11-02,E716,Eval bought,-88.2,-88.2
+2026-11-02,E714,Eval failed,0.0,0.0
+2026-11-03,E717,Eval bought,-88.2,-88.2
+2026-11-05,F698,Payout,2000.0,1800.0
+2026-11-05,F698,Closed after its 4th payout,0.0,0.0
+2026-11-05,F699,Payout,2000.0,1800.0
+2026-11-05,F699,Closed after its 4th payout,0.0,0.0
 2026-11-05,F700,Payout,2000.0,1800.0
 2026-11-05,F700,Closed after its 4th payout,0.0,0.0
-2026-11-06,F721,Funded account started,0.0,0.0
-2026-11-06,E722,Eval bought,-88.2,-88.2
-2026-11-06,F714,Payout,526.46,473.81
-2026-11-06,F715,Payout,526.46,473.81
-2026-11-10,E720,Eval failed,0.0,0.0
-2026-11-10,E722,Eval failed,0.0,0.0
-2026-11-11,E723,Eval bought,-88.2,-88.2
-2026-11-12,E724,Eval bought,-88.2,-88.2
-2026-11-16,E719,Eval passed,0.0,0.0
+2026-11-05,F706,Payout,2000.0,1800.0
+2026-11-06,F718,Funded account started,0.0,0.0
+2026-11-06,F719,Funded account started,0.0,0.0
+2026-11-06,F720,Funded account started,0.0,0.0
+2026-11-06,E721,Eval bought,-88.2,-88.2
+2026-11-09,E722,Eval bought,-88.2,-88.2
+2026-11-10,E723,Eval bought,-88.2,-88.2
+2026-11-10,E716,Eval failed,0.0,0.0
+2026-11-10,E717,Eval failed,0.0,0.0
+2026-11-10,E721,Eval failed,0.0,0.0
+2026-11-11,E724,Eval bought,-88.2,-88.2
+2026-11-12,E725,Eval bought,-88.2,-88.2
+2026-11-13,E726,Eval bought,-88.2,-88.2
 2026-11-16,E723,Eval passed,0.0,0.0
 2026-11-16,E724,Eval passed,0.0,0.0
-2026-11-19,F706,Payout,2000.0,1800.0
-2026-11-19,F706,Closed after its 4th payout,0.0,0.0
-2026-11-19,F707,Payout,2000.0,1800.0
-2026-11-19,F707,Closed after its 4th payout,0.0,0.0
-2026-11-20,F725,Funded account started,0.0,0.0
-2026-11-20,F726,Funded account started,0.0,0.0
-2026-11-20,E727,Eval bought,-88.2,-88.2
+2026-11-16,E725,Eval passed,0.0,0.0
+2026-11-17,F715,Payout,2000.0,1800.0
+2026-11-17,E722,Eval passed,0.0,0.0

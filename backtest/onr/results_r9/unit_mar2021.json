@@ -1,7 +1,7 @@
 {
  "blind | none | with | Mar 2021 - Dec 2023": {
   "sessions": 735,
-  "usd_per_day": 31.7
+  "usd_per_day": 30.86
  },
  "blind | none | without | Mar 2021 - Dec 2023": {
   "sessions": 735,
@@ -9,7 +9,7 @@
  },
  "blind | risk | with | Mar 2021 - Dec 2023": {
   "sessions": 735,
-  "usd_per_day": 32.61
+  "usd_per_day": 31.97
  },
  "blind | risk | without | Mar 2021 - Dec 2023": {
   "sessions": 735,
@@ -17,7 +17,7 @@
  },
  "blind | net | with | Mar 2021 - Dec 2023": {
   "sessions": 735,
-  "usd_per_day": 27.68
+  "usd_per_day": 26.84
  },
  "blind | net | without | Mar 2021 - Dec 2023": {
   "sessions": 735,

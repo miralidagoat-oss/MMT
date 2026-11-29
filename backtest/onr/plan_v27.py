@@ -6,18 +6,22 @@ usage: python3 -I plan_v27.py FUT_DATA_DIR OUT_DIR [--parity | --variants | --sw
 
 --variants (run after the plain run, into the same OUT_DIR): the plan's FINAL and the slow start four ways: published
 (ORB off), the ORB on at the reserves measured with it (= the plain run), the ORB on at the published amounts, and the
-ORB switched on for every Topstep account once the spare cash reaches $25,000 (the published 150K step). Writes
-variants_final.csv and variants_slow_start.csv, after checking that its run function reproduces the published plan and
-the plain run exactly.
---switch-budget (after --variants): the $500 / $1,000 starts with the ORB leg switched on at $25,000 (OUT_DIR/switch25k/,
-as plan_search.py writes them, and budget_view.csv), and the FINAL variants' step months (variants_final_steps.csv).
+ORB switched on for every Topstep account once the spare cash reaches the plan's 150K step (results_plan_search/
+reserves.json's T150n: $26,000 on the S&P 500 futures input, $25,000 on the CFD input before Nov 28 2026). Writes
+variants_final.csv and variants_slow_start.csv, after checking that its run function reproduces the published plan, the
+plain run and the --parity run's slow start exactly.
+--switch-budget (after --variants): the $500 / $1,000 starts with the ORB leg switched on at the 150K step
+(OUT_DIR/switch25k/, a name kept from the $25,000 step; as plan_search.py writes them, and budget_view.csv), and the FINAL
+variants' step months (variants_final_steps.csv).
 --skip (after both): your plan as v2.7.2 runs it, with and without the funded overnight trade in every funded account
 (skip_final.csv, skip_slow_start.csv, skip25k/).
 
 The Topstep 50K / 150K XFAs run on round 7's account class (r7_accounts.Funded7: per-contract legs in entry order);
-every other account is the published class. With --parity those XFAs get the book's legs only, and every output must
-then equal results_plan_search/ (the published plan) exactly: that is the check that the new run differs from the
-published one by the ORB leg alone.
+every other account is the published class. With --parity (after the plain run) those XFAs get the book's legs only,
+into OUT_DIR/_parity/, and every file must then equal results_plan_search/'s (the published plan) byte for byte, asserted:
+that is the check that the new run differs from the published one by the ORB leg alone. The parity run's slow start (the
+slow start without the ORB leg) is kept as OUT_DIR/slow_start_orb_off.csv, the reference --variants checks against, and
+OUT_DIR/_parity/ is removed.
 Writes, as plan_search.py does: reserves.json, runs.csv, round1.csv, round2.csv, car.csv, final_steps.csv, budget.csv,
 budget_runs.csv, budget_monthly_runs.csv; and slow_start.csv, the slow start quoted in the chat on Nov 26 (G4: start with
 $1,000 or $3,000; one Lucid 25K eval at a time; Topstep 1+1 at $3k, 2+2 at $5k, 5+5 at $9k; Lucid 50K add-on at its
@@ -125,7 +129,7 @@ def slow_start(fd, out, R, variants=None, name="slow_start.csv"):
 
 
 def variants(fd, out):
-    """--variants: the plan and the slow start with the ORB leg on from the start or switched on at $25,000, at the
+    """--variants: the plan and the slow start with the ORB leg on from the start or switched on at the 150K step, at the
     published amounts (results_plan_search/reserves.json, the ORB-off reserves), next to the published plan and to
     results_plan_v27's (the ORB on, at the reserves measured with it). Writes variants_final.csv and
     variants_slow_start.csv. Checks first that run_switch reproduces both: the published FINAL and slow start with the
@@ -176,13 +180,15 @@ def variants(fd, out):
          (f"ORB switched on at ${Rp['T150n']:,.0f}", g4("T50n", Rp, dict(T150Rx, orb=ORB)), nm(Rp))]
     tab = slow_start(fd, out, Rp, variants=V, name="variants_slow_start.csv")
     old = {r["start_money"]: r for r in csv.DictReader(open(os.path.join(here, "results_plan_v27", "slow_start.csv")))}
+    off = {r["start_money"]: r for r in csv.DictReader(open(os.path.join(here, "results_plan_v27", "slow_start_orb_off.csv")))}
     for t in tab:
         if t["variant"] == "published (ORB off)":
-            assert (t["ran_out"], t["y4 total median"]) == {1000: (2, 285452), 3000: (3, 366551)}[t["start_money"]], t
+            o = off[str(t["start_money"])]
+            assert all(str(t[k]) == o[k] for k in t if k in o), t
         if t["variant"] == "ORB on, its own amounts":
             o = old[str(t["start_money"])]
             assert all(str(t[k]) == o[k] for k in t if k in o), t
-    print("run_switch reproduces the published slow start (Nov 25) and results_plan_v27/slow_start.csv", flush=True)
+    print("run_switch reproduces the published slow start (--parity's slow_start_orb_off.csv) and results_plan_v27/slow_start.csv", flush=True)
 
 
 def main(fd, out, parity):
@@ -195,14 +201,26 @@ def main(fd, out, parity):
         PS.CFG[c]["fk"] = dict(PS.CFG[c]["fk"], r7legs=legs)
     if not parity:
         PS.REF_SKIP.update({"T50n", "T150n"})   # their deepest falls change with the ORB leg
-    PS.main(fd, "-", out)
-    R = json.load(open(os.path.join(out, "reserves.json")))["reserve"]
-    slow_start(fd, out, R)
+    dst = os.path.join(out, "_parity") if parity else out
+    os.makedirs(dst, exist_ok=True)
+    PS.main(fd, "-", dst)
+    R = json.load(open(os.path.join(dst, "reserves.json")))["reserve"]
+    slow_start(fd, dst, R)
+    if parity:
+        import shutil
+        pub = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results_plan_search")
+        names = sorted(f for f in os.listdir(dst) if f != "slow_start.csv")
+        assert len(names) >= 9, names
+        for f in names:
+            assert open(os.path.join(dst, f), "rb").read() == open(os.path.join(pub, f), "rb").read(), ("parity", f)
+        print("parity: every file equals results_plan_search/'s byte for byte:", " ".join(names), flush=True)
+        shutil.copyfile(os.path.join(dst, "slow_start.csv"), os.path.join(out, "slow_start_orb_off.csv"))
+        shutil.rmtree(dst)
 
 
 def switch_budget(fd, out):
     """--switch-budget: the $500 / $1,000 starts (plan_search.budget_plans, published amounts) with the ORB leg switched
-    on at $25,000, as v2.7.2's Auto does, into OUT_DIR/switch25k/ (budget.csv, budget_runs.csv, budget_monthly_runs.csv
+    on at the plan's 150K step, as v2.7.2's Auto does, into OUT_DIR/switch25k/ (budget.csv, budget_runs.csv, budget_monthly_runs.csv
     and, by budget_table.py, budget_view.csv); and the four FINAL variants' step months (variants_final_steps.csv).
     Checks first that run_switch reproduces the published budget runs exactly, and the FINAL variants' summary."""
     import budget_table
@@ -347,7 +365,7 @@ def _skip_steps(steps):
 
 
 def skip_test(fd, out):
-    """--skip (after --variants and --switch-budget): your plan as indicator v2.7.2 runs it (the ORB leg from $25,000)
+    """--skip (after --variants and --switch-budget): your plan as indicator v2.7.2 runs it (the ORB leg from the 150K step)
     with and without the funded overnight trade in every funded account: the full plan (48 monthly starts), the slow
     start (153 starts, $1,000 / $3,000) and the $500 / $1,000 starts (205 starts, 24 months). Writes skip_final.csv,
     skip_slow_start.csv and skip25k/ (budget files and budget_view.csv). Checks that the keep runs reproduce
@@ -382,7 +400,7 @@ def skip_test(fd, out):
     with get_context("fork").Pool(4, initializer=PS._init, initargs=("fut", fd)) as p:
         rows = [dict(data="futures", **strip(r)) for r in p.map(PS.run_switch, [(n, st, k, None, None) for n, st in F for k in ks], chunksize=4)]
     summ = PS.summary(rows, [(n, n) for n, _ in F])
-    ref = {r["plan"]: r for r in csv.DictReader(open(os.path.join(out, "variants_final.csv")))}["ORB switched on at $25,000"]
+    ref = {r["plan"]: r for r in csv.DictReader(open(os.path.join(out, "variants_final.csv")))}[f"ORB switched on at ${up:,.0f}"]
     assert all(str(summ[0][k]) == ref[k] for k in ref if k not in ("plan", "label")), "keep != variants_final"
     PS.write(out, "skip_final.csv", summ)
     # the slow start
@@ -391,13 +409,14 @@ def skip_test(fd, out):
           (Rp["L50a"], PS.LU50), (Rp["T150n"], dict(T150Rx, orb=ORB))]
     g4p = [(None, {"lu": (1, 1, "L25fp")}), (3000.0, ts(1, "T50n")), (5000.0, ts(2, "T50n")), (9000.0, ts(5, "T50n")),
            (Rp["L50a"], {"lu": (5, 10, "L50ap")}), (Rp["T150n"], dict(T150Rx, orb=ORB))]
-    nm = ["Topstep 1+1 ($3k)", "Topstep 2+2 ($5k)", "Topstep 5+5 ($9k)", "Lucid 50K add-on 5+5 ($11,000)", "Topstep 150K by range ($25,000)"]
+    nm = ["Topstep 1+1 ($3k)", "Topstep 2+2 ($5k)", "Topstep 5+5 ($9k)", f"Lucid 50K add-on 5+5 (${Rp['L50a']:,.0f})",
+          f"Topstep 150K by range (${Rp['T150n']:,.0f})"]
     V = [("keep (v2.7.2)", g4, nm), ("skip", _skip_steps(g4), nm), ("parity: Lucid on round 7's class", g4p, nm)]
     tab = slow_start(fd, out, Rp, variants=V, name="skip_slow_start.csv")
     old = {(r["variant"], r["start_money"]): r for r in csv.DictReader(open(os.path.join(out, "variants_slow_start.csv")))}
     for t in tab:
         if t["variant"] != "skip":
-            o_ = old[("ORB switched on at $25,000", str(t["start_money"]))]
+            o_ = old[(f"ORB switched on at ${up:,.0f}", str(t["start_money"]))]
             assert all(str(t[k]) == o_[k] for k in t if k in o_ and k != "variant"), (t["variant"], t["start_money"])
     print("keep runs reproduce the v2.7.2 plan and slow start; Lucid on round 7's class makes the same slow start", flush=True)
     # the $500 / $1,000 starts

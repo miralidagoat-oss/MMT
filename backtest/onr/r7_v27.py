@@ -31,9 +31,22 @@ from engine import PV  # noqa: E402
 
 VS = ["book", "+F1"] + [v for v in X.VARIANTS if v.startswith("placebo")]
 SIZES = (25, 50, 100, 150)
-PUBLISHED = {25: 32201, 50: 73075, 100: 122070, 150: 136013}   # the book, last 5 years (results_topstep*, rounded)
-BANDS_PUBLISHED = [[20, 1549.0, -3126.0, -5063.0], [40, 3195.0, -3569.0, -6261.0], [60, 4861.0, -3574.0, -6766.0],
-                   [120, 9878.0, -1969.0, -6853.0], [250, 20920.0, 3295.0, -3622.0]]   # results_nqfut_5y_addon_fee8820
+_HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _rows(*p):
+    with open(os.path.join(_HERE, *p)) as fh:
+        return list(csv.DictReader(fh))
+
+
+# the published figures the book's legs alone must reproduce, read from their result files (until Nov 28 2026 they were
+# written here, which broke the check whenever an input changed): the book, last 5 years, net a year (results_topstep*)
+# and the live alarm bands (results_nqfut_5y_addon_fee8820/alarm_bands.csv)
+_TS = {r["id"]: r for r in _rows("results_topstep", "topstep.csv")}
+PUBLISHED = {25: round(float({r["id"]: r for r in _rows("results_topstep25k", "labs25k.csv")}["5y-25-standard"]["net_per_year_usd"])),
+             **{s: round(float(_TS[f"5y-{s}-standard-noact"]["net_per_year_usd"])) for s in (50, 100, 150)}}
+BANDS_PUBLISHED = [[int(r["trading_days"]), float(r["median_usd"]), float(r["p5_yellow_usd"]), float(r["p1_red_usd"])]
+                   for r in _rows("results_nqfut_5y_addon_fee8820", "alarm_bands.csv")]
 
 
 def job(a):

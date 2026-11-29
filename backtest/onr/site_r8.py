@@ -5,7 +5,8 @@ research rounds 8 and 9 (with the follow-up), and your plan rerun with v2.7.2's 
 usage: python3 -I site_r8.py OUT_DIR
 Every number is copied from a result file (results_r7/, results_r9/, results_plan_search/, results_plan_v27/ and its switch25k/); this script only
 reshapes, labels and, where a file has no such column, counts (years up) or applies round 7's rule 5Y to two rows of
-results_r7/skip_accounts.csv with the same placebo bands. Each output is checked against the README's figures.
+results_r7/skip_accounts.csv with the same placebo bands. Each output is checked against the figures the README and the
+website quote (on the S&P 500 futures input since Nov 28 2026; the CFD input's are in git history, commit 3297aba).
 """
 import csv
 import json
@@ -100,9 +101,9 @@ def r7_accounts():
                         f"{p}_oos": int(r["net_oos_2023_26"]), f"{p}_band": int(by[("book", a)]["band_5y"])})
         rows.append(row)
     x = {r["variant"]: r for r in rows}
-    assert (x["book"]["l40_5y"], x["book"]["la_5y"], x["book"]["ts_5y"]) == (55669, 58262, 73075)
-    assert (x["+F1"]["ts_5y"], x["+F1"]["ts_rule"], x["+F1"]["l40_rule"], x["+F1"]["la_rule"]) == (90515, "PASS", "PASS", "PASS")
-    assert (x["book"]["l40_band"], x["book"]["la_band"], x["book"]["ts_band"]) == (3040, 3251, 14308)
+    assert (x["book"]["l40_5y"], x["book"]["la_5y"], x["book"]["ts_5y"]) == (46408, 58958, 71651)
+    assert (x["+F1"]["ts_5y"], x["+F1"]["ts_rule"], x["+F1"]["l40_rule"], x["+F1"]["la_rule"]) == (85410, "PASS", "fail", "fail")
+    assert (x["book"]["l40_band"], x["book"]["la_band"], x["book"]["ts_band"]) == (9332, 6548, 11891)
     return rows
 
 
@@ -114,11 +115,11 @@ def v27_sizes():
     for r in rd(R7, "v27_topstep_sizes.csv"):
         rows.append(dict(size=r["size"], auto=AUTO[r["size"]], **{k: (int(v) if k != "size" and k != "rule_5y" else v) for k, v in r.items() if k != "size"}))
     x = {r["size"]: r for r in rows}
-    assert (x["50K"]["orb_5y"], x["150K"]["orb_5y"], x["150K"]["orb_worst_year"], x["100K"]["rule_5y"]) == (90515, 185383, 140283, "fail")
+    assert (x["50K"]["orb_5y"], x["150K"]["orb_5y"], x["150K"]["orb_worst_year"], x["100K"]["rule_5y"]) == (85410, 183808, 93461, "PASS")
     return rows
 
 
-SETTING = {"book": "Book (v2.6.6; ORB off, overnight trade on)", "+F1": "ORB leg on (on Auto: Topstep 50K / 150K once the PLAN $25,000 box is ticked)",
+SETTING = {"book": "Book (v2.6.6; ORB off, overnight trade on)", "+F1": "ORB leg on (on Auto: Topstep 50K / 150K from the plan's 150K step, once its PLAN box is ticked)",
            "no-on": "Skip the overnight trade, ORB off", "on->F1": "ORB leg on and skip the overnight trade"}
 
 
@@ -176,7 +177,7 @@ def skip_pools():
                          with_early=int(x["net_early"]), without_early=int(y["net_early"]),
                          with_oos=int(x["net_2023_26"]), without_oos=int(y["net_2023_26"]), rule_5y=rule))
     x = {r["id"]: r for r in rows}
-    assert (x["topstep-book"]["without_5y"], x["topstep-orb"]["without_5y"], x["topstep-orb"]["without_early"]) == (69742, 93065, 72440)
+    assert (x["topstep-book"]["without_5y"], x["topstep-orb"]["without_5y"], x["topstep-orb"]["without_early"]) == (70630, 94366, 73182)
     assert all(r["rule_5y"] == "fail" for r in rows)
     return rows
 
@@ -211,16 +212,22 @@ def r8():
     acc = [dict(id=r["account"].split()[0], **{k: (v if k in ("account", "rule_5y") else int(v)) for k, v in r.items()}) for r in rd(R7, "r8_accounts.csv")]
     hold = [dict(id=r["account"].split()[0], **{k: (v if k in ("account", "no_harm") else int(v)) for k, v in r.items()}) for r in rd(R7, "r8_holdout.csv")]
     dec = json.load(open(os.path.join(R7, "r8_decision.json")))
-    assert dec["adopt"] is False and [r["rule_5y"] for r in acc] == ["fail", "PASS", "PASS", "fail"]
-    assert (acc[0]["al_5y"], acc[0]["change_early"], acc[0]["band_early"], hold[0]["al_2011_19"]) == (96577, -5680, 4909, 20984)
+    assert dec["adopt"] is False and [r["rule_5y"] for r in acc] == ["PASS", "PASS", "fail", "fail"]
+    assert (acc[0]["al_5y"], acc[0]["change_early"], acc[0]["band_early"], hold[0]["al_2011_19"]) == (95029, -7066, 13049, 20984)
     return acc, hold
 
 
 PV = os.path.join(HERE, "results_plan_v27")
+_RP = json.load(open(os.path.join(PUB, "reserves.json")))["reserve"]    # the plan's steps (plan_search.py)
+_RN = json.load(open(os.path.join(PV, "reserves.json")))["reserve"]     # the same measure with the ORB leg (plan_v27.py)
+STEP150 = f"${_RP['T150n']:,.0f}"   # the plan's Topstep 150K step, where v2.7.2's Auto starts the ORB leg ($26,000 since Nov 28 2026)
+SWITCH = f"ORB switched on at {STEP150}"
+# row ids stay as the page reads them ("orb-25k": the leg from the 150K step, whatever its amount)
 VAR = {"published (ORB off)": ("published", "Without the ORB leg (the published plan)"),
-       "ORB on, its own amounts": ("orb-own", "ORB leg from day one, at the amounts measured with it (150K at $17,000, car at $43,000)"),
+       "ORB on, its own amounts": ("orb-own", f"ORB leg from day one, at the amounts measured with it (150K at ${_RN['T150n']:,.0f}, "
+                                              f"car at ${_RN['L50a'] + _RN['T150n'] + 15000:,.0f})"),
        "ORB on, published amounts": ("orb-pub", "ORB leg from day one, at the published amounts"),
-       "ORB switched on at $25,000": ("orb-25k", "ORB leg from $25,000 (v2.7.2)")}
+       SWITCH: ("orb-25k", f"ORB leg from {STEP150} (v2.7.2)")}
 
 
 def plan_variants():
@@ -233,7 +240,7 @@ def plan_variants():
     new = {r["plan"]: r for r in rd(PV, "car.csv")}["FINAL"]
     assert all(x["published"][k] == pub[k] for k in pub if k not in ("plan", "label"))
     assert all(x["orb-own"][k] == new[k] for k in new if k not in ("plan", "label"))
-    assert (x["orb-25k"]["fut_spare36_median"], x["orb-25k"]["fut_spare36_worst"]) == ("313381", "223013")
+    assert (x["orb-25k"]["fut_spare36_median"], x["orb-25k"]["fut_spare36_worst"]) == ("297956", "161601")
     steps = []
     for r in rd(PV, "variants_final_steps.csv"):
         i, _ = VAR[r["variant"]]
@@ -255,8 +262,8 @@ def slow_variants():
                    ran_out_start_first=st[0] if st else "", ran_out_start_last=st[-1] if st else "")
         rows.append(row)
     x = {r["id"]: r for r in rows}
-    assert (x["published-1000"]["ran_out"], x["orb-own-1000"]["ran_out"], x["orb-25k-1000"]["ran_out"]) == ("2", "21", "2")
-    assert (x["orb-own-1000"]["ran_out_first"], x["orb-own-1000"]["ran_out_last"]) == ("2024-02-12", "2024-03-04")
+    assert (x["published-1000"]["ran_out"], x["orb-own-1000"]["ran_out"], x["orb-25k-1000"]["ran_out"]) == ("12", "6", "12")
+    assert (x["orb-own-1000"]["ran_out_first"], x["orb-own-1000"]["ran_out_last"]) == ("2024-03-02", "2024-04-04")
     return rows
 
 
@@ -270,7 +277,7 @@ def pool_years():
             row[f"{p}_book"], row[f"{p}_orb"] = int(by[(a, "book")][y]), int(by[(a, "+F1")][y])
         rows.append(row)
     x = {r["year"]: r for r in rows}
-    assert (x["2022"]["ts_book"], x["2022"]["ts_orb"], x["2024"]["ts_orb"]) == (47523, 43264, 84450)
+    assert (x["2022"]["ts_book"], x["2022"]["ts_orb"], x["2024"]["ts_orb"]) == (39333, 44208, 83271)
     return rows
 
 
@@ -279,7 +286,7 @@ def r7_kpis():
     n = sum(1 for _ in rd(R7, "all_configs.csv"))
     rows = [dict(metric="configs", value=n, unit="count"), dict(metric="families", value=len(FAMILY), unit="count"),
             dict(metric="pbo_all_pct", value=round(100 * pbo["pbo_all_configs"], 1), unit="pct")]
-    assert (rows[0]["value"], rows[2]["value"]) == (1556, 7.4)
+    assert (rows[0]["value"], rows[2]["value"]) == (1556, 7.2)
     return rows
 
 
@@ -301,7 +308,7 @@ def r9():
                              off_2024_26=int(r["off_2024_26"]), skip_rule_5y=r.get("skip_passes_rule_5y", "") if a != "lucid40" else "",
                              change_5y=int(r["change_5y"]), change_early=int(r["change_early"]), band_5y=r.get("band_5y", ""), band_early=r.get("band_early", "")))
     x = {r["id"]: r for r in rows}
-    assert (x["topstep-honest"]["on_5y"], x["topstep-honest"]["off_early"], x["lucid_addon-honest"]["off_5y"]) == (79283, 67730, 43593)
+    assert (x["topstep-honest"]["on_5y"], x["topstep-honest"]["off_early"], x["lucid_addon-honest"]["off_5y"]) == (76561, 68827, 43515)
     assert [x[f"{a}-honest"]["skip_rule_5y"] for a in ("topstep", "lucid_addon", "lucid25_40")] == ["fail"] * 3
     U = json.load(open(os.path.join(R9, "unit.json")))
     urows = []
@@ -311,7 +318,7 @@ def r9():
             urows.append(dict(id=f"{vid_}-{w[:4] if w[0] == '2' else 'pre'}", version=lab, window=w, usd_day_with=f"{on['usd_per_day']:.2f}",
                               usd_day_without=f"{off['usd_per_day']:.2f}", sharpe_with=f"{on['daily_sharpe']:.3f}", sharpe_without=f"{off['daily_sharpe']:.3f}"))
     y = {r["id"]: r for r in urows}
-    assert (y["honest-2024"]["sharpe_with"], y["asbuilt-2024"]["sharpe_with"], y["honest-2024"]["usd_day_with"]) == ("0.126", "0.136", "56.05")
+    assert (y["honest-2024"]["sharpe_with"], y["asbuilt-2024"]["sharpe_with"], y["honest-2024"]["usd_day_with"]) == ("0.128", "0.136", "57.19")
     return rows, urows
 
 
@@ -321,7 +328,7 @@ def r9_followup():
     theirs.json, trades_2026-10_summary.json and trades_2026-10_their_reading.csv)."""
     F = {r["plan"]: r for r in rd(PV, "skip_final.csv")}
     k, s = F["keep (v2.7.2)"], F["skip"]
-    ref = {r["plan"]: r for r in rd(PV, "variants_final.csv")}["ORB switched on at $25,000"]
+    ref = {r["plan"]: r for r in rd(PV, "variants_final.csv")}[SWITCH]
     assert all(k[c] == ref[c] for c in ref if c not in ("plan", "label"))
     nfull = len(rd(PV, "skip25k", "budget_monthly_runs.csv")) // 16
     rows = [dict(id="full", way="Your plan, money added when needed: 3 years, typical", starts=nfull,
@@ -333,7 +340,7 @@ def r9_followup():
     old = {(r["variant"], r["start_money"]): r for r in rd(PV, "variants_slow_start.csv")}
     for mny in ("1000", "3000"):
         a, b = SS[("keep (v2.7.2)", mny)], SS[("skip", mny)]
-        assert a["ran_out"] == old[("ORB switched on at $25,000", mny)]["ran_out"] and a["starts"] == b["starts"]
+        assert a["ran_out"] == old[(SWITCH, mny)]["ran_out"] and a["starts"] == b["starts"]
         rows.append(dict(id=f"slow-{mny}", way=f"Started slow with ${int(mny):,}, never more: 4 years, typical", starts=a["starts"],
                          fp_with=a["first_payout_month_median"], fp_without=b["first_payout_month_median"], ran_with=a["ran_out"],
                          ran_without=b["ran_out"], usd_with=a["y4 total median"], usd_without=b["y4 total median"]))
@@ -355,8 +362,8 @@ def r9_followup():
                          fp_without=vb["fut_first_payout_month_median"], ran_with=ra, ran_without=rb,
                          usd_with=va["fut_made_24m_survivors_median_usd"], usd_without=vb["fut_made_24m_survivors_median_usd"]))
     x = {r["id"]: r for r in rows}
-    assert (x["full"]["usd_with"], x["full"]["usd_without"], x["slow-1000"]["ran_with"], x["slow-1000"]["ran_without"]) == ("313381", "263530", "2", "15")
-    assert (x["b500-lucid25k40-1x"]["ran_with"], x["b500-lucid25k40-1x"]["ran_without"], x["b1000-lucid25k40-1x"]["ran_without"]) == (105, 123, 94)
+    assert (x["full"]["usd_with"], x["full"]["usd_without"], x["slow-1000"]["ran_with"], x["slow-1000"]["ran_without"]) == ("297956", "281431", "12", "0")
+    assert (x["b500-lucid25k40-1x"]["ran_with"], x["b500-lucid25k40-1x"]["ran_without"], x["b1000-lucid25k40-1x"]["ran_without"]) == (109, 137, 105)
     # the figures the text quotes
     U = json.load(open(os.path.join(R9, "readings.json")))
     W = "2024 - Nov 20 2026"
@@ -379,9 +386,9 @@ def r9_followup():
     facts += [("design_ind_keep", sum(1 for a, b in ind if a > b), "count"), ("design_ind_cells", len(ind), "count"),
               ("design_flat_skip", sum(1 for a, b in flat if b > a), "count"), ("design_flat_cells", len(flat), "count")]
     f = {a: b for a, b, _ in facts}
-    assert (f["sharpe_as_read"], f["usd_day_as_read"], f["oct_blind60_usd"], f["b500_reached_without"]) == ("0.126", "56.05", "2069.09", 195)
-    assert (f["dll_sessions"], f["dll_reached"], f["dll_change_usd"]) == (1694, 2, "54.71")
-    assert (f["design_ind_keep"], f["design_ind_cells"], f["design_flat_skip"], f["design_flat_cells"]) == (4, 4, 7, 8)
+    assert (f["sharpe_as_read"], f["usd_day_as_read"], f["oct_blind60_usd"], f["b500_reached_without"]) == ("0.128", "57.19", "2069.09", 191)
+    assert (f["dll_sessions"], f["dll_reached"], f["dll_change_usd"]) == (1691, 2, "54.71")
+    assert (f["design_ind_keep"], f["design_ind_cells"], f["design_flat_skip"], f["design_flat_cells"]) == (4, 4, 6, 8)
     return rows, [dict(metric=a, value=b, unit=c) for a, b, c in facts]
 
 
@@ -404,7 +411,7 @@ def r9_limits():
                                  on_2024_26=round(on[a]["2024-26"]["M"]), off_2024_26=round(off[a]["2024-26"]["M"]),
                                  on_3y=round(on[a]["3y"]["mean"]), off_3y=round(off[a]["3y"]["mean"])))
     x = {r["id"]: r for r in rows}
-    assert (x["B60-net-lucid25_40"]["on_3y"], x["B60-net-lucid25_40"]["off_3y"], x["B60-net-topstep"]["on_5y"], x["B60-net-topstep"]["off_5y"]) == (74047, 66625, 77630, 83589)
+    assert (x["B60-net-lucid25_40"]["on_3y"], x["B60-net-lucid25_40"]["off_3y"], x["B60-net-topstep"]["on_5y"], x["B60-net-topstep"]["off_5y"]) == (65089, 65549, 76711, 83589)
     return rows
 
 
@@ -439,7 +446,7 @@ def main(out):
         assert int(row["fut_starts"]) == len(R) and abs(100.0 * len(bust) / len(R) - float(row["fut_ran_out_pct"])) < 0.05
     x = {r["plan"]: r for r in bv}
     assert (x["budget 500 lucid25k40 1x"]["fut_first_payout_starts"], x["budget 500 lucid40 1x"]["fut_first_payout_starts"],
-            x["budget 500 lucid25k40 1x"]["fut_ran_out_starts"], x["budget 500 lucid25k40 1x"]["fut_ran_out_after_payout"]) == (184, 145, 105, 84)
+            x["budget 500 lucid25k40 1x"]["fut_ran_out_starts"], x["budget 500 lucid25k40 1x"]["fut_ran_out_after_payout"]) == (184, 148, 109, 88)
     wr(out, "plan_budget_v272.csv", bv)
     t9, u9 = r9()
     wr(out, "r9_honest.csv", t9)

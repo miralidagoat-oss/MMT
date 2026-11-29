@@ -1,0 +1,9 @@
+leg,window,futures_trades,cfd_trades,same_side,opposite,futures_usd,cfd_usd,futures_r,cfd_r
+overnight trade (funded form),2017,69,64,64,0,-225.82,-211.69,,
+overnight trade (funded form),2018,96,96,96,0,42.14,56.94,,
+overnight trade (funded form),Jan - Jun 2019,39,39,39,0,-418.5,-409.92,,
+overnight trade (funded form),2017 - Jun 2019,204,199,199,0,-602.18,-564.67,,
+5-minute ORB (round 7's F1),2017,164,176,158,0,510.57,751.6,0.291,0.395
+5-minute ORB (round 7's F1),2018,181,177,175,0,754.46,1163.32,0.371,0.452
+5-minute ORB (round 7's F1),Jan - Jun 2019,92,88,86,0,261.31,375.58,0.108,0.18
+5-minute ORB (round 7's F1),2017 - Jun 2019,437,441,419,0,1526.34,2290.5,0.285,0.375

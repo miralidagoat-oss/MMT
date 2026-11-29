@@ -55,8 +55,23 @@ ACCTS = {   # name: (ek, fk, legs, cash flows)
                             ("standard", 50, USER_EVAL[50] + USER_ADDON)),
     "A4 Lucid 50K 40%": (lambda: dict(R4.E_KW), lambda: dict(R4.F_KW, max_pay=4), X.BOOK, ("standard", 50, USER_EVAL[50])),
 }
-PUBLISHED = {"A1 Topstep 50K + ORB": 90515, "A2 Topstep 150K + ORB": 185383, "A3 Lucid 50K add-on": 58262,
-             "A4 Lucid 50K 40%": 55669}
+
+
+def _published():
+    """What each account makes without AL, as published: round 7's Topstep 50K / 150K with the ORB leg
+    (results_r7/v27_topstep_sizes.csv, orb_5y) and the Lucid plans closed after the 4th payout
+    (results_live_fee8820_addon10/lucid_5y.csv); read from the files (until Nov 28 2026 written here)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, "results_r7", "v27_topstep_sizes.csv")) as fh:
+        z = {r["size"]: r for r in csv.DictReader(fh)}
+    with open(os.path.join(here, "results_live_fee8820_addon10", "lucid_5y.csv")) as fh:
+        lu = {r["id"]: r for r in csv.DictReader(fh)}
+    return {"A1 Topstep 50K + ORB": int(z["50K"]["orb_5y"]), "A2 Topstep 150K + ORB": int(z["150K"]["orb_5y"]),
+            "A3 Lucid 50K add-on": round(float(lu["B5-addon-stop4"]["net_per_year_usd"])),
+            "A4 Lucid 50K 40%": round(float(lu["B5-stop4"]["net_per_year_usd"]))}
+
+
+PUBLISHED = _published()
 G = X.G
 
 

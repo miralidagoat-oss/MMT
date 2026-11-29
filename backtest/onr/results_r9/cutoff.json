@@ -1,78 +1,78 @@
 {
- "fixed 0.8985 | 2021-2023": {
+ "fixed | 2021-2023": {
   "sessions": 775,
-  "trades": 189,
-  "usd": 1958.04,
-  "usd_per_trade": 10.36,
-  "usd_per_session": 2.53,
-  "t": 0.63,
-  "same_side_as_fixed": 189
+  "trades": 187,
+  "usd": 1270.07,
+  "usd_per_trade": 6.79,
+  "usd_per_session": 1.64,
+  "t": 0.41,
+  "same_side_as_fixed": 187
  },
  "expanding | 2021-2023": {
   "sessions": 775,
-  "trades": 195,
-  "usd": 1370.04,
-  "usd_per_trade": 7.03,
-  "usd_per_session": 1.77,
-  "t": 0.44,
-  "same_side_as_fixed": 189
+  "trades": 194,
+  "usd": 1340.07,
+  "usd_per_trade": 6.91,
+  "usd_per_session": 1.73,
+  "t": 0.42,
+  "same_side_as_fixed": 187
  },
- "fixed 0.8985 | 2024 - Nov 20 2026": {
+ "fixed | 2024 - Nov 20 2026": {
   "sessions": 748,
-  "trades": 133,
-  "usd": 10201.82,
-  "usd_per_trade": 76.71,
-  "usd_per_session": 13.64,
-  "t": 2.3,
-  "same_side_as_fixed": 133
+  "trades": 137,
+  "usd": 11050.32,
+  "usd_per_trade": 80.66,
+  "usd_per_session": 14.77,
+  "t": 2.48,
+  "same_side_as_fixed": 137
  },
  "expanding | 2024 - Nov 20 2026": {
   "sessions": 748,
-  "trades": 134,
-  "usd": 9872.32,
-  "usd_per_trade": 73.67,
-  "usd_per_session": 13.2,
-  "t": 2.21,
-  "same_side_as_fixed": 133
+  "trades": 137,
+  "usd": 11050.32,
+  "usd_per_trade": 80.66,
+  "usd_per_session": 14.77,
+  "t": 2.48,
+  "same_side_as_fixed": 137
  },
- "fixed 0.8985 | Dec 2019 - Dec 2023": {
+ "fixed | Dec 2019 - Dec 2023": {
   "sessions": 1041,
-  "trades": 248,
-  "usd": 6231.25,
-  "usd_per_trade": 25.13,
-  "usd_per_session": 5.99,
-  "t": 1.6,
-  "same_side_as_fixed": 248
+  "trades": 242,
+  "usd": 5558.29,
+  "usd_per_trade": 22.97,
+  "usd_per_session": 5.34,
+  "t": 1.42,
+  "same_side_as_fixed": 242
  },
  "expanding | Dec 2019 - Dec 2023": {
   "sessions": 1041,
-  "trades": 258,
-  "usd": 5471.25,
-  "usd_per_trade": 21.21,
-  "usd_per_session": 5.26,
-  "t": 1.38,
-  "same_side_as_fixed": 248
+  "trades": 253,
+  "usd": 5800.29,
+  "usd_per_trade": 22.93,
+  "usd_per_session": 5.57,
+  "t": 1.47,
+  "same_side_as_fixed": 242
  },
  "cutoff on": {
   "2021-01-04": {
-   "expanding_cutoff": 0.8805,
-   "score": -0.2927
+   "expanding_cutoff": 0.8761,
+   "score": -0.2466
   },
   "2024-01-02": {
-   "expanding_cutoff": 0.8985,
-   "score": -0.4081
+   "expanding_cutoff": 0.8932,
+   "score": -0.1587
   },
   "2025-01-02": {
-   "expanding_cutoff": 0.8981,
-   "score": 0.6399
+   "expanding_cutoff": 0.893,
+   "score": 0.7345
   },
   "2026-01-02": {
-   "expanding_cutoff": 0.8897,
-   "score": 0.5697
+   "expanding_cutoff": 0.8876,
+   "score": 0.6007
   },
   "2026-10-26": {
-   "expanding_cutoff": 0.8912,
-   "score": 0.9322
+   "expanding_cutoff": 0.8883,
+   "score": 0.9884
   }
  }
 }

@@ -111,46 +111,46 @@
      -1.95
     ],
     "2020": [
-     83,
-     2708.34,
-     32.6306,
-     1.21
+     82,
+     2887.68,
+     35.2156,
+     1.29
     ],
     "2021": [
-     80,
-     270.84,
-     3.3855,
-     0.2
+     78,
+     598.39,
+     7.6717,
+     0.44
     ],
     "2022": [
-     113,
-     -119.38,
-     -1.0564,
-     -0.05
+     109,
+     -63.13,
+     -0.5791,
+     -0.02
     ],
     "2023": [
-     95,
-     -433.95,
-     -4.5679,
-     -0.32
+     96,
+     -1010.14,
+     -10.5223,
+     -0.73
     ],
     "2024": [
-     84,
-     1703.66,
-     20.2817,
-     0.79
+     80,
+     1896.59,
+     23.7074,
+     0.9
     ],
     "2025": [
-     70,
-     1013.16,
-     14.4737,
-     0.43
+     67,
+     883.25,
+     13.1828,
+     0.36
     ],
     "2026": [
-     72,
-     4246.66,
-     58.9814,
-     1.12
+     74,
+     4049.89,
+     54.7283,
+     1.06
     ]
    },
    "years_up": 5,
@@ -793,8 +793,8 @@
   },
   "mnq 2021-01-04 to 2026-11-20 | topstep50 | book": {
    "accounts": 280,
-   "reach_payout_pct": 53.6,
-   "payouts_per_account": 1.71
+   "reach_payout_pct": 50.4,
+   "payouts_per_account": 1.77
   },
   "mnq 2021-01-04 to 2026-11-20 | topstep50 | no overnight": {
    "accounts": 280,
@@ -803,8 +803,8 @@
   },
   "mnq 2021-01-04 to 2026-11-20 | lucid50 | book": {
    "accounts": 280,
-   "reach_payout_pct": 54.3,
-   "payouts_per_account": 1.12
+   "reach_payout_pct": 51.1,
+   "payouts_per_account": 1.05
   },
   "mnq 2021-01-04 to 2026-11-20 | lucid50 | no overnight": {
    "accounts": 280,
@@ -813,8 +813,8 @@
   },
   "mnq 2024-01-02 to 2026-11-20 | topstep50 | book": {
    "accounts": 125,
-   "reach_payout_pct": 52.8,
-   "payouts_per_account": 1.61
+   "reach_payout_pct": 50.4,
+   "payouts_per_account": 1.6
   },
   "mnq 2024-01-02 to 2026-11-20 | topstep50 | no overnight": {
    "accounts": 125,
@@ -823,8 +823,8 @@
   },
   "mnq 2024-01-02 to 2026-11-20 | lucid50 | book": {
    "accounts": 125,
-   "reach_payout_pct": 53.6,
-   "payouts_per_account": 1.15
+   "reach_payout_pct": 51.2,
+   "payouts_per_account": 1.11
   },
   "mnq 2024-01-02 to 2026-11-20 | lucid50 | no overnight": {
    "accounts": 125,
@@ -834,36 +834,36 @@
  },
  "D_topstep50_pool": {
   "5y | book": {
-   "net_per_year": 73075,
-   "worst_full_year": 47523,
-   "xfa_share_with_payout_pct": 60.7
+   "net_per_year": 71651,
+   "worst_full_year": 39333,
+   "xfa_share_with_payout_pct": 59.2
   },
   "5y | no overnight in XFAs": {
-   "net_per_year": 69742,
-   "worst_full_year": 40239,
-   "xfa_share_with_payout_pct": 58.0
+   "net_per_year": 70630,
+   "worst_full_year": 41542,
+   "xfa_share_with_payout_pct": 61.1
   },
   "early | book": {
-   "net_per_year": 65030,
-   "worst_full_year": 49172,
-   "xfa_share_with_payout_pct": 54.5
+   "net_per_year": 74807,
+   "worst_full_year": 65773,
+   "xfa_share_with_payout_pct": 54.6
   },
   "early | no overnight in XFAs": {
-   "net_per_year": 46203,
-   "worst_full_year": 35844,
-   "xfa_share_with_payout_pct": 54.3
+   "net_per_year": 46115,
+   "worst_full_year": 36129,
+   "xfa_share_with_payout_pct": 56.5
   },
   "years | book": {
    "starts": 48,
-   "year1": 46295,
-   "year2": 75200,
-   "year3": 71673
+   "year1": 44111,
+   "year2": 71191,
+   "year3": 69482
   },
   "years | no overnight in XFAs": {
    "starts": 48,
-   "year1": 44558,
-   "year2": 72471,
-   "year3": 68128
+   "year1": 46412,
+   "year2": 73969,
+   "year3": 69317
   },
   "cfd | book": {
    "net_per_year": 25967,
@@ -877,10 +877,10 @@
   }
  },
  "D_rule_5y": {
-  "change_net_5y": -3333,
-  "change_worst_5y": -7284,
-  "change_net_early": -18827,
-  "change_worst_early": -13328,
+  "change_net_5y": -1021,
+  "change_worst_5y": 2209,
+  "change_net_early": -28692,
+  "change_worst_early": -29644,
   "bands": {
    "net_5y": 14308,
    "worst_5y": 18872,

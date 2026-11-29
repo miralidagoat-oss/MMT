@@ -1,0 +1,146 @@
+{
+ "overnight trade (as built) | 2017": {
+  "trades": 69,
+  "usd": -225.82,
+  "usd_per_trade": -3.27,
+  "usd_per_session": -0.9,
+  "r_per_trade": -0.088,
+  "t": -1.13,
+  "years_up": "0 of 1"
+ },
+ "overnight trade (as built) | 2018": {
+  "trades": 96,
+  "usd": 42.14,
+  "usd_per_trade": 0.44,
+  "usd_per_session": 0.16,
+  "r_per_trade": -0.05,
+  "t": -0.62,
+  "years_up": "1 of 1"
+ },
+ "overnight trade (as built) | Jan - Jun 2019": {
+  "trades": 39,
+  "usd": -418.5,
+  "usd_per_trade": -10.73,
+  "usd_per_session": -3.3,
+  "r_per_trade": -0.167,
+  "t": -1.44,
+  "years_up": "0 of 1"
+ },
+ "overnight trade (as built) | 2017 - Jun 2019": {
+  "trades": 204,
+  "usd": -602.18,
+  "usd_per_trade": -2.95,
+  "usd_per_session": -0.95,
+  "r_per_trade": -0.085,
+  "t": -1.66,
+  "years_up": "1 of 3"
+ },
+ "09:35 pyramid | 2017": {
+  "trades": 117,
+  "usd": 357.02,
+  "usd_per_trade": 3.05,
+  "usd_per_session": 1.43,
+  "r_per_trade": 0.084,
+  "t": 0.7,
+  "years_up": "1 of 1"
+ },
+ "09:35 pyramid | 2018": {
+  "trades": 114,
+  "usd": 770.1,
+  "usd_per_trade": 6.76,
+  "usd_per_session": 2.98,
+  "r_per_trade": 0.138,
+  "t": 1.24,
+  "years_up": "1 of 1"
+ },
+ "09:35 pyramid | Jan - Jun 2019": {
+  "trades": 52,
+  "usd": 753.49,
+  "usd_per_trade": 14.49,
+  "usd_per_session": 5.93,
+  "r_per_trade": 0.212,
+  "t": 0.95,
+  "years_up": "1 of 1"
+ },
+ "09:35 pyramid | 2017 - Jun 2019": {
+  "trades": 283,
+  "usd": 1880.62,
+  "usd_per_trade": 6.65,
+  "usd_per_session": 2.96,
+  "r_per_trade": 0.129,
+  "t": 1.65,
+  "years_up": "3 of 3"
+ },
+ "IB breakout | 2017": {
+  "trades": 177,
+  "usd": 493.34,
+  "usd_per_trade": 2.79,
+  "usd_per_session": 1.97,
+  "r_per_trade": 0.046,
+  "t": 0.49,
+  "years_up": "1 of 1"
+ },
+ "IB breakout | 2018": {
+  "trades": 210,
+  "usd": 639.77,
+  "usd_per_trade": 3.05,
+  "usd_per_session": 2.48,
+  "r_per_trade": 0.039,
+  "t": 0.44,
+  "years_up": "1 of 1"
+ },
+ "IB breakout | Jan - Jun 2019": {
+  "trades": 90,
+  "usd": 231.23,
+  "usd_per_trade": 2.57,
+  "usd_per_session": 1.82,
+  "r_per_trade": 0.029,
+  "t": 0.22,
+  "years_up": "1 of 1"
+ },
+ "IB breakout | 2017 - Jun 2019": {
+  "trades": 477,
+  "usd": 1364.34,
+  "usd_per_trade": 2.86,
+  "usd_per_session": 2.15,
+  "r_per_trade": 0.04,
+  "t": 0.68,
+  "years_up": "3 of 3"
+ },
+ "5-minute ORB (round 7's F1) | 2017": {
+  "trades": 165,
+  "usd": 503.76,
+  "usd_per_trade": 3.05,
+  "usd_per_session": 2.02,
+  "r_per_trade": 0.282,
+  "t": 1.16,
+  "years_up": "1 of 1"
+ },
+ "5-minute ORB (round 7's F1) | 2018": {
+  "trades": 187,
+  "usd": 877.89,
+  "usd_per_trade": 4.69,
+  "usd_per_session": 3.4,
+  "r_per_trade": 0.398,
+  "t": 1.54,
+  "years_up": "1 of 1"
+ },
+ "5-minute ORB (round 7's F1) | Jan - Jun 2019": {
+  "trades": 93,
+  "usd": 237.66,
+  "usd_per_trade": 2.56,
+  "usd_per_session": 1.87,
+  "r_per_trade": 0.096,
+  "t": 0.3,
+  "years_up": "1 of 1"
+ },
+ "5-minute ORB (round 7's F1) | 2017 - Jun 2019": {
+  "trades": 445,
+  "usd": 1619.31,
+  "usd_per_trade": 3.64,
+  "usd_per_session": 2.55,
+  "r_per_trade": 0.292,
+  "t": 1.88,
+  "years_up": "3 of 3"
+ }
+}

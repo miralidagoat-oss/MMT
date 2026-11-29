@@ -1,169 +1,169 @@
 window_id,config,size,payout_path,fee_path,year,year_label,net_median_usd,net_low_usd,net_high_usd
 5y,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2021,2021 (from Nov 15),-686,-1323,-196
-5y,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2022,2022,44738,44689,54159
-5y,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2023,2023,61822,61822,61822
-5y,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2024,2024,95713,95713,95713
-5y,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2025,2025,67450,67450,67450
-5y,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),85111,85111,85111
+5y,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2022,2022,36770,36721,47424
+5y,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2023,2023,42426,42426,42426
+5y,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2024,2024,92716,92716,92716
+5y,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2025,2025,69663,69663,69663
+5y,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),86065,86065,86065
 5y,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2021,2021 (from Nov 15),-1330,-2565,-380
-5y,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2022,2022,47424,47329,57710
-5y,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2023,2023,61957,61957,61957
-5y,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2024,2024,97592,97592,97592
-5y,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2025,2025,69285,69285,69285
-5y,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2026,2026 (to Nov 20),85561,85561,85561
+5y,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2022,2022,39294,39199,50824
+5y,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2023,2023,42261,42261,42261
+5y,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2024,2024,94733,94733,94733
+5y,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2025,2025,71901,71901,71901
+5y,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2026,2026 (to Nov 20),87339,87339,87339
 5y,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2021,2021 (from Nov 15),-686,-1323,-196
 5y,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2022,2022,48401,47838,49136
 5y,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2023,2023,27000,27000,27000
-5y,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2024,2024,54000,54000,54000
+5y,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2024,2024,43200,40500,43200
 5y,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2025,2025,40500,40500,40500
-5y,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),40500,40500,40500
+5y,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),27000,27000,27000
 5y,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2021,2021 (from Nov 15),-1330,-2565,-380
 5y,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2022,2022,47628,47533,49053
 5y,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2023,2023,27000,27000,27000
-5y,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2024,2024,54000,54000,54000
+5y,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2024,2024,43200,40500,43200
 5y,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2025,2025,40500,40500,40500
-5y,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2026,2026 (to Nov 20),40500,40500,40500
+5y,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2026,2026 (to Nov 20),27000,27000,27000
 5y,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2021,2021 (from Nov 15),-1782,-2970,-396
-5y,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2022,2022,94224,91115,95709
-5y,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2023,2023,68435,68435,68435
-5y,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2024,2024,148365,148365,148365
-5y,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2025,2025,94250,94250,94250
-5y,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),139065,139065,139065
+5y,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2022,2022,92028,88919,93513
+5y,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2023,2023,47916,47916,47916
+5y,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2024,2024,147681,147681,147681
+5y,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2025,2025,74741,74741,74741
+5y,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),124767,124767,124767
 5y,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2021,2021 (from Nov 15),-2682,-4470,-596
-5y,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2022,2022,93734,91624,95969
-5y,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2023,2023,68002,68002,68002
-5y,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2024,2024,149827,149827,149827
-5y,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2025,2025,95060,95060,95060
-5y,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2026,2026 (to Nov 20),138148,138148,138148
+5y,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2022,2022,90789,88679,93024
+5y,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2023,2023,46138,46138,46138
+5y,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2024,2024,149041,149041,149041
+5y,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2025,2025,76893,76893,76893
+5y,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2026,2026 (to Nov 20),125240,125240,125240
 5y,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2021,2021 (from Nov 15),-1782,-2970,-396
 5y,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2022,2022,56225,54655,57710
 5y,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2023,2023,36000,36000,36000
-5y,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2024,2024,72000,72000,72000
-5y,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2025,2025,72000,72000,72000
+5y,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2024,2024,54000,54000,54000
+5y,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2025,2025,36000,36000,36000
 5y,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),54000,54000,54000
 5y,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2021,2021 (from Nov 15),-2682,-4470,-596
 5y,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2022,2022,54968,54298,57203
 5y,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2023,2023,36000,36000,36000
-5y,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2024,2024,72000,72000,72000
-5y,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2025,2025,72000,72000,72000
+5y,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2024,2024,54000,54000,54000
+5y,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2025,2025,36000,36000,36000
 5y,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2026,2026 (to Nov 20),54000,54000,54000
 5y,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2021,2021 (from Nov 15),-3582,-6169,-796
-5y,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2022,2022,111041,108466,114026
-5y,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2023,2023,39318,39318,39318
-5y,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2024,2024,244865,244865,244865
-5y,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2025,2025,114529,114529,114529
-5y,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),147434,147434,147434
+5y,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2022,2022,132468,129893,135453
+5y,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2023,2023,20373,20373,20373
+5y,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2024,2024,259126,259126,259126
+5y,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2025,2025,125982,125982,125982
+5y,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),213351,213351,213351
 5y,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2021,2021 (from Nov 15),-4122,-7099,-916
-5y,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2022,2022,113519,111484,116954
-5y,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2023,2023,40689,40689,40689
-5y,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2024,2024,248009,248009,248009
-5y,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2025,2025,117278,117278,117278
-5y,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2026,2026 (to Nov 20),149321,149321,149321
+5y,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2022,2022,134082,132047,137517
+5y,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2023,2023,21027,21027,21027
+5y,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2024,2024,261974,261974,261974
+5y,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2025,2025,130640,130640,130640
+5y,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2026,2026 (to Nov 20),215274,215274,215274
 5y,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2021,2021 (from Nov 15),-3582,-6169,-796
 5y,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2022,2022,118988,116930,121973
 5y,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2023,2023,54000,54000,54000
-5y,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2024,2024,108000,108000,108000
+5y,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2024,2024,81000,81000,81000
 5y,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2025,2025,81000,81000,81000
 5y,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),54000,54000,54000
 5y,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2021,2021 (from Nov 15),-4122,-7099,-916
 5y,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2022,2022,118653,117135,122088
 5y,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2023,2023,54000,54000,54000
-5y,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2024,2024,108000,108000,108000
+5y,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2024,2024,81000,81000,81000
 5y,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2025,2025,81000,81000,81000
 5y,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2026,2026 (to Nov 20),54000,54000,54000
 2019,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2019,2019 (from Dec 20),-220,-343,-98
-2019,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2020,2020,59620,57620,72305
-2019,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2021,2021,63916,63916,63916
-2019,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2022,2022,44738,44738,44738
-2019,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2023,2023,61822,61822,61822
-2019,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2024,2024,95713,95713,95713
-2019,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2025,2025,67450,67450,67450
-2019,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),85111,85111,85111
+2019,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2020,2020,56377,54376,69072
+2019,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2021,2021,62025,62025,62025
+2019,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2022,2022,36817,36817,36817
+2019,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2023,2023,42426,42426,42426
+2019,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2024,2024,92716,92716,92716
+2019,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2025,2025,69663,69663,69663
+2019,50-standard-standard,50K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),86065,86065,86065
 2019,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2019,2019 (from Dec 20),-428,-665,-190
-2019,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2020,2020,58691,56839,72188
-2019,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2021,2021,64088,64088,64088
-2019,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2022,2022,47424,47424,47424
-2019,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2023,2023,61957,61957,61957
-2019,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2024,2024,97592,97592,97592
-2019,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2025,2025,69285,69285,69285
-2019,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2026,2026 (to Nov 20),85561,85561,85561
+2019,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2020,2020,55494,53641,69001
+2019,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2021,2021,62646,62646,62646
+2019,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2022,2022,39674,39674,39674
+2019,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2023,2023,42261,42261,42261
+2019,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2024,2024,94733,94733,94733
+2019,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2025,2025,71901,71901,71901
+2019,50-standard-noact,50K,Standard payouts (5 days of $150),No Activation Fee path,2026,2026 (to Nov 20),87339,87339,87339
 2019,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2019,2019 (from Dec 20),-220,-343,-98
-2019,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2020,2020,24897,22629,32617
+2019,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2020,2020,25073,22805,32793
 2019,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2021,2021,54000,54000,54000
 2019,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2022,2022,54000,54000,54000
 2019,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2023,2023,27000,27000,27000
-2019,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2024,2024,54000,54000,54000
+2019,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2024,2024,40500,40500,40500
 2019,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2025,2025,40500,40500,40500
-2019,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),40500,40500,40500
+2019,50-consistency-standard,50K,Consistency payouts (40%),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),27000,27000,27000
 2019,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2019,2019 (from Dec 20),-428,-665,-190
-2019,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2020,2020,24828,22647,33161
+2019,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2020,2020,25096,22915,33429
 2019,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2021,2021,54000,54000,54000
 2019,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2022,2022,54000,54000,54000
 2019,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2023,2023,27000,27000,27000
-2019,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2024,2024,54000,54000,54000
+2019,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2024,2024,40500,40500,40500
 2019,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2025,2025,40500,40500,40500
-2019,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2026,2026 (to Nov 20),40500,40500,40500
+2019,50-consistency-noact,50K,Consistency payouts (40%),No Activation Fee path,2026,2026 (to Nov 20),27000,27000,27000
 2019,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2019,2019 (from Dec 20),-446,-693,-198
-2019,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2020,2020,90686,87378,104631
-2019,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2021,2021,113056,113056,113056
-2019,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2022,2022,125892,125892,125892
-2019,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2023,2023,68435,68435,68435
-2019,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2024,2024,148365,148365,148365
-2019,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2025,2025,94250,94250,94250
-2019,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),139065,139065,139065
+2019,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2020,2020,94001,91645,106300
+2019,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2021,2021,118456,118456,118456
+2019,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2022,2022,112047,112047,112047
+2019,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2023,2023,47916,47916,47916
+2019,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2024,2024,147681,147681,147681
+2019,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2025,2025,74741,74741,74741
+2019,100-standard-standard,100K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),124767,124767,124767
 2019,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2019,2019 (from Dec 20),-670,-1043,-298
-2019,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2020,2020,90363,86107,104801
-2019,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2021,2021,112684,112684,112684
-2019,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2022,2022,125658,125658,125658
-2019,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2023,2023,68002,68002,68002
-2019,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2024,2024,149827,149827,149827
-2019,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2025,2025,95060,95060,95060
-2019,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2026,2026 (to Nov 20),138148,138148,138148
+2019,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2020,2020,92600,90226,106221
+2019,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2021,2021,118084,118084,118084
+2019,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2022,2022,110962,110962,110962
+2019,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2023,2023,46138,46138,46138
+2019,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2024,2024,149041,149041,149041
+2019,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2025,2025,76893,76893,76893
+2019,100-standard-noact,100K,Standard payouts (5 days of $150),No Activation Fee path,2026,2026 (to Nov 20),125240,125240,125240
 2019,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2019,2019 (from Dec 20),-446,-693,-198
 2019,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2020,2020,33324,30550,47606
-2019,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2021,2021,55800,54000,68400
+2019,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2021,2021,72000,72000,72000
 2019,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2022,2022,72000,72000,72000
-2019,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2023,2023,52200,39600,54000
-2019,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2024,2024,55800,54000,68400
-2019,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2025,2025,72000,72000,72000
+2019,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2023,2023,36000,36000,36000
+2019,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2024,2024,54000,54000,54000
+2019,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2025,2025,36000,36000,36000
 2019,100-consistency-standard,100K,Consistency payouts (40%),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),54000,54000,54000
 2019,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2019,2019 (from Dec 20),-670,-1043,-298
 2019,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2020,2020,33094,29891,47943
-2019,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2021,2021,55800,54000,68400
+2019,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2021,2021,72000,72000,72000
 2019,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2022,2022,72000,72000,72000
-2019,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2023,2023,52200,39600,54000
-2019,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2024,2024,55800,54000,68400
-2019,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2025,2025,72000,72000,72000
+2019,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2023,2023,36000,36000,36000
+2019,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2024,2024,54000,54000,54000
+2019,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2025,2025,36000,36000,36000
 2019,100-consistency-noact,100K,Consistency payouts (40%),No Activation Fee path,2026,2026 (to Nov 20),54000,54000,54000
 2019,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2019,2019 (from Dec 20),-896,-1393,-398
-2019,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2020,2020,71726,67299,88374
-2019,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2021,2021,147288,147288,147288
-2019,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2022,2022,111041,111041,111041
-2019,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2023,2023,39318,39318,39318
-2019,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2024,2024,244865,244865,244865
-2019,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2025,2025,114529,114529,114529
-2019,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),147434,147434,147434
+2019,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2020,2020,68762,64334,77548
+2019,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2021,2021,159448,159448,159448
+2019,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2022,2022,132468,132468,132468
+2019,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2023,2023,20373,20373,20373
+2019,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2024,2024,259126,259126,259126
+2019,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2025,2025,125982,125982,125982
+2019,150-standard-standard,150K,Standard payouts (5 days of $150),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),213351,213351,213351
 2019,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2019,2019 (from Dec 20),-1030,-1603,-458
-2019,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2020,2020,71749,66826,89454
-2019,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2021,2021,147118,147118,147118
-2019,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2022,2022,113519,113519,113519
-2019,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2023,2023,40689,40689,40689
-2019,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2024,2024,248009,248009,248009
-2019,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2025,2025,117278,117278,117278
-2019,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2026,2026 (to Nov 20),149321,149321,149321
+2019,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2020,2020,68815,63891,78596
+2019,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2021,2021,159668,159668,159668
+2019,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2022,2022,134082,134082,134082
+2019,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2023,2023,21027,21027,21027
+2019,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2024,2024,261974,261974,261974
+2019,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2025,2025,130640,130640,130640
+2019,150-standard-noact,150K,Standard payouts (5 days of $150),No Activation Fee path,2026,2026 (to Nov 20),215274,215274,215274
 2019,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2019,2019 (from Dec 20),-896,-1393,-398
-2019,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2020,2020,47336,42163,60295
-2019,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2021,2021,81000,81000,81000
-2019,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2022,2022,108000,108000,108000
+2019,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2020,2020,47932,42760,60693
+2019,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2021,2021,54000,54000,54000
+2019,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2022,2022,135000,135000,135000
 2019,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2023,2023,54000,54000,54000
-2019,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2024,2024,108000,108000,108000
+2019,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2024,2024,81000,81000,81000
 2019,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2025,2025,81000,81000,81000
 2019,150-consistency-standard,150K,Consistency payouts (40%),Standard path ($/month + $149 activation),2026,2026 (to Nov 20),54000,54000,54000
 2019,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2019,2019 (from Dec 20),-1030,-1603,-458
-2019,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2020,2020,47702,42779,61184
-2019,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2021,2021,81000,81000,81000
-2019,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2022,2022,108000,108000,108000
+2019,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2020,2020,48390,43466,61642
+2019,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2021,2021,54000,54000,54000
+2019,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2022,2022,135000,135000,135000
 2019,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2023,2023,54000,54000,54000
-2019,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2024,2024,108000,108000,108000
+2019,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2024,2024,81000,81000,81000
 2019,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2025,2025,81000,81000,81000
 2019,150-consistency-noact,150K,Consistency payouts (40%),No Activation Fee path,2026,2026 (to Nov 20),54000,54000,54000

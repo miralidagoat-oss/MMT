@@ -1,16 +1,16 @@
 id,structure,accounts,net_year_all_usd,worst_year_usd,losing_years,deepest_drop_usd,worst_12m_usd,longest_gap_months,months_with_payout_pct,evals_per_year,eval_pass_pct,eval_median_sessions,funded_accounts,funded_with_payout_pct,payouts,average_payout_usd,most_cash_out_usd,total_net_usd
-C1,"N accounts, each an eval then funded, at most one new eval a day",1,9496,7025,0.0,-1375,4694,9.0,50.8,14.9,37.0,8.0,37.6,70.5,52.9,1566,-376,64612
-C2,"N accounts, each an eval then funded, at most one new eval a day",2,18160,13634,0.0,-2553,9682,9.0,54.4,28.1,38.8,8.1,74.2,69.9,102.8,1539,-757,123563
-C3,"N accounts, each an eval then funded, at most one new eval a day",3,26471,16978,0.0,-3535,12103,8.8,58.1,41.6,38.1,8.0,107.9,70.7,148.6,1555,-1134,180118
-C4,"N accounts, each an eval then funded, at most one new eval a day",4,33964,22936,0.0,-4615,17596,8.6,59.3,55.1,39.4,8.0,147.9,68.2,193.5,1538,-1318,231099
-C5,"N accounts, each an eval then funded, at most one new eval a day",5,40673,28429,0.0,-5499,20150,8.0,60.5,69.0,39.7,8.0,186.2,68.6,236.9,1514,-1530,276746
-B1,N funded + N evals in reserve,1,10884,6520,0.0,-1964,4966,6.1,60.5,23.4,38.5,8.0,60.4,61.4,70.5,1414,-749,74051
-B2,N funded + N evals in reserve,2,22803,14219,0.0,-3712,9234,6.1,65.4,45.3,39.1,8.0,118.9,58.6,141.5,1456,-1309,155150
-B3,N funded + N evals in reserve,3,33741,19932,0.0,-5401,14855,6.1,66.6,67.2,40.7,7.0,184.4,58.9,209.9,1453,-1727,229566
-B4,N funded + N evals in reserve,4,44064,27861,0.0,-7836,19907,6.1,65.4,87.5,41.1,7.0,241.5,57.3,273.2,1457,-2079,299805
-B5,N funded + N evals in reserve,5,55037,34140,0.0,-10311,24948,8.3,65.4,104.6,41.3,7.0,290.4,56.9,334.3,1477,-2332,374462
-A1,N accounts bought the same day (copy-traded in lockstep),1,9497,5934,0.0,-1473,3540,9.6,50.8,16.5,35.6,8.6,39.9,71.4,54.9,1530,-417,64618
-A2,N accounts bought the same day (copy-traded in lockstep),2,18994,11867,0.0,-2946,7080,9.6,50.8,33.0,35.6,8.6,79.8,71.4,109.8,1530,-835,129236
-A3,N accounts bought the same day (copy-traded in lockstep),3,28492,17801,0.0,-4419,10620,9.6,50.8,49.5,35.6,8.6,119.8,71.4,164.8,1530,-1252,193854
-A4,N accounts bought the same day (copy-traded in lockstep),4,37989,23735,0.0,-5892,14160,9.6,50.8,65.9,35.6,8.6,159.7,71.4,219.7,1530,-1669,258472
-A5,N accounts bought the same day (copy-traded in lockstep),5,47486,29668,0.0,-7365,17700,9.6,50.8,82.4,35.6,8.6,199.6,71.4,274.6,1530,-2087,323090
+C1,"N accounts, each an eval then funded, at most one new eval a day",1,8982,6071,0.0,-1277,4611,9.0,48.4,14.4,41.6,8.0,40.6,62.8,50.9,1543,-376,61117
+C2,"N accounts, each an eval then funded, at most one new eval a day",2,17284,11366,0.0,-2553,8986,9.0,55.7,26.8,42.9,8.0,78.2,63.8,98.8,1525,-757,117607
+C3,"N accounts, each an eval then funded, at most one new eval a day",3,24418,15788,0.0,-3535,11659,8.8,56.9,40.3,41.9,8.0,114.9,63.8,140.6,1526,-1134,166153
+C4,"N accounts, each an eval then funded, at most one new eval a day",4,32743,21083,0.0,-4615,13007,8.6,58.1,53.8,41.3,8.0,150.9,61.5,184.5,1558,-1318,222792
+C5,"N accounts, each an eval then funded, at most one new eval a day",5,40270,25555,0.0,-5614,15459,8.1,59.3,66.9,41.4,8.0,188.1,63.2,229.5,1543,-1530,273994
+B1,N funded + N evals in reserve,1,12426,7479,0.0,-2160,5934,6.7,61.7,22.5,40.9,8.0,61.4,56.2,73.9,1496,-749,84551
+B2,N funded + N evals in reserve,2,24320,13970,0.0,-3915,10533,6.6,64.1,44.4,40.9,8.0,122.2,53.7,140.5,1543,-1309,165489
+B3,N funded + N evals in reserve,3,35277,19190,0.0,-5472,16832,6.6,62.9,65.8,41.8,8.0,184.8,55.8,206.2,1530,-1727,240050
+B4,N funded + N evals in reserve,4,44890,25995,0.0,-7646,11937,6.1,64.5,86.9,41.2,8.0,240.2,54.9,265.5,1521,-2079,305446
+B5,N funded + N evals in reserve,5,56550,32514,0.0,-10507,23265,8.3,62.9,104.6,41.3,8.0,289.4,54.0,329.3,1534,-2332,384752
+A1,N accounts bought the same day (copy-traded in lockstep),1,9538,5945,0.0,-1375,2809,8.9,49.6,16.8,37.6,8.0,42.9,66.4,53.9,1568,-417,64892
+A2,N accounts bought the same day (copy-traded in lockstep),2,19075,11891,0.0,-2750,5619,8.9,49.6,33.6,37.6,8.0,85.8,66.4,107.8,1568,-835,129785
+A3,N accounts bought the same day (copy-traded in lockstep),3,28613,17836,0.0,-4124,8428,8.9,49.6,50.3,37.6,8.0,128.8,66.4,161.8,1568,-1252,194677
+A4,N accounts bought the same day (copy-traded in lockstep),4,38150,23781,0.0,-5499,11238,8.9,49.6,67.1,37.6,8.0,171.7,66.4,215.7,1568,-1669,259569
+A5,N accounts bought the same day (copy-traded in lockstep),5,47688,29727,0.0,-6874,14047,8.9,49.6,83.9,37.6,8.0,214.6,66.4,269.6,1568,-2087,324462

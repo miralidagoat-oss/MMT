@@ -44,6 +44,15 @@ FundedActual.step = ns["step"]
 G = CP.G
 
 
+
+def _published_topstep50():
+    """The published Topstep 50K figure (5 XFAs + 5 Combines, Standard payouts, No Activation Fee path, last 5 years, net a
+    year): read from results_topstep/topstep.csv (until Nov 28 2026 it was written here, which broke the check whenever an
+    input changed)."""
+    import csv as _csv
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results_topstep", "topstep.csv")) as fh:
+        return round(float({r["id"]: r for r in _csv.DictReader(fh)}["5y-50-standard-noact"]["net_per_year_usd"]))
+
 def pool_events(S, k0, cls, **extra):
     R4.FundedAccount = cls
     try:
@@ -110,7 +119,7 @@ def main(dd_mnq, dd_cfd, out):
                                                    worst_full_year=round(float(np.mean([x[1] for x in xs]))),
                                                    xfa_share_with_payout_pct=round(100 * float(np.mean([x[2] for x in xs])), 1))
                                for (v, tag), xs in agg.items()}}
-    assert res["pool_topstep50"]["5y | book"]["net_per_year"] == 73075
+    assert res["pool_topstep50"]["5y | book"]["net_per_year"] == _published_topstep50(), res["pool_topstep50"]["5y | book"]
     jobs = []
     for src, a, b in (("cfd", "2016-01-01", "2020-12-31"), ("mnq", "2021-01-01", "2026-11-20")):
         Ss = G[src]

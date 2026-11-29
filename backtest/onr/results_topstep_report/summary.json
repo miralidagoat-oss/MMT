@@ -13,20 +13,20 @@
  "nq_file": "NQFUT.npz",
  "nq_bar_minutes": 5,
  "book": {
-  "trades": 1784,
-  "net_per_year": 21730.0,
-  "days_traded": 1228,
-  "pct_days_positive": 45.1,
-  "pct_days_qualifying": 37.8,
-  "avg_day": 88.7,
-  "median_day": -58.7,
+  "trades": 1779,
+  "net_per_year": 20857.0,
+  "days_traded": 1225,
+  "pct_days_positive": 44.8,
+  "pct_days_qualifying": 37.6,
+  "avg_day": 85.4,
+  "median_day": -64.0,
   "best_day": 7078.0,
   "worst_day": -1205.0,
-  "daily_sharpe": 1.94
+  "daily_sharpe": 1.87
  },
  "eval": {
   "started": 1295,
-  "pass_pct": 43.9,
+  "pass_pct": 43.1,
   "sessions_to_pass": {
    "p25": 5.0,
    "median": 8.0,
@@ -34,25 +34,25 @@
    "p90": 16.0
   },
   "sessions_to_fail_median": 5.0,
-  "evals_per_funded_account": 2.28,
-  "eval_cost_per_funded_account": 221.0,
-  "charges_per_combine": 1.021
+  "evals_per_funded_account": 2.32,
+  "eval_cost_per_funded_account": 225.0,
+  "charges_per_combine": 1.019
  },
  "funded": {
-  "accounts": 499,
-  "pct_with_a_payout": 58.9,
-  "avg_payouts": 1.4,
-  "avg_withdrawn_net": 1951.0,
+  "accounts": 489,
+  "pct_with_a_payout": 53.0,
+  "avg_payouts": 1.26,
+  "avg_withdrawn_net": 1710.0,
   "days_to_first_payout": {
    "median": 15.0,
-   "p75": 21.0,
+   "p75": 20.0,
    "p90": 22.0
   },
   "outcome_pct": {
    "blown": 0.0,
-   "abandon": 99.0,
+   "abandon": 99.6,
    "done": 0.0,
-   "open": 1.0
+   "open": 0.4
   },
   "median_life_days": 21.0,
   "most_payouts": 11
@@ -60,76 +60,76 @@
  "first_payout": {
   "starts": 1161,
   "pct_paid_by_end": 100.0,
-  "pct_within_30_days": 23.0,
-  "pct_within_60_days": 57.6,
-  "pct_within_90_days": 78.6,
-  "pct_within_180_days": 96.0,
+  "pct_within_30_days": 21.5,
+  "pct_within_60_days": 55.6,
+  "pct_within_90_days": 75.0,
+  "pct_within_180_days": 97.3,
   "pct_within_365_days": 100.0,
-  "median_days": 53.0,
-  "avg_evals_before": 4.15
+  "median_days": 55.0,
+  "avg_evals_before": 4.3
  },
  "pool": {
   "paths": 10,
-  "net_per_year_median": 71881.0,
+  "net_per_year_median": 70453.0,
   "net_per_year_range": [
-   70937.0,
-   72767.0
+   69523.0,
+   71324.0
   ],
-  "payouts_per_year": 56.2,
-  "evals_per_year": 86.5,
-  "pct_months_net_positive": 67.2,
-  "pct_months_with_a_payout": 67.2,
+  "payouts_per_year": 55.0,
+  "evals_per_year": 81.4,
+  "pct_months_net_positive": 70.7,
+  "pct_months_with_a_payout": 72.4,
   "monthly_net_percentiles": {
-   "10": -1520.0,
-   "25": -950.0,
-   "50": 5613.0,
-   "75": 9598.0,
+   "10": -1330.0,
+   "25": -95.0,
+   "50": 5628.0,
+   "75": 9907.0,
    "90": 15469.0
   },
   "pct_full_years_positive": 100.0,
   "longest_gap_months": {
-   "median": 6.1,
-   "max": 6.1
+   "median": 6.4,
+   "max": 6.4
   },
-  "worst_12_months": 27801.0,
-  "first_path_max_drawdown": 8835.0,
-  "first_path_total": 355607.0
+  "worst_12_months": 32011.0,
+  "first_path_max_drawdown": 5510.0,
+  "first_path_total": 348517.0
  },
  "stress_2x_costs_1_tick": {
-  "net_per_year_median": 69911.0,
-  "longest_gap_max": 6.1,
-  "worst_12_months": 21152.0
+  "net_per_year_median": 62723.0,
+  "longest_gap_max": 6.4,
+  "worst_12_months": 23465.0
  },
  "alarm_bands": [
   [
    20,
-   1549.0,
-   -3126.0,
-   -5063.0
+   1464.0,
+   -3165.0,
+   -4957.0
   ],
   [
    40,
-   3195.0,
-   -3569.0,
-   -6261.0
+   3047.0,
+   -3676.0,
+   -6232.0
   ],
   [
    60,
-   4861.0,
-   -3574.0,
-   -6766.0
+   4624.0,
+   -3671.0,
+   -6950.0
   ],
   [
    120,
-   9878.0,
-   -1969.0,
-   -6853.0
+   9464.0,
+   -2405.0,
+   -7271.0
   ],
   [
    250,
-   20920.0,
-   3295.0,
-   -3622.0
+   20017.0,
+   2551.0,
+   -4352.0
   ]
  ]
 }

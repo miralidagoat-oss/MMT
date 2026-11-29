@@ -1,0 +1,102 @@
+[
+ {
+  "account": "topstep",
+  "version": "keep",
+  "starts": 12,
+  "net_per_year": 32050,
+  "worst_full_year": 22803,
+  "deepest_drop": -6389,
+  "months_with_payout_pct": 54.9,
+  "evals_per_year": 92.6
+ },
+ {
+  "account": "topstep",
+  "version": "skip",
+  "starts": 12,
+  "net_per_year": 26850,
+  "worst_full_year": 21308,
+  "deepest_drop": -6032,
+  "months_with_payout_pct": 54.9,
+  "evals_per_year": 90.3
+ },
+ {
+  "account": "topstep",
+  "version": "keep+ORB",
+  "starts": 12,
+  "net_per_year": 35696,
+  "worst_full_year": 35214,
+  "deepest_drop": -6840,
+  "months_with_payout_pct": 65.2,
+  "evals_per_year": 100.1
+ },
+ {
+  "account": "topstep",
+  "version": "skip+ORB",
+  "starts": 12,
+  "net_per_year": 43690,
+  "worst_full_year": 31455,
+  "deepest_drop": -6492,
+  "months_with_payout_pct": 58.3,
+  "evals_per_year": 73.7
+ },
+ {
+  "account": "lucid_addon",
+  "version": "keep",
+  "starts": 12,
+  "net_per_year": 38979,
+  "worst_full_year": 38857,
+  "deepest_drop": -7676,
+  "months_with_payout_pct": 54.9,
+  "evals_per_year": 114.4
+ },
+ {
+  "account": "lucid_addon",
+  "version": "skip",
+  "starts": 12,
+  "net_per_year": 39869,
+  "worst_full_year": 43176,
+  "deepest_drop": -7029,
+  "months_with_payout_pct": 61.8,
+  "evals_per_year": 110.0
+ },
+ {
+  "account": "lucid40",
+  "version": "keep",
+  "starts": 12,
+  "net_per_year": 43598,
+  "worst_full_year": 42242,
+  "deepest_drop": -6578,
+  "months_with_payout_pct": 54.9,
+  "evals_per_year": 104.5
+ },
+ {
+  "account": "lucid40",
+  "version": "skip",
+  "starts": 12,
+  "net_per_year": 39647,
+  "worst_full_year": 42203,
+  "deepest_drop": -6262,
+  "months_with_payout_pct": 61.8,
+  "evals_per_year": 98.2
+ },
+ {
+  "account": "lucid25_40",
+  "version": "keep",
+  "starts": 12,
+  "net_per_year": 21772,
+  "worst_full_year": 21960,
+  "deepest_drop": -3613,
+  "months_with_payout_pct": 54.9,
+  "evals_per_year": 97.8
+ },
+ {
+  "account": "lucid25_40",
+  "version": "skip",
+  "starts": 12,
+  "net_per_year": 23207,
+  "worst_full_year": 25717,
+  "deepest_drop": -3156,
+  "months_with_payout_pct": 54.9,
+  "evals_per_year": 82.0
+ }
+]

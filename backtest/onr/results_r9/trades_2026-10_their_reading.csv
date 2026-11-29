@@ -13,7 +13,7 @@ date,version,leg,side,signal,adr,entry_time,entry_price,adds,add_time,add_price,
 2026-10-16,their_reading,IB,SELL,range 29787.00-30043.50 (drive's side only),329.73,2026-10-16 11:05 bar,29786.75,0,,,82.43,164.87,2026-10-16 12:00 bar,29621.88,target,328.73,164.87,yes,yes
 2026-10-20,their_reading,pyramid,SELL,first 5 min -0.171 ADR,364.11,2026-10-20 09:35,29531.75,3,09:35 bar; 09:40 bar; 09:40 bar,29495.34; 29458.93; 29422.52,182.05,,2026-10-20 09:45 bar,29531.75,stop/trail,-440.93,364.11,yes,yes
 2026-10-22,their_reading,pyramid,BUY,first 5 min +0.057 ADR,383.75,2026-10-22 09:35,29537.5,1,10:00 bar,29575.88,191.88,,2026-10-22 10:05 bar,29537.5,stop/trail,-78.75,383.75,yes,yes
-2026-10-26,their_reading,overnight,BUY,score +0.9322,403.39,2026-10-25 18:10,29292.5,0,,,300.0,,2026-10-26 09:30,29231.0,time 09:30,-124.0,600.0,yes,yes
+2026-10-26,their_reading,overnight,BUY,score +0.9884,403.39,2026-10-25 18:10,29292.5,0,,,300.0,,2026-10-26 09:30,29231.0,time 09:30,-124.0,600.0,yes,yes
 2026-10-27,their_reading,pyramid,BUY,first 5 min +0.154 ADR,420.79,2026-10-27 09:35,29625.75,1,09:35 bar,29667.83,210.39,,2026-10-27 09:45 bar,29625.75,stop/trail,-86.16,420.79,yes,yes
 2026-10-27,their_reading,IB,BUY,range 29494.00-29687.25 (drive's side only),420.79,2026-10-27 10:50 bar,29687.5,0,,,105.2,210.39,2026-10-27 16:00,29812.75,time 16:00,249.5,210.39,yes,no (budget)
 2026-10-29,their_reading,pyramid,SELL,first 5 min -0.433 ADR,405.0,2026-10-29 09:35,29437.0,0,,,202.5,,2026-10-29 10:00 bar,29610.0,stop/trail,-347.0,405.0,yes,yes

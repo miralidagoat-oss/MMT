@@ -313,7 +313,7 @@ def readings(fd, out):
 
 
 def cutoff(fd, out):
-    """The blind overnight trade's cutoff: round 9's fixed 0.8985 (the 0.80 quantile of |score| on the S&P sessions
+    """The blind overnight trade's cutoff: round 9's fixed H.THR_B (the 0.80 quantile of |score| on the S&P sessions
     before 2024) against the other assistant's expanding cutoff (the 0.80 quantile of every earlier night's |score|,
     from Feb 2011 on our S&P input). The leg alone at 1 MNQ, stop 1.0 ADR, no day budget, per window: trades, dollars,
     dollars a trade and a session, t on trades; and the expanding cutoff on a few dates."""
@@ -327,7 +327,7 @@ def cutoff(fd, out):
     for d in days:
         if np.isnan(S.S[d]["adr"]):
             continue
-        for name, t in (("fixed 0.8985", H.THR_B), ("expanding", thr[d])):
+        for name, t in (("fixed", H.THR_B), ("expanding", thr[d])):
             sd = S.on_side(d, t)
             rows.setdefault(name, {})[d] = (sd, funded_on(S, d, sd, 0.0, 1.0, n=1, comm=COMM_RT)[0] if sd else 0.0)
     res = {}
@@ -339,7 +339,7 @@ def cutoff(fd, out):
             res[f"{name} | {w}"] = dict(sessions=len(ds), trades=int(len(tr)), usd=round(float(tr.sum()), 2),
                                         usd_per_trade=round(float(tr.mean()), 2), usd_per_session=round(float(tr.sum() / len(ds)), 2),
                                         t=round(float(tr.mean() / tr.std(ddof=1) * np.sqrt(len(tr))), 2),
-                                        same_side_as_fixed=int(sum(1 for d in ds if R[d][0] == rows["fixed 0.8985"][d][0] != 0)))
+                                        same_side_as_fixed=int(sum(1 for d in ds if R[d][0] == rows["fixed"][d][0] != 0)))
     marks = {}
     for iso in ("2021-01-04", "2024-01-02", "2025-01-02", "2026-01-02", "2026-10-26"):
         d = int(np.datetime64(iso, "D").astype(int))
@@ -497,7 +497,7 @@ def dll(fd, out):
 def nights(fd, out):
     """The blind overnight trade, 2024 - Nov 20 2026, for the other assistant to find the nights its S&P feed drops:
     every night's score (overnight_scores_2024_26.csv) and every trade (overnight_trades_2024_26.csv) at round 9's fixed
-    cutoff 0.8985: 1 MNQ, stop 1.0 ADR, no day budget, out at 09:30, $1.00 a round turn, actual prices."""
+    cutoff (H.THR_B): 1 MNQ, stop 1.0 ADR, no day budget, out at 09:30, $1.00 a round turn, actual prices."""
     D = H.init(fd)
     S = D.S
     O, H_, L, C = D.O, D.H, D.L, D.C
@@ -527,7 +527,8 @@ def nights(fd, out):
             w.writeheader()
             w.writerows(rows)
     tot = round(float(sum(raw)), 2)
-    assert len(tr) == 133 and abs(tot - 10201.82) < 0.01, (len(tr), tot)      # results_r9/cutoff.json, fixed cutoff
+    ref = json.load(open(os.path.join(out, "cutoff.json")))["fixed | 2024 - Nov 20 2026"]      # r9_compare.py cutoff, same input
+    assert len(tr) == ref["trades"] and abs(tot - ref["usd"]) < 0.01, (len(tr), tot, ref)
     print(len(sc), "nights,", sum(1 for r in sc if r["score"] == ""), "without a score;", len(tr), "trades,", tot, flush=True)
     # 1 MNQ a leg in the other assistant's window (Mar 2021 - Dec 2023), actual prices, no budget and $600 (its rule)
     LG = {"asbuilt": H.LEGS["asbuilt"], "B60": H.LEGS["B60"]}

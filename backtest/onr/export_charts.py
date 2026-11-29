@@ -47,13 +47,15 @@ F_KW = dict(adr_ref=350, improved=True, ib_with_drive=True, cycle_rule=True, com
 LEG = {"on": "Overnight", "pyr": "Pyramid", "ib": "IB breakout"}
 WHY = {"stop": "stop", "target": "target", "time": "time exit", "stop-fillbar": "stop (fill bar)", "none": "time exit"}
 # the real-MNQ totals mnq_real50k.py prints for the same data, by plan (eval consistency, payouts per account), checked
-# before anything is written; read from mnq_real50k.py's output with ONR_EVAL_CONS / ONR_MAX_PAY set (Nov 25 2026: the
-# user's MNQ file, Sep 9 - Nov 20 2026, 53 sessions, at the user's $1.00 commission). No account reached a 4th payout
-# in them, so the payout plan changes nothing here.
-REAL_BY_PLAN = {(0.4, 5): dict(trades=78, net=16937, slot_payouts=[1047, 1239], slot_evals=3, pool=(10, 11427, 16)),
-                (0.4, 4): dict(trades=78, net=16937, slot_payouts=[1047, 1239], slot_evals=3, pool=(10, 11427, 16)),
-                (0.5, 5): dict(trades=78, net=16937, slot_payouts=[566], slot_evals=5, pool=(10, 5463, 25)),
-                (0.5, 4): dict(trades=78, net=16937, slot_payouts=[566], slot_evals=5, pool=(10, 5463, 25))}
+# before anything is written; read from mnq_real50k.py's output with ONR_EVAL_CONS / ONR_MAX_PAY set, all four runs
+# (Nov 28 2026: the user's MNQ file, Sep 9 - Nov 20 2026, 53 sessions, at the user's $1.00 commission, with the S&P
+# input from real S&P 500 futures, prep_es.py). No account reached a 4th payout in them, so the payout plan changes
+# nothing here. Until Nov 28 (the S&P 500 CFD): 78 trades, +$16,937; (0.4) [1047, 1239], 3, (10, 11427, 16); (0.5)
+# [566], 5, (10, 5463, 25).
+REAL_BY_PLAN = {(0.4, 5): dict(trades=77, net=15719, slot_payouts=[822, 763], slot_evals=1, pool=(10, 7924, 10)),
+                (0.4, 4): dict(trades=77, net=15719, slot_payouts=[822, 763], slot_evals=1, pool=(10, 7924, 10)),
+                (0.5, 5): dict(trades=77, net=15719, slot_payouts=[557], slot_evals=4, pool=(10, 12787, 21)),
+                (0.5, 4): dict(trades=77, net=15719, slot_payouts=[557], slot_evals=4, pool=(10, 12787, 21))}
 REAL = REAL_BY_PLAN[(CONS, MAXPAY)]
 ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 

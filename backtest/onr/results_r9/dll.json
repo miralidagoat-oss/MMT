@@ -1,6 +1,6 @@
 {
  "asbuilt | risk": {
-  "sessions_with_a_leg": 1694,
+  "sessions_with_a_leg": 1691,
   "lowest_value": -652.16,
   "lowest_session": [
    "2020-03-16",
@@ -38,7 +38,7 @@
   ]
  },
  "asbuilt | net": {
-  "sessions_with_a_leg": 1694,
+  "sessions_with_a_leg": 1691,
   "lowest_value": -594.58,
   "lowest_session": [
    "2025-01-13",
@@ -56,24 +56,24 @@
   "reaching": []
  },
  "blind60 | risk": {
-  "sessions_with_a_leg": 1701,
-  "lowest_value": -714.39,
+  "sessions_with_a_leg": 1699,
+  "lowest_value": -637.75,
   "lowest_session": [
-   "2026-03-24",
-   -714.39,
-   -359.39,
+   "2026-06-12",
+   -637.75,
+   -114.75,
    1,
-   2
+   1
   ],
   "sessions_at_or_below_550": 38,
   "sessions_reaching_600": 29,
   "by_kind": {
-   "at a stop (the day ends there, commission over $600)": 27,
-   "in the best order the session stays above -$600": 2
+   "at a stop (the day ends there, commission over $600)": 28,
+   "in the best order the session stays above -$600": 1
   },
-  "flattening_gain_usd": 38.0,
+  "flattening_gain_usd": 40.0,
   "flattening_cost_usd": 0,
-  "cost_if_the_worst_order_is_right_usd": -725.86,
+  "cost_if_the_worst_order_is_right_usd": -485.25,
   "reaching": [
    {
     "date": "2020-02-26",
@@ -196,6 +196,14 @@
     "kind": "at a stop (the day ends there, commission over $600)"
    },
    {
+    "date": "2023-09-21",
+    "contracts": 2,
+    "lowest_worst_order": -602.0,
+    "lowest_best_order": -602.0,
+    "day_pnl": -602.0,
+    "kind": "at a stop (the day ends there, commission over $600)"
+   },
+   {
     "date": "2023-09-26",
     "contracts": 2,
     "lowest_worst_order": -602.0,
@@ -234,14 +242,6 @@
     "lowest_best_order": -601.0,
     "day_pnl": -601.0,
     "kind": "at a stop (the day ends there, commission over $600)"
-   },
-   {
-    "date": "2026-03-24",
-    "contracts": 1,
-    "lowest_worst_order": -714.39,
-    "lowest_best_order": -414.35,
-    "day_pnl": -359.39,
-    "kind": "in the best order the session stays above -$600"
    },
    {
     "date": "2026-04-17",
@@ -310,24 +310,24 @@
   ]
  },
  "blind60 | net": {
-  "sessions_with_a_leg": 1701,
-  "lowest_value": -714.39,
+  "sessions_with_a_leg": 1699,
+  "lowest_value": -637.75,
   "lowest_session": [
-   "2026-03-24",
-   -714.39,
-   -359.39,
+   "2026-06-12",
+   -637.75,
+   -114.75,
    1,
-   2
+   1
   ],
-  "sessions_at_or_below_550": 43,
+  "sessions_at_or_below_550": 44,
   "sessions_reaching_600": 29,
   "by_kind": {
-   "at a stop (the day ends there, commission over $600)": 27,
-   "in the best order the session stays above -$600": 2
+   "at a stop (the day ends there, commission over $600)": 28,
+   "in the best order the session stays above -$600": 1
   },
-  "flattening_gain_usd": 38.0,
+  "flattening_gain_usd": 40.0,
   "flattening_cost_usd": 0,
-  "cost_if_the_worst_order_is_right_usd": -725.86,
+  "cost_if_the_worst_order_is_right_usd": -485.25,
   "reaching": [
    {
     "date": "2020-02-26",
@@ -450,6 +450,14 @@
     "kind": "at a stop (the day ends there, commission over $600)"
    },
    {
+    "date": "2023-09-21",
+    "contracts": 2,
+    "lowest_worst_order": -602.0,
+    "lowest_best_order": -602.0,
+    "day_pnl": -602.0,
+    "kind": "at a stop (the day ends there, commission over $600)"
+   },
+   {
     "date": "2023-09-26",
     "contracts": 2,
     "lowest_worst_order": -602.0,
@@ -488,14 +496,6 @@
     "lowest_best_order": -601.0,
     "day_pnl": -601.0,
     "kind": "at a stop (the day ends there, commission over $600)"
-   },
-   {
-    "date": "2026-03-24",
-    "contracts": 1,
-    "lowest_worst_order": -714.39,
-    "lowest_best_order": -414.35,
-    "day_pnl": -359.39,
-    "kind": "in the best order the session stays above -$600"
    },
    {
     "date": "2026-04-17",

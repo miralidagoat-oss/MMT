@@ -6,7 +6,9 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
-- **Your MNQ file only (Nov 23-25 2026):** every published figure now comes from your MNQ futures file (Dec 2019 - Nov 20 2026) and nothing else for prices. Over the last 5 years your Topstep plan (50K, 5 XFAs + 5 Combines, Standard payouts, No Activation Fee path) made $73,075 a year after every cost, worst full year $47,523, and your Lucid plan (5 funded + 5 evals with the add-on, each closed after its 4th payout) $58,262. On Nov 24 the S&P input's 119 missing or mistimed sessions (most of Feb-Jul 2023) were taken from Dukascopy and every result was rerun; on Nov 25 every result was rerun again at your $1.00 commission per MNQ round turn ($0.50 in + $0.50 out; it was $1.34). See *Your MNQ file only* below; the bullets after this one are the research's findings on its earlier series.
+- **Your MNQ file and real S&P 500 futures (Nov 23-28 2026):** every published figure comes from your futures files and nothing else for prices: your MNQ file (Dec 2019 - Nov 20 2026) for every trade and, since Nov 28, your S&P 500 futures file for the overnight signal's S&P input (it was an S&P 500 CFD). Over the last 5 years your Topstep plan (50K, 5 XFAs + 5 Combines, Standard payouts, No Activation Fee path) made $71,651 a year after every cost, worst full year $39,333, and your Lucid plan (5 funded + 5 evals with the add-on, each closed after its 4th payout) $58,958. On the CFD input they were $73,075 ($47,523) and $58,262: the score is 99.86% correlated across the two inputs, but the pools follow one path and a few overnight trades that cross the cutoff move them. See *Your MNQ file and real S&P 500 futures* below. The next two bullets give what the futures changed; the round 7 to 9 bullets after them are as first published, on the S&P 500 CFD input, and the rest are the research's findings on its earlier series.
+- **The research rechecked on the S&P 500 futures (Nov 28 2026):** the decisions of rounds 7 to 9 hold. The 5-minute ORB leg passes rule 5Y at Topstep 50K and 150K on both S&P inputs (where the indicator's Auto runs it); skipping the funded overnight trade still fails rule 5Y in every pool, on the as-built book and on round 9's blind rebuild; round 8's actual-loss charge is still not adopted. Your plan moved: its Topstep 150K step is now $26,000 (indicator v2.7.3), and a slow start from $1,000 without the ORB leg ran out of money in 12 of 153 starts (2 on the CFD). Skipping the overnight trade in that slow start ran out in 0 (keeping it, 12), but made less for a typical start and ran out more often in the $500 Lucid 25K starts (66.8% against 53.2%). See *Real S&P 500 futures: the research rechecked* below.
+- **NQ futures before your MNQ file (Jan 2017 - Jun 2019, Nov 28 2026):** on your NQ export the overnight trade lost money (-$602 at 1 MNQ over 204 trades; on the CFD for the same sessions -$565), while the 09:35 pyramid, the IB breakout and the ORB leg made money, and every 5 + 5 pool made money in every full year. Nothing was tuned on these years and no decision changes. See *NQ futures before your MNQ file* below.
 - **Research round 7 (Nov 27 2026):** 1,556 configurations of 13 published strategy families on your MNQ file, picked on
   2019-2022 and judged once on 2023-2026. Four passed (a 5-minute ORB, the noise area, Crabel's stretch breakout,
   Mondays); three are the book's own intraday-momentum edge. In the prop pools, only adding the 5-minute ORB as a fourth
@@ -70,11 +72,11 @@ futures, including several Lucid accounts side by side.
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
 
-## Your MNQ file only (Nov 23-25 2026): every result
+## Your MNQ file and real S&P 500 futures (Nov 23-28 2026): every result
 
-**Every figure in this section, on the website and in both indicators' texts comes from your MNQ futures file and nothing else for prices**: `MICRONASDAQ100_futures_5m_2019-12-01_2026-11-23.parquet`, 5-minute bars from 2019-12-01 18:00 ET to 2026-11-20 16:55 ET (492,923 bars, 1,803 sessions), used as recorded. The Nasdaq-100 CFD (HistData `NSXUSD`, 2011-2026), your earlier NQ export and Yahoo's MNQ bars are no longer used anywhere; the sections after this one are the history of the research on them, and their figures are not your file's. The only other input is the S&P 500 series the overnight signal reads (as the indicator reads OANDA's `SPX500USD`); no trade is on the S&P.
+**Every figure in this section, on the website and in both indicators' texts comes from your two futures files and nothing else for prices**: your MNQ file `MICRONASDAQ100_futures_5m_2019-12-01_2026-11-23.parquet` for every trade (5-minute bars from 2019-12-01 18:00 ET to 2026-11-20 16:55 ET, 492,923 bars, 1,803 sessions, used as recorded), and since Nov 28 2026 your S&P 500 futures file `SP500_futures_5m_2019-11-29_2026-11-28.parquet` for the S&P 500 input of the overnight signal (from 2019-11-27 18:00 ET; the first scores' 60-session lookback before it is the S&P 500 CFD the research used until Nov 28). No trade is on the S&P. The Nasdaq-100 CFD, your earlier NQ export and Yahoo's MNQ bars are not used here; the sections after this one are the history of the research, and their figures are not these files'.
 
-Windows: the **last 5 years** are Nov 15 2021 - Nov 20 2026 (research rule 5Y); **since Dec 20 2019** starts at the file's first tradable session (the 14-day range needs 14 full sessions); full years are 2020-2025 (2019 is Dec 20-31 and 2026 ends Nov 20). Every figure is after your commission of $1.00 per MNQ round turn ($0.50 to enter and $0.50 to exit; see *The commission* below), the firm's 10% share of each payout and every eval or Combine fee, including the failed ones; money figures are the mean of 12 start dates (Nov 15 2021 and every 5 sessions after it) unless a row says otherwise.
+Windows: the **last 5 years** are Nov 15 2021 - Nov 20 2026 (research rule 5Y); **since Dec 20 2019** starts at the file's first tradable session (the 14-day range needs 14 full sessions); full years are 2020-2025 (2019 is Dec 20-31 and 2026 ends Nov 20). Every figure is after your commission of $1.00 per MNQ round turn ($0.50 to enter and $0.50 to exit), the firm's 10% share of each payout and every eval or Combine fee, including the failed ones; money figures are the mean of 12 start dates (Nov 15 2021 and every 5 sessions after it) unless a row says otherwise.
 
 ### The file and its checks (`prep_mnq.py`)
 
@@ -82,7 +84,45 @@ Windows: the **last 5 years** are Nov 15 2021 - Nov 20 2026 (research rule 5Y); 
 - 8 restarts inside a session after 45 minutes or more without a bar (2020-03-16 (4), 2020-03-18 (2), 2020-06-30, 2025-11-28); 63 day sessions with fewer than 78 five-minute bars: 59 holidays and early closes, and 4 days missing a bar or two (2020-03-09, 2020-03-12, 2020-03-16, 2020-03-18).
 - It is the front contract as it traded: the price jumps at each quarterly roll, always at a session's 18:00 ET open, when the plan holds nothing; trades and ranges are measured inside a session, so no roll changes a trade.
 
-### The S&P 500 input of the overnight signal (`prep_spx_ext.py`, `spx_clock.py`, `fill_spx.py`)
+### The S&P 500 input of the overnight signal: your S&P 500 futures (`prep_es.py`, Nov 28 2026)
+
+`SP500_futures_5m_2019-11-29_2026-11-28.parquet`: the S&P 500 front contract (ES), 5-minute bars from 2019-11-27 18:00 to 2026-11-27 13:10 ET (494,885 bars, 1,810 sessions). Checked as your MNQ file is (`prep_mnq.py`: New York time from UTC with the tz database, times sorted on the 5-minute grid, every price on the 0.25 tick, every bar's high and low around its open and close, no bar in the 17:00-18:00 ET halt); two sessions open later than 18:00 (2020-06-30 20:00:00, 2025-11-28 08:30:00). Then:
+
+1. **Clock**: in every one of the 364 weeks with MNQ, the week's 5-minute moves match MNQ's best at the recorded time (median r 0.915, lowest 0.555 in the week of 2023-12-11; an hour either way, at most 0.13). No week was moved.
+2. **Rolls**: the file is the front contract as it traded, so its price jumps at each quarterly roll. The 28 rolls are the lasting changes of the futures' premium over the CFD at a session's 18:00 ET open within 10 days of the expiry, one in each expiry month (from -11.48 to +73.78 points: -11 to -7 from Mar 2020 to Mar 2022, while rates were below the index's dividend yield, then +19 to +74 from Sep 2022 on, with rates above it). Every bar before a roll is shifted by it (back-adjusted), as a continuous contract with back-adjustment is, so the 60-session features see no jump. Outside the roll weeks the largest lasting change across an 18:00 open is -3.09 points (2025-01-16); after the adjustment the premium changes across 18:00 by a median 0.34 points (99% under 2.24, at most 3.09).
+3. **The first scores' lookback**: before 2019-11-27 18:00 ET the input is the CFD the research used, shifted by +824.86 points to the futures' level at the join. Each score feature is a difference of prices over a range, so the shift changes no score.
+
+**The score on futures against the CFD's** (1,683 sessions from 2020-02-26, the first with a lookback wholly on futures): correlation 0.9986; the futures' score is higher by 0.023 on average (the difference's standard deviation 0.039), as the futures' carry would make it. The overnight trade as built (|score| >= 0.7187): 564 trades on the CFD, 555 on futures, 540 the same, 24 only on the CFD, 15 only on futures, never opposite (round 9's blind cutoff, 0.8985 on the CFD: 357 / 353, 333 the same). One funded 50K account's overnight trade by year (last 5 years, the account's size):
+
+| Year | Overnight leg, CFD input | Futures input | The account's year, CFD input | Futures input |
+|---|---|---|---|---|
+| 2021 | -$554 | -$554 | +$1,239 | +$1,239 |
+| 2022 | -$936 | -$1,051 | +$24,751 | +$24,978 |
+| 2023 | -$2,238 | -$3,519 | +$8,873 | +$6,600 |
+| 2024 | +$2,502 | +$2,983 | +$27,396 | +$27,122 |
+| 2025 | +$511 | +$129 | +$19,070 | +$18,174 |
+| 2026 | +$7,661 | +$6,492 | +$27,605 | +$26,442 |
+
+Since Dec 20 2019 the overnight leg made +$2,605 a year on the CFD input (t 1.18, 87.0 trades a year) and +$2,537 on futures (t 1.16, 85.4 trades a year).
+
+**What the S&P 500 futures changed** (last 5 years, net a year; every row is the same run on the two inputs):
+
+| | CFD input (until Nov 28) | Futures input |
+|---|---|---|
+| Topstep 50K 5+5 (Standard, No Activation Fee path): net / worst full year | $73,075 / $47,523 | $71,651 / $39,333 |
+| Topstep 100K 5+5 (Standard, No Activation Fee path): net / worst full year | $122,070 / $94,944 | $101,620 / $48,521 |
+| Topstep 150K 5+5 (Standard, No Activation Fee path): net / worst full year | $136,013 / $41,061 | $155,324 / $21,399 |
+| Topstep 25K Labs Static (at most 5 Combines a month): net / worst full year | $32,201 / $10,091 | $31,538 / $7,104 |
+| Lucid 50K 5+5, add-on, closed after the 4th payout (your plan): net / worst full year | $58,262 / $40,987 | $58,958 / $37,109 |
+| Lucid 50K 5+5, 40% rule, closed after the 4th payout: net / worst full year | $55,669 / $29,081 | $46,408 / $10,854 |
+| One funded 50K account trading every session: trades / net a year | 1,784 / $21,730 | 1,779 / $20,857 |
+| Eval pass rate, Lucid 50K, 40% rule / add-on (an eval started every session) | 43.4% / 43.2% | 42.7% / 42.9% |
+| Your plan, a typical start's 3 years (worst start) | $259,137 ($167,620) | $276,199 ($151,728) |
+| Your plan's steps: Lucid 50K / Topstep 150K by range / the car | $11,000 / $25,000 / $51,000 | $11,000 / $26,000 / $52,000 |
+
+Why a score that is 99.9% the same moves some pools this much: an account pool follows one path. In the Lucid 40% pool all 12 start dates have reached the same accounts by 2023 (`results_live_fee8820_addon10/runs.json`), so a trade that crosses the cutoff on one input and not the other changes which evals pass, which funded accounts blow, and everything after. Its 2023 made +$40,740 on the CFD input and +$10,854 on futures: on futures it bought 144 evals that year against 108, 107 failed against 71, and its funded accounts took 20 payouts against 41. The overnight trade itself, one funded account at 1 MNQ, made -$1,010 in 2023 on futures (96 trades) against -$434 on the CFD (95) (`results_r7/proposals.json`). Read every pool figure here as one of several equally likely paths, with the noise bands of the research rounds as a floor on how far a small change can move it. Your plan's Topstep 150K step moved to $26,000 because Topstep 150K's worst fall since Dec 20 2019 is now -$25,384 (it was -$24,468): each step is that setup's worst fall rounded up to the next $1,000.
+
+### Until Nov 28: the S&P 500 CFD input and its repairs (`prep_spx_ext.py`, `spx_clock.py`, `fill_spx.py`)
 
 HistData's `SPXUSD` 1-minute bars (an S&P 500 CFD, the research's own source), then Dukascopy's `USA500IDXUSD` after HistData's last session (Nov 13 2026). Where HistData is complete and on time, its bars are Dukascopy's to the cent. Two repairs:
 
@@ -106,7 +146,7 @@ HistData's `SPXUSD` 1-minute bars (an S&P 500 CFD, the research's own source), t
 
 ### The commission: $1.00 per MNQ round turn (Nov 25 2026)
 
-Every result in this section was rerun on Nov 25 2026 at your commission: $0.50 to enter and $0.50 to exit one MNQ contract, $1.00 a round turn (it was $1.34, a typical prop-firm all-in rate). The lower commission is in every trade's result, and it also widens each eval bracket's stop a little (the stop leaves room for the commission: at 50K, 2 MNQ, about 0.17 point), so a few evals pass or fail on another day and a 10-account plan's 5-year path shifts a little either way. Those shifts are inside the backtest's noise bands; the trades of one funded account are the same.
+Every result in this section was rerun on Nov 25 2026 (on the CFD input) at your commission: $0.50 to enter and $0.50 to exit one MNQ contract, $1.00 a round turn (it was $1.34, a typical prop-firm all-in rate). The lower commission is in every trade's result, and it also widens each eval bracket's stop a little (the stop leaves room for the commission: at 50K, 2 MNQ, about 0.17 point), so a few evals pass or fail on another day and a 10-account plan's 5-year path shifts a little either way. Those shifts are inside the backtest's noise bands; the trades of one funded account are the same.
 
 | | At $1.34 | At $1.00 |
 |---|---|---|
@@ -122,52 +162,54 @@ Every result in this section was rerun on Nov 25 2026 at your commission: $0.50 
 
 | Size, payout path (No Activation Fee path) | Net a year | Worst full year | Worst 12 months | Deepest drop | Combines passed | Since Dec 20 2019: net a year / worst full year |
 |---|---|---|---|---|---|---|
-| 50K, Standard | $73,075 | $47,523 | $27,801 | -$8,835 | 43.4% | $74,773 / $49,172 |
-| 50K, Consistency | $42,619 | $27,000 | $0 | -$3,246 | 26.4% | $43,713 / $25,133 |
-| 100K, Standard | $122,070 | $94,944 | $28,274 | -$11,920 | 35.0% | $121,433 / $79,682 |
-| 100K, Consistency | $58,665 | $36,000 | $0 | -$5,488 | 22.9% | $58,940 / $37,121 |
-| 150K, Standard | $136,013 | $41,061 | $31,168 | -$19,694 | 35.0% | $131,253 / $41,061 |
-| 150K, Consistency | $84,344 | $54,000 | $0 | -$8,473 | 23.5% | $78,836 / $48,521 |
-| 50K, Standard, Standard fee path ($49 a month + $149 activation) | $71,711 | $44,761 | $27,352 | -$7,537 | 43.4% | $73,969 / $49,921 |
-| 25K Labs Static, Standard (at most 5 Combines a month) | $32,201 | $10,091 | $8,237 | -$2,412 | 46.3% | $30,511 / $10,091 |
-| 25K Labs Static, Consistency (at most 5 a month) | $32,243 | $6,931 | $6,694 | -$2,700 | 46.9% | $33,325 / $6,900 |
+| 50K, Standard | $71,651 | $39,333 | $34,934 | -$6,745 | 46.1% | $76,780 / $52,115 |
+| 50K, Consistency | $37,618 | $27,000 | $0 | -$3,246 | 26.4% | $39,784 / $25,289 |
+| 100K, Standard | $101,620 | $48,521 | $29,065 | -$14,453 | 36.0% | $106,679 / $48,521 |
+| 100K, Consistency | $47,657 | $36,000 | $0 | -$5,488 | 22.9% | $53,079 / $33,330 |
+| 150K, Standard | $155,324 | $21,399 | $20,639 | -$18,320 | 36.4% | $146,009 / $21,399 |
+| 150K, Consistency | $78,840 | $54,000 | $0 | -$8,473 | 23.5% | $74,957 / $48,979 |
+| 50K, Standard, Standard fee path ($49 a month + $149 activation) | $70,034 | $36,926 | $33,095 | -$6,459 | 46.1% | $75,649 / $51,415 |
+| 25K Labs Static, Standard (at most 5 Combines a month) | $31,538 | $7,104 | $5,029 | -$2,412 | 44.0% | $31,376 / $7,104 |
+| 25K Labs Static, Consistency (at most 5 a month) | $29,856 | $13,766 | $12,130 | -$2,256 | 40.0% | $32,328 / $12,362 |
 
-Fewer XFAs at 50K (Standard, No Activation Fee path, N XFAs + N Combines, last 5 years): 1: $15,985 a year (worst full year $11,048); 2: $30,512 a year (worst full year $23,264); 3: $44,801 a year (worst full year $30,248); 4: $56,363 a year (worst full year $37,430); 5: $73,075 a year (worst full year $47,523).
+Fewer XFAs at 50K (Standard, No Activation Fee path, N XFAs + N Combines, last 5 years): 1: $14,924 a year (worst full year $8,987); 2: $31,162 a year (worst full year $21,864); 3: $41,903 a year (worst full year $25,323); 4: $55,875 a year (worst full year $31,638); 5: $71,651 a year (worst full year $39,333).
 
 ### Lucid Flex 50K (`live50k.py`, `scale_sizes.py`, `futures_site.py`): 5 funded + 5 evals
 
 | Plan, last 5 years | Net a year | Worst full year | Worst 12 months | Deepest drop | The pool's evals passed |
 |---|---|---|---|---|---|
-| Add-on ($98.20 an eval), each account closed after its 4th payout (your plan) | $58,262 | $40,987 | $26,013 | -$8,838 | 45.8% |
-| 40% rule ($88.20), closed after the 4th payout | $55,669 | $29,081 | $22,752 | -$8,644 | 45.3% |
-| Add-on, Lucid's rules: moved live at the first 5th payout | $65,175 | $37,731 | $27,407 | -$8,249 | 48.0% |
-| 40% rule, moved live at the first 5th payout | $52,260 | $29,081 | $23,276 | -$8,114 | 44.4% |
+| Add-on ($98.20 an eval), each account closed after its 4th payout (your plan) | $58,958 | $37,109 | $23,265 | -$8,838 | 46.7% |
+| 40% rule ($88.20), closed after the 4th payout | $46,408 | $10,854 | $1,993 | -$8,811 | 42.4% |
+| Add-on, Lucid's rules: moved live at the first 5th payout | $60,898 | $38,007 | $23,079 | -$7,267 | 48.3% |
+| 40% rule, moved live at the first 5th payout | $41,702 | $10,854 | $1,993 | -$8,811 | 42.9% |
 
-With the 40% rule, closing after the 4th payout made $55,669 a year against $52,260 going live. With the add-on, going live made more, $65,175 against $58,262, with a weaker worst full year ($37,731 against $40,987); that gain rests on this backtest's simple model of a live account (Lucid moves you live after a 5th payout and closes every sim account), so the indicator still closes each account after its 4th payout by default.
+With the 40% rule, closing after the 4th payout made $46,408 a year against $41,702 going live. With the add-on, going live made more, $60,898 against $58,958, with a stronger worst full year ($38,007 against $37,109); that rests on this backtest's simple model of a live account (Lucid moves you live after a 5th payout and closes every sim account), so the indicator still closes each account after its 4th payout by default. The add-on made +$12,550 a year more than the 40% rule; its worst full year was $37,109 against $10,854 (the 40% rule's 2023: +$10,854).
 
-Other sizes (each account closed after its 4th payout; add-on / 40% rule, last 5 years): 25K $31,133 / $29,868 a year; 100K $71,608 / $67,995 a year; 150K $97,079 / $90,136 a year. 1 to 5 funded accounts with as many evals behind them (your Lucid plan's rules: the add-on, each closed after its 4th payout): 1: $11,634; 2: $24,493; 3: $35,415; 4: $46,390; 5: $58,262.
+Other sizes (each account closed after its 4th payout; add-on / 40% rule, last 5 years): 25K $29,071 / $29,606 a year; 100K $72,377 / $60,454 a year; 150K $101,966 / $92,763 a year. 1 to 5 funded accounts with as many evals behind them (your Lucid plan's rules: the add-on, each closed after its 4th payout): 1: $12,835; 2: $25,485; 3: $36,108; 4: $45,792; 5: $58,958.
 
-The 50% add-on at $10 an eval: +$2,593 a year against the 40% rule over the last 5 years (+$3,584 if it were free; noise band $3,040), worst full year $40,987 against $29,081; it pays for itself up to $36.17 an eval. Rule 5Y fails at $10 (and at every price tested, $0 to $50): from Dec 20 2019 to Nov 14 2021 the difference was -$6,757 a year, outside that window's noise band of $1,592 (it passed before the S&P input was filled). Over the last 5 years its worst full year is clearly better, but its money gain is inside that window's noise band; whether to keep buying it is your call.
+The 50% add-on at $10 an eval: +$12,550 a year against the 40% rule over the last 5 years (+$13,534 if it were free; noise band $9,332), worst full year $37,109 against $10,854; it pays for itself up to $137.46 an eval. Rule 5Y fails at $10: from Dec 20 2019 to Nov 14 2021 the difference was -$4,810 a year (that window's noise band $1,525).
 
-**Eval options** (`options50k.py --mnq`; an eval started on every session, Lucid 50K). The wide bracket stays the best; the 08:30 news skip makes no real difference on your file (43.4% with it against 43.2% without over the last 5 years, 41.6% against 42.0% since Dec 20 2019; it is kept as a risk rule):
+**Eval options** (`options50k.py --mnq`; an eval started on every session, Lucid 50K). The wide bracket stays the best; the 08:30 news skip makes no real difference on your file (42.7% with it against 43.3% without over the last 5 years, 41.6% against 42.4% since Dec 20 2019; it is kept as a risk rule):
 
 | Option | Last 5 years: passed / median sessions | Since Dec 20 2019 |
 |---|---|---|
-| default (40% rule, wide bracket, news skip) | 43.4% of 1296 / 9 | 41.6% of 1787 / 9 |
-| 50% consistency add-on | 43.2% of 1295 / 8 | 41.3% of 1786 / 8 |
-| medium bracket x0.75 | 41.4% of 1296 / 7 | 37.5% of 1787 / 7 |
-| tight bracket x0.5 | 38.2% of 1296 / 6 | 38.4% of 1787 / 7 |
-| no news skip | 43.2% of 1293 / 9 | 42.0% of 1784 / 9 |
+| default (40% rule, wide bracket, news skip) | 42.7% of 1296 / 9 | 41.6% of 1787 / 10 |
+| 50% consistency add-on | 42.9% of 1295 / 8 | 41.8% of 1786 / 8 |
+| medium bracket x0.75 | 37.5% of 1296 / 7 | 35.2% of 1787 / 7 |
+| tight bracket x0.5 | 37.6% of 1296 / 6 | 37.9% of 1787 / 7 |
+| no news skip | 43.3% of 1293 / 9 | 42.4% of 1784 / 9 |
 
 ### Your plan (`plan_search.py`): 48 monthly start dates from Dec 2019 to Nov 2023, 3 years each
 
-Topstep 50K 5 XFAs + 5 Combines from day one (have about $11,000 ready: the most of your own money any start needed was $10,165); Lucid 50K with the add-on at $11,000 of spare cash; each new Topstep Combine 150K by the range rule at $25,000; the $15,000 car at $51,000: each step once the spare cash covers that setup's own worst fall since Dec 20 2019 (5 funded + 5 evaluations, the worst of 12 start dates, rounded up; Topstep 50K $11,000). A typical start had $259,137 of spare cash after 3 years, after every fee and the 30% tax set-aside (1 start in 10 below $182,447, worst $167,620). These are the plan's figures without the v2.7 ORB leg; with indicator v2.7.2's default (the leg in Topstep 50K / 150K XFAs from the $25,000 step) the same plan made $313,381 for a typical start (1 in 10 below $247,360, worst $223,013): see "Your plan with the ORB leg" below. Of the plans needing about the same own money, 4 made a little more for a typical start, up to $261,158 (they stepped up sooner on less cash, or took Lucid to 150K by the range rule too): a gap under 4%, within what 48 overlapping starts can tell apart, so the plan keeps its rule of a full reserve before each step. Steps reached (months after the start, median / 9 in 10 by / latest): Add Lucid 50K (spare cash $11,000) 5.1 / 10.3 / 13.6; Topstep 150K by the range rule ($25,000) 9.3 / 13.5 / 15.6; The $15,000 car ($51,000) 12.9 / 17.5 / 20.3.
+Topstep 50K 5 XFAs + 5 Combines from day one (have about $11,000 ready: the most of your own money any start needed was $10,165); Lucid 50K with the add-on at $11,000 of spare cash; each new Topstep Combine 150K by the range rule at $26,000; the $15,000 car at $52,000: each step once the spare cash covers that setup's own worst fall since Dec 20 2019 (5 funded + 5 evaluations, the worst of 12 start dates, rounded up; Topstep 50K $9,000). A typical start had $276,199 of spare cash after 3 years, after every fee and the 30% tax set-aside (1 start in 10 below $192,877, worst $151,728). Of the plans needing about the same own money, 5 made a little more for a typical start, up to $287,975 (a gap of 4.3%); the plan keeps its rule of a full reserve before each step. Steps reached (months after the start, median / 9 in 10 by / latest): Add Lucid 50K (spare cash $11,000) 5.5 / 10.7 / 15.2; Topstep 150K by the range rule ($26,000) 10.1 / 14.0 / 17.3; The $15,000 car ($52,000) 14.4 / 19.2 / 21.7.
 
 ### The last 60 days on real MNQ (`export_charts.py`, `topstep_charts.py`, `mnq_real50k.py`)
 
-Sep 9 - Nov 20 2026 (53 sessions), cut from the same file (`prep_mnq.py --cut`; each session's 14-day range from the file's own earlier sessions, `engine.adr_seed`). One funded 50K account: 78 trades, 46.2% winners, +$16,937 after $168 commission (overnight 19 trades +$3,691, pyramid 25 +$10,990, IB breakout 34 +$2,256). Evals or Combines started every session: 33 of 50 passed. 5 funded + 5 evals made +$2,461 at Lucid (add-on) and +$2,541 at Topstep in those 10 weeks, most of the time spent passing evals.
+Sep 9 - Nov 20 2026 (53 sessions), cut from the same file (`prep_mnq.py --cut`; each session's 14-day range from the file's own earlier sessions, `engine.adr_seed`). One funded 50K account: 77 trades, 45.5% winners, +$15,719 after $166 commission (overnight 19 trades +$2,187, pyramid 25 +$10,990, IB breakout 33 +$2,542). Evals or Combines started every session: 33 of 50 passed. 5 funded + 5 evals made +$9,446 at Lucid (add-on) and +$9,703 at Topstep in those 10 weeks, most of the time spent passing evals.
 
-### The indicator (`indicators/onr_book.pine` and `onr_book_addon50.pine`, v2.7.2)
+### The indicator (`indicators/onr_book.pine` and `onr_book_addon50.pine`, v2.7.3)
+
+v2.7.3 (Nov 29 2026) changes no trading rule. It reads the S&P 500 input of the overnight signal from `CME_MINI:ES1!`, back-adjusted at each roll (`ticker.modify(sigSym, backadjustment = backadjustment.on)`), as the backtest now reads your S&P 500 futures file; `OANDA:SPX500USD`, the CFD it read until v2.7.2, still works if you set it (it has no rolls, so the setting does nothing to it). The PLAN box moves to $26,000, the plan's 150K step on the new input, and every quoted figure and the live alarm bands come from the futures rerun: `results_nqfut_5y_addon_fee8820/alarm_bands.csv`, with the ORB leg on `results_r7/v27_alarm_bands.csv`, with the overnight trade skipped `results_r7/skip_alarm_bands.csv`. Each text was rebuilt from the result files by templates that first had to reproduce v2.7.2's text exactly from the CFD-input results. Before v2.7.3:
 
 Both editions quote the figures above, and their live alarm bands are `results_nqfut_5y_addon_fee8820/alarm_bands.csv`. v2.7 (Nov 27 2026) adds the 5-minute ORB leg from research round 7 (see "Indicator v2.7" below), on by default for Topstep 50K and 150K only; with the leg on, the alarm bands are `results_r7/v27_alarm_bands.csv`. v2.7.1 adds an optional switch to skip the overnight trade in funded and live accounts, off by default (see "Checked: two proposals" below). v2.7.2 (Nov 28 2026) makes Auto wait for the plan's 150K step: the leg starts in Topstep 50K / 150K XFAs once "PLAN: my spare cash has reached $25,000" is ticked, and its plan text quotes the rerun (see "Your plan with the ORB leg" below). v2.6.6 (Nov 25 2026) changes no rule: the commission input defaults to your $1.00 per MNQ round turn ($0.50 to enter and $0.50 to exit), and every quoted figure and the alarm bands come from the $1.00 rerun. v2.6.5 (Nov 24) changed no trade either. A check of every session in your file found three that halt early without being in the indicator's half-day list: the Good Fridays of 2021, 2023 and 2026 (Apr 2, Apr 7 and Apr 3), when the jobs report fell on Good Friday and CME traded from 18:00 ET Thursday to 09:15 ET Friday. An overnight trade cannot wait for its 09:30 exit on those mornings, so the panel now says so from the Thursday evening and an alert at 09:05 ET says to close it. The backtest exits it at 09:15, the session's last bar, and so does the indicator's own trade list. The next such Good Friday is Apr 7 2034. The one other early halt in the file, Jan 9 2025 (a national day of mourning), stopped at 09:30 ET, so its 09:30 exit still works.
 
@@ -178,6 +220,7 @@ cd backtest/onr
 python3 -I prep_mnq.py MICRONASDAQ100_futures_5m_2019-12-01_2026-11-23.parquet ../../data_mnq/NQFUT.npz
 python3 -I prep_mnq.py --cut ../../data_mnq/NQFUT.npz 2026-09-09 ../../data_live_mnq/MNQ_5m_60d.npz   # the last 53 sessions
 cp ../../data_mnq/NQFUT.npz* ../../data_live_mnq/   # the whole file beside it: engine.adr_seed's earlier sessions
+# the S&P 500 CFD input of Nov 24-27 (the first scores' lookback, and the CFD column above)
 python3 -I fetch_dukascopy.py ../../data/duk_spx USA500IDXUSD 2026-11-09 2026-11-20   # the S&P past HistData's end
 python3 -I prep_spx_ext.py ../../data ../../data/duk_spx ../../data_mnq/SPXUSD_ext.npz
 python3 -I spx_clock.py ../../data_mnq/NQFUT.npz ../../data_mnq/SPXUSD_ext.npz ../../data_mnq/SPXUSD_clock.npz
@@ -187,9 +230,14 @@ python3 -I fetch_dukascopy.py ../../data/duk_fill USA500IDXUSD 2020-11-22 2020-1
 python3 -I fetch_dukascopy.py ../../data/duk_fill USA500IDXUSD 2024-01-01 2024-01-19
 python3 -I fetch_dukascopy.py ../../data/duk_fill USA500IDXUSD 2019-10-27 2019-11-01
 python3 -I fill_spx.py ../../data_mnq/SPXUSD_clock.npz ../../data/duk_fill ../../data_mnq/NQFUT.npz ../../data_mnq/SPXUSD.npz
-cp ../../data_mnq/SPXUSD.npz* ../../data_live_mnq/
+# the S&P 500 futures input (Nov 28): back-adjusted at its rolls, the CFD before Nov 27 2019 18:00 ET
+python3 -I prep_es.py SP500_futures_5m_2019-11-29_2026-11-28.parquet ../../data_mnq/SPXUSD.npz ../../data_mnq/NQFUT.npz ../../data_es
+cp ../../data_mnq/NQFUT.npz* ../../data_es/
+mkdir -p ../../data_live_es && cp ../../data_live_mnq/* ../../data_live_es/ && cp ../../data_es/SPXUSD.npz* ../../data_live_es/
+# the CFD history some checks replay (rounds 7-8's proposal and actual-loss checks): HistData's Nasdaq-100 CFD and the S&P CFD above
+mkdir -p ../../data_cfd && cp ../../data/NSXUSD.npz ../../data_mnq/SPXUSD.npz ../../data_cfd/
 # every result folder (the website's, the indicator texts' and the workbook's), in this order:
-FD=../../data_mnq; LD=../../data_live_mnq
+FD=../../data_es; LD=../../data_live_es; CFD=../../data_cfd
 ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 report50k.py $FD results_v23_nqfut_5y_addon 2021-11-15
 ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=88.20 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 report50k.py $FD results_v23_nqfut_5y 2021-11-15
 ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 report50k.py $FD results_v23_nqfut_addon 2019-12-20
@@ -217,9 +265,114 @@ python3 mnq_real50k.py $LD && ONR_EVAL_CONS=0.5 ONR_MAX_PAY=4 python3 mnq_real50
 python3 plan_search.py $FD - results_plan_search && python3 budget_table.py results_plan_search
 python3 topstep_sim.py $FD - /tmp/topstep_verify && python3 -c "import json; a=json.load(open('results_topstep/runs.json')); b=json.load(open('/tmp/topstep_verify/runs.json')); assert a==b; print('runs.json identical')"
 python3 options50k.py --mnq $FD results_options_mnq
+python3 -I research7.py selftest $FD
+python3 -I research7.py screen $FD results_r7
+python3 -I research7.py diag $FD results_r7
+python3 -I r7_accounts.py $FD results_r7 && python3 -I r7_accounts.py $FD results_r7 --slip 1 && python3 -I r7_accounts.py book $FD results_r7 && python3 -I r7_accounts.py years $FD results_r7 && python3 -I r7_accounts.py table results_r7
+python3 -I r7_v27.py $FD results_r7
+python3 -I r7_skip.py $FD results_r7
+python3 -I r7_ts25k.py $FD results_r7
+python3 -I check_proposals.py $FD $CFD results_r7
+python3 -I check_actual_loss.py $FD $CFD results_r7
+python3 -I r8_actual_loss.py $FD $CFD results_r7
+python3 -I plan_v27.py $FD results_plan_v27 && python3 -I budget_table.py results_plan_v27 && python3 -I plan_v27.py $FD results_plan_v27 --parity && python3 -I plan_v27.py $FD results_plan_v27 --variants && python3 -I plan_v27.py $FD results_plan_v27 --switch-budget && python3 -I plan_v27.py $FD results_plan_v27 --skip
+python3 -I r9_honest.py $FD results_r9
+python3 -I r9_honest.py unit $FD results_r9
+python3 -I r9_honest.py theirs $FD results_r9
+python3 -I r9_honest.py limits $FD results_r9
+python3 -I r9_honest.py design $FD results_r9
+python3 -I r9_honest.py acctlog $FD results_r9 2024-01-02
+python3 -I r9_compare.py export $FD results_r9 2026-10 && python3 -I r9_compare.py readings $FD results_r9 && python3 -I r9_compare.py cutoff $FD results_r9 && python3 -I r9_compare.py dll $FD results_r9 && python3 -I r9_compare.py nights $FD results_r9
+python3 -I site_r8.py results_site_r8
+# NQ futures, Jan 2017 - Jun 2019 (the S&P input there is the CFD: the futures file starts in Nov 2019)
+python3 -I prep_nq1m.py NASDAQ100_futures_1m_2016-12-21_2019-06-28.parquet ../../data_nq1619/NQFUT.npz
+cp ../../data_nq1619/NQFUT.npz ../../data_nq1619/NQFUT_V.npz && cp ../../data_mnq/SPXUSD.npz* ../../data_nq1619/
+python3 -I nq1719.py ../../data_nq1619 results_nq1719 && python3 -I nq1719.py --vs-cfd ../../data_nq1619 ../../data_cfd results_nq1719
 ```
 
+## Real S&P 500 futures: the research rechecked (Nov 28 2026)
+
+Every pool, plan and decision of rounds 7 to 9 was rerun on the S&P 500 futures input (`prep_es.py`, see *Your MNQ file and real S&P 500 futures* above), with nothing else changed: the same scripts, settings, start dates, noise bands (rebuilt on the new input) and pre-registered rules. The sections after this one give each round as it was first published, on the S&P 500 CFD input; their result folders now hold the futures reruns, and the CFD figures are in git history (commit `3297aba`). Every decision below is the same rule applied to both inputs.
+
+| Question (rule) | CFD input | S&P 500 futures input | The indicator |
+|---|---|---|---|
+| Round 7: the 5-minute ORB as a 4th funded leg, Topstep 50K (rule 5Y) | PASS: $73,075 -> $90,515 (worst full year +$47,523 -> +$43,264; 1 tick $67,891 -> $89,892) | PASS: $71,651 -> $85,410 (worst full year +$39,333 -> +$40,297; 1 tick $70,189 -> $78,423) | on (Auto) |
+| Round 7: the 5-minute ORB as a 4th funded leg, Topstep 150K (rule 5Y) | PASS: $136,013 -> $185,383 (worst full year +$41,061 -> +$140,283; 1 tick $135,613 -> $189,889) | PASS: $155,324 -> $183,808 (worst full year +$21,399 -> +$93,461; 1 tick $158,278 -> $162,687) | on (Auto) |
+| The same, Topstep 100K | fail: $122,070 -> $141,350 (worst full year +$94,944 -> +$59,366; 1 tick $109,530 -> $129,487) | PASS: $101,620 -> $152,182 (worst full year +$48,521 -> +$69,912; 1 tick $91,133 -> $124,064) | off |
+| The same, Topstep 25K | PASS: $32,201 -> $35,782 (worst full year +$10,091 -> +$14,746; 1 tick $31,334 -> $30,559) | fail: $31,538 -> $31,469 (worst full year +$7,104 -> +$12,498; 1 tick $28,836 -> $27,890) | off |
+| The same, Lucid 50K, 40% rule | PASS: $55,669 -> $55,223 | fail: $46,408 -> $52,825 | off |
+| The same, Lucid 50K, add-on | PASS: $58,262 -> $62,313 | fail: $58,958 -> $56,135 | off |
+| v2.7.1: skip the funded overnight trade, 5 + 5 pools (rule 5Y) | fail in all 4 (Topstep 50K $73,075 -> $69,742; Lucid 40% $55,669 -> $57,013; Lucid add-on $58,262 -> $53,831; Topstep 50K with the ORB $90,515 -> $93,065) | fail in all 4 (Topstep 50K $71,651 -> $70,630; Lucid 40% $46,408 -> $54,137; Lucid add-on $58,958 -> $56,295; Topstep 50K with the ORB $85,410 -> $94,366) | off (a switch) |
+| Round 8: charge the overnight trade only its actual loss (pre-registered rule) | not adopted: Topstep 50K + ORB fail, Topstep 150K + ORB PASS, Lucid 50K add-on PASS, Lucid 50K 40% fail | not adopted: Topstep 50K + ORB PASS, Topstep 150K + ORB PASS, Lucid 50K add-on fail, Lucid 50K 40% fail | unchanged |
+| Round 9: skip the funded overnight trade on the blind rebuild (rule 5Y) | skipping fails in all 3 (Topstep 50K $79,283 -> $79,097; Lucid 50K add-on $59,500 -> $43,593; Lucid 25K $26,793 -> $24,081) | skipping fails in all 3 (Topstep 50K $76,561 -> $79,097; Lucid 50K add-on $57,938 -> $43,515; Lucid 25K $28,108 -> $24,091) | keep it (default) |
+| Your plan's steps (each setup's worst fall, rounded up) | Lucid 50K $11,000, Topstep 150K $25,000, the car $51,000 | Lucid 50K $11,000, Topstep 150K $26,000, the car $52,000 | PLAN box at $26,000 |
+
+Round 7's choice for Auto holds: the leg passes at Topstep 50K and 150K on both inputs, and every other size or firm fails on at least one of them. Topstep 100K now passes on futures but failed on the CFD, Topstep 25K and both Lucid pools now fail, so Auto keeps the leg to Topstep 50K and 150K. At 150K its gain at 1 tick of slippage is small on futures ($158,278 -> $162,687 a year). Round 8 is still not adopted and round 9 still keeps the overnight trade. The noise bands, rebuilt from the 8 placebo runs on the new input, are wider for the Lucid pools (40% rule $3,040 -> $9,332 a year; add-on $3,251 -> $6,548).
+
+**Your plan with the ORB leg (v2.7.2's Auto waits for the 150K step).** The full plan, 48 monthly starts, 3 years (typical / worst start):
+
+| Version | CFD input | Futures input |
+|---|---|---|
+| Without the ORB leg | $259,137 / $167,620 | $276,199 / $151,728 |
+| ORB leg from day one | $310,621 / $214,791 | $290,925 / $196,244 |
+| ORB leg from the 150K step (v2.7.2) | $313,381 / $223,013 | $297,956 / $161,601 |
+
+The slow start (153 starts every 5 sessions from Dec 2019 to Nov 2022, $1,000 and never more; one Lucid 25K eval at a time, Topstep 1 + 1 at $3,000, 2 + 2 at $5,000, 5 + 5 at $9,000, then the plan's steps): starts that ran out of money, and the typical total after 4 years:
+
+| Version | CFD input | Futures input |
+|---|---|---|
+| Without the ORB leg | 2 ran out, all between Feb 12 and Feb 14 2024; $285,452 | 12 ran out, all between Feb 12 and Feb 24 2024; $228,327 |
+| ORB leg from day one (150K at its own amount) | 21 ran out, all between Feb 12 and Mar 4 2024; $250,207 | 6 ran out, all between Mar 2 and Apr 4 2024; $254,880 |
+| ORB leg from day one (the plan's amounts) | 21 ran out, all between Feb 12 and Mar 4 2024; $250,207 | 0 ran out; $238,820 |
+| ORB leg from the 150K step (v2.7.2) | 2 ran out, all between Feb 12 and Feb 14 2024; $322,035 | 12 ran out, all between Feb 12 and Feb 24 2024; $264,294 |
+
+On the CFD, the leg from day one ran out of money in 21 slow starts against 2 without it, which is why v2.7.2 waits. On futures it ran out in 6 against 12. Waiting for the 150K step ran out exactly as often as no leg on both inputs (a start that runs out never reaches the step), and made the most for a typical start in the full plan on both, so Auto still waits. A start without the leg now runs out more often (12 of 153 against 2): the starts of Sep 10 2021 - Nov 5 2021 and May 17 2022 - Jun 14 2022, all out of money between Feb 12 and Feb 24 2024.
+
+**Keeping or skipping the funded overnight trade in your plan** (v2.7.2 as built, `plan_v27.py --skip`):
+
+| | CFD input: keep / skip | Futures input: keep / skip |
+|---|---|---|
+| Full plan, typical 3 years | $313,381 / $263,530 | $297,956 / $281,431 |
+| Full plan, worst start | $223,013 / $137,466 | $161,601 / $179,422 |
+| Full plan, worst 12 months | $30,567 / $755 | $23,933 / $44,438 |
+| Slow start from $1,000: ran out of 153 | 2 / 15 | 12 / 0 |
+| Slow start from $1,000: typical after 4 years | $322,035 / $165,418 | $264,294 / $219,566 |
+| Slow start from $3,000: ran out of 153 | 3 / 3 | 14 / 3 |
+| Slow start from $3,000: typical after 4 years | $455,740 / $326,767 | $359,716 / $343,901 |
+| $500, one Lucid 25K eval at a time: ran out within 24 months | 51.2% / 60.0% | 53.2% / 66.8% |
+| $1,000, the same | 25.4% / 45.9% | 31.2% / 51.2% |
+
+On the CFD, keeping it was better in every row. On futures the picture is mixed: keeping it makes more for a typical start, and the $500 / $1,000 Lucid 25K starts run out less often with it, but skipping it gave the full plan a better worst start and worst 12 months, and the slow start from $1,000 never ran out without it. The research's rule (rule 5Y in the 5 + 5 pools) fails for skipping on both inputs, so the default stays: the overnight trade is kept, and v2.7.1's switch lets you skip it.
+
+## NQ futures before your MNQ file: Jan 2017 - Jun 2019 (Nov 28 2026; `prep_nq1m.py`, `nq1719.py`)
+
+Your `NASDAQ100_futures_1m_2016-12-21_2019-06-28.parquet`: NQ's front contract in 1-minute bars from 2016-12-20 18:00 to 2019-06-28 16:59 ET (869,140 minutes, 649 sessions), made into 5-minute bars (176,221) with the checks `prep_mnq.py` makes (New York time from UTC, sorted on the grid, every price on the 0.25 tick, high and low around open and close, nothing in the 17:00-18:00 halt; two sessions open late: 2018-04-29 18:30:00, 2019-02-26 22:45:00). MNQ did not trade before May 2019; NQ is the same index, and every leg here is traded as MNQ at $2 a point with $1.00 a round turn, sized as the indicator sizes it. The S&P input of the overnight score is the S&P 500 CFD (your futures file starts in Nov 2019). Nothing was tuned on these years, which the earlier research covered only on the CFD; nothing covers Jul 1 - Nov 29 2019.
+
+**Each funded leg at 1 MNQ** (no account rules; t on each trade's result over its planned risk):
+
+| Leg | 2017 | 2018 | Jan - Jun 2019 | 2017 - Jun 2019: trades, $, $ a trade, t, years up |
+|---|---|---|---|---|
+| Overnight trade (as built, stop 0.5 ADR) | -$226 (69) | +$42 (96) | -$418 (39) | 204, -$602, -$3, t -1.66, 1 of 3 |
+| 09:35 pyramid | +$357 (117) | +$770 (114) | +$753 (52) | 283, +$1,881, +$7, t 1.65, 3 of 3 |
+| IB breakout | +$493 (177) | +$640 (210) | +$231 (90) | 477, +$1,364, +$3, t 0.68, 3 of 3 |
+| 5-minute ORB (round 7's F1) | +$504 (165) | +$878 (187) | +$238 (93) | 445, +$1,619, +$4, t 1.88, 3 of 3 |
+
+**Against the CFD on the same sessions** (`--vs-cfd`: the same functions on NQ futures and on HistData's Nasdaq-100 CFD in 5-minute bars, the same S&P input): the overnight trade 204 trades on futures and 199 on the CFD, 199 the same way and 0 opposite, -$602 against -$565 at 1 MNQ; the ORB 437 and 441 trades, 419 the same way, +0.285R a trade on futures against +0.375R on the CFD (2017: +0.291 / +0.395; 2018: +0.371 / +0.452; Jan - Jun 2019: +0.108 / +0.180). The CFD was a fair stand-in for the overnight trade; it flattered the ORB a little.
+
+**5 funded + 5 evals**, 12 start dates every 5 sessions from Jan 3 2017, run to Jun 28 2019 (net to you a year; the worst full year is 2017 or 2018; with and without the funded overnight trade; Topstep also with the ORB leg):
+
+| Account | Keep | Skip | Keep + ORB | Skip + ORB |
+|---|---|---|---|---|
+| Topstep 50K (Standard, No Activation Fee path) | $32,050 (worst +$22,803) | $26,850 (worst +$21,308) | $35,696 (worst +$35,214) | $43,690 (worst +$31,455) |
+| Lucid 50K, add-on, closed after the 4th payout | $38,979 (worst +$38,857) | $39,869 (worst +$43,176) |  |  |
+| Lucid 50K, 40% rule, the same | $43,598 (worst +$42,242) | $39,647 (worst +$42,203) |  |  |
+| Lucid 25K, 40% rule, the same | $21,772 (worst +$21,960) | $23,207 (worst +$25,717) |  |  |
+
+The overnight trade lost money at 1 MNQ in 2017 and Jan - Jun 2019 on NQ futures, as it did on the CFD, while the 09:35 pyramid, the IB breakout and the ORB leg made money over the window. Every pool's worst full year was positive. Keeping or skipping the overnight trade split by account (Topstep 50K, Lucid 50K 40% made more with it; the Lucid 50K add-on, Lucid 25K without it), and at Topstep with the ORB leg skipping it made +$7,994 a year. These years were not part of any rule or decision, so they change none; over the last 5 years the pre-registered tests decide against skipping (above).
+
 ## Research round 7 (Nov 27 2026): published strategies on your MNQ file
+
+*As first published, on the S&P 500 CFD input (Nov 27-28 2026). The result folders named here now hold the rerun on your S&P 500 futures, the decisions on both inputs are compared in* Real S&P 500 futures: the research rechecked *above, and this section's own figures are in git history (commit `3297aba`).*
 
 The question: do published strategies, from papers, websites and trading practice, work better than the ONR book or
 alongside it, on your MNQ file? Every configuration and indicator mix was tested.
@@ -510,6 +663,8 @@ loses after costs: the proposal's warning holds for ES, which the indicator does
 
 ## Research round 8 (Nov 28 2026): the overnight trade's charge to the day budget (pre-registered in `PREREG_R8.md`)
 
+*As first published, on the S&P 500 CFD input (Nov 27-28 2026). The result folders named here now hold the rerun on your S&P 500 futures, the decisions on both inputs are compared in* Real S&P 500 futures: the research rechecked *above, and this section's own figures are in git history (commit `3297aba`).*
+
 **Variant AL:** a funded account keeps the overnight trade, but once it closes (stop or 09:30) its charge to the day
 budget becomes its actual loss, commission included: nothing for a win, instead of its 0.5 ADR risk held all day.
 - The idea came from round 7's checks of another assistant's proposals.
@@ -541,6 +696,8 @@ changes.
   the plan starts with, it is not robust.
 
 ## Your plan with the ORB leg (Nov 28 2026; `plan_v27.py` → `results_plan_v27/`; indicator v2.7.2)
+
+*As first published, on the S&P 500 CFD input (Nov 27-28 2026). The result folders named here now hold the rerun on your S&P 500 futures, the decisions on both inputs are compared in* Real S&P 500 futures: the research rechecked *above, and this section's own figures are in git history (commit `3297aba`).*
 
 The question: what does your plan make with indicator v2.7's 5-minute ORB leg, which Auto turned on in Topstep 50K and
 150K XFAs? `plan_v27.py` reruns `plan_search.py` (the 31 plans and the $500 / $1,000 starts) and the slow start quoted
@@ -622,6 +779,8 @@ on the leg is unchanged. The indicator's plan text, its PLAN and ORB inputs and 
 quote was checked against these files (both editions parse with no undeclared or twice-declared names).
 
 ## Research round 9 (Nov 28 2026): the funded overnight trade on a blind rebuild (pre-registered in `PREREG_R9.md`)
+
+*As first published, on the S&P 500 CFD input (Nov 27-28 2026). The result folders named here now hold the rerun on your S&P 500 futures, the decisions on both inputs are compared in* Real S&P 500 futures: the research rechecked *above, and this section's own figures are in git history (commit `3297aba`).*
 
 **The question.** Another assistant (the user's friend's) argues that ONR's settings were chosen with all of history
 visible, 2024-26 included. If so, every as-built comparison flatters the parts that were tuned, the funded overnight
@@ -708,6 +867,8 @@ clearly only with ONR-B's 90-minute IB, at Topstep 50K and Lucid 25K.
   either side every day), not either of these.
 
 ## Round 9 follow-up (Nov 28 2026): the October 2026 export, other readings of the blind settings, and skipping the overnight trade in your plan
+
+*As first published, on the S&P 500 CFD input (Nov 27-28 2026). The result folders named here now hold the rerun on your S&P 500 futures, the decisions on both inputs are compared in* Real S&P 500 futures: the research rechecked *above, and this section's own figures are in git history (commit `3297aba`).*
 
 **The question.** The other assistant agreed with round 9 on the ORB's units (its "$31 a trade" was in today's dollar
 scaling; it now gives $6.04 a trade at 1 MNQ in the dollars of the time, 0.43R, against our $4.76 and 0.33R before
@@ -806,6 +967,8 @@ python3 -I plan_v27.py FUT_DATA_DIR results_plan_v27 --skip       # after --vari
 ```
 
 ## Round 9 follow-up 2 (Nov 28 2026): the other engine's IB, and the day limit
+
+*As first published, on the S&P 500 CFD input (Nov 27-28 2026). The result folders named here now hold the rerun on your S&P 500 futures, the decisions on both inputs are compared in* Real S&P 500 futures: the research rechecked *above, and this section's own figures are in git history (commit `3297aba`).*
 
 **What the October comparison found** (the other assistant's report on its own engine):
 - Its engine adds once (at most 2 entries), so the repeated-add reading of follow-up 1 is not its engine.
@@ -917,6 +1080,8 @@ python3 -I r9_compare.py cutoff FUT_DATA_DIR results_r9   # fixed vs expanding o
 
 ## Round 9 follow-up 3 (Nov 28 2026): Lucid's daily limit, the other engine's units and missing nights
 
+*As first published, on the S&P 500 CFD input (Nov 27-28 2026). The result folders named here now hold the rerun on your S&P 500 futures, the decisions on both inputs are compared in* Real S&P 500 futures: the research rechecked *above, and this section's own figures are in git history (commit `3297aba`).*
+
 **What the other assistant reported:**
 - **Your Lucid 25K accounts** are Flex with the daily loss limit on, the cheapest option. Lucid lists it as a $600 soft
   limit, in evaluations and funded accounts alike. The session runs 18:00-16:45, so an overnight loss counts toward
@@ -982,6 +1147,8 @@ python3 -I r9_compare.py nights FUT_DATA_DIR results_r9   # the overnight nights
 ```
 
 ## Round 9 follow-up 4 (Nov 28 2026): the account simulations, and the budget's cushion cap
+
+*As first published, on the S&P 500 CFD input (Nov 27-28 2026). The result folders named here now hold the rerun on your S&P 500 futures, the decisions on both inputs are compared in* Real S&P 500 futures: the research rechecked *above, and this section's own figures are in git history (commit `3297aba`).*
 
 **What the other assistant reported:**
 - Its day engine had no planned-risk reservation. It now uses the indicator's budget as it read it: the overnight
@@ -1093,7 +1260,7 @@ python3 -I r9_honest.py acctlog FUT_DATA_DIR results_r9 2024-01-02 # one funded 
 
 ## Data (history: the research's earlier series)
 
-*Everything from here to the end describes the research on its earlier series (the Nasdaq-100 CFD from 2011, the user's earlier NQ export, Yahoo's MNQ bars). Since Nov 23 2026 no published figure comes from them: see* Your MNQ file only *above.*
+*Everything from here to the end describes the research on its earlier series (the Nasdaq-100 CFD from 2011, the user's earlier NQ export, Yahoo's MNQ bars). Since Nov 23 2026 no published figure comes from them: see* Your MNQ file and real S&P 500 futures *above.*
 
 | Use | Source | Period |
 |---|---|---|
@@ -2667,7 +2834,7 @@ session's value (62 of 1,303 overnight trades, average +0.07 ADR, not harmful); 
 
 ## Reproduce
 
-*The earlier series. Your MNQ file's results: the commands at the end of* Your MNQ file only *above.*
+*The earlier series. Your futures files' results: the commands at the end of* Your MNQ file and real S&P 500 futures *above.*
 
 ```bash
 python3 backtest/onr/fetch_histdata.py data/raw SPXUSD NSXUSD

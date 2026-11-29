@@ -1,17 +1,17 @@
 metric,label,fut_current,fut_addon,unit
-eval_pass,Eval pass rate (an eval started on every session),41.6,41.3,pct
-eval_days_median,"Sessions to pass, median",9.0,8.0,sessions
-funded_paid,Funded accounts that reach a payout,62.2,61.1,pct
-funded_avg_net,"Paid to you per funded account, average",1783.0,1607.0,usd
-slot_first_median,"One account slot: first payout, median",58.0,52.0,days
-slot_within_90,One account slot: first payout within 90 days,71.2,74.6,pct
-pool_net_year,5 funded + 5 evals: net a year (median of 10 start dates),55496.0,55659.0,usd
-pool_worst_12m,5 funded + 5 evals: worst 12 months,18793.0,24948.0,usd
+eval_pass,Eval pass rate (an eval started on every session),41.6,41.8,pct
+eval_days_median,"Sessions to pass, median",10.0,8.0,sessions
+funded_paid,Funded accounts that reach a payout,60.7,58.2,pct
+funded_avg_net,"Paid to you per funded account, average",1791.0,1602.0,usd
+slot_first_median,"One account slot: first payout, median",60.5,53.0,days
+slot_within_90,One account slot: first payout within 90 days,68.6,72.2,pct
+pool_net_year,5 funded + 5 evals: net a year (median of 10 start dates),49335.0,57159.0,usd
+pool_worst_12m,5 funded + 5 evals: worst 12 months,1993.0,23265.0,usd
 pool_gap,5 funded + 5 evals: longest wait for a payout,6.4,8.3,months
-pool_months_paid,5 funded + 5 evals: months with a payout,64.3,65.7,pct
+pool_months_paid,5 funded + 5 evals: months with a payout,60.6,63.3,pct
 pool_years_positive,5 funded + 5 evals: full years positive (2020-2025),100.0,100.0,pct
-pool_total,5 funded + 5 evals: total over the period (first start date),382265.0,382860.0,usd
-pool_max_dd,5 funded + 5 evals: deepest drop (first start date),-8291.0,-9722.0,usd
-stress_net_year,2x commission + 1 tick slippage: net a year,47937.0,51678.0,usd
-book_net_year,One funded account trading every day: net a year,21857.0,21857.0,usd
+pool_total,5 funded + 5 evals: total over the period (first start date),339780.0,393149.0,usd
+pool_max_dd,5 funded + 5 evals: deepest drop (first start date),-8017.0,-9722.0,usd
+stress_net_year,2x commission + 1 tick slippage: net a year,47798.0,49108.0,usd
+book_net_year,One funded account trading every day: net a year,21454.0,21454.0,usd
 book_worst_day,One funded account trading every day: worst day,-1304.0,-1304.0,usd

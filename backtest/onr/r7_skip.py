@@ -27,8 +27,9 @@ import research4 as R4  # noqa: E402
 X.VARIANTS["no-on"] = dict(legs=("pyr", "ib"))
 VARS = ("book", "no-on", "+F1", "on->F1")
 LEGS = {"book": X.BOOK, "no-on": ("pyr", "ib"), "+F1": X.BOOK + ("F1",), "on->F1": ("F1", "pyr", "ib")}
-ORB_BANDS = [[20, 1735.0, -3574.0, -5452.0], [40, 3840.0, -4184.0, -6899.0], [60, 5890.0, -4078.0, -7842.0],
-             [120, 12248.0, -2465.0, -7934.0], [250, 26128.0, 4170.0, -4170.0]]   # results_r7/v27_alarm_bands.csv
+# r7_v27.py's bands with the ORB leg (results_r7/v27_alarm_bands.csv, read at run time: r7_v27.py runs first)
+ORB_BANDS = [[int(r["trading_days"]), float(r["median_usd"]), float(r["p5_yellow_usd"]), float(r["p1_red_usd"])]
+             for r in V._rows("results_r7", "v27_alarm_bands.csv")]
 
 
 def main(dd, out):

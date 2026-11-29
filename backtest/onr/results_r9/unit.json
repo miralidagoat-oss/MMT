@@ -1,7 +1,7 @@
 {
  "asbuilt with the overnight trade | Dec 2019 - Dec 2023": {
   "sessions": 1041,
-  "usd_per_day": 19.58,
+  "usd_per_day": 19.57,
   "daily_sharpe": 0.084,
   "t": 2.7
  },
@@ -13,9 +13,9 @@
  },
  "B60 with the overnight trade | Dec 2019 - Dec 2023": {
   "sessions": 1041,
-  "usd_per_day": 32.36,
-  "daily_sharpe": 0.106,
-  "t": 3.42
+  "usd_per_day": 31.72,
+  "daily_sharpe": 0.104,
+  "t": 3.35
  },
  "B60 without the overnight trade | Dec 2019 - Dec 2023": {
   "sessions": 1041,
@@ -25,9 +25,9 @@
  },
  "B90 with the overnight trade | Dec 2019 - Dec 2023": {
   "sessions": 1041,
-  "usd_per_day": 28.95,
-  "daily_sharpe": 0.1,
-  "t": 3.22
+  "usd_per_day": 28.31,
+  "daily_sharpe": 0.097,
+  "t": 3.14
  },
  "B90 without the overnight trade | Dec 2019 - Dec 2023": {
   "sessions": 1041,
@@ -37,9 +37,9 @@
  },
  "asbuilt with the overnight trade | 2024 - Nov 20 2026": {
   "sessions": 748,
-  "usd_per_day": 48.18,
+  "usd_per_day": 48.0,
   "daily_sharpe": 0.136,
-  "t": 3.73
+  "t": 3.72
  },
  "asbuilt without the overnight trade | 2024 - Nov 20 2026": {
   "sessions": 748,
@@ -49,9 +49,9 @@
  },
  "B60 with the overnight trade | 2024 - Nov 20 2026": {
   "sessions": 748,
-  "usd_per_day": 56.05,
-  "daily_sharpe": 0.126,
-  "t": 3.45
+  "usd_per_day": 57.19,
+  "daily_sharpe": 0.128,
+  "t": 3.49
  },
  "B60 without the overnight trade | 2024 - Nov 20 2026": {
   "sessions": 748,
@@ -61,9 +61,9 @@
  },
  "B90 with the overnight trade | 2024 - Nov 20 2026": {
   "sessions": 748,
-  "usd_per_day": 46.3,
-  "daily_sharpe": 0.108,
-  "t": 2.96
+  "usd_per_day": 47.44,
+  "daily_sharpe": 0.11,
+  "t": 3.01
  },
  "B90 without the overnight trade | 2024 - Nov 20 2026": {
   "sessions": 748,

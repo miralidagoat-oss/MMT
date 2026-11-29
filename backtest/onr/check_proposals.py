@@ -45,6 +45,15 @@ FK = {"topstep50": lambda legs: dict(T.fk(50, "standard"), legs=legs),
 BANDS_TOPSTEP50 = dict(net_5y=14308, worst_5y=18872, net_early=4909, worst_early=8243)   # results_r7/accounts.csv
 
 
+
+def _published_topstep50():
+    """The published Topstep 50K figure (5 XFAs + 5 Combines, Standard payouts, No Activation Fee path, last 5 years, net a
+    year): read from results_topstep/topstep.csv (until Nov 28 2026 it was written here, which broke the check whenever an
+    input changed)."""
+    import csv as _csv
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results_topstep", "topstep.csv")) as fh:
+        return round(float({r["id"]: r for r in _csv.DictReader(fh)}["5y-50-standard-noact"]["net_per_year_usd"]))
+
 def iso(S, k):
     return str(np.datetime64(int(S.days[k]), "D"))
 
@@ -233,7 +242,7 @@ def main(dd_mnq, dd_cfd, out):
                                                worst_full_year=round(float(np.mean([v["W"] for v in vs]))),
                                                xfa_share_with_payout_pct=round(100 * float(np.mean([v["funded_paid_share"] for v in vs])), 1))
     p5 = res["D_topstep50_pool"]
-    assert p5["5y | book"]["net_per_year"] == 73075, p5["5y | book"]   # the published Topstep 50K figure
+    assert p5["5y | book"]["net_per_year"] == _published_topstep50(), p5["5y | book"]   # the published Topstep 50K figure
     dM = p5["5y | no overnight in XFAs"]["net_per_year"] - p5["5y | book"]["net_per_year"]
     dW = p5["5y | no overnight in XFAs"]["worst_full_year"] - p5["5y | book"]["worst_full_year"]
     dMe = p5["early | no overnight in XFAs"]["net_per_year"] - p5["early | book"]["net_per_year"]
