@@ -1331,7 +1331,8 @@ first 5 minutes in ADR, ADR, every price and time, and a note.
 - $22,344.56 over 735 sessions, $30.40 a session: the pyramid $12,745.96 on 532 drive days (438 adds), the IB
   $9,598.60 on 434 trades (277 days without a fill, none with both sides in one bar). Half days (22) are not
   traded; trading them would make it $30.19. The CSV's dollars are rounded to the cent row by row (stops and targets
-  are not on the tick), so its columns sum to $22,344.58 ($12,745.95 and $9,598.63).
+  are not on the tick), so its columns sum to $22,344.58 ($12,745.95 and $9,598.63). The summary json also has
+  each month's totals and counts (`by_month`).
 - Where engines usually part: stops, targets, adds and trails are not rounded to the tick; the IB target needs a
   trade-through; a stop inside the fill bar counts; gap fills at the open; the ADR (14 full sessions, RTH only).
 
@@ -1383,7 +1384,13 @@ and 5.9% to 6.2% met F8 open on the other side. In the book as built the overnig
 pyramid refused by the budget 14.6% to 15.9% of the time and the IB 12.7% to 14.4%; without the overnight trade,
 2.9% to 3.8%. On drive days F8 adds to the drive: on all 560 sessions of the last 5 years with both
 legs (955 F8 trades and 626 drive days, full sessions), F8 filled on the drive's side, and the two legs' P&L
-correlate at 0.53 on those days.
+correlate at 0.53 on those days. At a full day budget, session by session (no account path), F8 in place of the
+overnight trade costs the IB 18.0% of its fills at Lucid 25K in 2021-23 (12.2% to the budget, 5.8% to F8 open on the
+other side; 0.0% without F8) and 24.3% in 2024-26 (17.8% and 6.5%, against 4.2% without F8); 19.5% and
+20.1% at Lucid 50K. The three RTH legs' planned risks, 0.85 ADR x $2 x n, overrun $600 at 25K on 45.7% of full
+sessions in 2021-23 and 55.5% in 2024-26, but all three trigger on only 175 and 182 of the 534 and 522
+sessions with an IB fill; there the IB is refused 37.1% and 46.2% of the time at 25K (`f8_budget.json`, "the three
+RTH legs at a full day budget").
 
 **The gap with the other engine** (Mar 2021 - Dec 2023, the same 735 sessions and 22 half days on both sides):
 $22,344.56 here against $23,356.07 there. The pyramid: $12,745.96 on 532 drive days and 438 adds

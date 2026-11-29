@@ -218,5 +218,84 @@
   "both": 560,
   "f8_on_the_drives_side": 560,
   "pnl_correlation_on_those_days": 0.527
+ },
+ "the three RTH legs at a full day budget, full sessions": {
+  "25K 2021-23": {
+   "full_sessions": 751,
+   "median_adr": 222.2,
+   "three_legs_over_budget_pct": 45.7,
+   "sessions_with_an_ib_fill": 534,
+   "with_the_pyramid_and_f8_too": 175,
+   "ib_f8_for_the_overnight_trade": {
+    "taken": 82.0,
+    "refused_budget": 12.2,
+    "refused_other_side": 5.8
+   },
+   "ib_without_the_overnight_trade": {
+    "taken": 100.0,
+    "refused_budget": 0.0,
+    "refused_other_side": 0.0
+   },
+   "ib_refused_budget_when_all_three_pct": 37.1
+  },
+  "50K 2021-23": {
+   "full_sessions": 751,
+   "median_adr": 222.2,
+   "three_legs_over_budget_pct": 48.1,
+   "sessions_with_an_ib_fill": 534,
+   "with_the_pyramid_and_f8_too": 175,
+   "ib_f8_for_the_overnight_trade": {
+    "taken": 80.5,
+    "refused_budget": 13.7,
+    "refused_other_side": 5.8
+   },
+   "ib_without_the_overnight_trade": {
+    "taken": 100.0,
+    "refused_budget": 0.0,
+    "refused_other_side": 0.0
+   },
+   "ib_refused_budget_when_all_three_pct": 41.7
+  },
+  "25K 2024-26": {
+   "full_sessions": 722,
+   "median_adr": 292.1,
+   "three_legs_over_budget_pct": 55.5,
+   "sessions_with_an_ib_fill": 522,
+   "with_the_pyramid_and_f8_too": 182,
+   "ib_f8_for_the_overnight_trade": {
+    "taken": 75.7,
+    "refused_budget": 17.8,
+    "refused_other_side": 6.5
+   },
+   "ib_without_the_overnight_trade": {
+    "taken": 95.8,
+    "refused_budget": 4.2,
+    "refused_other_side": 0.0
+   },
+   "ib_refused_budget_when_all_three_pct": 46.2
+  },
+  "50K 2024-26": {
+   "full_sessions": 722,
+   "median_adr": 292.1,
+   "three_legs_over_budget_pct": 47.0,
+   "sessions_with_an_ib_fill": 522,
+   "with_the_pyramid_and_f8_too": 182,
+   "ib_f8_for_the_overnight_trade": {
+    "taken": 79.9,
+    "refused_budget": 13.4,
+    "refused_other_side": 6.7
+   },
+   "ib_without_the_overnight_trade": {
+    "taken": 100.0,
+    "refused_budget": 0.0,
+    "refused_other_side": 0.0
+   },
+   "ib_refused_budget_when_all_three_pct": 38.5
+  },
+  "last session": {
+   "date": "2026-11-20",
+   "adr": 685.1,
+   "n_25k": 1
+  }
  }
 }

@@ -566,7 +566,7 @@ def drive_ib(fd, out, a="2021-03-01", b="2023-12-31"):
     O, H_, L, C = D.O, D.H, D.L, D.C
     p = VER["blind60"]
     LG = {"asbuilt": H.LEGS["asbuilt"], "B60": H.LEGS["B60"]}
-    rows, days, fb, fb_raw, by_exit = [], [], [], [], {}
+    rows, days, fb, fb_raw, by_exit, by_month = [], [], [], [], {}, {}
     n = dict(drive_days=0, adds=0, ib_trades=0, ib_stop_in_fill_bar=0, ib_both_in_one_bar=0, ib_no_fill=0, half_days=0)
     tot = dict(pyramid=0.0, ib=0.0, half_day_legs_not_traded=0.0)
     for i, d in enumerate(D.days):
@@ -643,6 +643,12 @@ def drive_ib(fd, out, a="2021-03-01", b="2023-12-31"):
         assert abs(day - (x_pyr + x_ib)) < 1e-6, (date, day, x_pyr, x_ib)
         tot["pyramid"] += x_pyr
         tot["ib"] += x_ib
+        bm = by_month.setdefault(date[:7], dict(pyramid_usd=0.0, ib_usd=0.0, drive_days=0, adds=0, ib_trades=0))
+        bm["pyramid_usd"] += x_pyr
+        bm["ib_usd"] += x_ib
+        bm["drive_days"] += int(sd != 0 and not half)
+        bm["adds"] += int(r["add_filled"] == "yes")
+        bm["ib_trades"] += int(r["ib_side"] != "")
         days.append(day)
         # the day as the sum of the two rounded legs, so that every row adds up as printed
         r.update(pyramid_usd=round(x_pyr, 2), ib_usd=round(x_ib, 2), day_usd=round(round(x_pyr, 2) + round(x_ib, 2), 2))
@@ -660,6 +666,10 @@ def drive_ib(fd, out, a="2021-03-01", b="2023-12-31"):
         w.writeheader()
         w.writerows(fb)
     assert sum(v[0] for v in by_exit.values()) == n["ib_trades"] and abs(sum(v[1] for v in by_exit.values()) - tot["ib"]) < 1e-6
+    for k_ in ("drive_days", "adds", "ib_trades"):
+        assert sum(v[k_] for v in by_month.values()) == n[k_], k_
+    assert abs(sum(v["pyramid_usd"] for v in by_month.values()) - tot["pyramid"]) < 1e-6
+    assert abs(sum(v["ib_usd"] for v in by_month.values()) - tot["ib"]) < 1e-6
     summ = dict(window=f"{a} to {b}", sessions=len(days), usd_total=round(float(np.sum(days)), 2), usd_per_session=round(mean, 4),
                 pyramid_usd=round(tot["pyramid"], 2), ib_usd=round(tot["ib"], 2), counts=n,
                 ib_by_exit={k: dict(trades=v[0], usd=round(v[1], 2)) for k, v in sorted(by_exit.items())},
@@ -671,6 +681,7 @@ def drive_ib(fd, out, a="2021-03-01", b="2023-12-31"):
                                      note="the CSV's leg dollars are rounded to the cent row by row (stops and targets are not "
                                           "on the tick) and day_usd is their sum, so its columns sum a few cents off the "
                                           "engine's unrounded totals above"),
+                by_month={k_: {x: (round(y, 2) if isinstance(y, float) else y) for x, y in v.items()} for k_, v in sorted(by_month.items())},
                 half_days_if_traded=dict(legs_usd=round(tot["half_day_legs_not_traded"], 2),
                                          usd_per_session=round((float(np.sum(days)) + tot["half_day_legs_not_traded"]) / len(days), 4)),
                 checks="every pyramid equals engine.pyramid (fix_gap) and every IB engine.ib_breakout to the cent; every day equals "
@@ -949,6 +960,44 @@ def refusals(fd, out):
     res["F8 against the drive, Nov 15 2021 - Nov 20 2026, full sessions"] = dict(
         f8_trades=f8n, drive_days=drives, both=both, f8_on_the_drives_side=same,
         pnl_correlation_on_those_days=round(float(np.corrcoef(pp, ff)[0, 1]), 3))
+
+    # the three RTH legs against a full day budget, session by session (no account path, no cushion): Lucid 25K
+    # (n = round(350 / ADR), 1-10, $600) and Lucid 50K (n = round(700 / ADR), 1-20, $1,200); the pools' leg choice
+    def choose(lg, n, room, legs):
+        items = [lg[k] for k in ("pyr", "ib") if k in legs and lg[k] is not None] + (list(lg["F8"]) if "F8" in legs else [])
+        items.sort(key=lambda x: x[0])
+        used, taken, fate = 0.0, [], {}
+        for key, nm, side, rk1, _, xkey in items:
+            if used + rk1 * n > room:
+                fate[nm] = "refused_budget"
+            elif any(ts != side and tk <= key < tx for tk, ts, tx in taken):
+                fate[nm] = "refused_other_side"
+            else:
+                used += rk1 * n
+                taken.append((key, side, xkey))
+                fate[nm] = "taken"
+        return fate
+    full = {}
+    for lab, a_, b_ in (("2021-23", "2021-01-01", "2023-12-31"), ("2024-26", "2024-01-01", "2026-11-20")):
+        lo_, hi_ = np.datetime64(a_).astype(int), np.datetime64(b_).astype(int)
+        ds = sorted(d for d in X.G["legs"] if lo_ <= d <= hi_ and not _half(d) and not np.isnan(S.S[d]["adr"]))
+        for size, ref, cap, room in ((25, 350.0, 10, 600.0), (50, 700.0, 20, 1200.0)):
+            nn = {d: X.funded_size(S.S[d]["adr"], ref, nmax=cap) for d in ds}
+            ibd = [d for d in ds if X.G["legs"][d]["ib"] is not None]
+            all3 = [d for d in ibd if X.G["legs"][d]["pyr"] is not None and X.G["legs"][d]["F8"]]
+            e_ = dict(full_sessions=len(ds), median_adr=round(float(np.median([S.S[d]["adr"] for d in ds])), 1),
+                      three_legs_over_budget_pct=round(100.0 * float(np.mean([0.85 * PV * nn[d] * S.S[d]["adr"] > room for d in ds])), 1),
+                      sessions_with_an_ib_fill=len(ibd), with_the_pyramid_and_f8_too=len(all3))
+            for v, legs in (("f8_for_the_overnight_trade", ("pyr", "F8", "ib")), ("without_the_overnight_trade", ("pyr", "ib"))):
+                f_ = [choose(X.G["legs"][d], nn[d], room, legs)["ib"] for d in ibd]
+                e_[f"ib_{v}"] = {k: round(100.0 * f_.count(k) / len(f_), 1) for k in ("taken", "refused_budget", "refused_other_side")}
+            f3 = [choose(X.G["legs"][d], nn[d], room, ("pyr", "F8", "ib"))["ib"] for d in all3]
+            e_["ib_refused_budget_when_all_three_pct"] = round(100.0 * f3.count("refused_budget") / len(f3), 1)
+            full[f"{size}K {lab}"] = e_
+    last = max(d for d in X.G["legs"] if not np.isnan(S.S[d]["adr"]))
+    full["last session"] = dict(date=str(np.datetime64(last, "D")), adr=round(float(S.S[last]["adr"]), 1),
+                                n_25k=X.funded_size(S.S[last]["adr"], 350.0, nmax=10))
+    res["the three RTH legs at a full day budget, full sessions"] = full
     json.dump(res, open(os.path.join(out, "f8_budget.json"), "w"), indent=1)
     print(json.dumps(res, indent=1))
 

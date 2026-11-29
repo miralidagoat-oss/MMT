@@ -43,6 +43,246 @@
   "day_usd": 22344.58,
   "note": "the CSV's leg dollars are rounded to the cent row by row (stops and targets are not on the tick) and day_usd is their sum, so its columns sum a few cents off the engine's unrounded totals above"
  },
+ "by_month": {
+  "2021-03": {
+   "pyramid_usd": 2.95,
+   "ib_usd": -242.97,
+   "drive_days": 19,
+   "adds": 15,
+   "ib_trades": 16
+  },
+  "2021-04": {
+   "pyramid_usd": 598.53,
+   "ib_usd": 633.02,
+   "drive_days": 14,
+   "adds": 11,
+   "ib_trades": 14
+  },
+  "2021-05": {
+   "pyramid_usd": 896.96,
+   "ib_usd": 937.61,
+   "drive_days": 15,
+   "adds": 13,
+   "ib_trades": 14
+  },
+  "2021-06": {
+   "pyramid_usd": 473.33,
+   "ib_usd": 19.72,
+   "drive_days": 16,
+   "adds": 14,
+   "ib_trades": 13
+  },
+  "2021-07": {
+   "pyramid_usd": -621.38,
+   "ib_usd": -0.52,
+   "drive_days": 19,
+   "adds": 16,
+   "ib_trades": 11
+  },
+  "2021-08": {
+   "pyramid_usd": 523.74,
+   "ib_usd": 78.12,
+   "drive_days": 17,
+   "adds": 12,
+   "ib_trades": 11
+  },
+  "2021-09": {
+   "pyramid_usd": 740.6,
+   "ib_usd": 97.24,
+   "drive_days": 19,
+   "adds": 15,
+   "ib_trades": 8
+  },
+  "2021-10": {
+   "pyramid_usd": 489.29,
+   "ib_usd": 111.33,
+   "drive_days": 15,
+   "adds": 10,
+   "ib_trades": 16
+  },
+  "2021-11": {
+   "pyramid_usd": -419.49,
+   "ib_usd": 387.04,
+   "drive_days": 15,
+   "adds": 11,
+   "ib_trades": 10
+  },
+  "2021-12": {
+   "pyramid_usd": -617.2,
+   "ib_usd": 698.5,
+   "drive_days": 17,
+   "adds": 13,
+   "ib_trades": 14
+  },
+  "2022-01": {
+   "pyramid_usd": -970.29,
+   "ib_usd": 701.14,
+   "drive_days": 16,
+   "adds": 12,
+   "ib_trades": 15
+  },
+  "2022-02": {
+   "pyramid_usd": -610.4,
+   "ib_usd": 1740.51,
+   "drive_days": 11,
+   "adds": 10,
+   "ib_trades": 16
+  },
+  "2022-03": {
+   "pyramid_usd": 481.09,
+   "ib_usd": 537.56,
+   "drive_days": 19,
+   "adds": 17,
+   "ib_trades": 13
+  },
+  "2022-04": {
+   "pyramid_usd": 3242.76,
+   "ib_usd": 598.52,
+   "drive_days": 13,
+   "adds": 11,
+   "ib_trades": 13
+  },
+  "2022-05": {
+   "pyramid_usd": 2038.05,
+   "ib_usd": 775.1,
+   "drive_days": 15,
+   "adds": 14,
+   "ib_trades": 13
+  },
+  "2022-06": {
+   "pyramid_usd": 1779.84,
+   "ib_usd": -5.74,
+   "drive_days": 17,
+   "adds": 14,
+   "ib_trades": 10
+  },
+  "2022-07": {
+   "pyramid_usd": 56.79,
+   "ib_usd": 870.35,
+   "drive_days": 14,
+   "adds": 13,
+   "ib_trades": 10
+  },
+  "2022-08": {
+   "pyramid_usd": -1132.41,
+   "ib_usd": 686.78,
+   "drive_days": 17,
+   "adds": 12,
+   "ib_trades": 13
+  },
+  "2022-09": {
+   "pyramid_usd": -549.98,
+   "ib_usd": -15.69,
+   "drive_days": 17,
+   "adds": 13,
+   "ib_trades": 14
+  },
+  "2022-10": {
+   "pyramid_usd": 3489.99,
+   "ib_usd": 577.0,
+   "drive_days": 19,
+   "adds": 16,
+   "ib_trades": 13
+  },
+  "2022-11": {
+   "pyramid_usd": 953.29,
+   "ib_usd": -695.58,
+   "drive_days": 14,
+   "adds": 13,
+   "ib_trades": 12
+  },
+  "2022-12": {
+   "pyramid_usd": 1457.71,
+   "ib_usd": 167.69,
+   "drive_days": 15,
+   "adds": 13,
+   "ib_trades": 14
+  },
+  "2023-01": {
+   "pyramid_usd": -456.6,
+   "ib_usd": 299.86,
+   "drive_days": 14,
+   "adds": 10,
+   "ib_trades": 10
+  },
+  "2023-02": {
+   "pyramid_usd": -945.05,
+   "ib_usd": 891.63,
+   "drive_days": 15,
+   "adds": 12,
+   "ib_trades": 12
+  },
+  "2023-03": {
+   "pyramid_usd": -50.57,
+   "ib_usd": -394.75,
+   "drive_days": 15,
+   "adds": 13,
+   "ib_trades": 16
+  },
+  "2023-04": {
+   "pyramid_usd": 202.43,
+   "ib_usd": 194.48,
+   "drive_days": 15,
+   "adds": 13,
+   "ib_trades": 10
+  },
+  "2023-05": {
+   "pyramid_usd": 906.41,
+   "ib_usd": 74.49,
+   "drive_days": 14,
+   "adds": 12,
+   "ib_trades": 14
+  },
+  "2023-06": {
+   "pyramid_usd": -601.83,
+   "ib_usd": -30.75,
+   "drive_days": 16,
+   "adds": 11,
+   "ib_trades": 9
+  },
+  "2023-07": {
+   "pyramid_usd": -927.17,
+   "ib_usd": -230.91,
+   "drive_days": 15,
+   "adds": 12,
+   "ib_trades": 10
+  },
+  "2023-08": {
+   "pyramid_usd": 3247.22,
+   "ib_usd": 476.12,
+   "drive_days": 18,
+   "adds": 18,
+   "ib_trades": 20
+  },
+  "2023-09": {
+   "pyramid_usd": 698.16,
+   "ib_usd": 271.03,
+   "drive_days": 16,
+   "adds": 14,
+   "ib_trades": 10
+  },
+  "2023-10": {
+   "pyramid_usd": -1004.93,
+   "ib_usd": -154.84,
+   "drive_days": 15,
+   "adds": 14,
+   "ib_trades": 15
+  },
+  "2023-11": {
+   "pyramid_usd": -822.5,
+   "ib_usd": -202.64,
+   "drive_days": 11,
+   "adds": 9,
+   "ib_trades": 13
+  },
+  "2023-12": {
+   "pyramid_usd": 196.64,
+   "ib_usd": -251.85,
+   "drive_days": 15,
+   "adds": 12,
+   "ib_trades": 12
+  }
+ },
  "half_days_if_traded": {
   "legs_usd": -153.52,
   "usd_per_session": 30.1919
