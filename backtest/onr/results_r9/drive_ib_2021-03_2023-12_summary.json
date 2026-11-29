@@ -14,6 +14,35 @@
   "ib_no_fill": 277,
   "half_days": 22
  },
+ "ib_by_exit": {
+  "stop": {
+   "trades": 202,
+   "usd": -25027.95
+  },
+  "stop in the fill bar": {
+   "trades": 6,
+   "usd": -460.88
+  },
+  "target": {
+   "trades": 108,
+   "usd": 25197.43
+  },
+  "time 16:00": {
+   "trades": 118,
+   "usd": 9890.0
+  }
+ },
+ "fill_bar_stops_from_next_bar": {
+  "trades": 6,
+  "usd": -161.61,
+  "as_stopped_usd": -460.88
+ },
+ "csv_column_sums": {
+  "pyramid_usd": 12745.95,
+  "ib_usd": 9598.63,
+  "day_usd": 22344.58,
+  "note": "the CSV's leg dollars are rounded to the cent row by row (stops and targets are not on the tick) and day_usd is their sum, so its columns sum a few cents off the engine's unrounded totals above"
+ },
  "half_days_if_traded": {
   "legs_usd": -153.52,
   "usd_per_session": 30.1919

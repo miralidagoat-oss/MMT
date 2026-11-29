@@ -566,7 +566,7 @@ def drive_ib(fd, out, a="2021-03-01", b="2023-12-31"):
     O, H_, L, C = D.O, D.H, D.L, D.C
     p = VER["blind60"]
     LG = {"asbuilt": H.LEGS["asbuilt"], "B60": H.LEGS["B60"]}
-    rows, days = [], []
+    rows, days, fb, fb_raw, by_exit = [], [], [], [], {}
     n = dict(drive_days=0, adds=0, ib_trades=0, ib_stop_in_fill_bar=0, ib_both_in_one_bar=0, ib_no_fill=0, half_days=0)
     tot = dict(pyramid=0.0, ib=0.0, half_day_legs_not_traded=0.0)
     for i, d in enumerate(D.days):
@@ -619,6 +619,13 @@ def drive_ib(fd, out, a="2021-03-01", b="2023-12-31"):
                 if res[1] == "stop-fillbar":
                     px, why, jj = E - s_ * 0.25 * A_, 1, j
                     n["ib_stop_in_fill_bar"] += 1
+                    p2, w2, j2 = R7._manage(O, H_, L, C, i, s_, E, E - s_ * 0.25 * A_, E + s_ * 0.50 * A_, j + 1, 264, 0, 1)
+                    fb.append(dict(date=date, side="BUY" if s_ == 1 else "SELL", fill_bar=clock(d, j)[11:], bar_open=O[i, j],
+                                   bar_high=H_[i, j], bar_low=L[i, j], bar_close=C[i, j], entry=round(E, 2), adr=round(A_, 2),
+                                   stop=round(E - s_ * 0.25 * A_, 2), target=round(E + s_ * 0.50 * A_, 2), ib_usd=round(res[0], 2),
+                                   from_next_bar_exit={1: "stop", 2: "target"}.get(w2, "time 16:00"),
+                                   from_next_bar_usd=round((p2 - E) * s_ * PV - COMM_RT, 2)))
+                    fb_raw.append((res[0], (p2 - E) * s_ * PV - COMM_RT))
                 else:
                     px, why, jj = R7._manage(O, H_, L, C, i, s_, E, E - s_ * 0.25 * A_, E + s_ * 0.50 * A_, j, 264, 1, 1)
                 x_ib = res[0]
@@ -629,12 +636,16 @@ def drive_ib(fd, out, a="2021-03-01", b="2023-12-31"):
                          ib_exit_price=round(px, 2),
                          ib_exit_reason=("stop in the fill bar" if res[1] == "stop-fillbar" else "stop") if why == 1
                          else "target" if why == 2 else "time 16:00")
+                e_ = by_exit.setdefault(r["ib_exit_reason"], [0, 0.0])   # the engine's unrounded dollars
+                e_[0] += 1
+                e_[1] += x_ib
         day = H.unit_day(S, LG, d, "B60", None, "risk", 1e9)[0]
         assert abs(day - (x_pyr + x_ib)) < 1e-6, (date, day, x_pyr, x_ib)
         tot["pyramid"] += x_pyr
         tot["ib"] += x_ib
         days.append(day)
-        r.update(pyramid_usd=round(x_pyr, 2), ib_usd=round(x_ib, 2), day_usd=round(day, 2))
+        # the day as the sum of the two rounded legs, so that every row adds up as printed
+        r.update(pyramid_usd=round(x_pyr, 2), ib_usd=round(x_ib, 2), day_usd=round(round(x_pyr, 2) + round(x_ib, 2), 2))
         rows.append(r)
     ref = json.load(open(os.path.join(out, "unit_mar2021.json")))["blind | none | without | Mar 2021 - Dec 2023"]
     mean = float(np.mean(days))
@@ -644,8 +655,22 @@ def drive_ib(fd, out, a="2021-03-01", b="2023-12-31"):
         w = csv.DictWriter(fh, fieldnames=DRIVE_IB_FIELDS, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
+    with open(os.path.join(out, f"drive_ib_{tag}_fillbar_stops.csv"), "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(fb[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(fb)
+    assert sum(v[0] for v in by_exit.values()) == n["ib_trades"] and abs(sum(v[1] for v in by_exit.values()) - tot["ib"]) < 1e-6
     summ = dict(window=f"{a} to {b}", sessions=len(days), usd_total=round(float(np.sum(days)), 2), usd_per_session=round(mean, 4),
                 pyramid_usd=round(tot["pyramid"], 2), ib_usd=round(tot["ib"], 2), counts=n,
+                ib_by_exit={k: dict(trades=v[0], usd=round(v[1], 2)) for k, v in sorted(by_exit.items())},
+                fill_bar_stops_from_next_bar=dict(trades=len(fb), usd=round(sum(y for _, y in fb_raw), 2),
+                                                  as_stopped_usd=round(sum(x_ for x_, _ in fb_raw), 2)),
+                csv_column_sums=dict(pyramid_usd=round(sum(r_["pyramid_usd"] for r_ in rows), 2),
+                                     ib_usd=round(sum(r_["ib_usd"] for r_ in rows), 2),
+                                     day_usd=round(sum(r_["day_usd"] for r_ in rows), 2),
+                                     note="the CSV's leg dollars are rounded to the cent row by row (stops and targets are not "
+                                          "on the tick) and day_usd is their sum, so its columns sum a few cents off the "
+                                          "engine's unrounded totals above"),
                 half_days_if_traded=dict(legs_usd=round(tot["half_day_legs_not_traded"], 2),
                                          usd_per_session=round((float(np.sum(days)) + tot["half_day_legs_not_traded"]) / len(days), 4)),
                 checks="every pyramid equals engine.pyramid (fix_gap) and every IB engine.ib_breakout to the cent; every day equals "
@@ -725,7 +750,17 @@ def f8(fd, out):
     print(json.dumps(summ, indent=1))
 
 
-OUT_VAR = {"book": dict(), "skip": dict(legs=("pyr", "ib")), "on->F8": dict(legs=("F8", "pyr", "ib"))}
+OUT_VAR = {"book": dict(), "skip": dict(legs=("pyr", "ib")), "on->F8": dict(legs=("F8", "pyr", "ib")),
+           "ib->F8": dict(legs=("on", "pyr", "F8"))}
+
+
+def _unpaid_run(flags):
+    """Longest run of consecutive calendar months without a payout (flags: True = paid)."""
+    best = cur = 0
+    for f in flags:
+        cur = 0 if f else cur + 1
+        best = max(best, cur)
+    return best
 
 
 def _outcome_job(a):
@@ -754,8 +789,15 @@ def _outcome_job(a):
     pts = [dt.date.fromisoformat(cal[i0])] + [dt.date.fromisoformat(cal[i]) for i in pays] + [dt.date.fromisoformat(cal[i1])]
     gaps = [(pts[j + 1] - pts[j]).days / 30.44 for j in range(len(pts) - 1)]
     x = np.asarray(cash[i0:i1 + 1], float)
+    # the other assistant's calendar-month measure: a month is paid if any account of the pool is paid in it; the
+    # longest run of unpaid months, over the window and in every 12-month window started monthly (r141's design)
+    months = sorted({cal[i][:7] for i in range(i0, i1 + 1)})
+    paid = {cal[i][:7] for i in pays}
+    flags = [m in paid for m in months]
+    w12 = [_unpaid_run(flags[q:q + 12]) for q in range(len(flags) - 11)]
     return a, dict(M=p["M"], W=p["W"], months_paid=p["months_paid"], gap=p["gap"], dry4=sum(g >= 4.0 for g in gaps),
-                   payouts=sum(1 for k, kind, _, _ in ev if kind == "payout" and i0 <= k - k0 <= i1), sd_day=float(x.std(ddof=1)))
+                   payouts=sum(1 for k, kind, _, _ in ev if kind == "payout" and i0 <= k - k0 <= i1), sd_day=float(x.std(ddof=1)),
+                   run=_unpaid_run(flags), p_run4_12m=float(np.mean([r >= 4 for r in w12])))
 
 
 def outcomes(fd, out):
@@ -782,10 +824,15 @@ def outcomes(fd, out):
                                   longest_gap_months_max=round(float(np.max([r["gap"] for r in rs])), 1),
                                   dry_spells_4m=round(float(np.mean([r["dry4"] for r in rs])), 2),
                                   payouts=round(float(np.mean([r["payouts"] for r in rs])), 1),
-                                  pool_daily_sd_usd=round(float(np.mean([r["sd_day"] for r in rs])), 1))
+                                  pool_daily_sd_usd=round(float(np.mean([r["sd_day"] for r in rs])), 1),
+                                  unpaid_months_longest_run=round(float(np.mean([r["run"] for r in rs])), 2),
+                                  p_unpaid_run_4m_in_12m_windows_pct=round(100.0 * float(np.mean([r["p_run4_12m"] for r in rs])), 1),
+                                  # each start's own figure, starts 0, 5, ... 55 sessions after Nov 15 2021
+                                  by_start=dict(dry_spells_4m=[r["dry4"] for r in rs], unpaid_months_longest_run=[r["run"] for r in rs],
+                                                longest_gap_months=[round(r["gap"], 2) for r in rs]))
     here = os.path.dirname(os.path.abspath(__file__))
     acc = {(r["variant"], r["account"]): r for r in csv.DictReader(open(os.path.join(here, "results_r7", "accounts.csv")))}
-    for v in ("book", "on->F8"):
+    for v in ("book", "on->F8", "ib->F8"):
         for a in X.ACCTS:
             s_ = summ[f"{v} | {a}"]
             assert (s_["net_per_year"], s_["worst_full_year"]) == (int(acc[(v, a)]["net_5y"]), int(acc[(v, a)]["worst_year_5y"])), (v, a)
@@ -795,6 +842,115 @@ def outcomes(fd, out):
         assert (s_["net_per_year"], s_["worst_full_year"]) == (int(sk[k]["without_5y"]), int(sk[k]["without_worst"])), a
     json.dump(summ, open(os.path.join(out, "f8_outcomes.json"), "w"), indent=1)
     print(json.dumps(summ, indent=1))
+
+
+_CNT = {}
+
+
+def _counting_step(self, d):
+    """r7_accounts.Funded7.step's leg choice with counters (offered, taken, refused by the budget, refused for a position
+    open on the other side); it then runs the real step, and refusals() checks the pool's events are unchanged."""
+    from account import is_half as _half
+    c = _CNT
+    S, r = self.S, self.S.S[d]
+    m = self.m
+    fl = self.lock_after_pay if self.npay > 0 else (self.lock if self.peak >= self.R["mll"] + self.lock else self.peak - self.R["mll"])
+    cushion = self.pnl - fl
+    if cushion >= self.abandon * m and not np.isnan(r["adr"]):
+        room = min(self.day_budget * m, cushion - 10.0 * m)
+        used, adr = 0.0, r["adr"]
+        half = self.improved and _half(d)
+        n = X.funded_size(adr, self.adr_ref * m, nmax=self.R["fundmax"])
+        lg = X.G["legs"][int(d)]
+        c["funded_days"] = c.get("funded_days", 0) + 1
+        c["room_below_full"] = c.get("room_below_full", 0) + int(room < self.day_budget * m)
+
+        def bump(nm, what):
+            e_ = c.setdefault(nm, dict(offered=0, taken=0, refused_budget=0, refused_other_side=0))
+            e_[what] += 1
+        if "on" in self.r7legs:
+            side = S.on_side(d) if self.thr is None else S.on_side(d, self.thr)
+            rk = self.on_stop * adr * PV * n
+            if side != 0 and not (self.on_long_only and side < 0):
+                bump("on", "offered")
+                if used + rk <= room:
+                    used += rk
+                    bump("on", "taken")
+                else:
+                    bump("on", "refused_budget")
+        items = []
+        if "pyr" in self.r7legs and not half and lg["pyr"] is not None:
+            items.append(lg["pyr"])
+        if "ib" in self.r7legs and not half and lg["ib"] is not None:
+            items.append(lg["ib"])
+        for nm in ("F1", "F3", "F8", "F9"):
+            if nm in self.r7legs and not half:
+                items += lg[nm]
+        items.sort(key=lambda x: x[0])
+        taken = []
+        for key, nm, side, rk1, _, xkey in items:
+            bump(nm, "offered")
+            if used + rk1 * n > room:
+                bump(nm, "refused_budget")
+            elif any(ts != side and tk <= key < tx for tk, ts, tx in taken):
+                bump(nm, "refused_other_side")
+            else:
+                used += rk1 * n
+                taken.append((key, side, xkey))
+                bump(nm, "taken")
+    return X.Funded7._real_step(self, d)
+
+
+def refusals(fd, out):
+    """For the other assistant's budget question: in our 5 + 5 pools (the first start, Nov 15 2021, to Nov 20 2026), how
+    often each funded leg is offered, taken, refused by the day budget, or refused because a taken position is open on
+    the other side, for the book, the book without the overnight trade, and F8 in place of it; and F8 against the
+    drive on the sessions that have both (last 5 years, full sessions)."""
+    import research4 as R4
+    from account import is_half as _half
+    X.init(fd, 0.0)
+    S = X.G["D"].S
+    k0 = X.start_k(S, "5y", 0)
+    X.Funded7._real_step = X.Funded7.step
+    res = {}
+    try:
+        for v in ("book", "skip", "on->F8"):
+            for a in X.ACCTS:
+                ek, fk = X.kwargs(a, OUT_VAR[v], 0.0)
+                X.Funded7.step = X.Funded7._real_step
+                ev0 = R4.sim_pool(S, 5, 10, k0, len(S.days), ek, fk)
+                _CNT.clear()
+                X.Funded7.step = _counting_step
+                ev1 = R4.sim_pool(S, 5, 10, k0, len(S.days), ek, fk)
+                assert ev0 == ev1, (v, a)
+                c = {k: (dict(v_) if isinstance(v_, dict) else v_) for k, v_ in _CNT.items()}
+                for nm, e_ in c.items():
+                    if isinstance(e_, dict):
+                        assert e_["offered"] == e_["taken"] + e_["refused_budget"] + e_["refused_other_side"], (v, a, nm)
+                        e_["taken_pct"] = round(100.0 * e_["taken"] / e_["offered"], 1)
+                c["room_below_full_pct"] = round(100.0 * c["room_below_full"] / c["funded_days"], 1)
+                res[f"{v} | {a}"] = c
+    finally:
+        X.Funded7.step = X.Funded7._real_step
+    lo, hi = np.datetime64("2021-11-15").astype(int), np.datetime64("2026-11-20").astype(int)
+    both = same = f8n = drives = 0
+    pp, ff = [], []
+    for d, lg in X.G["legs"].items():
+        if not (lo <= d <= hi) or _half(d):
+            continue
+        f8_ = lg["F8"][0] if lg["F8"] else None
+        f8n += int(f8_ is not None)
+        drives += int(lg["pyr"] is not None)
+        if f8_ is not None and lg["pyr"] is not None:
+            both += 1
+            same += int(f8_[2] == lg["pyr"][2])
+            pp.append(lg["pyr"][4])
+            ff.append(f8_[4])
+    res["F8 against the drive, Nov 15 2021 - Nov 20 2026, full sessions"] = dict(
+        f8_trades=f8n, drive_days=drives, both=both, f8_on_the_drives_side=same,
+        pnl_correlation_on_those_days=round(float(np.corrcoef(pp, ff)[0, 1]), 3))
+    json.dump(res, open(os.path.join(out, "f8_budget.json"), "w"), indent=1)
+    print(json.dumps(res, indent=1))
 
 
 if __name__ == "__main__":
@@ -812,5 +968,7 @@ if __name__ == "__main__":
         f8(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "outcomes":
         outcomes(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "refusals":
+        refusals(sys.argv[2], sys.argv[3])
     else:
         readings(sys.argv[2], sys.argv[3])

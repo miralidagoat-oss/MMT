@@ -1,0 +1,222 @@
+{
+ "book | lucid40": {
+  "funded_days": 4093,
+  "room_below_full": 738,
+  "on": {
+   "offered": 1295,
+   "taken": 1174,
+   "refused_budget": 121,
+   "refused_other_side": 0,
+   "taken_pct": 90.7
+  },
+  "ib": {
+   "offered": 2804,
+   "taken": 2399,
+   "refused_budget": 405,
+   "refused_other_side": 0,
+   "taken_pct": 85.6
+  },
+  "pyr": {
+   "offered": 1979,
+   "taken": 1665,
+   "refused_budget": 314,
+   "refused_other_side": 0,
+   "taken_pct": 84.1
+  },
+  "room_below_full_pct": 18.0
+ },
+ "book | lucid_addon": {
+  "funded_days": 4779,
+  "room_below_full": 844,
+  "ib": {
+   "offered": 3269,
+   "taken": 2810,
+   "refused_budget": 459,
+   "refused_other_side": 0,
+   "taken_pct": 86.0
+  },
+  "pyr": {
+   "offered": 2305,
+   "taken": 1942,
+   "refused_budget": 363,
+   "refused_other_side": 0,
+   "taken_pct": 84.3
+  },
+  "on": {
+   "offered": 1524,
+   "taken": 1414,
+   "refused_budget": 110,
+   "refused_other_side": 0,
+   "taken_pct": 92.8
+  },
+  "room_below_full_pct": 17.7
+ },
+ "book | topstep": {
+  "funded_days": 5085,
+  "room_below_full": 707,
+  "ib": {
+   "offered": 3516,
+   "taken": 3070,
+   "refused_budget": 446,
+   "refused_other_side": 0,
+   "taken_pct": 87.3
+  },
+  "pyr": {
+   "offered": 2406,
+   "taken": 2055,
+   "refused_budget": 351,
+   "refused_other_side": 0,
+   "taken_pct": 85.4
+  },
+  "on": {
+   "offered": 1661,
+   "taken": 1572,
+   "refused_budget": 89,
+   "refused_other_side": 0,
+   "taken_pct": 94.6
+  },
+  "room_below_full_pct": 13.9
+ },
+ "skip | lucid40": {
+  "funded_days": 4545,
+  "room_below_full": 985,
+  "ib": {
+   "offered": 3131,
+   "taken": 3011,
+   "refused_budget": 120,
+   "refused_other_side": 0,
+   "taken_pct": 96.2
+  },
+  "pyr": {
+   "offered": 2199,
+   "taken": 2132,
+   "refused_budget": 67,
+   "refused_other_side": 0,
+   "taken_pct": 97.0
+  },
+  "room_below_full_pct": 21.7
+ },
+ "skip | lucid_addon": {
+  "funded_days": 5064,
+  "room_below_full": 1092,
+  "ib": {
+   "offered": 3514,
+   "taken": 3388,
+   "refused_budget": 126,
+   "refused_other_side": 0,
+   "taken_pct": 96.4
+  },
+  "pyr": {
+   "offered": 2433,
+   "taken": 2355,
+   "refused_budget": 78,
+   "refused_other_side": 0,
+   "taken_pct": 96.8
+  },
+  "room_below_full_pct": 21.6
+ },
+ "skip | topstep": {
+  "funded_days": 5216,
+  "room_below_full": 952,
+  "ib": {
+   "offered": 3615,
+   "taken": 3502,
+   "refused_budget": 113,
+   "refused_other_side": 0,
+   "taken_pct": 96.9
+  },
+  "pyr": {
+   "offered": 2513,
+   "taken": 2440,
+   "refused_budget": 73,
+   "refused_other_side": 0,
+   "taken_pct": 97.1
+  },
+  "room_below_full_pct": 18.3
+ },
+ "on->F8 | lucid40": {
+  "funded_days": 4426,
+  "room_below_full": 682,
+  "ib": {
+   "offered": 3002,
+   "taken": 2235,
+   "refused_budget": 580,
+   "refused_other_side": 187,
+   "taken_pct": 74.5
+  },
+  "pyr": {
+   "offered": 2128,
+   "taken": 2095,
+   "refused_budget": 33,
+   "refused_other_side": 0,
+   "taken_pct": 98.4
+  },
+  "F8": {
+   "offered": 3237,
+   "taken": 3126,
+   "refused_budget": 111,
+   "refused_other_side": 0,
+   "taken_pct": 96.6
+  },
+  "room_below_full_pct": 15.4
+ },
+ "on->F8 | lucid_addon": {
+  "funded_days": 4877,
+  "room_below_full": 741,
+  "F8": {
+   "offered": 3586,
+   "taken": 3465,
+   "refused_budget": 121,
+   "refused_other_side": 0,
+   "taken_pct": 96.6
+  },
+  "ib": {
+   "offered": 3338,
+   "taken": 2490,
+   "refused_budget": 640,
+   "refused_other_side": 208,
+   "taken_pct": 74.6
+  },
+  "pyr": {
+   "offered": 2334,
+   "taken": 2294,
+   "refused_budget": 40,
+   "refused_other_side": 0,
+   "taken_pct": 98.3
+  },
+  "room_below_full_pct": 15.2
+ },
+ "on->F8 | topstep": {
+  "funded_days": 5562,
+  "room_below_full": 321,
+  "F8": {
+   "offered": 4073,
+   "taken": 4000,
+   "refused_budget": 73,
+   "refused_other_side": 0,
+   "taken_pct": 98.2
+  },
+  "ib": {
+   "offered": 3851,
+   "taken": 2988,
+   "refused_budget": 634,
+   "refused_other_side": 229,
+   "taken_pct": 77.6
+  },
+  "pyr": {
+   "offered": 2694,
+   "taken": 2666,
+   "refused_budget": 28,
+   "refused_other_side": 0,
+   "taken_pct": 99.0
+  },
+  "room_below_full_pct": 5.8
+ },
+ "F8 against the drive, Nov 15 2021 - Nov 20 2026, full sessions": {
+  "f8_trades": 955,
+  "drive_days": 626,
+  "both": 560,
+  "f8_on_the_drives_side": 560,
+  "pnl_correlation_on_those_days": 0.527
+ }
+}

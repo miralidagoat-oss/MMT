@@ -282,7 +282,7 @@ python3 -I r9_honest.py theirs $FD results_r9
 python3 -I r9_honest.py limits $FD results_r9
 python3 -I r9_honest.py design $FD results_r9
 python3 -I r9_honest.py acctlog $FD results_r9 2024-01-02
-python3 -I r9_compare.py export $FD results_r9 2026-10 && python3 -I r9_compare.py readings $FD results_r9 && python3 -I r9_compare.py cutoff $FD results_r9 && python3 -I r9_compare.py dll $FD results_r9 && python3 -I r9_compare.py nights $FD results_r9 && python3 -I r9_compare.py driveib $FD results_r9 && python3 -I r9_compare.py f8 $FD results_r9 && python3 -I r9_compare.py outcomes $FD results_r9
+python3 -I r9_compare.py export $FD results_r9 2026-10 && python3 -I r9_compare.py readings $FD results_r9 && python3 -I r9_compare.py cutoff $FD results_r9 && python3 -I r9_compare.py dll $FD results_r9 && python3 -I r9_compare.py nights $FD results_r9 && python3 -I r9_compare.py driveib $FD results_r9 && python3 -I r9_compare.py f8 $FD results_r9 && python3 -I r9_compare.py outcomes $FD results_r9 && python3 -I r9_compare.py refusals $FD results_r9
 # NQ futures, Jan 2017 - Jun 2019 (the S&P input there is the CFD: the futures file starts in Nov 2019)
 python3 -I prep_nq1m.py NASDAQ100_futures_1m_2016-12-21_2019-06-28.parquet ../../data_nq1619/NQFUT.npz
 cp ../../data_nq1619/NQFUT.npz ../../data_nq1619/NQFUT_V.npz && cp ../../data_mnq/SPXUSD.npz* ../../data_nq1619/
@@ -1293,9 +1293,11 @@ published $30.40.
   other legs that day. m = 2 at 50K (cap 20 at Lucid 50K, 6 at Topstep 50K), m = 1 at Lucid 25K (cap 10; F8 ran at
   25K only in the NQ 2017-19 pools).
 - **Day budget:** $600 x m ($1,200 at 50K, $600 at 25K), never more than the cushion above the loss limit less
-  $10 x m. Legs are taken in the order of their entries (the pyramid at 09:35, F8 and the IB at their fill bars),
-  each only if its planned risk still fits - F8's is 0.25 ADR x $2 x n, held for the rest of the day, win or lose - and
-  no taken position is open on the other side at its entry.
+  $10 x m, set at the session's start. Legs are taken in the order of their entries - in the book the overnight trade
+  first (0.5 ADR x $2 x n), then the pyramid at 09:35 (0.35 ADR x $2 x n, the book's pyramid as built), then F8 and
+  the IB at their fill bars (the IB first when both fill in one bar) - each only if its planned risk still fits: F8's
+  is 0.25 ADR x $2 x n, as is the IB's, held for the rest of the day, win or lose; and only if no taken position is
+  open on the other side at its entry.
 - **Evaluations:** F8 is not traded in them. In "F8 in place of the overnight trade" the funded accounts trade
   F8, the pyramid and the IB, and the evaluations trade as built. (Round 7 reported F8 as an eval trigger separately.)
 
@@ -1305,7 +1307,7 @@ to 0.6; live until 13:00 or 15:30; stop at the open or 0.25 ADR), the one with t
 ADR units (days without a trade as 0; 1 tick a fill) was chosen: t 3.19, $13,828 at 1 MNQ. Out of sample, looked at
 once: Jan 3 2023 - Nov 20 2026, 775 trades, t 3.45 in ADR units, $27,261 at 1 MNQ with 1 tick a fill ($27.10 a
 session over 1,006 sessions, daily Sharpe in dollars 0.099), up in all four years; without slippage and out at the
-15:55 close, $28,058 ($27.89 a session). Two limits on that label: replacing the overnight trade with F8 was allowed
+15:55 close, $28,058 ($27.89 a session; $27,992 without the 30 half-day trades, which the pools skip). Two limits on that label: replacing the overnight trade with F8 was allowed
 because F8 beat it in that same out-of-sample window (PREREG_R7.md, addendum 2), and the account tests ran over the
 last 5 years and since Dec 2019, which include the design period. So F8's setting is out of sample from Jan 3 2023;
 the swap is out of sample only on data no decision used, your NQ Jan 2017 - Jun 2019 (above).
@@ -1328,30 +1330,72 @@ first 5 minutes in ADR, ADR, every price and time, and a note.
   stop reached inside the fill bar counts (6 trades), out at 16:00.
 - $22,344.56 over 735 sessions, $30.40 a session: the pyramid $12,745.96 on 532 drive days (438 adds), the IB
   $9,598.60 on 434 trades (277 days without a fill, none with both sides in one bar). Half days (22) are not
-  traded; trading them would make it $30.19.
+  traded; trading them would make it $30.19. The CSV's dollars are rounded to the cent row by row (stops and targets
+  are not on the tick), so its columns sum to $22,344.58 ($12,745.95 and $9,598.63).
 - Where engines usually part: stops, targets, adds and trails are not rounded to the tick; the IB target needs a
   trade-through; a stop inside the fill bar counts; gap fills at the open; the ADR (14 full sessions, RTH only).
 
 **The other assistant's Lucid outcome measures on our pools** (`r9_compare.py outcomes` → `results_r9/f8_outcomes.json`;
-5 funded + 5 evals, last 5 years, 12 start dates, which converge to one path within months). A dry spell is 4 months
-(4 x 30.44 days) or more between pool payouts, counted from the window's start; "Months paid" is the share of months
-with a payout.
+5 funded + 5 evals, 12 start dates every 5 sessions from Nov 15 2021, each run to Nov 20 2026; they converge to one
+path within months). "Months paid" is the share of calendar months in which any account of the pool was paid (the
+window's first and last months count, partial as they are). Two dry-spell measures: ours counts gaps of 4 x 30.44
+days or more between pool payouts (from the window's start to the first payout, between payouts, and from the last
+to the window's end); the other assistant's is the longest run of unpaid calendar months, and the share of 12-month
+windows (started monthly) whose longest run is 4 months or more. Each figure is the mean of the 12 starts; `by_start`
+in the json gives each start's own.
 
-| Pool | Version | Net a year | Months paid | Dry spells >= 4 months | Longest gap (months) | Daily SD of the pool's cash |
-|---|---|---|---|---|---|---|
-| Lucid 50K, 40% rule | as built | $46,408 | 60.3% | 2 | 6.4 | $968 |
-| | without the overnight trade | $54,137 | 63.6% | 0 | 3.7 | $1,170 |
-| | F8 in place of it | $66,092 | 68.6% | 1 | 6.7 | $1,305 |
-| Lucid 50K, add-on | as built | $58,958 | 66.8% | 2 | 6.1 | $1,160 |
-| | without the overnight trade | $56,295 | 70.2% | 0 | 4.0 | $1,090 |
-| | F8 in place of it | $69,231 | 75.3% | 1 | 4.6 | $1,233 |
-| Topstep 50K | as built | $71,651 | 72.0% | 1 | 6.4 | $1,299 |
-| | without the overnight trade | $70,630 | 68.5% | 0 | 4.0 | $1,213 |
-| | F8 in place of it | $105,242 | 77.0% | 1 | 4.6 | $1,723 |
+| Pool | Version | Net a year | Months paid | Gaps >= 4 x 30.44 days | Longest gap (months) | Longest unpaid run (calendar months) | 12-month windows with a run >= 4 | Daily SD of the pool's cash |
+|---|---|---|---|---|---|---|---|---|
+| Lucid 50K, 40% rule | as built | $46,408 | 60.3% | 2 | 6.4 | 6 | 41.5% | $968 |
+|  | without the overnight trade | $54,137 | 63.6% | 0 | 3.6 | 3.25 | 0.5% | $1,170 |
+|  | F8 in place of the overnight trade | $66,092 | 68.6% | 1 | 6.7 | 6 | 23.1% | $1,305 |
+|  | F8 in place of the IB | $54,933 | 65.3% | 1.17 | 9.1 | 8 | 27.2% | $1,124 |
+| Lucid 50K, add-on | as built | $58,958 | 66.8% | 2 | 6.1 | 5 | 36.9% | $1,160 |
+|  | without the overnight trade | $56,295 | 70.2% | 0 | 4.0 | 3 | 0.0% | $1,090 |
+|  | F8 in place of the overnight trade | $69,231 | 75.3% | 1 | 4.6 | 4 | 19.0% | $1,233 |
+|  | F8 in place of the IB | $59,370 | 67.0% | 1.17 | 6.8 | 6 | 23.1% | $1,148 |
+| Topstep 50K | as built | $71,651 | 72.0% | 1 | 6.4 | 5 | 20.5% | $1,299 |
+|  | without the overnight trade | $70,630 | 68.5% | 0 | 4.0 | 3 | 0.0% | $1,213 |
+|  | F8 in place of the overnight trade | $105,242 | 77.0% | 1 | 4.6 | 4 | 19.0% | $1,723 |
+|  | F8 in place of the IB | $98,798 | 70.3% | 1.17 | 6.8 | 6 | 23.1% | $1,774 |
 
-Against the book as built, F8 in place of the overnight trade paid in more months and had fewer or as many 4-month
-dry spells, with a larger daily swing. Against the book without the overnight trade, which had no 4-month dry spell
-at all, F8 added money and brought one dry spell back.
+Every version has a long dry spell that begins in the second half of 2023. The book as built went without a payout
+from Sep 2023 to Mar 27 2024 (6.1 to 6.4 months), and at Lucid it had a second one, from Oct 31 2025 (40% rule, 6.4
+months, its longest) or Dec 31 2025 (add-on, 4.4 months) to May 14 2026; neither F8 version has a gap of 4 x 30.44
+days there. F8 in place of the overnight trade went without one until Feb 2 2024 (4.6 months; 6.7 at Lucid 40%, from
+Jul 13 2023, a little longer than the book's longest there); F8 in place of the IB until Apr 15 2024 (6.8 months; 9.1
+at Lucid 40%, from Jul 13 2023); the book without the overnight trade from Sep 20 2023 to Jan 19 2024 with the add-on
+and at Topstep, 121 days, less than a day short of 4 x 30.44 (at Lucid 40% its longest was 111 days, Nov 6 2025 to
+Feb 25 2026). Against the book as built, F8 in place
+of the overnight trade paid in more months in all three pools, with fewer or as many long gaps, unpaid runs no
+longer, fewer dry 12-month windows, and a larger daily swing. F8 in place of the IB (the overnight trade kept: the
+other assistant's r141 structure, with our F8 rule) was mixed, and its worst dry spell was longer than the book's in
+every pool. The calendar measure also counts the wait for the first payout: the 3 starts in November 2021 have none
+until Feb 10 or March 2022, and a March payout makes Nov - Feb a run of 4 (at Lucid 40% without the overnight trade,
+that version's only one). Our 12-month windows are slices of one continuous path, so only the windows that open at
+the start hold that wait; windows that each start fresh would all hold it.
+
+**How F8 shares the day budget** (`r9_compare.py refusals` → `results_r9/f8_budget.json`; the first start, Nov 15
+2021 to Nov 20 2026, counted in the pools' own leg choice, which is checked to give the same pool events). With F8 in
+place of the overnight trade, F8 was taken on 96.6% to 98.2% of the times it triggered in a funded account and the
+pyramid on 98.3% to 99.0%, but the IB on only 74.5% to 77.6%: 16.5% to 19.3% of its fills found the budget spent
+and 5.9% to 6.2% met F8 open on the other side. In the book as built the overnight trade, taken first, leaves the
+pyramid refused by the budget 14.6% to 15.9% of the time and the IB 12.7% to 14.4%; without the overnight trade,
+2.9% to 3.8%. On drive days F8 adds to the drive: on all 560 sessions of the last 5 years with both
+legs (955 F8 trades and 626 drive days, full sessions), F8 filled on the drive's side, and the two legs' P&L
+correlate at 0.53 on those days.
+
+**The gap with the other engine** (Mar 2021 - Dec 2023, the same 735 sessions and 22 half days on both sides):
+$22,344.56 here against $23,356.07 there. The pyramid: $12,745.96 on 532 drive days and 438 adds
+here, $12,580.38 on 529 and 432 there. The IB: $9,598.60 here against $10,775.67, both on 434 trades. By exit:
+targets 108 / $25,197.43 against 111 / $25,634.46; stops 208 / -$25,488.83 (6 of them inside the 5-minute fill bar)
+against 205 / -$25,150.37; 16:00 exits 118 / $9,890.00 against 118 / $10,291.57. Managed from the next bar
+instead, the 6 fill-bar stops make -$161.61 instead of -$460.88: only 2023-03-13 changes, to a target, +$299.27.
+That bar opened at 11,886.25, already under the stop level (11,898.62), and its low (11,883.00) was 3.25 points under
+the open, so the low most likely came before the rally through the entry (11,948.50); 5-minute bars cannot show the
+order. Both engines report the same rules, so we put the other $878 down to the data: ours is the user's MNQ file
+(MNQ's front contract as traded, 5-minute bars), the other's NQ in 1-minute bars. A join on the date will show it day
+by day (`drive_ib_2021-03_2023-12_fillbar_stops.csv` has the 6 fill bars).
 
 ## Data (history: the research's earlier series)
 
