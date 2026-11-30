@@ -320,6 +320,31 @@ python3 -I nq1719.py ../../data_nq1619 results_nq1719 && python3 -I nq1719.py --
 python3 -I site_r8.py results_site_r8
 ```
 
+## Your friend's ladder and the pause rule (Nov 30 2026; `friend_ladder.py`, `pause_test.py`): written, not yet run
+
+- `friend_ladder.py`: your friend's plan of Nov 25 (Lucid 25K evals from your own pocket, 1-3 a month, until the first
+  payout; then Topstep 25K, reserve evals, 50Ks at a $3,000 reserve and 150Ks at $5,400, all paid from payouts) on 205
+  starts every 5 sessions, Dec 2019 - Nov 2023, 36 months each, "thin" and "reserve first". Its docstring lists what
+  is assumed. It reports the typical year 1-3, the middle half, the restart rate and every start whose spare cash falls
+  below -$250 after the first payout (`runs.csv`, `summary.csv`). `--pause` adds the pause rule (`pause_runs.csv`,
+  `pause_summary.csv`).
+- `pause_test.py`: the slow start (`plan_v27.py --skip`'s keep row: 12 and 14 of 153 starts out of money from $1,000
+  and $3,000) with a pause on buying new accounts and on plan steps while the spare cash made less than T over the last
+  W sessions (from the first payout; W = 10, 20, 40, 60, T = $0, -$500, -$1,500; "keep 1" or "full stop"). The run
+  without a pause must equal the published slow start first (`pause_slow_start.csv`, `pause_runs.csv`).
+
+Neither has run on your data yet: the session that wrote the ladder stopped on Nov 30, and its `data_es` folder was in
+that session's container only. Rebuilding it needs your two files, which are not in this repository:
+`MICRONASDAQ100_futures_5m_2019-12-01_2026-11-23.parquet` and `SP500_futures_5m_2019-11-29_2026-11-28.parquet`
+(*Reproduce* above). `research7.py`, which the slow start's accounts use, also reads `data_es/NQFUT_V.npz` (the MNQ
+bars with volume), which *Reproduce* does not build. Both scripts were run end to end on random bars only, to check
+that they work.
+
+```bash
+python3 -I friend_ladder.py ../../data_es results_friend_ladder --pause
+python3 -I pause_test.py ../../data_es results_pause
+```
+
 ## Real S&P 500 futures: the research rechecked (Nov 28 2026)
 
 Every pool, plan and decision of rounds 7 to 9 was rerun on the S&P 500 futures input (`prep_es.py`, see *Your MNQ file and real S&P 500 futures* above), with nothing else changed: the same scripts, settings, start dates, noise bands (rebuilt on the new input) and pre-registered rules. The sections after this one give each round as it was first published, on the S&P 500 CFD input; their result folders now hold the futures reruns, and the CFD figures are in git history (commit `3297aba`). Every decision below is the same rule applied to both inputs.
