@@ -17,7 +17,12 @@ futures, including several Lucid accounts side by side.
   table and account tests, the NQ 2017-19 pools, the exports for the other engine and their outcome table) is as
   first run, with the wrong entry. In our pools F8 in place of the overnight trade now makes $54,481 / $48,906 / $94,116 a year
   at Lucid 40% / Lucid add-on / Topstep 50K, against $54,137 / $56,295 / $70,630 without the overnight trade, with fewer paid
-  months at both Lucid accounts. Nothing you trade changes: F8 was never in the indicator or the plan, the book's IB,
+  months at both Lucid accounts. That is still an upper bound: on 165 sessions (79 design, 86 out of sample) the 09:35 bar opened between
+  the levels and touched both, which the corrected entry counts as no trade, while a live OCO fills one side. Given
+  to the side nearer the bar's open, the out-of-sample result is $9,583 (t 1.09); charged the worse side,
+  -$716 (t -0.13); the other assistant's 1-minute data puts it near $8 a session (t about 1.0). In the
+  pools F8 in place of the overnight trade then makes $42,108 / $44,775 / $85,248 a year (nearer side) or
+  $30,831 / $30,185 / $60,616 (worse side). Nothing you trade changes: F8 was never in the indicator or the plan, the book's IB,
   which uses the same kind of orders, never had a bar touching both its levels on your file (0 of 1,298 sessions),
   and the ORB leg enters at market.
 - **Your MNQ file and real S&P 500 futures (Nov 23-28 2026):** every published figure comes from your futures files and nothing else for prices: your MNQ file (Dec 2019 - Nov 20 2026) for every trade and, since Nov 28, your S&P 500 futures file for the overnight signal's S&P input (it was an S&P 500 CFD). Over the last 5 years your Topstep plan (50K, 5 XFAs + 5 Combines, Standard payouts, No Activation Fee path) made $71,651 a year after every cost, worst full year $39,333, and your Lucid plan (5 funded + 5 evals with the add-on, each closed after its 4th payout) $58,958. On the CFD input they were $73,075 ($47,523) and $58,262: the score is 99.86% correlated across the two inputs, but the pools follow one path and a few overnight trades that cross the cutoff move them. See *Your MNQ file and real S&P 500 futures* below. The next two bullets give what the futures changed; the round 7 to 9 bullets after them are as first published, on the S&P 500 CFD input, and the rest are the research's findings on its earlier series.
@@ -1283,7 +1288,7 @@ python3 -I r9_honest.py acctlog FUT_DATA_DIR results_r9 2024-01-02 # one funded 
 
 *Correction (Nov 30 2026): the F8 here is as first run, with the wrong entry (see the correction at the top). With the entry corrected the
 published setting makes $11,344 out of sample (t 1.42), not $27,261, and the F8 rows of the outcome table below become $54,481 / $48,906 / $94,116 a year
-(months paid 61.9% / 61.9% / 72.0%) in place of the overnight trade and $33,792 / $41,009 / $68,167 in place of the IB. The drive + IB figures
+(months paid 61.9% / 61.9% / 72.0%) in place of the overnight trade and $33,792 / $41,009 / $68,167 in place of the IB (upper bounds; see the correction at the top). The drive + IB figures
 are unaffected.*
 
 `r9_compare.py f8` and `r9_compare.py driveib` (results in `results_r9/`). Every row is checked against the engine:

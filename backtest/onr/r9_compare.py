@@ -1055,6 +1055,42 @@ def _f8_kernel_gap_first():
     return k_f8_gf
 
 
+def _f8_side_pts(D, i, s, px, j, xmode):
+    """One F8 side from its fill: points net of the screen's costs (xmode 0: 1 tick a fill and $1.00/RT) or gross
+    (xmode 1, the pools' convention, costs added by the caller)."""
+    A_ = D.adr[i]
+    ex, _, _ = R7._manage(D.O, D.H, D.L, D.C, i, s, px, px - s * 0.25 * A_, np.nan, j, 264, 1, xmode)
+    return (ex - px) * s - (1.0 if xmode == 0 else 0.0)
+
+
+def _f8_ambiguous_entry(rule):
+    """The corrected entry, with a bar that opens between the levels and touches both (a live OCO fills one side;
+    5-minute bars cannot say which) given to the side whose level is nearer the bar's open ("nearer"; a tie goes to
+    the worse side) or to the worse of the two sides ("worse", a lower bound). For the pools: reads X.G["D"]."""
+    def entry(O, H, L, i, buy, sell, j0, j1):
+        for j in range(j0, j1 + 1):
+            if np.isnan(O[i, j]):
+                continue
+            o, bok, sok = O[i, j], not np.isnan(buy), not np.isnan(sell)
+            if bok and o >= buy:
+                return 1, j, o
+            if sok and o <= sell:
+                return -1, j, o
+            hu, hd = bok and H[i, j] >= buy, sok and L[i, j] <= sell
+            if hu and hd:
+                D = X.G["D"]
+                up, dn = _f8_side_pts(D, i, 1, buy, j, 1), _f8_side_pts(D, i, -1, sell, j, 1)
+                worse = 1 if up <= dn else -1
+                s_ = worse if rule == "worse" or (buy - o) == (o - sell) else (1 if (buy - o) < (o - sell) else -1)
+                return s_, j, buy if s_ == 1 else sell
+            if hu:
+                return 1, j, buy
+            if hd:
+                return -1, j, sell
+        return 0, -1, np.nan
+    return entry
+
+
 def f8fix(fd, out):
     """F8 with the corrected entry: (1) the published pick as built and corrected, with the skipped sessions counted;
     (2) the 60 F8 configurations re-screened, the same design-period selection and the same out-of-sample rule as
@@ -1091,6 +1127,45 @@ def f8fix(fd, out):
         sessions_with_a_signal_bar_touching_both=skipped, of_which_the_bar_opened_beyond_a_level=opened,
         their_pnl_at_the_screen_costs_usd=round(float(np.sum(opened_usd)), 2),
         per_trade_usd=round(float(np.mean(opened_usd)), 2), winners_pct=round(100.0 * float(np.mean(np.array(opened_usd) > 0)), 1))
+    # (1b) the published pick with the bars that open between the levels and touch both skipped, given to the nearer
+    # side, or charged the worse side; screen convention, t in ADR units over research7.stats' sessions
+    br = {}
+    for lab, mask in (("design", D.design), ("out of sample", D.oos)):
+        idx = [i for i in range(D.n) if mask[i] and np.isfinite(D.adr[i])]
+        for rule in ("skip", "nearer", "worse"):
+            pts, amb = [], []
+            for i in idx:
+                p_ = None
+                if np.isfinite(Xs[i]) and np.isfinite(O[i, 186]):
+                    op = O[i, 186]
+                    buy, sell = math.ceil((op + 0.2 * Xs[i]) / 0.25) * 0.25, math.floor((op - 0.2 * Xs[i]) / 0.25) * 0.25
+                    for j in range(187, 228):
+                        if np.isnan(O[i, j]):
+                            continue
+                        o = O[i, j]
+                        if o >= buy or o <= sell:
+                            p_ = _f8_side_pts(D, i, 1 if o >= buy else -1, o, j, 0)
+                            break
+                        hu, hd = H_[i, j] >= buy, L[i, j] <= sell
+                        if hu and hd:
+                            if rule != "skip":
+                                up, dn = _f8_side_pts(D, i, 1, buy, j, 0), _f8_side_pts(D, i, -1, sell, j, 0)
+                                near = up if (buy - o) < (o - sell) else dn if (o - sell) < (buy - o) else min(up, dn)
+                                p_ = min(up, dn) if rule == "worse" else near
+                            amb.append(0.0 if p_ is None else p_)
+                            break
+                        if hu or hd:
+                            p_ = _f8_side_pts(D, i, 1 if hu else -1, buy if hu else sell, j, 0)
+                            break
+                pts.append(0.0 if p_ is None else p_)
+            pts = np.array(pts)
+            x_ = pts / np.array([D.adr[i] for i in idx])
+            br[f"{lab} | {rule}"] = dict(sessions=len(idx), usd_1mnq=round(float(pts.sum() * PV), 2),
+                                         usd_per_session=round(float(pts.sum() * PV / len(idx)), 2),
+                                         t_adr=round(float(x_.mean() / x_.std(ddof=1) * math.sqrt(len(x_))), 2),
+                                         ambiguous_bars=len(amb), ambiguous_usd=round(float(np.sum(amb) * PV), 2))
+    assert abs(br["out of sample | skip"]["usd_1mnq"] - 11344.17) < 0.05
+    res["the published pick, ambiguous bars skipped / nearer side / worse side"] = br
     # (2) the F8 family re-screened
     orig = R7.k_f8
     fam = [c for c in R7.configs() if c["fam"] == "F8"]
@@ -1155,6 +1230,23 @@ def f8fix(fd, out):
                 (q["net_per_year"], q["months_with_payout_pct"], q["longest_gap_months"]), (v, a)
         pools[f"{v} | {a}"] = e_
     res["pools, last 5 years, 12 starts, F8 corrected"] = pools
+    # (3b) F8 in place of the overnight trade with the ambiguous bars given to the nearer side or the worse side
+    pb = {}
+    for rule in ("nearer", "worse"):
+        R7._stop_entry = _f8_ambiguous_entry(rule)
+        try:
+            X.init(fd, 0.0)
+            jobs = [("on->F8", a, o_) for a in X.ACCTS for o_ in R4.OFFSETS]
+            with get_context("fork").Pool(4) as pool:
+                rr = pool.map(_outcome_job, jobs, chunksize=3)
+        finally:
+            R7._stop_entry = real
+        for a in X.ACCTS:
+            rs = [r for (v, a2, o_), r in rr if a2 == a]
+            pb[f"on->F8 | {a} | {rule}"] = dict(net_per_year=round(float(np.mean([r["M"] for r in rs]))),
+                                               months_with_payout_pct=round(float(np.mean([r["months_paid"] for r in rs])), 1),
+                                               dry_spells_4m=round(float(np.mean([r["dry4"] for r in rs])), 2))
+    res["pools, F8 in place of the overnight trade, ambiguous bars nearer / worse"] = pb
     json.dump(res, open(os.path.join(out, "f8_gapfirst.json"), "w"), indent=1)
     print(json.dumps(res, indent=1))
 

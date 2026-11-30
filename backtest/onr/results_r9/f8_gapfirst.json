@@ -6,6 +6,56 @@
   "per_trade_usd": -88.42,
   "winners_pct": 9.6
  },
+ "the published pick, ambiguous bars skipped / nearer side / worse side": {
+  "design | skip": {
+   "sessions": 783,
+   "usd_1mnq": 7552.36,
+   "usd_per_session": 9.65,
+   "t_adr": 1.65,
+   "ambiguous_bars": 79,
+   "ambiguous_usd": 0.0
+  },
+  "design | nearer": {
+   "sessions": 783,
+   "usd_1mnq": 6731.23,
+   "usd_per_session": 8.6,
+   "t_adr": 1.42,
+   "ambiguous_bars": 79,
+   "ambiguous_usd": -821.13
+  },
+  "design | worse": {
+   "sessions": 783,
+   "usd_1mnq": -1805.14,
+   "usd_per_session": -2.31,
+   "t_adr": -0.07,
+   "ambiguous_bars": 79,
+   "ambiguous_usd": -9357.5
+  },
+  "out of sample | skip": {
+   "sessions": 1006,
+   "usd_1mnq": 11344.17,
+   "usd_per_session": 11.28,
+   "t_adr": 1.42,
+   "ambiguous_bars": 86,
+   "ambiguous_usd": 0.0
+  },
+  "out of sample | nearer": {
+   "sessions": 1006,
+   "usd_1mnq": 9583.22,
+   "usd_per_session": 9.53,
+   "t_adr": 1.09,
+   "ambiguous_bars": 86,
+   "ambiguous_usd": -1760.95
+  },
+  "out of sample | worse": {
+   "sessions": 1006,
+   "usd_1mnq": -716.45,
+   "usd_per_session": -0.71,
+   "t_adr": -0.13,
+   "ambiguous_bars": 86,
+   "ambiguous_usd": -12060.62
+  }
+ },
  "F8 family re-screened": {
   "as built": {
    "top5": [
@@ -252,6 +302,38 @@
    "longest_gap_months": 6.8,
    "p_unpaid_run_4m_in_12m_windows_pct": 41.5,
    "pool_daily_sd_usd": 1365.2
+  }
+ },
+ "pools, F8 in place of the overnight trade, ambiguous bars nearer / worse": {
+  "on->F8 | lucid40 | nearer": {
+   "net_per_year": 42108,
+   "months_with_payout_pct": 56.9,
+   "dry_spells_4m": 1.0
+  },
+  "on->F8 | lucid_addon | nearer": {
+   "net_per_year": 44775,
+   "months_with_payout_pct": 63.6,
+   "dry_spells_4m": 2.0
+  },
+  "on->F8 | topstep | nearer": {
+   "net_per_year": 85248,
+   "months_with_payout_pct": 68.6,
+   "dry_spells_4m": 2.0
+  },
+  "on->F8 | lucid40 | worse": {
+   "net_per_year": 30831,
+   "months_with_payout_pct": 46.9,
+   "dry_spells_4m": 1.0
+  },
+  "on->F8 | lucid_addon | worse": {
+   "net_per_year": 30185,
+   "months_with_payout_pct": 53.6,
+   "dry_spells_4m": 3.0
+  },
+  "on->F8 | topstep | worse": {
+   "net_per_year": 60616,
+   "months_with_payout_pct": 60.3,
+   "dry_spells_4m": 2.0
   }
  }
 }
