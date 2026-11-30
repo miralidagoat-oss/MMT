@@ -320,30 +320,37 @@ python3 -I nq1719.py ../../data_nq1619 results_nq1719 && python3 -I nq1719.py --
 python3 -I site_r8.py results_site_r8
 ```
 
-## Your friend's ladder and the pause rule (Nov 30 2026; `friend_ladder.py`, `pause_test.py`): written, not yet run
+## Your friend's ladder and the pause rule (Nov 30 2026; `prep_fresh.py`, `friend_ladder.py`, `pause_test.py`)
 
-- `friend_ladder.py`: your friend's plan of Nov 25 (Lucid 25K evals from your own pocket, 1-3 a month, until the first
-  payout; then Topstep 25K, reserve evals, 50Ks at a $3,000 reserve and 150Ks at $5,400, all paid from payouts) on 205
-  starts every 5 sessions, Dec 2019 - Nov 2023, 36 months each, "thin" and "reserve first". Its docstring lists what
-  is assumed. It reports the typical year 1-3, the middle half, the restart rate and every start whose spare cash falls
-  below -$250 after the first payout (`runs.csv`, `summary.csv`). `--pause` adds the pause rule (`pause_runs.csv`,
-  `pause_summary.csv`).
-- `pause_test.py`: the slow start (`plan_v27.py --skip`'s keep row: 12 and 14 of 153 starts out of money from $1,000
-  and $3,000) with a pause on buying new accounts and on plan steps while the spare cash made less than T over the last
-  W sessions (from the first payout; W = 10, 20, 40, 60, T = $0, -$500, -$1,500; "keep 1" or "full stop"). The run
-  without a pause must equal the published slow start first (`pause_slow_start.csv`, `pause_runs.csv`).
+**The data.** The folder the research ran on was lost with the session that built it, and your original files with it.
+You re-exported NQ (the full-size contract; MNQ's prices) and ES in 1-minute bars, Nov 2018 - Nov 27 2026.
+`prep_fresh.py` joins the parts (every overlapping minute identical), makes 5-minute bars, cuts NQ to the original MNQ
+file's span (492,965 bars and 1,803 sessions against 492,923 and 1,803: the same 153 slow starts from Dec 20 2019) and
+back-adjusts ES at its rolls by the gap across the roll session's open, without the S&P CFD (its sources cannot be
+downloaded from the container; see the docstring). ES from Nov 2018 covers the score's lookback. On these files the
+slow start without a pause ran out in 10 of 153 starts from $1,000 (12 on the originals) and 9 from $3,000 (14), and a
+typical start made a little more; every comparison below is on the new files.
 
-Neither has run on your data yet: the session that wrote the ladder stopped on Nov 30, and its `data_es` folder was in
-that session's container only. Rebuilding it needs your two files, which are not in this repository:
-`MICRONASDAQ100_futures_5m_2019-12-01_2026-11-23.parquet` and `SP500_futures_5m_2019-11-29_2026-11-28.parquet`
-(*Reproduce* above). `research7.py`, which the slow start's accounts use, also reads `data_es/NQFUT_V.npz` (the MNQ
-bars with volume), which *Reproduce* does not build. Both scripts were run end to end on random bars only, to check
-that they work.
+**The pause** (`results_pause/pause_slow_start.csv`): from the first payout, no new account and no plan step while the
+spare cash made less than T over the last W sessions. Every rule with W of 20 sessions or more cut the run-outs to 0
+from both amounts; at W = 10, T = -$1,500 cut none. The cheapest: W = 60 sessions, T = -$1,500, "keep 1" (paused about
+9% of sessions): from $1,000 the typical year 1 / 2 / 3 made $1,597 / $12,985 / $93,216 (no pause $1,597 / $11,939 /
+$90,146), total after 4 years $275,666 against $298,524; from $3,000, $6,828 / $79,379 / $129,205 (no pause $6,828 /
+$89,449 / $128,855), after 4 years $382,917 against $417,238. Tighter rules pause more and
+cost far more (T = $0 pauses 14-46% of sessions). Every run-out here came in one of two dry spells: early 2024 for all
+10 from $1,000 (starts of Feb-Nov 2022, 15-24 months in), early 2021 and early 2024 for $3,000. So the starts are not
+independent tests: any rule that pauses through those two spells "fixes" them, and the best W and T are a fit to them.
 
-```bash
-python3 -I friend_ladder.py ../../data_es results_friend_ladder --pause
-python3 -I pause_test.py ../../data_es results_pause
-```
+**The friend's ladder** (`results_friend_ladder/pause_summary.csv`, `pause_runs.csv`; 205 starts, 36 months, "thin"
+reading): typical year 1 / 2 / 3 made $3,688 / $63,437 / $128,834 at 1 eval a month (middle half $835-9,507 /
+$20,709-100,847 / $71,249-217,494), $5,664 / $70,379 / $126,387 at 2, $9,468 / $70,794 / $109,803 at 3. Fell back
+below -$250 after the first payout, having been back to $0 or more: 19.0%, 15.6%, 18.0% of starts (at 1 a month, 30 of
+the 39 in Feb-May 2022; at 2 and 3 a month more spread out, early 2022 and mid-2023 to early 2024 the most). Ran out and had to start over from your pocket at least once (nothing open and less than an eval's
+price): 73%, 67%, 65%, usually around month 7, and cheap (paid in before the first payout: typically $252 / $402 / $604,
+at most $755 / $1,509 / $2,264). "Reserve first" restarts in almost every start: with $3,000 kept back from the first payout on, the business
+cannot buy anything until it has $3,000, so you keep paying in. The pause does not pay on the ladder: the best (60 sessions below $0, 1 a
+month) cuts the fall-backs to 10.7% from 19.0%, but the weaker quarter of starts makes less over 3 years ($106,671
+against $136,279); the other rules cost more for less.
 
 ## Real S&P 500 futures: the research rechecked (Nov 28 2026)
 
