@@ -317,7 +317,12 @@ def _manage(O, H, L, C, i, side, E0, stop, tgt, j0, jx, emode, xmode):
 
 @njit(cache=True)
 def _stop_entry(O, H, L, i, buy, sell, j0, j1):
-    """First fill of an OCO pair of stop orders live on bars j0..j1. (side, slot, price); side 0 = none or both."""
+    """First fill of an OCO pair of stop orders live on bars j0..j1. (side, slot, price); side 0 = none or both.
+
+    KNOWN ERROR (found Nov 30 2026, README "Correction (Nov 30 2026)"): a bar that touches both levels returns "no trade"
+    even when it OPENED beyond one of them, where a live stop order is filled at that open first. Kept unchanged so that
+    round 7's published results reproduce; F8 is withdrawn, and new work must use r9_compare._stop_entry_gap_first_py.
+    The book's IB (engine.ib_breakout) never had a bar touching both its levels on the MNQ file."""
     for j in range(j0, j1 + 1):
         if np.isnan(O[i, j]):
             continue

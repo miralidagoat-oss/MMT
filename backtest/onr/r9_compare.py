@@ -1006,6 +1006,159 @@ def refusals(fd, out):
     print(json.dumps(res, indent=1))
 
 
+# ------------------------------------------------------------------------------------------------ Nov 30: F8's entry
+# research7._stop_entry treats a bar that touches both stop levels as "no trade" even when the bar OPENED beyond one of
+# them; a live stop order is filled at that open, before the bar trades anywhere else. The corrected entry below fills
+# at the open first; only a bar that opens between the levels and touches both stays "no trade" (its order is unknown).
+def _stop_entry_gap_first_py(O, H, L, i, buy, sell, j0, j1):
+    for j in range(j0, j1 + 1):
+        if np.isnan(O[i, j]):
+            continue
+        o, bok, sok = O[i, j], not np.isnan(buy), not np.isnan(sell)
+        if bok and o >= buy:
+            return 1, j, o
+        if sok and o <= sell:
+            return -1, j, o
+        hu, hd = bok and H[i, j] >= buy, sok and L[i, j] <= sell
+        if hu and hd:
+            return 0, -2, np.nan
+        if hu:
+            return 1, j, buy
+        if hd:
+            return -1, j, sell
+    return 0, -1, np.nan
+
+
+def _f8_kernel_gap_first():
+    """research7.k_f8 with the corrected entry, compiled on first use."""
+    from numba import njit
+    RTH0, RTH1, single = R7.RTH0, R7.RTH1, R7._single
+    entry = njit(_stop_entry_gap_first_py)
+
+    @njit
+    def k_f8_gf(O, H, L, C, adr, X_, k, cut, smode, flip, g, rt, sf, side, es, ep):
+        for i in range(O.shape[0]):
+            A = adr[i]
+            op = O[i, RTH0]
+            if np.isnan(A) or np.isnan(X_[i]) or np.isnan(op):
+                continue
+            buy = math.ceil((op + k * X_[i]) / 0.25) * 0.25
+            sell = math.floor((op - k * X_[i]) / 0.25) * 0.25
+            s0, j, px = entry(O, H, L, i, buy, sell, RTH0 + 1, cut - 1)
+            if s0 == 0:
+                continue
+            dist = ((px - op) * s0) if smode == 0 else 0.25 * A
+            if dist < 0.25:
+                continue
+            s = -s0 if flip else s0
+            single(O, H, L, C, i, s, px, dist, 0.0, j, RTH1, 1, 1, g, rt, sf, side, es, ep)
+    return k_f8_gf
+
+
+def f8fix(fd, out):
+    """F8 with the corrected entry: (1) the published pick as built and corrected, with the skipped sessions counted;
+    (2) the 60 F8 configurations re-screened, the same design-period selection and the same out-of-sample rule as
+    research7.decide; (3) our 5 + 5 pools (last 5 years, 12 starts) with the corrected F8 leg. The as-built kernel must
+    reproduce results_r7/all_configs.json and the book's pools must equal results_r9/f8_outcomes.json."""
+    from multiprocessing import get_context
+    import research4 as R4
+    res = {}
+    D = R7.load(fd)
+    P = R7.Inputs(D)
+    O, H_, L, C = D.O, D.H, D.L, D.C
+    here = os.path.dirname(os.path.abspath(__file__))
+    pub = {r["id"]: r for r in json.load(open(os.path.join(here, "results_r7", "all_configs.json")))}
+    # (1) the published pick, session by session
+    Xs = P.f8x["stretch"]
+    skipped = opened = 0
+    opened_usd = []
+    for i in range(D.n):
+        if np.isnan(D.adr[i]) or np.isnan(Xs[i]) or np.isnan(O[i, 186]):
+            continue
+        op = O[i, 186]
+        buy, sell = math.ceil((op + 0.2 * Xs[i]) / 0.25) * 0.25, math.floor((op - 0.2 * Xs[i]) / 0.25) * 0.25
+        if R7._stop_entry(O, H_, L, i, buy, sell, 187, 227)[0] != 0:
+            continue
+        s_, j, px = _stop_entry_gap_first_py(O, H_, L, i, buy, sell, 187, 227)
+        hit = [j_ for j_ in range(187, 228) if not np.isnan(O[i, j_]) and (H_[i, j_] >= buy or L[i, j_] <= sell)]
+        if hit and H_[i, hit[0]] >= buy and L[i, hit[0]] <= sell:
+            skipped += 1
+            if s_ != 0:
+                opened += 1
+                ex, _, _ = R7._manage(O, H_, L, C, i, s_, px, px - s_ * 0.25 * D.adr[i], np.nan, j, 264, 1, 0)
+                opened_usd.append(((ex - px) * s_ - 0.5) * PV - COMM_RT)    # the screen's costs: $1.00/RT + 1 tick a fill
+    res["the published pick, sessions skipped as both levels in one bar"] = dict(
+        sessions_with_a_signal_bar_touching_both=skipped, of_which_the_bar_opened_beyond_a_level=opened,
+        their_pnl_at_the_screen_costs_usd=round(float(np.sum(opened_usd)), 2),
+        per_trade_usd=round(float(np.mean(opened_usd)), 2), winners_pct=round(100.0 * float(np.mean(np.array(opened_usd) > 0)), 1))
+    # (2) the F8 family re-screened
+    orig = R7.k_f8
+    fam = [c for c in R7.configs() if c["fam"] == "F8"]
+    screens = {}
+    try:
+        for conv, kern in (("as built", orig), ("gap first", _f8_kernel_gap_first())):
+            R7.k_f8 = kern
+            rows = []
+            for c in fam:
+                r = R7.run(P, c)
+                rows.append(dict(c=c, r=r, design=R7.stats(D, r, D.design), oos=R7.stats(D, r, D.oos), oos2=R7.stats(D, r, D.oos, slip=2 * R7.SLIP1)))
+            if conv == "as built":
+                for x in rows:
+                    q = pub[x["c"]["id"]]
+                    assert (x["design"]["trades"], x["oos"]["trades"]) == (q["design"]["trades"], q["oos"]["trades"])
+                    assert abs(x["design"]["t"] - q["design"]["t"]) < 1e-9 and abs(x["oos"]["t"] - q["oos"]["t"]) < 1e-9
+            cand = sorted([x for x in rows if x["design"]["trades"] >= 60], key=lambda x: -x["design"]["t"])
+            best = cand[0]
+            o = best["oos"]
+            yrs = [o["by_year"].get(y, 0.0) for y in (2023, 2024, 2025, 2026)]
+            ctl = R7.control(D, P, best["c"], best["r"], np.random.default_rng(20261127))
+            rule = dict(P1_oos_t_at_least_2=bool(o["t"] >= 2.0), P2_three_of_four_years_up=bool(sum(y > 0 for y in yrs) >= 3),
+                        P3_beats_its_control=bool((ctl is None) or (np.isfinite(ctl[1]) and ctl[0] > ctl[1])),
+                        P4_two_tick_net_positive=bool(best["oos2"]["net_adr"] > 0), P5_thirty_trades=bool(o["trades"] >= 30))
+            pick = [x for x in rows if x["c"]["id"] == F8_ID][0]
+            screens[conv] = dict(
+                top5=[dict(id=x["c"]["id"], design_t=round(x["design"]["t"], 2), design_trades=x["design"]["trades"],
+                           oos_t=round(x["oos"]["t"], 2), oos_trades=x["oos"]["trades"], oos_usd_1mnq=round(x["oos"]["usd_1mnq"], 2))
+                      for x in cand[:5]],
+                selected=best["c"]["id"], selected_oos_years_adr=[round(y, 2) for y in yrs], rule=rule, passes=all(rule.values()),
+                published_pick=dict(design_t=round(pick["design"]["t"], 2), design_trades=pick["design"]["trades"],
+                                    design_usd_1mnq=round(pick["design"]["usd_1mnq"], 2), oos_t=round(pick["oos"]["t"], 2),
+                                    oos_trades=pick["oos"]["trades"], oos_usd_1mnq=round(pick["oos"]["usd_1mnq"], 2),
+                                    oos_usd_per_session=round(pick["oos"]["usd_1mnq"] / pick["oos"]["sessions"], 2)))
+    finally:
+        R7.k_f8 = orig
+    assert screens["as built"]["selected"] == F8_ID and screens["as built"]["passes"]
+    res["F8 family re-screened"] = screens
+    # (3) the pools with the corrected F8 leg
+    real = R7._stop_entry
+    R7._stop_entry = _stop_entry_gap_first_py
+    try:
+        X.init(fd, 0.0)
+        jobs = [(v, a, o_) for v in OUT_VAR for a in X.ACCTS for o_ in R4.OFFSETS]
+        with get_context("fork").Pool(4) as pool:
+            rr = pool.map(_outcome_job, jobs, chunksize=3)
+    finally:
+        R7._stop_entry = real
+    agg = {}
+    for (v, a, o_), r in rr:
+        agg.setdefault((v, a), []).append(r)
+    po = json.load(open(os.path.join(here, "results_r9", "f8_outcomes.json")))
+    pools = {}
+    for (v, a), rs in agg.items():
+        m_ = lambda k: float(np.mean([r[k] for r in rs]))  # noqa: E731
+        e_ = dict(net_per_year=round(m_("M")), worst_full_year=round(m_("W")), months_with_payout_pct=round(m_("months_paid"), 1),
+                  dry_spells_4m=round(m_("dry4"), 2), longest_gap_months=round(m_("gap"), 1),
+                  p_unpaid_run_4m_in_12m_windows_pct=round(100.0 * m_("p_run4_12m"), 1), pool_daily_sd_usd=round(m_("sd_day"), 1))
+        if v in ("book", "skip"):    # no F8 in them: must equal the published pools
+            q = po[f"{v} | {a}"]
+            assert (e_["net_per_year"], e_["months_with_payout_pct"], e_["longest_gap_months"]) == \
+                (q["net_per_year"], q["months_with_payout_pct"], q["longest_gap_months"]), (v, a)
+        pools[f"{v} | {a}"] = e_
+    res["pools, last 5 years, 12 starts, F8 corrected"] = pools
+    json.dump(res, open(os.path.join(out, "f8_gapfirst.json"), "w"), indent=1)
+    print(json.dumps(res, indent=1))
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "export":
         export(sys.argv[2], sys.argv[3], *(sys.argv[4:5] or ["2026-10"]))
@@ -1023,5 +1176,7 @@ if __name__ == "__main__":
         outcomes(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "refusals":
         refusals(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "f8fix":
+        f8fix(sys.argv[2], sys.argv[3])
     else:
         readings(sys.argv[2], sys.argv[3])

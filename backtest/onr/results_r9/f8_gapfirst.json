@@ -1,0 +1,257 @@
+{
+ "the published pick, sessions skipped as both levels in one bar": {
+  "sessions_with_a_signal_bar_touching_both": 416,
+  "of_which_the_bar_opened_beyond_a_level": 251,
+  "their_pnl_at_the_screen_costs_usd": -22192.64,
+  "per_trade_usd": -88.42,
+  "winners_pct": 9.6
+ },
+ "F8 family re-screened": {
+  "as built": {
+   "top5": [
+    {
+     "id": "F8|stretch|k0.2|until13:00|stop_0.25adr",
+     "design_t": 3.19,
+     "design_trades": 593,
+     "oos_t": 3.45,
+     "oos_trades": 775,
+     "oos_usd_1mnq": 27260.72
+    },
+    {
+     "id": "F8|stretch|k0.2|until15:30|stop_0.25adr",
+     "design_t": 3.19,
+     "design_trades": 593,
+     "oos_t": 3.45,
+     "oos_trades": 775,
+     "oos_usd_1mnq": 27260.72
+    },
+    {
+     "id": "F8|stretch|k0.3|until13:00|stop_0.25adr",
+     "design_t": 2.71,
+     "design_trades": 654,
+     "oos_t": 3.02,
+     "oos_trades": 851,
+     "oos_usd_1mnq": 25096.19
+    },
+    {
+     "id": "F8|stretch|k0.3|until15:30|stop_0.25adr",
+     "design_t": 2.71,
+     "design_trades": 654,
+     "oos_t": 3.02,
+     "oos_trades": 851,
+     "oos_usd_1mnq": 25096.19
+    },
+    {
+     "id": "F8|stretch|k0.2|until13:00|stop_open",
+     "design_t": 2.24,
+     "design_trades": 593,
+     "oos_t": 3.35,
+     "oos_trades": 775,
+     "oos_usd_1mnq": 20968.5
+    }
+   ],
+   "selected": "F8|stretch|k0.2|until13:00|stop_0.25adr",
+   "selected_oos_years_adr": [
+    7.96,
+    12.74,
+    11.85,
+    14.16
+   ],
+   "rule": {
+    "P1_oos_t_at_least_2": true,
+    "P2_three_of_four_years_up": true,
+    "P3_beats_its_control": true,
+    "P4_two_tick_net_positive": true,
+    "P5_thirty_trades": true
+   },
+   "passes": true,
+   "published_pick": {
+    "design_t": 3.19,
+    "design_trades": 593,
+    "design_usd_1mnq": 13828.45,
+    "oos_t": 3.45,
+    "oos_trades": 775,
+    "oos_usd_1mnq": 27260.72,
+    "oos_usd_per_session": 27.1
+   }
+  },
+  "gap first": {
+   "top5": [
+    {
+     "id": "F8|adr|k0.6|until15:30|stop_open",
+     "design_t": 1.74,
+     "design_trades": 444,
+     "oos_t": 1.68,
+     "oos_trades": 596,
+     "oos_usd_1mnq": 14069.5
+    },
+    {
+     "id": "F8|prior_range|k0.5|until15:30|stop_open",
+     "design_t": 1.71,
+     "design_trades": 544,
+     "oos_t": 2.36,
+     "oos_trades": 709,
+     "oos_usd_1mnq": 19564.0
+    },
+    {
+     "id": "F8|stretch|k0.3|until13:00|stop_0.25adr",
+     "design_t": 1.66,
+     "design_trades": 721,
+     "oos_t": 1.69,
+     "oos_trades": 935,
+     "oos_usd_1mnq": 14123.3
+    },
+    {
+     "id": "F8|stretch|k0.3|until15:30|stop_0.25adr",
+     "design_t": 1.66,
+     "design_trades": 721,
+     "oos_t": 1.69,
+     "oos_trades": 935,
+     "oos_usd_1mnq": 14123.3
+    },
+    {
+     "id": "F8|stretch|k0.2|until13:00|stop_0.25adr",
+     "design_t": 1.65,
+     "design_trades": 703,
+     "oos_t": 1.42,
+     "oos_trades": 916,
+     "oos_usd_1mnq": 11344.17
+    }
+   ],
+   "selected": "F8|adr|k0.6|until15:30|stop_open",
+   "selected_oos_years_adr": [
+    5.44,
+    9.25,
+    4.2,
+    3.39
+   ],
+   "rule": {
+    "P1_oos_t_at_least_2": false,
+    "P2_three_of_four_years_up": true,
+    "P3_beats_its_control": true,
+    "P4_two_tick_net_positive": true,
+    "P5_thirty_trades": true
+   },
+   "passes": false,
+   "published_pick": {
+    "design_t": 1.65,
+    "design_trades": 703,
+    "design_usd_1mnq": 7552.36,
+    "oos_t": 1.42,
+    "oos_trades": 916,
+    "oos_usd_1mnq": 11344.17,
+    "oos_usd_per_session": 11.28
+   }
+  }
+ },
+ "pools, last 5 years, 12 starts, F8 corrected": {
+  "book | lucid40": {
+   "net_per_year": 46408,
+   "worst_full_year": 10854,
+   "months_with_payout_pct": 60.3,
+   "dry_spells_4m": 2.0,
+   "longest_gap_months": 6.4,
+   "p_unpaid_run_4m_in_12m_windows_pct": 41.5,
+   "pool_daily_sd_usd": 968.4
+  },
+  "book | lucid_addon": {
+   "net_per_year": 58958,
+   "worst_full_year": 37109,
+   "months_with_payout_pct": 66.8,
+   "dry_spells_4m": 2.0,
+   "longest_gap_months": 6.1,
+   "p_unpaid_run_4m_in_12m_windows_pct": 36.9,
+   "pool_daily_sd_usd": 1159.9
+  },
+  "book | topstep": {
+   "net_per_year": 71651,
+   "worst_full_year": 39333,
+   "months_with_payout_pct": 72.0,
+   "dry_spells_4m": 1.0,
+   "longest_gap_months": 6.4,
+   "p_unpaid_run_4m_in_12m_windows_pct": 20.5,
+   "pool_daily_sd_usd": 1299.4
+  },
+  "skip | lucid40": {
+   "net_per_year": 54137,
+   "worst_full_year": 21529,
+   "months_with_payout_pct": 63.6,
+   "dry_spells_4m": 0.0,
+   "longest_gap_months": 3.6,
+   "p_unpaid_run_4m_in_12m_windows_pct": 0.5,
+   "pool_daily_sd_usd": 1169.6
+  },
+  "skip | lucid_addon": {
+   "net_per_year": 56295,
+   "worst_full_year": 34073,
+   "months_with_payout_pct": 70.2,
+   "dry_spells_4m": 0.0,
+   "longest_gap_months": 4.0,
+   "p_unpaid_run_4m_in_12m_windows_pct": 0.0,
+   "pool_daily_sd_usd": 1089.7
+  },
+  "skip | topstep": {
+   "net_per_year": 70630,
+   "worst_full_year": 41542,
+   "months_with_payout_pct": 68.5,
+   "dry_spells_4m": 0.0,
+   "longest_gap_months": 4.0,
+   "p_unpaid_run_4m_in_12m_windows_pct": 0.0,
+   "pool_daily_sd_usd": 1213.1
+  },
+  "on->F8 | lucid40": {
+   "net_per_year": 54481,
+   "worst_full_year": 29136,
+   "months_with_payout_pct": 61.9,
+   "dry_spells_4m": 1.0,
+   "longest_gap_months": 7.2,
+   "p_unpaid_run_4m_in_12m_windows_pct": 25.1,
+   "pool_daily_sd_usd": 1214.5
+  },
+  "on->F8 | lucid_addon": {
+   "net_per_year": 48906,
+   "worst_full_year": 31920,
+   "months_with_payout_pct": 61.9,
+   "dry_spells_4m": 2.0,
+   "longest_gap_months": 5.2,
+   "p_unpaid_run_4m_in_12m_windows_pct": 25.1,
+   "pool_daily_sd_usd": 1217.3
+  },
+  "on->F8 | topstep": {
+   "net_per_year": 94116,
+   "worst_full_year": 44903,
+   "months_with_payout_pct": 72.0,
+   "dry_spells_4m": 1.0,
+   "longest_gap_months": 4.2,
+   "p_unpaid_run_4m_in_12m_windows_pct": 19.0,
+   "pool_daily_sd_usd": 1609.4
+  },
+  "ib->F8 | lucid40": {
+   "net_per_year": 33792,
+   "worst_full_year": -13142,
+   "months_with_payout_pct": 48.5,
+   "dry_spells_4m": 1.08,
+   "longest_gap_months": 15.7,
+   "p_unpaid_run_4m_in_12m_windows_pct": 41.5,
+   "pool_daily_sd_usd": 944.0
+  },
+  "ib->F8 | lucid_addon": {
+   "net_per_year": 41009,
+   "worst_full_year": -7652,
+   "months_with_payout_pct": 61.9,
+   "dry_spells_4m": 2.08,
+   "longest_gap_months": 6.8,
+   "p_unpaid_run_4m_in_12m_windows_pct": 41.5,
+   "pool_daily_sd_usd": 949.9
+  },
+  "ib->F8 | topstep": {
+   "net_per_year": 68167,
+   "worst_full_year": -7185,
+   "months_with_payout_pct": 65.3,
+   "dry_spells_4m": 2.08,
+   "longest_gap_months": 6.8,
+   "p_unpaid_run_4m_in_12m_windows_pct": 41.5,
+   "pool_daily_sd_usd": 1365.2
+  }
+ }
+}

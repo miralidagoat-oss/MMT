@@ -6,8 +6,22 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Correction (Nov 30 2026): round 7's F8 does not pass.** The other assistant found that our stop-order entry
+  (`research7._stop_entry`) counted a 5-minute bar that touched both of F8's levels as "no trade" even when the bar had
+  opened beyond one of them, where a live stop order is filled at that open before anything else. On your MNQ file that
+  skipped 251 sessions a live order would have traded, all in the 09:35 bar, and they lost $22,193 at the screen's
+  costs (-$88 a trade, 10% winners). With the entry corrected (`r9_compare.py f8fix` → `results_r9/f8_gapfirst.json`)
+  the published setting makes $11,344 out of sample instead of $27,261 ($11.28 a session, t 1.42 instead of
+  3.45), and re-screening all 60 F8 settings, round 7's own rule picks `F8|adr|k0.6|until15:30|stop_open`, which
+  fails out of sample (t 1.68 against the required 2.0). So F8 is not a survivor, and every F8 figure below (round 7's
+  table and account tests, the NQ 2017-19 pools, the exports for the other engine and their outcome table) is as
+  first run, with the wrong entry. In our pools F8 in place of the overnight trade now makes $54,481 / $48,906 / $94,116 a year
+  at Lucid 40% / Lucid add-on / Topstep 50K, against $54,137 / $56,295 / $70,630 without the overnight trade, with fewer paid
+  months at both Lucid accounts. Nothing you trade changes: F8 was never in the indicator or the plan, the book's IB,
+  which uses the same kind of orders, never had a bar touching both its levels on your file (0 of 1,298 sessions),
+  and the ORB leg enters at market.
 - **Your MNQ file and real S&P 500 futures (Nov 23-28 2026):** every published figure comes from your futures files and nothing else for prices: your MNQ file (Dec 2019 - Nov 20 2026) for every trade and, since Nov 28, your S&P 500 futures file for the overnight signal's S&P input (it was an S&P 500 CFD). Over the last 5 years your Topstep plan (50K, 5 XFAs + 5 Combines, Standard payouts, No Activation Fee path) made $71,651 a year after every cost, worst full year $39,333, and your Lucid plan (5 funded + 5 evals with the add-on, each closed after its 4th payout) $58,958. On the CFD input they were $73,075 ($47,523) and $58,262: the score is 99.86% correlated across the two inputs, but the pools follow one path and a few overnight trades that cross the cutoff move them. See *Your MNQ file and real S&P 500 futures* below. The next two bullets give what the futures changed; the round 7 to 9 bullets after them are as first published, on the S&P 500 CFD input, and the rest are the research's findings on its earlier series.
-- **The research rechecked on the S&P 500 futures (Nov 28 2026):** the decisions of rounds 7 to 9 hold. The 5-minute ORB leg passes rule 5Y at Topstep 50K and 150K on both S&P inputs (where the indicator's Auto runs it), though no longer at Lucid; round 7's F8 in place of the overnight trade is now the one change that passes in all three account types (on the CFD it failed with the Lucid add-on), so it is reported, not adopted; skipping the funded overnight trade still fails rule 5Y in every pool, on the as-built book and on round 9's blind rebuild; round 8's actual-loss charge is still not adopted. Your plan moved: its Topstep 150K step is now $26,000 (indicator v2.7.3), and a slow start from $1,000 without the ORB leg ran out of money in 12 of 153 starts (2 on the CFD). Skipping the overnight trade in that slow start ran out in 0 (keeping it, 12), but made less for a typical start and ran out more often in the $500 Lucid 25K starts (66.8% against 53.2%). See *Real S&P 500 futures: the research rechecked* below.
+- **The research rechecked on the S&P 500 futures (Nov 28 2026):** the decisions of rounds 7 to 9 hold. The 5-minute ORB leg passes rule 5Y at Topstep 50K and 150K on both S&P inputs (where the indicator's Auto runs it), though no longer at Lucid; round 7's F8 in place of the overnight trade is now the one change that passes in all three account types (on the CFD it failed with the Lucid add-on), so it is reported, not adopted (withdrawn Nov 30 2026: F8's entry was wrong, see the correction above); skipping the funded overnight trade still fails rule 5Y in every pool, on the as-built book and on round 9's blind rebuild; round 8's actual-loss charge is still not adopted. Your plan moved: its Topstep 150K step is now $26,000 (indicator v2.7.3), and a slow start from $1,000 without the ORB leg ran out of money in 12 of 153 starts (2 on the CFD). Skipping the overnight trade in that slow start ran out in 0 (keeping it, 12), but made less for a typical start and ran out more often in the $500 Lucid 25K starts (66.8% against 53.2%). See *Real S&P 500 futures: the research rechecked* below.
 - **NQ futures before your MNQ file (Jan 2017 - Jun 2019, Nov 28 2026):** on your NQ export the overnight trade lost money (-$602 at 1 MNQ over 204 trades; on the CFD for the same sessions -$565), while the 09:35 pyramid, the IB breakout and the ORB leg made money, and every 5 + 5 pool made money in every full year. Nothing was tuned on these years and no decision changes. See *NQ futures before your MNQ file* below.
 - **Research round 7 (Nov 27 2026; as first published, on the S&P 500 CFD input; rechecked on the futures above):** 1,556 configurations of 13 published strategy families on your MNQ file, picked on
   2019-2022 and judged once on 2023-2026. Four passed (a 5-minute ORB, the noise area, Crabel's stretch breakout,
@@ -282,7 +296,7 @@ python3 -I r9_honest.py theirs $FD results_r9
 python3 -I r9_honest.py limits $FD results_r9
 python3 -I r9_honest.py design $FD results_r9
 python3 -I r9_honest.py acctlog $FD results_r9 2024-01-02
-python3 -I r9_compare.py export $FD results_r9 2026-10 && python3 -I r9_compare.py readings $FD results_r9 && python3 -I r9_compare.py cutoff $FD results_r9 && python3 -I r9_compare.py dll $FD results_r9 && python3 -I r9_compare.py nights $FD results_r9 && python3 -I r9_compare.py driveib $FD results_r9 && python3 -I r9_compare.py f8 $FD results_r9 && python3 -I r9_compare.py outcomes $FD results_r9 && python3 -I r9_compare.py refusals $FD results_r9
+python3 -I r9_compare.py export $FD results_r9 2026-10 && python3 -I r9_compare.py readings $FD results_r9 && python3 -I r9_compare.py cutoff $FD results_r9 && python3 -I r9_compare.py dll $FD results_r9 && python3 -I r9_compare.py nights $FD results_r9 && python3 -I r9_compare.py driveib $FD results_r9 && python3 -I r9_compare.py f8 $FD results_r9 && python3 -I r9_compare.py outcomes $FD results_r9 && python3 -I r9_compare.py refusals $FD results_r9 && python3 -I r9_compare.py f8fix $FD results_r9
 # NQ futures, Jan 2017 - Jun 2019 (the S&P input there is the CFD: the futures file starts in Nov 2019)
 python3 -I prep_nq1m.py NASDAQ100_futures_1m_2016-12-21_2019-06-28.parquet ../../data_nq1619/NQFUT.npz
 cp ../../data_nq1619/NQFUT.npz ../../data_nq1619/NQFUT_V.npz && cp ../../data_mnq/SPXUSD.npz* ../../data_nq1619/
@@ -303,7 +317,7 @@ Every pool, plan and decision of rounds 7 to 9 was rerun on the S&P 500 futures 
 | The same, Topstep 25K | PASS: $32,201 -> $35,782 (worst full year +$10,091 -> +$14,746; 1 tick $31,334 -> $30,559) | fail: $31,538 -> $31,469 (worst full year +$7,104 -> +$12,498; 1 tick $28,836 -> $27,890) | off |
 | The same, Lucid 50K, 40% rule | PASS: $55,669 -> $55,223 | fail: $46,408 -> $52,825 | off |
 | The same, Lucid 50K, add-on | PASS: $58,262 -> $62,313 | fail: $58,958 -> $56,135 | off |
-| Round 7: the change that passes rule 5Y in all three account types | the ORB leg added (F1) only | F8 (volatility breakout) in place of the overnight trade only | not adopted (below) |
+| Round 7: the change that passes rule 5Y in all three account types | the ORB leg added (F1) only | F8 (volatility breakout) in place of the overnight trade only (withdrawn Nov 30 2026: see the correction at the top) | not adopted (below) |
 | v2.7.1: skip the funded overnight trade, 5 + 5 pools (rule 5Y) | fail in all 4 (Topstep 50K $73,075 -> $69,742; Lucid 40% $55,669 -> $57,013; Lucid add-on $58,262 -> $53,831; Topstep 50K with the ORB $90,515 -> $93,065) | fail in all 4 (Topstep 50K $71,651 -> $70,630; Lucid 40% $46,408 -> $54,137; Lucid add-on $58,958 -> $56,295; Topstep 50K with the ORB $85,410 -> $94,366) | off (a switch) |
 | Round 8: charge the overnight trade only its actual loss (pre-registered rule) | not adopted: Topstep 50K + ORB fail, Topstep 150K + ORB PASS, Lucid 50K add-on PASS, Lucid 50K 40% fail | not adopted: Topstep 50K + ORB PASS, Topstep 150K + ORB PASS, Lucid 50K add-on fail, Lucid 50K 40% fail | unchanged |
 | Round 9: skip the funded overnight trade on the blind rebuild (rule 5Y) | skipping fails in all 3 (Topstep 50K $79,283 -> $79,097; Lucid 50K add-on $59,500 -> $43,593; Lucid 25K $26,793 -> $24,081) | skipping fails in all 3 (Topstep 50K $76,561 -> $79,097; Lucid 50K add-on $57,938 -> $43,515; Lucid 25K $28,108 -> $24,091) | keep it (default) |
@@ -311,7 +325,7 @@ Every pool, plan and decision of rounds 7 to 9 was rerun on the S&P 500 futures 
 
 Round 7's choice for Auto holds: the leg passes at Topstep 50K and 150K on both inputs, and every other size or firm fails on at least one of them. Topstep 100K now passes on futures but failed on the CFD, Topstep 25K and both Lucid pools now fail, so Auto keeps the leg to Topstep 50K and 150K. At 150K its gain at 1 tick of slippage is small on futures ($158,278 -> $162,687 a year). Round 8 is still not adopted and round 9 still keeps the overnight trade. The noise bands, rebuilt from the 8 placebo runs on the new input, are wider for the Lucid pools (40% rule $3,040 -> $9,332 a year; add-on $3,251 -> $6,548).
 
-Round 7's F8 (a volatility breakout: stop orders at the open plus and minus 0.2 times Crabel's stretch until 13:00, stop 0.25 ADR) in place of the overnight trade is now the one change that passes in all three account types; on the CFD input it failed with the Lucid add-on (its worst full year fell by $7,183 against a noise band of $3,094). At Topstep 50K it passed on both inputs: $105,242 a year on futures against $71,651 for the book and $85,410 with the ORB leg ($105,534, $73,075 and $90,515 on the CFD), with a worst full year of $34,346 against $39,333. It is not adopted: dropping the overnight trade for F8 is a bigger change than anything round 7 put in the indicator, F8 is not in the indicator, and a verdict that flips with the S&P input needs a test of its own, written down before it is run. Your NQ export of 2017 - Jun 2019, which no decision used, is below.
+**Withdrawn Nov 30 2026** (F8's entry was wrong; see the correction at the top). As first run: round 7's F8 (a volatility breakout: stop orders at the open plus and minus 0.2 times Crabel's stretch until 13:00, stop 0.25 ADR) in place of the overnight trade is now the one change that passes in all three account types; on the CFD input it failed with the Lucid add-on (its worst full year fell by $7,183 against a noise band of $3,094). At Topstep 50K it passed on both inputs: $105,242 a year on futures against $71,651 for the book and $85,410 with the ORB leg ($105,534, $73,075 and $90,515 on the CFD), with a worst full year of $34,346 against $39,333. It is not adopted: dropping the overnight trade for F8 is a bigger change than anything round 7 put in the indicator, F8 is not in the indicator, and a verdict that flips with the S&P input needs a test of its own, written down before it is run. Your NQ export of 2017 - Jun 2019, which no decision used, is below.
 
 **Your plan with the ORB leg (v2.7.2's Auto waits for the 150K step).** The full plan, 48 monthly starts, 3 years (typical / worst start):
 
@@ -375,7 +389,7 @@ Your `NASDAQ100_futures_1m_2016-12-21_2019-06-28.parquet`: NQ's front contract i
 
 The overnight trade lost money at 1 MNQ in 2017 and Jan - Jun 2019 on NQ futures, as it did on the CFD, while the 09:35 pyramid, the IB breakout and the ORB leg made money over the window. Every pool's worst full year was positive. Keeping or skipping the overnight trade split by account (Topstep 50K, Lucid 50K 40% made more with it; the Lucid 50K add-on, Lucid 25K without it), and at Topstep with the ORB leg skipping it made +$7,994 a year. These years were not part of any rule or decision, so they change none; over the last 5 years the pre-registered tests decide against skipping (above).
 
-F8 alone made +$4,862 at 1 MNQ over 475 trades (t 2.78, 3 of 3 periods up), 85% of it in 2018. In place of the overnight trade it made more in every pool: Topstep 50K $60,855 a year against $32,050 as built; the Lucid 50K add-on $46,099 a year against $38,979 as built; Lucid 50K 40% $52,933 a year against $43,598 as built; Lucid 25K $28,222 a year against $21,772 as built. Its worst full year was better in every pool, and its deepest drop was deeper at Topstep 50K, the Lucid 50K add-on and Lucid 50K 40%. These years agree with the result above; they are one more window, reported and not used for a decision.
+As first run, with the wrong F8 entry (see the correction at the top): F8 alone made +$4,862 at 1 MNQ over 475 trades (t 2.78, 3 of 3 periods up), 85% of it in 2018. In place of the overnight trade it made more in every pool: Topstep 50K $60,855 a year against $32,050 as built; the Lucid 50K add-on $46,099 a year against $38,979 as built; Lucid 50K 40% $52,933 a year against $43,598 as built; Lucid 25K $28,222 a year against $21,772 as built. Its worst full year was better in every pool, and its deepest drop was deeper at Topstep 50K, the Lucid 50K add-on and Lucid 50K 40%. These years agree with the result above; they are one more window, reported and not used for a decision.
 
 ## Research round 7 (Nov 27 2026): published strategies on your MNQ file
 
@@ -428,7 +442,7 @@ alongside it, on your MNQ file? Every configuration and indicator mix was tested
 | F5 | VWAP (Zarattini & Aziz) | VWAP trend from 10:00, checked every 30 minutes, 0.1 ADR band | 3.56 | 979 | 0.92 | $5,136 | 3 | fails |
 | F6 | Opening gap | fade gaps of 0.1 ADR or more at 09:30, stop 0.25 ADR, out by 11:00 | 1.82 | 804 | 0.52 | $785 | 2 | fails |
 | F7 | Overnight (Globex) range | stop orders beyond the overnight high/low until 11:00, stop 0.5 ADR, target 2R | 1.19 | 847 | 1.51 | $11,171 | 4 | fails (t, random sides) |
-| F8 | Volatility breakout (Crabel's stretch; Williams) | stop orders at the open +/- 0.2 x stretch until 13:00, stop 0.25 ADR | 3.19 | 775 | 3.45 | $27,261 | 4 of 4 | **passes** |
+| F8 | Volatility breakout (Crabel's stretch; Williams) | stop orders at the open +/- 0.2 x stretch until 13:00, stop 0.25 ADR | 3.19 | 775 | 3.45 | $27,261 | 4 of 4 | **passed as first run; withdrawn Nov 30 2026** (corrected entry: t 1.42, and the re-screen's pick fails) |
 | F9 | Calendar days | long every Monday 09:30-16:00 | 1.66 | 200 | 3.60 | $14,738 | 4 of 4 | **passes** |
 | F10 | Daily mean reversion held overnight (Connors; Pagonidis) | RSI(2) <= 5 long / >= 95 short, 18:10 -> 16:00 | 2.14 | 140 | -0.15 | $2,366 | 2 | fails |
 | F11 | 5-minute indicators and mixes | EMA 20/50 cross with VWAP side, 2 ATR stop | 3.26 | 585 | 0.01 | -$682 | 3 | fails |
@@ -441,7 +455,7 @@ re-picked-every-year record. The t statistics are on trades measured in ADR unit
 two can differ in sign when a strategy's results are near zero (F10, F11).
 
 **What survived, and what it means:**
-- Three of the four survivors (F1, F3, F8) are intraday momentum after the open: the same edge the book's 09:35
+- Three of the four survivors as first run (F1, F3, F8; F8 is withdrawn, see the correction at the top) are intraday momentum after the open: the same edge the book's 09:35
   pyramid and IB breakout trade. Their daily results correlate 0.23-0.41 with the book: F1 and F8 mostly through the pyramid (0.49, 0.44), F3
   through the IB breakout (0.25).
 - F9 is a calendar effect, and it is real in this file:
@@ -475,7 +489,7 @@ two can differ in sign when a strategy's results are near zero (F10, F11).
   - Lucid add-on: +/-$3,251 (+/-$3,094);
   - Topstep: +/-$14,308 (+/-$18,872).
 
-**Net a year, last 5 years** (change against the book; PASS = rule 5Y in that account type):
+**Net a year, last 5 years** (change against the book; PASS = rule 5Y in that account type; the F8 rows are as first run, with the wrong F8 entry: see the correction at the top):
 
 | Variant | Lucid 40% | Lucid add-on | Topstep | 2023-26 only (40% / add-on / Topstep) |
 |---|---|---|---|---|
@@ -536,7 +550,7 @@ nothing there; its gain is a 50K result.
   - It is a cousin of the 09:35 pyramid. It reads the same 5 minutes at a lower bar, so on drive days it adds size in
     the same direction and can never point the other way; on weaker opens it trades alone.
   - **In 2023-26 alone it is mixed:** Lucid 40% -$10.9k a year, Lucid add-on +$4.5k, Topstep +$21.5k.
-- **F8 is the strongest new leg** on one account (+$14k a year) but raises drawdowns. In the pools, 2023 fell to
+- **F8 is the strongest new leg** (as first run; withdrawn Nov 30 2026) on one account (+$14k a year) but raises drawdowns. In the pools, 2023 fell to
   about $7k-11k against $41k-59k for the book alone, so it fails as an addition.
   - As a replacement for the overnight trade it passes in 2 of 3 account types.
   - So does F9 in place of the overnight trade. In 2023-26 it is the best variant in the Lucid 40% pool and second
@@ -1267,6 +1281,11 @@ python3 -I r9_honest.py acctlog FUT_DATA_DIR results_r9 2024-01-02 # one funded 
 
 ## Exports for the other engine (Nov 29 2026): F8's exact rule, its trades, and the drive + IB per session
 
+*Correction (Nov 30 2026): the F8 here is as first run, with the wrong entry (see the correction at the top). With the entry corrected the
+published setting makes $11,344 out of sample (t 1.42), not $27,261, and the F8 rows of the outcome table below become $54,481 / $48,906 / $94,116 a year
+(months paid 61.9% / 61.9% / 72.0%) in place of the overnight trade and $33,792 / $41,009 / $68,167 in place of the IB. The drive + IB figures
+are unaffected.*
+
 `r9_compare.py f8` and `r9_compare.py driveib` (results in `results_r9/`). Every row is checked against the engine:
 each F8 trade's P&L equals `r7_accounts.precompute`'s leg (the one the account pools trade), and the screen's totals
 are reproduced to the cent (design 593 trades, $13,828.45; out of sample 775 trades, $27,260.72); each drive + IB
@@ -1376,7 +1395,7 @@ until Feb 10 or March 2022, and a March payout makes Nov - Feb a run of 4 (at Lu
 that version's only one). Our 12-month windows are slices of one continuous path, so only the windows that open at
 the start hold that wait; windows that each start fresh would all hold it.
 
-**How F8 shares the day budget** (`r9_compare.py refusals` → `results_r9/f8_budget.json`; the first start, Nov 15
+**How F8 shares the day budget** (as first run; `r9_compare.py refusals` → `results_r9/f8_budget.json`; the first start, Nov 15
 2021 to Nov 20 2026, counted in the pools' own leg choice, which is checked to give the same pool events). With F8 in
 place of the overnight trade, F8 was taken on 96.6% to 98.2% of the times it triggered in a funded account and the
 pyramid on 98.3% to 99.0%, but the IB on only 74.5% to 77.6%: 16.5% to 19.3% of its fills found the budget spent
