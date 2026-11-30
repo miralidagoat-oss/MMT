@@ -1,0 +1,747 @@
+<meta name="dash-one-writer">
+<link rel="stylesheet" href="onr.css">
+
+<div class="onr">
+<header class="onr-head" id="top">
+<h1 class="onr-title">ONR Book backtest</h1>
+<p class="onr-lede">Your plan at Topstep: 50K on the No Activation Fee path, Standard payouts, after every cost, on your real MNQ futures file with your S&amp;P 500 futures behind the overnight signal. Over the last 5 years, 5 Express Funded Accounts with 5 Combines behind them, the most Topstep allows at once, made <b data-draw="kpi" data-source="topstep" data-field="net_per_year_usd" data-where="id=5y-50-standard-noact" data-unit="usd">—</b> a year, and the worst full year ended at <b data-draw="kpi" data-source="topstep" data-field="worst_full_year_usd" data-where="id=5y-50-standard-noact" data-unit="usd">—</b>. Your Lucid plan made <b data-draw="kpi" data-source="lucid_5y" data-field="net_per_year_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</b> a year on the same prices. Indicator v2.7.3 adds a 5-minute ORB leg to Topstep 50K and 150K XFAs once your spare cash reaches $26,000; with it the same Topstep accounts made <b data-draw="kpi" data-source="v27_sizes" data-field="orb_5y" data-where="size=50K" data-unit="usd">—</b> a year (<a href="#plan-orb">the ORB leg</a>). The pages show the indicator's three trades without it unless they say otherwise.</p>
+<nav class="onr-tabs" role="tablist" aria-label="Pages">
+<button type="button" role="tab" class="onr-tab" id="tab-overview" aria-controls="overview" aria-selected="true" tabindex="0">Overview</button>
+<button type="button" role="tab" class="onr-tab" id="tab-plan" aria-controls="plan" aria-selected="false" tabindex="-1">Your plan</button>
+<button type="button" role="tab" class="onr-tab" id="tab-topstep" aria-controls="topstep" aria-selected="false" tabindex="-1">Topstep</button>
+<button type="button" role="tab" class="onr-tab" id="tab-lucid" aria-controls="lucid" aria-selected="false" tabindex="-1">Lucid</button>
+<button type="button" role="tab" class="onr-tab" id="tab-years" aria-controls="years" aria-selected="false" tabindex="-1">Every year</button>
+<button type="button" role="tab" class="onr-tab" id="tab-details" aria-controls="details" aria-selected="false" tabindex="-1">Details</button>
+</nav>
+</header>
+
+<section class="onr-page" id="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="-1">
+<div class="onr-pagehead">
+<h2>Your plan at Topstep: the last 5 years</h2>
+<p class="onr-muted">Nov 15 2021 to Nov 20 2026, with your setup: Topstep 50K on the No Activation Fee path ($95 a month for each Trading Combine, no activation fee), Standard payouts, and 5 Express Funded Accounts (XFAs, the most Topstep allows at once) with 5 Combines running behind them, one new Combine a session. Prices are your real MNQ futures file, 5-minute bars, and the overnight signal reads your S&amp;P 500 futures file (<a href="#fut-h">the data</a>). Every figure is after $1.00 commission per MNQ round turn ($0.50 in + $0.50 out), Topstep's 10% share of each payout and $95 for every Combine for each 30 days it is open, including the ones that fail. The figures are the mean of 12 start dates (Nov 15 2021 and every 5 sessions after it); the year chart shows each year's median. Beside them is your Lucid 50K setup on the same prices, 5 funded + 5 evals with the 50% add-on at $98.20 an eval, each funded account closed after its 4th payout (<a href="#lucid">Lucid</a>). These figures are the indicator's three trades without the v2.7 ORB leg; with it the same Topstep accounts made <b data-draw="kpi" data-source="v27_sizes" data-field="orb_5y" data-where="size=50K" data-unit="usd">—</b> a year, worst full year <b data-draw="kpi" data-source="v27_sizes" data-field="orb_worst_year" data-where="size=50K" data-unit="usd">—</b> (<a href="#plan-orb">the ORB leg</a>).</p>
+</div>
+<div class="onr-tiles" id="ts-ov-figures" aria-label="The last 5 years at Topstep in six numbers, with Lucid's beside them">
+<div class="onr-tile" id="ts-ov-tile-net">
+<span class="onr-tile-label">Net to you a year</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="topstep" data-field="net_per_year_usd" data-where="id=5y-50-standard-noact" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">Over the 5 years: <span data-draw="kpi" data-source="ts_sizes" data-field="total_net_5y_usd" data-where="id=B5" data-unit="usd">—</span></span>
+<span class="onr-tile-sub onr-tile-side">Lucid: <span data-draw="kpi" data-source="lucid_5y" data-field="net_per_year_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</span> a year</span>
+</div>
+<div class="onr-tile" id="ts-ov-tile-worst">
+<span class="onr-tile-label">Worst full year</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="topstep" data-field="worst_full_year_usd" data-where="id=5y-50-standard-noact" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">In <span data-draw="ts-ov-worst-year">—</span>. Losing full years: <span data-draw="kpi" data-source="topstep" data-field="losing_full_years" data-where="id=5y-50-standard-noact" data-unit="count">—</span></span>
+<span class="onr-tile-sub onr-tile-side">Lucid: <span data-draw="kpi" data-source="lucid_5y" data-field="worst_full_year_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</span></span>
+</div>
+<div class="onr-tile" id="ts-ov-tile-months">
+<span class="onr-tile-label">Months with a payout</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="topstep" data-field="months_with_payout_pct" data-where="id=5y-50-standard-noact" data-unit="pct">—</span></span>
+<span class="onr-tile-sub">Longest wait: <span data-draw="kpi" data-source="topstep" data-field="longest_gap_months" data-where="id=5y-50-standard-noact" data-unit="months">—</span></span>
+<span class="onr-tile-sub onr-tile-side">Lucid: <span data-draw="kpi" data-source="lucid_5y" data-field="months_with_payout_pct" data-where="id=B5-addon-stop4" data-unit="pct">—</span></span>
+</div>
+<div class="onr-tile" id="ts-ov-tile-eval">
+<span class="onr-tile-label">Chance a Combine passes</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=eval_pass" data-unit="pct">—</span></span>
+<span class="onr-tile-sub">Median <span data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=eval_days_median" data-unit="sessions">—</span> to pass</span>
+<span class="onr-tile-sub onr-tile-side">Lucid eval: <span data-draw="kpi" data-source="addon_kpis" data-field="addon" data-where="metric=eval_pass" data-unit="pct">—</span></span>
+</div>
+<div class="onr-tile" id="ts-ov-tile-first">
+<span class="onr-tile-label">First payout</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=slot_first_median" data-unit="days">—</span></span>
+<span class="onr-tile-sub">After the first Combine, median; within 90 days: <span data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=slot_within_90" data-unit="pct">—</span></span>
+<span class="onr-tile-sub onr-tile-side">Lucid: <span data-draw="kpi" data-source="addon_kpis" data-field="addon" data-where="metric=slot_first_median" data-unit="days">—</span></span>
+</div>
+<div class="onr-tile" id="ts-ov-tile-drop">
+<span class="onr-tile-label">Deepest drop in your running total</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="topstep" data-field="deepest_drop_usd" data-where="id=5y-50-standard-noact" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">Worst 12 months: <span data-draw="kpi" data-source="topstep" data-field="worst_12_months_usd" data-where="id=5y-50-standard-noact" data-unit="usd">—</span></span>
+<span class="onr-tile-sub onr-tile-side">Lucid: <span data-draw="kpi" data-source="lucid_5y" data-field="deepest_drop_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</span></span>
+</div>
+</div>
+<figure class="onr-fig" id="fig-ts-ov-years">
+<h3>Net to you each year: Topstep and Lucid</h3>
+<div class="onr-legend" aria-hidden="true">
+<span class="onr-key"><i class="onr-box-key" data-series-swatch="0"></i>Topstep: 5 XFAs + 5 Combines, your plan</span>
+<span class="onr-key"><i class="onr-box-key" data-series-swatch="1"></i>Lucid: 5 funded + 5 evals with the add-on</span>
+</div>
+<div class="onr-chart" id="chart-ts-ov-years" data-draw="chart-ts-ov-years" data-source="topstep_years"></div>
+<p class="onr-note">Median of 12 start dates at each firm. 2021 covers Nov 15 to Dec 31 and 2026 covers Jan 1 to Nov 20. Topstep made more in 2023, 2024, 2025 and 2026 (2023: Topstep <b data-draw="kpi" data-source="topstep_years" data-field="net_median_usd" data-where="year=2023&amp;window_id=5y&amp;config=50-standard-noact" data-unit="usd">—</b>, Lucid <b data-draw="kpi" data-source="lucid_5y_years" data-field="b5_addon_stop4_usd" data-where="year=2023" data-unit="usd">—</b>). Lucid made more in 2022 (Topstep <b data-draw="kpi" data-source="topstep_years" data-field="net_median_usd" data-where="year=2022&amp;window_id=5y&amp;config=50-standard-noact" data-unit="usd">—</b>, Lucid <b data-draw="kpi" data-source="lucid_5y_years" data-field="b5_addon_stop4_usd" data-where="year=2022" data-unit="usd">—</b>).</p>
+</figure>
+<div class="onr-panel" id="ts-ov-run">
+<h3>How to run the accounts at Topstep</h3>
+<ul class="onr-list">
+<li><b>Buy one Combine a day</b> until you have 5 XFAs and 5 Combines, and replace a failed Combine the next day. The figures on this page were made that way.</li>
+<li><b>Every open account takes the indicator's trade at the same moment and in the same direction.</b> The plan never holds opposite positions across your accounts: the IB breakout only goes the opening drive's way.</li>
+<li><b>Combines and XFAs take different trades:</b> a Combine takes one bracket trade a day, an XFA the 3-part book. Every XFA trades the same contracts per leg on a given day, so XFAs can be copied to each other (an XFA low on cushion may have to skip a leg; its panel says so). Each Combine sizes from its own P&amp;L, best day and distance to target, so trade each Combine from its own panel.</li>
+<li><b>Payouts:</b> once an XFA is $1,000 up and has had 5 winning days of $150 or more since its last payout, ask for half the profit, up to $2,000. There is no payout limit: an XFA trades on until its cushion above the max loss falls below $400 or the max loss is hit, and after its first payout the max loss sits at the XFA's start balance.</li>
+<li><b>Not modelled:</b> Topstep can call a trader up to a live account at its discretion, which ends every XFA. The backtest cannot know when that would happen.</li>
+</ul>
+<p>The indicator's Topstep setting follows these rules: <a href="#ts-run-h">Running the indicator at Topstep</a>. How to grow from here, and where a car fits: <a href="#plan">Your plan</a>.</p>
+</div>
+<div class="onr-panel" id="ts-ov-expect">
+<h3>What to expect</h3>
+<ul class="onr-list">
+<li><b>Combines:</b> <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=eval_pass" data-unit="pct">—</b> pass. A passing Combine takes a median <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=eval_days_median" data-unit="sessions">—</b>; a failing one ends after a median <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=eval_fail_days_median" data-unit="sessions">—</b>.</li>
+<li><b>Your first payout</b> comes a median <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=slot_first_median" data-unit="days">—</b> after you buy your first Combine, and within 90 days <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=slot_within_90" data-unit="pct">—</b> of the time.</li>
+<li><b>XFAs:</b> <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=funded_with_payout" data-unit="pct">—</b> reach at least one payout, and each one pays you <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=funded_avg_net" data-unit="usd">—</b> on average before it ends, after Topstep's 10%.</li>
+<li><b>Months:</b> <b data-draw="kpi" data-source="ts_sizes" data-field="months_positive_pct" data-where="id=B5" data-unit="pct">—</b> of months end positive after Combine fees. A typical month nets <b data-draw="kpi" data-source="ts_sizes" data-field="month_p50_usd" data-where="id=B5" data-unit="usd">—</b>; one month in ten is below <b data-draw="kpi" data-source="ts_sizes" data-field="month_p10_usd" data-where="id=B5" data-unit="usd">—</b>.</li>
+<li><b>Years</b> differ a lot: in the chart above the full years ranged from <b class="onr-num-inline" data-draw="ts-ov-year-min">—</b> to <b class="onr-num-inline" data-draw="ts-ov-year-max">—</b>.</li>
+</ul>
+<p class="onr-note">Combines and XFAs here were started on every session of the 5 years; the months are 5 XFAs + 5 Combines, Jan 2022 to Oct 2026, over 12 start dates.</p>
+</div>
+<div class="onr-block">
+<h3 id="ts-ov-size-h">Pick your size</h3>
+<div class="onr-tablewrap">
+<table class="onr-table" aria-labelledby="ts-ov-size-h">
+<thead><tr><th class="onr-left">XFAs + Combines</th><th>Net a year</th><th>Worst full year</th><th>Total, 5 years</th><th>Most cash out of pocket</th><th>Lucid, net a year</th></tr></thead>
+<tbody>
+<tr><td class="onr-left">1 + 1</td><td><span data-draw="kpi" data-source="ts_sizes" data-field="net_per_year_usd" data-where="id=B1" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="ts_sizes" data-field="worst_full_year_usd" data-where="id=B1" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="ts_sizes" data-field="total_net_5y_usd" data-where="id=B1" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="ts_sizes" data-field="most_cash_out_usd" data-where="id=B1" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="lucid_5y" data-field="net_per_year_usd" data-where="id=B1-addon-stop4" data-unit="usd">—</span></td></tr>
+<tr><td class="onr-left">2 + 2</td><td><span data-draw="kpi" data-source="ts_sizes" data-field="net_per_year_usd" data-where="id=B2" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="ts_sizes" data-field="worst_full_year_usd" data-where="id=B2" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="ts_sizes" data-field="total_net_5y_usd" data-where="id=B2" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="ts_sizes" data-field="most_cash_out_usd" data-where="id=B2" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="lucid_5y" data-field="net_per_year_usd" data-where="id=B2-addon-stop4" data-unit="usd">—</span></td></tr>
+<tr><td class="onr-left">3 + 3</td><td><span data-draw="kpi" data-source="ts_sizes" data-field="net_per_year_usd" data-where="id=B3" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="ts_sizes" data-field="worst_full_year_usd" data-where="id=B3" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="ts_sizes" data-field="total_net_5y_usd" data-where="id=B3" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="ts_sizes" data-field="most_cash_out_usd" data-where="id=B3" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="lucid_5y" data-field="net_per_year_usd" data-where="id=B3-addon-stop4" data-unit="usd">—</span></td></tr>
+<tr><td class="onr-left">4 + 4</td><td><span data-draw="kpi" data-source="ts_sizes" data-field="net_per_year_usd" data-where="id=B4" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="ts_sizes" data-field="worst_full_year_usd" data-where="id=B4" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="ts_sizes" data-field="total_net_5y_usd" data-where="id=B4" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="ts_sizes" data-field="most_cash_out_usd" data-where="id=B4" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="lucid_5y" data-field="net_per_year_usd" data-where="id=B4-addon-stop4" data-unit="usd">—</span></td></tr>
+<tr class="onr-strong"><td class="onr-left">5 + 5, your plan</td><td><span data-draw="kpi" data-source="ts_sizes" data-field="net_per_year_usd" data-where="id=B5" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="ts_sizes" data-field="worst_full_year_usd" data-where="id=B5" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="ts_sizes" data-field="total_net_5y_usd" data-where="id=B5" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="ts_sizes" data-field="most_cash_out_usd" data-where="id=B5" data-unit="usd">—</span></td><td><span data-draw="kpi" data-source="lucid_5y" data-field="net_per_year_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="onr-muted">Each setup keeps N XFAs with N Combines running behind them, so a passed Combine is ready when an XFA ends; the last column is Lucid's N funded + N evals with the add-on, each closed after its 4th payout. "Most cash out of pocket" is the most you are down on fees before payouts cover them. Each XFA you add earns about the same, so 5 + 5 makes about five times 1 + 1.</p>
+<p>Bigger accounts made more but fell further: at 100K the same plan made <b data-draw="kpi" data-source="topstep" data-field="net_per_year_usd" data-where="id=5y-100-standard-noact" data-unit="usd">—</b> a year with a deepest drop of <b data-draw="kpi" data-source="topstep" data-field="deepest_drop_usd" data-where="id=5y-100-standard-noact" data-unit="usd">—</b>, and at 150K <b data-draw="kpi" data-source="topstep" data-field="net_per_year_usd" data-where="id=5y-150-standard-noact" data-unit="usd">—</b> with <b data-draw="kpi" data-source="topstep" data-field="deepest_drop_usd" data-where="id=5y-150-standard-noact" data-unit="usd">—</b>. <a href="#topstep">Every Topstep setup</a>.</p>
+</div>
+</section>
+
+<section class="onr-page" id="plan" role="tabpanel" aria-labelledby="tab-plan" tabindex="-1" hidden>
+<div class="onr-pagehead">
+<h2>Your plan: how to grow the accounts</h2>
+<p>Your plan was backtested from 48 start dates on your MNQ file, with every payout kept in the business and 30% of each payout set aside for tax: Topstep 50K from day one, Lucid 50K once $11,000 is saved, then at $26,000 Topstep 150K by the range rule and, with indicator v2.7.3 on Auto, the 5-minute ORB leg in every Topstep 50K and 150K XFA; each step once the spare cash covers that step's own worst fall. With the leg from $26,000 a typical start made <b data-draw="kpi" data-source="plan_variants" data-field="fut_spare36_median" data-where="id=orb-25k" data-unit="usd">—</b> in 3 years, against <b data-draw="kpi" data-source="plan_variants" data-field="fut_spare36_median" data-where="id=published" data-unit="usd">—</b> without it (<a href="#plan-orb">with and without the ORB leg</a>). Start dates differ a lot: without the leg one start in ten made less than <b data-draw="kpi" data-source="plan_variants" data-field="fut_spare36_p10" data-where="id=published" data-unit="usd">—</b>.</p>
+<p class="onr-muted">The start dates are the first session of every month from Dec 2019 to Nov 2023 on your real MNQ futures file (48 starts, each followed for at least 36 months). "Spare cash" is the business's cash after the tax set-aside. A step's amount is spare cash that covers the worst fall since Dec 20 2019 of what will then be running (5 funded + 5 evaluations, the worst of 12 start dates, rounded up): Topstep 50K $9,000, Lucid 50K $11,000, Topstep 150K $26,000. With the ORB leg the same measure gives smaller amounts (Topstep 50K $4,000, Topstep 150K $17,000), because its 12 start dates, Dec 20 2019 to Mar 10 2020, were the leg's best: over the 48 start dates the plan with the leg from day one still needed up to <b data-draw="kpi" data-source="plan_variants" data-field="fut_own_money_worst" data-where="id=orb-own" data-unit="usd">—</b> of your own money, so the plan keeps the amounts above. Have about $11,000 ready for the start: the most a start needed, rounded up. Every figure is after commission, the firms' 10% and every fee. Made by plan_search.py; the rerun with the ORB leg by plan_v27.py.</p>
+</div>
+<div class="onr-panel" id="plan-steps">
+<h3 id="plan-steps-h">The steps</h3>
+<ol class="onr-list">
+<li><b>Start:</b> Topstep 50K on the No Activation Fee path with Standard payouts. Buy one Combine a day up to 5 XFAs with 5 Combines behind them. Have about $11,000 ready: the most any start needed was <b data-draw="kpi" data-source="plan_variants" data-field="fut_own_money_worst" data-where="id=orb-25k" data-unit="usd">—</b>, and a typical start needed <b data-draw="kpi" data-source="plan_variants" data-field="fut_own_money_median" data-where="id=orb-25k" data-unit="usd">—</b>.</li>
+<li><b>Every payout:</b> 30% to a tax account; the rest stays in the business.</li>
+<li><b>At $11,000 of spare cash:</b> add Lucid 50K with the add-on, one eval a day up to 5 funded + 5 evals, each funded account closed after its 4th payout.</li>
+<li><b>At $26,000:</b> each new Topstep Combine is 150K while NQ's 14-day range is at least 151 points, and 50K below it. Below 151 points a 150K XFA's legs are capped at 10 MNQ, so it trades no more than a 100K while costing more. In the indicator (v2.7.3), tick "PLAN: my spare cash has reached $26,000 (150K step; starts the ORB leg on Auto)" and read the panel line "Next Topstep Combine"; on Auto the tick also starts the 5-minute ORB leg in every Topstep 50K and 150K XFA, old and new. Accounts already open keep their size.</li>
+<li><b>At $52,000:</b> buy the $15,000 car, which leaves the $37,000 that covers the worst falls of what is running.</li>
+</ol>
+<div class="onr-tablewrap">
+<table class="onr-table" data-source="plan_variants_steps" data-row-key="id" aria-labelledby="plan-steps-h">
+<thead><tr><th data-field="step" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">Step</th><th data-field="median_month" data-fmt="mdate">Typical</th><th data-field="p10_month" data-fmt="mdate">1 in 10 sooner than</th><th data-field="p90_month" data-fmt="mdate">9 in 10 by</th><th data-field="latest_month" data-fmt="mdate">Latest</th></tr></thead>
+<tbody data-draw="rtab" data-filter="variant=orb-25k"></tbody>
+</table>
+</div>
+<p class="onr-muted">Months after the first Combine, on your MNQ file (48 starts, every one reached every step); the dates are for a start on Dec 1 2026.</p>
+</div>
+<div class="onr-tiles" id="plan-figures" aria-label="Your plan in six numbers, with the ORB leg from $25,000">
+<div class="onr-tile">
+<span class="onr-tile-label">Made in 3 years, typical start</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="plan_variants" data-field="fut_spare36_median" data-where="id=orb-25k" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">1 start in 10 below <span data-draw="kpi" data-source="plan_variants" data-field="fut_spare36_p10" data-where="id=orb-25k" data-unit="usd">—</span></span>
+</div>
+<div class="onr-tile">
+<span class="onr-tile-label">Made in 3 years, worst start</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="plan_variants" data-field="fut_spare36_worst" data-where="id=orb-25k" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">Of 48 starts, Dec 2019 to Nov 2023</span>
+</div>
+<div class="onr-tile">
+<span class="onr-tile-label">The third year alone, typical</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="plan_variants" data-field="fut_year3_median" data-where="id=orb-25k" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">After 2 years, typical: <span data-draw="kpi" data-source="plan_variants" data-field="fut_spare24_median" data-where="id=orb-25k" data-unit="usd">—</span></span>
+</div>
+<div class="onr-tile">
+<span class="onr-tile-label">The $15,000 car, typical</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="plan_variants" data-field="fut_car_month_median" data-where="id=orb-25k" data-unit="months">—</span></span>
+<span class="onr-tile-sub">9 in 10 by <span data-draw="kpi" data-source="plan_variants" data-field="fut_car_month_p90" data-where="id=orb-25k" data-unit="months">—</span></span>
+</div>
+<div class="onr-tile">
+<span class="onr-tile-label">Lowest spare cash after the car</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="plan_variants" data-field="fut_low_after_car_worst" data-where="id=orb-25k" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">Starts below $0 after it: <span data-draw="kpi" data-source="plan_variants" data-field="fut_starts_below_0_after_car" data-where="id=orb-25k" data-unit="count">—</span></span>
+</div>
+<div class="onr-tile">
+<span class="onr-tile-label">Deepest fall from a high</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="plan_variants" data-field="fut_fall_worst" data-where="id=orb-25k" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">Worst 12 months: <span data-draw="kpi" data-source="plan_variants" data-field="fut_worst_12m" data-where="id=orb-25k" data-unit="usd">—</span></span>
+</div>
+</div>
+<p class="onr-note">"Made" is the spare cash after 3 years with the car added back: what the plan earned after every cost and the tax set-aside. The deepest fall is measured on the same money, so buying the car is not a fall.</p>
+<div class="onr-block" id="plan-orb">
+<h3 id="plan-orb-h">With and without the ORB leg</h3>
+<p>With the ORB leg from day one your plan made more: a typical start had <b data-draw="kpi" data-source="plan_variants" data-field="fut_spare36_median" data-where="id=orb-own" data-unit="usd">—</b> after 3 years against <b data-draw="kpi" data-source="plan_variants" data-field="fut_spare36_median" data-where="id=published" data-unit="usd">—</b> without it. Started slow with $1,000 and never more, the leg from day one ran out of money in <b data-draw="kpi" data-source="slow_variants" data-field="ran_out" data-where="id=orb-own-1000" data-unit="count">—</b> of <b data-draw="kpi" data-source="slow_variants" data-field="starts" data-where="id=orb-own-1000" data-unit="count">—</b> starts at its own amounts and <b data-draw="kpi" data-source="slow_variants" data-field="ran_out" data-where="id=orb-pub-1000" data-unit="count">—</b> at the plan's, against <b data-draw="kpi" data-source="slow_variants" data-field="ran_out" data-where="id=published-1000" data-unit="count">—</b> without it. Waiting for the 150K step, as v2.7.3 does at $26,000, ran out <b data-draw="kpi" data-source="slow_variants" data-field="ran_out" data-where="id=orb-25k-1000" data-unit="count">—</b> times, the same starts as without the leg (a start that runs out never reaches the step), and a typical start had <b data-draw="kpi" data-source="slow_variants" data-field="y4_total_median" data-where="id=orb-25k-1000" data-unit="usd">—</b> after 4 years against <b data-draw="kpi" data-source="slow_variants" data-field="y4_total_median" data-where="id=published-1000" data-unit="usd">—</b> without it. In the full plan it made the most for a typical start (<b data-draw="kpi" data-source="plan_variants" data-field="fut_spare36_median" data-where="id=orb-25k" data-unit="usd">—</b>) and never ran out of money more often than no leg, so Auto waits for the $26,000 step. With the leg the Topstep XFAs swing more: in 2023 and 2024 the pool made less with it. The starts without the leg that ran out began between <b data-draw="kpi" data-source="slow_variants" data-field="ran_out_start_first" data-where="id=published-1000" data-unit="date">—</b> and <b data-draw="kpi" data-source="slow_variants" data-field="ran_out_start_last" data-where="id=published-1000" data-unit="date">—</b> and ran out between <b data-draw="kpi" data-source="slow_variants" data-field="ran_out_first" data-where="id=published-1000" data-unit="date">—</b> and <b data-draw="kpi" data-source="slow_variants" data-field="ran_out_last" data-where="id=published-1000" data-unit="date">—</b>, with the Lucid step reached but not the 150K one.</p>
+<h4 id="plan-orb-f-h">Your plan, 48 start dates: with and without the ORB leg</h4>
+<div class="onr-tablewrap">
+<table class="onr-table onr-sticky1" data-source="plan_variants" data-row-key="id" aria-labelledby="plan-orb-f-h">
+<thead><tr><th data-field="label" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">Version</th><th data-field="fut_own_money_worst" data-fmt="usd">Your money in, most</th><th data-field="fut_fall_worst" data-fmt="usd">Deepest fall</th><th data-field="fut_spare36_median" data-fmt="usd">3 years, typical</th><th data-field="fut_spare36_p10" data-fmt="usd">1 in 10 below</th><th data-field="fut_spare36_worst" data-fmt="usd">Worst start</th><th data-field="fut_year3_median" data-fmt="usd">3rd year, typical</th><th data-field="fut_worst_12m" data-fmt="usd">Worst 12 months</th><th data-field="fut_car_month_median" data-fmt="num">Car, typical month</th></tr></thead>
+<tbody data-draw="rtab" data-strong="orb-25k"></tbody>
+</table>
+</div>
+<p class="onr-muted">Money added whenever needed (your money in); spare cash after 3 years, the car added back. The second row moves the 150K step to $17,000 and the car to $43,000, the amounts the ORB leg's own worst falls would give.</p>
+
+<h4 id="plan-orb-s1-h">Started slow with $1,000, never more</h4>
+<div class="onr-tablewrap">
+<table class="onr-table onr-sticky1" data-source="slow_variants" data-row-key="id" aria-labelledby="plan-orb-s1-h">
+<thead><tr><th data-field="label" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">Version</th><th data-field="ran_out" data-fmt="num">Ran out of money</th><th data-field="y2_total_median" data-fmt="usd">After 2 years, typical</th><th data-field="y3_total_median" data-fmt="usd">After 3 years</th><th data-field="y4_total_median" data-fmt="usd">After 4 years</th><th data-field="y4_total_p25" data-fmt="usd">After 4 years, 1 in 4 below</th><th data-field="ahead_after_4y_pct" data-fmt="pct">Ahead after 4 years</th></tr></thead>
+<tbody data-draw="rtab" data-filter="start_money=1000" data-strong="orb-25k-1000"></tbody>
+</table>
+</div>
+<p class="onr-muted">One Lucid 25K eval at a time ($50.30, 40% rule), then Topstep 1 + 1 at $3,000 of spare cash, 2 + 2 at $5,000, 5 + 5 at $9,000, Lucid 50K with the add-on at $11,000 and Topstep 150K by the range rule at the 150K amount. 153 starts, every 5 sessions from Dec 20 2019 to Nov 2022, each followed for 48 months.</p>
+
+<h4 id="plan-orb-s3-h">Started slow with $3,000, never more</h4>
+<div class="onr-tablewrap">
+<table class="onr-table onr-sticky1" data-source="slow_variants" data-row-key="id" aria-labelledby="plan-orb-s3-h">
+<thead><tr><th data-field="label" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">Version</th><th data-field="ran_out" data-fmt="num">Ran out of money</th><th data-field="y2_total_median" data-fmt="usd">After 2 years, typical</th><th data-field="y3_total_median" data-fmt="usd">After 3 years</th><th data-field="y4_total_median" data-fmt="usd">After 4 years</th><th data-field="y4_total_p25" data-fmt="usd">After 4 years, 1 in 4 below</th><th data-field="ahead_after_4y_pct" data-fmt="pct">Ahead after 4 years</th></tr></thead>
+<tbody data-draw="rtab" data-filter="start_money=3000" data-strong="orb-25k-3000"></tbody>
+</table>
+</div>
+
+</div>
+<div class="onr-block">
+<h3 id="plan-budget-h">Starting with only $500</h3>
+<p>With $500 and no money added later, <b>start with one Lucid 25K eval at a time, with the standard 40% rule</b>. Of 8 ways in it ran out of money least often: <b data-draw="kpi" data-source="plan_budget" data-field="fut_ran_out_pct" data-where="plan=budget 500 lucid25k40 1x" data-unit="pct">—</b> of starts, against <b data-draw="kpi" data-source="plan_budget" data-field="fut_ran_out_pct" data-where="plan=budget 500 lucid40 1x" data-unit="pct">—</b> for one Lucid 50K eval at a time, the next best, and <b data-draw="kpi" data-source="plan_budget" data-field="fut_ran_out_pct" data-where="plan=budget 500 lucid25k50 1x" data-unit="pct">—</b> for 25K with the add-on; and far more of its starts reached a first payout (<b data-draw="kpi" data-source="plan_budget" data-field="fut_first_payout_starts" data-where="plan=budget 500 lucid25k40 1x" data-unit="count">—</b> of <b data-draw="kpi" data-source="plan_budget" data-field="fut_starts" data-where="plan=budget 500 lucid25k40 1x" data-unit="count">—</b> against <b data-draw="kpi" data-source="plan_budget" data-field="fut_first_payout_starts" data-where="plan=budget 500 lucid40 1x" data-unit="count">—</b> for 50K). With the add-on, 25K beat 50K: <b data-draw="kpi" data-source="plan_budget" data-field="fut_ran_out_pct" data-where="plan=budget 500 lucid25k50 1x" data-unit="pct">—</b> against <b data-draw="kpi" data-source="plan_budget" data-field="fut_ran_out_pct" data-where="plan=budget 500 lucid50 1x" data-unit="pct">—</b>. The add-on makes a small start worse: each eval costs $10 more, so $500 buys 8 tries at 25K instead of 9. 25K pays smaller payouts, but far more starts reached one (<b data-draw="kpi" data-source="plan_budget" data-field="fut_first_payout_pct" data-where="plan=budget 500 lucid25k40 1x" data-unit="pct">—</b> against <b data-draw="kpi" data-source="plan_budget" data-field="fut_first_payout_pct" data-where="plan=budget 500 lucid40 1x" data-unit="pct">—</b> at 50K): <b data-draw="kpi" data-source="plan_budget" data-field="fut_ran_out_after_payout" data-where="plan=budget 500 lucid25k40 1x" data-unit="count">—</b> of the <b data-draw="kpi" data-source="plan_budget" data-field="fut_ran_out_starts" data-where="plan=budget 500 lucid25k40 1x" data-unit="count">—</b> 25K starts that ran out did so after the first payout, once the money went into Topstep Combines.</p>
+<p>Even the best way in ran out in about half the starts, so $500 is a long shot. With $1,000 every 25K start reached a first payout, one Lucid 50K eval at a time with the 40% rule ran out least often (<b data-draw="kpi" data-source="plan_budget" data-field="fut_ran_out_pct" data-where="plan=budget 1000 lucid40 1x" data-unit="pct">—</b> of starts), and one Lucid 25K eval at a time ran out in <b data-draw="kpi" data-source="plan_budget" data-field="fut_ran_out_pct" data-where="plan=budget 1000 lucid25k40 1x" data-unit="pct">—</b> of starts with the 40% rule and <b data-draw="kpi" data-source="plan_budget" data-field="fut_ran_out_pct" data-where="plan=budget 1000 lucid25k50 1x" data-unit="pct">—</b> with the add-on; <b data-draw="kpi" data-source="plan_budget" data-field="fut_ahead_24m_pct" data-where="plan=budget 1000 lucid25k40 1x" data-unit="pct">—</b> and <b data-draw="kpi" data-source="plan_budget" data-field="fut_ahead_24m_pct" data-where="plan=budget 1000 lucid25k50 1x" data-unit="pct">—</b> of starts were ahead after 2 years.</p>
+<div class="onr-tablewrap">
+<table class="onr-table onr-sticky1" data-source="plan_budget" aria-labelledby="plan-budget-h">
+<thead><tr><th class="onr-left">Way in, $500</th><th>Ran out of money</th><th>Ahead after 2 years</th><th>First payout, typical</th><th>After 2 years, starts that kept going (typical)</th><th>After 2 years, every start (typical)</th></tr></thead>
+<tbody data-draw="plan-budget-rows" data-budget="500" data-key="budget 500 lucid25k40 1x"></tbody>
+</table>
+</div>
+<h4 id="plan-budget1k-h">With $1,000</h4>
+<div class="onr-tablewrap">
+<table class="onr-table onr-sticky1" data-source="plan_budget" aria-labelledby="plan-budget1k-h">
+<thead><tr><th class="onr-left">Way in, $1,000</th><th>Ran out of money</th><th>Ahead after 2 years</th><th>First payout, typical</th><th>After 2 years, starts that kept going (typical)</th><th>After 2 years, every start (typical)</th></tr></thead>
+<tbody data-draw="plan-budget-rows" data-budget="1000" data-key="budget 1000 lucid25k40 1x"></tbody>
+</table>
+</div>
+<p class="onr-muted">A start every 5th session, each followed for 2 years: 205 starts from Dec 2019 to Nov 2023 on your MNQ file. No money is ever added. An evaluation is bought only while the spare cash covers its price; a Topstep Combine also needs one more month of every open Combine and, on the Standard fee path, the $149 activation. A start "runs out" when nothing is trading and the spare cash pays for neither. After the first payout every way in follows the plan above, with v2.7.3's ORB leg from $26,000: the starts that ran out are the same, start by start, as without the leg, and in every way in most of the starts that kept going made more after 2 years with it. "Ahead" means the money made after 2 years, after the 30% tax set-aside, is above $0. The first payout is in months after the first evaluation, for the starts that had one. Lucid evals are a one-off price at your prices: $50.30 (25K) or $88.20 (50K), $10 more with the add-on.</p>
+</div>
+<p class="onr-note">Backtests on past prices, every payout reinvested, 30% set aside for tax (an assumption: check your own rate). Topstep's call-up to a live account is not modelled; the 6 / 10-micro Topstep leg caps are this backtest's assumption about its scaling plan; Lucid's 150K price is assumed (30% off its earlier list price), not confirmed. Past results do not guarantee future payouts.</p>
+</section>
+
+<section class="onr-page" id="topstep" role="tabpanel" aria-labelledby="tab-topstep" tabindex="-1" hidden>
+<div class="onr-pagehead">
+<h2>Topstep: every configuration</h2>
+<p>Without the v2.7 ORB leg (<a href="#plan-orb">with it</a>). Topstep's evaluation is the Trading Combine and its funded account the Express Funded Account (XFA). The backtest ran 5 XFAs with 5 Combines behind them, buying one new Combine a session, at each of Topstep's standard sizes (50K, 100K and 150K), on both payout paths (Standard and Consistency) and both fee paths (Standard and No Activation Fee): 12 configurations, over the last 5 years of your MNQ file, with Lucid at the same sizes beside them. Every year since Dec 20 2019 of your plan's setup is on <a href="#years">Every year</a>.</p>
+<p class="onr-muted">Topstep's rules were read on its help centre on Nov 20 2026 (<a href="#ts-rules-h">the rules as used</a>). The prices are your real MNQ futures file (5-minute bars, Dec 2019 to Nov 20 2026), as on every page. Every figure is after $1.00 commission per MNQ round turn ($0.50 in + $0.50 out), Topstep's 10% share of each payout, each Combine's monthly price (paid when it starts and again every 30 days it stays open; a reset costs the same) and, on the Standard fee path, the $149 activation of each XFA. Figures are the mean of 12 start dates, and each year is their median. XFAs are not closed after a set number of payouts, because Topstep has no payout limit.</p>
+</div>
+<div class="onr-block">
+<h3 id="ts-figures-h">Net to you a year, last 5 years</h3>
+<div class="onr-tiles" id="ts-figures" aria-labelledby="ts-figures-h">
+<div class="onr-tile" id="ts-tile-50">
+<span class="onr-tile-label">Topstep 50K, Standard payouts</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="topstep" data-field="net_per_year_usd" data-where="id=5y-50-standard-noact" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">Worst full year: <span data-draw="kpi" data-source="topstep" data-field="worst_full_year_usd" data-where="id=5y-50-standard-noact" data-unit="usd">—</span></span>
+</div>
+<div class="onr-tile" id="ts-tile-100">
+<span class="onr-tile-label">Topstep 100K, Standard payouts</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="topstep" data-field="net_per_year_usd" data-where="id=5y-100-standard-noact" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">Worst 12 months: <span data-draw="kpi" data-source="topstep" data-field="worst_12_months_usd" data-where="id=5y-100-standard-noact" data-unit="usd">—</span></span>
+</div>
+<div class="onr-tile" id="ts-tile-150">
+<span class="onr-tile-label">Topstep 150K, Standard payouts</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="topstep" data-field="net_per_year_usd" data-where="id=5y-150-standard-noact" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">Deepest drop: <span data-draw="kpi" data-source="topstep" data-field="deepest_drop_usd" data-where="id=5y-150-standard-noact" data-unit="usd">—</span></span>
+</div>
+<div class="onr-tile" id="ts-tile-cons">
+<span class="onr-tile-label">Topstep 50K, Consistency payouts</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="topstep" data-field="net_per_year_usd" data-where="id=5y-50-consistency-noact" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">Longest wait for a payout: <span data-draw="kpi" data-source="topstep" data-field="longest_gap_months" data-where="id=5y-50-consistency-noact" data-unit="months">—</span></span>
+</div>
+<div class="onr-tile" id="ts-tile-lucid">
+<span class="onr-tile-label">Your Lucid plan, 50K</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="lucid_sizes" data-field="net_per_year_usd" data-where="id=5y-50-addon" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">Worst full year: <span data-draw="kpi" data-source="lucid_sizes" data-field="worst_full_year_usd" data-where="id=5y-50-addon" data-unit="usd">—</span></span>
+</div>
+<div class="onr-tile" id="ts-tile-2019">
+<span class="onr-tile-label">Since Dec 20 2019: Topstep 50K</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="topstep" data-field="net_per_year_usd" data-where="id=2019-50-standard-noact" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">Your Lucid plan: <span data-draw="kpi" data-source="lucid_sizes" data-field="net_per_year_usd" data-where="id=2019-50-addon" data-unit="usd">—</span></span>
+</div>
+</div>
+<p class="onr-note">Topstep tiles use the No Activation Fee path, the one you use. Your Lucid plan is 5 funded + 5 evals with the 50% add-on, each account closed after its 4th payout, as on the Lucid page. The last tile covers every session of your file from Dec 20 2019.</p>
+</div>
+<figure class="onr-fig" id="fig-ts-years">
+<h3>Net to you each year, last 5 years: Topstep against your Lucid plan</h3>
+<div class="onr-legend" aria-hidden="true">
+<span class="onr-key"><i class="onr-line-key" data-series-swatch="0"></i>Topstep 50K</span>
+<span class="onr-key"><i class="onr-line-key" data-series-swatch="1"></i>Topstep 100K</span>
+<span class="onr-key"><i class="onr-line-key" data-series-swatch="2"></i>Topstep 150K</span>
+<span class="onr-key"><i class="onr-line-key" data-series-swatch="3"></i>Your Lucid plan, 50K</span>
+</div>
+<div class="onr-chart onr-tall" id="chart-ts-years" data-draw="chart-ts-years" data-source="topstep_years"></div>
+<p class="onr-note">Topstep with Standard payouts and the No Activation Fee path. Median of the 12 start dates; 2026 runs to Nov 20, and 2021 (from Nov 15) is left out. Hover for each year's figures; the tables below give every configuration.</p>
+</figure>
+<div class="onr-panel" id="ts-run">
+<h3 id="ts-run-h">Running the indicator at Topstep</h3>
+<p>Indicator v2.7.3 has a Topstep setting that follows these backtests' rules:</p>
+<ul class="onr-list">
+<li><b>Prop firm:</b> Topstep (the default). <b>Account size:</b> yours; 25K is the Labs $25K Static account, where the indicator holds the max loss fixed and caps each day's risk at the $500 daily loss limit. <b>Phase:</b> EVAL in a Combine, FUNDED in an XFA.</li>
+<li><b>TOPSTEP FUNDED: XFA payout path:</b> the path you chose when you activated the XFA. At 50K, 100K and 150K Standard made more; at 25K Consistency did.</li>
+<li><b>Each session:</b> enter the account's P&amp;L, its highest end-of-day P&amp;L (in a Combine, also your best day) and, in an XFA, the payouts taken (any number: Topstep has no limit), the P&amp;L right after the last payout and the days that count since it: winning days of $150 or more on the Standard path, days traded on the Consistency path (plus your best day since the last payout). The panel's Action row says when to ask for a payout and how much: half the balance, up to Topstep's cap ($2,000 / $3,000 / $5,000 on the Standard path, $3,000 / $4,000 / $6,000 on the Consistency path, $4,000 at 25K).</li>
+<li><b>Contracts:</b> at most 6 micros a leg at 25K and 50K and 10 at 100K and 150K, the cap the backtest used for Topstep's Scaling Plan (<a href="#ts-cap-h">see below</a>); the panel shows it. Over the last 5 years the indicator asked for more on <b data-draw="kpi" data-source="topstep_cap" data-field="capped_150k" data-where="id=fut-last5y" data-unit="count">—</b> sessions, all at 150K. Check your XFA's limit before trading more.</li>
+<li><b>Your plan's Combine size and the ORB leg (v2.7.3):</b> once your spare cash reaches $26,000, tick "PLAN: my spare cash has reached $26,000 (150K step; starts the ORB leg on Auto)"; the panel line "Next Topstep Combine" then says 150K while NQ's 14-day range is at least 151 points and 50K below it (<a href="#plan">Your plan</a>), and on Auto the 5-minute ORB leg starts in Topstep 50K and 150K XFAs (<a href="#plan-orb">the ORB leg</a>).</li>
+<li><b>Updating from an older version:</b> remove the old copy from the chart, add v2.7.3 and check every input.</li>
+</ul>
+</div>
+<div class="onr-block" id="ts-5y">
+<h3 id="ts-5y-h">Every configuration, last 5 years (Nov 15 2021 to Nov 20 2026)</h3>
+<div class="onr-tablewrap">
+<table class="onr-table onr-sticky1" data-source="topstep" data-row-key="id" aria-labelledby="ts-5y-h">
+<thead><tr></tr></thead>
+<tbody data-draw="ts-rows" data-window="5y"></tbody>
+</table>
+</div>
+<p class="onr-muted">Standard payouts need 5 winning days of $150 or more since the last payout; Consistency payouts need 3 traded days with no day above 40% of the profit since the last payout. Standard fees: $49 / $99 / $199 a month for each Combine and $149 for each XFA; No Activation Fee: $95 / $149 / $229 a month. Lucid: 5 funded + 5 evals, each closed after its 4th payout, at your eval prices, $98.20 at 50K with the add-on ($88.20 without) and $60.30 / $50.30 at 25K; 100K and 150K are not confirmed: 30% off the earlier list prices with the same $10 add-on is assumed, $160.50 / $150.50 at 100K and $236.10 / $226.10 at 150K. For Topstep, evals are Combines and funded accounts XFAs. Losing full years count 2022 to 2025. Payouts are the total over the window and the average payout is before the firm's 10%. "Most cash out of pocket" is the lowest the running total of payouts minus fees went.</p>
+<h3 id="ts-5y-years-h">Each year, last 5 years</h3>
+<div class="onr-tablewrap">
+<table class="onr-table onr-sticky1" data-source="topstep_years" aria-labelledby="ts-5y-years-h">
+<thead><tr><th class="onr-left">Setup</th></tr></thead>
+<tbody data-draw="ts-years-rows" data-window="5y"></tbody>
+</table>
+</div>
+<p class="onr-muted">Net to you in each calendar year: the median of the 12 start dates and, where they differ, the lowest and highest below it. The start dates mostly converge within months, so most later years show one figure.</p>
+</div>
+<div class="onr-block" id="ts-rules">
+<h3 id="ts-rules-h">Topstep's rules as used</h3>
+<p class="onr-muted">From Topstep's help centre, read Nov 20 2026, for the 50K, 100K and 150K accounts.</p>
+<div class="onr-tablewrap">
+<table class="onr-table" data-source="topstep_rules" data-row-key="id" aria-labelledby="ts-rules-h">
+<thead><tr><th data-field="item" class="onr-left">Rule</th><th data-field="k50">50K</th><th data-field="k100">100K</th><th data-field="k150">150K</th><th data-field="note" class="onr-left">Note</th></tr></thead>
+<tbody data-draw="ts-rules-rows"></tbody>
+</table>
+</div>
+<h3 id="ts-cap-h">The size cap, and how often it bound</h3>
+<p class="onr-muted">Topstep's Scaling Plan limits an XFA's position until its balance grows. Its table could not be read, so each funded leg was capped at 6 micros at 50K and 10 at 100K and 150K, so that three legs fit the 20 / 30 / 30 micros we believe the plan starts at: an assumption. The indicator trades round(350 × max loss ÷ $1,000 ÷ ADR) MNQ a leg, ADR being NQ's average daily range in points, so the cap binds when the ADR is below about 108 points at 50K, 100 at 100K and 150 at 150K. Lucid's plan, capped at 20 / 30 / 40, traded more on those sessions. Sessions where the cap bound:</p>
+<div class="onr-tablewrap">
+<table class="onr-table" data-source="topstep_cap" data-row-key="id" aria-labelledby="ts-cap-h">
+<thead><tr><th data-field="period" class="onr-left">Period</th><th data-field="sessions">Sessions</th><th data-field="median_adr_points">Median ADR (points)</th><th data-field="capped_50k">50K: above 6 micros</th><th data-field="capped_100k">100K: above 10</th><th data-field="capped_150k">150K: above 10</th></tr></thead>
+<tbody data-draw="ts-cap-rows"></tbody>
+</table>
+</div>
+<h3>Not modelled</h3>
+<ul class="onr-list">
+<li><b>Topstep's call-up to a live account:</b> at Topstep's discretion; it closes every XFA and cannot be declined.</li>
+<li><b>The Scaling Plan tiers</b> beyond the cap above.</li>
+<li><b>Smaller items:</b> the optional Daily Loss Limit, the monthly reset credit and limited-time offers such as doubled payout caps.</li>
+</ul>
+</div>
+<p class="onr-note">Simulated on past prices with the indicator's own rules; not live-tested. Past results do not guarantee future payouts.</p>
+</section>
+
+<section class="onr-page" id="lucid" role="tabpanel" aria-labelledby="tab-lucid" tabindex="-1" hidden>
+<div class="onr-pagehead">
+<h2>Lucid</h2>
+<p>Your plan's Lucid step: Lucid Flex 50K with the 50% add-on, from $11,000 of spare cash (<a href="#plan">Your plan</a>). On the same prices it made <b data-draw="kpi" data-source="lucid_5y" data-field="net_per_year_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</b> a year over the last 5 years, against <b data-draw="kpi" data-source="topstep" data-field="net_per_year_usd" data-where="id=5y-50-standard-noact" data-unit="usd">—</b> for your Topstep plan (<a href="#overview">Overview</a>).</p>
+<p class="onr-muted">Lucid Flex 50K, Nov 15 2021 to Nov 20 2026, with the setup of your plan's Lucid step: the 50% consistency add-on on every eval, 5 funded 50K accounts and 5 evals in reserve (the most Lucid allows: 10 accounts per household, at most 5 of them funded), and each funded account closed right after its 4th payout, the indicator's default, because a 5th payout moves you to a live account (<a href="#ov-live">see below</a>). Prices are your real MNQ futures file, and the overnight signal reads your S&amp;P 500 futures file (<a href="#fut-h">the data</a>). Every figure is after $1.00 commission per MNQ round turn ($0.50 in + $0.50 out), Lucid's 10% share of each payout and <b data-draw="kpi" data-source="lucid_5y" data-field="eval_price_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</b> for every eval ($88.20 with your discount code plus $10 for the add-on), including the ones that fail. The figures are the mean of 12 start dates (Nov 15 2021 and every 5 sessions after it); the year chart shows each year's median.</p>
+</div>
+<div class="onr-tiles" id="ov-figures" aria-label="The last 5 years at Lucid in six numbers">
+<div class="onr-tile" id="ov-tile-net">
+<span class="onr-tile-label">Net to you a year</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="lucid_5y" data-field="net_per_year_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">Over the 5 years: <span data-draw="kpi" data-source="lucid_5y" data-field="total_net_5y_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</span></span>
+</div>
+<div class="onr-tile" id="ov-tile-worst">
+<span class="onr-tile-label">Worst full year</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="lucid_5y" data-field="worst_full_year_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">In <span data-draw="l5-worst-year">—</span>. Losing full years: <span data-draw="kpi" data-source="lucid_5y" data-field="losing_full_years" data-where="id=B5-addon-stop4" data-unit="count">—</span></span>
+</div>
+<div class="onr-tile" id="ov-tile-months">
+<span class="onr-tile-label">Months with a payout</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="lucid_5y" data-field="months_with_payout_pct" data-where="id=B5-addon-stop4" data-unit="pct">—</span></span>
+<span class="onr-tile-sub">Longest wait: <span data-draw="kpi" data-source="lucid_5y" data-field="longest_gap_months" data-where="id=B5-addon-stop4" data-unit="months">—</span></span>
+</div>
+<div class="onr-tile" id="ov-tile-eval">
+<span class="onr-tile-label">Chance an eval passes</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="addon_kpis" data-field="addon" data-where="metric=eval_pass">—</span></span>
+<span class="onr-tile-sub">Median <span data-draw="kpi" data-source="addon_kpis" data-field="addon" data-where="metric=eval_days_median">—</span> to pass</span>
+</div>
+<div class="onr-tile" id="ov-tile-first">
+<span class="onr-tile-label">First payout</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="addon_kpis" data-field="addon" data-where="metric=slot_first_median">—</span></span>
+<span class="onr-tile-sub">After the first eval, median; within 90 days: <span data-draw="kpi" data-source="addon_kpis" data-field="addon" data-where="metric=slot_within_90">—</span></span>
+</div>
+<div class="onr-tile" id="ov-tile-drop">
+<span class="onr-tile-label">Deepest drop in your running total</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="lucid_5y" data-field="deepest_drop_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</span></span>
+<span class="onr-tile-sub">Worst 12 months: <span data-draw="kpi" data-source="lucid_5y" data-field="worst_12_months_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</span></span>
+</div>
+</div>
+<figure class="onr-fig" id="fig-l5-years">
+<h3>Net to you each year: 5 funded + 5 evals with the add-on, each closed after its 4th payout</h3>
+<div class="onr-chart" id="chart-l5-years" data-draw="chart-l5-years" data-source="lucid_5y_years"></div>
+<p class="onr-note">Median of 12 start dates, with the add-on's $10 in every eval. 2021 covers Nov 15 to Dec 31 and 2026 covers Jan 1 to Nov 20. Each bar's tooltip also gives the year with the 40% rule and with 5th payouts taken (moved live).</p>
+</figure>
+<div class="onr-panel" id="ov-live">
+<h3 id="live-h">Why each account is closed after its 4th payout</h3>
+<p>Lucid allows 10 accounts per household, at most 5 of them funded, so 5 funded + 5 evals is already the most you can run. Its rules also say that once a Flex account takes its 5th payout you are moved to a live account, and every sim account closes: the other funded accounts and the evals. Each funded account that had a payout becomes a live account starting at $0 with a $2,000 drawdown; the evals are lost.</p>
+<ul class="onr-list">
+<li><b>Closing each account after its 4th payout</b> (a passed eval takes its slot) keeps the 10 accounts going: <b data-draw="kpi" data-source="lucid_5y" data-field="net_per_year_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</b> a year. This is the indicator's default from v2.3 (input "FUNDED: payout plan").</li>
+<li><b>Taking 5th payouts instead</b> made <b data-draw="kpi" data-source="lucid_5y" data-field="net_per_year_usd" data-where="id=B5-addon" data-unit="usd">—</b> a year, more, with a slightly better worst full year (<b data-draw="kpi" data-source="lucid_5y" data-field="worst_full_year_usd" data-where="id=B5-addon" data-unit="usd">—</b> against <b data-draw="kpi" data-source="lucid_5y" data-field="worst_full_year_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</b>): the first 5th payout came a median <b data-draw="kpi" data-source="lucid_5y" data-field="first_move_days_median" data-where="id=B5-addon" data-unit="days">—</b> after the start, you were moved live <b data-draw="kpi" data-source="lucid_5y" data-field="moves_live" data-where="id=B5-addon" data-unit="count">—</b> times in 5 years, and the live accounts, copies of one another, mostly closed within about a month (a median <b data-draw="kpi" data-source="live_rule" data-field="live_account_life_sessions_median" data-where="id=5y|addon|live|80" data-unit="sessions">—</b>) at the $400 cushion where the plan stops trading an account. That gain rests on this backtest's simple model of a live account. With the 40% rule it goes the other way: <b data-draw="kpi" data-source="lucid_5y" data-field="net_per_year_usd" data-where="id=B5" data-unit="usd">—</b> a year taking 5th payouts against <b data-draw="kpi" data-source="lucid_5y" data-field="net_per_year_usd" data-where="id=B5-stop4" data-unit="usd">—</b> closing after the 4th.</li>
+<li><b>Not guaranteed:</b> Lucid's risk team decides who goes live and can move you for other reasons, such as total payouts. If that happens, set the indicator's Phase to LIVE on each live account.</li>
+</ul>
+</div>
+<div class="onr-panel" id="ov-run">
+<h3 id="run-h">How to run the accounts at Lucid</h3>
+<ul class="onr-list">
+<li><b>Buy one eval a day</b> until you have 10 accounts (at most 5 funded), and replace a failed eval the next day. The 5 funded + 5 evals figures on this page were made that way.</li>
+<li><b>Every open account takes the indicator's trade at the same moment and in the same direction.</b> Lucid allows trade copiers but forbids opposite positions across your accounts; the plan never takes one (the IB breakout only goes the opening drive's way).</li>
+<li><b>Evals and funded accounts take different trades:</b> an eval takes one bracket trade a day, a funded account takes the 3-part book. Copy evals to evals and funded to funded.</li>
+<li><b>Contracts:</b> every funded account trades the same contracts per leg on a given day, so a copier matches the backtest (an account low on cushion may have to skip a leg; its panel says so). Each eval sizes from its own P&amp;L, best day and distance to target, so give each eval its own numbers in the indicator's panel and use its contracts, stop and target.</li>
+<li><b>Accounts bought the same day</b> and traded alike are one account several times over: they pass, fail and pay out together. Over the last 5 years, 5 accounts bought the same day made <b data-draw="kpi" data-source="accounts_5y" data-field="net_per_year_usd" data-where="id=A5" data-unit="usd">—</b> a year against <b data-draw="kpi" data-source="accounts_5y" data-field="net_per_year_usd" data-where="id=C5" data-unit="usd">—</b> for 5 bought one a day, but paid out in <b data-draw="kpi" data-source="accounts_5y" data-field="months_with_payout_pct" data-where="id=A5" data-unit="pct">—</b> of months against <b data-draw="kpi" data-source="accounts_5y" data-field="months_with_payout_pct" data-where="id=C5" data-unit="pct">—</b>; since Dec 20 2019 their longest wait for a payout was <b data-draw="kpi" data-source="accounts_table" data-field="longest_gap_months" data-where="id=A5" data-unit="months">—</b> against <b data-draw="kpi" data-source="accounts_table" data-field="longest_gap_months" data-where="id=C5" data-unit="months">—</b>.</li>
+</ul>
+</div>
+<div class="onr-panel" id="ov-expect">
+<h3>What to expect at Lucid</h3>
+<ul class="onr-list">
+<li><b>Evals</b> (with the add-on): <b data-draw="kpi" data-source="addon_kpis" data-field="addon" data-where="metric=eval_pass">—</b> pass. A passing eval takes a median <b data-draw="kpi" data-source="addon_kpis" data-field="addon" data-where="metric=eval_days_median">—</b>; a failing one ends after a median <b data-draw="kpi" data-source="addon_kpis" data-field="addon" data-where="metric=eval_fail_median">—</b>.</li>
+<li><b>Your first payout</b> comes a median <b data-draw="kpi" data-source="addon_kpis" data-field="addon" data-where="metric=slot_first_median">—</b> after you buy your first eval, and within 90 days <b data-draw="kpi" data-source="addon_kpis" data-field="addon" data-where="metric=slot_within_90">—</b> of the time.</li>
+<li><b>Funded accounts:</b> <b data-draw="kpi" data-source="addon_kpis" data-field="addon" data-where="metric=funded_paid">—</b> reach at least one payout, and each one pays you <b data-draw="kpi" data-source="addon_kpis" data-field="addon" data-where="metric=funded_avg_net">—</b> on average before it ends.</li>
+<li><b>Months:</b> <b data-draw="kpi" data-source="lucid_5y" data-field="months_positive_pct" data-where="id=B5-addon-stop4" data-unit="pct">—</b> of months end positive after eval fees. A typical month nets <b data-draw="kpi" data-source="lucid_5y" data-field="month_p50_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</b>; one month in ten is below <b data-draw="kpi" data-source="lucid_5y" data-field="month_p10_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</b>.</li>
+<li><b>Years</b> differ a lot: in the chart above (each year the median of 12 start dates) the full years ranged from <b class="onr-num-inline" data-draw="l5-year-min">—</b> to <b class="onr-num-inline" data-draw="l5-year-max">—</b>.</li>
+</ul>
+<p class="onr-note">Evals and funded accounts here were started on every session of the 5 years; the months are 5 funded + 5 evals with the add-on, each closed after its 4th payout, Jan 2022 to Oct 2026, over 12 start dates.</p>
+</div>
+<div class="onr-block">
+<h3 id="ov-size-h">Pick your size at Lucid</h3>
+<div class="onr-tablewrap">
+<table class="onr-table" data-source="lucid_5y" data-row-key="id" aria-labelledby="ov-size-h">
+<thead><tr><th data-field="accounts" class="onr-left">Setup</th><th data-field="net_per_year_usd">Net a year</th><th data-field="worst_full_year_usd">Worst full year</th><th data-field="total_net_5y_usd">Total, 5 years</th><th data-field="eval_pass_pct">Eval pass rate</th><th data-field="most_cash_out_usd">Most cash out of pocket</th></tr></thead>
+<tbody data-draw="ov-size-rows"></tbody>
+</table>
+</div>
+<p class="onr-muted">Each setup keeps N funded accounts with N evals running behind them, all with the 50% add-on, so a passed eval is ready when a funded account ends; each funded account is closed after its 4th payout. "Most cash out of pocket" is the most you are down on eval fees before payouts cover them.</p>
+</div>
+<div class="onr-panel" id="ov-addon">
+<h3>Your add-on: 50% consistency at $10 an eval</h3>
+<p>The add-on lets an eval pass when its best day is at most 50% of the profit instead of 40%. Same plan both ways, at your prices ($98.20 an eval with it, $88.20 without):</p>
+<ul class="onr-list">
+<li><b>Money:</b> <b data-draw="kpi" data-source="lucid_5y" data-field="net_per_year_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</b> a year with it against <b data-draw="kpi" data-source="lucid_5y" data-field="net_per_year_usd" data-where="id=B5-stop4" data-unit="usd">—</b> without: its $10 an eval earned more than it cost (it pays for itself up to <b data-draw="kpi" data-source="addon_50k" data-field="value" data-where="metric=breakeven_price" data-unit="usd">—</b> an eval), and the gain, <b data-draw="kpi" data-source="addon_50k" data-field="value" data-where="metric=net_gain_5y" data-unit="usd">—</b> a year, is more than the backtest's noise of <b data-draw="kpi" data-source="addon_50k" data-field="value" data-where="metric=band_net_5y" data-unit="usd">—</b> a year.</li>
+<li><b>Steadiness:</b> <b data-draw="kpi" data-source="addon_kpis" data-field="addon" data-where="metric=eval_pass">—</b> of evals pass with it against <b data-draw="kpi" data-source="addon_kpis" data-field="current" data-where="metric=eval_pass">—</b>, the first payout comes a median <b data-draw="kpi" data-source="addon_kpis" data-field="addon" data-where="metric=slot_first_median">—</b> after the first eval against <b data-draw="kpi" data-source="addon_kpis" data-field="current" data-where="metric=slot_first_median">—</b>, and the worst full year was <b data-draw="kpi" data-source="lucid_5y" data-field="worst_full_year_usd" data-where="id=B5-addon-stop4" data-unit="usd">—</b> against <b data-draw="kpi" data-source="lucid_5y" data-field="worst_full_year_usd" data-where="id=B5-stop4" data-unit="usd">—</b>.</li>
+</ul>
+<p>So over the last 5 years the add-on paid for itself, with faster first payouts, milder bad years and extra money beyond the noise. But from Dec 20 2019 to Nov 14 2021 it made <b data-draw="kpi" data-source="addon_50k" data-field="value" data-where="metric=net_gain_early" data-unit="usd">—</b> a year against the 40% rule, beyond that window's noise, so the gain is not sure in every period. If you buy it, set "EVAL: consistency rule you bought" to 50% in the indicator.</p>
+</div>
+</section>
+
+<section class="onr-page" id="years" role="tabpanel" aria-labelledby="tab-years" tabindex="-1" hidden>
+<div class="onr-pagehead">
+<h2>Every year, Dec 2019 to Nov 2026</h2>
+<p class="onr-muted">Every year of your real MNQ futures file, from its first tradable session, Dec 20 2019, to Nov 20 2026. The accounts here follow your Topstep plan: 50K, Standard payouts, $95 for each Combine every 30 days it is open, 5 XFAs with 5 Combines behind them. The trades are capped at 6 micros a leg, the limit this backtest assumes for Topstep's scaling plan (<a href="#ts-cap-h">the size cap</a>): it held Topstep's trades smaller than Lucid's on 32 sessions, Dec 20 2019 to Feb 5 2020, when NQ's daily range was small; from Feb 6 2020 on every trade is the same at both firms.</p>
+</div>
+<div class="onr-block" id="every-year">
+<p class="onr-muted">One continuous run from Dec 20 2019 to Nov 20 2026 on your 5-minute MNQ bars, with the same rules and costs as everything else here. Contracts follow NQ's daily range, so years with a small range traded more MNQ, up to the 6-micro limit, and paid more commission for the same dollar risk. The 5 XFAs and the account slot start on Dec 20 2019; 2019 is its last 7 sessions only, and 2026 runs to Nov 20.</p>
+<div class="onr-tiles" id="all-figures" aria-label="Headline figures, all years">
+<div class="onr-tile" id="all-tile-book">
+<span class="onr-tile-label">One XFA's trades, all years</span>
+<span class="onr-tile-value" data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=all_book_net">—</span>
+<span class="onr-tile-sub"><span data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=all_book_year">—</span> a year; <span data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=all_years_pos">—</span> of <span data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=all_years_n">—</span> years positive</span>
+</div>
+<div class="onr-tile" id="all-tile-best">
+<span class="onr-tile-label">Best full year, one XFA</span>
+<span class="onr-tile-value" data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=all_best_year">—</span>
+<span class="onr-tile-sub">Worst full year <span data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=all_worst_year">—</span> (full years: 2020 to 2025)</span>
+</div>
+<div class="onr-tile" id="all-tile-comm">
+<span class="onr-tile-label">Commission paid, one XFA</span>
+<span class="onr-tile-value" data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=all_book_comm">—</span>
+<span class="onr-tile-sub"><span data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=all_book_trades">—</span> trades</span>
+</div>
+<div class="onr-tile" id="all-tile-pool">
+<span class="onr-tile-label">Net to you, 5 XFAs + 5 Combines</span>
+<span class="onr-tile-value" data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=all_pool_net">—</span>
+<span class="onr-tile-sub"><span data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=all_pool_year">—</span> a year; <span data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=all_pool_years_pos">—</span> of <span data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=all_years_n">—</span> years positive</span>
+<span class="onr-tile-sub onr-tile-side">Lucid: <span data-draw="kpi" data-source="real_kpis" data-field="value" data-where="metric=all_pool_net" data-unit="usd">—</span></span>
+</div>
+<div class="onr-tile" id="all-tile-slot">
+<span class="onr-tile-label">Net to you, one account slot</span>
+<span class="onr-tile-value" data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=all_slot_net">—</span>
+<span class="onr-tile-sub">After Topstep's 10% and every Combine fee</span>
+<span class="onr-tile-sub onr-tile-side">Lucid: <span data-draw="kpi" data-source="real_kpis" data-field="value" data-where="metric=all_slot_net" data-unit="usd">—</span></span>
+</div>
+<div class="onr-tile" id="all-tile-eval">
+<span class="onr-tile-label">Combine pass rate, all years</span>
+<span class="onr-tile-value" data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=all_eval_rate">—</span>
+<span class="onr-tile-sub"><span data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=all_funded_paid">—</span> of XFAs reached a payout</span>
+</div>
+</div>
+
+<figure class="onr-fig" id="fig-all-days">
+<h3>Running total of one Topstep 50K XFA's trades, after commission, every session Dec 2019 to Nov 2026</h3>
+<div class="onr-chart onr-tall" id="chart-all-days" data-draw="chart-all-days" data-source="ts_all_days"></div>
+</figure>
+<figure class="onr-fig" id="fig-history">
+<h3>One 50K funded account: net after commission, by year, at Topstep and at Lucid</h3>
+<div class="onr-legend" aria-hidden="true">
+<span class="onr-key"><i class="onr-box-key" data-series-swatch="0"></i>Topstep XFA: at most 6 micros a leg</span>
+<span class="onr-key"><i class="onr-box-key" data-series-swatch="1"></i>Lucid funded account: at most 20</span>
+</div>
+<div class="onr-chart" id="chart-history" data-draw="chart-history" data-source="ts_history"></div>
+</figure>
+<figure class="onr-fig" id="fig-years-pool">
+<h3>5 funded accounts with 5 evaluations behind them: net to you, by year</h3>
+<div class="onr-legend" aria-hidden="true">
+<span class="onr-key"><i class="onr-box-key" data-series-swatch="0"></i>Topstep: 5 XFAs + 5 Combines</span>
+<span class="onr-key"><i class="onr-box-key" data-series-swatch="1"></i>Lucid: 5 funded + 5 evals with the add-on</span>
+</div>
+<div class="onr-chart" id="chart-years-pool" data-draw="chart-years-pool" data-source="ts_years_all"></div>
+</figure>
+<div class="onr-grid2">
+<figure class="onr-fig" id="fig-years-eval">
+<h3>Combine pass rate, by year the Combine started</h3>
+<div class="onr-chart" id="chart-years-eval" data-draw="chart-years-eval" data-source="ts_years_all"></div>
+</figure>
+<figure class="onr-fig" id="fig-years-funded">
+<h3>XFAs that reached a payout, by year started</h3>
+<div class="onr-chart" id="chart-years-funded" data-draw="chart-years-funded" data-source="ts_years_all"></div>
+</figure>
+</div>
+
+<h3 id="years-all-trades">How each year went: one XFA's trades</h3>
+<div class="onr-tablewrap">
+<table class="onr-table" data-source="ts_years_all" data-row-key="year">
+<thead><tr><th data-field="year">Year</th><th data-field="period" class="onr-left">Period</th><th data-field="trades">Trades</th><th data-field="win_pct">Winners</th><th data-field="gross_usd">Gross</th><th data-field="commission_usd">Commission</th><th data-field="net_usd">Net</th><th data-field="overnight_usd">Overnight</th><th data-field="pyramid_usd">Pyramid</th><th data-field="ib_usd">IB breakout</th></tr></thead>
+<tbody data-draw="years-all-trades-rows"></tbody>
+</table>
+</div>
+<h3 id="years-all-risk">Days and risk, by year</h3>
+<div class="onr-tablewrap">
+<table class="onr-table" data-source="ts_years_all" data-row-key="year">
+<thead><tr><th data-field="year">Year</th><th data-field="avg_range_points">NQ daily range (points)</th><th data-field="avg_mnq_per_leg">MNQ per leg</th><th data-field="days_traded">Days traded</th><th data-field="days_positive_pct">Days positive</th><th data-field="days_qualifying_pct">Days of $150+</th><th data-field="best_day_usd">Best day</th><th data-field="worst_day_usd">Worst day</th><th data-field="deepest_drop_usd">Deepest drop</th></tr></thead>
+<tbody data-draw="years-all-risk-rows"></tbody>
+</table>
+</div>
+<p class="onr-muted">"Deepest drop" is the largest fall of the running total from its high within that year (across all years in the All row). Days of $150 or more are Topstep's winning days: an XFA needs 5 of them for each payout.</p>
+<p>The weakest full year was 2023: one XFA's trades made <b data-draw="kpi" data-source="ts_years_all" data-field="gross_usd" data-where="year=2023" data-unit="usd">—</b> before commission and kept <b data-draw="kpi" data-source="ts_years_all" data-field="net_usd" data-where="year=2023" data-unit="usd">—</b>, against <b data-draw="kpi" data-source="ts_years_all" data-field="net_usd" data-where="year=2024" data-unit="usd">—</b> in 2024, yet the 5 XFAs still netted <b data-draw="kpi" data-source="ts_years_all" data-field="pool_net_usd" data-where="year=2023" data-unit="usd">—</b> that year. Dec 2019 is only 7 sessions, traded at the 6-micro limit while NQ's daily range was about 55 points; the 5 XFAs had no payout yet and paid only Combine fees (<b data-draw="kpi" data-source="ts_years_all" data-field="pool_net_usd" data-where="year=2019" data-unit="usd">—</b>). In 2026, at about 2 MNQ a leg with NQ's daily range near 400 points, one XFA kept <b data-draw="kpi" data-source="ts_years_all" data-field="net_usd" data-where="year=2026" data-unit="usd">—</b> of <b data-draw="kpi" data-source="ts_years_all" data-field="gross_usd" data-where="year=2026" data-unit="usd">—</b>.</p>
+<h3 id="years-all-income">Evals, payouts and income, by year</h3>
+<div class="onr-tablewrap">
+<table class="onr-table" data-source="ts_years_all" data-row-key="year">
+<thead><tr><th data-field="year">Year</th><th data-field="eval_pass_pct">Combine pass rate</th><th data-field="eval_median_sessions">Sessions to pass (median)</th><th data-field="funded_paid_pct">XFAs paid</th><th data-field="funded_avg_payouts">Payouts per XFA</th><th data-field="pool_payouts">Payouts, 5 XFAs</th><th data-field="pool_payouts_usd">Payouts requested</th><th data-field="pool_topstep_usd">Topstep's 10%</th><th data-field="pool_evals">Combines bought</th><th data-field="pool_fees_usd">Combine fees</th><th data-field="pool_net_usd">Net, 5 XFAs</th><th data-field="pool_months_paid_pct">Months with a payout</th><th data-field="slot_net_usd">Net, one account slot</th></tr></thead>
+<tbody data-draw="years-all-income-rows"></tbody>
+</table>
+</div>
+<p class="onr-muted">Combine pass rate and "XFAs paid" count a Combine or an XFA started on every session of that year. The 5 XFAs and the account slot are one continuous run, counted in the year each payout or Combine fee happened. At Lucid the same run, Dec 20 2019 to Nov 20 2026, netted <b data-draw="kpi" data-source="years_all" data-field="pool_net_usd" data-where="year=All" data-unit="usd">—</b> with 5 funded accounts and <b data-draw="kpi" data-source="years_all" data-field="slot_net_usd" data-where="year=All" data-unit="usd">—</b> with one account slot, against <b data-draw="kpi" data-source="ts_years_all" data-field="pool_net_usd" data-where="year=All" data-unit="usd">—</b> and <b data-draw="kpi" data-source="ts_years_all" data-field="slot_net_usd" data-where="year=All" data-unit="usd">—</b> at Topstep.</p>
+
+<figure class="onr-fig" id="fig-heatmap">
+<h3>One Topstep 50K XFA by month, every year</h3>
+<div class="onr-legend" aria-hidden="true">
+<span class="onr-key"><i class="onr-box-key" data-series-swatch="0"></i>Profit after commission, darker is bigger</span>
+<span class="onr-key"><i class="onr-box-key onr-bad-bg"></i>Loss, darker is bigger</span>
+</div>
+<div class="onr-chart" id="chart-heatmap" data-draw="chart-heatmap" data-source="ts_months_all"></div>
+</figure>
+<details class="onr-details" id="months-all-list">
+<summary>Every month's numbers, Dec 2019 to Nov 2026</summary>
+<div class="onr-tablewrap onr-scroll">
+<table class="onr-table" data-source="ts_months_all" data-row-key="month">
+<thead><tr><th data-field="month">Month</th><th data-field="sessions">Sessions</th><th data-field="trades">Trades</th><th data-field="net_usd">Net, one XFA</th><th data-field="running_net_usd">Running total</th><th data-field="pool_payouts">Payouts, 5 XFAs</th><th data-field="pool_payouts_usd">Payouts requested</th><th data-field="pool_evals">Combines bought</th><th data-field="pool_net_usd">Net, 5 XFAs</th><th data-field="pool_running_usd">Running total, 5 XFAs</th><th data-field="slot_cash_usd">Your cash, one account slot</th></tr></thead>
+<tbody data-draw="months-all-rows"></tbody>
+</table>
+</div>
+</details>
+<figure class="onr-fig" id="fig-all-pool">
+<h3>5 XFAs + 5 Combines: net to you, running total since Dec 2019</h3>
+<div class="onr-chart onr-tall" id="chart-all-pool" data-draw="chart-all-pool" data-source="ts_months_all"></div>
+</figure>
+<figure class="onr-fig" id="fig-all-slot">
+<h3>One account slot since Dec 2019: your cash after Topstep's share and Combine fees</h3>
+<div class="onr-chart onr-tall" id="chart-all-slot" data-draw="chart-all-slot" data-source="ts_slot_all"></div>
+</figure>
+
+</div>
+<div class="onr-block" id="year-detail">
+<h3>Pick a year</h3>
+<label class="onr-pick">Year <select class="dash-select" data-draw="year-pick" aria-label="Year" data-source="ts_years_all"></select></label>
+<div class="onr-tablewrap">
+<table class="onr-table" data-source="ts_years_all" data-row-key="year">
+<thead><tr><th data-field="year">Year</th><th data-field="trades">Trades</th><th data-field="win_pct">Winners</th><th data-field="commission_usd">Commission</th><th data-field="net_usd">Net, one XFA</th><th data-field="best_day_usd">Best day</th><th data-field="worst_day_usd">Worst day</th><th data-field="deepest_drop_usd">Deepest drop</th><th data-field="eval_pass_pct">Combine pass rate</th><th data-field="pool_net_usd">Net, 5 XFAs</th><th data-field="slot_net_usd">Net, one account slot</th></tr></thead>
+<tbody data-draw="year-glance-rows"></tbody>
+</table>
+</div>
+<figure class="onr-fig" id="fig-year-days">
+<h3><span data-draw="year-label">—</span>: running total of one XFA's trades during the year, each session</h3>
+<div class="onr-chart onr-tall" id="chart-year-days" data-draw="chart-year-days" data-source="ts_all_days"></div>
+</figure>
+<figure class="onr-fig" id="fig-year-months">
+<h3><span data-draw="year-label">—</span>: one XFA by month</h3>
+<div class="onr-chart" id="chart-year-months" data-draw="chart-year-months" data-source="ts_months_all"></div>
+</figure>
+<h3 id="year-trades-h">Every trade of <span data-draw="year-label">—</span></h3>
+<div class="onr-tablewrap onr-scroll">
+<table class="onr-table" data-source="ts_all_trades" data-row-key="trade">
+<thead><tr><th data-field="trade">#</th><th data-field="date">Date</th><th data-field="trade_type" class="onr-left">Trade</th><th data-field="side">Side</th><th data-field="mnq_traded">MNQ</th><th data-field="exit" class="onr-left">Exit</th><th data-field="gross_usd">Gross</th><th data-field="commission_usd">Commission</th><th data-field="net_usd">Net</th><th data-field="running_net_usd">Running total since Dec 2019</th></tr></thead>
+<tbody data-draw="year-trade-rows"></tbody>
+</table>
+</div>
+
+</div>
+</section>
+
+<section class="onr-page" id="details" role="tabpanel" aria-labelledby="tab-details" tabindex="-1" hidden>
+<div class="onr-pagehead">
+<h2>Details</h2>
+<p class="onr-muted">How your Topstep plan trades, what every figure includes, the data behind it, the indicator's live alarm levels, and the last 5 years in detail.</p>
+</div>
+<div class="onr-block" id="how">
+<h3>How the plan trades</h3>
+<ul class="onr-list">
+<li><b>Combine (the indicator's Phase set to EVAL):</b> one trade a day. At 18:10 ET it takes the overnight trade when the S&amp;P stretch score signals, except on the evening before Thursday's jobless claims or the first-Friday jobs report; otherwise it takes the 09:35 opening drive. Each trade has a bracket that risks up to $1,200 including commission, for a target of up to $1,500, half the $3,000 target, inside Topstep's 55% best-day rule: at today's range, 2 MNQ with the stop about 300 points away and the target about 375.</li>
+<li><b>XFA (Phase set to FUNDED):</b> up to three trades a day inside a $1,200 risk budget. These are the 18:10 overnight trade (stop at half the daily range, out at 09:30), the 09:35 opening-drive pyramid (adds once, then trails its stop) and the 10:30 IB breakout on the drive's side. Contracts follow NQ's daily range: 1 MNQ above 467 points, 2 MNQ from 280 to 467, 3 MNQ from 200 to 280, and never more than 6 a leg at Topstep 50K.</li>
+<li><b>Payouts:</b> once an XFA is $1,000 up and has had 5 winning days of $150 or more since its last payout, ask for half the profit, up to $2,000. Leave an XFA whose cushion above the max loss falls below $400. Topstep has no payout limit, so XFAs are never closed after a set number of payouts (at Lucid the plan closes each funded account after its 4th, because a 5th moves you live).</li>
+</ul>
+</div>
+<div class="onr-block" id="costs">
+<h3>What every figure includes</h3>
+<p class="onr-muted">Commission comes out of every trade. What reaches you is the payouts, minus Topstep's 10% share and every Combine fee ($95 when a Combine is bought and again every 30 days it stays open), including the Combines that failed. The two columns are the two backtest windows.</p>
+<div class="onr-tablewrap">
+<table class="onr-table" data-source="ts_costs" data-row-key="item_id">
+<thead><tr><th data-field="item" class="onr-left">Item</th><th data-field="last_5y_usd">Last 5 years</th><th data-field="all_years_usd">All years, Dec 2019 to Nov 2026</th></tr></thead>
+<tbody data-draw="costs-rows"></tbody>
+</table>
+</div>
+<p>Over the last 5 years, 5 XFAs requested <b data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=pool_total_payouts" data-unit="count">—</b> payouts and bought <b data-draw="kpi" data-source="ts_real_kpis" data-field="value" data-where="metric=pool_total_evals" data-unit="count">—</b> Combines; over every session since Dec 20 2019, <b data-draw="kpi" data-source="ts_years_all" data-field="pool_payouts" data-where="year=All" data-unit="count">—</b> payouts and <b data-draw="kpi" data-source="ts_years_all" data-field="pool_evals" data-where="year=All" data-unit="count">—</b> Combines. "One account slot" runs one account at a time and buys a new Combine whenever one fails or an XFA ends. On the Lucid plan the same 5 years paid <b data-draw="kpi" data-source="costs" data-field="last_5y_usd" data-where="item_id=pool_net" data-unit="usd">—</b> to you (eval fees <b data-draw="kpi" data-source="costs" data-field="last_5y_usd" data-where="item_id=pool_fees" data-unit="usd">—</b>), against <b data-draw="kpi" data-source="ts_costs" data-field="last_5y_usd" data-where="item_id=pool_net" data-unit="usd">—</b> here (Combine fees <b data-draw="kpi" data-source="ts_costs" data-field="last_5y_usd" data-where="item_id=pool_fees" data-unit="usd">—</b>).</p>
+
+</div>
+<div class="onr-block">
+<h3 id="fut-h">The data: your MNQ and S&amp;P 500 futures files</h3>
+<p>Your file of real MNQ futures 5-minute bars, Dec 1 2019 to Nov 20 2026, is the only price data behind these results. It was used as recorded: nothing was filled, repaired or adjusted.</p>
+<ul class="onr-list">
+<li>Checked before use: times in order and on the 5-minute grid, every price on MNQ's 0.25 tick, every bar's high and low around its open and close, and no bar in the daily 17:00 to 18:00 ET halt. Its 1,803 sessions first have the 14 full sessions the daily range needs on Dec 20 2019, where every backtest starts.</li>
+<li>It is the front contract as it traded, so the price jumps at each quarterly roll. Each roll falls on a session's 18:00 ET open, when the plan holds nothing, and the trades and ranges are measured inside a session, so no roll changes a trade.</li>
+<li>The overnight trade's signal comes from the S&amp;P 500's day session, as in the indicator (which reads CME_MINI:ES1!, back-adjusted, since v2.7.3). Since Nov 28 2026 it is your S&amp;P 500 futures file: ES's front contract in 5-minute bars, Nov 27 2019 18:00 to Nov 27 2026 ET (494,885 bars, 1,810 sessions), checked as your MNQ file is. Its clock matched your MNQ file in every one of the 364 weeks (the 5-minute moves correlate at a median 0.915 at the recorded time). It is back-adjusted at each of its 28 quarterly rolls (from -11.48 to +73.78 points), so the scores' 60-session lookback sees no jump; before Nov 27 2019, for the first scores' lookback only, the S&amp;P 500 CFD is joined on at the futures' level. No trade is on the S&amp;P.</li>
+</ul>
+<div class="onr-tablewrap">
+<table class="onr-table" data-source="fut_data" data-row-key="id" aria-label="Your MNQ file and the S&amp;P input">
+<thead><tr><th data-field="source" class="onr-left">Prices</th><th data-field="from">From</th><th data-field="to">To</th><th data-field="count">Count</th><th data-field="note" class="onr-left">Note</th></tr></thead>
+<tbody data-draw="fut-data-rows"></tbody>
+</table>
+</div>
+</div>
+<div class="onr-block" id="alarm">
+<h3>Live alarm bands, one funded 50K account (an XFA)</h3>
+<p class="onr-muted">The indicator's panel compares your live trade P&amp;L on one funded account with these levels: 20,000 bootstrap paths of the account's backtested days on your MNQ file over the last 5 years (Nov 15 2021 to Nov 20 2026), in blocks of 10 sessions. Yellow is the 5th percentile and red the 1st. These are the bands without the ORB leg and with the overnight trade kept; the indicator's other settings have their own (<a href="#rs-bands">bands for each setting</a>).</p>
+<div class="onr-tablewrap">
+<table class="onr-table" data-source="alarm_bands" data-row-key="trading_days">
+<thead><tr><th data-field="trading_days">Trading days</th><th data-field="median_usd">Typical (median)</th><th data-field="p5_yellow_usd">Yellow below</th><th data-field="p1_red_usd">Red below</th></tr></thead>
+<tbody data-draw="alarm-rows"></tbody>
+</table>
+</div>
+
+</div>
+<div class="onr-block" id="rs-bands">
+<h3 id="rs-bands-h">Live alarm bands for each setting, one funded 50K account</h3>
+<p>The panel picks the set that matches your settings: the ORB leg on or off, the overnight trade kept or skipped. The book's set is the one on the Details page.</p>
+<div class="onr-tablewrap">
+<table class="onr-table" data-source="alarm_settings" data-row-key="id" aria-labelledby="rs-bands-h">
+<thead><tr><th data-field="trading_days" data-fmt="num" class="onr-left">Trading days</th><th data-field="median_usd" data-fmt="usd">Typical (median)</th><th data-field="p5_yellow_usd" data-fmt="usd">Yellow below</th><th data-field="p1_red_usd" data-fmt="usd">Red below</th></tr></thead>
+<tbody data-draw="rtab" data-group="setting"></tbody>
+</table>
+</div>
+<p class="onr-muted">20,000 bootstrap paths of the account's backtested days, Nov 15 2021 to Nov 20 2026, in blocks of 10 sessions; yellow is the 5th percentile and red the 1st. The indicator scales them by account size.</p>
+</div>
+<div class="onr-block" id="stress">
+<h3>Stress test: double costs</h3>
+<p>With double commission and one tick of slippage on every entry and exit, 5 XFAs + 5 Combines netted <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=stress_net_year">—</b> a year against <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=pool_net_year">—</b> with normal costs (the study below, median of 10 start dates; the stressed runs are its first 5), about a ninth less, and the worst 12 months were <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=stress_worst_12m">—</b> against <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=pool_worst_12m">—</b>. At Lucid the same test made <b data-draw="kpi" data-source="kpis" data-field="value" data-where="metric=stress_net_year">—</b> against <b data-draw="kpi" data-source="kpis" data-field="value" data-where="metric=pool_net_year">—</b>, about a sixth less.</p>
+</div>
+<details class="onr-details" id="four-years">
+<summary>The last 5 years in detail, on your MNQ file (Nov 15 2021 to Nov 20 2026)</summary>
+<div class="onr-block"><p class="onr-muted">One run of your Topstep plan from Nov 15 2021 (topstep_report.py, report50k.py's method): its single figures use 10 start dates in the first 6 weeks and its charts follow the first one, so they differ a little from the Overview, which averages 12 start dates: net a year here <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=pool_net_year">—</b> against <b data-draw="kpi" data-source="topstep" data-field="net_per_year_usd" data-where="id=5y-50-standard-noact" data-unit="usd">—</b>.</p>
+<div class="onr-tiles" id="headline-figures" aria-label="Headline figures, last 5 years">
+<div class="onr-tile" id="tile-net">
+<span class="onr-tile-label">Net income a year, 5 XFAs + 5 Combines (median)</span>
+<span class="onr-tile-value" data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=pool_net_year">—</span>
+<span class="onr-tile-sub">10 start dates: <span data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=pool_net_year_low">—</span> to <span data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=pool_net_year_high">—</span></span>
+</div>
+<div class="onr-tile" id="tile-eval">
+<span class="onr-tile-label">Combine pass rate</span>
+<span class="onr-tile-value" data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=eval_pass">—</span>
+<span class="onr-tile-sub">Median <span data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=eval_days_median">—</span> to pass</span>
+</div>
+<div class="onr-tile" id="tile-funded">
+<span class="onr-tile-label">XFAs reaching a payout</span>
+<span class="onr-tile-value" data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=funded_with_payout">—</span>
+<span class="onr-tile-sub">Average <span data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=funded_avg_net">—</span> withdrawn per account</span>
+</div>
+<div class="onr-tile" id="tile-first">
+<span class="onr-tile-label">First payout, one account slot</span>
+<span class="onr-tile-value" data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=slot_first_median">—</span>
+<span class="onr-tile-sub">Within 90 days: <span data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=slot_within_90">—</span></span>
+</div>
+<div class="onr-tile" id="tile-months">
+<span class="onr-tile-label">Months with a payout, 5 XFAs + 5 Combines</span>
+<span class="onr-tile-value" data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=pool_months_with_payout">—</span>
+<span class="onr-tile-sub">Longest stretch without one: <span data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=pool_longest_gap">—</span></span>
+</div>
+<div class="onr-tile" id="tile-worst">
+<span class="onr-tile-label">Worst 12 months, 5 XFAs + 5 Combines</span>
+<span class="onr-tile-value" data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=pool_worst_12m">—</span>
+<span class="onr-tile-sub">Full years positive: <span data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=pool_years_positive">—</span></span>
+</div>
+</div>
+<h3 id="probabilities">Probabilities</h3>
+<p class="onr-muted">Combines and XFAs were started on every session of the window, so each chance below averages over many overlapping starts.</p>
+<div class="onr-tablewrap">
+<table class="onr-table" data-source="ts_kpis" data-row-key="metric">
+<thead><tr><th data-field="label" class="onr-left">Event</th><th data-field="value">Chance</th><th data-field="note" class="onr-left">Basis</th></tr></thead>
+<tbody data-draw="odds-rows"></tbody>
+</table>
+</div>
+<div class="onr-grid2">
+<figure class="onr-fig" id="fig-payouts">
+<h3>Payouts an XFA makes before it ends</h3>
+<div class="onr-chart" id="chart-payouts" data-draw="chart-payouts" data-source="ts_distributions"></div>
+</figure>
+<figure class="onr-fig" id="fig-sessions">
+<h3>Sessions a Combine takes to pass</h3>
+<div class="onr-chart" id="chart-sessions" data-draw="chart-sessions" data-source="ts_distributions"></div>
+</figure>
+</div>
+<p>A Combine passes in a median <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=eval_days_median" data-unit="sessions">—</b> (middle half <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=eval_days_p25" data-unit="sessions">—</b> to <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=eval_days_p75" data-unit="sessions">—</b>) and fails in a median <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=eval_fail_days_median" data-unit="sessions">—</b>. Each XFA takes <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=evals_per_funded" data-unit="count">—</b> Combines on average, about <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=eval_cost_per_funded" data-unit="usd">—</b> in fees. An XFA that pays out does so a median <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=funded_first_days" data-unit="days">—</b> after it starts, and its median life is <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=funded_life" data-unit="days">—</b>. With no payout limit, <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=funded_avg_payouts" data-unit="count">—</b> payouts per XFA on average against <b data-draw="kpi" data-source="kpis" data-field="value" data-where="metric=funded_avg_payouts" data-unit="count">—</b> for Lucid's funded accounts, closed after their 4th.</p>
+<h3 id="trades">The three trades, one funded 50K account, day by day</h3>
+<div class="onr-tablewrap">
+<table class="onr-table" data-source="legs" data-row-key="leg">
+<thead><tr><th data-field="leg" class="onr-left">Trade</th><th data-field="trades_per_year">Trades a year</th><th data-field="win_pct">Winners</th><th data-field="avg_win_usd">Average win</th><th data-field="avg_loss_usd">Average loss</th><th data-field="profit_factor">Profit factor</th><th data-field="avg_trade_usd">Average trade</th><th data-field="net_usd_per_year">Net a year</th><th data-field="t_stat">t-stat</th></tr></thead>
+<tbody data-draw="legs-rows"></tbody>
+</table>
+</div>
+<p>Trading every session with the full $1,200 budget and never reset, one account made <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=book_net_year">—</b> a year. <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=book_days_positive">—</b> of traded days ended positive and <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=book_days_qualifying">—</b> reached $150, a winning day at Topstep (a qualifying day at Lucid). The average day made <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=book_avg_day">—</b> but the median day was <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=book_median_day">—</b>: the profit comes from a minority of big trend days (best <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=book_best_day">—</b>, worst <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=book_worst_day">—</b>, daily Sharpe ratio <b data-draw="kpi" data-source="ts_kpis" data-field="value" data-where="metric=book_sharpe">—</b>).</p>
+<figure class="onr-fig" id="fig-book-days">
+<h3>Running total of one funded 50K account's trades, after commission, every session Nov 15 2021 to Nov 20 2026</h3>
+<div class="onr-chart onr-tall" id="chart-book-days" data-draw="chart-book-days" data-source="book_days"></div>
+</figure>
+<p class="onr-muted">Commission paid along the way: <b data-draw="kpi" data-source="real_kpis" data-field="value" data-where="metric=book_commission">—</b> on <b data-draw="kpi" data-source="real_kpis" data-field="value" data-where="metric=book_trades_n">—</b> trades.</p>
+</div>
+</details>
+<details class="onr-notes" id="notes">
+<summary>How these numbers were made</summary>
+<ul>
+<li>Rules: the ONR Book indicator at its Topstep 50K settings (v2.5 and later, which trade the same; Prop firm set to Topstep). The Combine takes one bracket trade a day (stop up to $1,200 including commission, target up to $1,500, half the $3,000 target, inside Topstep's 55% best-day rule). XFAs trade the overnight reversion, the 09:35 opening-drive pyramid and the IB breakout with the drive under a $1,200 day budget, at most 6 micros a leg, ask for half the profit, up to $2,000, after 5 winning days of $150 or more once they are $1,000 up, and are abandoned below a $400 cushion. Topstep has no payout limit, so XFAs are not closed after a set number of payouts.</li>
+<li>Costs: $1.00 commission per MNQ round turn ($0.50 in + $0.50 out) on every trade, Combines included; Topstep keeps 10% of every payout; every Combine costs $95 when it is bought and again every 30 days while it is open (the No Activation Fee path: no activation fee), whether it passes or fails. Commission per trade is the trade replayed with no commission minus the trade with it.</li>
+<li>Topstep 50K rules as read on its help centre on Nov 20 2026 (<a href="#ts-rules-h">the rules as used</a>): $3,000 target, $2,000 end-of-day trailing max loss that stops at the start balance, best day at most 55% of the profit, at most 50 micros in a Combine; the XFA starts at $0 with the same max loss, which stops at $0 and is $0 after any payout; up to 5 XFAs at once; 90% to you; no payout limit. The 6-micro limit per XFA leg is this backtest's assumption about Topstep's scaling plan, whose table could not be read. Topstep's call-up to a live account is not modelled.</li>
+<li>"5 XFAs + 5 Combines" keeps up to 5 XFAs and up to 10 accounts in all, buying at most one new Combine a day, and assumes a passed Combine can wait for a free XFA.</li>
+<li>Lucid: Lucid Flex 50K as published in Nov 2026, $3,000 target, $2,000 end-of-day trailing max loss locking at +$100, 40% eval consistency (50% with the paid add-on, your setup there at $98.20 an eval), 90% split and 5 payouts per account, after which Lucid moves the trader to a live account, so the Lucid plan closes each funded account after its 4th payout (<a href="#lucid">Lucid</a>).</li>
+<li>Fills follow the indicator: market entries at the bar close, stops at the stop or the gap open, targets need a one-tick trade-through, stop first when both print in one bar. Every figure uses your file's 5-minute bars.</li>
+<li>Price data: your real MNQ futures file, 5-minute bars from Dec 1 2019 to Nov 20 2026, as recorded (<a href="#fut-h">the data</a>). The S&amp;P 500 score that sets the overnight trade comes from your S&amp;P 500 futures file, back-adjusted at its rolls (the S&amp;P 500 CFD only before Nov 27 2019, for the first scores' lookback).</li>
+<li>Every year: one continuous run of the same rules from Dec 20 2019, with contracts sized by NQ's 14-day range ($700 of range per MNQ at 50K): a 600-point range trades 1 MNQ a leg, while the 51-to-64-point ranges of late Dec 2019 asked for 11 to 14, which Topstep's limit held to 6 (Lucid's limit of 20 did not bind). Commission per trade follows the contracts.</li>
+<li>All backtests are in-sample: the rules were built on data that covers these dates. Not live-tested. Past results do not guarantee future payouts, and 7 years is a short history: the last 5 are essentially one market regime.</li>
+<li>Every table here can be downloaded as CSV from Sources. Code in backtest/onr of the MMT repo: prep_mnq.py and prep_es.py read your files; topstep_sim.py, topstep_report.py and topstep_charts.py for Topstep; report50k.py, export_charts.py, live50k.py and site_v23.py for Lucid.</li>
+</ul>
+</details>
+<details class="onr-details" id="terms">
+<summary>Words used here</summary>
+<dl class="onr-terms">
+<dt>Combine</dt><dd>Topstep's Trading Combine, its evaluation account: $95 a month on the No Activation Fee path. It passes at $3,000 profit with no single day above 55% of the total (the indicator keeps each day's target to 50%), and fails if it loses $2,000 from its highest end-of-day balance, a limit that stops trailing at the start balance.</dd>
+<dt>XFA</dt><dd>Topstep's Express Funded Account: what a passed Combine becomes. It starts at $0, its max loss trails $2,000 below its highest end-of-day balance until it reaches $0 and is $0 after any payout, and it can pay out any number of times.</dd>
+<dt>Eval, funded account</dt><dd>Lucid's evaluation account and what a passed eval becomes. They appear where Lucid is compared, and on the Lucid page.</dd>
+<dt>Payout</dt><dd>Money taken from an XFA. Topstep keeps 10%; "net to you" counts the other 90% minus every Combine fee.</dd>
+<dt>Winning day</dt><dd>A day that makes $150 or more. An XFA on Standard payouts needs 5 of them before each payout (Lucid calls them qualifying days).</dd>
+<dt>Cushion</dt><dd>How far an account's balance is above its max-loss line.</dd>
+<dt>Daily range (ADR)</dt><dd>NQ's average high-to-low range from 09:30 to 16:00 over the last 14 full sessions. It sets the contracts, stops and targets.</dd>
+<dt>MNQ</dt><dd>The Micro E-mini Nasdaq-100 future, $2 a point.</dd>
+<dt>Overnight trade</dt><dd>Entered at 18:10 ET when the S&amp;P stretch score is beyond its threshold, closed at 09:30 ET.</dd>
+<dt>Opening drive and pyramid</dt><dd>At 09:35 ET, if the first 5 minutes moved at least a tenth of the daily range, trade that way; XFAs add once and trail the stop.</dd>
+<dt>IB breakout</dt><dd>A stop order just beyond the first hour's high or low (the initial balance), live from 10:30 to 13:00 ET.</dd>
+<dt>Noise band</dt><dd>How far trivial rule changes move a result. A change must beat it to count as real.</dd>
+</dl>
+</details>
+</section>
+
+</div>
+
+<script src="app.js"></script>

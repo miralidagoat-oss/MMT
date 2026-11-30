@@ -232,6 +232,15 @@ v2.7.3 (Nov 29 2026) changes no trading rule. It reads the S&P 500 input of the 
 
 Both editions quote the figures above, and their live alarm bands are `results_nqfut_5y_addon_fee8820/alarm_bands.csv`. v2.7 (Nov 27 2026) adds the 5-minute ORB leg from research round 7 (see "Indicator v2.7" below), on by default for Topstep 50K and 150K only; with the leg on, the alarm bands are `results_r7/v27_alarm_bands.csv`. v2.7.1 adds an optional switch to skip the overnight trade in funded and live accounts, off by default (see "Checked: two proposals" below). v2.7.2 (Nov 28 2026) makes Auto wait for the plan's 150K step: the leg starts in Topstep 50K / 150K XFAs once "PLAN: my spare cash has reached $25,000" is ticked, and its plan text quotes the rerun (see "Your plan with the ORB leg" below). v2.6.6 (Nov 25 2026) changes no rule: the commission input defaults to your $1.00 per MNQ round turn ($0.50 to enter and $0.50 to exit), and every quoted figure and the alarm bands come from the $1.00 rerun. v2.6.5 (Nov 24) changed no trade either. A check of every session in your file found three that halt early without being in the indicator's half-day list: the Good Fridays of 2021, 2023 and 2026 (Apr 2, Apr 7 and Apr 3), when the jobs report fell on Good Friday and CME traded from 18:00 ET Thursday to 09:15 ET Friday. An overnight trade cannot wait for its 09:30 exit on those mornings, so the panel now says so from the Thursday evening and an alert at 09:05 ET says to close it. The backtest exits it at 09:15, the session's last bar, and so does the indicator's own trade list. The next such Good Friday is Apr 7 2034. The one other early halt in the file, Jan 9 2025 (a national day of mourning), stopped at 09:30 ET, so its 09:30 exit still works.
 
+### The website (v38, Nov 30 2026; `site_v38/`)
+
+Six tabs: Overview, Your plan, Topstep, Lucid, Every year, Details. v38 keeps only what the plan and the indicator use.
+It removed the research tab (rounds 7-9, F8 with them), the real-futures tab (its data table is now under Details), NQ
+2017-19, the last 53 sessions, the plan's search rounds and car tables, the separate add-on tab, and the 25K, monthly,
+request and one-XFA sections; 48 datasets went with them. Each of the 38 left is a result file in this folder, byte for
+byte (`site_v38/datasets.json` names it; `live_rule` is `results_live_fee8820_addon10/live_summary.csv` with an id column
+added). `site_v38/` holds the page as published (`index.html`, `app.js`, `onr.css`).
+
 ### Reproduce
 
 ```bash
@@ -306,7 +315,8 @@ python3 -I r9_compare.py export $FD results_r9 2026-10 && python3 -I r9_compare.
 python3 -I prep_nq1m.py NASDAQ100_futures_1m_2016-12-21_2019-06-28.parquet ../../data_nq1619/NQFUT.npz
 cp ../../data_nq1619/NQFUT.npz ../../data_nq1619/NQFUT_V.npz && cp ../../data_mnq/SPXUSD.npz* ../../data_nq1619/
 python3 -I nq1719.py ../../data_nq1619 results_nq1719 && python3 -I nq1719.py --vs-cfd ../../data_nq1619 ../../data_cfd results_nq1719
-# the website's research and NQ tables (reads results_r7, results_r9, results_plan_*, results_nq1719)
+# the website's plan, ORB-size and alarm-setting tables, and the research and NQ tables it showed until v37
+# (reads results_r7, results_r9, results_plan_*, results_nq1719)
 python3 -I site_r8.py results_site_r8
 ```
 
@@ -736,10 +746,11 @@ on Nov 25, with those XFAs on round 7's account class with the leg; everything e
 - `--variants` and `--switch-budget` run every variant below through one run function, which first reproduces the
   published plan, the published budget runs (every field of every run) and the plain rerun exactly.
 - The plan's step amounts are each setup's worst fall since Dec 20 2019 (5 funded + 5 evaluations, the worst of 12
-  start dates, Dec 20 2019 - Mar 10 2020). With the leg they shrink: Topstep 50K $10,165 → $3,705 (reserve $11,000 →
-  $4,000), 150K $24,468 → $16,946 ($25,000 → $17,000); round 7's own pool code gives the same falls to the dollar. Those
-  12 start dates are the leg's best, though: over the 48 monthly starts Topstep 50K alone with the leg still needed up to
-  $10,545 of your own money ($10,165 without it). The plan keeps its published amounts.
+  start dates, Dec 20 2019 - Mar 10 2020). With the leg they shrink: Topstep 50K $8,265 → $3,705 (reserve $9,000 →
+  $4,000), 150K $25,384 → $16,946 ($26,000 → $17,000) (`reserves.json` in results_plan_search/ and
+  results_plan_v27/). Those 12 start dates are the leg's best, though: over the 48 monthly starts the plan with the leg
+  from day one still needed up to $9,880 of your own money ($10,165 without it; results_site_r8/plan_variants.csv). The
+  plan keeps its published amounts.
 
 **The full plan and the slow start, four ways** (`variants_final.csv`, `variants_slow_start.csv`). The full plan: 48
 monthly start dates Dec 2019 - Nov 2023, 3 years each, money added whenever needed. The slow start: one Lucid 25K eval
