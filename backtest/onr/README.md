@@ -385,6 +385,22 @@ against $350 to the first payout. His way with the drive at 0.10 (`results_frien
 $0 10.2%, $250,520 in 3 years, so the switch to 0.05 does help him. With his funded accounts skipping the overnight
 trade, at 0.05 (`results_friend_ladder7_k05_skipon/`): broke 0.5%, below $0 2.0%, but $303,550 in 3 years.
 
+**His "$300-600" version, with the 50K step fixed** (`--fix25` → `results_friend_ladder7_k05_fix25/`). The fix: at the
+50K and 150K steps, when the business is under the $3,000 / $5,400 it keeps on hand, it buys a 25K under the 25K rules
+instead of nothing, so a restart there means really out of money. "Payouts pay": as his way, but once the business has
+$90 it pays the 7-day Lucid 25K itself and the pocket fills only the gaps. Broke = restarted with under $50.30 and
+nothing trading. Drive at 0.05, 205 starts:
+
+| | Pocket over 3 years: median, p90, max | Below $0 after the first payout | Broke restarts | 3-year total, typical |
+|---|---|---|---|---|
+| His way (pocket pays all 9 months) | $1,408, $1,408, $2,213 | 5.9% | **1.5%** | $343,955 |
+| Payouts pay, pocket fills gaps (9 months) | **$453**, $1,107, $2,113 | 14.1% | **5.9%** | $341,960 |
+| Pocket to first payout, then the business | $704, $1,740, $2,565 | 53.7% | 13.7% | $333,144 |
+
+**The $300-600 version is not as safe as ~1%.** It does cost what he says (a typical $453 from the pocket), but
+letting the early payouts buy the evals drains the business just when it is thinnest: about 6% of starts go broke,
+four times his way's 1.5%, and 14% dip below $0. The extra ~$950 from the pocket in his way is what buys the ~1%.
+
 ## The opening drive at 0.05 ADR (Dec 1 2026; `ONR_OD_K=0.05`, results in the `_k05` folders)
 
 **The change.** You asked to replace the opening drive's 0.10 ADR threshold (the 09:30-09:35 move the pyramid needs,
