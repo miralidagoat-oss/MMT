@@ -47,7 +47,7 @@ import engine as E  # noqa: E402
 src = inspect.getsource(FL.run)
 for old, new in (
         ("    K, reading, k0, *rest = args\n",
-         "    K, reading, k0, *rest = args\n    pace, cap9 = (7, K == 'A') if K in ('A', 'B', 'P', 'H', 'G2', 'G3') else (None, False)\n    pocket9 = K in ('P', 'H', 'G2', 'G3')\n    latch = [False]\n    m2k, m3k = [None], [None]\n    broke = []\n    own_at_fp = [None]\n    last_lu = [-10 ** 9]\n    own_total = [0.0]\n    low_up = [0.0]\n"),
+         "    K, reading, k0, *rest = args\n    pace, cap9 = (7, K == 'A') if K in ('A', 'B', 'P', 'H', 'G2', 'G3') else (None, False)\n    pocket9 = K in ('P', 'H', 'G2', 'G3')\n    latch = [False]\n    m2k, m3k = [None], [None]\n    tax_cum = [0.0]\n    pre_at = {}\n    broke = []\n    own_at_fp = [None]\n    last_lu = [-10 ** 9]\n    own_total = [0.0]\n    low_up = [0.0]\n"),
         ("            if name == \"lu\" and own_month.get(m, 0) < K:\n",
          "            if name == \"lu\" and (k - last_lu[0] >= pace if pace else own_month.get(m, 0) < K):\n"),
         ("        if held and len(p.funded)",
@@ -62,6 +62,10 @@ for old, new in (
          "                c = LUCID[25] if how == \"pocket\" else ((LUCID[25] if name == \"lu\" else TOPSTEP[25]) if how == \"biz25\" else p.cfg)\n                p.evals.append"),
         ("                st[\"spare\"] -= CFG[c][\"flat\"] + CFG[c][\"monthly\"]\n",
          "                if how == \"pocket\":\n                    own_total[0] += CFG[c][\"flat\"]\n                else:\n                    st[\"spare\"] -= CFG[c][\"flat\"] + CFG[c][\"monthly\"]\n"),
+        ("                    st[\"spare\"] += PS.SPLIT * amt * (1 - PS.TAX)\n",
+         "                    st[\"spare\"] += PS.SPLIT * amt * (1 - PS.TAX)\n                    tax_cum[0] += PS.SPLIT * amt * PS.TAX\n"),
+        ("                at[mo] = sp\n",
+         "                at[mo] = sp\n                pre_at[mo] = sp + tax_cum[0]\n"),
         ("            if first_pay is None:\n                first_pay = mo_of(k)\n",
          "            if first_pay is None:\n                first_pay = mo_of(k)\n                own_at_fp[0] = own_total[0]\n"),
         ("        if all(p.empty() for p in (lu, ts)) and not (",
@@ -70,7 +74,7 @@ for old, new in (
          "            restarts += 1\n            broke.append(st[\"spare\"] < CFG[LUCID[25]][\"flat\"])\n"),
         ("        return \"biz\" if st[\"spare\"] >= need(name, p, c) else None\n",
          "        if st[\"spare\"] >= need(name, p, c):\n            return \"biz\"\n        if FIX25 and st[\"size\"] > 25:\n            c25 = LUCID[25] if name == \"lu\" else TOPSTEP[25]\n            if c25 == \"T25\" and t25_month.get(m, 0) >= T25.PER_MONTH:\n                return None\n            pr = CFG[c25][\"flat\"] + CFG[c25][\"monthly\"] + sum(CFG[e[1]][\"monthly\"] for e in p.evals)\n            if st[\"spare\"] >= (max(90.0, pr) if name == \"lu\" else max(225.0, pr + 500.0)):\n                return \"biz25\"\n        return None\n"),
-        ("    return dict(K=K,", "    return dict(biz_2000_month=m2k[0] if m2k[0] is not None else '', biz_3000_month=m3k[0] if m3k[0] is not None else '', broke_restarts=sum(broke),own_to_first_payout=round(own_at_fp[0] if own_at_fp[0] is not None else own_total[0], 2), own_total=round(own_total[0], 2), low_after_back_to_0=round(low_up[0], 2), restarts_from_month_9=sum(x >= 9 for x in restart_months), K=K,")):
+        ("    return dict(K=K,", "    return dict(pre_tax_12=round(pre_at[12]), pre_tax_24=round(pre_at[24]), pre_tax_36=round(pre_at[36]), biz_2000_month=m2k[0] if m2k[0] is not None else '', biz_3000_month=m3k[0] if m3k[0] is not None else '', broke_restarts=sum(broke),own_to_first_payout=round(own_at_fp[0] if own_at_fp[0] is not None else own_total[0], 2), own_total=round(own_total[0], 2), low_after_back_to_0=round(low_up[0], 2), restarts_from_month_9=sum(x >= 9 for x in restart_months), K=K,")):
     assert src.count(old) == 1, old
     src = src.replace(old, new)
 FL.FIX25 = False
