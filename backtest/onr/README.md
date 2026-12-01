@@ -308,6 +308,7 @@ python3 -I r7_skip.py $FD results_r7
 python3 -I r7_ts25k.py $FD results_r7
 python3 -I check_proposals.py $FD $CFD results_r7
 python3 -I check_actual_loss.py $FD $CFD results_r7
+python3 -I ind_k05.py $FD results_ind_k05   # indicator v2.7.4: drive 0.05 vs 0.10
 python3 -I r8_actual_loss.py $FD $CFD results_r7
 python3 -I plan_v27.py $FD results_plan_v27 && python3 -I budget_table.py results_plan_v27 && python3 -I plan_v27.py $FD results_plan_v27 --parity && python3 -I plan_v27.py $FD results_plan_v27 --variants && python3 -I plan_v27.py $FD results_plan_v27 --switch-budget && python3 -I plan_v27.py $FD results_plan_v27 --skip
 python3 -I r9_honest.py $FD results_r9
@@ -357,6 +358,30 @@ at most $755 / $1,509 / $2,264). "Reserve first" restarts in almost every start:
 cannot buy anything until it has $3,000, so you keep paying in. The pause does not pay on the ladder: the best (60 sessions below $0, 1 a
 month) cuts the fall-backs to 10.7% from 19.0%, but the weaker quarter of starts makes less over 3 years ($106,671
 against $136,279); the other rules cost more for less.
+
+## Indicator v2.7.4: the opening drive at 0.05 ADR (Dec 1 2026; `ind_k05.py` → `results_ind_k05/`, `report50k.py` → `results_ind_k*_5y`, `results_ind_k*_full`)
+
+`indicators/onr_book.pine` v2.7.4 changes one rule: the 09:35 opening drive fires when the first 5 minutes move at least
+0.05 ADR (was 0.10). That one threshold drives the eval's trigger 2, the funded pyramid and the IB's with-the-drive side,
+as `engine.OD_K` does in the backtest. The ORB leg already used 0.05, so it now trades only on drive days, always with
+the IB on the drive's side, and copies with and without it always agree. Text that stated 0.10 is updated; the quoted
+backtest figures and the live alarm bands are still the 0.10 runs (`onr_book_addon50.pine` is unchanged at 0.10).
+
+The indicator's own funded book (one Lucid 50K funded account every session, the ORB leg off, MNQ futures file with the
+S&P 500 futures input, $1.00 commission), both thresholds on this container's rebuilt data (the 0.10 run gives 1,783
+trades over the last 5 years against the published 1,779):
+
+| Drive | Trades | Win % | Profit factor | Net | Max drawdown | Tuning Dec 2019 - Nov 2022 | Held out Dec 2022 - Nov 2026 |
+|---|---|---|---|---|---|---|---|
+| 0.10 | 2,455 | 42.3% | 1.34 | $153,051 | $21,928 | $67,487, PF 1.35, DD $5,731 | $85,564, PF 1.33, DD $21,928 |
+| 0.05 | 2,621 | 40.0% | 1.36 | $171,609 | $19,311 | $80,019, PF 1.39, DD $8,118 | $91,590, PF 1.33, DD $19,311 |
+
+By year, net at 0.10 → 0.05: 2020 $23,016 → $23,728; 2021 $22,242 → $27,299; 2022 $25,659 → $32,568; 2023 $7,336 →
+$11,956; 2024 $28,603 → $29,079; 2025 $17,755 → $17,285; 2026 (to Nov 20) $27,055 → $28,310. The pyramid goes from 739
+trades (PF 1.66, $77,150) to 1,108 (PF 1.54, $98,703); the IB from 1,122 ($58,757) to 919 ($55,763); the overnight leg
+is unchanged. Evals (50K, add-on consistency, every session since Dec 20 2019): pass rate 41.0% → 36.8%, but a pass
+takes a median 6 sessions instead of 8 and the first payout comes a median 47 days after the first eval instead of 55
+(4.51 evals bought on the way instead of 4.85).
 
 ## His ladder at his pace (Dec 1 2026; `friend_ladder7.py` → `results_friend_ladder7_*`)
 
