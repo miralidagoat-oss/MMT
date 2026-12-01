@@ -6,6 +6,9 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Your start plan (Dec 1 2026): replaces the slow start.** $1,000 put in once, one Lucid 25K eval at a time until
+  the pot reaches $2,000, then buy only while $500 stays, Topstep from $3,000. On his 205 starts it never ran out of
+  money and a typical start made $194,175 in 3 years. See *Your start plan* below.
 - **Correction (Nov 30 2026): round 7's F8 does not pass.** The other assistant found that our stop-order entry
   (`research7._stop_entry`) counted a 5-minute bar that touched both of F8's levels as "no trade" even when the bar had
   opened beyond one of them, where a live stop order is filled at that open before anything else. On your MNQ file that
@@ -351,6 +354,42 @@ at most $755 / $1,509 / $2,264). "Reserve first" restarts in almost every start:
 cannot buy anything until it has $3,000, so you keep paying in. The pause does not pay on the ladder: the best (60 sessions below $0, 1 a
 month) cuts the fall-backs to 10.7% from 19.0%, but the weaker quarter of starts makes less over 3 years ($106,671
 against $136,279); the other rules cost more for less.
+
+## Your start plan (Dec 1 2026; replaces the slow start; `ladder_search.py`, `start_money.py`)
+
+You chose the plan found in *His income without his restarts* below as your start plan, in place of the slow start.
+It was modelled as `friend_ladder.py` models his ladder: every account trades the indicator's defaults, 90% of each
+payout to you. The full plan's later steps (the Lucid 50K add-on at $11,000, the Topstep 150K step at $26,000, the ORB
+leg) are not in this model, and the indicator's plan tooltips still describe them.
+
+**The $1,000: a pot for the business.** Keep it apart from your own money (a separate bank account or sub-account), so
+every rule below can be read off one balance. Nothing else goes in, ever. Only the business's fees come out of it,
+and the business's payouts go into it.
+
+1. **Before the first payout it buys one thing: Lucid 25K evaluations (40% rule), $50.30 each,** one-off, with no
+   activation or monthly fee in the model. Keep one open at a time. When it fails, buy the next from the pot.
+2. **It covers 19 of them** (19 × $50.30 = $955.70). On the 205 starts the first payout came after a typical 6
+   evaluations ($302 spent), at about 2.5 months. 90% of starts needed 13 or fewer ($654); the worst needed all 19
+   ($955.70, $44 left) and was paid at 9.2 months. So no start ran out, but the worst came within one evaluation.
+   If the pot ever falls below $50.30 with nothing open, you are out of money: that is the point where his ladder
+   pays in again, and where you decide whether to.
+3. **Each payout:** of what reaches you (90% of the payout), put 30% aside for tax somewhere else, and the rest (63%
+   of the payout) into the pot. Every cash rule below counts the pot only, never the tax money.
+4. **Until the pot reaches $2,000,** keep buying one Lucid 25K at a time, and nothing else.
+5. **From $2,000:** up to 5 Lucid accounts (5 funded and 5 evaluations once 5 Topstep accounts are open). Buy only
+   while $500 stays in the pot after the price. If every Lucid account has ended, one may still be bought below that.
+6. **From $3,000:** Topstep 25K ($75, at most 5 a month) joins, with the same $500 rule. Once Topstep is on and the
+   pot is at $3,000, new evaluations are 50K (Lucid $98.20, Topstep $95 a month), bought only while $3,000 stays in
+   the pot; from $5,400, 150K (Lucid $226.10 assumed, Topstep $229 a month), while $5,400 stays.
+
+The model never takes money out of the pot: the incomes quoted are what the pot grew by after the tax set-aside.
+Taking some out was not tested, and taking it out before the pot is past its steps would slow them.
+
+| 153 starts, Dec 2019 - Nov 2022 | Out of money | Typical year 1 / 2 / 3 | Typical 3-year total |
+|---|---|---|---|
+| This plan | 0 | $3,272 / $49,910 / $108,059 | $182,273 |
+| Slow start, with the pause (60 sessions below -$1,500) | 0 | $1,597 / $12,985 / $93,216 | $109,013 |
+| Slow start, no pause | 10 | $1,597 / $11,939 / $90,146 | $99,002 |
 
 ## His income without his restarts (Dec 1 2026; `ladder_search.py` → `results_ladder_search/`)
 
