@@ -1,0 +1,7 @@
+id,window_id,window,payout_path,purchase_limit,net_per_year_usd,worst_full_year_usd,losing_full_years,deepest_drop_usd,worst_12_months_usd,longest_gap_months,months_with_payout_pct,evals_per_year,most_cash_out_usd,eval_pass_pct,funded_with_payout_pct,payouts,average_payout_usd,months_at_purchase_limit_pct
+5y-25-standard,5y,"futures, last 5 years",Standard payouts (5 days of $150),5 a month,26064,7111,0.0,-2625,7079,6.6,63.6,53.1,-1756,35.3,74.7,155.0,1056,84.7
+5y-25-consistency,5y,"futures, last 5 years",Consistency payouts (40%),5 a month,31178,5397,0.0,-2162,5350,7.5,38.5,22.7,-2131,40.4,75.0,84.0,2133,31.1
+5y-25-standard-nolimit,5y,"futures, last 5 years",Standard payouts (5 days of $150),none,41268,29554,0.0,-5025,17686,7.0,73.7,63.3,-3138,39.9,69.7,237.0,1058,49.5
+5y-25-consistency-nolimit,5y,"futures, last 5 years",Consistency payouts (40%),none,35399,14224,0.0,-3512,11034,8.6,28.5,22.2,-3138,35.8,73.5,90.0,2244,19.4
+2019-25-standard,2019,"futures, from Dec 20 2019",Standard payouts (5 days of $150),5 a month,26229,7079,0.0,-2775,3992,7.3,60.7,52.6,-1056,37.5,66.8,211.2,1080,81.4
+2019-25-consistency,2019,"futures, from Dec 20 2019",Consistency payouts (40%),5 a month,32584,6498,0.0,-2906,2462,9.4,34.5,22.2,-1256,41.4,68.5,119.6,2165,30.4

@@ -1,0 +1,29 @@
+window_id,payout_path,year,year_label,net_median_usd,net_low_usd,net_high_usd
+5y,Standard payouts (5 days of $150),2021,2021 (from Nov 15),-375,-750,-300
+5y,Standard payouts (5 days of $150),2022,2022,7079,7079,7454
+5y,Standard payouts (5 days of $150),2023,2023,19371,19371,19371
+5y,Standard payouts (5 days of $150),2024,2024,36681,36681,36681
+5y,Standard payouts (5 days of $150),2025,2025,22656,22656,22656
+5y,Standard payouts (5 days of $150),2026,2026 (to Nov 20),42316,42316,42316
+5y,Consistency payouts (40%),2021,2021 (from Nov 15),-375,-750,-300
+5y,Consistency payouts (40%),2022,2022,5366,5366,5741
+5y,Consistency payouts (40%),2023,2023,44224,44224,44224
+5y,Consistency payouts (40%),2024,2024,41066,41066,41066
+5y,Consistency payouts (40%),2025,2025,24051,24051,24051
+5y,Consistency payouts (40%),2026,2026 (to Nov 20),38483,38483,38483
+2019,Standard payouts (5 days of $150),2019,2019 (from Dec 20),-262,-375,-150
+2019,Standard payouts (5 days of $150),2020,2020,18889,17304,26502
+2019,Standard payouts (5 days of $150),2021,2021,30584,30584,30584
+2019,Standard payouts (5 days of $150),2022,2022,7079,7079,7079
+2019,Standard payouts (5 days of $150),2023,2023,19371,19371,19371
+2019,Standard payouts (5 days of $150),2024,2024,36681,36681,36681
+2019,Standard payouts (5 days of $150),2025,2025,22656,22656,22656
+2019,Standard payouts (5 days of $150),2026,2026 (to Nov 20),42316,42316,42316
+2019,Consistency payouts (40%),2019,2019 (from Dec 20),-262,-375,-150
+2019,Consistency payouts (40%),2020,2020,11896,10589,21238
+2019,Consistency payouts (40%),2021,2021,52787,51982,57485
+2019,Consistency payouts (40%),2022,2022,5366,5366,18956
+2019,Consistency payouts (40%),2023,2023,44224,44224,51624
+2019,Consistency payouts (40%),2024,2024,41066,41066,41066
+2019,Consistency payouts (40%),2025,2025,24051,24051,24051
+2019,Consistency payouts (40%),2026,2026 (to Nov 20),38483,38483,38483

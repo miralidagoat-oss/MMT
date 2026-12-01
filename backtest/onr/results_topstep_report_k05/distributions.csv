@@ -1,0 +1,45 @@
+chart,order,bucket,value
+sessions_to_pass,0,1-3,92
+sessions_to_pass,1,4-6,211
+sessions_to_pass,2,7-9,95
+sessions_to_pass,3,10-12,56
+sessions_to_pass,4,13-15,23
+sessions_to_pass,5,16-20,5
+sessions_to_pass,6,21-30,0
+sessions_to_pass,7,31-60,0
+sessions_to_pass,8,61+,0
+payouts_per_funded_account,0,0,42.3
+payouts_per_funded_account,1,1,30.9
+payouts_per_funded_account,2,2,9.9
+payouts_per_funded_account,3,3,3.4
+payouts_per_funded_account,4,4,2.2
+payouts_per_funded_account,5,5,3.4
+payouts_per_funded_account,6,6,1.2
+payouts_per_funded_account,7,7,1.0
+payouts_per_funded_account,8,8,1.2
+payouts_per_funded_account,9,9,0.0
+payouts_per_funded_account,10,10,2.4
+payouts_per_funded_account,11,11,0.0
+payouts_per_funded_account,12,12,0.2
+payouts_per_funded_account,13,13,0.0
+payouts_per_funded_account,14,14,1.9
+daily_pnl,0,-1400 to -1200,2
+daily_pnl,1,-1200 to -1000,15
+daily_pnl,2,-1000 to -800,37
+daily_pnl,3,-800 to -600,86
+daily_pnl,4,-600 to -400,104
+daily_pnl,5,-400 to -200,262
+daily_pnl,6,-200 to 0,199
+daily_pnl,7,0 to 200,100
+daily_pnl,8,200 to 400,111
+daily_pnl,9,400 to 600,104
+daily_pnl,10,600 to 800,91
+daily_pnl,11,800 to 1000,29
+daily_pnl,12,1000 to 1200,27
+daily_pnl,13,1200 to 1400,15
+daily_pnl,14,1400 to 1600,17
+daily_pnl,15,1600 to 1800,7
+daily_pnl,16,1800 to 2000,7
+daily_pnl,17,2000 to 2200,7
+daily_pnl,18,2200 to 2400,8
+daily_pnl,19,2400 to 2600,20

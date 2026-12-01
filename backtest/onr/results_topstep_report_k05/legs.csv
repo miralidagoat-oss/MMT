@@ -1,0 +1,4 @@
+leg,trades,trades_per_year,win_pct,avg_win_usd,avg_loss_usd,profit_factor,avg_trade_usd,net_usd_per_year,t_stat
+Overnight reversion (18:10 -> 09:30),437,87.2,49.2,485.0,-451.0,1.04,9.4,817.0,0.33
+Opening-drive pyramid (09:35),795,158.6,29.8,833.0,-231.0,1.53,86.0,13638.0,3.65
+IB breakout with the drive (10:30-13:00),666,132.9,47.3,515.0,-324.0,1.43,73.1,9713.0,4.12

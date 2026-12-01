@@ -1,0 +1,10 @@
+id,data,period,sessions,median_adr_points,capped_50k,capped_100k,capped_150k
+fut-2019,futures,2019 (from Dec 20),7,53.8,7,7,7
+fut-2020,futures,2020,259,191.9,25,24,44
+fut-2021,futures,2021,259,178.2,0,0,55
+fut-2022,futures,2022,258,288.0,0,0,0
+fut-2023,futures,2023,258,205.7,0,0,3
+fut-2024,futures,2024,259,222.9,0,0,2
+fut-2025,futures,2025,258,292.0,0,0,0
+fut-2026,futures,2026 (to Nov 20),231,386.0,0,0,0
+fut-last5y,futures,Last 5 years (Nov 15 2021 to Nov 20 2026),1298,269.8,0,0,5

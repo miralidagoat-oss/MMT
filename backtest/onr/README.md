@@ -311,6 +311,16 @@ python3 -I check_actual_loss.py $FD $CFD results_r7
 python3 -I ind_k05.py $FD results_ind_k05   # indicator v2.7.4: drive 0.05 vs 0.10
 ONR_OD_K=0.05 python3 -I friend_ladder7.py $FD results_friend_ladder7_k05_biztarget --fix25 --biz-target   # pocket until $2k / $3k
 ONR_OD_K=0.05 python3 -I friend_ladder8.py $FD results_friend_ladder8_k05   # your plan: his order, tax, withdrawals, Tradeify
+# indicator v2.7.4's figures and alarm bands at 0.05 (-O: these scripts assert the 0.10 figures)
+export ONR_OD_K=0.05
+ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -O report50k.py $FD results_v23_nqfut_5y_addon_k05 2021-11-15
+ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=88.20 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -O report50k.py $FD results_v23_nqfut_5y_k05 2021-11-15
+python3 -O topstep_report.py $FD results_v23_nqfut_5y_addon_k05 results_topstep_report_k05
+python3 -O scale_sizes.py $FD - results_scale_sizes_k05
+python3 -O topstep_sim.py $FD - results_topstep_k05 && python3 -O topstep25k.py $FD - results_topstep25k_k05
+ONR_EVAL_FEE_50K=88.20 python3 -O live50k.py $FD results_live_fee8820_k05 && ONR_EVAL_FEE_50K=88.20 ONR_ADDON_FEE_50K=10 python3 -O live50k.py $FD results_live_fee8820_addon10_k05
+python3 -I -O r7_v27.py $FD results_r7_k05 && python3 -I -O r7_accounts.py $FD results_r7_k05 && python3 -I -O r7_accounts.py table results_r7_k05 && python3 -I -O r7_skip.py $FD results_r7_k05
+unset ONR_OD_K
 python3 -I r8_actual_loss.py $FD $CFD results_r7
 python3 -I plan_v27.py $FD results_plan_v27 && python3 -I budget_table.py results_plan_v27 && python3 -I plan_v27.py $FD results_plan_v27 --parity && python3 -I plan_v27.py $FD results_plan_v27 --variants && python3 -I plan_v27.py $FD results_plan_v27 --switch-budget && python3 -I plan_v27.py $FD results_plan_v27 --skip
 python3 -I r9_honest.py $FD results_r9
@@ -366,8 +376,30 @@ against $136,279); the other rules cost more for less.
 `indicators/onr_book.pine` v2.7.4 changes one rule: the 09:35 opening drive fires when the first 5 minutes move at least
 0.05 ADR (was 0.10). That one threshold drives the eval's trigger 2, the funded pyramid and the IB's with-the-drive side,
 as `engine.OD_K` does in the backtest. The ORB leg already used 0.05, so it now trades only on drive days, always with
-the IB on the drive's side, and copies with and without it always agree. Text that stated 0.10 is updated; the quoted
-backtest figures and the live alarm bands are still the 0.10 runs (`onr_book_addon50.pine` is unchanged at 0.10).
+the IB on the drive's side, and copies with and without it always agree. Since the evening of Dec 1 every figure the
+indicator quotes and its live alarm bands are rerun at 0.05 (folders `*_k05`, run with `python3 -O` because those scripts
+assert reproduction of the 0.10 figures), and `onr_book_addon50.pine` is at 0.05 too. Not rerun, and marked "drive 0.10"
+in the tooltips: the eval width and news-skip pass rates. The CFD-input checks of the ORB leg were not rerun.
+
+At 0.05, last 5 years (Nov 15 2021 - Nov 20 2026), S&P 500 futures input, 5 funded + 5 evals, net a year (worst full year):
+
+| Account | 0.10 | 0.05 |
+|---|---|---|
+| Lucid 50K, 40% rule, close after the 4th payout | $46,408 (+$10,854) | $70,405 (+$47,968) |
+| Lucid 50K, add-on | $58,958 (+$37,109) | $67,533 (+$45,974) |
+| Lucid 25K / 100K / 150K, 40% rule | $29,606 / $60,454 / $92,763 | $32,826 / $81,992 / $113,724 |
+| Lucid 25K / 100K / 150K, add-on | $29,071 / $72,377 / $101,966 | $33,744 / $80,287 / $98,737 |
+| Lucid 50K going live (40% / add-on) | $41,702 / $60,898 | $69,595 / $68,079 |
+| Topstep 25K Labs, Standard / Consistency | $31,538 / $29,856 | $26,064 / $31,178 |
+| Topstep 50K / 100K / 150K, Standard | $71,651 / $101,620 / $155,324 | $83,135 / $110,564 / $182,101 |
+| Topstep 50K / 100K / 150K, Consistency | $37,618 / $47,657 / $78,840 | $38,138 / $54,491 / $81,262 |
+| Topstep 50K / 150K with the ORB leg | $85.4k / $183.8k | $98,884 / $239,393 |
+| Topstep 25K / 100K with the ORB leg | $31.5k / $152.2k | $33,362 / $156,777 |
+| Lucid 50K with the ORB leg (40% / add-on) | $52,825 / $56,135 | $63,559 / $59,927 |
+
+Lucid 50K evals: pass rate 42.7% → 38.7% (add-on 42.9% → 37.0%), first payout a median 61 → 46 days (55 → 45). At 0.05
+the add-on no longer pays for itself ($2.9k a year less, inside the noise). Alarm bands (one 50K funded account, median /
+5th / 1st percentile after 250 sessions): $20,017 / +$2,551 / -$4,352 → $23,477 / +$5,289 / -$1,868.
 
 The indicator's own funded book (one Lucid 50K funded account every session, the ORB leg off, MNQ futures file with the
 S&P 500 futures input, $1.00 commission), both thresholds on this container's rebuilt data (the 0.10 run gives 1,783

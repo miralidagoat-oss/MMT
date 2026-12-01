@@ -1,0 +1,131 @@
+{
+ "window": [
+  "2021-11-15",
+  "2026-11-20"
+ ],
+ "size": "Lucid Flex 50K",
+ "commission": 1.0,
+ "eval_price": 88.2,
+ "payout_policy": "maximum allowed (50% of profit, cap $2,000)",
+ "max_payouts_per_account": 4,
+ "nq_file": "NQFUT.npz",
+ "nq_bar_minutes": 5,
+ "book": {
+  "trades": 1898,
+  "net_per_year": 24168.0,
+  "days_traded": 1248,
+  "pct_days_positive": 43.5,
+  "pct_days_qualifying": 36.7,
+  "avg_day": 97.1,
+  "median_day": -93.7,
+  "best_day": 7075.0,
+  "worst_day": -1204.0,
+  "daily_sharpe": 2.02
+ },
+ "eval": {
+  "started": 1296,
+  "pass_pct": 38.7,
+  "sessions_to_pass": {
+   "p25": 4.0,
+   "median": 6.0,
+   "p75": 9.0,
+   "p90": 13.0
+  },
+  "sessions_to_fail_median": 5.0,
+  "evals_per_funded_account": 2.59,
+  "eval_cost_per_funded_account": 228.0
+ },
+ "funded": {
+  "accounts": 424,
+  "pct_with_a_payout": 54.2,
+  "avg_payouts": 1.1,
+  "avg_withdrawn_net": 1558.0,
+  "days_to_first_payout": {
+   "median": 15.0,
+   "p75": 20.0,
+   "p90": 28.0
+  },
+  "outcome_pct": {
+   "blown": 0.0,
+   "abandon": 89.2,
+   "done": 10.8,
+   "open": 0.0
+  },
+  "median_life_days": 22.0
+ },
+ "first_payout": {
+  "starts": 1161,
+  "pct_paid_by_end": 100.0,
+  "pct_within_30_days": 23.2,
+  "pct_within_60_days": 66.8,
+  "pct_within_90_days": 82.3,
+  "pct_within_180_days": 96.1,
+  "pct_within_365_days": 100.0,
+  "median_days": 46.0,
+  "avg_evals_before": 3.8
+ },
+ "pool": {
+  "paths": 10,
+  "net_per_year_median": 69486.0,
+  "net_per_year_range": [
+   69185.0,
+   70030.0
+  ],
+  "payouts_per_year": 56.4,
+  "evals_per_year": 102.1,
+  "pct_months_net_positive": 82.8,
+  "pct_months_with_a_payout": 84.5,
+  "monthly_net_percentiles": {
+   "10": -1147.0,
+   "25": 2053.0,
+   "50": 6067.0,
+   "75": 8471.0,
+   "90": 12912.0
+  },
+  "pct_full_years_positive": 100.0,
+  "longest_gap_months": {
+   "median": 6.6,
+   "max": 6.6
+  },
+  "worst_12_months": 26787.0,
+  "first_path_max_drawdown": 8026.0,
+  "first_path_total": 346827.0
+ },
+ "stress_2x_costs_1_tick": {
+  "net_per_year_median": 53259.0,
+  "longest_gap_max": 6.4,
+  "worst_12_months": 20430.0
+ },
+ "alarm_bands": [
+  [
+   20,
+   1704.0,
+   -3012.0,
+   -4689.0
+  ],
+  [
+   40,
+   3500.0,
+   -3299.0,
+   -5796.0
+  ],
+  [
+   60,
+   5390.0,
+   -3166.0,
+   -6429.0
+  ],
+  [
+   120,
+   11099.0,
+   -1273.0,
+   -6172.0
+  ],
+  [
+   250,
+   23477.0,
+   5289.0,
+   -1868.0
+  ]
+ ]
+}
