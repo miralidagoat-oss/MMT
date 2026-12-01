@@ -6,6 +6,9 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **The opening drive at 0.05 ADR (Dec 1 2026), your rerun:** at 0.05 your $1,000 start plan runs out in 4 of 205
+  starts; $1,250 with the careful start to $3,000 runs out in none (typical 3 years $183,618 against $194,175 at 0.10),
+  and his ladder makes more ($268,402 against $205,245). See *The opening drive at 0.05 ADR* below. Defaults stay 0.10.
 - **Your start plan (Dec 1 2026): replaces the slow start.** $1,000 put in once, one Lucid 25K eval at a time until
   the pot reaches $2,000, then buy only while $500 stays, Topstep from $3,000. On his 205 starts it never ran out of
   money and a typical start made $194,175 in 3 years. See *Your start plan* below.
@@ -354,6 +357,42 @@ at most $755 / $1,509 / $2,264). "Reserve first" restarts in almost every start:
 cannot buy anything until it has $3,000, so you keep paying in. The pause does not pay on the ladder: the best (60 sessions below $0, 1 a
 month) cuts the fall-backs to 10.7% from 19.0%, but the weaker quarter of starts makes less over 3 years ($106,671
 against $136,279); the other rules cost more for less.
+
+## The opening drive at 0.05 ADR (Dec 1 2026; `ONR_OD_K=0.05`, results in the `_k05` folders)
+
+**The change.** You asked to replace the opening drive's 0.10 ADR threshold (the 09:30-09:35 move the pyramid needs,
+and the IB's with-the-drive side) with 0.05, because 0.10 was chosen with the out-of-sample years in view; 0.05 is
+ONR-B's blind choice (round 9). `engine.OD_K` now reads it from the environment variable `ONR_OD_K` (default 0.10, so
+every published figure still reproduces; checked on the start plan). Nothing else of ONR-B is taken. At 0.05 the drive
+trades on 1,310 of the 1,803 sessions instead of 866. The indicator still uses 0.10.
+
+**Rerun at 0.05** (`ladder_search.py` rounds 1-3 as before, plus round 4, more start money, and round 5, his ladder
+with a floor, both added after round 3 found no plan that kept every start in money; `friend_ladder.py --pause`;
+`pause_test.py`; the held-out check; `start_money.py`). 205 starts unless noted:
+
+| | Out of money | Typical year 1 / 2 / 3 | 3-year total: median, p25, p10 |
+|---|---|---|---|
+| His ladder (restarts) at 0.10 | restarted 73% | $3,688 / $63,437 / $128,834 | $205,245, $136,279, $90,080 |
+| His ladder (restarts) at 0.05 | restarted 80% | $5,127 / $98,472 / $146,888 | $268,402, $192,289, $122,177 |
+| Your start plan ($1,000, careful to $2,000) at 0.10 | 0 | $2,997 / $63,587 / $126,156 | $194,175, $131,883, $5,874 |
+| The same at 0.05 | 4 | $3,600 / $31,342 / $118,998 | $177,017, $111,004, $78,586 |
+| $1,250, careful to $3,000, floor $500, Topstep at $3,000, at 0.05 | 0 | $3,501 / $49,273 / $123,898 | $183,618, $128,098, $89,039 |
+| $2,000, careful to $2,000, same, at 0.05 | 0 | $3,499 / $85,827 / $133,600 | $226,634, $155,229, $93,223 |
+
+- **At 0.05 your $1,000 start plan runs out** in 4 starts (Aug 5 - Aug 26 2020): 19 Lucid 25K evaluations, all $1,000,
+  without a payout. No plan of rounds 1-3 kept every start in money. $1,250 is the least that did (round 4): it buys 24;
+  the worst start needed 23 ($1,106.60, $143 left), a typical one 6 ($302), first payout at about 1.9 months.
+- **His ladder with only a floor still runs out** (round 5: 5-8 of 205 at every start amount from $1,000 to $2,000 and
+  floors of $500-$1,000), so the careful start is still what keeps every start in money.
+- **Tradeify at $15,000 falls apart on the held-out starts at 0.05** (typical 3-year total about $15,000 for most
+  versions), though it led on the tuning starts. Not recommended at 0.05.
+- **Held out** (`results_ladder_search_k05/heldout.csv`): every careful plan without Tradeify above ran out 0 times in
+  the 52 held-out starts. The tuning starts made more at 0.05 and the held-out starts less (the $1,250 plan $224,690
+  against $177,322; at 0.10 the start plan $182,273 against $287,543), which fits 0.10 having been chosen with
+  2024-26 in view.
+- **The slow start at 0.05** (153 starts, $1,000; `results_pause_k05/`): without a pause 4 ran out (10 at 0.10),
+  typical year 1 / 2 / 3 $1,891 / $48,847 / $79,614. The published pause (60 sessions below -$1,500, keep 1) now
+  leaves 1 out; 60 sessions below -$500 keeps all in ($1,891 / $54,678 / $64,934, 15% of sessions paused).
 
 ## Your start plan (Dec 1 2026; replaces the slow start; `ladder_search.py`, `start_money.py`)
 

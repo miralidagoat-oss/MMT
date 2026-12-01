@@ -11,7 +11,14 @@ Conventions
 """
 from dataclasses import dataclass, field
 
+import os
+
 import numpy as np
+
+# The opening drive's threshold: the 09:30-09:35 move must be at least OD_K ADR for the pyramid (and the IB's
+# with-the-drive side). 0.10 as built; 0.05 is ONR-B's blind choice (round 9), the user's pick of Dec 1 2026 for the
+# start plan reruns. Set by the environment variable ONR_OD_K (default 0.10, so every published result reproduces).
+OD_K = float(os.environ.get("ONR_OD_K", "0.10"))
 
 PV = 2.0
 TK = 0.25
@@ -235,7 +242,8 @@ class Sessions:
             return 0
         return 1 if sc >= thr else (-1 if sc <= -thr else 0)
 
-    def od_side(self, d, k=0.10):
+    def od_side(self, d, k=None):
+        k = OD_K if k is None else k
         r = self.S[d]
         if "od" not in r or np.isnan(r["adr"]):
             return 0

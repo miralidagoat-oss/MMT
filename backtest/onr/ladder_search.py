@@ -2,7 +2,7 @@
 """Your friend's income without his restarts (asked Nov 30 2026): a ladder that grows as fast as his, started with a
 fixed amount of your own money and never topped up, on up to three firms (Lucid, Topstep and Tradeify).
 
-usage: python3 -I ladder_search.py FUT_DATA_DIR OUT_DIR [ROUND]      (ROUND 1, 2 or 3; writes roundN_runs.csv, roundN_summary.csv)
+usage: python3 -I ladder_search.py FUT_DATA_DIR OUT_DIR [ROUND]      (ROUND 1 to 5; writes roundN_runs.csv, roundN_summary.csv)
 
 Tradeify Select (help.tradeify.co, "Select Evaluation Accounts", read Nov 30 2026; the payout article itself would not
 open from here, so its Flex details are from five rule summaries that agree: Tradervana, Phidias, propfirm.compare,
@@ -283,7 +283,22 @@ for B in (1000, 500):
                     nm = (f"${B}, careful to ${xa:,.0f}, floor ${fl:.0f}, Topstep at ${ts:,.0f}"
                           + ("" if tf is None else f", Tradeify at ${tf:,.0f}"))
                     ROUND3[nm] = plan(B=B, K=0, xA=xa, openA=1, floor25=fl, ts_floor25=fl, ts_on=ts, tf_on=tf, keep1="lu")
-PLANS = {**ROUND1, **ROUND2, **ROUND3}
+# round 4 (Dec 1 2026, with the opening drive at 0.05 ADR, where no plan of round 3 kept every start in money: 4 starts of
+# Aug 2020 spent all $1,000 on 19 Lucid 25K evaluations without a payout): more start money, the careful start kept
+ROUND4 = {"his ladder, $1k once": ROUND1["his ladder, $1k once"]}
+for B in (1250, 1500, 2000):
+    ROUND4[f"his ladder, ${B:,} once"] = plan(B=B)
+    for xa in (2000.0, 3000.0):
+        for tf in (None, 15000.0):
+            nm = f"${B}, careful to ${xa:,.0f}, floor $500, Topstep at $3,000" + ("" if tf is None else f", Tradeify at ${tf:,.0f}")
+            ROUND4[nm] = plan(B=B, K=0, xA=xa, openA=1, floor25=500.0, ts_floor25=500.0, ts_on=3000.0, tf_on=tf, keep1="lu")
+# round 5 (Dec 1 2026, drive at 0.05): at 0.05 his ladder with only a floor ran out far less than at 0.10 ($1,000, floor
+# $500: 8 of 205), so his ladder with a floor and more start money, no careful start
+ROUND5 = {"his ladder, $1k once": ROUND1["his ladder, $1k once"]}
+for B in (1000, 1250, 1500, 2000):
+    for fl in (500.0, 750.0, 1000.0):
+        ROUND5[f"${B:,} once, floor ${fl:,.0f}"] = plan(B=B, floor25=fl, ts_floor25=fl)
+PLANS = {**ROUND1, **ROUND2, **ROUND3, **ROUND4, **ROUND5}
 
 
 def summarize(rows, names):
@@ -317,7 +332,7 @@ def main(fd, out, rnd="1"):
     PS._init("fut", fd)
     S = PS._S["S"]
     ks = PS.starts(S, PS.FUT_FIRST, "2023-11", every=5)
-    names = list({"1": ROUND1, "2": ROUND2, "3": ROUND3}[rnd])
+    names = list({"1": ROUND1, "2": ROUND2, "3": ROUND3, "4": ROUND4, "5": ROUND5}[rnd])
     jobs = [(nm, k) for nm in names for k in ks]
     with get_context("fork").Pool(4) as p:
         rows = p.map(run, jobs, chunksize=8)
@@ -331,7 +346,7 @@ def heldout(out):
     """The held-out check: plans that never ran out on the tuning starts (Dec 2019 - Nov 2022), ranked by their typical
     3-year total there, and how each did on the held-out starts (Dec 2022 - Nov 2023). Writes heldout.csv."""
     rows = []
-    for rnd in ("1", "2", "3"):
+    for rnd in ("1", "2", "3", "4", "5"):
         f = os.path.join(out, f"round{rnd}_runs.csv")
         if os.path.exists(f):
             rows += [r for r in csv.DictReader(open(f))]

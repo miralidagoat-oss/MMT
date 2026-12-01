@@ -75,7 +75,7 @@ class EvalAccount:
     """step(d) -> None | 'pass' | 'fail' | 'dead' ('dead' = cushion < $50 before the session: not traded)."""
 
     def __init__(self, S, cons=0.4, span=1.0, news=True, slip=0.0, comm=1.0, side_override=None,
-                 legs=("on", "od"), thr=None, od_k=0.10, improved=False, book_mult=0, adr_ref=350.0, size=25,
+                 legs=("on", "od"), thr=None, od_k=None, improved=False, book_mult=0, adr_ref=350.0, size=25,
                  on_long_only=False, risk_k=1.0, ib_fallback=False, rules=None, lock=100.0, pass_cons=None, dll=None,
                  max_days=None):
         """book_mult=0: v1/v2 eval (one bracket trade a day). book_mult=k: trade the funded book (overnight, pyramid,

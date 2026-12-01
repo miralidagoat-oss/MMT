@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Your start plan's $1,000 (asked Dec 1 2026): what it buys before the first payout, start by start.
-usage: python3 -I start_money.py FUT_DATA_DIR
+usage: python3 -I start_money.py FUT_DATA_DIR ["PLAN NAME"]   (ONR_OD_K=0.05 for the drive at 0.05 ADR)
 Reruns ladder_search.py's chosen plan on its 205 starts and counts, before the first payout, the evaluations bought and
 the money spent from the $1,000, and the month of the first payout.
 """
@@ -17,7 +17,9 @@ exec(src, L.__dict__)
 fd = sys.argv[1]
 PS._init("fut", fd)
 S = PS._S["S"]
-plan = "$1000, careful to $2,000, floor $500, Topstep at $3,000"
+plan = sys.argv[2] if len(sys.argv) > 2 else "$1000, careful to $2,000, floor $500, Topstep at $3,000"
+import engine as _E
+print(plan, "| opening drive at", _E.OD_K, "ADR", flush=True)
 ks = PS.starts(S, PS.FUT_FIRST, "2023-11", every=5)
 R = [L.run((plan, k)) for k in ks]
 print(len(R))
