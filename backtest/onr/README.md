@@ -310,6 +310,7 @@ python3 -I check_proposals.py $FD $CFD results_r7
 python3 -I check_actual_loss.py $FD $CFD results_r7
 python3 -I ind_k05.py $FD results_ind_k05   # indicator v2.7.4: drive 0.05 vs 0.10
 ONR_OD_K=0.05 python3 -I friend_ladder7.py $FD results_friend_ladder7_k05_biztarget --fix25 --biz-target   # pocket until $2k / $3k
+ONR_OD_K=0.05 python3 -I friend_ladder8.py $FD results_friend_ladder8_k05   # your plan: his order, tax, withdrawals, Tradeify
 python3 -I r8_actual_loss.py $FD $CFD results_r7
 python3 -I plan_v27.py $FD results_plan_v27 && python3 -I budget_table.py results_plan_v27 && python3 -I plan_v27.py $FD results_plan_v27 --parity && python3 -I plan_v27.py $FD results_plan_v27 --variants && python3 -I plan_v27.py $FD results_plan_v27 --switch-budget && python3 -I plan_v27.py $FD results_plan_v27 --skip
 python3 -I r9_honest.py $FD results_r9
@@ -476,7 +477,47 @@ with a floor, both added after round 3 found no plan that kept every start in mo
   typical year 1 / 2 / 3 $1,891 / $48,847 / $79,614. The published pause (60 sessions below -$1,500, keep 1) now
   leaves 1 out; 60 sessions below -$500 keeps all in ($1,891 / $54,678 / $64,934, 15% of sessions paused).
 
-## Your start plan (Dec 1 2026; replaces the slow start; `ladder_search.py`, `start_money.py`)
+## Your plan (Dec 1 2026, evening): his order, your pocket until the business has $2,000 (`friend_ladder8.py` → `results_friend_ladder8_k05/`)
+
+This replaces the $1,000 start plan below. Opening drive 0.05 ADR (indicator v2.7.4), the 50K fix, every account on the
+indicator's defaults, 90% of each payout to you, then 30% of that set aside for tax; "made" is what the business's cash
+grew by after that. 205 starts every 5 sessions, Dec 2019 - Nov 2023, 36 months each.
+
+1. **Months 0-9: one Lucid 25K eval ($50.30) every 7 trading days.** Your pocket pays for them until the business's
+   cash first reaches $2,000 (typically month 5); from then on the business pays, and the pocket only when the
+   business is under $90.
+2. **His order, with our triggers** ("5 open" = 5 accounts of that firm at its current size, evals and funded together):
+   Topstep 25K ($75, at most 5 a month) once Lucid has 5 open (typically month 4.9); Lucid's new evals 50K once Topstep
+   has 5 open and the cash is $3,000 (7.4); Topstep 50K once Lucid has 5 open at 50K and $3,000 (9.3); Lucid 150K once
+   Topstep has 5 open at 50K and $5,400 (10.8); Topstep 150K once Lucid has 5 open at 150K and $5,400 (12.3). Each firm
+   5 funded + 5 evals once Topstep has 5 open; at most 20 accounts at once (10 funded).
+3. **Buying rule:** at 25K the business buys when $90 is there (Lucid) or $500 stays after the price (Topstep); at 50K
+   $3,000 stays after the price, at 150K $5,400; when that blocks, it buys that firm's 25K instead.
+4. **Out of money:** nothing open anywhere and nothing affordable: the pocket starts again (one Lucid 25K every 7
+   trading days until the next payout).
+
+| Version | Pocket: typical, p90, max | Broke / any restart | Years 1 / 2 / 3, typical | 3 years: typical, weak tenth |
+|---|---|---|---|---|
+| His order, 30% tax | $855, $1,408, $2,264 | 1.5% / 6.8% | $8,642 / $125,855 / $159,921 | $334,856, $194,330 |
+| + Tradeify from month 12 | $855, $1,408, $2,364 | 3.4% / 16.1% | $8,533 / $161,297 / $220,761 | $436,890, $164,450 |
+| His order, 38% tax | $855, $1,408, $2,062 | 2.4% / 9.3% | $6,596 / $102,262 / $135,603 | $271,561, $148,100 |
+| + Tradeify from month 12, 38% tax | $956, $1,610, $2,716 | 7.3% / 19.0% | $6,596 / $115,448 / $176,824 | $326,824, $97,665 |
+
+Before tax (30% case): $520,991 over 3 years typically, from $681,779 of payouts; evals cost $102,359.
+
+**Held-out starts** (Dec 2022 - Nov 2023, 52 starts, whose third years run into 2026): his order made a typical
+$231,142 (weak tenth $116,557) and 5.8% went broke, against $356,932 and 0% on the 153 earlier starts. With Tradeify:
+$296,312, 9.6% broke. Tradeify raises the typical income and makes the bad starts worse: left out of the plan for now.
+
+**Cash in the business** (his order, 30% tax, nothing taken out), months from the start, typical (1 start in 10 later
+than): $15,000 at 12.6 (18.8); $30,000 at 15.3 (20.5); $50,000 at 17.2 (25.5); $100,000 at 22.1 (28.4).
+
+**Taking money out once** (X, the first time the cash reaches X + $5,400, so a 150K's cushion stays): broke stays 1.5%
+in every case. Taken typically at month 14.1 ($15k), 15.8 ($30k), 18.0 ($50k), 22.3 ($100k). The 3-year business
+cash plus what was taken: $301,315 / $288,601 / $328,241 / $328,241, against $334,856 taking nothing; a withdrawal
+during the 150K build-up (month 14-16) costs more than one after it.
+
+## Your start plan (Dec 1 2026; replaced the same evening by the plan above; `ladder_search.py`, `start_money.py`)
 
 You chose the plan found in *His income without his restarts* below as your start plan, in place of the slow start.
 It was modelled as `friend_ladder.py` models his ladder: every account trades the indicator's defaults, 90% of each
