@@ -11,8 +11,12 @@ friend_ladder.py's ladder ("thin" reading), with only the pace changed:
     after the first payout (paid by the business then, with friend_ladder.py's $90 rule); from month 9, as before.
   B "7 days to first payout": one every 7 trading days from your pocket until the first payout; then as before.
   C "1 a month" (friend_ladder.py's K = 1), for comparison.
+  P "pocket pays 7 days, 9 months" (Dec 1 2026, his reading): for the plan's first 9 months your pocket buys one Lucid
+    25K every 7 trading days (about 3 a month) whatever the payouts do; the business buys no Lucid eval then (payouts
+    pay only for the ladder's other steps) and cannot restart (the pocket keeps buying). From month 9, as before.
 Restart as in friend_ladder.py: nothing trading and nothing affordable under the rules, so the ladder starts over from
-your pocket. Also counted: the spare cash below $0 after the first payout (his "doesn't go under 0").
+your pocket. restarted_broke_pct counts only restarts with less than a Lucid 25K's price ($50.30) in the business: the
+others had money the rules would not spend (at 50K and 150K they keep $3,000 / $5,400 on hand). Also counted: the spare cash below $0 after the first payout (his "doesn't go under 0").
 --skip-overnight: his funded accounts skip the overnight trade (indicator v2.7.1's switch; evaluations keep it).
 Below $0 is counted twice: after the first payout (the pocket money not yet earned back counts), and after the spare cash
 has first been back at $0 or more.
@@ -34,7 +38,7 @@ import engine as E  # noqa: E402
 src = inspect.getsource(FL.run)
 for old, new in (
         ("    K, reading, k0, *rest = args\n",
-         "    K, reading, k0, *rest = args\n    pace, cap9 = (7, K == 'A') if K in ('A', 'B') else (None, False)\n    last_lu = [-10 ** 9]\n    own_total = [0.0]\n    low_up = [0.0]\n"),
+         "    K, reading, k0, *rest = args\n    pace, cap9 = (7, K == 'A') if K in ('A', 'B', 'P') else (None, False)\n    pocket9 = K == 'P'\n    broke = []\n    own_at_fp = [None]\n    last_lu = [-10 ** 9]\n    own_total = [0.0]\n    low_up = [0.0]\n"),
         ("            if name == \"lu\" and own_month.get(m, 0) < K:\n",
          "            if name == \"lu\" and (k - last_lu[0] >= pace if pace else own_month.get(m, 0) < K):\n"),
         ("        if held and len(p.funded)",
@@ -43,7 +47,19 @@ for old, new in (
          "                if name == \"lu\":\n                    last_lu[0] = k\n                if how == \"own\":\n                    own_total[0] += CFG[c][\"flat\"] + CFG[c][\"monthly\"]\n"),
         ("            if sp >= 0:\n                back_above = True\n",
          "            if sp >= 0:\n                back_above = True\n            if back_above:\n                low_up[0] = min(low_up[0], sp)\n"),
-        ("    return dict(K=K,", "    return dict(own_total=round(own_total[0], 2), low_after_back_to_0=round(low_up[0], 2), restarts_from_month_9=sum(x >= 9 for x in restart_months), K=K,")):
+        ("        if st[\"own\"]:\n            if name",
+         "        if pocket9 and name == \"lu\" and mo_of(k) < 9:\n            return \"pocket\" if k - last_lu[0] >= pace else None\n        if st[\"own\"]:\n            if name"),
+        ("                c = p.cfg\n                p.evals.append",
+         "                c = LUCID[25] if how == \"pocket\" else p.cfg\n                p.evals.append"),
+        ("                st[\"spare\"] -= CFG[c][\"flat\"] + CFG[c][\"monthly\"]\n",
+         "                if how == \"pocket\":\n                    own_total[0] += CFG[c][\"flat\"]\n                else:\n                    st[\"spare\"] -= CFG[c][\"flat\"] + CFG[c][\"monthly\"]\n"),
+        ("            if first_pay is None:\n                first_pay = mo_of(k)\n",
+         "            if first_pay is None:\n                first_pay = mo_of(k)\n                own_at_fp[0] = own_total[0]\n"),
+        ("        if all(p.empty() for p in (lu, ts)) and not (",
+         "        if not (pocket9 and mo_of(k) < 9) and all(p.empty() for p in (lu, ts)) and not ("),
+        ("            restarts += 1\n",
+         "            restarts += 1\n            broke.append(st[\"spare\"] < CFG[LUCID[25]][\"flat\"])\n"),
+        ("    return dict(K=K,", "    return dict(broke_restarts=sum(broke), own_to_first_payout=round(own_at_fp[0] if own_at_fp[0] is not None else own_total[0], 2), own_total=round(own_total[0], 2), low_after_back_to_0=round(low_up[0], 2), restarts_from_month_9=sum(x >= 9 for x in restart_months), K=K,")):
     assert src.count(old) == 1, old
     src = src.replace(old, new)
 exec(src, FL.__dict__)
@@ -56,19 +72,19 @@ def main(fd, out, skip_on=False):
     PS._init("fut", fd)
     S = PS._S["S"]
     ks = PS.starts(S, PS.FUT_FIRST, "2023-11", every=5)
-    jobs = [(K, "thin", k) for K in ("A", "B", 1) for k in ks]
+    jobs = [(K, "thin", k) for K in ("P", "A", "B", 1) for k in ks]
     with get_context("fork").Pool(4) as p:
         rows = p.map(FL.run, jobs, chunksize=8)
     os.makedirs(out, exist_ok=True)
     summ = []
-    for K in ("A", "B", 1):
+    for K in ("P", "A", "B", 1):
         R = [r for r in rows if r["K"] == K]
-        own = np.array([r["own_money_before_first_payout"] for r in R])
+        own = np.array([r["own_to_first_payout"] for r in R])
         tot = np.array([r["own_total"] for r in R])
         low = np.array([r["lowest_after_first_payout"] for r in R])
         t = lambda mo: np.array([r[f"made_{mo}"] for r in R])  # noqa: E731
         y = (t(12), t(24) - t(12), t(36) - t(24))
-        row = dict(funded_overnight="skipped" if skip_on else "kept", pace={"A": "7 days, first 9 months", "B": "7 days to first payout", 1: "1 a month"}[K], drive_adr=E.OD_K,
+        row = dict(funded_overnight="skipped" if skip_on else "kept", pace={"P": "pocket pays 7 days, 9 months", "A": "7 days, first 9 months", "B": "7 days to first payout", 1: "1 a month"}[K], drive_adr=E.OD_K,
                    starts=len(R), cost_to_first_payout_mean=round(float(own.mean())), cost_p25=round(float(np.percentile(own, 25))),
                    cost_median=round(float(np.median(own))), cost_p75=round(float(np.percentile(own, 75))),
                    cost_p90=round(float(np.percentile(own, 90))), cost_max=round(float(own.max())),
@@ -78,6 +94,7 @@ def main(fd, out, skip_on=False):
                    below_250_after_back_to_0_pct=round(100 * float(np.mean([r["low_after_back_to_0"] < -250 for r in R])), 1),
                    below_250_after_payout_pct=round(100 * float(np.mean(low < -250)), 1),
                    restarted_from_month_9_pct=round(100 * float(np.mean([r["restarts_from_month_9"] > 0 for r in R])), 1),
+                   restarted_broke_pct=round(100 * float(np.mean([r["broke_restarts"] > 0 for r in R])), 1),
                    restarted_pct=round(100 * float(np.mean([r["restarts"] > 0 for r in R])), 1),
                    first_payout_month_median=float(np.median([r["first_payout_month"] for r in R if r["first_payout_month"] != ""])))
         for i, v in enumerate(y, 1):
