@@ -309,6 +309,7 @@ python3 -I r7_ts25k.py $FD results_r7
 python3 -I check_proposals.py $FD $CFD results_r7
 python3 -I check_actual_loss.py $FD $CFD results_r7
 python3 -I ind_k05.py $FD results_ind_k05   # indicator v2.7.4: drive 0.05 vs 0.10
+ONR_OD_K=0.05 python3 -I friend_ladder7.py $FD results_friend_ladder7_k05_biztarget --fix25 --biz-target   # pocket until $2k / $3k
 python3 -I r8_actual_loss.py $FD $CFD results_r7
 python3 -I plan_v27.py $FD results_plan_v27 && python3 -I budget_table.py results_plan_v27 && python3 -I plan_v27.py $FD results_plan_v27 --parity && python3 -I plan_v27.py $FD results_plan_v27 --variants && python3 -I plan_v27.py $FD results_plan_v27 --switch-budget && python3 -I plan_v27.py $FD results_plan_v27 --skip
 python3 -I r9_honest.py $FD results_r9
@@ -425,6 +426,19 @@ nothing trading. Drive at 0.05, 205 starts:
 **The $300-600 version is not as safe as ~1%.** It does cost what he says (a typical $453 from the pocket), but
 letting the early payouts buy the evals drains the business just when it is thinnest: about 6% of starts go broke,
 four times his way's 1.5%, and 14% dip below $0. The extra ~$950 from the pocket in his way is what buys the ~1%.
+
+**Pocket pays until the business has $2,000 / $3,000** (`--fix25 --biz-target` → `results_friend_ladder7_k05_biztarget/`).
+As his way until the business cash first reaches $2,000 (or $3,000) after the first payout; from then on the business
+pays the 7-day Lucid 25K when it has $90, and the pocket fills only the gaps (still the first 9 months only):
+
+| | Pocket over 3 years: median, p90, max | Below $0 after the first payout | Broke restarts | 3-year total, typical |
+|---|---|---|---|---|
+| Pocket until the business has $2,000 | $855, $1,408, $2,213 | 8.3% | **1.5%** | $342,201 |
+| Pocket until the business has $3,000 | $1,056, $1,408, $2,213 | 8.3% | 2.0% | $340,981 |
+
+**$2,000 is the best of the four.** It goes broke as rarely as his way (1.5%) for about $550 less from the pocket in a
+typical start, the same worst case ($2,213), and about $1,750 less over 3 years (0.5%). $3,000 costs the pocket more and
+is no safer.
 
 ## The opening drive at 0.05 ADR (Dec 1 2026; `ONR_OD_K=0.05`, results in the `_k05` folders)
 

@@ -22,6 +22,10 @@ others had money the rules would not spend (at 50K and 150K they keep $3,000 / $
   restart there means really broke. Runs P, A and
   H "business pays 7 days when it can, else pocket, 9 months": as P, but once the business has $90 it pays the 7-day
   Lucid 25K itself; your pocket pays only when it can't (his "$300-600, the rest is covered by the payouts").
+--biz-target (with --fix25; Dec 1 2026): runs only
+  G2 / G3 "pocket pays 7 days until the business has $2,000 / $3,000, 9 months": as P until the business's spare cash
+    first reaches $2,000 / $3,000 after the first payout; from then on as H (the business pays the 7-day Lucid 25K when
+    it has $90, the pocket only when it can't).
 --skip-overnight: his funded accounts skip the overnight trade (indicator v2.7.1's switch; evaluations keep it).
 Below $0 is counted twice: after the first payout (the pocket money not yet earned back counts), and after the spare cash
 has first been back at $0 or more.
@@ -43,7 +47,7 @@ import engine as E  # noqa: E402
 src = inspect.getsource(FL.run)
 for old, new in (
         ("    K, reading, k0, *rest = args\n",
-         "    K, reading, k0, *rest = args\n    pace, cap9 = (7, K == 'A') if K in ('A', 'B', 'P', 'H') else (None, False)\n    pocket9 = K in ('P', 'H')\n    broke = []\n    own_at_fp = [None]\n    last_lu = [-10 ** 9]\n    own_total = [0.0]\n    low_up = [0.0]\n"),
+         "    K, reading, k0, *rest = args\n    pace, cap9 = (7, K == 'A') if K in ('A', 'B', 'P', 'H', 'G2', 'G3') else (None, False)\n    pocket9 = K in ('P', 'H', 'G2', 'G3')\n    latch = [False]\n    m2k, m3k = [None], [None]\n    broke = []\n    own_at_fp = [None]\n    last_lu = [-10 ** 9]\n    own_total = [0.0]\n    low_up = [0.0]\n"),
         ("            if name == \"lu\" and own_month.get(m, 0) < K:\n",
          "            if name == \"lu\" and (k - last_lu[0] >= pace if pace else own_month.get(m, 0) < K):\n"),
         ("        if held and len(p.funded)",
@@ -51,9 +55,9 @@ for old, new in (
         ("                if how == \"own\":\n",
          "                if name == \"lu\":\n                    last_lu[0] = k\n                if how == \"own\":\n                    own_total[0] += CFG[c][\"flat\"] + CFG[c][\"monthly\"]\n"),
         ("            if sp >= 0:\n                back_above = True\n",
-         "            if sp >= 0:\n                back_above = True\n            if back_above:\n                low_up[0] = min(low_up[0], sp)\n"),
+         "            if sp >= 0:\n                back_above = True\n            if back_above:\n                low_up[0] = min(low_up[0], sp)\n            if sp >= 2000.0 and m2k[0] is None:\n                m2k[0] = mo_of(k)\n            if sp >= 3000.0 and m3k[0] is None:\n                m3k[0] = mo_of(k)\n"),
         ("        if st[\"own\"]:\n            if name",
-         "        if pocket9 and name == \"lu\" and mo_of(k) < 9:\n            if k - last_lu[0] < pace:\n                return None\n            if K == 'H' and not st[\"own\"] and st[\"spare\"] >= max(90.0, CFG[LUCID[25]][\"flat\"] + CFG[LUCID[25]][\"monthly\"]):\n                return \"biz25\"\n            return \"pocket\"\n        if st[\"own\"]:\n            if name"),
+         "        if pocket9 and name == \"lu\" and mo_of(k) < 9:\n            if k - last_lu[0] < pace:\n                return None\n            if K in BIZ_AT and not st[\"own\"] and st[\"spare\"] >= BIZ_AT[K]:\n                latch[0] = True\n            if (K == 'H' or latch[0]) and not st[\"own\"] and st[\"spare\"] >= max(90.0, CFG[LUCID[25]][\"flat\"] + CFG[LUCID[25]][\"monthly\"]):\n                return \"biz25\"\n            return \"pocket\"\n        if st[\"own\"]:\n            if name"),
         ("                c = p.cfg\n                p.evals.append",
          "                c = LUCID[25] if how == \"pocket\" else ((LUCID[25] if name == \"lu\" else TOPSTEP[25]) if how == \"biz25\" else p.cfg)\n                p.evals.append"),
         ("                st[\"spare\"] -= CFG[c][\"flat\"] + CFG[c][\"monthly\"]\n",
@@ -66,16 +70,17 @@ for old, new in (
          "            restarts += 1\n            broke.append(st[\"spare\"] < CFG[LUCID[25]][\"flat\"])\n"),
         ("        return \"biz\" if st[\"spare\"] >= need(name, p, c) else None\n",
          "        if st[\"spare\"] >= need(name, p, c):\n            return \"biz\"\n        if FIX25 and st[\"size\"] > 25:\n            c25 = LUCID[25] if name == \"lu\" else TOPSTEP[25]\n            if c25 == \"T25\" and t25_month.get(m, 0) >= T25.PER_MONTH:\n                return None\n            pr = CFG[c25][\"flat\"] + CFG[c25][\"monthly\"] + sum(CFG[e[1]][\"monthly\"] for e in p.evals)\n            if st[\"spare\"] >= (max(90.0, pr) if name == \"lu\" else max(225.0, pr + 500.0)):\n                return \"biz25\"\n        return None\n"),
-        ("    return dict(K=K,", "    return dict(broke_restarts=sum(broke), own_to_first_payout=round(own_at_fp[0] if own_at_fp[0] is not None else own_total[0], 2), own_total=round(own_total[0], 2), low_after_back_to_0=round(low_up[0], 2), restarts_from_month_9=sum(x >= 9 for x in restart_months), K=K,")):
+        ("    return dict(K=K,", "    return dict(biz_2000_month=m2k[0] if m2k[0] is not None else '', biz_3000_month=m3k[0] if m3k[0] is not None else '', broke_restarts=sum(broke),own_to_first_payout=round(own_at_fp[0] if own_at_fp[0] is not None else own_total[0], 2), own_total=round(own_total[0], 2), low_after_back_to_0=round(low_up[0], 2), restarts_from_month_9=sum(x >= 9 for x in restart_months), K=K,")):
     assert src.count(old) == 1, old
     src = src.replace(old, new)
 FL.FIX25 = False
+FL.BIZ_AT = {"G2": 2000.0, "G3": 3000.0}
 exec(src, FL.__dict__)
 
 
-def main(fd, out, skip_on=False, fix25=False):
+def main(fd, out, skip_on=False, fix25=False, biz_target=False):
     FL.FIX25 = fix25
-    modes = ("P", "H", "A") if fix25 else ("P", "A", "B", 1)
+    modes = ("G2", "G3") if biz_target else ("P", "H", "A") if fix25 else ("P", "A", "B", 1)
     if skip_on:   # his funded accounts skip the overnight trade (evaluations still take it)
         for c in ("L25f", "L50a", "L150f", "T25", "T50n", "T150n"):
             PS.CFG[c]["fk"] = dict(PS.CFG[c]["fk"], legs=("pyr", "ib"))
@@ -94,7 +99,7 @@ def main(fd, out, skip_on=False, fix25=False):
         low = np.array([r["lowest_after_first_payout"] for r in R])
         t = lambda mo: np.array([r[f"made_{mo}"] for r in R])  # noqa: E731
         y = (t(12), t(24) - t(12), t(36) - t(24))
-        row = dict(fix25=int(fix25), funded_overnight="skipped" if skip_on else "kept", pace={"P": "pocket pays 7 days, 9 months", "H": "business pays 7 days when it can, else pocket, 9 months", "A": "7 days, first 9 months", "B": "7 days to first payout", 1: "1 a month"}[K], drive_adr=E.OD_K,
+        row = dict(fix25=int(fix25), funded_overnight="skipped" if skip_on else "kept", pace={"P": "pocket pays 7 days, 9 months", "H": "business pays 7 days when it can, else pocket, 9 months", "G2": "pocket pays 7 days until the business has $2,000, 9 months", "G3": "pocket pays 7 days until the business has $3,000, 9 months", "A": "7 days, first 9 months", "B": "7 days to first payout", 1: "1 a month"}[K], drive_adr=E.OD_K,
                    starts=len(R), cost_to_first_payout_mean=round(float(own.mean())), cost_p25=round(float(np.percentile(own, 25))),
                    cost_median=round(float(np.median(own))), cost_p75=round(float(np.percentile(own, 75))),
                    cost_p90=round(float(np.percentile(own, 90))), cost_max=round(float(own.max())),
@@ -121,4 +126,4 @@ def main(fd, out, skip_on=False, fix25=False):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], "--skip-overnight" in sys.argv, "--fix25" in sys.argv)
+    main(sys.argv[1], sys.argv[2], "--skip-overnight" in sys.argv, "--fix25" in sys.argv, "--biz-target" in sys.argv)
