@@ -517,6 +517,22 @@ in every case. Taken typically at month 14.1 ($15k), 15.8 ($30k), 18.0 ($50k), 2
 cash plus what was taken: $301,315 / $288,601 / $328,241 / $328,241, against $334,856 taking nothing; a withdrawal
 during the 150K build-up (month 14-16) costs more than one after it.
 
+**Running 20-30 accounts: copier and bot rules** (pages read Dec 1 2026; the firms can change them):
+- Lucid: "Automated trading systems and trade copiers are permitted"; you carry any software error. No HFT, no
+  hedging across your own or other firms' accounts (ES against NQ counts). 10 accounts per household, at most 5 funded
+  (Lucid's own help pages as quoted by two other sites; its terms page didn't load).
+- Topstep: a trade copier across your own funded accounts is allowed ("up to $750K buying power"), at most 5 funded.
+  Bots are allowed through the TopstepX API ($29 a month), not on live funded accounts, and "All trading activity
+  must originate from your personal device. The use of VPS, VPNs, and remote servers is prohibited". Banned: coordinated
+  trading with others, hedging across accounts, stacking, "Excessive purchases of Trading Combines or Resets".
+- Tradeify (funded trader agreement, Oct 2026): copying your own trades across your own accounts is allowed as far
+  as the help center allows (their blog says 5 accounts with Tradovate's Group Trading); bots only if you can prove you
+  own them and they aren't HFT; "using it across multiple firms is against Tradeify's policy"; at most 5 funded per
+  person and household; no opposing positions across any firm.
+- So: one copier per firm, run on your own computer, every account trading the same direction. Sizes differ (25K,
+  50K, 150K), so each account needs its own contract multiplier. Tradeify's same-bot-across-firms line is the one
+  that clashes with running his order on three firms.
+
 ## Your start plan (Dec 1 2026; replaced the same evening by the plan above; `ladder_search.py`, `start_money.py`)
 
 You chose the plan found in *His income without his restarts* below as your start plan, in place of the slow start.
