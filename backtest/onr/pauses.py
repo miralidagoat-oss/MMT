@@ -8,6 +8,8 @@ usage: ONR_OD_K=0.05 python3 -I pauses.py book   FUT_DATA_DIR OUT_DIR
        rate, broke rate, each year's median before and after tax; writes payout_runs.csv and payout_summary.csv)
        ONR_OD_K=0.05 python3 -I pauses.py pocket FUT_DATA_DIR OUT_DIR    (your pocket until the first payout only vs
        until the business has $2,000, with and without the pick; writes pocket_runs.csv and pocket_summary.csv)
+       ONR_OD_K=0.05 python3 -I pauses.py recent FUT_DATA_DIR OUT_DIR    (starts from Jan 2023 on only, before tax;
+       writes recent_runs.csv and recent_summary.csv)
 
 The signal. vol_filters.py's one-account book (one Lucid 50K funded account, the indicator's own trades) keeps being
 tracked on paper every session; a trigger reads only paper results before the session:
@@ -165,7 +167,10 @@ def ladder_setup():
     FL8.CTX = CTX
     src = inspect.getsource(FL8.run).replace("def run(args):", "def run_pz(args):")
     for old, new in (
-            ("    P = SCEN[name]\n", "    P = SCEN[name]\n    sp, sm, allf = [], [], []\n"),
+            ("    P = SCEN[name]\n", "    P = SCEN[name]\n    sp, sm, allf = [], [], []\n    lvl_pre = {}\n"),
+            ("        for x in LEVELS:\n            if lvl[x] is None and spare >= x:\n",
+             "        for x in LEVELS:\n            if x not in lvl_pre and spare + tax_cum >= x:\n                lvl_pre[x] = mo_of(k)\n"
+             "            if lvl[x] is None and spare >= x:\n"),
             ("                p.funded.append(FundedAccount(S, **CFG[c][\"fk\"]))\n",
              "                p.funded.append(FundedAccount(S, **CFG[c][\"fk\"]))\n"
              "                allf.append(p.funded[-1])\n                p.funded[-1].pz = [0, 0, False]\n"),
@@ -186,7 +191,8 @@ def ladder_setup():
              " worst_month=round(float(np.min(np.diff(np.concatenate([[0.0], me]))))),"
              " funded_n=len(allf), funded_closed=sum(x.pz[2] for x in allf),"
              " funded_closed_paid=sum(x.pz[2] and x.pz[1] > 0 for x in allf), funded_paid=sum(x.pz[1] > 0 for x in allf),"
-             " payouts=sum(x.pz[1] for x in allf), funded_sessions=sum(x.pz[0] for x in allf), scenario=name,")):
+             " payouts=sum(x.pz[1] for x in allf), funded_sessions=sum(x.pz[0] for x in allf),"
+             " months_run=mo_of(k_end - 1), **{f'pre_tax_{x / 1000:.0f}k_month': lvl_pre.get(x, '') for x in LEVELS}, scenario=name,")):
         assert src.count(old) == 1, old
         src = src.replace(old, new)
     exec(src, FL8.__dict__)
@@ -335,9 +341,59 @@ def pocket(fd, out):
     VF.FLW(os.path.join(out, "pocket_summary.csv"), summ)
 
 
+def recent(fd, out):
+    """Only the starts from Jan 2023 on (asked Dec 1 2026, night), before tax: the pick against no pause, pocket until
+    $2,000, 30% tax for the cash rules. A start's year i counts only if the data covers it (12 x i months)."""
+    FL8 = ladder_setup()
+    PS = FL8.PS
+    PS._init("fut", fd)
+    S = PS._S["S"]
+    P = json.load(open(os.path.join(out, "pauses.json")))
+    b = dict(tf=None, tax=0.30, wd=None)
+    SC = {"no pause": dict(b), "funded pause 60 sessions $0": dict(b, days=frozenset(P["roll 60 0"]), who="funded", how="stop")}
+    FL8.SCEN.clear()
+    FL8.SCEN.update(SC)
+    ks = PS.starts(S, "2023-01", "2026-11", every=5)
+    with get_context("fork").Pool(4) as p:
+        rows = p.map(run_job, [(n, k) for n in SC for k in ks], chunksize=4)
+    VF.FLW(os.path.join(out, "recent_runs.csv"), rows)
+    summ = []
+    for n in SC:
+        R = [r for r in rows if r["scenario"] == n]
+        row = dict(scenario=n, starts=len(R), first_start=R[0]["start"], last_start=R[-1]["start"])
+        for i in (1, 2, 3):
+            Ri = [r for r in R if float(r["months_run"]) >= 12 * i - 0.5]
+            v = np.array([float(r[f"pre_tax_{12 * i}"]) - (float(r[f"pre_tax_{12 * (i - 1)}"]) if i > 1 else 0.0) for r in Ri])
+            row.update({f"y{i} starts": len(Ri), f"y{i} before tax, median": round(float(np.median(v))),
+                        f"y{i} before tax, weakest tenth": round(float(np.percentile(v, 10)))})
+            if i == 1:
+                row["y1 under $1,000 before tax, pct"] = round(100.0 * float(np.mean(v < 1000)), 1)
+                row["y1 under $5,000 before tax, pct"] = round(100.0 * float(np.mean(v < 5000)), 1)
+        R3 = [r for r in R if float(r["months_run"]) >= 35.5]
+        v = np.array([float(r["pre_tax_36"]) for r in R3])
+        row.update({"3 years before tax, median": round(float(np.median(v))),
+                    "3 years before tax, weakest tenth": round(float(np.percentile(v, 10)))})
+        R1 = [r for r in R if float(r["months_run"]) >= 11.5]
+        row["broke pct (starts with a full year 1)"] = round(100.0 * float(np.mean([r["broke_restarts"] > 0 for r in R1])), 1)
+        row["broke pct (all starts, to Nov 2026)"] = round(100.0 * float(np.mean([r["broke_restarts"] > 0 for r in R])), 1)
+        g = lambda c, X: np.array([float(r[c]) for r in X])  # noqa: E731
+        row["funded reaching a payout pct"] = round(100.0 * g("funded_paid", R).sum() / g("funded_n", R).sum(), 1)
+        row["payouts per funded account"] = round(g("payouts", R).sum() / g("funded_n", R).sum(), 2)
+        for x in (15, 30, 50, 100):
+            m = [float(r[f"pre_tax_{x}k_month"]) for r in R3 if r[f"pre_tax_{x}k_month"] != ""]
+            row[f"${x}k before tax: month, median"] = round(float(np.median(m)), 1) if m else ""
+            row[f"${x}k before tax: month, 1 in 10 later than"] = round(float(np.percentile(m, 90)), 1) if m else ""
+            row[f"${x}k before tax: reached within 3 years pct"] = round(100.0 * len(m) / len(R3), 1)
+        summ.append(row)
+        print(row, flush=True)
+    VF.FLW(os.path.join(out, "recent_summary.csv"), summ)
+
+
 if __name__ == "__main__":
     if MODE == "book":
         book(sys.argv[2], sys.argv[3])
+    elif MODE == "recent":
+        recent(sys.argv[2], sys.argv[3])
     elif MODE == "pocket":
         pocket(sys.argv[2], sys.argv[3])
     elif MODE == "payouts":

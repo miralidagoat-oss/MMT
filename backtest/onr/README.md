@@ -318,6 +318,7 @@ ONR_OD_K=0.05 python3 -I pauses.py ladder $FD results_pauses_k05            # 80
 ONR_OD_K=0.05 python3 -I pauses.py ladder $FD results_pauses_k05 '^funded stop \| roll (40|60|80) '   # the pick's neighbours
 ONR_OD_K=0.05 python3 -I pauses.py payouts $FD results_pauses_k05           # the pick: payout rate, broke, each year
 ONR_OD_K=0.05 python3 -I pauses.py pocket $FD results_pauses_k05            # pocket until the first payout vs until $2,000
+ONR_OD_K=0.05 python3 -I pauses.py recent $FD results_pauses_k05            # starts from Jan 2023 on, before tax
 # indicator v2.7.4's figures and alarm bands at 0.05 (-O: these scripts assert the 0.10 figures)
 export ONR_OD_K=0.05
 ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -O report50k.py $FD results_v23_nqfut_5y_addon_k05 2021-11-15
@@ -635,6 +636,25 @@ restarts included):
 
 Stopping at the first payout saves about $450 of pocket money and leaves the business too thin: one losing stretch
 right after the first payout and it can't buy the next eval.
+
+**Only the starts from Jan 2023 on, before tax** (`pauses.py recent` → `recent_summary.csv`; 201 starts Jan 2023 - Nov
+2026; a year counts only where the data covers it: 152 starts have year 1, 100 year 2, 48 all 3 years; before tax =
+the 90% share minus every eval and fee):
+
+| | no pause | pause |
+|---|---|---|
+| year 1, typical / weakest tenth | $14,733 / $1,598 | $15,860 / $2,620 |
+| year 1 under $1,000 | 6.6% | 5.9% |
+| year 2 | $160,514 / $66,700 | $183,945 / $154,218 |
+| year 3 | $202,858 / $138,584 | $203,124 / $158,234 |
+| 3 years (48 starts) | $365,713 / $200,025 | $422,480 / $345,484 |
+| broke (152 starts) | 1.3% (Apr, May 2023 starts) | 1.3% (Feb, Mar 2025 starts) |
+| funded accounts with a payout | 52.4% | 62.0% |
+| $15k / $30k / $50k / $100k, month typical | 14.3 / 16.5 / 17.6 / 21.0 | 13.0 / 14.4 / 16.4 / 17.7 |
+
+These years are not cleanly out of sample: 0.10 was set with them in view (0.05 was a blind choice), and pausing only
+the funded accounts was chosen after the 2023 starts' results were seen (the 60-session threshold itself was picked on
+2019-2022).
 
 ## Volatility filters, a drawdown pause and a cash buffer (Dec 1 2026, night; `vol_filters.py` → `results_vol_filters_k05/`)
 
