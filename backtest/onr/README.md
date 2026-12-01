@@ -317,6 +317,7 @@ ONR_OD_K=0.05 python3 -I pauses.py book $FD results_pauses_k05              # pa
 ONR_OD_K=0.05 python3 -I pauses.py ladder $FD results_pauses_k05            # 80 pause rules on your ladder
 ONR_OD_K=0.05 python3 -I pauses.py ladder $FD results_pauses_k05 '^funded stop \| roll (40|60|80) '   # the pick's neighbours
 ONR_OD_K=0.05 python3 -I pauses.py payouts $FD results_pauses_k05           # the pick: payout rate, broke, each year
+ONR_OD_K=0.05 python3 -I pauses.py pocket $FD results_pauses_k05            # pocket until the first payout vs until $2,000
 # indicator v2.7.4's figures and alarm bands at 0.05 (-O: these scripts assert the 0.10 figures)
 export ONR_OD_K=0.05
 ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -O report50k.py $FD results_v23_nqfut_5y_addon_k05 2021-11-15
@@ -620,6 +621,20 @@ median is on its own, so the three don't add up to the 3-year median):
 
 A funded account that trades pays out about once a month either way (1.0-1.1 a funded month); the median start
 collects about 7 payouts a month across its accounts.
+
+Your pocket only until the first payout (then the payouts fund everything) against until the business has $2,000
+(`pauses.py pocket` → `pocket_summary.csv`; 30% tax; all 205 starts / the 2023 starts; pocket = all your own money in,
+restarts included):
+
+| | broke | pocket, median / 1 in 10 | 3 years after tax, median / weakest tenth |
+|---|---|---|---|
+| until $2,000 | 1.5% / 5.8% | $855 / $1,408 | $334,856 / $194,330 |
+| until $2,000, pause | 0% / 0% | $805 / $1,408 | $314,428 / $198,802 |
+| until the first payout | 7.8% / 26.9% | $402 / $1,056 | $334,132 / $168,497 |
+| until the first payout, pause | 3.4% / 9.6% | $352 / $956 | $313,513 / $188,485 |
+
+Stopping at the first payout saves about $450 of pocket money and leaves the business too thin: one losing stretch
+right after the first payout and it can't buy the next eval.
 
 ## Volatility filters, a drawdown pause and a cash buffer (Dec 1 2026, night; `vol_filters.py` → `results_vol_filters_k05/`)
 

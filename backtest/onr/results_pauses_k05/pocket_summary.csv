@@ -1,0 +1,9 @@
+scenario,starts,n,broke_pct,restarted_pct,pocket_median,pocket_p90,pocket_max,first_payout_month_median,total36_median,total36_p10
+"pocket until $2,000",all starts,205,1.5,6.8,855,1408,2264,2.1,334856,194330
+"pocket until $2,000",2023 starts,52,5.8,17.3,1408,1760,2264,2.3,231142,116557
+"pocket until $2,000, pause",all starts,205,0.0,0.5,805,1408,2062,2.2,314428,198802
+"pocket until $2,000, pause",2023 starts,52,0.0,1.9,1132,1408,2062,2.8,266232,219522
+pocket until the first payout,all starts,205,7.8,21.0,402,1056,1559,2.1,334132,168497
+pocket until the first payout,2023 starts,52,26.9,57.7,754,1247,1559,2.3,205708,115756
+"pocket until the first payout, pause",all starts,205,3.4,3.9,352,956,1308,2.2,313513,188485
+"pocket until the first payout, pause",2023 starts,52,9.6,11.5,578,1056,1308,2.8,240811,191124

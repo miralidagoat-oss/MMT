@@ -6,6 +6,8 @@ usage: ONR_OD_K=0.05 python3 -I pauses.py book   FUT_DATA_DIR OUT_DIR
        REGEX runs only the matching rules and writes *_neighbours.csv)
        ONR_OD_K=0.05 python3 -I pauses.py payouts FUT_DATA_DIR OUT_DIR   (the pick vs none at 30% and 38% tax: payout
        rate, broke rate, each year's median before and after tax; writes payout_runs.csv and payout_summary.csv)
+       ONR_OD_K=0.05 python3 -I pauses.py pocket FUT_DATA_DIR OUT_DIR    (your pocket until the first payout only vs
+       until the business has $2,000, with and without the pick; writes pocket_runs.csv and pocket_summary.csv)
 
 The signal. vol_filters.py's one-account book (one Lucid 50K funded account, the indicator's own trades) keeps being
 tracked on paper every session; a trigger reads only paper results before the session:
@@ -174,6 +176,9 @@ def ladder_setup():
              "        d, m = S.days[k], FL.month(S, k)\n        CTX['on'] = (not P.get('pre50')) or size['lu'] == 25\n"),
             ("        if st[\"own\"]:\n            continue\n",
              "        sp.append(spare)\n        sm.append(m)\n        if st[\"own\"]:\n            continue\n"),
+            ("            if not latch and spare >= 2000.0:", "            if not latch and spare >= P.get('latch', 2000.0):"),
+            ("            return (\"pocket\", FIRM[\"lu\"][25]) if size[f] == 25 or not latch else None",
+             "            return (\"pocket\", FIRM[\"lu\"][25]) if (size[f] == 25 and P.get('gap', True)) or not latch else None"),
             ("    row = dict(scenario=name,",
              "    a = np.array(sp)\n    mo_end = {}\n    for x, mm in zip(a, sm):\n        mo_end[mm] = x\n"
              "    me = np.array(list(mo_end.values()))\n"
@@ -293,9 +298,48 @@ def payouts(fd, out):
     VF.FLW(os.path.join(out, "payout_summary.csv"), summ)
 
 
+def pocket(fd, out):
+    """Your pocket until the first payout only (then the payouts fund everything) vs until the business has $2,000,
+    with and without the pick (asked Dec 1 2026, night). 30% tax."""
+    FL8 = ladder_setup()
+    PS = FL8.PS
+    PS._init("fut", fd)
+    S = PS._S["S"]
+    P = json.load(open(os.path.join(out, "pauses.json")))
+    pz = dict(days=frozenset(P["roll 60 0"]), who="funded", how="stop")
+    b = dict(tf=None, tax=0.30, wd=None)
+    SC = {"pocket until $2,000": dict(b), "pocket until $2,000, pause": dict(b, **pz),
+          "pocket until the first payout": dict(b, latch=0.0, gap=False),
+          "pocket until the first payout, pause": dict(b, latch=0.0, gap=False, **pz)}
+    FL8.SCEN.clear()
+    FL8.SCEN.update(SC)
+    ks = PS.starts(S, PS.FUT_FIRST, "2023-11", every=5)
+    with get_context("fork").Pool(4) as p:
+        rows = p.map(run_job, [(n, k) for n in SC for k in ks], chunksize=4)
+    VF.FLW(os.path.join(out, "pocket_runs.csv"), rows)
+    summ = []
+    for n in SC:
+        for part, sel in (("all starts", lambda r: True), ("2023 starts", lambda r: r["start"] >= "2022-12-01")):
+            R = [r for r in rows if r["scenario"] == n and sel(r)]
+            g = lambda c: np.array([float(r[c]) for r in R])  # noqa: E731
+            row = dict(scenario=n, starts=part, n=len(R),
+                       broke_pct=round(100.0 * float(np.mean([r["broke_restarts"] > 0 for r in R])), 1),
+                       restarted_pct=round(100.0 * float(np.mean([r["restarts"] > 0 for r in R])), 1),
+                       pocket_median=round(float(np.median(g("own_money")))),
+                       pocket_p90=round(float(np.percentile(g("own_money"), 90))), pocket_max=round(float(g("own_money").max())),
+                       first_payout_month_median=round(float(np.median(g("first_payout_month"))), 1),
+                       total36_median=round(float(np.median(g("made_36")))),
+                       total36_p10=round(float(np.percentile(g("made_36"), 10))))
+            summ.append(row)
+            print(row, flush=True)
+    VF.FLW(os.path.join(out, "pocket_summary.csv"), summ)
+
+
 if __name__ == "__main__":
     if MODE == "book":
         book(sys.argv[2], sys.argv[3])
+    elif MODE == "pocket":
+        pocket(sys.argv[2], sys.argv[3])
     elif MODE == "payouts":
         payouts(sys.argv[2], sys.argv[3])
     elif MODE == "ladder":
