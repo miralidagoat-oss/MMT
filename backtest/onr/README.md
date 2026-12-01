@@ -352,6 +352,60 @@ cannot buy anything until it has $3,000, so you keep paying in. The pause does n
 month) cuts the fall-backs to 10.7% from 19.0%, but the weaker quarter of starts makes less over 3 years ($106,671
 against $136,279); the other rules cost more for less.
 
+## His income without his restarts (Dec 1 2026; `ladder_search.py` → `results_ladder_search/`)
+
+**The question.** Can a ladder match your friend's income (above, 1 eval a month: typical year 1 / 2 / 3 $3,688 /
+$63,437 / $128,834, 3-year total $205,245, restarted from your pocket in 73% of starts) without ever needing more of
+your money, using up to three firms (Lucid, Topstep, Tradeify)? Each plan starts with one amount, put in once; "out of
+money" is nothing open anywhere and the cash below every 25K price (his restart). 250 plans in three rounds on his 205
+starts (36 months each). The plans are compared on the 153 starts of Dec 2019 - Nov 2022 only, then checked on the 52
+starts of Dec 2022 - Nov 2023 (`heldout.csv`), which were not used to choose them.
+
+**Tradeify Select** (help.tradeify.co, "Select Evaluation Accounts", read Nov 30 2026; the payout page would not open
+from the container, so the Flex payout details are from five rule summaries that agree; see the docstring): one-off
+evaluation $109 / $165 / $369 at 25K / 50K / 150K (list prices), target $1,500 at 25K, $1,000 maximum loss on the
+end-of-day balance, 40% best-day rule, a payout every 5 winning days, at most $1,250 at 25K, 90% to you. On one account
+it is about Lucid's (passes 32% of starts against 36%, typical funded payout $1,084 against $1,238) at twice the price.
+Not modelled: its discretionary move to a live account.
+
+**What decides it.**
+- Run-outs come from buying too much before the business has a cushion: almost all in months 4-7, when several
+  evaluations fail together. Every account trades the same signals, so a bad day hits all of them at once.
+- His ladder on a fixed $1,000 ran out in 29 of 205 starts. Floors of $250 / $500 (cash kept back after each purchase)
+  cut that to 24 / 22. Adding Tradeify early made it far worse (116-181 out): more accounts that fail together, and
+  each firm's "keep one trading" drains the cash.
+- The fix is a careful start: one Lucid 25K evaluation open at a time until the first payout lifts the cash to a set
+  amount. With 2 or 3 open at once, 32 or more ran out. A $500 start ran out 40 times in every variant: $1,000 is the
+  smallest that works.
+
+**The plan chosen on the tuning starts** ("$1000, careful to $2,000, floor $500, Topstep at $3,000"):
+1. Put in $1,000 once.
+2. One Lucid 25K evaluation at a time until the cash reaches $2,000 after the first payout.
+3. Then buy only while $500 stays spare after the price; if every Lucid account has ended, one may still be bought.
+4. Topstep 25K joins once the cash reaches $3,000; 50K evaluations from $3,000 (keep $3,000), 150K from $5,400.
+
+| 205 starts, 36 months | Out of money | Year 1 | Year 2 | Year 3 | 3-year total: median, p25, p10 |
+|---|---|---|---|---|---|
+| His ladder (restarts from your pocket) | restarted 73% | $3,688 | $63,437 | $128,834 | $205,245, $136,279, $90,080 |
+| His ladder on $1,000 once | 29 | $4,491 | $73,696 | $117,589 | $231,943, $158,770, -$973 |
+| Chosen plan | 0 | $2,997 | $63,587 | $126,156 | $194,175, $131,883, $5,874 |
+| Three firms: careful to $3,000, Tradeify at $15,000 | 0 | $2,763 | $44,452 | $143,798 | $255,749, $121,641, $35,130 |
+
+Middle half, chosen plan: $691-4,559 / $4,147-94,426 / $70,067-181,465 (his $835-9,507 / $20,709-100,847 /
+$71,249-217,494). The chosen plan's floor does not matter ($250, $500 and $750 all 0 out); "careful to $1,500" with a
+$750 floor also had 0 out, but with a $250 floor it ran out 11 times, so it sits on an edge. Tradeify joining at
+$6,000 cash made less ($115-149k); Topstep at $4,000 made less than at $3,000.
+
+**Held out** (52 starts, Dec 2022 - Nov 2023): the chosen plan ran out 0 times (his ladder on $1,000 once: 5) and made
+a typical $287,543 in 3 years against his ladder's $391,938 on $1,000 once; the three-firm plan 0 out, $446,232. These
+starts ran through the strong 2024-2025 market, so every plan made more than on the tuning starts; being careful costs
+the most there.
+
+**Caveats.** His restarts are cheap (typically $252 of your money in all), so his ladder's weak starts recover on
+fresh money; the chosen plan's weakest tenth made under $6,000 in 3 years. The starts overlap, so the 205 are far
+fewer independent tests; the run-outs all came in a few dry spells. Tradeify at list prices; Lucid and Topstep as in
+`friend_ladder.py`.
+
 ## Real S&P 500 futures: the research rechecked (Nov 28 2026)
 
 Every pool, plan and decision of rounds 7 to 9 was rerun on the S&P 500 futures input (`prep_es.py`, see *Your MNQ file and real S&P 500 futures* above), with nothing else changed: the same scripts, settings, start dates, noise bands (rebuilt on the new input) and pre-registered rules. The sections after this one give each round as it was first published, on the S&P 500 CFD input; their result folders now hold the futures reruns, and the CFD figures are in git history (commit `3297aba`). Every decision below is the same rule applied to both inputs.
