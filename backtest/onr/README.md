@@ -599,7 +599,7 @@ only while Lucid is still at 25K. Worst drop = the business cash's largest fall 
 - Half size instead of a stop, losing-day streaks, and pausing only before the 50K step don't help: the 50K-only pause
   saves broke starts but leaves the later drops as they are; streaks cut the 2023 drops but cost income on 2019-2022.
 - Costs: the 2019-2022 starts make about 8% less and their weakest tenth about $37,000 less; the funded accounts sit
-  out about one session in six.
+  out about one session in seven.
 
 ## Volatility filters, a drawdown pause and a cash buffer (Dec 1 2026, night; `vol_filters.py` → `results_vol_filters_k05/`)
 
