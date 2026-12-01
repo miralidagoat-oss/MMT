@@ -313,6 +313,9 @@ ONR_OD_K=0.05 python3 -I friend_ladder7.py $FD results_friend_ladder7_k05_biztar
 ONR_OD_K=0.05 python3 -I friend_ladder8.py $FD results_friend_ladder8_k05   # your plan: his order, tax, withdrawals, Tradeify
 ONR_OD_K=0.05 python3 -I vol_filters.py book $FD results_vol_filters_k05     # volatility filters and the pause, one account
 ONR_OD_K=0.05 python3 -I vol_filters.py ladder $FD results_vol_filters_k05   # the same on your ladder, buying pause, cash buffer
+ONR_OD_K=0.05 python3 -I pauses.py book $FD results_pauses_k05              # pause triggers on the one-account paper results
+ONR_OD_K=0.05 python3 -I pauses.py ladder $FD results_pauses_k05            # 80 pause rules on your ladder
+ONR_OD_K=0.05 python3 -I pauses.py ladder $FD results_pauses_k05 '^funded stop \| roll (40|60|80) '   # the pick's neighbours
 # indicator v2.7.4's figures and alarm bands at 0.05 (-O: these scripts assert the 0.10 figures)
 export ONR_OD_K=0.05
 ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -O report50k.py $FD results_v23_nqfut_5y_addon_k05 2021-11-15
@@ -566,6 +569,37 @@ during the 150K build-up (month 14-16) costs more than one after it.
 - So: one copier per firm, run on your own computer, every account trading the same direction. Sizes differ (25K,
   50K, 150K), so each account needs its own contract multiplier. Tradeify's same-bot-across-firms line is the one
   that clashes with running his order on three firms.
+
+## Pauses, looked at more closely (Dec 1 2026, night; `pauses.py` → `results_pauses_k05/`)
+
+Signal: the one-account book (the indicator's own trades) is tracked on paper every session. 80 rules on your ladder
+("his order", 205 starts): triggers on the last 10/20/60 sessions' paper P&L (with a normal or a fast restart on the
+first paper winning day), 3/4/5 losing days in a row, or a fall from the paper peak; and what a pause does: every
+account stops, only the funded accounts stop (evaluations keep going), funded accounts trade half size, or either stop
+only while Lucid is still at 25K. Worst drop = the business cash's largest fall from its high (after tax and eval costs).
+
+**Pick: funded accounts sit out while the last 60 sessions are below $0 on paper; evaluations keep going.**
+
+| | none | funded accounts pause (60 sessions, $0) |
+|---|---|---|
+| 3 years, typical, 2019-2022 starts / 2023 starts | $356,932 / $231,142 | $326,523 / $266,232 |
+| 3 years, weakest tenth | $225,917 / $116,557 | $189,257 / $219,522 |
+| broke, 2023 starts (the 3 named starts) | 5.8% (all 3) | 0% (none) |
+| worst drop of the business cash, typical | $25,803 / $23,894 | $19,569 / $13,870 |
+| worst month, typical | -$8,192 / -$8,653 | -$7,734 / -$7,505 |
+
+- How it was chosen: the 60-session rule was picked on the 2019-2022 sessions of the one-account test above, before
+  any ladder run. The pick rule fixed for this pass (the smallest worst drop on the 2019-2022 starts within 10% of
+  their income) chose a 20-session, -$2,000 funded pause instead, and that one failed on the 2023 starts (33% broke,
+  $144,538 typical). Faster triggers move the ladder onto a different path every time, so their 2023 results swing
+  from far better to far worse; they can't be trusted.
+- Its neighbours hold up: funded pauses on 40, 60 or 80 sessions at $0, -$1,000 or -$2,000 left 0% of the 2023 starts
+  broke in 7 of 9 versions (`ladder_summary_neighbours.csv`), at 0-8% less on the 2019-2022 starts. Only the $0
+  versions also cut the worst drop.
+- Half size instead of a stop, losing-day streaks, and pausing only before the 50K step don't help: the 50K-only pause
+  saves broke starts but leaves the later drops as they are; streaks cut the 2023 drops but cost income on 2019-2022.
+- Costs: the 2019-2022 starts make about 8% less and their weakest tenth about $37,000 less; the funded accounts sit
+  out about one session in six.
 
 ## Volatility filters, a drawdown pause and a cash buffer (Dec 1 2026, night; `vol_filters.py` → `results_vol_filters_k05/`)
 

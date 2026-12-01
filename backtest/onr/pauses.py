@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Pauses, looked at more closely (asked Dec 1 2026, night), at the opening drive 0.05.
+
+usage: ONR_OD_K=0.05 python3 -I pauses.py book   FUT_DATA_DIR OUT_DIR
+       ONR_OD_K=0.05 python3 -I pauses.py ladder FUT_DATA_DIR OUT_DIR [REGEX]   (after book: reads OUT_DIR/pauses.json;
+       REGEX runs only the matching rules and writes *_neighbours.csv)
+
+The signal. vol_filters.py's one-account book (one Lucid 50K funded account, the indicator's own trades) keeps being
+tracked on paper every session; a trigger reads only paper results before the session:
+  roll N T          paused while the paper P&L of the last N sessions is below T
+  roll N T fast     paused from the day the last N sessions fall below T until the first paper winning day
+  streak K          after K paper losing days in a row, paused until the first paper winning day
+  peak X            paused from X below the paper peak until back within X / 2
+What a pause does (ladder: friend_ladder8.py "his order", 30% tax, 205 starts):
+  all stop          no account trades (evaluations and funded)
+  funded stop       funded accounts don't trade; evaluations keep going
+  funded half       funded accounts trade half size (round(350 / ADR) MNQ in place of 700, at least 1); evaluations
+                    keep going
+  before 50K        the same, only while Lucid is still at the 25K stage (where the 3 broke starts ran out)
+Pick: among rules that keep the 2019-2022 starts' 3-year median within 10% of no pause, the one with the smallest
+typical worst drop of the business's cash on those starts; the 2023 starts (held out) are reported as they come.
+Worst drop = the largest fall of the business's spare cash (after tax, after eval costs) from its high; worst month =
+the largest one-month fall. Writes book_pauses.csv, pauses.json, ladder_runs.csv, ladder_summary.csv.
+"""
+import inspect
+import json
+import os
+import sys
+from multiprocessing import get_context
+
+import numpy as np
+
+MODE = sys.argv[1] if len(sys.argv) > 1 else ""
+if MODE == "book":
+    os.environ.setdefault("ONR_NQ_FILE", "NQFUT.npz")
+    os.environ.setdefault("ONR_NQ_TF", "5")
+    os.environ.setdefault("ONR_EVAL_FEE_50K", "88.20")
+    os.environ.setdefault("ONR_EVAL_CONS", "0.5")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vol_filters as VF  # noqa: E402
+
+SPLIT = VF.SPLIT
+
+
+def triggers():
+    t = {"roll 60 0": ("roll", 60, 0.0, False)}
+    for n in (40, 60, 80):   # the neighbours of the 60-session rule (asked after the first ladder pass)
+        for th in (0.0, -1000.0, -2000.0):
+            if (n, th) != (60, 0.0):
+                t[f"roll {n} {th:.0f}"] = ("roll", n, th, False)
+    for n in (10, 20):
+        for th in (-1000.0, -2000.0, -3000.0):
+            t[f"roll {n} {th:.0f}"] = ("roll", n, th, False)
+        for th in (-1000.0, -2000.0):
+            t[f"roll {n} {th:.0f} fast"] = ("roll", n, th, True)
+    for k in (3, 4, 5):
+        t[f"streak {k}"] = ("streak", k)
+    for x in (4000.0, 6000.0):
+        t[f"peak {x:.0f}"] = ("peak", x)
+    return t
+
+
+def mask(paper, has, rule):
+    n = len(paper)
+    m = np.zeros(n, bool)
+    if rule[0] == "peak":
+        return VF.pause_mask(paper, "peak", rule[1])
+    if rule[0] == "roll":
+        _, nn, th, fast = rule
+        cs = np.concatenate([[0.0], np.cumsum(paper)])
+        on = False
+        for i in range(n):
+            low = i >= nn and cs[i] - cs[i - nn] < th
+            if not fast:
+                m[i] = low
+                continue
+            if not on and low:
+                on = True
+            m[i] = on
+            if on and has[i] and paper[i] > 0:   # the first paper winning day ends it (from the next session)
+                on = False
+        return m
+    k = rule[1]
+    run, on = 0, False
+    for i in range(n):
+        m[i] = on
+        if has[i] and paper[i] != 0:
+            if paper[i] < 0:
+                run += 1
+                if run >= k:
+                    on = True
+            else:
+                run = 0
+                on = False
+    return m
+
+
+def book(fd, out):
+    import report50k as R
+    S = R.build(fd)
+    days = S.days[int(np.searchsorted(S.days, np.datetime64("2019-12-20").astype(int))):]
+    by = {}
+    for d, _, _, v in R.book(days):
+        by[d] = by.get(d, 0.0) + v
+    paper = np.array([by.get(int(d), 0.0) for d in days])
+    has = np.array([int(d) in by for d in days])
+    tune = days < SPLIT
+    rows, dump = [], {}
+    for name, rule in [("none", None)] + list(triggers().items()):
+        m = np.zeros(len(days), bool) if rule is None else mask(paper, has, rule)
+        dump[name] = [int(d) for d, x in zip(days, m) if x]
+        for how, live in (("stop", np.where(m, 0.0, paper)), ("half", np.where(m, 0.5 * paper, paper))):
+            if rule is None and how == "half":
+                continue
+            row = dict(trigger=name, pause=how)
+            for part, sel in (("tuning", tune), ("held out", ~tune)):
+                for k, x in VF.metrics(live[sel], days[sel], (has & ~m)[sel] if how == "stop" else has[sel]).items():
+                    row[f"{part}: {k}"] = x
+            rows.append(row)
+    os.makedirs(out, exist_ok=True)
+    VF.FLW(os.path.join(out, "book_pauses.csv"), rows)
+    with open(os.path.join(out, "pauses.json"), "w") as f:
+        json.dump(dump, f)
+    for r in rows:
+        print(r["trigger"], r["pause"], [r[k] for k in ("tuning: net", "tuning: max_dd", "held out: net", "held out: max_dd",
+                                                        "held out: worst_month", "held out: kept_pct")])
+
+
+# ---------------------------------------------------------------------------------------------------------- ladder
+CTX = dict(days=frozenset(), who="all", how="stop", on=True)
+
+
+def _wrap(cls, kind):
+    step = cls.step
+
+    def wrapped(self, d):
+        if not CTX["on"] or int(d) not in CTX["days"] or (kind == "eval" and CTX["who"] == "funded"):
+            return step(self, d)
+        if CTX["how"] == "half":   # funded only (evaluations keep their own sizing)
+            ref = self.adr_ref
+            self.adr_ref = None if ref is None else ref / 2.0
+            try:
+                return step(self, d)
+            finally:
+                self.adr_ref = ref
+        r = self.S.S[d]
+        a = r["adr"]
+        r["adr"] = np.nan
+        try:
+            return step(self, d)
+        finally:
+            r["adr"] = a
+    cls.step = wrapped
+
+
+def ladder_setup():
+    import friend_ladder8 as FL8
+    from account import EvalAccount, FundedAccount
+    _wrap(FundedAccount, "funded")
+    _wrap(EvalAccount, "eval")
+    FL8.CTX = CTX
+    src = inspect.getsource(FL8.run).replace("def run(args):", "def run_pz(args):")
+    for old, new in (
+            ("    P = SCEN[name]\n", "    P = SCEN[name]\n    sp, sm = [], []\n"),
+            ("        d, m = S.days[k], FL.month(S, k)\n",
+             "        d, m = S.days[k], FL.month(S, k)\n        CTX['on'] = (not P.get('pre50')) or size['lu'] == 25\n"),
+            ("        if st[\"own\"]:\n            continue\n",
+             "        sp.append(spare)\n        sm.append(m)\n        if st[\"own\"]:\n            continue\n"),
+            ("    row = dict(scenario=name,",
+             "    a = np.array(sp)\n    mo_end = {}\n    for x, mm in zip(a, sm):\n        mo_end[mm] = x\n"
+             "    me = np.array(list(mo_end.values()))\n"
+             "    row = dict(worst_drop=round(float(np.max(np.maximum.accumulate(a) - a))),"
+             " worst_month=round(float(np.min(np.diff(np.concatenate([[0.0], me]))))), scenario=name,")):
+        assert src.count(old) == 1, old
+        src = src.replace(old, new)
+    exec(src, FL8.__dict__)
+    return FL8
+
+
+def run_job(args):
+    name, k0 = args
+    FL8 = sys.modules["friend_ladder8"]
+    P = FL8.SCEN[name]
+    CTX.update(days=P.get("days", frozenset()), who=P.get("who", "all"), how=P.get("how", "stop"), on=True)
+    return FL8.run_pz(args)
+
+
+FAMILIES = (("all stop", dict(who="all", how="stop")), ("funded stop", dict(who="funded", how="stop")),
+            ("funded half", dict(who="funded", how="half")), ("all stop, before 50K", dict(who="all", how="stop", pre50=True)),
+            ("funded stop, before 50K", dict(who="funded", how="stop", pre50=True)))
+
+
+def ladder(fd, out, only=None):
+    FL8 = ladder_setup()
+    PS = FL8.PS
+    PS._init("fut", fd)
+    S = PS._S["S"]
+    P = json.load(open(os.path.join(out, "pauses.json")))
+    base = dict(tf=None, tax=0.30, wd=None)
+    SC = {"none": dict(base)}
+    for fam, kw in FAMILIES:
+        for t in triggers():
+            SC[f"{fam} | {t}"] = dict(base, days=frozenset(P[t]), **kw)
+    if only:   # a regular expression on the scenario names (results go to *_<tag>.csv)
+        import re
+        SC = {n: v for n, v in SC.items() if n == "none" or re.search(only, n)}
+    FL8.SCEN.clear()
+    FL8.SCEN.update(SC)
+    ks = PS.starts(S, PS.FUT_FIRST, "2023-11", every=5)
+    jobs = [(n, k) for n in SC for k in ks]
+    with get_context("fork").Pool(4) as p:
+        rows = p.map(run_job, jobs, chunksize=4)
+    tag = "_neighbours" if only else ""
+    VF.FLW(os.path.join(out, f"ladder_runs{tag}.csv"), rows)
+    named = ("2022-12-13", "2023-04-13", "2023-05-11")
+    summ = []
+    for n in SC:
+        R = [r for r in rows if r["scenario"] == n]
+        row = dict(scenario=n)
+        for part, sel in (("tuning", lambda r: r["start"] < "2022-12-01"), ("held out", lambda r: r["start"] >= "2022-12-01")):
+            Rp = [r for r in R if sel(r)]
+            g = lambda c: np.array([float(r[c]) for r in Rp])  # noqa: E731
+            row.update({f"{part}: total36_median": round(float(np.median(g("made_36")))),
+                        f"{part}: total36_p10": round(float(np.percentile(g("made_36"), 10))),
+                        f"{part}: y1_median": round(float(np.median(g("made_12")))),
+                        f"{part}: broke_pct": round(100.0 * float(np.mean([r["broke_restarts"] > 0 for r in Rp])), 1),
+                        f"{part}: worst_drop_median": round(float(np.median(g("worst_drop")))),
+                        f"{part}: worst_drop_p90": round(float(np.percentile(g("worst_drop"), 90))),
+                        f"{part}: worst_month_median": round(float(np.median(g("worst_month")))),
+                        f"{part}: worst_month_p10": round(float(np.percentile(g("worst_month"), 10))),
+                        f"{part}: pocket_median": round(float(np.median(g("own_money"))))})
+        row["named 3 starts (broke restarts)"] = " ".join(f"{r['start']}:{r['broke_restarts']}" for r in R if r["start"] in named)
+        summ.append(row)
+    b = summ[0]
+    ok = [r for r in summ if r["tuning: total36_median"] >= 0.9 * b["tuning: total36_median"]]
+    pick = min(ok, key=lambda r: (r["tuning: worst_drop_median"], -r["tuning: total36_median"]))
+    for r in summ:
+        r["pick"] = "pick" if r is pick else ""
+    VF.FLW(os.path.join(out, f"ladder_summary{tag}.csv"), summ)
+    for r in summ:
+        print(r, flush=True)
+
+
+if __name__ == "__main__":
+    if MODE == "book":
+        book(sys.argv[2], sys.argv[3])
+    elif MODE == "ladder":
+        ladder(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
+    else:
+        sys.exit(__doc__)
