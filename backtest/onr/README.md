@@ -358,6 +358,30 @@ cannot buy anything until it has $3,000, so you keep paying in. The pause does n
 month) cuts the fall-backs to 10.7% from 19.0%, but the weaker quarter of starts makes less over 3 years ($106,671
 against $136,279); the other rules cost more for less.
 
+## His ladder at his pace (Dec 1 2026; `friend_ladder7.py` → `results_friend_ladder7_*`)
+
+**His numbers, as you passed them on:** since switching the drive to 0.05 ADR, about 1% of starts restart; he buys one
+eval every 7 trading days, for the plan's first 9 months; his cost to the first payout averages about $500; the
+business never goes below $0 after it. Reading used: one Lucid 25K every 7 trading days for the first 9 months (paid
+from your pocket before the first payout, by the business after it), then `friend_ladder.py`'s thin ladder as before.
+A restart is as in `friend_ladder.py`: nothing trading and nothing the rules can buy. 205 starts, 36 months, drive at
+0.05 unless noted:
+
+| | Cost to first payout: mean, median (middle half) | Below $0 after getting back to $0 | Restarted (from month 9 on) | Typical year 1 / 2 / 3, 3-year total |
+|---|---|---|---|---|
+| His pace | $413, $352 ($201-553; 90% under $754) | 28% | 72% (38%) | $6,978 / $110,146 / $153,404, $330,558 |
+| His pace, funded accounts skip the overnight trade | $409, $352 | 35% | 74% (43%) | $3,117 / $80,687 / $129,091, $218,468 |
+| His pace, drive at 0.10 | $481, $402 | 30% | 70% (33%) | $8,832 / $96,689 / $123,137, $220,586 |
+| One eval a month (as before) | $233, $201 | 50% | 80% (54%) | $5,127 / $98,472 / $146,888, $268,402 |
+
+His ~$500 holds (a mean of $413 here). His ~1% does not: 72% of starts restart, most about a month after the first
+payout (median 4.1 months in), when the ladder has spent its first payout on evaluations that then fail together. A
+restart is cheap (all the pocket money over 3 years: typically $1,006). Neither skipping the overnight trade (worse)
+nor the 0.10 → 0.05 switch (70% → 72%) brings it near 1%, and the step-up triggers come after most restarts. Not
+tested: his third firm (unknown rules; adding a firm early made run-outs more common in `ladder_search.py`), and how
+his 1% was measured. A result that treats each account as an independent coin flip would understate restarts badly
+here, since every account trades the same signals.
+
 ## The opening drive at 0.05 ADR (Dec 1 2026; `ONR_OD_K=0.05`, results in the `_k05` folders)
 
 **The change.** You asked to replace the opening drive's 0.10 ADR threshold (the 09:30-09:35 move the pyramid needs,
