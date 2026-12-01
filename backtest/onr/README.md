@@ -311,6 +311,8 @@ python3 -I check_actual_loss.py $FD $CFD results_r7
 python3 -I ind_k05.py $FD results_ind_k05   # indicator v2.7.4: drive 0.05 vs 0.10
 ONR_OD_K=0.05 python3 -I friend_ladder7.py $FD results_friend_ladder7_k05_biztarget --fix25 --biz-target   # pocket until $2k / $3k
 ONR_OD_K=0.05 python3 -I friend_ladder8.py $FD results_friend_ladder8_k05   # your plan: his order, tax, withdrawals, Tradeify
+ONR_OD_K=0.05 python3 -I vol_filters.py book $FD results_vol_filters_k05     # volatility filters and the pause, one account
+ONR_OD_K=0.05 python3 -I vol_filters.py ladder $FD results_vol_filters_k05   # the same on your ladder, buying pause, cash buffer
 # indicator v2.7.4's figures and alarm bands at 0.05 (-O: these scripts assert the 0.10 figures)
 export ONR_OD_K=0.05
 ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -O report50k.py $FD results_v23_nqfut_5y_addon_k05 2021-11-15
@@ -564,6 +566,51 @@ during the 150K build-up (month 14-16) costs more than one after it.
 - So: one copier per firm, run on your own computer, every account trading the same direction. Sizes differ (25K,
   50K, 150K), so each account needs its own contract multiplier. Tradeify's same-bot-across-firms line is the one
   that clashes with running his order on three firms.
+
+## Volatility filters, a drawdown pause and a cash buffer (Dec 1 2026, night; `vol_filters.py` → `results_vol_filters_k05/`)
+
+Asked: can a bad stretch be seen coming and sat out? Every threshold below was picked on the sessions before Dec 2022
+only; the Dec 2022 - Nov 2026 sessions (and the 52 ladder starts after Dec 2022, which hold all 3 broke starts) were
+looked at once, afterwards. No VIX or VXN file is in the data, so volatility is measured from the NQ futures bars
+(ADR against its year median, 10-session realized volatility against its median, last 5 sessions' range against the
+last 60, yesterday's range against ADR), each from sessions before the day only.
+
+**Pick: no volatility filter. The one thing that works out of sample is a pause on the strategy's own paper results,
+and it is worth it on one account but not across the ladder.**
+
+One 50K funded account (the indicator's book, 0.05), held-out sessions:
+
+| rule (picked on 2019-2022) | net | worst drop | worst month | worst 20 sessions | longest losing days | sessions traded |
+|---|---|---|---|---|---|---|
+| none | $91,590 | $19,311 | -$5,800 | -$5,926 | 9 | 96% |
+| skip when yesterday's range < 0.6 or > 1.75 ADR | $79,982 | $17,124 | -$4,495 | -$5,891 | 8 | 79% |
+| half size on the same days | $72,183 | $15,801 | -$4,531 | -$4,966 | 9 | 96% |
+| pause: no live trade while the last 60 sessions are down on paper | $80,567 | $9,305 | -$4,406 | -$4,707 | 9 | 83% |
+
+- Volatility does not sort the days: the calmest and the wildest fifth of days were the best in 2019-2022, while in
+  2023-2026 the wildest fifth by ADR was one of the worst (`book_quintiles.csv`). A filter fitted to one stretch
+  misreads the next.
+- The pause holds up: every 40- and 60-session version of it cut the held-out worst drop by 43-69% at about the same
+  net (`book_grid.csv`), so it is not one lucky setting. Paper results keep being tracked while paused (the indicator's
+  marks still print), and live trading resumes when the last 60 sessions are back above $0.
+
+Your ladder (`friend_ladder8.py` "his order", 30% tax, 205 starts):
+
+| rule | broke, held-out starts | the 3 broke starts | 3-year median, tuning / held-out starts |
+|---|---|---|---|
+| none | 5.8% | all 3 broke | $356,932 / $231,142 |
+| volatility skip (above), no account trades | 17.3% | 1 broke | $207,538 / $162,456 |
+| the 60-session pause, no account trades | 1.9% | none | $309,165 / $113,302 |
+| no buying while the cash fell over 60 sessions | 0% | none | $260,484 / $62,034 |
+| no buying while it fell more than $500 over 60 sessions | 1.9% | 1 broke | $262,730 / $84,818 |
+| cash buffer $5k / $8k before the 50K / 150K steps | 5.8% | all 3 broke | $351,306 / $232,000 |
+| cash buffer $8k / $12k | 5.8% | all 3 broke | $346,662 / $221,042 |
+
+- The buffer changes nothing for going broke: the 3 broke starts run out at the 25K stage, before any step-up.
+- Every rule that saves the 3 broke starts costs far more than they lose: a broke start costs your pocket a restart
+  (one Lucid 25K every 7 sessions, $1,408 typical for a held-out start), while the pause or the buying stop delays the
+  whole ladder's growth and cuts the held-out 3-year median by $120,000 or more.
+- Full grid of buying pauses (W 10/20/40/60 sessions, T $0/-$500/-$1,500) in `ladder_summary.csv`.
 
 ## Your start plan (Dec 1 2026; replaced the same evening by the plan above; `ladder_search.py`, `start_money.py`)
 
