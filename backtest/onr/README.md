@@ -319,6 +319,7 @@ ONR_OD_K=0.05 python3 -I pauses.py ladder $FD results_pauses_k05 '^funded stop \
 ONR_OD_K=0.05 python3 -I pauses.py payouts $FD results_pauses_k05           # the pick: payout rate, broke, each year
 ONR_OD_K=0.05 python3 -I pauses.py pocket $FD results_pauses_k05            # pocket until the first payout vs until $2,000
 ONR_OD_K=0.05 python3 -I pauses.py recent $FD results_pauses_k05            # starts from Jan 2023 on, before tax
+ONR_OD_K=0.05 python3 -I pauses.py robust $FD results_pauses_k05            # sturdier versions of the pause
 # indicator v2.7.4's figures and alarm bands at 0.05 (-O: these scripts assert the 0.10 figures)
 export ONR_OD_K=0.05
 ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -O report50k.py $FD results_v23_nqfut_5y_addon_k05 2021-11-15
@@ -655,6 +656,26 @@ the 90% share minus every eval and fee):
 These years are not cleanly out of sample: 0.10 was set with them in view (0.05 was a blind choice), and pausing only
 the funded accounts was chosen after the 2023 starts' results were seen (the 60-session threshold itself was picked on
 2019-2022).
+
+**Sturdier versions of the 60-session pause** (`pauses.py robust` → `robust_summary.csv`; funded accounts only, before
+tax; every start Dec 2019 - Nov 2026; 2019-2022 = 153 starts with 3 years, 2023-2026 = 152 with year 1, 48 with 3 years):
+
+| rule | 3 years, 2019-2022: typical / weak tenth | 3 years, 2023-2026 | broke 2023-2026 | worst drop, typical 2019-22 / 2023-26 |
+|---|---|---|---|---|
+| no pause | $551,441 / $370,853 | $365,713 / $200,025 | 1.3% | $25,803 / $23,894 |
+| 60 sessions below $0 | $506,087 / $309,891 | $422,480 / $345,484 | 1.3% | $19,569 / $13,870 |
+| 2 of 40/60/80 below $0 | $539,160 / $343,767 | $390,790 / $317,373 | 0.7% | $17,514 / $23,894 |
+| average of 40/60/80 below $0 | $543,035 / $351,404 | $399,258 / $314,145 | 0.7% | $14,468 / $23,894 |
+| any of 40/60/80 below $0 | $500,113 / $330,727 | $348,376 / $259,199 | 0% | $19,729 / $13,189 |
+| all of 40/60/80 below $0 | $554,378 / $367,828 | $377,217 / $273,855 | 0.7% | $14,636 / $23,894 |
+| 60, restart above $1,000 | $502,008 / $305,275 | $383,238 / $315,729 | 0.7% | $22,215 / $24,447 |
+| 60, restart above $2,000 | $524,342 / $338,162 | $312,808 / $227,945 | 0% | $21,845 / $19,364 |
+| 60, restart after 5 sessions above $0 | $490,611 / $125,652 | $202,270 / $145,773 | 2.6% | $22,309 / $24,447 |
+
+No version beats the plain rule on every measure. The vote and the average give up less in 2019-2022 and keep most of
+the 2023-2026 gain, and each saves one of the two 2025 broke starts, but they don't cut the 2023-2026 worst drop the
+way the plain rule did. Slower restarts are worse. Every row here was tried on the same seven years, so picking the
+best-looking one is itself fitting to them.
 
 ## Volatility filters, a drawdown pause and a cash buffer (Dec 1 2026, night; `vol_filters.py` → `results_vol_filters_k05/`)
 

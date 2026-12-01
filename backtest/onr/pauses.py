@@ -10,6 +10,8 @@ usage: ONR_OD_K=0.05 python3 -I pauses.py book   FUT_DATA_DIR OUT_DIR
        until the business has $2,000, with and without the pick; writes pocket_runs.csv and pocket_summary.csv)
        ONR_OD_K=0.05 python3 -I pauses.py recent FUT_DATA_DIR OUT_DIR    (starts from Jan 2023 on only, before tax;
        writes recent_runs.csv and recent_summary.csv)
+       ONR_OD_K=0.05 python3 -I pauses.py robust FUT_DATA_DIR OUT_DIR    (the 60-session pause against versions that
+       lean less on one number, every start Dec 2019 - Nov 2026; writes robust_runs.csv and robust_summary.csv)
 
 The signal. vol_filters.py's one-account book (one Lucid 50K funded account, the indicator's own trades) keeps being
 tracked on paper every session; a trigger reads only paper results before the session:
@@ -66,6 +68,46 @@ def triggers():
     return t
 
 
+ROBUST = {   # versions of the 60-session rule that lean less on one number (asked Dec 1 2026, night)
+    "vote 40/60/80": ("multi", "vote"), "any of 40/60/80": ("multi", "any"), "all of 40/60/80": ("multi", "all"),
+    "average of 40/60/80": ("multi", "avg"),
+    "60, restart above $1,000": ("hyst", 1000.0, 1), "60, restart above $2,000": ("hyst", 2000.0, 1),
+    "60, restart after 5 sessions above $0": ("hyst", 0.0, 5), "60, restart after 10 sessions above $0": ("hyst", 0.0, 10)}
+
+
+def robust_mask(paper, rule):
+    n = len(paper)
+    cs = np.concatenate([[0.0], np.cumsum(paper)])
+    r = {w: np.array([cs[i] - cs[i - w] if i >= w else np.nan for i in range(n)]) for w in (40, 60, 80)}
+    m = np.zeros(n, bool)
+    if rule[0] == "multi":
+        with np.errstate(invalid="ignore"):
+            below = np.array([r[w] < 0 for w in (40, 60, 80)])
+            if rule[1] == "vote":
+                m = below.sum(0) >= 2
+            elif rule[1] == "any":
+                m = below.any(0)
+            elif rule[1] == "all":
+                m = below.all(0)
+            else:
+                m = (r[40] / 40 + r[60] / 60 + r[80] / 80) / 3 < 0
+        return m & ~np.isnan(r[80])
+    _, up, wait = rule
+    on, ok = False, 0
+    for i in range(n):
+        x = r[60][i]
+        if np.isnan(x):
+            continue
+        if not on and x < 0:
+            on, ok = True, 0
+        elif on:
+            ok = ok + 1 if x >= up else 0
+            if ok >= wait:
+                on = False
+        m[i] = on
+    return m
+
+
 def mask(paper, has, rule):
     n = len(paper)
     m = np.zeros(n, bool)
@@ -112,8 +154,9 @@ def book(fd, out):
     has = np.array([int(d) in by for d in days])
     tune = days < SPLIT
     rows, dump = [], {}
-    for name, rule in [("none", None)] + list(triggers().items()):
-        m = np.zeros(len(days), bool) if rule is None else mask(paper, has, rule)
+    for name, rule in [("none", None)] + list(triggers().items()) + list(ROBUST.items()):
+        m = (np.zeros(len(days), bool) if rule is None else
+             robust_mask(paper, rule) if name in ROBUST else mask(paper, has, rule))
         dump[name] = [int(d) for d, x in zip(days, m) if x]
         for how, live in (("stop", np.where(m, 0.0, paper)), ("half", np.where(m, 0.5 * paper, paper))):
             if rule is None and how == "half":
@@ -389,9 +432,53 @@ def recent(fd, out):
     VF.FLW(os.path.join(out, "recent_summary.csv"), summ)
 
 
+def robust(fd, out):
+    """The plain 60-session funded pause against the ROBUST versions, before tax, on every start Dec 2019 - Nov 2026:
+    2019-2022 starts (before Dec 2022, full 3 years) and 2023-2026 starts (Jan 2023 on, a year counted only where the
+    data covers it), judged separately."""
+    FL8 = ladder_setup()
+    PS = FL8.PS
+    PS._init("fut", fd)
+    S = PS._S["S"]
+    P = json.load(open(os.path.join(out, "pauses.json")))
+    b = dict(tf=None, tax=0.30, wd=None)
+    pz = dict(who="funded", how="stop")
+    SC = {"no pause": dict(b), "60 sessions below $0 (the pick)": dict(b, days=frozenset(P["roll 60 0"]), **pz)}
+    for n in ROBUST:
+        SC[n] = dict(b, days=frozenset(P[n]), **pz)
+    FL8.SCEN.clear()
+    FL8.SCEN.update(SC)
+    ks = PS.starts(S, PS.FUT_FIRST, "2026-11", every=5)
+    with get_context("fork").Pool(4) as p:
+        rows = p.map(run_job, [(n, k) for n in SC for k in ks], chunksize=4)
+    VF.FLW(os.path.join(out, "robust_runs.csv"), rows)
+    summ = []
+    for n in SC:
+        row = dict(scenario=n, paused_pct=round(100.0 * len(SC[n].get("days", ())) / len(S.days), 1))
+        for part, sel in (("2019-2022", lambda r: r["start"] < "2022-12-01"), ("2023-2026", lambda r: r["start"] >= "2023-01-01")):
+            R = [r for r in rows if r["scenario"] == n and sel(r)]
+            R1 = [r for r in R if float(r["months_run"]) >= 11.5]
+            R3 = [r for r in R if float(r["months_run"]) >= 35.5]
+            y1 = np.array([float(r["pre_tax_12"]) for r in R1])
+            t3 = np.array([float(r["pre_tax_36"]) for r in R3])
+            row.update({f"{part}: starts with year 1 / 3 years": f"{len(R1)} / {len(R3)}",
+                        f"{part}: broke pct": round(100.0 * float(np.mean([r["broke_restarts"] > 0 for r in R1])), 1),
+                        f"{part}: year 1 median": round(float(np.median(y1))),
+                        f"{part}: year 1 weakest tenth": round(float(np.percentile(y1, 10))),
+                        f"{part}: 3 years median": round(float(np.median(t3))),
+                        f"{part}: 3 years weakest tenth": round(float(np.percentile(t3, 10))),
+                        f"{part}: worst drop median": round(float(np.median([float(r["worst_drop"]) for r in R3])))})
+        row["broke starts"] = " ".join(r["start"] for r in rows if r["scenario"] == n and r["broke_restarts"] > 0)
+        summ.append(row)
+        print(row, flush=True)
+    VF.FLW(os.path.join(out, "robust_summary.csv"), summ)
+
+
 if __name__ == "__main__":
     if MODE == "book":
         book(sys.argv[2], sys.argv[3])
+    elif MODE == "robust":
+        robust(sys.argv[2], sys.argv[3])
     elif MODE == "recent":
         recent(sys.argv[2], sys.argv[3])
     elif MODE == "pocket":
