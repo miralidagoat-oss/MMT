@@ -320,6 +320,7 @@ ONR_OD_K=0.05 python3 -I pauses.py payouts $FD results_pauses_k05           # th
 ONR_OD_K=0.05 python3 -I pauses.py pocket $FD results_pauses_k05            # pocket until the first payout vs until $2,000
 ONR_OD_K=0.05 python3 -I pauses.py recent $FD results_pauses_k05            # starts from Jan 2023 on, before tax
 ONR_OD_K=0.05 python3 -I pauses.py robust $FD results_pauses_k05            # sturdier versions of the pause
+ONR_OD_K=0.05 python3 -I forecast.py $FD $NQ1M results_forecast_k05           # the forecast ($NQ1M: the 1-minute NQ file, Nov 2022 - Nov 2026)
 # indicator v2.7.4's figures and alarm bands at 0.05 (-O: these scripts assert the 0.10 figures)
 export ONR_OD_K=0.05
 ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -O report50k.py $FD results_v23_nqfut_5y_addon_k05 2021-11-15
@@ -676,6 +677,34 @@ No version beats the plain rule on every measure. The vote and the average give 
 the 2023-2026 gain, and each saves one of the two 2025 broke starts, but they don't cut the 2023-2026 worst drop the
 way the plain rule did. Slower restarts are worse. Every row here was tried on the same seven years, so picking the
 best-looking one is itself fitting to them.
+
+**A forecast, not a stress test** (`forecast.py` → `results_forecast_k05/`; his order, the funded pause, pocket until
+$2,000, starts from Jan 2023, before tax). Each layer that separates live from the backtest is put in:
+
+- **Fills:** 1 tick against you on every market and stop fill, every account, on top of the $1.00 round turn.
+- **Late entries:** the 18:10 ET entry within 10 seconds, except on a random 1-25 signal nights a year (a new count
+  each calendar year), 1 or 5 minutes late at the real 1-minute MNQ price.
+- **Edge shrinking:** a charge on every contract entered of 0%, 30% or 50% (weights 0.2 / 0.5 / 0.3) of the 2023-2026
+  average result per contract after costs ($18.22 at 1 MNQ). 30% is the drop McLean and Pontiff (2016) found out of
+  sample, 50% the haircut Harvey and Liu (2015) suggest for a searched backtest. The paper results behind the pause
+  carry the same charge.
+- **Firm rules:** with weight 1/3, eval and monthly prices 25% higher and payout caps 25% lower.
+
+Twelve runs (3 x 2 settings, 2 draws of late nights each) are pooled by weight:
+
+| | most likely (median) | 80% range | mean |
+|---|---|---|---|
+| year 1 | $4,701 | $0 - $20,373 | $8,273 |
+| year 2 | $29,171 | $3,277 - $125,918 | $49,370 |
+| year 3 | $67,866 | $782 - $150,434 | $69,875 |
+| 3 years | $98,883 | $10,623 - $283,317 | $130,154 |
+
+8.7% of starts go broke at least once (1.3% in the backtest). The years' medians don't add up to the 3 years' median.
+One at a time from the middle setting (1 tick, 30% shrink, rules as now; 3 years median $147,432): the backtest is
+$422,480; the edge as backtested $257,260, shrinking by 50% $18,890; tighter rules $33,982; 2 ticks a fill $125,346;
+never late $141,156 and 25 nights a year 5 minutes late $144,207. The edge is what moves it most, then the firms'
+rules; late entries don't move it beyond the noise. The range is narrower than it should be: the 48 three-year starts
+overlap on the same four years, and the weights are judgment, not data.
 
 ## Volatility filters, a drawdown pause and a cash buffer (Dec 1 2026, night; `vol_filters.py` → `results_vol_filters_k05/`)
 
