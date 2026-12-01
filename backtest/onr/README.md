@@ -316,6 +316,7 @@ ONR_OD_K=0.05 python3 -I vol_filters.py ladder $FD results_vol_filters_k05   # t
 ONR_OD_K=0.05 python3 -I pauses.py book $FD results_pauses_k05              # pause triggers on the one-account paper results
 ONR_OD_K=0.05 python3 -I pauses.py ladder $FD results_pauses_k05            # 80 pause rules on your ladder
 ONR_OD_K=0.05 python3 -I pauses.py ladder $FD results_pauses_k05 '^funded stop \| roll (40|60|80) '   # the pick's neighbours
+ONR_OD_K=0.05 python3 -I pauses.py payouts $FD results_pauses_k05           # the pick: payout rate, broke, each year
 # indicator v2.7.4's figures and alarm bands at 0.05 (-O: these scripts assert the 0.10 figures)
 export ONR_OD_K=0.05
 ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -O report50k.py $FD results_v23_nqfut_5y_addon_k05 2021-11-15
@@ -600,6 +601,25 @@ only while Lucid is still at 25K. Worst drop = the business cash's largest fall 
   saves broke starts but leaves the later drops as they are; streaks cut the 2023 drops but cost income on 2019-2022.
 - Costs: the 2019-2022 starts make about 8% less and their weakest tenth about $37,000 less; the funded accounts sit
   out about one session in seven.
+
+Payouts, going broke and each year (`pauses.py payouts` → `payout_summary.csv`; all 205 starts / the 2023 starts;
+"before tax" = your 90% share; "after tax" = the business's cash after the set-aside and every eval cost; each year's
+median is on its own, so the three don't add up to the 3-year median):
+
+| | none, 30% | pause, 30% | none, 38% | pause, 38% |
+|---|---|---|---|---|
+| funded accounts that reach a payout | 59% / 53% | 67% / 66% | 59% / 53% | 67% / 66% |
+| payouts per funded account | 1.39 / 1.12 | 1.52 / 1.44 | 1.40 / 1.12 | 1.51 / 1.41 |
+| broke | 1.5% / 5.8% | 0% / 0% | 2.4% / 5.8% | 0% / 0% |
+| year 1, before / after tax | $16,646 / $8,642 | $17,041 / $9,839 | $16,933 / $6,596 | $18,104 / $8,047 |
+| year 2, before / after tax | $197,846 / $125,855 | $189,205 / $123,296 | $183,995 / $102,262 | $185,933 / $104,247 |
+| year 3, before / after tax | $250,117 / $159,921 | $233,283 / $146,929 | $246,106 / $135,603 | $232,341 / $123,982 |
+| 3 years, before / after tax | $520,991 / $334,856 | $486,455 / $314,428 | $504,156 / $271,561 | $481,262 / $265,576 |
+| 3 years after tax, weakest tenth | $194,330 | $198,802 | $148,100 | $158,203 |
+| 2023 starts: 3 years before / after tax | $371,930 / $231,142 | $417,856 / $266,232 | $362,452 / $190,586 | $387,168 / $210,364 |
+
+A funded account that trades pays out about once a month either way (1.0-1.1 a funded month); the median start
+collects about 7 payouts a month across its accounts.
 
 ## Volatility filters, a drawdown pause and a cash buffer (Dec 1 2026, night; `vol_filters.py` → `results_vol_filters_k05/`)
 

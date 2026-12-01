@@ -4,6 +4,8 @@
 usage: ONR_OD_K=0.05 python3 -I pauses.py book   FUT_DATA_DIR OUT_DIR
        ONR_OD_K=0.05 python3 -I pauses.py ladder FUT_DATA_DIR OUT_DIR [REGEX]   (after book: reads OUT_DIR/pauses.json;
        REGEX runs only the matching rules and writes *_neighbours.csv)
+       ONR_OD_K=0.05 python3 -I pauses.py payouts FUT_DATA_DIR OUT_DIR   (the pick vs none at 30% and 38% tax: payout
+       rate, broke rate, each year's median before and after tax; writes payout_runs.csv and payout_summary.csv)
 
 The signal. vol_filters.py's one-account book (one Lucid 50K funded account, the indicator's own trades) keeps being
 tracked on paper every session; a trigger reads only paper results before the session:
@@ -161,7 +163,13 @@ def ladder_setup():
     FL8.CTX = CTX
     src = inspect.getsource(FL8.run).replace("def run(args):", "def run_pz(args):")
     for old, new in (
-            ("    P = SCEN[name]\n", "    P = SCEN[name]\n    sp, sm = [], []\n"),
+            ("    P = SCEN[name]\n", "    P = SCEN[name]\n    sp, sm, allf = [], [], []\n"),
+            ("                p.funded.append(FundedAccount(S, **CFG[c][\"fk\"]))\n",
+             "                p.funded.append(FundedAccount(S, **CFG[c][\"fk\"]))\n"
+             "                allf.append(p.funded[-1])\n                p.funded[-1].pz = [0, 0, False]\n"),
+            ("                evn, amt = fa.step(d)\n",
+             "                evn, amt = fa.step(d)\n                fa.pz[0] += 1\n                fa.pz[1] += amt > 0\n"
+             "                fa.pz[2] = evn is not None\n"),
             ("        d, m = S.days[k], FL.month(S, k)\n",
              "        d, m = S.days[k], FL.month(S, k)\n        CTX['on'] = (not P.get('pre50')) or size['lu'] == 25\n"),
             ("        if st[\"own\"]:\n            continue\n",
@@ -170,7 +178,10 @@ def ladder_setup():
              "    a = np.array(sp)\n    mo_end = {}\n    for x, mm in zip(a, sm):\n        mo_end[mm] = x\n"
              "    me = np.array(list(mo_end.values()))\n"
              "    row = dict(worst_drop=round(float(np.max(np.maximum.accumulate(a) - a))),"
-             " worst_month=round(float(np.min(np.diff(np.concatenate([[0.0], me]))))), scenario=name,")):
+             " worst_month=round(float(np.min(np.diff(np.concatenate([[0.0], me]))))),"
+             " funded_n=len(allf), funded_closed=sum(x.pz[2] for x in allf),"
+             " funded_closed_paid=sum(x.pz[2] and x.pz[1] > 0 for x in allf), funded_paid=sum(x.pz[1] > 0 for x in allf),"
+             " payouts=sum(x.pz[1] for x in allf), funded_sessions=sum(x.pz[0] for x in allf), scenario=name,")):
         assert src.count(old) == 1, old
         src = src.replace(old, new)
     exec(src, FL8.__dict__)
@@ -241,9 +252,52 @@ def ladder(fd, out, only=None):
         print(r, flush=True)
 
 
+def payouts(fd, out):
+    """Payout rate, broke rate and each year's median, with and without the pick (asked Dec 1 2026, night)."""
+    FL8 = ladder_setup()
+    PS = FL8.PS
+    PS._init("fut", fd)
+    S = PS._S["S"]
+    P = json.load(open(os.path.join(out, "pauses.json")))
+    SC = {}
+    for tax in (0.30, 0.38):
+        SC[f"none, tax {tax:.0%}"] = dict(tf=None, tax=tax, wd=None)
+        SC[f"funded pause 60 sessions $0, tax {tax:.0%}"] = dict(tf=None, tax=tax, wd=None, days=frozenset(P["roll 60 0"]),
+                                                              who="funded", how="stop")
+    FL8.SCEN.clear()
+    FL8.SCEN.update(SC)
+    ks = PS.starts(S, PS.FUT_FIRST, "2023-11", every=5)
+    with get_context("fork").Pool(4) as p:
+        rows = p.map(run_job, [(n, k) for n in SC for k in ks], chunksize=4)
+    VF.FLW(os.path.join(out, "payout_runs.csv"), rows)
+    summ = []
+    for n in SC:
+        for part, sel in (("all starts", lambda r: True), ("2023 starts", lambda r: r["start"] >= "2022-12-01")):
+            R = [r for r in rows if r["scenario"] == n and sel(r)]
+            g = lambda c: np.array([float(r[c]) for r in R])  # noqa: E731
+            row = dict(scenario=n, starts=part, n=len(R),
+                       broke_pct=round(100.0 * float(np.mean([r["broke_restarts"] > 0 for r in R])), 1),
+                       funded_closed_paid_pct=round(100.0 * g("funded_closed_paid").sum() / g("funded_closed").sum(), 1),
+                       funded_paid_pct=round(100.0 * g("funded_paid").sum() / g("funded_n").sum(), 1),
+                       payouts_per_funded=round(g("payouts").sum() / g("funded_n").sum(), 2),
+                       payouts_per_funded_month=round(g("payouts").sum() / (g("funded_sessions").sum() / 21.0), 2),
+                       payouts_per_month_median=round(float(np.median(g("payouts") / 36.0)), 1))
+            for key, lab in (("pre_tax", "before tax"), ("made", "after tax")):
+                for i in (1, 2, 3):
+                    v = g(f"{key}_{12 * i}") - (g(f"{key}_{12 * (i - 1)}") if i > 1 else 0)
+                    row[f"y{i} {lab}"] = round(float(np.median(v)))
+                row[f"3 years {lab}"] = round(float(np.median(g(f"{key}_36"))))
+                row[f"3 years {lab}, weakest tenth"] = round(float(np.percentile(g(f"{key}_36"), 10)))
+            summ.append(row)
+            print(row, flush=True)
+    VF.FLW(os.path.join(out, "payout_summary.csv"), summ)
+
+
 if __name__ == "__main__":
     if MODE == "book":
         book(sys.argv[2], sys.argv[3])
+    elif MODE == "payouts":
+        payouts(sys.argv[2], sys.argv[3])
     elif MODE == "ladder":
         ladder(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
     else:
