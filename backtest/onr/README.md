@@ -327,6 +327,7 @@ ONR_OD_K=0.05 python3 -I forecast.py $FD $NQ1M results_forecast_k05           # 
 ONR_OD_K=0.05 python3 -I forecast2.py $FD $NQ1M results_forecast_k05 both     # the corrected forecast, the four levers and the edge check
 ONR_OD_K=0.05 python3 -I paths3.py $FD $NQ1M results_forecast_k05           # the same plan on start years 2020-2023 (four paths)
 ONR_OD_K=0.05 python3 -I blind3.py $FD results_forecast_k05                  # the plan on the blind rebuild's own trades
+ONR_OD_K=0.05 python3 -I blind4.py $FD results_forecast_k05                  # the same, one MNQ per account
 python3 -I drive_sweep.py all $FD results_drive_sweep --ladder   # every opening drive setting, 0 to 0.50 (about 20 minutes on 4 cores)
 python3 -I drive_sweep.py noise results_drive_sweep                 # each setting against 0.05
 python3 -I drive_check.py $FD results_drive_sweep $(python3 -c "print(' '.join(f'{0.01*i:.2f}' for i in range(31)))") 0.35 0.40 0.50 > results_drive_sweep/drive_check.txt
