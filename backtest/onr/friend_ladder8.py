@@ -89,7 +89,7 @@ def run(args):
     first_pay = None
     restarts, broke = 0, 0
     when = {}
-    at, pre_at, gross_at, ev_at = {}, {}, {}, {}
+    at, pre_at, gross_at, ev_at, own_at = {}, {}, {}, {}, {}
     gross = tax_cum = 0.0
     ev_n, ev_usd = {}, {}
     lvl = {x: None for x in LEVELS}
@@ -221,9 +221,10 @@ def run(args):
         if P["wd"] and not withdrawn and spare >= P["wd"] + 5400.0:
             spare -= P["wd"]
             withdrawn, wd_month = P["wd"], mo_of(k)
-        for mo in (12, 24, 36):
+        for mo in (12, 18, 24, 36):
             if (S.days[k] - S.days[k0]) / 30.44 <= mo:
                 at[mo], pre_at[mo], gross_at[mo], ev_at[mo] = spare, spare + tax_cum, gross, sum(ev_usd.values())
+                own_at[mo] = own_total
         if st["own"]:
             continue
         lu, ts, tf = pools["lu"], pools["ts"], pools["tf"]
@@ -266,9 +267,9 @@ def run(args):
                                                        "lucid_150k", "topstep_150k", "tradeify_25k", "tradeify_50k",
                                                        "tradeify_150k", "first_restart")})
     row.update({f"cash_{x / 1000:.0f}k_month": lvl[x] if lvl[x] is not None else "" for x in LEVELS})
-    for mo in (12, 24, 36):
+    for mo in (12, 18, 24, 36):
         row.update({f"made_{mo}": round(at[mo]), f"pre_tax_{mo}": round(pre_at[mo]), f"gross_{mo}": round(gross_at[mo]),
-                    f"evals_{mo}": round(ev_at[mo])})
+                    f"evals_{mo}": round(ev_at[mo]), f"own_{mo}": round(own_at[mo], 2)})
     row["with_withdrawal_36"] = round(at[36] + withdrawn)
     row.update({f"n_{c}": ev_n.get(c, 0) for c in CONFIGS})
     row.update({f"usd_{c}": round(ev_usd.get(c, 0.0)) for c in CONFIGS})

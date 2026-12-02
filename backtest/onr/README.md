@@ -3838,3 +3838,23 @@ any of the four. The 60-session window is not clean: it first came out of the No
 were in the early-2024 dry spell, and on Dec 1 it was kept over the pre-fixed pick rule's choice after that choice
 failed on the 2023 starts.
 
+
+## The plan without the pause, at month 18 (Dec 2 2026; `month18.py` -> `results_m18/`)
+
+The pause is out of the plan (Mirali, Dec 2). It was never in the indicator: the v2.7.4 header's plan figures come
+from `friend_ladder8.py`, which has no pause. `friend_ladder8.py` now also records month 18 (`made_18`, `pre_tax_18`,
+`own_18` ...); the reruns match `results_pause_off/` start by start at months 12 and 36 (258 of 258, both settings).
+
+Same setup as the pause-off runs: 258 starts in 2023, 0.75 tick + $1, no edge cut, pause off. Month 18 is about June
+2028 for a start now. Before tax = 90% of payouts minus every eval and fee, minus what the pocket paid; after tax = 30%
+off that when it is above $0. Nothing taken out.
+
+| Month 18 | before tax: median (80% range), reach $35k / $45k | after tax: median (80% range), reach $35k / $45k |
+|---|---|---|
+| blind settings | $23,257 ($554-$78,201), 36% / 27% | $16,280 ($388-$54,740), 22% / 13% |
+| original settings | $66,366 ($2,161-$106,294), 77% / 70% | $46,456 ($1,513-$74,406), 67% / 54% |
+
+Short at month 18: the Jan-Jun 2023 starts (blind: median after tax $1,318 and $3,244 by quarter, 0-6% reach $35k;
+original: $31,700 and $29,705). Jul-Dec starts: blind $27,417 / $33,604, original $58,546 / $66,254. By month 24
+after tax: blind median $46,966 (69% reach $35k), original $113,257 (91%). The ladder's own set-aside (30% of every
+payout before eval costs) is stricter: blind $13,242 at month 18, 16% reach $35k.
