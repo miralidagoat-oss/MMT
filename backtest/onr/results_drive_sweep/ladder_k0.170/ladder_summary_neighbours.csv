@@ -1,0 +1,3 @@
+scenario,tuning: total36_median,tuning: total36_p10,tuning: y1_median,tuning: broke_pct,tuning: worst_drop_median,tuning: worst_drop_p90,tuning: worst_month_median,tuning: worst_month_p10,tuning: pocket_median,held out: total36_median,held out: total36_p10,held out: y1_median,held out: broke_pct,held out: worst_drop_median,held out: worst_drop_p90,held out: worst_month_median,held out: worst_month_p10,held out: pocket_median,named 3 starts (broke restarts),pick
+none,8138,269,951,19.6,11066,27673,-5129,-6142,1911,125674,69403,1434,21.2,31411,32315,-9786,-9786,1408,2022-12-13:0 2023-04-13:1 2023-05-11:0,pick
+funded stop | roll 60 0,11730,63,630,17.0,11225,30266,-4047,-6371,2012,66630,39546,570,0.0,35890,36003,-8653,-8653,1534,2022-12-13:0 2023-04-13:0 2023-05-11:0,

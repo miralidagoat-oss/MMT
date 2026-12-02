@@ -6,6 +6,9 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Every drive setting (Dec 2 2026): keep 0.05.** 34 settings from 0 to 0.50: none beats 0.05 in both the tuning
+  and the held-out years; 0.05 to 0.08 are tied within noise, and above 0.12 results fall clearly in both. 0.05 also
+  gets the first payout soonest (a median 47 days). See *Every opening drive setting* below.
 - **The opening drive at 0.05 ADR (Dec 1 2026), your rerun:** at 0.05 your $1,000 start plan runs out in 4 of 205
   starts; $1,250 with the careful start to $3,000 runs out in none (typical 3 years $183,618 against $194,175 at 0.10),
   and his ladder makes more ($268,402 against $205,245). See *The opening drive at 0.05 ADR* below. Defaults stay 0.10.
@@ -322,6 +325,9 @@ ONR_OD_K=0.05 python3 -I pauses.py recent $FD results_pauses_k05            # st
 ONR_OD_K=0.05 python3 -I pauses.py robust $FD results_pauses_k05            # sturdier versions of the pause
 ONR_OD_K=0.05 python3 -I forecast.py $FD $NQ1M results_forecast_k05           # the forecast ($NQ1M: the 1-minute NQ file, Nov 2022 - Nov 2026)
 ONR_OD_K=0.05 python3 -I forecast2.py $FD $NQ1M results_forecast_k05 both     # the corrected forecast, the four levers and the edge check
+python3 -I drive_sweep.py all $FD results_drive_sweep --ladder   # every opening drive setting, 0 to 0.50 (about 20 minutes on 4 cores)
+python3 -I drive_sweep.py noise results_drive_sweep                 # each setting against 0.05
+python3 -I drive_check.py $FD results_drive_sweep $(python3 -c "print(' '.join(f'{0.01*i:.2f}' for i in range(31)))") 0.35 0.40 0.50 > results_drive_sweep/drive_check.txt
 # indicator v2.7.4's figures and alarm bands at 0.05 (-O: these scripts assert the 0.10 figures)
 export ONR_OD_K=0.05
 ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -O report50k.py $FD results_v23_nqfut_5y_addon_k05 2021-11-15
@@ -349,6 +355,81 @@ python3 -I nq1719.py ../../data_nq1619 results_nq1719 && python3 -I nq1719.py --
 # (reads results_r7, results_r9, results_plan_*, results_nq1719)
 python3 -I site_r8.py results_site_r8
 ```
+
+## Every opening drive setting, 0 to 0.50 (Dec 2 2026; `drive_sweep.py`, `drive_check.py` → `results_drive_sweep/`)
+
+**Answer: keep 0.05.** No other setting beats it in both the tuning years (Dec 2019 - Nov 2022) and the held-out years
+(Dec 2022 - Nov 2026). The best region is 0.05 to 0.08, and inside it the differences are noise. Above 0.12 results
+fall off in both periods, and below 0.04 they fall too.
+
+**The data.** Your 5-minute MNQ file from the Claude Code session is not in this container. These runs use
+`prep_fresh.py`'s rebuild from your 1-minute exports of Nov 30: 492,965 5-minute bars and 1,803 sessions against the
+original file's 492,923 and 1,803, the same start dates, prices identical to MNQ. On it the 0.05 and 0.10 runs repeat
+`results_ind_k05` and `results_pauses_k05` to the dollar. The engine runs on 5-minute bars, and the drive is the 09:30
+bar's close against the open, which is exactly what the indicator reads on a 5-minute chart.
+
+**What was run.** 34 settings: 0 to 0.30 in steps of 0.01, then 0.35, 0.40 and 0.50, each in its own process
+(`ONR_OD_K` set first, because `research7.py` fixes each day's drive side when it is built). For each: the indicator's
+own funded book (a fresh Lucid 50K funded account every session, $1,200 day budget, round(700 / ADR) MNQ, overnight +
+pyramid + IB, $1.00 commission); a Lucid 50K eval (50% add-on) started on every session; one account slot from every
+session to the first payout (`report50k.py`'s method); and your ladder (`friend_ladder8.py`'s "his order", 30% tax,
+205 starts, 36 months) with the plan's pause (funded accounts stop while the paper book's last 60 sessions are below
+$0), the pause's paper book being the book at the same setting.
+
+| Drive | Trades | Win % | PF | Net | Max DD | Worst month | Tuning net (PF, DD) | Held-out net (PF, DD) | Eval pass | First payout | Ladder 3 yrs, median / p10 / broke |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.00 | 2,754 | 37.4 | 1.30 | $151,101 | $17,154 | -$5,787 | $76,258 (1.36, $8,961) | $74,843 (1.26, $17,154) | 36.1% | 51 d, 6.0 evals | $17,535 / $3,695 / 9.8% |
+| 0.02 | 2,697 | 38.5 | 1.32 | $158,054 | $16,649 | -$5,913 | $74,797 (1.36, $9,078) | $83,257 (1.29, $16,649) | 36.2% | 49 d, 5.8 evals | $149,901 / $37,615 / 2.4% |
+| 0.03 | 2,677 | 38.8 | 1.32 | $156,864 | $18,332 | -$6,200 | $68,735 (1.33, $9,471) | $88,130 (1.31, $18,332) | 36.2% | 51 d, 4.8 evals | $122,859 / $5,465 / 2.9% |
+| 0.04 | 2,652 | 39.4 | 1.33 | $163,041 | $18,077 | -$5,697 | $72,088 (1.35, $8,588) | $90,953 (1.33, $18,077) | 36.7% | 48 d, 4.6 evals | $229,876 / $128,182 / 0.5% |
+| **0.05** | 2,621 | 40.0 | 1.36 | $171,609 | $19,311 | -$5,800 | $80,019 (1.39, $8,118) | $91,590 (1.33, $19,311) | 36.8% | 47 d, 4.5 evals | $314,428 / $198,802 / 0.0% |
+| 0.06 | 2,589 | 40.2 | 1.35 | $165,945 | $20,152 | -$5,884 | $80,615 (1.40, $6,534) | $85,330 (1.31, $20,152) | 37.5% | 51 d, 4.8 evals | $240,324 / $90,501 / 2.0% |
+| 0.07 | 2,553 | 40.9 | 1.36 | $167,955 | $19,087 | -$6,024 | $78,594 (1.39, $8,663) | $89,361 (1.33, $19,087) | 38.0% | 53 d, 4.9 evals | $254,882 / $124,561 / 1.0% |
+| 0.08 | 2,513 | 41.5 | 1.37 | $169,586 | $19,220 | -$5,797 | $77,921 (1.39, $6,236) | $91,665 (1.35, $19,220) | 37.1% | 53 d, 4.7 evals | $159,263 / $81,287 / 4.9% |
+| 0.09 | 2,478 | 41.7 | 1.34 | $158,123 | $19,757 | -$5,919 | $70,628 (1.36, $6,004) | $87,495 (1.33, $19,757) | 39.4% | 55 d, 5.4 evals | $143,947 / $51,440 / 2.9% |
+| 0.10 | 2,455 | 42.3 | 1.34 | $153,051 | $21,928 | -$5,678 | $67,487 (1.35, $5,731) | $85,564 (1.33, $21,928) | 41.0% | 55 d, 4.8 evals | $141,669 / $77,604 / 4.4% |
+| 0.12 | 2,393 | 42.7 | 1.32 | $143,906 | $21,193 | -$5,654 | $62,023 (1.33, $5,452) | $81,883 (1.32, $21,193) | 42.3% | 64 d, 4.7 evals | $241,265 / $147,746 / 1.5% |
+| 0.15 | 2,307 | 43.2 | 1.27 | $120,069 | $17,454 | -$5,405 | $60,429 (1.33, $6,260) | $59,640 (1.24, $17,454) | 34.2% | 70 d, 5.0 evals | $79,774 / $26,064 / 2.4% |
+| 0.20 | 2,219 | 43.8 | 1.23 | $98,733 | $17,817 | -$5,779 | $55,807 (1.31, $5,254) | $42,926 (1.17, $17,817) | 30.2% | 91 d, 5.8 evals | $18,493 / $1,675 / 10.7% |
+| 0.25 | 2,149 | 44.6 | 1.22 | $92,152 | $16,198 | -$5,412 | $51,026 (1.29, $5,110) | $41,126 (1.17, $16,198) | 33.3% | 112 d, 6.3 evals | $9,227 / $202 / 2.9% |
+| 0.30 | 2,111 | 44.6 | 1.18 | $76,242 | $15,269 | -$5,097 | $50,752 (1.29, $4,713) | $25,490 (1.11, $15,269) | 35.6% | 118 d, 5.4 evals | $2,599 / $84 / 3.4% |
+| 0.50 | 2,068 | 45.1 | 1.17 | $67,665 | $13,713 | -$4,855 | $44,328 (1.25, $5,774) | $23,337 (1.10, $13,713) | 33.9% | 156 d, 6.9 evals | $82 / $60 / 4.9% |
+
+All 34 settings are in `sweep_book.csv` (with each period and each leg), `sweep_ladder.csv` (with and without the
+pause) and `sweep_vs_005.csv`.
+
+**Picked without hindsight.** Picking on the tuning years only, the best net and the best daily Sharpe are both 0.06
+($80,615, Sharpe 2.24, against 0.05's $80,019 and 2.22). On the held-out years 0.06 then makes $6,260 less than 0.05
+($85,330 against $91,590). Averaged with its two neighbours, the tuning pick is 0.06 or 0.07, and neither beats 0.05
+held out. 0.08 has a slightly better Sharpe than 0.05 in both periods (2.23 / 1.98 against 2.22 / 1.91) but makes
+$2,098 less in tuning and $75 more held out, pays out later (53 days against 47) and does far worse on the ladder.
+
+**Noise** (`sweep_vs_005.csv`: each setting's daily book minus 0.05's; t on monthly differences; 90% range from
+resampling whole months). 0.06: tuning +$596 (t 0.20, range -$4,443 to +$5,284), held out -$6,260 (t -1.40).
+0.07: -$1,425 / -$2,230 (t -0.24 / -0.39). 0.08: -$2,098 / +$75 (t -0.29 / 0.01). These are ties. 0.15: -$19,590 /
+-$31,950 (t -1.64 / -1.99, both ranges below $0) and 0.20: -$24,212 / -$48,664: really worse. 0.00: -$3,761 / -$16,747.
+Neighbours move a lot: 0.04 makes $7,931 less than 0.05 in tuning from only 45 changed sessions, so a single setting's
+figure is not exact and nothing should be chosen on a few thousand dollars.
+
+**Evals.** The pass rate rises with the setting up to 0.12 (36.8% at 0.05, 41.0% at 0.10, 42.3% at 0.12), because
+fewer drive days means fewer pyramids. But the first payout is fastest at 0.05: a median 47 days and 4.5 evals bought
+on the way, against 55 days at 0.10, 64 at 0.12 and 70 at 0.15. Passing faster matters less than paying out sooner.
+
+**The ladder** favours 0.05 by a wide margin ($314,428 median with the pause, nobody broke; next best 0.07 at $254,882
+and 0.12 at $241,265). Don't read that as proof. The ladder's steps and the pause were chosen at 0.05, so they fit it,
+and the ladder swings wildly between neighbours (0.03 $122,859, 0.04 $229,876, 0.05 $314,428, 0.06 $240,324, 0.08
+$159,263) because small changes early on compound. A "tuning" ladder start also runs into 2023-25, so the ladder has
+no clean held-out split. The book and evals carry the decision; the ladder only shows that 0.05 is not a bad pick for
+your plan.
+
+**Checked a second way** (`drive_check.py`, `drive_check.txt`). Separate code, written apart from `engine.py` and
+`account.py`, reads the 5-minute bars straight from the parquet in pandas and rebuilds the sessions, ADR, the drive,
+half days, the pyramid, the IB, sizing and the day budget; only the overnight leg's trades (which the setting does not
+touch) come from the engine. For all 34 settings it gives the same daily P&L as the engine on every session, to the cent,
+and the same number of drive days.
+
+**What this can't tell you.** It is one market path from 2019 to 2026; live fills, slippage and missed entries are not
+in these figures (see the forecast section), and they hit every setting about equally.
 
 ## Your friend's ladder and the pause rule (Nov 30 2026; `prep_fresh.py`, `friend_ladder.py`, `pause_test.py`)
 
