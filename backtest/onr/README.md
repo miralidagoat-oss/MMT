@@ -329,6 +329,7 @@ ONR_OD_K=0.05 python3 -I paths3.py $FD $NQ1M results_forecast_k05           # th
 ONR_OD_K=0.05 python3 -I blind3.py $FD results_forecast_k05                  # the plan on the blind rebuild's own trades
 ONR_OD_K=0.05 python3 -I blind4.py $FD results_forecast_k05                  # the same, one MNQ per account
 python3 -I second_prop.py NQ1M_PARQUET results_second test && python3 -I second_prop_check.py $FD results_second  # a second prop strategy beside ONR (Dec 2 2026)
+python3 -I williams_prop.py NQ1M_PARQUET results_williams test && python3 -I williams_check.py $FD results_williams  # Williams ideas against the Monday trade
 python3 -I drive_sweep.py all $FD results_drive_sweep --ladder   # every opening drive setting, 0 to 0.50 (about 20 minutes on 4 cores)
 python3 -I drive_sweep.py noise results_drive_sweep                 # each setting against 0.05
 python3 -I drive_check.py $FD results_drive_sweep $(python3 -c "print(' '.join(f'{0.01*i:.2f}' for i in range(31)))") 0.35 0.40 0.50 > results_drive_sweep/drive_check.txt
@@ -3802,4 +3803,21 @@ passed none). Per MNQ, 2023-Nov 2026: F9 $14,641 (t 2.80), F3 about $20,700; on 
 Neither reaches ONR's book (about $37k a contract a leg over 2023-26 in round 7). Separate check (round 7's own engine on
 NQFUT_V): 99.7% of sessions within $5, same side on every shared session. Daily correlation with the book: F3 0.25,
 F9 0.20 (0.24 in 2023-26); on 43% of the Mondays both trade, the book's RTH side is short while F9 is long.
+
+### Larry Williams ideas against the Monday trade (Dec 2 2026)
+
+williams_prop.py: his volatility breakout was already tested (round 7's F8, the W+Z indicator) and his seasonal days
+were round 7's F9 events, so the new list was Oops (16 variants), Williams %R (24) and the Monday trade filtered by
+Friday (3), fixed and committed before any run, picked on 2019-22, run once on 2023-Nov 2026 at 1 MNQ:
+
+| Pick (2019-22 t) | 2023-26 | t | Years + |
+|---|---|---|---|
+| Oops, long only, buy stop at yesterday's low until 15:30 (0.46) | +$4,008 | 1.28 | 4 of 4 |
+| %R(2) <= -80 long, >= -20 short, open to close (2.02) | -$9,646 | -1.09 | 1 of 4 |
+| Monday only after Friday's %R(2) <= -50 (1.77) | +$6,818 | 1.61 | 4 of 4 |
+| Every Monday, for comparison | +$14,641 | 2.80 | |
+
+On the same prop runs (knobs picked on 2019-22) none beats every Monday on any account: best net per eval bought on
+2023-25 starts is +$347 (Monday after a weak Friday, Lucid 50K) against +$2,315 for every Monday. Separate check on
+round 7's 5-minute engine: 98.7-100% of sessions within $10. Correlation with the book: 0.11, -0.08, 0.08.
 
