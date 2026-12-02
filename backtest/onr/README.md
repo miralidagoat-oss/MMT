@@ -326,6 +326,7 @@ ONR_OD_K=0.05 python3 -I pauses.py robust $FD results_pauses_k05            # st
 ONR_OD_K=0.05 python3 -I forecast.py $FD $NQ1M results_forecast_k05           # the forecast ($NQ1M: the 1-minute NQ file, Nov 2022 - Nov 2026)
 ONR_OD_K=0.05 python3 -I forecast2.py $FD $NQ1M results_forecast_k05 both     # the corrected forecast, the four levers and the edge check
 ONR_OD_K=0.05 python3 -I paths3.py $FD $NQ1M results_forecast_k05           # the same plan on start years 2020-2023 (four paths)
+ONR_OD_K=0.05 python3 -I blind3.py $FD results_forecast_k05                  # the plan on the blind rebuild's own trades
 python3 -I drive_sweep.py all $FD results_drive_sweep --ladder   # every opening drive setting, 0 to 0.50 (about 20 minutes on 4 cores)
 python3 -I drive_sweep.py noise results_drive_sweep                 # each setting against 0.05
 python3 -I drive_check.py $FD results_drive_sweep $(python3 -c "print(' '.join(f'{0.01*i:.2f}' for i in range(31)))") 0.35 0.40 0.50 > results_drive_sweep/drive_check.txt
@@ -877,6 +878,26 @@ start (Jan 3 2023, into the weakest year) is the weakest single start. All four 
 $99,522, year 3 $141,766, 3 years $274,897 (80% range $59,528 - $474,858), 1.8% broke. So the overlapping starts did
 not inflate the median; they hid how much the result depends on the path. 2020-2022 are in sample, so the pooled
 figure leans high; the 2023 figure ($208k-$223k) stays the central estimate, with a range closer to $60k - $450k.
+
+**The plan on the blind rebuild's own trades** (Dec 2 2026; `blind3.py` → `results_forecast_k05/blind3_*.csv`; before
+tax). Instead of as built minus a cut, every funded account trades round 9's honest blind rebuild (settings re-chosen
+before 2024, ONR's IB; evaluations as built, as in round 9), with its own paper results driving the pause (350 paused
+sessions against 243 as built) and 0.75 tick a fill. Check first: the same account class with the as-built legs and no
+slip gives exactly forecast2's backtest ($421,902, year 3 $209,846, 243 paused sessions).
+
+| starts in | year 1 | year 2 | year 3 | 3 years (80% range) | year 3 after 30% |
+|---|---|---|---|---|---|
+| 2020 | $12,973 | $56,611 | $140,893 | $242,464 ($139,573 - $345,184) | $98,625 |
+| 2021 | $8,136 | $93,401 | $11,161 | $111,283 ($27,138 - $224,435) | $7,813 |
+| 2022 | $5,737 | $7,542 | $108,410 | $130,917 ($23,093 - $179,972) | $75,887 |
+| 2023 | $1,122 | $36,183 | $83,309 | $150,871 ($56,023 - $243,842) | $58,316 |
+| all four | $5,447 | $23,786 | $83,954 | $146,052 ($30,023 - $306,085) | $58,768 |
+
+Without slippage the 2023 starts make $209,216. Per contract the blind book is as good as built (1 MNQ a leg, drive
+0.05 in both, 2024-26: $63.25 a day at a daily Sharpe of 0.140 against $51.11 and 0.143), and one fresh 50K account a
+session made about the same in 2023-26 ($89,635 against $86,630). But its wider stops make its days swing more ($866
+a day against $732), so fewer funded accounts reach a payout (44% against 63% as built at 0.75 tick) and the ladder
+makes less. The blind rebuild keeping 80-95% of the edge per contract does not carry over to the prop plan.
 
 ## Volatility filters, a drawdown pause and a cash buffer (Dec 1 2026, night; `vol_filters.py` → `results_vol_filters_k05/`)
 
