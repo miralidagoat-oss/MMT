@@ -1,0 +1,7 @@
+account,strategy,contracts,daily_stop,design_net_per_eval,test_days,test_usd_1mnq,test_t,starts,pass_pct,median_days_to_pass,funded_paid_pct,funded_blown_pct,four_payouts_pct,paid_per_funded,net_per_eval,median_net,share_net_positive
+Lucid 25K,F9,2,50% of max loss,226.6,201,14641,2.8,751,48.9,80.0,91.0,29.4,43.3,2899,1224.8,-50.3,44.5
+Lucid 25K add-on,F3+F9,3,none,259.5,511,35350,3.85,751,25.4,18.0,21.5,92.7,7.3,452,43.1,-60.3,5.5
+Lucid 50K,F9,3,50% of max loss,481.1,201,14641,2.8,751,64.7,74.0,70.8,46.7,53.3,4126,2314.8,-88.2,45.8
+Lucid 50K add-on,F9,4,50% of max loss,480.7,201,14641,2.8,751,52.1,56.0,84.1,42.7,44.5,5221,2348.1,-98.2,43.8
+Topstep 150K,F9,6,50% of max loss,440.4,201,14641,2.8,751,69.0,104.0,56.8,71.2,0.0,7052,3526.6,-458.0,37.2
+Topstep 50K,F3+F9,6,none,917.3,511,35350,3.85,751,28.2,16.0,18.4,95.3,0.0,1499,279.0,-95.0,5.2

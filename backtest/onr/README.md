@@ -328,6 +328,7 @@ ONR_OD_K=0.05 python3 -I forecast2.py $FD $NQ1M results_forecast_k05 both     # 
 ONR_OD_K=0.05 python3 -I paths3.py $FD $NQ1M results_forecast_k05           # the same plan on start years 2020-2023 (four paths)
 ONR_OD_K=0.05 python3 -I blind3.py $FD results_forecast_k05                  # the plan on the blind rebuild's own trades
 ONR_OD_K=0.05 python3 -I blind4.py $FD results_forecast_k05                  # the same, one MNQ per account
+python3 -I second_prop.py NQ1M_PARQUET results_second test && python3 -I second_prop_check.py $FD results_second  # a second prop strategy beside ONR (Dec 2 2026)
 python3 -I drive_sweep.py all $FD results_drive_sweep --ladder   # every opening drive setting, 0 to 0.50 (about 20 minutes on 4 cores)
 python3 -I drive_sweep.py noise results_drive_sweep                 # each setting against 0.05
 python3 -I drive_check.py $FD results_drive_sweep $(python3 -c "print(' '.join(f'{0.01*i:.2f}' for i in range(31)))") 0.35 0.40 0.50 > results_drive_sweep/drive_check.txt
@@ -3780,3 +3781,25 @@ unset ONR_EVAL_FEE_50K && python3 options50k.py ../../data results_options
 
 Limits: the CFD is a proxy for MNQ before Sep 2026 (validated on the overlap only); TradingView's own fills on 1–5
 minute bars can differ slightly from the 1-minute replica; Lucid's rules can change; nothing here is live-tested.
+
+## A second prop strategy beside ONR (Dec 2 2026)
+
+second_prop.py takes round 7's two survivors that are not ONR's own legs, unchanged: F3 (noise area) and F9 (long
+every Monday 09:30-16:00), alone and together. Only the prop knobs were picked, on 2019-22 starts: 1-6 MNQ and a daily
+stop at 50% of the max loss or none. 2023-26 is not untouched for F3 and F9 (round 7 kept them because they passed it).
+
+| Account | Pick (2019-22) | 2023-25 starts: pass | funded paid | net per eval bought |
+|---|---|---|---|---|
+| Lucid 25K | F9, 2 MNQ, stop | 48.9% | 91.0% | +$1,225 |
+| Lucid 25K add-on | F3+F9, 3 MNQ | 25.4% | 21.5% | +$43 |
+| Lucid 50K | F9, 3 MNQ, stop | 64.7% | 70.8% | +$2,315 |
+| Lucid 50K add-on | F9, 4 MNQ, stop | 52.1% | 84.1% | +$2,348 |
+| Topstep 50K | F3+F9, 6 MNQ | 28.2% | 18.4% | +$279 |
+| Topstep 150K | F9, 6 MNQ, stop | 69.0% | 56.8% | +$3,527 |
+
+F9's prop result comes from 2023 and 2025 starts; evals started in 2024 lost their fee almost everywhere (Lucid 25K
+passed none). Per MNQ, 2023-Nov 2026: F9 $14,641 (t 2.80), F3 about $20,700; on 2019-22 F9 made only $5,172 (t 1.36).
+Neither reaches ONR's book (about $37k a contract a leg over 2023-26 in round 7). Separate check (round 7's own engine on
+NQFUT_V): 99.7% of sessions within $5, same side on every shared session. Daily correlation with the book: F3 0.25,
+F9 0.20 (0.24 in 2023-26); on 43% of the Mondays both trade, the book's RTH side is short while F9 is long.
+
