@@ -3821,3 +3821,20 @@ On the same prop runs (knobs picked on 2019-22) none beats every Monday on any a
 2023-25 starts is +$347 (Monday after a weak Friday, Lucid 50K) against +$2,315 for every Monday. Separate check on
 round 7's 5-minute engine: 98.7-100% of sessions within $10. Correlation with the book: 0.11, -0.08, 0.08.
 
+## The funded pause, on and off (Dec 2 2026; `pause_off_orig.py`, `pause_off_blind.py` -> `results_pause_off/`)
+
+Same setup as the uncut table: 0.05, the plan, 242 starts in 2023, 0.75 tick a fill + $1, no edge cut, no late nights.
+The pause-on runs reproduce forecast2's "1 + fills 0.75 tick" ($349,082) and blind3's "blind, 0.75 tick" ($150,871).
+3-year median before tax (80% range), after 30% tax a year, broke = had to refill from your pocket at least once:
+
+| | pause on | pause off |
+|---|---|---|
+| blind settings | $150,871 ($56,023-$243,842), $105,610 after tax, 1.9% broke | $304,418 ($141,209-$481,501), $213,093 after tax, 9.7% broke |
+| original settings | $349,082 ($295,609-$387,650), $244,357 after tax, 0.4% broke | $338,422 ($187,604-$473,878), $236,896 after tax, 2.7% broke |
+
+On the blind trades the pause halves the median (89% of starts make more without it). On the original settings it is
+about even on the median (61% of starts make more with it) and narrows the range. No start ends 3 years below $0 in
+any of the four. The 60-session window is not clean: it first came out of the Nov 30 slow-start test, whose run-outs
+were in the early-2024 dry spell, and on Dec 1 it was kept over the pre-fixed pick rule's choice after that choice
+failed on the 2023 starts.
+

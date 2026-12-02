@@ -1,0 +1,2 @@
+scenario,starts_3y,starts_y1,y1 median,y1 p10,y1 p90,y2 median,y2 p10,y2 p90,y3 median,y3 p10,y3 p90,3y median,3y p10,3y p90,3y median of each fifth of the starts,broke pct,"evals bought (3y, median)","funded accounts (3y, median)","funded per eval (3y, pooled)",payouts per funded (pooled),"gross payouts (3y, median)","eval and fee spend (3y, median)"
+"1 + fills 0.75 tick, pause off",242,258,5290,740,23885,155035,52587,288458,172819,125749,201468,338422,187604,473878,348204 / 338259 / 319314 / 338884 / 340871,2.7,488,202,0.416,1.11,475634,90820
