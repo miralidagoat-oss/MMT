@@ -325,6 +325,7 @@ ONR_OD_K=0.05 python3 -I pauses.py recent $FD results_pauses_k05            # st
 ONR_OD_K=0.05 python3 -I pauses.py robust $FD results_pauses_k05            # sturdier versions of the pause
 ONR_OD_K=0.05 python3 -I forecast.py $FD $NQ1M results_forecast_k05           # the forecast ($NQ1M: the 1-minute NQ file, Nov 2022 - Nov 2026)
 ONR_OD_K=0.05 python3 -I forecast2.py $FD $NQ1M results_forecast_k05 both     # the corrected forecast, the four levers and the edge check
+ONR_OD_K=0.05 python3 -I paths3.py $FD $NQ1M results_forecast_k05           # the same plan on start years 2020-2023 (four paths)
 python3 -I drive_sweep.py all $FD results_drive_sweep --ladder   # every opening drive setting, 0 to 0.50 (about 20 minutes on 4 cores)
 python3 -I drive_sweep.py noise results_drive_sweep                 # each setting against 0.05
 python3 -I drive_check.py $FD results_drive_sweep $(python3 -c "print(' '.join(f'{0.01*i:.2f}' for i in range(31)))") 0.35 0.40 0.50 > results_drive_sweep/drive_check.txt
@@ -856,6 +857,26 @@ The four levers (each against the matching run above):
   40-60 paper sessions the weights on 0 / 15 / 30% barely move from 0.25 / 0.5 / 0.25, even if paper is flat. After a
   year (250 sessions) flat paper moves them to 0.14 / 0.48 / 0.37 (3 years $124,197). So 2-3 months of paper can't
   confirm or rule out the edge; the 60-session pause is what protects the funded accounts in the meantime.
+
+**One history or several?** (Dec 2 2026; `paths3.py` → `results_forecast_k05/paths3_*.csv`; before tax.) All 242
+three-year starts above begin in 2023 (the data ends Nov 2026), so they ride one market path, 2023-2026, and their
+80% range is about when in 2023 you start, not about the market. The strategy's own year-to-year results show how much
+a path can differ: per contract entered (1 MNQ, $1.00 round turn, no slippage) 2020 $9.86, 2021 $13.60, 2022 $24.11,
+2023 $4.95, 2024 $23.32, 2025 $16.99, 2026 $34.86. The same corrected plan (0.75 tick, the funded pause, the edge cut
+as a share of each window's own result per contract) on every session of each start year:
+
+| starts in | 3 years at 0% / 15% / 30% cut | pooled (0.25 / 0.5 / 0.25) | first start of the year, 15% cut |
+|---|---|---|---|
+| 2020 | $570,833 / $408,108 / $347,690 | $412,410 | $289,653 |
+| 2021 | $398,971 / $213,244 / $93,426 | $213,246 | $191,255 |
+| 2022 | $350,893 / $270,882 / $94,934 | $243,961 | $223,109 |
+| 2023 | $300,068 / $223,630 / $28,428 | $222,632 | $104,747 |
+
+The 2023 path (the only one outside the years the strategy was built on) is the weakest of the four, and its first
+start (Jan 3 2023, into the weakest year) is the weakest single start. All four paths pooled: year 1 $9,533, year 2
+$99,522, year 3 $141,766, 3 years $274,897 (80% range $59,528 - $474,858), 1.8% broke. So the overlapping starts did
+not inflate the median; they hid how much the result depends on the path. 2020-2022 are in sample, so the pooled
+figure leans high; the 2023 figure ($208k-$223k) stays the central estimate, with a range closer to $60k - $450k.
 
 ## Volatility filters, a drawdown pause and a cash buffer (Dec 1 2026, night; `vol_filters.py` → `results_vol_filters_k05/`)
 
