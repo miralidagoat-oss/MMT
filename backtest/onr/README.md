@@ -321,6 +321,7 @@ ONR_OD_K=0.05 python3 -I pauses.py pocket $FD results_pauses_k05            # po
 ONR_OD_K=0.05 python3 -I pauses.py recent $FD results_pauses_k05            # starts from Jan 2023 on, before tax
 ONR_OD_K=0.05 python3 -I pauses.py robust $FD results_pauses_k05            # sturdier versions of the pause
 ONR_OD_K=0.05 python3 -I forecast.py $FD $NQ1M results_forecast_k05           # the forecast ($NQ1M: the 1-minute NQ file, Nov 2022 - Nov 2026)
+ONR_OD_K=0.05 python3 -I forecast2.py $FD $NQ1M results_forecast_k05 both     # the corrected forecast, the four levers and the edge check
 # indicator v2.7.4's figures and alarm bands at 0.05 (-O: these scripts assert the 0.10 figures)
 export ONR_OD_K=0.05
 ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -O report50k.py $FD results_v23_nqfut_5y_addon_k05 2021-11-15
@@ -705,6 +706,75 @@ $422,480; the edge as backtested $257,260, shrinking by 50% $18,890; tighter rul
 never late $141,156 and 25 nights a year 5 minutes late $144,207. The edge is what moves it most, then the firms'
 rules; late entries don't move it beyond the noise. The range is narrower than it should be: the 48 three-year starts
 overlap on the same four years, and the weights are judgment, not data.
+
+**The forecast taken apart and corrected** (Dec 2 2026; `forecast2.py` → `results_forecast_k05/forecast2_*.csv`,
+`levers2_*.csv`, `edge_check2.csv`; every session from Jan 2023 is a start: 242 with 3 years, 758 with a year 1;
+before tax). The $98,883 above was too low. What was wrong with it:
+
+- **The edge cut came from the wrong evidence.** 30% (weight 0.5) and 50% (weight 0.3) were taken from studies of
+  published return patterns. This strategy has its own record: the blind rebuild (only the 0.05 drive threshold was
+  picked blind) made 79-93% of the as-built daily Sharpe in 2024-2026, and as built, 2024-2026 made more a day than the
+  years before. That supports a cut of about 15%, not 30-50%. It does not support "no cut": only the drive threshold
+  is blind; the overnight threshold and the pyramid are as built. Now: 0%, 15% or 30% with weights 0.25 / 0.5 / 0.25,
+  charged on the result per contract before fills ($19.77), so it doesn't hit eval sizes (the old charge did, a small
+  extra bias).
+- **Firm tightening was mixed in** at weight 1/3 with a size (25%) that had no evidence behind it. It is now a
+  separate test, not part of the forecast.
+- **Fills were 1 tick; 0.75 is now used** as a middle estimate (there are no live fill records; 0.5 and 1 tick give
+  the same answer within noise). Only every 5th start was used; now every one.
+
+Checked and found right: an independent rewrite of the overnight trade matched the engine on all 636 trades at 0 and
+1 tick (1 tick costs $0.88 a trade at 1 MNQ, charged once; targets get none; stops are not slipped twice); the before-tax
+sum is 0.9 x payouts - every eval and monthly fee + own money, checked on rows; Topstep monthly fees are in. Late
+entries cost nothing: 1 and 5 minutes late, the price moved 0.78 and 1.14 points your way on average over 326 nights.
+Not checkable: real fills (there are no live fill records), and whether the edge holds.
+
+Step by step (3-year median):
+
+| step | 3 years | payouts per funded account |
+|---|---|---|
+| backtest | $421,902 | 1.42 |
+| + 0.75 tick fills | $349,082 | 1.21 |
+| + late nights (two draws) | $300,068 / $315,822 | 1.13 / 1.22 |
+| + 15% edge cut (two draws) | $223,630 / $192,180 | 0.82 / 0.79 |
+| instead a 30% edge cut | $28,428 / $32,588 | 0.53 / 0.57 |
+
+The effects compound through payouts per funded account, not through passing: about 0.40 funded per eval in every
+row. A smaller edge leaves fewer accounts reaching the payout line, and the ladder buys fewer evals with less cash.
+Near-identical runs differ by 10-15% (two late-night draws, or never late at $197,696), so that is the noise;
+the five fifths of the starts agree within 2%.
+
+Corrected forecast (the three edge cuts pooled by weight, two late-night draws each):
+
+| | most likely (median) | 80% range | mean |
+|---|---|---|---|
+| year 1 | $9,787 | $517 - $47,404 | $16,755 |
+| year 2 | $61,738 | $11,111 - $152,294 | $76,672 |
+| year 3 | $90,619 | $8,556 - $170,266 | $88,820 |
+| 3 years | $207,881 | $23,136 - $329,085 | $185,616 |
+
+0.3% of starts go broke. The answer splits by the edge: about $300k if it holds, about $210k at a 15% cut, about $30k
+at 30%. The $250-300k from the other estimate is what you get with no edge cut at all ($255,755 at 1 tick, $300-316k at
+0.75 tick).
+
+The four levers (each against the matching run above):
+
+- **Bot entry plus limit orders** (a limit at the signal bar's close fills only if the next 5-minute bar trades a tick
+  through; a filled entry saves the slip; 51 overnight and 26 drive entries missed): $265,975 / $252,280 / $122,218 at
+  a 0 / 15 / 30% cut. It costs a little when the edge holds (the missed entries cost more than the saved slip) and
+  helps more the thinner the edge. Pooled: $232,365 (80% range $94,838 - $362,921), year 1 $8,678, year 2 $109,306, year 3
+  $120,105; 1.3% broke.
+- **Cheaper evals:** Lucid's 30% code is already in the prices. Topstep partner codes run 20% off the first month
+  (bigger ones are rare and seasonal). At 20% off: $316,405 / $245,149 / $29,323, inside the noise.
+- **All together:** $280,942 / $260,449 / $135,315; pooled $245,392 (80% range $105,998 - $375,257), year 1 $9,379,
+  year 2 $114,363, year 3 $126,197; 1.3% broke.
+- **A firm tightens** (prices 25% up, payout caps 25% down, 15% cut): only Lucid $210,248 (2.6% broke), only Topstep
+  $217,036, both $172,469 (4.4% broke). Moving to Tradeify instead is much worse ($52,254 and $57,904, 46% broke when
+  Lucid's slot moves), so keep buying the firm that tightened unless its rules break the ladder outright.
+- **An early edge check on paper:** sessions are too noisy ($72 a session on average against a $732 spread). After
+  40-60 paper sessions the weights on 0 / 15 / 30% barely move from 0.25 / 0.5 / 0.25, even if paper is flat. After a
+  year (250 sessions) flat paper moves them to 0.14 / 0.48 / 0.37 (3 years $124,197). So 2-3 months of paper can't
+  confirm or rule out the edge; the 60-session pause is what protects the funded accounts in the meantime.
 
 ## Volatility filters, a drawdown pause and a cash buffer (Dec 1 2026, night; `vol_filters.py` → `results_vol_filters_k05/`)
 
