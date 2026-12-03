@@ -116,6 +116,7 @@ for fn, ed in ED.items():
 
     # 1. titles and the version line
     s = sub_once(s, 'indicator("ONR Book v2.7.5', 'indicator("ONR Book v2.7.6')
+    s = sub_once(s, 'table.cell(T, 0, 0, "ONR Book v2.7.5', 'table.cell(T, 0, 0, "ONR Book v2.7.6')   # the panel's title
     if fn == "onr_book.pine":
         s = sub_once(s, "// ONR BOOK v2.7.5 (2026-12-02). Chart:", "// ONR BOOK v2.7.6 (2026-12-03). Chart:")
     else:

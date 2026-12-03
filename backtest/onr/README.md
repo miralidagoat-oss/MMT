@@ -276,6 +276,9 @@ No trading rule changed. In both editions:
 - YOUR PLAN in the header quotes the plan with the edition's defaults: the bold rows above, their 1-tick figures and
   the ORB leg's start-by-start gain. The published three-leg figures stay as the reference.
 - The PLAN box's and the ORB input's tooltips say the same, and the header has a v2.7.6 note.
+- The panel's title cell says v2.7.6. The first v2.7.6 commit (`311c566`) left it at v2.7.5. `make_v276.py` now
+  replaces it too, and rebuilt from the v2.7.5 files it gives the committed files exactly. Both editions still parse,
+  and `site_v39.py` still builds the 39 website files unchanged.
 - `make_v276.py` takes every figure from the result files. It refuses any input but the committed v2.7.5 files, and
   each text it replaces must appear exactly once.
 - Both editions parse with no undeclared, reassigned or doubly declared names. They differ only where they did before:
