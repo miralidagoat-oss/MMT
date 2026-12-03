@@ -1,0 +1,21 @@
+account,version,evals,passed,pass_pct,median_sessions_to_pass,mean_sessions_per_eval,passes_per_100_slot_sessions
+Topstep 50K Combine,as built,1786,664,37.2,6.0,5.75,6.47
+Topstep 50K Combine,BE 0.5R next,1787,701,39.2,7.0,7.95,4.93
+Topstep 50K Combine,BE 0.5R same,1787,522,29.2,7.0,8.16,3.58
+Topstep 50K Combine,BE 1R next,1786,651,36.5,6.0,6.1,5.97
+Topstep 50K Combine,BE 1R same,1786,644,36.1,6.0,6.09,5.92
+Topstep 150K Combine,as built,1786,495,27.7,6.0,5.41,5.12
+Topstep 150K Combine,BE 0.5R next,1787,556,31.1,8.0,7.88,3.95
+Topstep 150K Combine,BE 0.5R same,1787,354,19.8,9.0,8.24,2.41
+Topstep 150K Combine,BE 1R next,1783,543,30.5,7.0,6.14,4.96
+Topstep 150K Combine,BE 1R same,1783,511,28.7,7.0,6.07,4.72
+Lucid 50K evaluation (40%),as built,1787,674,37.7,7.0,6.69,5.64
+Lucid 50K evaluation (40%),BE 0.5R next,1787,746,41.7,8.0,8.78,4.75
+Lucid 50K evaluation (40%),BE 0.5R same,1787,590,33.0,8.0,8.93,3.7
+Lucid 50K evaluation (40%),BE 1R next,1787,665,37.2,7.0,6.79,5.48
+Lucid 50K evaluation (40%),BE 1R same,1787,659,36.9,7.0,6.77,5.45
+Lucid 150K evaluation (40%),as built,1786,523,29.3,7.0,6.49,4.51
+Lucid 150K evaluation (40%),BE 0.5R next,1785,556,31.1,9.0,8.8,3.54
+Lucid 150K evaluation (40%),BE 0.5R same,1785,385,21.6,10.0,8.88,2.43
+Lucid 150K evaluation (40%),BE 1R next,1785,521,29.2,8.0,6.85,4.26
+Lucid 150K evaluation (40%),BE 1R same,1785,511,28.6,7.0,6.79,4.22

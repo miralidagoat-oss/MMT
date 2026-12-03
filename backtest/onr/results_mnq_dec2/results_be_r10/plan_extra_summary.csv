@@ -1,0 +1,5 @@
+version,starts,3y after tax median,3y after tax p10,3y after tax p90,y1 median,y2 median,y3 median,broke pct,held-out starts,held-out 3y after tax median,held-out broke pct,first payout month median
+evals only BE 0.5R next,205,220250,75870,419891,11557,130832,90245,0.5,52,96986,1.9,2.1
+evals only BE 0.5R same,205,89435,4072,299884,4617,21322,42747,1.5,52,27086,3.8,2.5
+evals only BE 1R next,205,198520,107250,491751,6685,109647,102816,2.0,52,123870,5.8,2.1
+evals only BE 1R same,205,183028,82647,471356,6607,102496,102869,2.0,52,99356,5.8,2.1

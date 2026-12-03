@@ -1,0 +1,23 @@
+account,version,started_A,passed_A,pass_pct_A,started_B,passed_B,pass_pct_B,pass_pct_all
+Topstep 50K Combine,as built,762,275,36.1,1024,389,38.0,37.2
+Topstep 50K Combine,BE 0.5R next,762,318,41.7,1025,383,37.4,39.2
+Topstep 50K Combine,BE 0.5R same,762,211,27.7,1025,311,30.3,29.2
+Topstep 50K Combine,BE 1R next,762,282,37.0,1024,369,36.0,36.5
+Topstep 50K Combine,BE 1R same,762,277,36.4,1024,367,35.8,36.1
+Topstep 50K Combine,BE 1.5R next,762,275,36.1,1024,391,38.2,37.3
+Topstep 50K Combine,BE 1.5R same,762,272,35.7,1024,390,38.1,37.1
+Topstep 50K Combine,BE 2R next,762,270,35.4,1024,388,37.9,36.8
+Topstep 50K Combine,BE 2R same,762,267,35.0,1024,387,37.8,36.6
+Topstep 50K Combine,BE 3R next,762,275,36.1,1024,388,37.9,37.1
+Topstep 50K Combine,BE 3R same,762,275,36.1,1024,388,37.9,37.1
+Lucid 50K evaluation (40%),as built,762,271,35.6,1025,403,39.3,37.7
+Lucid 50K evaluation (40%),BE 0.5R next,762,313,41.1,1025,433,42.2,41.7
+Lucid 50K evaluation (40%),BE 0.5R same,762,231,30.3,1025,359,35.0,33.0
+Lucid 50K evaluation (40%),BE 1R next,762,267,35.0,1025,398,38.8,37.2
+Lucid 50K evaluation (40%),BE 1R same,762,262,34.4,1025,397,38.7,36.9
+Lucid 50K evaluation (40%),BE 1.5R next,762,266,34.9,1025,403,39.3,37.4
+Lucid 50K evaluation (40%),BE 1.5R same,762,266,34.9,1025,402,39.2,37.4
+Lucid 50K evaluation (40%),BE 2R next,762,266,34.9,1025,403,39.3,37.4
+Lucid 50K evaluation (40%),BE 2R same,762,266,34.9,1025,402,39.2,37.4
+Lucid 50K evaluation (40%),BE 3R next,762,271,35.6,1025,403,39.3,37.7
+Lucid 50K evaluation (40%),BE 3R same,762,271,35.6,1025,402,39.2,37.7

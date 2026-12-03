@@ -1,0 +1,12 @@
+account,version,started_A,passed_A,pass_pct_A,started_B,passed_B,pass_pct_B,pass_pct_all
+Topstep 150K Combine,as built,762,206,27.0,1024,289,28.2,27.7
+Topstep 150K Combine,BE 0.5R next,762,249,32.7,1025,307,30.0,31.1
+Topstep 150K Combine,BE 0.5R same,762,154,20.2,1025,200,19.5,19.8
+Topstep 150K Combine,BE 1R next,762,234,30.7,1021,309,30.3,30.5
+Topstep 150K Combine,BE 1R same,762,216,28.3,1021,295,28.9,28.7
+Topstep 150K Combine,BE 1.5R next,762,210,27.6,1024,298,29.1,28.4
+Topstep 150K Combine,BE 1.5R same,762,206,27.0,1024,296,28.9,28.1
+Topstep 150K Combine,BE 2R next,762,212,27.8,1024,295,28.8,28.4
+Topstep 150K Combine,BE 2R same,762,212,27.8,1024,294,28.7,28.3
+Topstep 150K Combine,BE 3R next,762,206,27.0,1024,289,28.2,27.7
+Topstep 150K Combine,BE 3R same,762,206,27.0,1024,289,28.2,27.7

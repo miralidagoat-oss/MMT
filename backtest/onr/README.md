@@ -6,6 +6,15 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Moving the stop to break-even (round 10, Dec 3 2026): no.** The test was pre-registered in `PREREG_R10.md`: once
+  a trade is 0.5, 1, 1.5, 2 or 3 times its first risk in profit, its stop moves to the entry.
+  - On the legs, every trigger up to 2R made less: overnight + IB + ORB at 1 MNQ made $52,366 as built, $22,071 at
+    0.5R and $38,166 at 1R (main bar rule). 3R changes few trades (+$190).
+  - In the plan, every trigger made less in the 52 held-out starts: a typical 3 years after tax of $236,214 as built,
+    $13,772 at 0.5R and $62,694 at 1R ($266,619, $95,990 and $199,602 over all 205 starts).
+  - The move cuts more winners than it saves losers.
+  - In evaluations it raises the pass rate at 0.5R, but each evaluation lasts longer, so fewer pass a month.
+  - The pyramid keeps its own break-even at its add. See *Round 10* below.
 - **Every month of the backtest (Dec 3 2026).** One 50K account's trades (Dec 20 2019 to Nov 20 2026) were up in 57 of
   84 months: +$162,294 in all, with a worst month of −$5,827 (Nov 2023) and six months without a gain from Oct 2023
   to Mar 2024. Topstep's 5 XFAs + 5 Combines were up in 66 of 84 months, never had a 12-month stretch below
@@ -136,6 +145,179 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Round 10: moving the stop to break-even (Dec 3 2026; `PREREG_R10.md`, `be_test.py` → `results_mnq_dec2/results_be_r10/`)
+
+You asked whether moving the stop to break-even works once a trade is in profit. `PREREG_R10.md` (commit 9aaa04f)
+set the rule, the versions, the measures and the decision before any result.
+
+**Setup**
+- Data: your original MNQ file with the S&P 500 futures input, drive 0.05, $1.00 a round turn, no slippage,
+  Dec 20 2019 to Nov 20 2026.
+- Halves: A is Dec 20 2019 – Nov 30 2022, B is Dec 1 2022 – Nov 20 2026.
+
+**The rule**
+- R is a trade's first stop distance: overnight 0.5 ADR, IB 0.25 ADR, ORB 0.10 ADR, an evaluation's bracket stop.
+- When a bar reaches the entry + t × R in the trade's favour, the stop moves to the entry.
+- t is 0.5, 1, 1.5, 2 or 3, the same on every leg. A trigger at or past the target never fires.
+- The pyramid already moves its stop to break-even at its add (+0.15 ADR) and keeps that in every version. "Pyramid
+  without its lock" removes it.
+
+**At the Nov 20 ADR (685 points)**
+- R is about 343 points on the overnight trade, 171 on the IB and 69 on the ORB.
+- 0.5R on the ORB is 34 points. That is about half the median 5-minute bar from 09:35 to 10:00 over the last 60
+  sessions (70 points).
+
+**Bar order**
+- 5-minute bars don't show what came first inside a bar, so there are two versions.
+- "Next bar" (main): the stop moves after the trigger bar closes.
+- "Same bar" (check): the trade is also out at the entry in the trigger bar if that bar traded back to it.
+- A stop really moved at the trigger fills one way or the other, trade by trade.
+
+**Verdict: no.** No trigger passes any of the three pre-registered rules in both bar versions. Keep the indicator's
+stops as they are, and keep the pyramid's break-even at its add.
+
+**Checks** (`be_test.py` asserts these before it writes anything)
+- With the move off, the legs equal the published ones on every session: overnight 3,578 (both sides), IB 1,127, ORB
+  1,314 and pyramid 1,314.
+- A second implementation (a bar-by-bar loop over the raw 5-minute bars, found by their timestamps) equals the main
+  one on 73,542 trades: every leg, trigger and bar version.
+- With the move off:
+  - the evaluation exit equals `engine.bracket_exit` on 8,066 Topstep 50K and 9,393 Lucid 50K trades;
+  - the Combines started on every session pass 664 of 1,786;
+  - the Topstep 5+5 run ends at $601,365.02;
+  - the plan reproduces `results_plan_orb/runs_slip0.csv` in all 205 starts, every column.
+
+**The legs at 1 MNQ a trade** (overnight + IB + ORB, 2,967 trades; `legs.csv`; by year in `legs_years.csv`)
+
+| Version | Half A | Half B | All | All, 1 tick of slippage |
+|---|---|---|---|---|
+| As built | $22,615 | $29,751 | $52,366 | $49,424 |
+| 0.5R, next bar | $10,919 | $11,152 | $22,071 | $18,749 |
+| 0.5R, same bar | −$5,370 | −$17,110 | −$22,480 | −$26,238 |
+| 1R, next bar | $18,834 | $19,332 | $38,166 | $36,137 |
+| 1R, same bar | $291 | −$6,939 | −$6,648 | −$9,489 |
+| 1.5R, next bar | $21,932 | $25,807 | $47,738 | $44,595 |
+| 1.5R, same bar | $9,835 | $4,629 | $14,464 | $11,089 |
+| 2R, next bar | $22,730 | $27,725 | $50,455 | $47,490 |
+| 2R, same bar | $15,645 | $15,949 | $31,594 | $28,345 |
+| 3R, next bar | $23,739 | $28,818 | $52,556 | $49,442 |
+| 3R, same bar | $21,340 | $25,349 | $46,689 | $43,290 |
+
+- **Why it loses:** at 1R (next bar) the move saved 528 losing trades (+$34,396). It also cut 206 trades that went
+  on to win: they made $48,257 as built and −$340 with the move. Net: −$14,200. At every trigger, the winners cut were
+  worth more than the losers saved.
+- **What changes at each trigger:**
+  - The overnight trade has no target and rarely goes 1.5R (0.75 ADR) its way: 4 trades change at 1.5R, none at 2R
+    or 3R.
+  - The IB's target is 2R, so 2R and 3R never fire there.
+  - At 2R and 3R only the ORB changes.
+- **The ORB in the same-bar version:** its R is 0.10 ADR, so the trigger and the entry often sit inside one 5-minute
+  bar. In that version it loses money at 0.5R to 1.5R.
+- **The pyramid without its lock:** $29,969 against $32,469 (half A −$1,457, half B −$1,043).
+
+**Evaluations** (one started on every session, traded alone to its pass or fail; `evals.csv`)
+
+The Topstep 150K Combine is a follow-up (`evals_topstep150k.csv`), included because the plan buys most of its
+evaluations there. Pass rates, half A / half B:
+
+| Version | Topstep 50K Combine | Lucid 50K (40% rule) | Topstep 150K Combine (follow-up) |
+|---|---|---|---|
+| As built | 36.1% / 38.0% | 35.6% / 39.3% | 27.0% / 28.2% |
+| 0.5R, next bar | 41.7% / 37.4% | 41.1% / 42.2% | 32.7% / 30.0% |
+| 0.5R, same bar | 27.7% / 30.3% | 30.3% / 35.0% | 20.2% / 19.5% |
+| 1R, next bar | 37.0% / 36.0% | 35.0% / 38.8% | 30.7% / 30.3% |
+| 1R, same bar | 36.4% / 35.8% | 34.4% / 38.7% | 28.3% / 28.9% |
+| 1.5R to 3R, either bar | 35.0–36.1% / 37.8–38.2% | 34.9–35.6% / 39.2–39.3% | 27.0–27.8% / 28.2–29.1% |
+
+**Passes per evaluation slot** (follow-up; `eval_speed.csv`)
+- At 0.5R with the next-bar rule, more evaluations pass, but each one lasts longer. The move turns losing days into
+  flat ones, and winning days too.
+- The plan runs a fixed number of evaluations at once and buys at most one a session. So what counts is passes per
+  evaluation slot, and that falls at every trigger in both bar versions.
+- Each cell below gives passes per 100 sessions of one slot, then the pass rate and the sessions an evaluation lasts.
+
+| Version | Topstep 50K | Topstep 150K | Lucid 50K (40%) | Lucid 150K (40%) |
+|---|---|---|---|---|
+| As built | 6.47 (37.2%, 5.7) | 5.12 (27.7%, 5.4) | 5.64 (37.7%, 6.7) | 4.51 (29.3%, 6.5) |
+| 0.5R, next bar | 4.93 (39.2%, 8.0) | 3.95 (31.1%, 7.9) | 4.75 (41.7%, 8.8) | 3.54 (31.1%, 8.8) |
+| 0.5R, same bar | 3.58 (29.2%, 8.2) | 2.41 (19.8%, 8.2) | 3.70 (33.0%, 8.9) | 2.43 (21.6%, 8.9) |
+| 1R, next bar | 5.97 (36.5%, 6.1) | 4.96 (30.5%, 6.1) | 5.48 (37.2%, 6.8) | 4.26 (29.2%, 6.9) |
+| 1R, same bar | 5.92 (36.1%, 6.1) | 4.72 (28.7%, 6.1) | 5.45 (36.9%, 6.8) | 4.22 (28.6%, 6.8) |
+
+**Accounts** (reported, not decided on; `accounts.csv`)
+
+Two runs: one 50K account on every session (`monthly_report.py`'s book), and Topstep 50K's 5 XFAs + 5 Combines from
+Dec 20 2019. Each cell is next bar / same bar.
+
+| Version | One 50K account, 3 legs | With the ORB leg | Topstep 5 + 5 |
+|---|---|---|---|
+| As built | $162,294 | $215,482 | $601,365 (400 payouts) |
+| 0.5R | $127,296 / $110,701 | $150,517 / $46,412 | $367,845 / $310,454 |
+| 1R | $148,981 / $141,854 | $186,041 / $71,623 | $540,720 / $550,166 |
+| 1.5R | $156,535 / $155,817 | $200,962 / $113,564 | $555,466 / $556,360 |
+| 2R | $162,294 / $162,294 | $210,059 / $161,052 | $594,139 / $594,044 |
+| 3R | $162,294 / $162,294 | $216,235 / $203,333 | $595,631 / $595,631 |
+| Pyramid without its lock | $157,612 | $210,800 | $601,997 (406 payouts) |
+
+**The plan with the indicator's defaults** (`plan_summary.csv`)
+
+The plan is "Lucid 50K 40% + ORB on Auto": 205 starts, 36 months each, 30% tax. The move applies to every funded leg
+and every evaluation trade. Figures are 3 years after tax. The last column compares each start with the same start
+as built: the number of starts that made more, and the median change.
+
+| Version | Typical | Weak tenth | Broke | Held-out: typical, broke | Start by start: more in, median change |
+|---|---|---|---|---|---|
+| As built | $266,619 | $150,040 | 1.0% | $236,214, 1.9% | – |
+| 0.5R, next bar | $95,990 | $9,773 | 0.5% | $13,772, 1.9% | 5 of 205, −$146,714 |
+| 0.5R, same bar | $3,555 | $70 | 7.8% | $177, 15.4% | 0, −$247,266 |
+| 1R, next bar | $199,602 | $52,796 | 2.4% | $62,694, 9.6% | 35, −$58,905 |
+| 1R, same bar | $98,214 | $27,656 | 3.4% | $51,818, 13.5% | 0, −$170,043 |
+| 1.5R, next bar | $272,330 | $100,729 | 2.4% | $179,566, 7.7% | 89, −$12,464 |
+| 1.5R, same bar | $166,844 | $80,207 | 2.4% | $106,320, 7.7% | 17, −$97,932 |
+| 2R, next bar | $251,069 | $140,717 | 1.0% | $214,354, 1.9% | 112, +$3,787 |
+| 2R, same bar | $229,468 | $129,730 | 1.0% | $195,046, 1.9% | 23, −$41,476 |
+| 3R, next bar | $279,078 | $151,947 | 1.0% | $229,741, 1.9% | 136, +$10,464 |
+| 3R, same bar | $250,819 | $141,409 | 1.0% | $206,216, 1.9% | 80, −$6,076 |
+| Pyramid without its lock | $205,620 | $88,543 | 2.4% | $192,280, 3.8% | 45, −$35,996 |
+| *Follow-up:* evaluations only, 0.5R, next bar | $220,250 | $75,870 | 0.5% | $96,986, 1.9% | 49, −$54,734 |
+| *Follow-up:* evaluations only, 0.5R, same bar | $89,435 | $4,072 | 1.5% | $27,086, 3.8% | 3, −$176,345 |
+| *Follow-up:* evaluations only, 1R, next bar | $198,520 | $107,250 | 2.0% | $123,870, 5.8% | 76, −$26,047 |
+| *Follow-up:* evaluations only, 1R, same bar | $183,028 | $82,647 | 2.0% | $99,356, 5.8% | 64, −$34,729 |
+
+- **"Evaluations only"** keeps the funded legs as built and moves the stop in evaluation trades alone
+  (`plan_extra_*.csv`).
+- It made less too. At 0.5R (next bar) the plan bought fewer Topstep 150K Combines (a median 148 against 163). Its
+  payouts before costs also fell, to a median $501,473 against $576,624.
+- The slower evaluations above are the likely reason.
+
+**Against the decision rules**
+1. **Legs:** no version raises overnight + IB + ORB in both halves in both bar versions.
+   - Closest: 3R next bar (+$1,124 in half A, −$934 in half B) and 2R next bar (+$115, −$2,026).
+   - Every same-bar version is lower in both halves.
+2. **Evaluations:** no version raises the Topstep 50K and Lucid 50K pass rates in both halves in both bar versions,
+   nor either account's alone.
+   - 0.5R next bar raises Lucid 50K in both halves, but Topstep 50K only in half A, and the same-bar version lowers
+     both.
+   - So no partial run was called for. The evaluations-only plan above is a follow-up.
+3. **Plan:** no version raises the typical result in all 205 starts and in the 52 held-out starts without more broke
+   starts, in both bar versions.
+   - The closest is 3R next bar. It made more in 136 of 205 starts, but in only 22 of the 52 held-out starts ($229,741
+     against $236,214).
+   - The same-bar 3R made less ($250,819).
+   - 3R changes 186 ORB trades and a few evaluation trades. So its +$12,459 in all starts and −$6,473 in held-out
+     starts show how far the plan moves when a small part of its trading changes.
+- **The pyramid keeps its lock:** without it, the pyramid makes less in both halves and the plan's typical 3 years
+  fall to $205,620.
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz, NQFUT_V.npz and SPXUSD.npz, as in "Your original MNQ file" -> Reproduce
+ONR_OD_K=0.05 python3 -I be_test.py $FD results_mnq_dec2/results_be_r10              # asserts its checks first
+ONR_OD_K=0.05 python3 -I be_test.py $FD results_mnq_dec2/results_be_r10 evals150     # the follow-ups
+ONR_OD_K=0.05 python3 -I be_test.py $FD results_mnq_dec2/results_be_r10 eval_speed
+ONR_OD_K=0.05 python3 -I be_test.py $FD results_mnq_dec2/results_be_r10 plan_extra
+```
 
 ## Every month of the backtest (Dec 3 2026; `monthly_report.py` → `results_mnq_dec2/results_monthly_k05/`)
 
