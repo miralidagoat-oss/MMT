@@ -425,6 +425,7 @@ forecast below, which is where the 60-session pause failed.
 - The edge is cut 0 / 15 / 30% with weights 0.25 / 0.5 / 0.25, charged on every contract and on the pause's paper book.
   Per contract entered the edge is $18.69 in the backtest and $17.75 at 0.75 tick, over 2,064 entries.
 - The late-night layer needs the 1-minute NQ file, which is not in this container, so every entry is on time here.
+- Broke counts every start with a year 1 (758 here, as in `forecast2.py`); the 3-year figures, the 242 with 3 years.
 
 | Before tax, starts from Jan 2023 | Without the pause: most likely (80% range) | mean | With the pause: most likely (80% range) | mean |
 |---|---|---|---|---|
@@ -4281,10 +4282,11 @@ round 7's 5-minute engine: 98.7-100% of sessions within $10. Correlation with th
 ## The funded pause, on and off (Dec 2 2026; `pause_off_orig.py`, `pause_off_blind.py` -> `results_pause_off/`)
 
 **Run on the rebuild, not your MNQ file** (note added Dec 2 2026). On your files the same comparison for the original
-settings (the 2023 starts, 0.75 tick a fill, no edge cut, every entry on time; 3-year median before tax, 80% range) is
-$316,726 ($265,738 - $356,553, 0.3% broke) with the pause and $305,085 ($185,961 - $348,987, 1.2% broke) without it:
-step "1 + fills 0.75 tick" in `results_mnq_dec2/results_forecast_k05/` and `results_forecast_k05_nopause/`. The blind
-settings were not rerun.
+settings (the 258 starts in 2023, 0.75 tick a fill, no edge cut, every entry on time; 3-year median before tax of the
+242 with 3 years, 80% range; broke of all 258) is $316,726 ($265,738 - $356,553, 0.4% broke) with the pause and
+$305,085 ($185,961 - $348,987, 3.5% broke) without it, and 64% of starts make more with it. No start ends 3 years
+below $0. These are the 2023 starts of step "1 + fills 0.75 tick" in `results_mnq_dec2/results_forecast_k05/` and
+`results_forecast_k05_nopause/`. The blind settings were not rerun.
 
 Same setup as the uncut table: 0.05, the plan, 242 starts in 2023, 0.75 tick a fill + $1, no edge cut, no late nights.
 The pause-on runs reproduce forecast2's "1 + fills 0.75 tick" ($349,082) and blind3's "blind, 0.75 tick" ($150,871).
