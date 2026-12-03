@@ -1,0 +1,21 @@
+ledger vs ladder at month 18: 258 of 258 within $1.50, largest gap $0.50
+months | before tax median (p10-p90) | after tax median | >= $35k after tax | >= $45k after tax | pocket
+12: $758 ($-997-$6,806) | $530 | 0.0% | 0.0% | $1,408
+15: $3,010 ($-573-$32,363) | $2,107 | 4.7% | 2.7% | $1,408
+18 (547 days): $23,257 ($554-$78,201) | $16,280 | 22.1% | 13.2% | $1,408
+Jun 30 2028 from Dec 8 2026 (570 days): $27,255 ($1,079-$93,591) | $19,079 | 23.6% | 17.1% | $1,408
+21: $43,308 ($3,593-$144,802) | $30,316 | 45.0% | 29.5% | $1,408
+24: $67,094 ($17,115-$161,813) | $46,965 | 69.0% | 53.5% | $1,408
+day 570: profit sitting in funded accounts, not paid out: median $5,567; if all of it were paid out (90%, then 30% tax): median $24,333, >= $35k 31.0%, >= $45k 24.8%
+  start 2023-01: 21 starts, day 570 after tax median $1,211, >= $35k 0%
+  start 2023-02: 20 starts, day 570 after tax median $2,906, >= $35k 0%
+  start 2023-03: 23 starts, day 570 after tax median $2,436, >= $35k 0%
+  start 2023-04: 20 starts, day 570 after tax median $1,961, >= $35k 0%
+  start 2023-05: 23 starts, day 570 after tax median $2,762, >= $35k 0%
+  start 2023-06: 22 starts, day 570 after tax median $17,644, >= $35k 36%
+  start 2023-07: 21 starts, day 570 after tax median $57,231, >= $35k 57%
+  start 2023-08: 23 starts, day 570 after tax median $29,237, >= $35k 48%
+  start 2023-09: 21 starts, day 570 after tax median $32,074, >= $35k 43%
+  start 2023-10: 22 starts, day 570 after tax median $34,161, >= $35k 50%
+  start 2023-11: 22 starts, day 570 after tax median $33,003, >= $35k 32%
+  start 2023-12: 20 starts, day 570 after tax median $27,801, >= $35k 15%
