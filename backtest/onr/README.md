@@ -6,6 +6,15 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Your plan with the indicator's defaults, and indicator v2.7.6 (Dec 3 2026).** Run with the indicator's defaults
+  on your files (drive 0.05, 205 starts, 30% tax), the main edition (Lucid 50K on the 40% rule, the ORB leg on Auto) has
+  a typical $266,619 after 3 years (weak tenth $150,040; held-out starts $236,214). The add-on edition has $261,648
+  ($145,723; $237,274) and the published three-leg plan $248,259. At 1 tick of slippage on every fill: $228,775 /
+  $225,580 against $216,622. Start by start the ORB leg made more than the same plan without it in 150 (main) and 148
+  (add-on) of 205 starts, a median $19,513 / $21,261 more, and the same shares went broke (1.0%; 2.0% at 1 tick). The
+  40% rule and the add-on make no real difference. v2.7.5's 150K / 50K range rule cost more than $10k in 30 (main) / 31
+  (add-on) starts, up to $166,661, and $16,296 / $15,968 a start on average, so v2.7.6 drops it: the panel says 150K at
+  the plan's 150K step whatever NQ's range. See *Your plan with the indicator's defaults* below.
 - **Your original MNQ file again (Dec 2 2026): the Dec 1-2 results rerun on it.** The Dec 1-2 sections below were run
   on a rebuild from full-size NQ and ES 1-minute exports, not on your MNQ file, and on your files almost every figure is
   lower. At drive 0.05, one funded 50K account made $165,709 from Dec 20 2019 to Nov 20 2026 ($78,865 in the tuning
@@ -114,6 +123,172 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Your plan with the indicator's defaults, and indicator v2.7.6 (Dec 3 2026; `plan_orb.py` → `results_mnq_dec2/results_plan_orb/`)
+
+The plan's published figures (`friend_ladder8.py`, *Your plan on your file* below) trade the book's three legs, with
+the add-on at Lucid 50K. The indicator's defaults differ in three ways:
+- the ORB leg is on Auto: it runs in Topstep 50K / 150K XFAs once the PLAN box is ticked at the Topstep 150K step;
+- the main edition's Lucid 50K evals use the 40% rule at $88.20 (the add-on edition's: the add-on, $98.20);
+- v2.7.5's panel line "Next Topstep Combine" said 50K, not 150K, at that step while NQ's 14-day range was below 151
+  points (the range rule).
+
+`plan_orb.py` runs the plan with each of these on your original files at drive 0.05: his order, 205 starts every 5
+sessions from Dec 2019 to Nov 2023, 36 months each, 30% tax, no pause. It runs at 0, 0.75 and 1 tick of slippage on
+every fill of every eval and funded account. It is `friend_ladder8.py` with two hooks:
+- at the Topstep 150K step, Auto turns the ORB leg on for new Topstep 50K / 150K XFAs, and for the open ones from the
+  next session;
+- with the range rule, a new Topstep Combine at that step is 150K while NQ's 14-day range is at least 151 points, else
+  50K (`plan_search.py`'s "RANGE:T150n:T50n").
+
+**Checks:**
+- At 0 ticks the published variant reproduces `results_friend_ladder8_k05/runs.csv` (his order), every column of
+  every start; `plan_orb.py` checks this itself.
+- At 0.75 and 1 tick the published variant gives the same rows on the plain account class (`account.FundedAccount`)
+  as on `r7_accounts.Funded7` with the book's legs (`plan_orb_parity.py`).
+- `plan_orb_check.py` recomputes every summary column from the runs with pandas: all match at all three slippages.
+- It also checks that each variant equals its base, start by start, until the plan step where they differ: 8 pairs at
+  each slippage, 205 of 205 starts each.
+- `plan_orb_trace.py` traces Topstep's pool in the starts where the range rule cost the most (below).
+
+Figures are 3 years after tax. "Broke" is a restart with less spare cash than a Lucid 25K eval: the business ran dry and
+the pocket started again. "Held-out" is the 52 starts of Dec 2022 - Nov 2023. The last column compares each start with
+the same start in the published plan: the number of starts that made more, and the median of the 205 differences. The
+bold rows are the editions' v2.7.6 defaults.
+
+**No slippage** (results_mnq_dec2/results_plan_orb/summary_slip0.csv)
+
+| Variant | 3 years: typical, weak tenth | Years 1 / 2 / 3, typical | Broke / any restart | Pocket: typical, p90 | Held-out starts: typical, broke | Against the published plan, start by start: better in, median change |
+|---|---|---|---|---|---|---|
+| Published plan: add-on at Lucid 50K, no ORB leg | $248,259, $131,596 | $9,838 / $108,190 / $143,579 | 1.0% / 5.4% | $805, $1,408 | $219,320, 1.9% | - |
+| 40% rule at Lucid 50K, no ORB leg | $264,513, $131,970 | $9,412 / $105,149 / $143,579 | 1.0% / 5.4% | $805, $1,408 | $219,032, 1.9% | 86 of 205, -$246 |
+| Add-on, no ORB leg, + range rule | $249,646, $133,059 | $9,838 / $103,157 / $143,834 | 1.0% / 5.4% | $805, $1,408 | $219,320, 1.9% | 99 of 205, +$0 |
+| 40% rule, no ORB leg, + range rule | $264,513, $132,856 | $9,412 / $102,824 / $143,834 | 1.0% / 5.4% | $805, $1,408 | $219,032, 1.9% | 78 of 205, -$334 |
+| **Add-on + ORB on Auto (add-on edition, v2.7.6)** | $261,648, $145,723 | $9,838 / $117,907 / $147,499 | 1.0% / 5.4% | $805, $1,408 | $237,274, 1.9% | 148 of 205, +$21,261 |
+| Add-on + ORB in Topstep 50K / 150K from the start | $255,773, $150,683 | $9,791 / $117,294 / $147,499 | 1.0% / 5.4% | $805, $1,408 | $229,288, 1.9% | 152 of 205, +$20,799 |
+| Add-on + ORB in every Topstep XFA from the start | $258,059, $130,389 | $11,010 / $121,416 / $127,883 | 1.0% / 5.9% | $855, $1,408 | $221,261, 1.9% | 115 of 205, +$11,444 |
+| Add-on + ORB in every funded account (On) | $191,491, $68,705 | $4,182 / $80,173 / $110,874 | 2.9% / 21.0% | $1,207, $1,660 | $213,754, 9.6% | 75 of 205, -$34,854 |
+| **40% rule + ORB on Auto (main edition, v2.7.6)** | $266,619, $150,040 | $9,308 / $116,828 / $148,747 | 1.0% / 5.4% | $805, $1,408 | $236,214, 1.9% | 148 of 205, +$20,562 |
+| 40% rule + ORB in Topstep 50K / 150K from the start | $267,648, $153,788 | $9,275 / $115,398 / $148,746 | 1.0% / 5.4% | $805, $1,408 | $228,140, 1.9% | 147 of 205, +$20,268 |
+| 40% rule + ORB in every funded account (On) | $199,919, $68,392 | $4,448 / $81,811 / $111,824 | 2.9% / 20.5% | $1,207, $1,660 | $213,978, 9.6% | 75 of 205, -$30,223 |
+| Add-on + ORB on Auto + range rule (v2.7.5 add-on edition) | $261,731, $145,715 | $9,838 / $111,465 / $145,340 | 1.0% / 5.4% | $805, $1,408 | $237,274, 1.9% | 139 of 205, +$18,548 |
+| 40% rule + ORB on Auto + range rule (v2.7.5 main edition) | $266,619, $149,466 | $9,308 / $112,731 / $147,302 | 1.0% / 5.4% | $805, $1,408 | $236,214, 1.9% | 137 of 205, +$16,261 |
+
+**0.75 tick of slippage on every fill** (results_mnq_dec2/results_plan_orb/summary_slip0.75.csv)
+
+| Variant | 3 years: typical, weak tenth | Broke / any restart | Held-out starts: typical, broke | Against the published plan, start by start: better in, median change |
+|---|---|---|---|---|
+| Published plan: add-on at Lucid 50K, no ORB leg | $220,530, $120,625 | 3.4% / 8.8% | $190,150, 9.6% | - |
+| 40% rule at Lucid 50K, no ORB leg | $218,988, $120,881 | 3.4% / 8.8% | $189,012, 9.6% | 92 of 205, -$292 |
+| Add-on, no ORB leg, + range rule | $221,181, $121,669 | 3.4% / 8.8% | $190,150, 9.6% | 60 of 205, +$0 |
+| 40% rule, no ORB leg, + range rule | $220,278, $121,279 | 3.4% / 8.8% | $189,012, 9.6% | 79 of 205, -$1,137 |
+| **Add-on + ORB on Auto (add-on edition, v2.7.6)** | $234,165, $144,744 | 3.4% / 8.8% | $218,517, 9.6% | 164 of 205, +$30,901 |
+| Add-on + ORB in Topstep 50K / 150K from the start | $233,975, $144,588 | 3.4% / 8.8% | $218,712, 9.6% | 169 of 205, +$30,647 |
+| Add-on + ORB in every Topstep XFA from the start | $240,841, $144,192 | 5.4% / 11.7% | $229,524, 11.5% | 157 of 205, +$36,080 |
+| Add-on + ORB in every funded account (On) | $188,089, $63,819 | 6.3% / 22.9% | $200,530, 11.5% | 108 of 205, +$11,296 |
+| **40% rule + ORB on Auto (main edition, v2.7.6)** | $239,700, $153,142 | 3.4% / 8.8% | $218,957, 9.6% | 177 of 205, +$32,892 |
+| 40% rule + ORB in Topstep 50K / 150K from the start | $233,515, $149,399 | 3.4% / 8.8% | $217,910, 9.6% | 174 of 205, +$29,802 |
+| 40% rule + ORB in every funded account (On) | $177,392, $56,553 | 5.4% / 24.9% | $194,541, 9.6% | 99 of 205, -$3,799 |
+| Add-on + ORB on Auto + range rule (v2.7.5 add-on edition) | $234,165, $144,987 | 3.4% / 8.8% | $218,517, 9.6% | 144 of 205, +$23,072 |
+| 40% rule + ORB on Auto + range rule (v2.7.5 main edition) | $239,739, $153,326 | 3.4% / 8.8% | $218,957, 9.6% | 157 of 205, +$24,105 |
+
+**1 tick of slippage on every fill** (results_mnq_dec2/results_plan_orb/summary_slip1.csv)
+
+| Variant | 3 years: typical, weak tenth | Broke / any restart | Held-out starts: typical, broke | Against the published plan, start by start: better in, median change |
+|---|---|---|---|---|
+| Published plan: add-on at Lucid 50K, no ORB leg | $216,622, $100,842 | 2.0% / 8.3% | $173,570, 5.8% | - |
+| 40% rule at Lucid 50K, no ORB leg | $213,753, $100,114 | 2.0% / 8.3% | $164,582, 5.8% | 80 of 205, -$224 |
+| Add-on, no ORB leg, + range rule | $217,024, $100,842 | 2.0% / 8.3% | $173,570, 5.8% | 90 of 205, +$0 |
+| 40% rule, no ORB leg, + range rule | $217,018, $100,114 | 2.0% / 8.3% | $164,582, 5.8% | 73 of 205, -$617 |
+| **Add-on + ORB on Auto (add-on edition, v2.7.6)** | $225,580, $112,536 | 2.0% / 8.3% | $201,352, 5.8% | 161 of 205, +$33,378 |
+| Add-on + ORB in Topstep 50K / 150K from the start | $226,436, $117,060 | 2.0% / 8.3% | $202,474, 5.8% | 164 of 205, +$34,730 |
+| Add-on + ORB in every Topstep XFA from the start | $242,127, $120,271 | 3.4% / 10.7% | $214,849, 9.6% | 152 of 205, +$31,772 |
+| Add-on + ORB in every funded account (On) | $185,438, $60,096 | 7.8% / 22.0% | $208,986, 11.5% | 117 of 205, +$12,846 |
+| **40% rule + ORB on Auto (main edition, v2.7.6)** | $228,775, $114,385 | 2.0% / 8.3% | $192,072, 5.8% | 157 of 205, +$28,630 |
+| 40% rule + ORB in Topstep 50K / 150K from the start | $226,362, $119,186 | 2.0% / 8.3% | $191,932, 5.8% | 158 of 205, +$31,564 |
+| 40% rule + ORB in every funded account (On) | $198,071, $53,562 | 8.8% / 24.4% | $209,409, 11.5% | 119 of 205, +$12,865 |
+| Add-on + ORB on Auto + range rule (v2.7.5 add-on edition) | $225,580, $113,423 | 2.0% / 8.3% | $201,352, 5.8% | 139 of 205, +$18,526 |
+| 40% rule + ORB on Auto + range rule (v2.7.5 main edition) | $228,775, $114,869 | 2.0% / 8.3% | $192,072, 5.8% | 137 of 205, +$15,982 |
+
+**The ORB leg on Auto** against the same plan without it, start by start:
+
+| Edition | No slippage: better in, median change (mean) | 0.75 tick | 1 tick |
+|---|---|---|---|
+| Main (40% rule) | 150 of 205, +$19,513 (+$27,652) | 170, +$32,508 (+$49,572) | 157, +$28,906 (+$40,498) |
+| Add-on | 148 of 205, +$21,261 (+$27,857) | 164, +$30,901 (+$42,792) | 161, +$33,378 (+$38,517) |
+
+- The broke and restart shares are the same with and without it at every slippage. It starts at the plan's 150K step
+  (a typical month 12.3), after the fragile first year.
+- On in every funded account from the start (the input's "On"), more starts went broke: 2.9% against 1.0% with no
+  slippage, 5.4% (main) / 6.3% (add-on) against 3.4% at 0.75 tick, and 8.8% / 7.8% against 2.0% at 1 tick. A fifth
+  to a quarter of those starts restarted (20.5% to 24.9%). Keep Auto.
+
+**The range rule cost money, so v2.7.6 drops it.** Added to each edition's defaults, start by start:
+
+| Edition | Slippage | Starts changed | Made more (median gain) | Made less | More than $10k less (worst) | More than $10k more | Mean change |
+|---|---|---|---|---|---|---|---|
+| Main | 0 | 154 | 113 (+$325) | 41 | 30 (-$166,661) | 2 | -$16,296 |
+| Main | 0.75 tick | 146 | 91 (+$402) | 55 | 39 (-$218,539) | 2 | -$25,486 |
+| Main | 1 tick | 144 | 88 (+$402) | 56 | 42 (-$197,057) | 3 | -$25,933 |
+| Add-on | 0 | 152 | 97 (+$402) | 55 | 31 (-$166,661) | 2 | -$15,968 |
+| Add-on | 0.75 tick | 147 | 96 (+$402) | 51 | 35 (-$218,540) | 2 | -$22,931 |
+| Add-on | 1 tick | 147 | 88 (+$363) | 59 | 40 (-$197,057) | 3 | -$24,671 |
+
+- Without the ORB leg it did little either way: median change $0 against the published plan.
+- It could act only while NQ's 14-day range was below 151 points: 114 sessions of your file, 108 of them from Dec 2019
+  to Sep 2021, none from Oct 2021 to Apr 2023, the last on May 23 2024.
+- Its four worst starts (Jun 10 to Jul 22 2020) are the same in both editions. The plan reached the 150K step at
+  months 12.3 to 13.6, in Jul-Aug 2021, while NQ's range was low, and the rule bought 10 50K Combines there.
+- From 1.9-2.0 months after the step to the end of the run, 50K accounts held all 5 of Topstep's funded slots and
+  all 5 waiting places. `plan_orb_trace.py` checks this at every session.
+- Those runs bought 1 or 2 150K Combines in 3 years, against 80 to 99 without the rule. In the model a Topstep XFA
+  does not close after a set number of payouts, and these 50K XFAs did not fail, so the slots never came free.
+
+**40% rule or add-on at Lucid 50K: no real difference.** With the ORB leg on Auto, the 40% rule made more than the
+add-on in 80 of 205 starts with no slippage (median change -$282), 103 at 0.75 tick (+$4) and 89 at 1 tick (-$114).
+Yet the medians differ by more ($266,619 against $261,648). The 205 results bunch by start year: with the leg, the
+2020 starts typically make about $460,000 and the others $194,000 to $237,000. So only 10 to 14 starts lie within
+$10,000 of the median, and it moves when a few starts change. Without the leg the 40% rule made less than the add-on
+in 119 of 205 starts (median change -$246), yet its median is $16,254 higher. Read the start-by-start counts. Each
+edition keeps its own default.
+
+**Month 18** (the plan's own reading, all 205 starts, after tax): the published plan $61,851, with 70.2% of starts at
+$35,000 or more. With the ORB leg on Auto: $63,311 (main, 68.8%) and $61,183 (add-on, 68.8%). At 1 tick: $53,181
+(65.9%), $56,074 (62.4%) and $55,923 (63.4%). The leg starts around month 12, so it changes little by month 18. These
+are not the forecast's month-18 figures above: those are the 2023 starts with the forecast's edge cut, which was not
+applied here.
+
+**Not in these figures:** the funded pause (out of the plan), Tradeify (left out: more starts go broke) and the
+forecast's edge cut.
+
+### Indicator v2.7.6 (Dec 3 2026; `make_v276.py`)
+
+No trading rule changed. In both editions:
+- The panel line "Next Topstep Combine" says 150K at your plan's 150K step, whatever NQ's range. While the NQ ADR is
+  below 151 it adds that a 150K XFA's legs are capped at 10 MNQ until the range rises. It no longer waits for the NQ
+  ADR before showing your plan's step.
+- YOUR PLAN in the header quotes the plan with the edition's defaults: the bold rows above, their 1-tick figures and
+  the ORB leg's start-by-start gain. The published three-leg figures stay as the reference.
+- The PLAN box's and the ORB input's tooltips say the same, and the header has a v2.7.6 note.
+- `make_v276.py` takes every figure from the result files. It refuses any input but the committed v2.7.5 files, and
+  each text it replaces must appear exactly once.
+- Both editions parse with no undeclared, reassigned or doubly declared names. They differ only where they did before:
+  the title, Lucid's default and their own figures.
+
+### Reproduce
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce below
+O=results_mnq_dec2/results_plan_orb
+for T in 0 0.75 1; do ONR_OD_K=0.05 python3 -I plan_orb.py $FD $O $T; done
+python3 -I plan_orb_check.py $O 0 0.75 1
+for T in 0.75 1; do ONR_OD_K=0.05 python3 -I plan_orb_parity.py $FD /tmp/plan_orb_parity $T $O/runs_slip$T.csv; done
+ONR_OD_K=0.05 python3 -I plan_orb_trace.py $FD
+# indicator v2.7.6 from the committed v2.7.5 files (commit d55e5f4); then compare with git diff
+git checkout d55e5f4 -- ../../indicators/onr_book.pine ../../indicators/onr_book_addon50.pine
+ONR_OD_K=0.05 python3 -I make_v276.py ../.. $FD
+```
 
 ## Your original MNQ file (Dec 2 2026): the Dec 1-2 results rerun on it (`results_mnq_dec2/`)
 
