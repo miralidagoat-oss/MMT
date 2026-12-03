@@ -710,7 +710,8 @@ def main(fd, out, what="all"):
                 rows.append(r)
                 if len(rows) % 205 == 0:
                     print(f"plan: {len(rows)} of {len(jobs)} runs", flush=True)
-        ref = [r for r in csv.DictReader(open(os.path.join(RES, "results_plan_orb", "runs_slip0.csv"))) if r["variant"] == PLAN_VARIANT]
+        rows.sort(key=lambda r: (VERSIONS.index(r["variant"]), r["start"]))   # a fixed order whatever the workers' timing
+        ref =[r for r in csv.DictReader(open(os.path.join(RES, "results_plan_orb", "runs_slip0.csv"))) if r["variant"] == PLAN_VARIANT]
         mine = sorted([r for r in rows if r["variant"] == "as built"], key=lambda r: r["start"])
         assert len(ref) == len(mine) == 205
         bad = 0
