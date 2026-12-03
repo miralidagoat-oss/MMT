@@ -1,0 +1,14 @@
+item_id,setup,item,real_60d_usd,last_5y_usd,all_years_usd
+book_gross,"One funded account, every session",Trading profit before commission,15238,120245,175616
+book_comm,"One funded account, every session",Commission at $1.00 per MNQ round turn,-189,-6120,-9907
+book_net,"One funded account, every session",Trading profit after commission,15049,114125,165709
+slot_payouts,One account slot (new eval whenever one ends),Payouts requested,578,58284,87632
+slot_lucid,One account slot (new eval whenever one ends),Lucid's 10% share,-58,-5828,-8763
+slot_fees,One account slot (new eval whenever one ends),Eval fees at $98.20,-589,-8347,-12373
+slot_net,One account slot (new eval whenever one ends),Net to you,-69,44109,66496
+slot_comm,One account slot (new eval whenever one ends),Commission paid in the accounts (already taken out before the payouts),-153,-5305,-8613
+pool_payouts,5 funded accounts + evals,Payouts requested,8435,402761,577902
+pool_lucid,5 funded accounts + evals,Lucid's 10% share,-844,-40276,-57790
+pool_fees,5 funded accounts + evals,Eval fees at $98.20,-1571,-59607,-82095
+pool_net,5 funded accounts + evals,Net to you,6021,302877,438017
+pool_comm,5 funded accounts + evals,Commission paid in the accounts (already taken out before the payouts),-955,-34311,-54509

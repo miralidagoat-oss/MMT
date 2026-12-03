@@ -1,0 +1,22 @@
+metric,label,value,unit
+eval_price,Eval price without the add-on,88.2,usd
+addon_price,The add-on's price per eval,10.0,usd
+pass_default_5y,"Eval pass rate, 40% rule, last 5 years",38.4,pct
+pass_addon_5y,"Eval pass rate, 50% add-on, last 5 years",37.4,pct
+slot_first_default_5y,"First payout after the first eval, median, 40% rule",49.0,days
+slot_first_addon_5y,"First payout after the first eval, median, 50% add-on",51.0,days
+net_current_5y,"Net a year, 40% rule, last 5 years",60600,usd
+net_addon_5y,"Net a year with the add-on at $10, last 5 years",57822,usd
+net_gain_5y,"Net a year gained with the add-on at $10, last 5 years",-2777,usd
+net_gain_free_5y,"Net a year gained if the add-on were free, last 5 years",-1557,usd
+breakeven_price,"Add-on price per eval at which it pays for itself, last 5 years",0.0,usd
+worst_current_5y,"Worst full year, 40% rule, last 5 years",44874,usd
+worst_addon_5y,"Worst full year with the add-on at $10, last 5 years",40308,usd
+worst12_current_5y,"Worst 12 months, 40% rule, last 5 years",2872,usd
+worst12_addon_5y,"Worst 12 months with the add-on at $10, last 5 years",4266,usd
+net_gain_early,"Net a year gained with the add-on at $10, Dec 20 2019 - Nov 14 2021",979,usd
+band_net_5y,"Noise band for net a year, last 5 years (8 placebo runs)",4184,usd
+band_net_early,"Noise band for net a year, Dec 20 2019 - Nov 14 2021 (8 placebo runs)",14449,usd
+band_worst_5y,"Noise band for the worst full year, last 5 years (8 placebo runs)",3964,usd
+rule5y_at_10,Rule 5Y at the add-on's $10,0,count
+evals_year_addon_5y,"Evals bought a year with the add-on, last 5 years",122.0,count

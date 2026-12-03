@@ -1,0 +1,6 @@
+id,accounts,net_per_year_usd,worst_full_year_usd,losing_full_years,deepest_drop_usd,worst_12_months_usd,longest_gap_months,months_with_payout_pct,evals_per_year,most_cash_out_usd,total_net_5y_usd,eval_pass_pct,months_positive_pct,month_p50_usd,month_p10_usd,funded_with_payout_pct,payouts,average_payout_usd
+B1,1,13840,10787,0.0,-1710,3511,6.7,66.9,18.8,-823,67929,38.2,66.9,1130,-380,57.5,53.2,1601
+B2,2,28470,20106,0.0,-2850,4872,6.6,78.2,37.4,-1449,139714,40.9,73.4,2063,-570,56.1,108.9,1603
+B3,3,41307,30988,0.0,-4275,2803,6.6,78.2,55.4,-1963,202706,41.3,76.8,3142,-855,54.8,158.8,1599
+B4,4,55293,40175,0.0,-5890,10523,6.7,78.2,70.3,-2502,271299,39.8,76.8,4194,-1045,55.7,206.9,1633
+B5,5,69077,49362,0.0,-6935,13491,6.7,78.2,86.1,-2834,338930,40.4,76.8,4725,-1330,57.1,257.6,1635

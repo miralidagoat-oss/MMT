@@ -1,0 +1,15 @@
+window,year,period,current_net_usd,addon_net_usd,difference_usd,current_payouts,addon_payouts,current_evals_bought,addon_evals_bought,current_eval_pass_pct,addon_eval_pass_pct
+last 5 years,2021,Nov 15 - Dec 31,-353,-393,-40,0.0,0.0,17.0,17.0,24.1,27.8
+last 5 years,2022,full year,70359,65224,-5135,60.0,57.0,119.5,118.0,37.9,37.2
+last 5 years,2023,full year,44874,40308,-4566,38.0,37.0,110.0,133.0,28.3,29.9
+last 5 years,2024,full year,53911,55998,2087,43.0,48.0,123.0,135.0,40.2,39.2
+last 5 years,2025,full year,47605,49986,2382,47.0,50.0,112.0,118.0,50.5,50.0
+last 5 years,2026,Jan 1 - Nov 20,79884,67308,-12576,60.0,53.0,77.0,89.0,51.3,47.3
+all years,2019,from Dec 20,-397,-442,-45,0.0,0.0,4.5,4.5,,
+all years,2020,full year,54186,65153,10967,44.0,49.0,115.5,93.5,36.6,36.5
+all years,2021,full year,69047,59255,-9792,55.0,47.0,125.0,151.0,34.6,28.8
+all years,2022,full year,70227,88525,18298,60.0,70.0,121.0,109.0,37.2,38.8
+all years,2023,full year,44874,40308,-4566,38.0,37.0,110.0,133.0,28.3,29.9
+all years,2024,full year,53911,55998,2087,43.0,48.0,123.0,135.0,40.2,39.2
+all years,2025,full year,47605,49986,2382,47.0,50.0,112.0,118.0,50.5,50.0
+all years,2026,Jan 1 - Nov 20,79884,67308,-12576,60.0,53.0,77.0,89.0,51.3,47.3

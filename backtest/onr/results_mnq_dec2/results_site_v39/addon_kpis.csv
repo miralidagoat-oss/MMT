@@ -1,0 +1,26 @@
+metric,label,current,addon,unit,source
+eval_price,Eval price (with the add-on: $88.20 + $10),88.2,98.2,usd,setup
+eval_pass,Eval pass rate (an eval started on every session),38.4,37.4,pct,report
+eval_days_median,"Sessions to pass, median",7.0,6.0,sessions,report
+eval_days_p90,"Sessions to pass, 90th percentile",13.0,11.0,sessions,report
+eval_fail_median,"Sessions to fail, median",5.0,4.0,sessions,report
+evals_per_funded,Evals bought per funded account,2.6,2.7,count,report
+fees_per_funded,Eval fees per funded account,230.0,263.0,usd,report
+funded_paid,Funded accounts that reach a payout,54.9,55.3,pct,report
+funded_avg_payouts,"Payouts per funded account, average",1.1,1.1,count,report
+funded_avg_net,"Paid to you per funded account, average (after Lucid's 10%)",1434.0,1464.0,usd,report
+slot_first_median,"One account slot: days from the first eval to the first payout, median",49.0,51.0,days,report
+slot_within_30,One account slot: first payout within 30 days,22.5,24.3,pct,report
+slot_within_90,One account slot: first payout within 90 days,78.6,74.0,pct,report
+slot_evals_before,"One account slot: evals bought before the first payout, average",4.3,5.3,count,report
+pool_net_year,5 funded + 5 evals: net a year,60600.0,57822.0,usd,pool
+pool_worst_year,5 funded + 5 evals: worst full year (2022-2025),44874.0,40308.0,usd,pool
+pool_worst_12m,5 funded + 5 evals: worst 12 months,2872.0,4266.0,usd,pool
+pool_gap,5 funded + 5 evals: longest wait for a payout,8.38,8.61,months,pool
+pool_months_paid,5 funded + 5 evals: months with a payout,75.74,74.33,pct,pool
+pool_deepest_drop,5 funded + 5 evals: deepest drop in cumulative net,-11466.0,-13552.0,usd,pool
+pool_total,"5 funded + 5 evals: total net, 5 years",297257.0,283728.0,usd,pool
+pool_cash_low,5 funded + 5 evals: most cash out of pocket,-2205.0,-2340.0,usd,pool
+pool_payouts,5 funded + 5 evals: payouts in 5 years,249.1,248.8,count,pool
+pool_evals_year,5 funded + 5 evals: evals bought a year,111.4,122.0,count,pool
+pool_pass_pct,5 funded + 5 evals: share of the evals it bought that passed,40.91,39.98,pct,pool

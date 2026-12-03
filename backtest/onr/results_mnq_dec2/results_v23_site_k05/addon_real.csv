@@ -1,0 +1,11 @@
+metric,label,current,addon,unit
+eval_price,Eval price,88.2,98.2,usd
+evals_finished,Evals finished (one started every session),51,50,count
+evals_passed,Evals passed,32,28,count
+eval_pass,Eval pass rate,62.7,56.0,pct
+slot_payouts,One account bought on the first day: payouts,0,1,count
+slot_evals,One account bought on the first day: evals bought,4,6,count
+slot_net,One account bought on the first day: net to you,-352.8,-68.78,usd
+pool_payouts,5 funded + 5 evals: payouts,10,10,count
+pool_evals,5 funded + 5 evals: evals bought,18,16,count
+pool_net,5 funded + 5 evals: net to you,6352.09,6020.62,usd

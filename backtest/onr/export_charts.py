@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import account  # noqa: E402
 from account import FEE_TAG, RULES, EvalAccount, FundedAccount, funded_size, run_eval, run_funded  # noqa: E402
 from account import is_half  # noqa: E402
-from engine import PV, Sessions, adr_seed, bracket_exit, load_npz, news_night, rth_sessions  # noqa: E402
+from engine import OD_K, PV, Sessions, adr_seed, bracket_exit, load_npz, news_night, rth_sessions  # noqa: E402
 from portfolio import pool  # noqa: E402
 
 COMM = account.COMM_RT
@@ -56,6 +56,17 @@ REAL_BY_PLAN = {(0.4, 5): dict(trades=77, net=15719, slot_payouts=[822, 763], sl
                 (0.4, 4): dict(trades=77, net=15719, slot_payouts=[822, 763], slot_evals=1, pool=(10, 7924, 10)),
                 (0.5, 5): dict(trades=77, net=15719, slot_payouts=[557], slot_evals=4, pool=(10, 12787, 21)),
                 (0.5, 4): dict(trades=77, net=15719, slot_payouts=[557], slot_evals=4, pool=(10, 12787, 21))}
+# Dec 3 2026: the same 53 sessions at drive 0.05 (ONR_OD_K=0.05, the indicator's default since v2.7.4), from
+# mnq_real50k.py's output for all four runs: 82 trades, +$15,049; (0.4) no payout in the one-account path (its funded
+# accounts were abandoned below the $400 cushion), 4 evals, pool (10, 8822, 18); (0.5) [578], 6 evals, (10, 8435, 16).
+# The table above is drive 0.10's (mnq_real50k.py reproduces it at ONR_OD_K=0.10 on the same files).
+REAL_BY_PLAN_K05 = {(0.4, 5): dict(trades=82, net=15049, slot_payouts=[], slot_evals=4, pool=(10, 8822, 18)),
+                    (0.4, 4): dict(trades=82, net=15049, slot_payouts=[], slot_evals=4, pool=(10, 8822, 18)),
+                    (0.5, 5): dict(trades=82, net=15049, slot_payouts=[578], slot_evals=6, pool=(10, 8435, 16)),
+                    (0.5, 4): dict(trades=82, net=15049, slot_payouts=[578], slot_evals=6, pool=(10, 8435, 16))}
+assert OD_K in (0.05, 0.10), f"no real-MNQ reference figures for drive {OD_K}"
+if OD_K == 0.05:
+    REAL_BY_PLAN = REAL_BY_PLAN_K05
 REAL = REAL_BY_PLAN[(CONS, MAXPAY)]
 ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 

@@ -1,0 +1,16 @@
+date,current_phase,current_event,current_account_pnl_usd,current_your_cash_usd,addon_phase,addon_event,addon_account_pnl_usd,addon_your_cash_usd
+2026-09-09,eval 1,eval 1 bought,-198.0,-88.2,eval 1,eval 1 bought,-1200.0,-98.2
+2026-09-14,,,,,eval 2,"eval 1 ends (cushion below $100, too small to trade); eval 2 bought",0.0,-196.4
+2026-09-25,eval 1,eval passed,3028.0,-88.2,,,,
+2026-09-28,,,,,eval 2,eval passed,3027.0,-196.4
+2026-10-05,funded 1,funded account abandoned (cushion below $400),-1679.75,-88.2,,,,
+2026-10-06,eval 2,eval 2 bought,48.0,-176.4,,,,
+2026-10-19,eval 2,eval passed,3027.0,-176.4,,,,
+2026-10-21,,,,,funded 2,payout 1 requested ($578),578.25,324.02
+2026-10-23,,,,,funded 2,funded account abandoned (cushion below $400),292.25,324.02
+2026-10-26,,,,,eval 3,eval 3 bought,-1200.0,225.82
+2026-10-28,,,,,eval 4,"eval 3 ends (cushion below $100, too small to trade); eval 4 bought",0.0,127.62
+2026-10-30,funded 2,funded account abandoned (cushion below $400),-1456.21,-176.4,,,,
+2026-11-02,eval 3,eval 3 bought,1197.0,-264.6,eval 5,"eval 4 ends (cushion below $100, too small to trade); eval 5 bought",528.0,29.42
+2026-11-10,eval 4,"eval 3 ends (cushion below $100, too small to trade); eval 4 bought",1198.0,-352.8,eval 6,"eval 5 ends (cushion below $100, too small to trade); eval 6 bought",1497.0,-68.78
+2026-11-13,eval 4,eval passed,3028.0,-352.8,eval 6,eval passed,3034.0,-68.78

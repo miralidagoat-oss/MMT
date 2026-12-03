@@ -1,0 +1,9 @@
+year,period,futures_data,fut_current_usd,fut_addon_usd,fut_book_usd,fut_pass_current_pct,fut_pass_addon_pct
+2019,from Dec 20,real MNQ futures (your file),-617,-687,1083,57.1,0.0
+2020,full year,real MNQ futures (your file),71701,77324,23594,38.2,43.2
+2021,full year,real MNQ futures (your file),69047,59255,28857,30.1,27.8
+2022,full year,real MNQ futures (your file),70227,88525,30170,38.4,36.0
+2023,full year,real MNQ futures (your file),44874,40308,11417,27.9,31.0
+2024,full year,real MNQ futures (your file),53911,55998,25882,44.4,44.0
+2025,full year,real MNQ futures (your file),47605,49986,17173,39.1,36.4
+2026,to Nov 20,real MNQ futures (your file),79884,67308,27533,46.3,42.5

@@ -1,0 +1,13 @@
+id,firm,start,net_per_year_usd,stressed_net_per_year_usd,change_pct,worst_12_months_usd,stressed_worst_12_months_usd
+topstep|0,topstep,2021-11-15,71537,67820,-5.2,13491,6986
+topstep|3,topstep,2021-11-18,71711,67988,-5.2,13491,6986
+topstep|6,topstep,2021-11-23,71965,68232,-5.2,13491,6986
+topstep|9,topstep,2021-11-26,69871,65815,-5.8,13491,6986
+topstep|12,topstep,2021-12-01,67607,58749,-13.1,13491,6986
+topstep|median,topstep,median of the 5,71537,67820,-5.2,13491,6986
+lucid|0,lucid,2021-11-15,60418,48187,-20.2,4266,4777
+lucid|3,lucid,2021-11-18,60576,48325,-20.2,4266,4777
+lucid|6,lucid,2021-11-23,60801,48516,-20.2,4266,4777
+lucid|9,lucid,2021-11-26,59938,48463,-19.1,4266,4777
+lucid|12,lucid,2021-12-01,56760,48236,-15.0,4266,4777
+lucid|median,lucid,median of the 5,60418,48325,-20.0,4266,4777

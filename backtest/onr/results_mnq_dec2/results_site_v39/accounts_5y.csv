@@ -1,0 +1,16 @@
+id,structure,accounts,net_per_year_usd,worst_full_year_usd,losing_full_years,deepest_drop_usd,worst_12_months_usd,longest_gap_months,months_with_payout_pct,evals_per_year,most_cash_out_usd,total_net_5y_usd,evals_bought,eval_pass_pct,eval_median_sessions,funded_accounts,funded_with_payout_pct,payouts,average_payout_usd,funded_abandoned,funded_done_5_payouts,funded_blown
+A1,N accounts bought the same day (copy-traded in lockstep),1,8154,4217,0.0,-1277,1148,8.0,49.8,17.5,-450,40022,85.8,42.2,6.0,36.2,55.9,38.0,1417,32.0,3.2,0.0
+A2,N accounts bought the same day (copy-traded in lockstep),2,16308,8435,0.0,-2553,2297,8.0,49.8,35.0,-900,80043,171.7,42.2,6.0,72.5,55.9,76.0,1417,64.0,6.5,0.0
+A3,N accounts bought the same day (copy-traded in lockstep),3,24463,12652,0.0,-3830,3445,8.0,49.8,52.5,-1350,120065,257.5,42.2,6.0,108.8,55.9,114.0,1417,96.0,9.8,0.0
+A4,N accounts bought the same day (copy-traded in lockstep),4,32617,16869,0.0,-5106,4594,8.0,49.8,70.0,-1800,160087,343.3,42.2,6.0,145.0,55.9,152.0,1417,128.0,13.0,0.0
+A5,N accounts bought the same day (copy-traded in lockstep),5,40771,21087,0.0,-6383,5742,8.0,49.8,87.5,-2250,200108,429.2,42.2,6.0,181.2,55.9,190.0,1417,160.0,16.2,0.0
+C1,"N accounts, each an eval then funded, at most one new eval a day",1,7646,4816,0.0,-1704,-1299,8.4,48.1,17.1,-450,37529,83.8,43.2,5.6,36.2,58.6,38.0,1338,32.0,3.2,0.0
+C2,"N accounts, each an eval then funded, at most one new eval a day",2,14008,12183,0.0,-3142,-524,8.4,56.8,34.0,-835,68742,166.7,42.9,5.9,71.5,58.2,70.0,1351,64.0,5.5,0.0
+C3,"N accounts, each an eval then funded, at most one new eval a day",3,20813,17750,0.0,-4517,1183,8.4,63.7,50.3,-1121,102134,246.7,41.0,6.0,100.8,58.5,102.0,1376,91.0,7.8,0.0
+C4,"N accounts, each an eval then funded, at most one new eval a day",4,25866,20669,0.0,-5597,47,8.4,67.1,66.4,-1236,126939,325.8,40.3,6.0,130.9,57.7,128.2,1378,119.5,9.4,0.0
+C5,"N accounts, each an eval then funded, at most one new eval a day",5,33436,31133,0.0,-6678,2223,8.4,70.4,80.2,-1448,164088,393.2,41.3,6.0,162.1,59.7,162.8,1383,147.5,12.6,0.0
+B1,N funded + N evals in reserve,1,11639,8830,0.0,-3472,-1266,8.6,61.6,27.0,-835,57120,132.4,39.7,6.0,52.6,46.8,51.0,1528,45.3,6.2,0.0
+B2,N funded + N evals in reserve,2,24368,17126,0.0,-4812,-971,6.6,69.3,50.0,-1236,119586,245.3,40.8,6.0,99.6,49.8,105.3,1516,85.8,11.8,0.0
+B3,N funded + N evals in reserve,3,34312,26152,0.0,-7463,-4640,6.6,69.3,74.4,-1637,168380,365.2,40.9,5.9,147.9,48.8,150.7,1506,128.2,16.8,0.0
+B4,N funded + N evals in reserve,4,49216,33641,0.0,-11726,4049,8.6,74.3,98.4,-2062,241498,483.0,39.4,6.0,187.8,55.0,209.2,1535,158.1,25.7,0.0
+B5,N funded + N evals in reserve,5,57822,40308,0.0,-13552,4266,8.6,74.3,122.0,-2340,283728,598.8,40.0,6.0,235.9,54.0,248.8,1529,201.1,29.8,0.0

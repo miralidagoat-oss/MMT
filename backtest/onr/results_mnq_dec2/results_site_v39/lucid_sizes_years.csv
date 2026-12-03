@@ -1,0 +1,113 @@
+window_id,config,window,size,rule,year,year_label,net_median_usd,net_low_usd,net_high_usd
+5y,25-addon,"futures, last 5 years",25K,50% add-on,2021,2021 (from Nov 15),-241,-1025,2199
+5y,25-addon,"futures, last 5 years",25K,50% add-on,2022,2022,31429,29832,34090
+5y,25-addon,"futures, last 5 years",25K,50% add-on,2023,2023,25531,25531,25531
+5y,25-addon,"futures, last 5 years",25K,50% add-on,2024,2024,31291,31291,31291
+5y,25-addon,"futures, last 5 years",25K,50% add-on,2025,2025,23496,23496,23496
+5y,25-addon,"futures, last 5 years",25K,50% add-on,2026,2026 (to Nov 20),41352,41352,41352
+5y,25-40,"futures, last 5 years",25K,40% rule,2021,2021 (from Nov 15),-201,-855,2268
+5y,25-40,"futures, last 5 years",25K,40% rule,2022,2022,28837,27957,30880
+5y,25-40,"futures, last 5 years",25K,40% rule,2023,2023,30237,30237,30237
+5y,25-40,"futures, last 5 years",25K,40% rule,2024,2024,38385,38385,38385
+5y,25-40,"futures, last 5 years",25K,40% rule,2025,2025,20135,20135,20135
+5y,25-40,"futures, last 5 years",25K,40% rule,2026,2026 (to Nov 20),38828,38828,38828
+5y,50-addon,"futures, last 5 years",50K,50% add-on,2021,2021 (from Nov 15),-393,-1669,1243
+5y,50-addon,"futures, last 5 years",50K,50% add-on,2022,2022,65224,64611,88525
+5y,50-addon,"futures, last 5 years",50K,50% add-on,2023,2023,40308,40308,40308
+5y,50-addon,"futures, last 5 years",50K,50% add-on,2024,2024,55998,55998,55998
+5y,50-addon,"futures, last 5 years",50K,50% add-on,2025,2025,49986,49986,49986
+5y,50-addon,"futures, last 5 years",50K,50% add-on,2026,2026 (to Nov 20),67308,67308,67308
+5y,50-40,"futures, last 5 years",50K,40% rule,2021,2021 (from Nov 15),-353,-1499,2687
+5y,50-40,"futures, last 5 years",50K,40% rule,2022,2022,70359,70227,73699
+5y,50-40,"futures, last 5 years",50K,40% rule,2023,2023,44874,44874,44874
+5y,50-40,"futures, last 5 years",50K,40% rule,2024,2024,53911,53911,53911
+5y,50-40,"futures, last 5 years",50K,40% rule,2025,2025,47605,47605,47605
+5y,50-40,"futures, last 5 years",50K,40% rule,2026,2026 (to Nov 20),79884,79884,79884
+5y,100-addon,"futures, last 5 years",100K,50% add-on,2021,2021 (from Nov 15),-642,-2889,1342
+5y,100-addon,"futures, last 5 years",100K,50% add-on,2022,2022,88988,87439,112583
+5y,100-addon,"futures, last 5 years",100K,50% add-on,2023,2023,44066,44066,44066
+5y,100-addon,"futures, last 5 years",100K,50% add-on,2024,2024,77700,77700,77700
+5y,100-addon,"futures, last 5 years",100K,50% add-on,2025,2025,57435,57435,57435
+5y,100-addon,"futures, last 5 years",100K,50% add-on,2026,2026 (to Nov 20),92542,92542,92542
+5y,100-40,"futures, last 5 years",100K,40% rule,2021,2021 (from Nov 15),-662,-2558,903
+5y,100-40,"futures, last 5 years",100K,40% rule,2022,2022,88852,88702,91404
+5y,100-40,"futures, last 5 years",100K,40% rule,2023,2023,46662,46662,46662
+5y,100-40,"futures, last 5 years",100K,40% rule,2024,2024,77385,77385,77385
+5y,100-40,"futures, last 5 years",100K,40% rule,2025,2025,46114,46114,46114
+5y,100-40,"futures, last 5 years",100K,40% rule,2026,2026 (to Nov 20),82889,82889,82889
+5y,150-addon,"futures, last 5 years",150K,50% add-on,2021,2021 (from Nov 15),-944,-4250,2969
+5y,150-addon,"futures, last 5 years",150K,50% add-on,2022,2022,167820,140160,172305
+5y,150-addon,"futures, last 5 years",150K,50% add-on,2023,2023,46603,46603,77760
+5y,150-addon,"futures, last 5 years",150K,50% add-on,2024,2024,97320,97320,97320
+5y,150-addon,"futures, last 5 years",150K,50% add-on,2025,2025,101401,101401,101401
+5y,150-addon,"futures, last 5 years",150K,50% add-on,2026,2026 (to Nov 20),54293,54293,54293
+5y,150-40,"futures, last 5 years",150K,40% rule,2021,2021 (from Nov 15),-1013,-4070,1327
+5y,150-40,"futures, last 5 years",150K,40% rule,2022,2022,155916,153994,167747
+5y,150-40,"futures, last 5 years",150K,40% rule,2023,2023,44309,44309,44309
+5y,150-40,"futures, last 5 years",150K,40% rule,2024,2024,112926,112926,112926
+5y,150-40,"futures, last 5 years",150K,40% rule,2025,2025,96870,96870,96870
+5y,150-40,"futures, last 5 years",150K,40% rule,2026,2026 (to Nov 20),90370,90370,90370
+2019,25-addon,"futures, from Dec 20 2019",25K,50% add-on,2019,2019 (from Dec 20),-271,-422,-121
+2019,25-addon,"futures, from Dec 20 2019",25K,50% add-on,2020,2020,27940,27072,31107
+2019,25-addon,"futures, from Dec 20 2019",25K,50% add-on,2021,2021,30277,30277,30277
+2019,25-addon,"futures, from Dec 20 2019",25K,50% add-on,2022,2022,34090,34090,34090
+2019,25-addon,"futures, from Dec 20 2019",25K,50% add-on,2023,2023,25531,25531,25531
+2019,25-addon,"futures, from Dec 20 2019",25K,50% add-on,2024,2024,31291,31291,31291
+2019,25-addon,"futures, from Dec 20 2019",25K,50% add-on,2025,2025,23496,23496,23496
+2019,25-addon,"futures, from Dec 20 2019",25K,50% add-on,2026,2026 (to Nov 20),41352,41352,41352
+2019,25-40,"futures, from Dec 20 2019",25K,40% rule,2019,2019 (from Dec 20),-226,-352,-101
+2019,25-40,"futures, from Dec 20 2019",25K,40% rule,2020,2020,29144,28113,32371
+2019,25-40,"futures, from Dec 20 2019",25K,40% rule,2021,2021,30358,30358,30358
+2019,25-40,"futures, from Dec 20 2019",25K,40% rule,2022,2022,30880,30880,30880
+2019,25-40,"futures, from Dec 20 2019",25K,40% rule,2023,2023,30237,30237,30237
+2019,25-40,"futures, from Dec 20 2019",25K,40% rule,2024,2024,38385,38385,38385
+2019,25-40,"futures, from Dec 20 2019",25K,40% rule,2025,2025,20135,20135,20135
+2019,25-40,"futures, from Dec 20 2019",25K,40% rule,2026,2026 (to Nov 20),38828,38828,38828
+2019,50-addon,"futures, from Dec 20 2019",50K,50% add-on,2019,2019 (from Dec 20),-442,-687,-196
+2019,50-addon,"futures, from Dec 20 2019",50K,50% add-on,2020,2020,65153,63140,82122
+2019,50-addon,"futures, from Dec 20 2019",50K,50% add-on,2021,2021,59255,59255,59255
+2019,50-addon,"futures, from Dec 20 2019",50K,50% add-on,2022,2022,88525,88525,88525
+2019,50-addon,"futures, from Dec 20 2019",50K,50% add-on,2023,2023,40308,40308,40308
+2019,50-addon,"futures, from Dec 20 2019",50K,50% add-on,2024,2024,55998,55998,55998
+2019,50-addon,"futures, from Dec 20 2019",50K,50% add-on,2025,2025,49986,49986,49986
+2019,50-addon,"futures, from Dec 20 2019",50K,50% add-on,2026,2026 (to Nov 20),67308,67308,67308
+2019,50-40,"futures, from Dec 20 2019",50K,40% rule,2019,2019 (from Dec 20),-397,-617,-176
+2019,50-40,"futures, from Dec 20 2019",50K,40% rule,2020,2020,54186,52290,71966
+2019,50-40,"futures, from Dec 20 2019",50K,40% rule,2021,2021,69047,69047,69047
+2019,50-40,"futures, from Dec 20 2019",50K,40% rule,2022,2022,70227,70227,70227
+2019,50-40,"futures, from Dec 20 2019",50K,40% rule,2023,2023,44874,44874,44874
+2019,50-40,"futures, from Dec 20 2019",50K,40% rule,2024,2024,53911,53911,53911
+2019,50-40,"futures, from Dec 20 2019",50K,40% rule,2025,2025,47605,47605,47605
+2019,50-40,"futures, from Dec 20 2019",50K,40% rule,2026,2026 (to Nov 20),79884,79884,79884
+2019,100-addon,"futures, from Dec 20 2019",100K,50% add-on,2019,2019 (from Dec 20),-722,-1124,-321
+2019,100-addon,"futures, from Dec 20 2019",100K,50% add-on,2020,2020,67860,64409,80494
+2019,100-addon,"futures, from Dec 20 2019",100K,50% add-on,2021,2021,74735,74735,74735
+2019,100-addon,"futures, from Dec 20 2019",100K,50% add-on,2022,2022,112583,112583,112583
+2019,100-addon,"futures, from Dec 20 2019",100K,50% add-on,2023,2023,44066,44066,44066
+2019,100-addon,"futures, from Dec 20 2019",100K,50% add-on,2024,2024,77700,77700,77700
+2019,100-addon,"futures, from Dec 20 2019",100K,50% add-on,2025,2025,57435,57435,57435
+2019,100-addon,"futures, from Dec 20 2019",100K,50% add-on,2026,2026 (to Nov 20),92542,92542,92542
+2019,100-40,"futures, from Dec 20 2019",100K,40% rule,2019,2019 (from Dec 20),-677,-1054,-301
+2019,100-40,"futures, from Dec 20 2019",100K,40% rule,2020,2020,60511,56784,81640
+2019,100-40,"futures, from Dec 20 2019",100K,40% rule,2021,2021,77610,77610,77610
+2019,100-40,"futures, from Dec 20 2019",100K,40% rule,2022,2022,88702,88702,88702
+2019,100-40,"futures, from Dec 20 2019",100K,40% rule,2023,2023,46662,46662,46662
+2019,100-40,"futures, from Dec 20 2019",100K,40% rule,2024,2024,77385,77385,77385
+2019,100-40,"futures, from Dec 20 2019",100K,40% rule,2025,2025,46114,46114,46114
+2019,100-40,"futures, from Dec 20 2019",100K,40% rule,2026,2026 (to Nov 20),82889,82889,82889
+2019,150-addon,"futures, from Dec 20 2019",150K,50% add-on,2019,2019 (from Dec 20),-1062,-1653,-472
+2019,150-addon,"futures, from Dec 20 2019",150K,50% add-on,2020,2020,88931,83855,106150
+2019,150-addon,"futures, from Dec 20 2019",150K,50% add-on,2021,2021,96823,96823,96823
+2019,150-addon,"futures, from Dec 20 2019",150K,50% add-on,2022,2022,168191,168191,168191
+2019,150-addon,"futures, from Dec 20 2019",150K,50% add-on,2023,2023,59698,59698,59698
+2019,150-addon,"futures, from Dec 20 2019",150K,50% add-on,2024,2024,97320,97320,97320
+2019,150-addon,"futures, from Dec 20 2019",150K,50% add-on,2025,2025,101401,101401,101401
+2019,150-addon,"futures, from Dec 20 2019",150K,50% add-on,2026,2026 (to Nov 20),54293,54293,54293
+2019,150-40,"futures, from Dec 20 2019",150K,40% rule,2019,2019 (from Dec 20),-1017,-1583,-452
+2019,150-40,"futures, from Dec 20 2019",150K,40% rule,2020,2020,85631,80092,110709
+2019,150-40,"futures, from Dec 20 2019",150K,40% rule,2021,2021,91826,91826,91826
+2019,150-40,"futures, from Dec 20 2019",150K,40% rule,2022,2022,167191,167191,167191
+2019,150-40,"futures, from Dec 20 2019",150K,40% rule,2023,2023,62234,62234,62234
+2019,150-40,"futures, from Dec 20 2019",150K,40% rule,2024,2024,112926,112926,112926
+2019,150-40,"futures, from Dec 20 2019",150K,40% rule,2025,2025,96870,96870,96870
+2019,150-40,"futures, from Dec 20 2019",150K,40% rule,2026,2026 (to Nov 20),90370,90370,90370

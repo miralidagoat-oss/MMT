@@ -49,6 +49,10 @@ for _n, _f in ORIG.items():  # the bookkeeping wrappers pass results through unc
     setattr(account, _n, _f)
 FUT_INIT = R4._init
 HERE = os.path.dirname(os.path.abspath(__file__))
+# the result folders read below: ONR_RESULTS_DIR (default: this folder) and ONR_RESULTS_SUFFIX appended to each name
+# (Dec 3 2026: ONR_RESULTS_DIR=results_mnq_dec2 ONR_RESULTS_SUFFIX=_k05 for the drive-0.05 runs on the original files)
+RD = os.path.abspath(os.environ.get("ONR_RESULTS_DIR", HERE))
+SUF = os.environ.get("ONR_RESULTS_SUFFIX", "")
 OFF = R4.OFFSETS
 FEE40, ADDON_PRICE = account.USER_EVAL[50], account.USER_ADDON   # the user's 50K price without the add-on, and the add-on's
 FEE_PLAN = FEE40 + ADDON_PRICE
@@ -100,7 +104,7 @@ def cfd_runs(dd):
 
 def check_live50k(res):
     """B5 here must be live50k.py's stop4 rows (sim_pool with max_pay=4, the same 12 start dates)."""
-    rows = {r["id"]: r for r in csv.DictReader(open(os.path.join(HERE, f"results_live{account.USER_TAG}_addon10", "lucid_5y.csv")))}
+    rows = {r["id"]: r for r in csv.DictReader(open(os.path.join(RD, f"results_live{account.USER_TAG}_addon10{SUF}", "lucid_5y.csv")))}
     a, b = rows["B5-addon-stop4"], rows["B5-stop4"]
     assert float(a["eval_price_usd"]) == FEE_PLAN and float(b["eval_price_usd"]) == FEE40, (a["eval_price_usd"], b["eval_price_usd"])
     for rid, name in (("B5-addon-stop4", "PLAN"), ("B5-stop4", "BASE40")):
@@ -151,8 +155,8 @@ def all_tables(res, out):
 
 
 def addon_tables(res, out):
-    cur = json.load(open(os.path.join(HERE, "results_v23_nqfut_5y", "summary.json")))
-    add = json.load(open(os.path.join(HERE, "results_v23_nqfut_5y_addon", "summary.json")))
+    cur = json.load(open(os.path.join(RD, "results_v23_nqfut_5y" + SUF, "summary.json")))
+    add = json.load(open(os.path.join(RD, "results_v23_nqfut_5y_addon" + SUF, "summary.json")))
     assert cur["eval_price"] == FEE40 and add["eval_price"] == FEE_PLAN and add["eval_consistency"] == 0.5
     assert "eval_consistency" not in cur and cur["max_payouts_per_account"] == add["max_payouts_per_account"] == 4
     assert cur["window"] == add["window"] and cur["book"] == add["book"] and cur["nq_file"] == add["nq_file"] == "NQFUT.npz"
@@ -325,7 +329,7 @@ def fut_tables(out, fd, cfd=False):
     R = {"fut_current": "results_v23_nqfut", "fut_addon": "results_v23_nqfut_addon"}
     if cfd:
         R.update(cfd_current="results_v23_cfd19", cfd_addon="results_v23_cfd19_addon")
-    S = {k: json.load(open(os.path.join(HERE, v, "summary.json"))) for k, v in R.items()}
+    S = {k: json.load(open(os.path.join(RD, v + SUF, "summary.json"))) for k, v in R.items()}
     for k, s in S.items():
         assert s["max_payouts_per_account"] == 4 and s["window"][0] == ("2019-09-03" if cfd else W.FIRST), (k, s["window"])
         assert cfd or s["window"][1] == W.LAST, (k, s["window"])
@@ -340,7 +344,7 @@ def fut_tables(out, fd, cfd=False):
                                   "cfd_current": "results_cfd19", "cfd_addon": "results_cfd19_addon"}[k])
         if os.path.lexists(link):
             os.remove(link)
-        os.symlink(os.path.join(HERE, v), link)
+        os.symlink(os.path.join(RD, v + SUF), link)
     if cfd:
         chk = os.path.join(tmp, "results_nqfut_check")
         if os.path.lexists(chk):

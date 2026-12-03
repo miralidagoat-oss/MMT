@@ -1,0 +1,21 @@
+id,variant,setting,trading_days,median_usd,p5_yellow_usd,p1_red_usd
+book-20,book,"The book: ORB leg off, overnight trade kept",20,1555,-3060,-4706
+book-40,book,"The book: ORB leg off, overnight trade kept",40,3234,-3509,-5839
+book-60,book,"The book: ORB leg off, overnight trade kept",60,4985,-3463,-6563
+book-120,book,"The book: ORB leg off, overnight trade kept",120,10306,-1947,-6717
+book-250,book,"The book: ORB leg off, overnight trade kept",250,21819,3760,-2978
+no-on-20,no-on,"Overnight trade skipped, ORB leg off",20,1539,-2675,-4007
+no-on-40,no-on,"Overnight trade skipped, ORB leg off",40,3330,-2993,-5247
+no-on-60,no-on,"Overnight trade skipped, ORB leg off",60,5090,-2842,-5662
+no-on-120,no-on,"Overnight trade skipped, ORB leg off",120,10713,-1165,-5174
+no-on-250,no-on,"Overnight trade skipped, ORB leg off",250,22434,5360,-1418
+plus-F1-20,+F1,"ORB leg on (Auto: Topstep 50K / 150K XFAs, once the PLAN box is ticked at the plan's 150K step)",20,1711,-3773,-5647
+plus-F1-40,+F1,"ORB leg on (Auto: Topstep 50K / 150K XFAs, once the PLAN box is ticked at the plan's 150K step)",40,3781,-4516,-7298
+plus-F1-60,+F1,"ORB leg on (Auto: Topstep 50K / 150K XFAs, once the PLAN box is ticked at the plan's 150K step)",60,5867,-4598,-8357
+plus-F1-120,+F1,"ORB leg on (Auto: Topstep 50K / 150K XFAs, once the PLAN box is ticked at the plan's 150K step)",120,12507,-3003,-8589
+plus-F1-250,+F1,"ORB leg on (Auto: Topstep 50K / 150K XFAs, once the PLAN box is ticked at the plan's 150K step)",250,26440,3388,-5203
+on-F1-20,on->F1,ORB leg on and the overnight trade skipped,20,1895,-3406,-4834
+on-F1-40,on->F1,ORB leg on and the overnight trade skipped,40,4258,-3848,-6566
+on-F1-60,on->F1,ORB leg on and the overnight trade skipped,60,6735,-3591,-7248
+on-F1-120,on->F1,ORB leg on and the overnight trade skipped,120,14105,-1426,-6599
+on-F1-250,on->F1,ORB leg on and the overnight trade skipped,250,29613,6850,-2005

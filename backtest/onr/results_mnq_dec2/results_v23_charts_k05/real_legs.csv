@@ -1,0 +1,5 @@
+trade_type,trades,win_pct,gross_usd,commission_usd,net_usd
+Overnight,19,57.9,2222,-35,2187
+Pyramid,36,38.9,10648,-101,10547
+IB breakout,27,44.4,2367,-53,2314
+All trades,82,45.1,15238,-189,15049

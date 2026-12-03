@@ -1,0 +1,7 @@
+id,source,from,to,count,note
+mnq,"Real MNQ futures, your file (MICRONASDAQ100_futures_5m_2019-12-01_2026-11-23.parquet)",2019-12-01,2026-11-20,492923,"5-minute bars, 1,803 sessions, as recorded: nothing filled or repaired"
+gaps,  restarts inside a session after 45 minutes or more without a bar,,,8,"2020-03-16 (4), 2020-03-18 (2), 2020-06-30, 2025-11-28"
+short,  day sessions with fewer than 78 five-minute bars,,,63,"59 holidays and early closes (42 to 46 bars); 4 days missing a bar or two: 2020-03-09, 2020-03-12, 2020-03-16, 2020-03-18"
+spx,"S&P 500 for the overnight signal: real S&P 500 futures, your file (SP500_futures_5m_2019-11-29_2026-11-28.parquet); the S&P 500 CFD before 2019-11-27, for the first scores' 60 sessions",2019-09-25,2026-11-20,549379,"5-minute bars (the CFD's 1-minute before the futures start); each score reads the 60 full day sessions to its day; the signal's input only, no trade is on the S&P"
+rolls,"  quarterly contract rolls, back-adjusted",,,28,"each at an 18:00 open, -11.48 to +73.78 points, found from the futures' premium over the S&P 500 CFD; every bar before a roll moves by its size, so the latest contract keeps its prices; after adjustment the premium moves at most 3.09 points across any 18:00 open"
+clock,"  clock check against your MNQ file, week by week",,,364,"every week matches MNQ best with no shift (5-minute returns, median correlation 0.915, lowest 0.555; at most 0.13 an hour either way)"

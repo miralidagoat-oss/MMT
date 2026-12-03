@@ -1,0 +1,22 @@
+id,pair,label,a,b,slip,slip_label,a_better,b_better,same,median_change,mean_change,median_gain_when_better,worse_by_10k,better_by_10k,worst_change,worst_start,best_change
+orb-main|0,orb-main,"ORB leg on Auto against no ORB leg, 40% rule",main,main-noorb,0,No slippage,150,55,0,19513,27652,35464,42,131,-160378,2022-02-21,185199
+orb-addon|0,orb-addon,"ORB leg on Auto against no ORB leg, add-on",addon,addon-noorb,0,No slippage,148,57,0,21261,27857,36752,42,136,-205064,2022-05-31,187056
+range-main|0,range-main,"With v2.7.5's range rule against without, 40% rule (ORB on Auto)",main-range,main,0,No slippage,113,41,51,73,-16296,325,30,2,-166661,2020-06-24,21909
+range-addon|0,range-addon,"With v2.7.5's range rule against without, add-on (ORB on Auto)",addon-range,addon,0,No slippage,97,55,53,0,-15968,402,31,2,-166661,2020-06-24,23796
+rule40|0,rule40,"40% rule against the add-on, ORB on Auto",main,addon,0,No slippage,80,125,0,-282,2212,4059,36,23,-93770,2021-05-14,214314
+all-main|0,all-main,"ORB in every funded account from the start against Auto, 40% rule",main-all,main,0,No slippage,47,158,0,-54271,-67810,26605,153,35,-277093,2022-02-07,97425
+all-addon|0,all-addon,"ORB in every funded account from the start against Auto, add-on",addon-all,addon,0,No slippage,34,171,0,-54116,-67885,36358,163,30,-261950,2022-02-28,96726
+orb-main|0.75,orb-main,"ORB leg on Auto against no ORB leg, 40% rule",main,main-noorb,0.75,0.75 tick on every fill,170,35,0,32508,49572,39663,25,161,-145814,2022-06-14,218371
+orb-addon|0.75,orb-addon,"ORB leg on Auto against no ORB leg, add-on",addon,addon-noorb,0.75,0.75 tick on every fill,164,41,0,30901,42792,39699,31,154,-207382,2021-12-17,245510
+range-main|0.75,range-main,"With v2.7.5's range rule against without, 40% rule (ORB on Auto)",main-range,main,0.75,0.75 tick on every fill,91,55,59,0,-25486,402,39,2,-218539,2020-06-24,28304
+range-addon|0.75,range-addon,"With v2.7.5's range rule against without, add-on (ORB on Auto)",addon-range,addon,0.75,0.75 tick on every fill,96,51,58,0,-22931,402,35,2,-218540,2020-06-24,26635
+rule40|0.75,rule40,"40% rule against the add-on, ORB on Auto",main,addon,0.75,0.75 tick on every fill,103,102,0,4,7025,2843,34,31,-86861,2021-02-26,175749
+all-main|0.75,all-main,"ORB in every funded account from the start against Auto, 40% rule",main-all,main,0.75,0.75 tick on every fill,58,147,0,-33843,-61227,25428,133,38,-275349,2022-01-24,159937
+all-addon|0.75,all-addon,"ORB in every funded account from the start against Auto, add-on",addon-all,addon,0.75,0.75 tick on every fill,64,141,0,-26617,-47507,22060,120,48,-287402,2020-08-12,179394
+orb-main|1,orb-main,"ORB leg on Auto against no ORB leg, 40% rule",main,main-noorb,1,1 tick on every fill,157,48,0,28906,40498,44781,36,138,-215325,2021-12-17,218459
+orb-addon|1,orb-addon,"ORB leg on Auto against no ORB leg, add-on",addon,addon-noorb,1,1 tick on every fill,161,44,0,33378,38517,42978,34,141,-204788,2022-03-28,219791
+range-main|1,range-main,"With v2.7.5's range rule against without, 40% rule (ORB on Auto)",main-range,main,1,1 tick on every fill,88,56,61,0,-25933,402,42,3,-197057,2020-06-24,37990
+range-addon|1,range-addon,"With v2.7.5's range rule against without, add-on (ORB on Auto)",addon-range,addon,1,1 tick on every fill,88,59,58,0,-24671,363,40,3,-197057,2020-06-24,48186
+rule40|1,rule40,"40% rule against the add-on, ORB on Auto",main,addon,1,1 tick on every fill,89,116,0,-114,1339,1851,45,22,-94396,2021-02-26,168762
+all-main|1,all-main,"ORB in every funded account from the start against Auto, 40% rule",main-all,main,1,1 tick on every fill,85,120,0,-12642,-42496,24253,108,59,-291290,2022-01-24,164446
+all-addon|1,all-addon,"ORB in every funded account from the start against Auto, add-on",addon-all,addon,1,1 tick on every fill,85,120,0,-9250,-39792,17815,101,57,-261065,2021-11-26,136969

@@ -1,0 +1,25 @@
+id,version,step,label,reached,median_month,p10_month,p90_month,latest_month
+main|first_payout,main,first_payout,First payout,205,2.1,0.9,4.7,8.8
+main|topstep_25k,main,topstep_25k,Topstep 25K Combines start (Lucid has 5 open),205,4.9,1.9,9.1,9.5
+main|biz_2000,main,biz_2000,"The business has $2,000 spare and pays for the evals from here",205,5.1,2.3,12.0,21.8
+main|reserve_evals,main,reserve_evals,Each firm runs 5 funded + 5 evals (Topstep has 5 open),205,5.6,2.3,10.0,21.4
+main|lucid_50k,main,lucid_50k,Lucid 50K,205,7.8,3.2,14.4,23.9
+main|topstep_50k,main,topstep_50k,Topstep 50K,205,9.2,9.0,15.5,25.1
+main|lucid_150k,main,lucid_150k,Lucid 150K,205,10.9,9.3,18.8,27.0
+main|topstep_150k,main,topstep_150k,Topstep 150K: tick the PLAN box (the ORB leg starts on Auto),205,12.2,9.8,19.7,27.9
+main|cash_15k,main,cash_15k,"$15,000 of spare cash",205,12.5,6.9,19.5,26.0
+main|cash_30k,main,cash_30k,"$30,000 of spare cash",205,15.2,10.9,22.7,28.5
+main|cash_50k,main,cash_50k,"$50,000 of spare cash",205,17.2,13.2,27.2,33.1
+main|cash_100k,main,cash_100k,"$100,000 of spare cash",204,21.4,16.0,30.6,35.2
+addon|first_payout,addon,first_payout,First payout,205,2.1,0.9,4.7,8.8
+addon|topstep_25k,addon,topstep_25k,Topstep 25K Combines start (Lucid has 5 open),205,4.9,1.9,9.1,9.5
+addon|biz_2000,addon,biz_2000,"The business has $2,000 spare and pays for the evals from here",205,5.1,2.3,12.0,21.8
+addon|reserve_evals,addon,reserve_evals,Each firm runs 5 funded + 5 evals (Topstep has 5 open),205,5.6,2.3,10.0,21.4
+addon|lucid_50k,addon,lucid_50k,Lucid 50K,205,7.8,3.2,14.4,23.9
+addon|topstep_50k,addon,topstep_50k,Topstep 50K,205,9.2,9.0,15.5,25.1
+addon|lucid_150k,addon,lucid_150k,Lucid 150K,205,10.8,9.3,18.8,27.0
+addon|topstep_150k,addon,topstep_150k,Topstep 150K: tick the PLAN box (the ORB leg starts on Auto),205,12.3,9.8,20.7,28.8
+addon|cash_15k,addon,cash_15k,"$15,000 of spare cash",205,12.4,6.9,19.3,26.0
+addon|cash_30k,addon,cash_30k,"$30,000 of spare cash",205,15.3,11.4,22.6,28.5
+addon|cash_50k,addon,cash_50k,"$50,000 of spare cash",205,17.2,12.9,27.4,33.1
+addon|cash_100k,addon,cash_100k,"$100,000 of spare cash",204,21.6,15.7,31.2,35.2

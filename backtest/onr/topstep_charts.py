@@ -43,6 +43,9 @@ from engine import Sessions, adr_seed, load_npz, rth_sessions  # noqa: E402
 from export_charts import COMM, LEG, WHY, day, pd_, r2  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# topstep_sim.py's folder read below: ONR_RESULTS_DIR (default: this folder) + "results_topstep" + ONR_RESULTS_SUFFIX
+RD = os.path.abspath(os.environ.get("ONR_RESULTS_DIR", HERE))
+SUF = os.environ.get("ONR_RESULTS_SUFFIX", "")
 SIZE, PATH, FEE_PATH = 50, "standard", "noact"
 EK, FK = T.ek(SIZE), T.fk(SIZE, PATH)
 PRICE, ACT, SPLIT = T.PRICE[FEE_PATH][SIZE], T.ACTIVATION[FEE_PATH], T.SPLIT
@@ -150,12 +153,15 @@ def journey(S, k0, k1):
 
 
 def journey_check(S, k0, k1, rows, evs):
-    """The slot's cash = topstep_sim.cash_flows on the same Combines and payouts, and its rows' fees add up."""
+    """The slot's cash = topstep_sim.cash_flows on the same Combines and payouts, and its rows' fees and payouts add up.
+    Each row shows its payout rounded to the cent (= its event's amount); the cash adds the unrounded amounts, so the
+    sum is checked on the events' amounts (over 50 payouts the cents can drift by a few, as at drive 0.05)."""
     cash = T.cash_flows(S, k0, evs, FEE_PATH, SIZE)[: k1 - k0]
     assert abs(cash.sum() - rows[-1][5]) < 0.01, (cash.sum(), rows[-1][5])
     fees = sum(r[7] for r in rows)
-    pays = sum(r[3] for r in rows)
-    assert abs(SPLIT * pays - fees - rows[-1][5]) < 0.01, (pays, fees, rows[-1][5])
+    pays = [a for _, e, _, a in evs if e == "payout"]
+    assert [r[3] for r in rows if r[3] > 0] == [r2(a) for a in pays], "a row's payout is not its event's"
+    assert abs(SPLIT * sum(pays) - fees - rows[-1][5]) < 0.01, (sum(pays), fees, rows[-1][5])
 
 
 def pool_rows(S, k0, k1):
@@ -329,7 +335,7 @@ def sizes(fd, out):
             "worst_12_months_usd", "longest_gap_months", "months_with_payout_pct", "evals_per_year", "most_cash_out_usd",
             "total_net_5y_usd", "eval_pass_pct", "months_positive_pct", "month_p50_usd", "month_p10_usd",
             "funded_with_payout_pct", "payouts", "average_payout_usd"]
-    ref = {r["id"]: r for r in csv.DictReader(open(os.path.join(HERE, "results_topstep", "topstep.csv")))}["5y-50-standard-noact"]
+    ref = {r["id"]: r for r in csv.DictReader(open(os.path.join(RD, "results_topstep" + SUF, "topstep.csv")))}["5y-50-standard-noact"]
     b5 = dict(zip(cols, rows[-1]))
     for c in ("net_per_year_usd", "worst_full_year_usd", "losing_full_years", "deepest_drop_usd", "worst_12_months_usd",
               "longest_gap_months", "months_with_payout_pct", "evals_per_year", "most_cash_out_usd", "eval_pass_pct",
@@ -406,7 +412,7 @@ def main(dd, fd, lucid_dir, rep_dir, out):
     assert sorted(lh) == sorted(hist), (sorted(lh), sorted(hist))
     write(out, "ts_history", ["year", "book_net_usd", "lucid_book_net_usd"], [[y, round(v), round(lh[y])] for y, v in sorted(hist.items())])
     ap, aps = pool_rows(S, k0, len(S.days))
-    runs = json.load(open(os.path.join(HERE, "results_topstep", "runs.json")))
+    runs = json.load(open(os.path.join(RD, "results_topstep" + SUF, "runs.json")))
     ref = runs[f"{kind}|all|0|{SIZE}|{PATH}"][FEE_PATH]
     assert abs(aps["net"] - ref["total"]) < 0.01, (aps["net"], ref["total"])  # topstep_sim.py's run of the same data, offset 0
     X.PAID[0] = 0.0

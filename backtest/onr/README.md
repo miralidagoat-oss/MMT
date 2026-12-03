@@ -15,6 +15,12 @@ futures, including several Lucid accounts side by side.
   40% rule and the add-on make no real difference. v2.7.5's 150K / 50K range rule cost more than $10k in 30 (main) / 31
   (add-on) starts, up to $166,661, and $16,296 / $15,968 a start on average, so v2.7.6 drops it: the panel says 150K at
   the plan's 150K step whatever NQ's range. See *Your plan with the indicator's defaults* below.
+- **The website (v39, Dec 3 2026) shows your files at drive 0.05.** v38 showed the Nov 28 figures at 0.10. Every
+  dataset was rerun, and the plan tab now shows the plan with the indicator's defaults. The stress test is now like for
+  like: with 2x commission and 1 tick of slippage on every fill, on the same 5 start dates, Topstep 50K's 5 + 5 pool
+  made 5.2% less ($71,537 → $67,820 a year) and Lucid 50K's with the add-on 20.0% less ($60,418 → $48,325). The old
+  figures set each stressed median of 5 starts beside a normal median of 10, which made the stress look free at Topstep
+  ($67,714 against $67,820). See *The website (v39)* and *The stress test, like for like* below.
 - **Your original MNQ file again (Dec 2 2026): the Dec 1-2 results rerun on it.** The Dec 1-2 sections below were run
   on a rebuild from full-size NQ and ES 1-minute exports, not on your MNQ file, and on your files almost every figure is
   lower. At drive 0.05, one funded 50K account made $165,709 from Dec 20 2019 to Nov 20 2026 ($78,865 in the tuning
@@ -218,7 +224,7 @@ bold rows are the editions' v2.7.6 defaults.
 | Add-on | 148 of 205, +$21,261 (+$27,857) | 164, +$30,901 (+$42,792) | 161, +$33,378 (+$38,517) |
 
 - The broke and restart shares are the same with and without it at every slippage. It starts at the plan's 150K step
-  (a typical month 12.3), after the fragile first year.
+  (a typical month 12.2 in the main edition and 12.3 in the add-on edition), after the fragile first year.
 - On in every funded account from the start (the input's "On"), more starts went broke: 2.9% against 1.0% with no
   slippage, 5.4% (main) / 6.3% (add-on) against 3.4% at 0.75 tick, and 8.8% / 7.8% against 2.0% at 1 tick. A fifth
   to a quarter of those starts restarted (20.5% to 24.9%). Keep Auto.
@@ -275,6 +281,57 @@ No trading rule changed. In both editions:
 - Both editions parse with no undeclared, reassigned or doubly declared names. They differ only where they did before:
   the title, Lucid's default and their own figures.
 
+### The website (v39, Dec 3 2026; `site_v39.py` → `results_mnq_dec2/results_site_v39/`, `site_v39/`)
+
+v38 showed the Nov 28 figures at drive 0.10. v39 shows your original files at 0.05, with indicator v2.7.6 and the plan
+above. It keeps the same six tabs.
+- **Every dataset was rerun** at 0.05 on your MNQ and S&P 500 futures files, with v38's producers: the reports above,
+  `export_charts.py`, `make_kpis.py`, `topstep_charts.py` and `site_v23.py`. Three of the 39 files did not change: the
+  data table and Topstep's size cap and rules.
+- **Three producer changes:**
+  - `export_charts.py` checks the last 53 sessions against reference figures for both drive settings. At 0.05 it uses
+    `mnq_real50k.py`'s output: 82 trades and +$15,049. At 0.10 the same script reproduces the old table.
+  - `site_v23.py` and `topstep_charts.py` read their input folders from `ONR_RESULTS_DIR` and `ONR_RESULTS_SUFFIX`
+    (here `results_mnq_dec2` and `_k05`).
+  - `topstep_charts.py` checks the one-slot journey's payouts on the events' amounts. Each row shows its payout rounded
+    to the cent, and at 0.05 those cents drift by a few over 50 payouts.
+- **The plan tab is new.** It has:
+  - the plan's steps, with when each came;
+  - each edition's versions at 0, 0.75 and 1 tick;
+  - the start-by-start comparisons: the ORB leg, the range rule, the 40% rule against the add-on, and the leg in every
+    account;
+  - the plan as published (`friend_ladder8.py`), with Tradeify from year 2 and at 38% tax.
+
+  Four v38 tables went, all from earlier plans: the $500 / $1,000 budget table, the ORB variants and their steps, and
+  the slow start.
+- **`site_v39.py` builds the 39 files.**
+  - It recomputes every summary figure from `plan_orb.py`'s runs.
+  - It reads the figures v2.7.6 quotes, and its alarm arrays, from both Pine files. Each must equal these files' values
+    as the indicator rounds them.
+  - `site_v39/datasets.json` names each file's source and its upload. 33 files are byte-for-byte copies of result files,
+    `live_rule` adds an id column, and 5 are built here.
+- **Checks:**
+  - The page was drawn in a headless browser on the same 39 files. Each of its 335 drawings matched its file.
+  - The page has no empty or unfilled figure, no broken link and no script error.
+  - Every tab fits a 390-pixel phone screen.
+  - After publishing, the page, its script and all 39 files were read back. Each matched byte for byte.
+
+### The stress test, like for like (`stress_pairs.py` → `results_mnq_dec2/results_stress_pairs_k05/`)
+
+`topstep_report.py` and `report50k.py` report a stress test: 2x commission and 1 tick of slippage on every fill. Its
+figure is the median of 5 start dates (0, 3, ..., 12 sessions after Nov 15 2021). The reports set it beside the
+normal-cost median of all 10 of their dates. So the two figures are not from the same starts, and the website compared
+them that way until v38. At Topstep that read $67,714 normal against $67,820 stressed. `stress_pairs.py` runs both pools
+on the same 5 dates. It checks that its stressed runs equal the reports' figures.
+
+| 5 funded + 5 evals, last 5 years | Normal costs, a year | Stressed | Change | Worst 12 months: normal, stressed |
+|---|---|---|---|---|
+| Topstep 50K, Standard payouts, No Activation Fee path | $71,537 | $67,820 | -5.2% | $13,491, $6,986 |
+| Lucid 50K with the add-on, closed after the 4th payout | $60,418 | $48,325 | -20.0% | $4,266, $4,777 |
+
+The money figures are each firm's median of the 5 starts, and the worst 12 months are the worst of the 5. Per start the
+stress cost Topstep 5.2, 5.2, 5.2, 5.8 and 13.1%, and Lucid 20.2, 20.2, 20.2, 19.1 and 15.0%.
+
 ### Reproduce
 
 ```bash
@@ -288,6 +345,21 @@ ONR_OD_K=0.05 python3 -I plan_orb_trace.py $FD
 # indicator v2.7.6 from the committed v2.7.5 files (commit d55e5f4); then compare with git diff
 git checkout d55e5f4 -- ../../indicators/onr_book.pine ../../indicators/onr_book_addon50.pine
 ONR_OD_K=0.05 python3 -I make_v276.py ../.. $FD
+# website v39: the site's producers at 0.05 (after the "Your original MNQ file" -> Reproduce block below)
+LD=../../data_live_es   # the last 53 sessions, with the whole MNQ file and SPXUSD.npz beside them, as below
+O=results_mnq_dec2
+export ONR_OD_K=0.05
+ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=88.20 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -O report50k.py $FD $O/results_v23_nqfut_k05 2019-12-20
+ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -O report50k.py $FD $O/results_v23_nqfut_addon_k05 2019-12-20
+for C in 0.4 0.5; do for M in 4 5; do ONR_EVAL_CONS=$C ONR_MAX_PAY=$M python3 mnq_real50k.py $LD; done; done   # export_charts.py's 0.05 references
+ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_MAX_PAY=4 ONR_ADDON_FEE_50K=10 python3 export_charts.py $LD $O/results_v23_charts_k05 $FD $O/results_v23_nqfut_5y_addon_k05 $O/results_v23_nqfut_addon_k05
+python3 make_kpis.py $O/results_v23_nqfut_5y_addon_k05 $O/results_v23_charts_k05/kpis.csv 'Nov 15 2021 - Nov 20 2026' '2022-2025' $O/results_v23_charts_k05
+python3 topstep_charts.py $LD $FD $O/results_v23_charts_k05 $O/results_topstep_report_k05 $O/results_topstep_site_k05
+ONR_RESULTS_DIR=$O ONR_RESULTS_SUFFIX=_k05 ONR_MAX_PAY=4 python3 site_v23.py $FD - $LD $O/results_v23_site_k05
+ONR_RESULTS_DIR=$O ONR_RESULTS_SUFFIX=_k05 ONR_MAX_PAY=4 python3 site_v23.py --fut-tables $FD $O/results_v23_site_k05 && rm -rf $O/results_v23_site_k05/_fut_tmp
+ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -I stress_pairs.py $FD $O/results_topstep_report_k05 $O/results_v23_nqfut_5y_addon_k05 $O/results_stress_pairs_k05
+unset ONR_OD_K
+python3 -I site_v39.py $O/results_site_v39   # the 39 files the page serves (site_v39/datasets.json), with every check
 ```
 
 ## Your original MNQ file (Dec 2 2026): the Dec 1-2 results rerun on it (`results_mnq_dec2/`)
@@ -648,7 +720,8 @@ These figures stay as first run on the rebuild:
   `blind4.py`, `pause_off_orig.py`, `pause_off_blind.py`, `second_prop.py` and `williams_prop.py`. `month18.py`'s
   "original settings" reading is redone on your file above.
 
-Each of those sections now starts with a note saying so. The website (v38) still shows the Nov 28 figures at drive 0.10.
+Each of those sections now starts with a note saying so. The website showed the Nov 28 figures at drive 0.10 until v39
+(Dec 3 2026), which shows your files at 0.05; see *The website (v39)* above.
 
 ### Reproduce
 
@@ -689,7 +762,7 @@ the runs' screen logs, except the two forecasts' (`forecast2.log`).
 
 ## Your MNQ file and real S&P 500 futures (Nov 23-28 2026): every result
 
-**Every figure in this section and on the website comes from your two futures files and nothing else for prices**, at the opening drive of 0.10 ADR (the indicator's setting until v2.7.4; its texts quoted this section until v2.7.3, and v2.7.5 quotes your files at 0.05, see *Your original MNQ file (Dec 2 2026)* above): your MNQ file `MICRONASDAQ100_futures_5m_2019-12-01_2026-11-23.parquet` for every trade (5-minute bars from 2019-12-01 18:00 ET to 2026-11-20 16:55 ET, 492,923 bars, 1,803 sessions, used as recorded), and since Nov 28 2026 your S&P 500 futures file `SP500_futures_5m_2019-11-29_2026-11-28.parquet` for the S&P 500 input of the overnight signal (from 2019-11-27 18:00 ET; the first scores' 60-session lookback before it is the S&P 500 CFD the research used until Nov 28). No trade is on the S&P. The Nasdaq-100 CFD, your earlier NQ export and Yahoo's MNQ bars are not used here; the sections after this one are the history of the research, and their figures are not these files'.
+**Every figure in this section (and on the website until v39, Dec 3 2026) comes from your two futures files and nothing else for prices**, at the opening drive of 0.10 ADR (the indicator's setting until v2.7.4; its texts quoted this section until v2.7.3, and v2.7.5 quotes your files at 0.05, see *Your original MNQ file (Dec 2 2026)* above): your MNQ file `MICRONASDAQ100_futures_5m_2019-12-01_2026-11-23.parquet` for every trade (5-minute bars from 2019-12-01 18:00 ET to 2026-11-20 16:55 ET, 492,923 bars, 1,803 sessions, used as recorded), and since Nov 28 2026 your S&P 500 futures file `SP500_futures_5m_2019-11-29_2026-11-28.parquet` for the S&P 500 input of the overnight signal (from 2019-11-27 18:00 ET; the first scores' 60-session lookback before it is the S&P 500 CFD the research used until Nov 28). No trade is on the S&P. The Nasdaq-100 CFD, your earlier NQ export and Yahoo's MNQ bars are not used here; the sections after this one are the history of the research, and their figures are not these files'.
 
 Windows: the **last 5 years** are Nov 15 2021 - Nov 20 2026 (research rule 5Y); **since Dec 20 2019** starts at the file's first tradable session (the 14-day range needs 14 full sessions); full years are 2020-2025 (2019 is Dec 20-31 and 2026 ends Nov 20). Every figure is after your commission of $1.00 per MNQ round turn ($0.50 to enter and $0.50 to exit), the firm's 10% share of each payout and every eval or Combine fee, including the failed ones; money figures are the mean of 12 start dates (Nov 15 2021 and every 5 sessions after it) unless a row says otherwise.
 
@@ -833,6 +906,8 @@ v2.7.3 (Nov 29 2026) changes no trading rule. It reads the S&P 500 input of the 
 Both editions quote the figures above, and their live alarm bands are `results_nqfut_5y_addon_fee8820/alarm_bands.csv`. v2.7 (Nov 27 2026) adds the 5-minute ORB leg from research round 7 (see "Indicator v2.7" below), on by default for Topstep 50K and 150K only; with the leg on, the alarm bands are `results_r7/v27_alarm_bands.csv`. v2.7.1 adds an optional switch to skip the overnight trade in funded and live accounts, off by default (see "Checked: two proposals" below). v2.7.2 (Nov 28 2026) makes Auto wait for the plan's 150K step: the leg starts in Topstep 50K / 150K XFAs once "PLAN: my spare cash has reached $25,000" is ticked, and its plan text quotes the rerun (see "Your plan with the ORB leg" below). v2.6.6 (Nov 25 2026) changes no rule: the commission input defaults to your $1.00 per MNQ round turn ($0.50 to enter and $0.50 to exit), and every quoted figure and the alarm bands come from the $1.00 rerun. v2.6.5 (Nov 24) changed no trade either. A check of every session in your file found three that halt early without being in the indicator's half-day list: the Good Fridays of 2021, 2023 and 2026 (Apr 2, Apr 7 and Apr 3), when the jobs report fell on Good Friday and CME traded from 18:00 ET Thursday to 09:15 ET Friday. An overnight trade cannot wait for its 09:30 exit on those mornings, so the panel now says so from the Thursday evening and an alert at 09:05 ET says to close it. The backtest exits it at 09:15, the session's last bar, and so does the indicator's own trade list. The next such Good Friday is Apr 7 2034. The one other early halt in the file, Jan 9 2025 (a national day of mourning), stopped at 09:30 ET, so its 09:30 exit still works.
 
 ### The website (v38, Nov 30 2026; `site_v38/`)
+
+**Replaced by v39 on Dec 3 2026** (your files at drive 0.05; see *The website (v39)* above). v38 as published:
 
 Six tabs: Overview, Your plan, Topstep, Lucid, Every year, Details. v38 keeps only what the plan and the indicator use.
 It removed the research tab (rounds 7-9, F8 with them), the real-futures tab (its data table is now under Details), NQ
