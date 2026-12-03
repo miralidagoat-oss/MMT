@@ -4580,3 +4580,17 @@ Short at month 18: the Jan-Jun 2023 starts (blind: median after tax $1,318 and $
 original: $31,700 and $29,705). Jul-Dec starts: blind $27,417 / $33,604, original $58,546 / $66,254. By month 24
 after tax: blind median $46,966 (69% reach $35k), original $113,257 (91%). The ladder's own set-aside (30% of every
 payout before eval costs) is stricter: blind $13,242 at month 18, 16% reach $35k.
+
+## Month 18 rechecked from a cash ledger (Dec 3 2026; `ledger_check.py`, `ledger_sum.py` -> `results_ledger/`)
+
+The blind, no-pause run again, with the ladder writing every payout, eval bought (business or pocket) and monthly fee
+by date; `ledger_sum.py` rebuilds the cash by calendar day from that ledger alone. At 547 days it matches month 18
+for all 258 starts (largest gap $0.50). Counted: 90% of payouts requested, minus every eval and fee including the
+pocket's, 30% tax on the profit; profit left in funded accounts is not cash and is shown apart.
+
+June 30 2028 for a start on Dec 8 2026 is day 570 (18.7 months): before tax $27,255 median ($1,079-$93,591), after
+tax $19,079, 23.6% of starts reach $35k and 17.1% reach $45k (month 18: 22.1% / 13.2%). Funded accounts then hold
+a median $5,567 not yet paid out; counting all of it as paid: $24,333, 31.0% / 24.8%. Cumulative after-tax median by
+month: 12 $530, 15 $2,107, 18 $16,280, 21 $30,316, 24 $46,965. Starts Jan-May 2023: 0% reach $35k by day 570;
+Jun-Dec 2023: 15-57%. The yearly figures (`pre_tax_12` etc.) leave out the pocket: year 1 with the pocket taken off is
+$651 median (242 starts), not $1,626.
