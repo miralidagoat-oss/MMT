@@ -6,6 +6,13 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Every month of the backtest (Dec 3 2026).** One 50K account's trades (Dec 20 2019 to Nov 20 2026) were up in 57 of
+  84 months: +$162,294 in all, with a worst month of −$5,827 (Nov 2023) and six months without a gain from Oct 2023
+  to Mar 2024. Topstep's 5 XFAs + 5 Combines were up in 66 of 84 months, never had a 12-month stretch below
+  +$13,301, and once went six months without a payout. The model does not include Topstep's call-up to a live
+  account. With the ORB leg the same 5 XFAs lived from Jan 2020 to the end with balances near $60,000, so the
+  Topstep + ORB figures depend on that missing rule more than the three-leg figures do. See "Every month of the
+  backtest" below.
 - **Your plan with the indicator's defaults, and indicator v2.7.6 (Dec 3 2026).** Run with the indicator's defaults
   on your files (drive 0.05, 205 starts, 30% tax), the main edition (Lucid 50K on the 40% rule, the ORB leg on Auto) has
   a typical $266,619 after 3 years (weak tenth $150,040; held-out starts $236,214). The add-on edition has $261,648
@@ -129,6 +136,65 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Every month of the backtest (Dec 3 2026; `monthly_report.py` → `results_mnq_dec2/results_monthly_k05/`)
+
+Every calendar month from Dec 20 2019 (the first session the indicator can trade) to Nov 20 2026, on your original MNQ
+file with the S&P 500 futures input, drive 0.05 and $1.00 a round turn. It covers three things:
+
+- One 50K account's trades, with and without the ORB leg: a fresh account each session, with its full $1,200 day
+  budget and the indicator's sizes at Topstep's cap of 6 MNQ a leg.
+- Topstep 50K's 5 XFAs + 5 Combines in one run from Dec 20 2019 (Standard payouts, No Activation Fee path).
+- A Combine started on every session, grouped by the month it started.
+
+`book_monthly.csv` also has Lucid's cap of 20 MNQ, which changes only Dec 2019 to Feb 2020 (Jan 2020: +$5,312
+instead of +$2,347), and Lucid 25K.
+
+**One 50K account, the book's three legs**
+
+- Up in 57 of 84 months, +$162,294 in all.
+- Best month: Sep 2026, +$10,447. Worst month: Nov 2023, −$5,827.
+- Oct 2023 to Mar 2024 was six months in a row without a gain, −$19,621 in all.
+- The worst 12 months, Jul 2023 to Jun 2024, lost $7,158.
+- With the ORB leg: up in 60 of 84 months, +$215,482. Best month Aug 2023 (+$14,730), worst Jul 2023 (−$5,694).
+- These are the trades at 50K size with a full day budget every session. A real 50K account can lose only $2,000
+  before it is closed, so a month like Nov 2023 would have cost the account, not $5,827.
+
+**Topstep 5 + 5, the book's legs**
+
+- Up in 66 of 84 months, +$601,365 in all. This equals the "all" window, offset 0, in `results_topstep_k05/runs.json`.
+- Best month: Dec 2024, +$19,800. Worst month: Mar 2021, −$2,090.
+- No payout for six months, Oct 2023 to Mar 2024.
+- The worst 12 months, Jul 2023 to Jun 2024, still made $13,301.
+- A month's cash moves in fixed steps set by the payout rule: 5 payouts at the $2,000 cap, after Topstep's 10%, is
+  $9,000, and 10 payouts is $18,000.
+
+**Combines**
+
+- 664 of 1,786 passed (37.2%).
+- By start month this ranged from 0 of 21 (Apr 2025) to 21 of 21 (Nov 2024).
+
+**How long XFAs live (`xfa_life.csv`)**
+
+The model does not include Topstep's call-up to a live account. These runs show how much that matters.
+
+- With the book's legs, the longest-lived XFA ran 20.4 months, with 28 payouts and a highest balance of $15,414.
+- With the ORB leg, the same 5 XFAs ran from Jan 2020 to the end of the data: 81.7 months, 79–80 payouts each, and
+  balances up to $59,490.
+- As a result, that run took in no cash from Oct 2023 to Sep 2024. Its 5 XFAs were waiting for a new high before
+  their next payout, its 5 passed Combines were waiting for a slot, and so nothing was bought.
+- In the runs started on Nov 15 2021 (the published window), XFAs with the ORB leg lived up to 28.1 months (37
+  payouts, $23,259), and 6 of them reached 20 payouts or more. With the book's legs the longest was 9.7 months and 14
+  payouts.
+- So the Topstep + ORB figures depend on this missing rule more than the three-leg figures do: Topstep 50K at
+  $97.5k a year, 150K at $208.6k, and the plan's later years, when Topstep 150K runs the ORB leg.
+- The monthly business run with the ORB leg is in `topstep_monthly.csv`, but it is not quoted here.
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz, NQFUT_V.npz and SPXUSD.npz, as in "Your original MNQ file" -> Reproduce
+ONR_OD_K=0.05 python3 -I monthly_report.py $FD results_mnq_dec2/results_monthly_k05   # asserts its 6 checks first
+```
 
 ## Your plan with the indicator's defaults, and indicator v2.7.6 (Dec 3 2026; `plan_orb.py` → `results_mnq_dec2/results_plan_orb/`)
 

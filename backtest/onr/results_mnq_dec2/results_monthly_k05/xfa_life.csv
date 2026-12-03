@@ -1,0 +1,5 @@
+run_start,legs,xfas,open_at_end,longest_life_months,most_payouts,highest_balance_usd,xfas_with_20_payouts_or_more
+2019-12-20,book,180,5,20.4,28,15414,5
+2019-12-20,book + ORB,7,5,81.7,80,59490,5
+2021-11-15,book,169,5,9.7,14,15414,0
+2021-11-15,book + ORB,72,5,28.1,37,23259,6
