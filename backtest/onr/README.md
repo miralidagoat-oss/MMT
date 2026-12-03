@@ -325,6 +325,11 @@ ONR_OD_K=0.05 python3 -I pauses.py recent $FD results_pauses_k05            # st
 ONR_OD_K=0.05 python3 -I pauses.py robust $FD results_pauses_k05            # sturdier versions of the pause
 ONR_OD_K=0.05 python3 -I forecast.py $FD $NQ1M results_forecast_k05           # the forecast ($NQ1M: the 1-minute NQ file, Nov 2022 - Nov 2026)
 ONR_OD_K=0.05 python3 -I forecast2.py $FD $NQ1M results_forecast_k05 both     # the corrected forecast, the four levers and the edge check
+ONR_OD_K=0.05 python3 -I paths3.py $FD $NQ1M results_forecast_k05           # the same plan on start years 2020-2023 (four paths)
+ONR_OD_K=0.05 python3 -I blind3.py $FD results_forecast_k05                  # the plan on the blind rebuild's own trades
+ONR_OD_K=0.05 python3 -I blind4.py $FD results_forecast_k05                  # the same, one MNQ per account
+python3 -I second_prop.py NQ1M_PARQUET results_second test && python3 -I second_prop_check.py $FD results_second  # a second prop strategy beside ONR (Dec 2 2026)
+python3 -I williams_prop.py NQ1M_PARQUET results_williams test && python3 -I williams_check.py $FD results_williams  # Williams ideas against the Monday trade
 python3 -I drive_sweep.py all $FD results_drive_sweep --ladder   # every opening drive setting, 0 to 0.50 (about 20 minutes on 4 cores)
 python3 -I drive_sweep.py noise results_drive_sweep                 # each setting against 0.05
 python3 -I drive_check.py $FD results_drive_sweep $(python3 -c "print(' '.join(f'{0.01*i:.2f}' for i in range(31)))") 0.35 0.40 0.50 > results_drive_sweep/drive_check.txt
@@ -856,6 +861,46 @@ The four levers (each against the matching run above):
   40-60 paper sessions the weights on 0 / 15 / 30% barely move from 0.25 / 0.5 / 0.25, even if paper is flat. After a
   year (250 sessions) flat paper moves them to 0.14 / 0.48 / 0.37 (3 years $124,197). So 2-3 months of paper can't
   confirm or rule out the edge; the 60-session pause is what protects the funded accounts in the meantime.
+
+**One history or several?** (Dec 2 2026; `paths3.py` → `results_forecast_k05/paths3_*.csv`; before tax.) All 242
+three-year starts above begin in 2023 (the data ends Nov 2026), so they ride one market path, 2023-2026, and their
+80% range is about when in 2023 you start, not about the market. The strategy's own year-to-year results show how much
+a path can differ: per contract entered (1 MNQ, $1.00 round turn, no slippage) 2020 $9.86, 2021 $13.60, 2022 $24.11,
+2023 $4.95, 2024 $23.32, 2025 $16.99, 2026 $34.86. The same corrected plan (0.75 tick, the funded pause, the edge cut
+as a share of each window's own result per contract) on every session of each start year:
+
+| starts in | 3 years at 0% / 15% / 30% cut | pooled (0.25 / 0.5 / 0.25) | first start of the year, 15% cut |
+|---|---|---|---|
+| 2020 | $570,833 / $408,108 / $347,690 | $412,410 | $289,653 |
+| 2021 | $398,971 / $213,244 / $93,426 | $213,246 | $191,255 |
+| 2022 | $350,893 / $270,882 / $94,934 | $243,961 | $223,109 |
+| 2023 | $300,068 / $223,630 / $28,428 | $222,632 | $104,747 |
+
+The 2023 path (the only one outside the years the strategy was built on) is the weakest of the four, and its first
+start (Jan 3 2023, into the weakest year) is the weakest single start. All four paths pooled: year 1 $9,533, year 2
+$99,522, year 3 $141,766, 3 years $274,897 (80% range $59,528 - $474,858), 1.8% broke. So the overlapping starts did
+not inflate the median; they hid how much the result depends on the path. 2020-2022 are in sample, so the pooled
+figure leans high; the 2023 figure ($208k-$223k) stays the central estimate, with a range closer to $60k - $450k.
+
+**The plan on the blind rebuild's own trades** (Dec 2 2026; `blind3.py` → `results_forecast_k05/blind3_*.csv`; before
+tax). Instead of as built minus a cut, every funded account trades round 9's honest blind rebuild (settings re-chosen
+before 2024, ONR's IB; evaluations as built, as in round 9), with its own paper results driving the pause (350 paused
+sessions against 243 as built) and 0.75 tick a fill. Check first: the same account class with the as-built legs and no
+slip gives exactly forecast2's backtest ($421,902, year 3 $209,846, 243 paused sessions).
+
+| starts in | year 1 | year 2 | year 3 | 3 years (80% range) | year 3 after 30% |
+|---|---|---|---|---|---|
+| 2020 | $12,973 | $56,611 | $140,893 | $242,464 ($139,573 - $345,184) | $98,625 |
+| 2021 | $8,136 | $93,401 | $11,161 | $111,283 ($27,138 - $224,435) | $7,813 |
+| 2022 | $5,737 | $7,542 | $108,410 | $130,917 ($23,093 - $179,972) | $75,887 |
+| 2023 | $1,122 | $36,183 | $83,309 | $150,871 ($56,023 - $243,842) | $58,316 |
+| all four | $5,447 | $23,786 | $83,954 | $146,052 ($30,023 - $306,085) | $58,768 |
+
+Without slippage the 2023 starts make $209,216. Per contract the blind book is as good as built (1 MNQ a leg, drive
+0.05 in both, 2024-26: $63.25 a day at a daily Sharpe of 0.140 against $51.11 and 0.143), and one fresh 50K account a
+session made about the same in 2023-26 ($89,635 against $86,630). But its wider stops make its days swing more ($866
+a day against $732), so fewer funded accounts reach a payout (44% against 63% as built at 0.75 tick) and the ladder
+makes less. The blind rebuild keeping 80-95% of the edge per contract does not carry over to the prop plan.
 
 ## Volatility filters, a drawdown pause and a cash buffer (Dec 1 2026, night; `vol_filters.py` → `results_vol_filters_k05/`)
 
@@ -3737,3 +3782,79 @@ unset ONR_EVAL_FEE_50K && python3 options50k.py ../../data results_options
 
 Limits: the CFD is a proxy for MNQ before Sep 2026 (validated on the overlap only); TradingView's own fills on 1–5
 minute bars can differ slightly from the 1-minute replica; Lucid's rules can change; nothing here is live-tested.
+
+## A second prop strategy beside ONR (Dec 2 2026)
+
+second_prop.py takes round 7's two survivors that are not ONR's own legs, unchanged: F3 (noise area) and F9 (long
+every Monday 09:30-16:00), alone and together. Only the prop knobs were picked, on 2019-22 starts: 1-6 MNQ and a daily
+stop at 50% of the max loss or none. 2023-26 is not untouched for F3 and F9 (round 7 kept them because they passed it).
+
+| Account | Pick (2019-22) | 2023-25 starts: pass | funded paid | net per eval bought |
+|---|---|---|---|---|
+| Lucid 25K | F9, 2 MNQ, stop | 48.9% | 91.0% | +$1,225 |
+| Lucid 25K add-on | F3+F9, 3 MNQ | 25.4% | 21.5% | +$43 |
+| Lucid 50K | F9, 3 MNQ, stop | 64.7% | 70.8% | +$2,315 |
+| Lucid 50K add-on | F9, 4 MNQ, stop | 52.1% | 84.1% | +$2,348 |
+| Topstep 50K | F3+F9, 6 MNQ | 28.2% | 18.4% | +$279 |
+| Topstep 150K | F9, 6 MNQ, stop | 69.0% | 56.8% | +$3,527 |
+
+F9's prop result comes from 2023 and 2025 starts; evals started in 2024 lost their fee almost everywhere (Lucid 25K
+passed none). Per MNQ, 2023-Nov 2026: F9 $14,641 (t 2.80), F3 about $20,700; on 2019-22 F9 made only $5,172 (t 1.36).
+Neither reaches ONR's book (about $37k a contract a leg over 2023-26 in round 7). Separate check (round 7's own engine on
+NQFUT_V): 99.7% of sessions within $5, same side on every shared session. Daily correlation with the book: F3 0.25,
+F9 0.20 (0.24 in 2023-26); on 43% of the Mondays both trade, the book's RTH side is short while F9 is long.
+
+### Larry Williams ideas against the Monday trade (Dec 2 2026)
+
+williams_prop.py: his volatility breakout was already tested (round 7's F8, the W+Z indicator) and his seasonal days
+were round 7's F9 events, so the new list was Oops (16 variants), Williams %R (24) and the Monday trade filtered by
+Friday (3), fixed and committed before any run, picked on 2019-22, run once on 2023-Nov 2026 at 1 MNQ:
+
+| Pick (2019-22 t) | 2023-26 | t | Years + |
+|---|---|---|---|
+| Oops, long only, buy stop at yesterday's low until 15:30 (0.46) | +$4,008 | 1.28 | 4 of 4 |
+| %R(2) <= -80 long, >= -20 short, open to close (2.02) | -$9,646 | -1.09 | 1 of 4 |
+| Monday only after Friday's %R(2) <= -50 (1.77) | +$6,818 | 1.61 | 4 of 4 |
+| Every Monday, for comparison | +$14,641 | 2.80 | |
+
+On the same prop runs (knobs picked on 2019-22) none beats every Monday on any account: best net per eval bought on
+2023-25 starts is +$347 (Monday after a weak Friday, Lucid 50K) against +$2,315 for every Monday. Separate check on
+round 7's 5-minute engine: 98.7-100% of sessions within $10. Correlation with the book: 0.11, -0.08, 0.08.
+
+## The funded pause, on and off (Dec 2 2026; `pause_off_orig.py`, `pause_off_blind.py` -> `results_pause_off/`)
+
+Same setup as the uncut table: 0.05, the plan, 242 starts in 2023, 0.75 tick a fill + $1, no edge cut, no late nights.
+The pause-on runs reproduce forecast2's "1 + fills 0.75 tick" ($349,082) and blind3's "blind, 0.75 tick" ($150,871).
+3-year median before tax (80% range), after 30% tax a year, broke = had to refill from your pocket at least once:
+
+| | pause on | pause off |
+|---|---|---|
+| blind settings | $150,871 ($56,023-$243,842), $105,610 after tax, 1.9% broke | $304,418 ($141,209-$481,501), $213,093 after tax, 9.7% broke |
+| original settings | $349,082 ($295,609-$387,650), $244,357 after tax, 0.4% broke | $338,422 ($187,604-$473,878), $236,896 after tax, 2.7% broke |
+
+On the blind trades the pause halves the median (89% of starts make more without it). On the original settings it is
+about even on the median (61% of starts make more with it) and narrows the range. No start ends 3 years below $0 in
+any of the four. The 60-session window is not clean: it first came out of the Nov 30 slow-start test, whose run-outs
+were in the early-2024 dry spell, and on Dec 1 it was kept over the pre-fixed pick rule's choice after that choice
+failed on the 2023 starts.
+
+
+## The plan without the pause, at month 18 (Dec 2 2026; `month18.py` -> `results_m18/`)
+
+The pause is out of the plan (Mirali, Dec 2). It was never in the indicator: the v2.7.4 header's plan figures come
+from `friend_ladder8.py`, which has no pause. `friend_ladder8.py` now also records month 18 (`made_18`, `pre_tax_18`,
+`own_18` ...); the reruns match `results_pause_off/` start by start at months 12 and 36 (258 of 258, both settings).
+
+Same setup as the pause-off runs: 258 starts in 2023, 0.75 tick + $1, no edge cut, pause off. Month 18 is about June
+2028 for a start now. Before tax = 90% of payouts minus every eval and fee, minus what the pocket paid; after tax = 30%
+off that when it is above $0. Nothing taken out.
+
+| Month 18 | before tax: median (80% range), reach $35k / $45k | after tax: median (80% range), reach $35k / $45k |
+|---|---|---|
+| blind settings | $23,257 ($554-$78,201), 36% / 27% | $16,280 ($388-$54,740), 22% / 13% |
+| original settings | $66,366 ($2,161-$106,294), 77% / 70% | $46,456 ($1,513-$74,406), 67% / 54% |
+
+Short at month 18: the Jan-Jun 2023 starts (blind: median after tax $1,318 and $3,244 by quarter, 0-6% reach $35k;
+original: $31,700 and $29,705). Jul-Dec starts: blind $27,417 / $33,604, original $58,546 / $66,254. By month 24
+after tax: blind median $46,966 (69% reach $35k), original $113,257 (91%). The ladder's own set-aside (30% of every
+payout before eval costs) is stricter: blind $13,242 at month 18, 16% reach $35k.

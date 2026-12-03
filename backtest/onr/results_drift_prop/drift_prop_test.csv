@@ -1,0 +1,5 @@
+exit,stop_adr,wide_filter,account,per_mnq_night,design_net_per_eval,starts,pass_pct,median_days_to_pass,funded_paid_pct,funded_blown_pct,four_payouts_pct,paid_per_funded,net_per_eval,median_net
+03:00,0.25,False,25K,7.13,334.4,655,33.9,84.0,45.9,100.0,0.0,261,29.3,-50.3
+03:00,0.25,False,25K add-on,7.13,331.8,655,39.5,88.0,41.7,100.0,0.0,237,23.9,-60.3
+03:00,0.25,True,50K,3.36,345.0,529,31.2,60.0,66.7,90.9,9.1,661,97.2,-88.2
+03:00,0.25,True,50K add-on,3.36,341.5,529,31.2,59.0,66.7,90.9,9.1,661,87.2,-98.2

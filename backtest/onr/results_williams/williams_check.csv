@@ -1,0 +1,10 @@
+pick,period,trades_mine,trades_check,usd_mine,usd_check,within_10usd_pct
+W1|gap0.0|until15:30|stop0.0|long,2019-22,76.0,75.0,1248.0,917.0,98.7
+W1|gap0.0|until15:30|stop0.0|long,2023-26,105.0,105.0,4127.0,4093.0,99.0
+W2|N2|th20|both|stop0.0,2019-22,449.0,445.0,14287.0,14436.0,100.0
+W2|N2|th20|both|stop0.0,2023-26,507.0,508.0,-9310.0,-9288.0,100.0
+W3|monday|fri_r2,2019-22,76.0,75.0,4580.0,4772.0,100.0
+W3|monday|fri_r2,2023-26,91.0,91.0,6952.0,6952.0,100.0
+W1|gap0.0|until15:30|stop0.0|long,corr with book,,,0.109,,
+W2|N2|th20|both|stop0.0,corr with book,,,-0.08,,
+W3|monday|fri_r2,corr with book,,,0.075,,

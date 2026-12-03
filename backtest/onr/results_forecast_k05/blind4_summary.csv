@@ -1,0 +1,16 @@
+scenario,start_year,paused_days,starts_3y,y1 median,y2 median,y3 median,3y median,3y p10,3y p90,y3 after 30% tax (median),broke pct
+"blind, 1 MNQ a leg (pyramid adds), evals as built",2020,284,259,13720,16945,26085,65122,51303,76622,18260,0.0
+"blind, 1 MNQ a leg (pyramid adds), evals as built",2021,284,259,6001,14121,2495,39252,18330,67872,1746,2.3
+"blind, 1 MNQ a leg (pyramid adds), evals as built",2022,284,258,4142,4294,44331,57446,46509,71200,31032,7.0
+"blind, 1 MNQ a leg (pyramid adds), evals as built",2023,284,242,2604,50580,35246,102240,67727,116030,24672,0.0
+"blind, 1 MNQ a leg (pyramid adds), evals as built",all,284,1018,7429,17734,31495,64178,36600,103297,22046,2.3
+"blind, 1 MNQ, no add, evals as built",2020,332,259,11679,17262,5015,31224,25614,39086,3510,0.0
+"blind, 1 MNQ, no add, evals as built",2021,332,259,5972,6716,0,23942,9423,35756,0,10.8
+"blind, 1 MNQ, no add, evals as built",2022,332,258,1761,903,47046,51424,46766,66768,32932,23.6
+"blind, 1 MNQ, no add, evals as built",2023,332,242,962,47020,28255,78166,67129,96046,19778,0.4
+"blind, 1 MNQ, no add, evals as built",all,332,1018,5192,16240,15556,40990,17618,78922,10889,8.7
+"blind, 1 MNQ, no add, evals 1 MNQ",2020,332,259,5734,2084,0,8360,4912,11901,0,3.9
+"blind, 1 MNQ, no add, evals 1 MNQ",2021,332,259,2159,2425,-218,3186,1984,8479,-153,25.9
+"blind, 1 MNQ, no add, evals 1 MNQ",2022,332,258,716,0,7234,8439,4298,14076,5064,8.1
+"blind, 1 MNQ, no add, evals 1 MNQ",2023,332,242,0,7832,17602,25614,14417,31542,12321,0.0
+"blind, 1 MNQ, no add, evals 1 MNQ",all,332,1018,1257,2280,2981,8479,3098,26151,2087,9.5
