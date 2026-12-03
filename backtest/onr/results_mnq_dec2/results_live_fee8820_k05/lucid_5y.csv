@@ -1,0 +1,23 @@
+id,accounts,eval_rule,model,net_per_year_usd,worst_full_year_usd,losing_full_years,deepest_drop_usd,worst_12_months_usd,longest_gap_months,months_with_payout_pct,evals_per_year,most_cash_out_usd,total_net_5y_usd,eval_pass_pct,months_positive_pct,month_p50_usd,month_p10_usd,moves_live,live_accounts_opened,first_move_days_median,live_bonuses_paid,eval_price_usd
+B1,1,40% (standard),Lucid's rules: moved live at the first 5th payout,11564,8292,0.0,-2117,-468,8.6,67.6,21.5,-676,56732,45.0,67.6,751,-265,1.0,1.0,1083,1.0,88.2
+B2,2,40% (standard),Lucid's rules: moved live at the first 5th payout,22902,17783,0.0,-5204,-1994,9.1,71.0,45.7,-1125,112363,43.2,71.1,1023,-617,2.08,4.17,609,2.0,88.2
+B3,3,40% (standard),Lucid's rules: moved live at the first 5th payout,34234,27392,0.0,-5909,-259,8.4,69.3,64.0,-1492,167947,45.3,69.4,1745,-882,1.0,3.0,1083,3.0,88.2
+B4,4,40% (standard),Lucid's rules: moved live at the first 5th payout,47581,34175,0.0,-8820,-1697,8.4,69.3,85.9,-1860,233395,41.2,67.3,1948,-1147,3.92,15.67,150,3.67,88.2
+B5,5,40% (standard),Lucid's rules: moved live at the first 5th payout,60601,39536,0.0,-10319,3578,8.4,72.4,105.0,-2205,297269,40.1,70.8,2849,-1235,4.0,20.0,143,5.0,88.2
+B1-stop4,1,40% (standard),Each account closed after its 4th payout,10425,7903,0.0,-2999,-1085,8.6,64.0,26.2,-676,51129,40.5,65.6,595,-353,0.0,0.0,,0.0,88.2
+B2-stop4,2,40% (standard),Each account closed after its 4th payout,22099,17248,0.0,-5116,-1641,8.6,69.5,49.8,-1125,108387,42.5,69.5,992,-617,0.0,0.0,,0.0,88.2
+B3-stop4,3,40% (standard),Each account closed after its 4th payout,32916,26893,0.0,-7938,-1846,8.4,69.3,72.6,-1492,161441,42.3,69.4,2037,-882,0.0,0.0,,0.0,88.2
+B4-stop4,4,40% (standard),Each account closed after its 4th payout,46393,36658,0.0,-9967,-2402,8.4,71.0,92.4,-1860,227580,42.0,69.1,3130,-1147,0.0,0.0,,0.0,88.2
+B5-stop4,5,40% (standard),Each account closed after its 4th payout,60600,44874,0.0,-11466,2872,8.4,75.7,111.4,-2205,297257,40.9,74.2,3625,-1235,0.0,0.0,,0.0,88.2
+B5-cycle,5,40% (standard),Accounts cycle for ever (not Lucid's rules),61365,45137,0.0,-11025,3225,8.4,75.7,104.6,-2205,301005,41.9,76.0,3468,-1235,0.0,0.0,,0.0,88.2
+B1-addon,1,50% add-on,Lucid's rules: moved live at the first 5th payout,12649,9744,0.0,-2268,-307,8.6,59.0,24.9,-750,62053,40.7,60.4,539,-353,2.33,2.33,1062,0.92,88.2
+B2-addon,2,50% add-on,Lucid's rules: moved live at the first 5th payout,24236,18353,0.0,-2911,897,6.6,65.7,46.8,-1110,118921,41.1,65.6,1134,-617,2.92,5.17,96,0.67,88.2
+B3-addon,3,50% add-on,Lucid's rules: moved live at the first 5th payout,34127,26047,0.0,-4675,-1863,6.6,66.8,68.5,-1470,167464,41.2,66.8,1429,-882,3.58,8.75,96,1.0,88.2
+B4-addon,4,50% add-on,Lucid's rules: moved live at the first 5th payout,48545,34169,0.0,-7938,7887,8.6,68.5,88.0,-1852,238192,39.7,65.6,1841,-1147,3.58,11.0,96,1.33,88.2
+B5-addon,5,50% add-on,Lucid's rules: moved live at the first 5th payout,59572,39310,0.0,-10143,7858,8.8,67.4,111.4,-2102,292282,39.0,66.2,2426,-1235,3.92,14.83,96,1.58,88.2
+B1-addon-stop4,1,50% add-on,Each account closed after its 4th payout,11909,9100,0.0,-3062,-836,8.6,61.6,27.0,-750,58445,39.7,61.4,611,-353,0.0,0.0,,0.0,88.2
+B2-addon-stop4,2,50% add-on,Each account closed after its 4th payout,24868,17626,0.0,-4322,-161,6.6,69.3,50.0,-1110,122039,40.8,67.6,1518,-617,0.0,0.0,,0.0,88.2
+B3-addon-stop4,3,50% add-on,Each account closed after its 4th payout,35056,26902,0.0,-6703,-3450,6.6,69.3,74.4,-1470,172031,40.9,67.6,1949,-882,0.0,0.0,,0.0,88.2
+B4-addon-stop4,4,50% add-on,Each account closed after its 4th payout,50200,34661,0.0,-10496,5329,8.6,74.3,98.4,-1852,246328,39.4,71.1,2677,-1323,0.0,0.0,,0.0,88.2
+B5-addon-stop4,5,50% add-on,Each account closed after its 4th payout,59043,41638,0.0,-12172,5866,8.6,74.3,122.0,-2102,289716,40.0,72.8,3906,-1499,0.0,0.0,,0.0,88.2
+B5-addon-cycle,5,50% add-on,Accounts cycle for ever (not Lucid's rules),57952,45255,0.0,-10408,8048,8.6,74.3,111.1,-2102,284401,41.9,72.8,3048,-1235,0.0,0.0,,0.0,88.2

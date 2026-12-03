@@ -1,0 +1,21 @@
+window,period,eval_rule,model,live_split_pct,description,net_per_year_usd,worst_full_year_usd,worst_12_months_usd,deepest_drop_usd,longest_gap_months,months_with_cash_pct,evals_per_year,moves_live,first_move_days_median,paths_moved_live_of_12,live_accounts_opened,live_account_life_sessions_median,live_withdrawn_per_account_gross_median_usd,live_only_sessions_pct,waiting_sessions_pct,sim_payouts_per_year,live_bonuses_paid,total_net_usd,most_cash_out_usd
+5y,last 5y,40% (standard),cycle,80,Accounts cycle for ever (every earlier backtest; not Lucid's rules),61365,45137,3225,-11025,8.4,75.7,104.6,0.0,,0,0.0,,,0.0,0.0,49.2,0.0,301005,-2205
+5y,last 5y,40% (standard),live,80,Moved live at the first 5th payout; live split 80% (main),60601,39536,3578,-10319,8.4,72.4,105.0,4.0,143,12,20.0,30.5,6615,9.7,3.5,33.7,5.0,297269,-2205
+5y,last 5y,40% (standard),live,90,Moved live at the first 5th payout; live split 90%,63188,39892,3578,-10319,8.4,72.4,105.0,4.0,143,12,20.0,30.5,6615,9.7,3.5,33.7,5.0,309956,-2205
+5y,last 5y,40% (standard),side,80,"Moved live; evals again 2 weeks after the first live loss, beside live (80%)",60601,39536,3578,-10319,8.4,72.4,105.0,4.0,143,12,20.0,30.5,6615,9.7,3.5,33.7,5.0,297269,-2205
+5y,last 5y,40% (standard),stop4,80,"Each account closed after its 4th payout, so none is moved live",60600,44874,2872,-11466,8.4,75.7,111.4,0.0,,0,0.0,,,0.0,0.0,49.4,0.0,297257,-2205
+5y,last 5y,50% add-on,cycle,80,Accounts cycle for ever (every earlier backtest; not Lucid's rules),56841,44245,6458,-11588,8.6,74.3,111.1,0.0,,0,0.0,,,0.0,0.0,47.9,0.0,278950,-2340
+5y,last 5y,50% add-on,live,80,Moved live at the first 5th payout; live split 80% (main),58468,38180,6308,-11293,8.8,67.4,111.4,3.92,96,12,14.83,30.0,11719,9.6,3.4,34.9,1.58,286864,-2340
+5y,last 5y,50% add-on,live,90,Moved live at the first 5th payout; live split 90%,61061,38578,6449,-11293,8.8,67.4,111.4,3.92,96,12,14.83,30.0,11719,9.6,3.4,34.9,1.58,299593,-2340
+5y,last 5y,50% add-on,side,80,"Moved live; evals again 2 weeks after the first live loss, beside live (80%)",58468,38180,6308,-11293,8.8,67.4,111.4,3.92,96,12,14.83,30.0,11719,9.6,3.4,34.9,1.58,286864,-2340
+5y,last 5y,50% add-on,stop4,80,"Each account closed after its 4th payout, so none is moved live",57822,40308,4266,-13552,8.6,74.3,122.0,0.0,,0,0.0,,,0.0,0.0,49.4,0.0,283728,-2340
+all,since 2019,40% (standard),cycle,80,Accounts cycle for ever (every earlier backtest; not Lucid's rules),65408,44998,3225,-11025,8.4,73.7,105.9,0.0,,0,0.0,,,0.0,0.0,51.1,0.0,445020,-2154
+all,since 2019,40% (standard),live,80,Moved live at the first 5th payout; live split 80% (main),61573,39536,3578,-10319,8.4,68.9,102.2,7.0,158,12,35.0,22.0,546,9.5,4.4,37.3,5.0,418932,-2154
+all,since 2019,40% (standard),live,90,Moved live at the first 5th payout; live split 90%,63478,39892,3578,-10319,8.4,68.9,102.2,7.0,158,12,35.0,22.0,546,9.5,4.4,37.3,5.0,431893,-2154
+all,since 2019,40% (standard),side,80,"Moved live; evals again 2 weeks after the first live loss, beside live (80%)",61573,39536,3578,-10319,8.4,68.9,102.2,7.0,158,12,35.0,22.0,546,9.5,4.4,37.3,5.0,418932,-2154
+all,since 2019,40% (standard),stop4,80,"Each account closed after its 4th payout, so none is moved live",62566,44874,2872,-11466,8.4,72.5,115.5,0.0,,0,0.0,,,0.0,0.0,50.2,0.0,425688,-2154
+all,since 2019,50% add-on,cycle,80,Accounts cycle for ever (every earlier backtest; not Lucid's rules),59539,42564,6458,-11588,8.6,70.6,111.7,0.0,,0,0.0,,,0.0,0.0,47.8,0.0,405099,-2498
+all,since 2019,50% add-on,live,80,Moved live at the first 5th payout; live split 80% (main),57625,34571,7539,-10409,8.6,64.5,105.7,7.0,158,12,28.0,30.0,546,9.4,4.4,35.7,5.0,392072,-2498
+all,since 2019,50% add-on,live,90,Moved live at the first 5th payout; live split 90%,59431,34652,7539,-10409,8.6,64.5,105.7,7.0,158,12,28.0,30.0,546,9.4,4.4,35.7,5.0,404358,-2498
+all,since 2019,50% add-on,side,80,"Moved live; evals again 2 weeks after the first live loss, beside live (80%)",57625,34571,7539,-10409,8.6,64.5,105.7,7.0,158,12,28.0,30.0,546,9.4,4.4,35.7,5.0,392072,-2498
+all,since 2019,50% add-on,stop4,80,"Each account closed after its 4th payout, so none is moved live",63423,40308,4266,-13552,8.6,71.8,121.9,0.0,,0,0.0,,,0.0,0.0,51.1,0.0,431499,-2498

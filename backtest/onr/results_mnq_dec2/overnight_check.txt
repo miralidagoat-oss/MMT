@@ -1,0 +1,13 @@
+overnight trades: mine 591, engine 591, both 591, same side 591, same $ to the cent 591
+only mine: []
+only engine: []
+differ: []
+net: mine 17,552.88 engine 17,552.88
+  2019: mine  -1,363.71  engine  -1,363.71
+  2020: mine  11,809.48  engine  11,809.48
+  2021: mine   2,073.38  engine   2,073.38
+  2022: mine  -1,051.13  engine  -1,051.13
+  2023: mine  -3,518.82  engine  -3,518.82
+  2024: mine   2,982.79  engine   2,982.79
+  2025: mine     128.62  engine     128.62
+  2026: mine   6,492.27  engine   6,492.27

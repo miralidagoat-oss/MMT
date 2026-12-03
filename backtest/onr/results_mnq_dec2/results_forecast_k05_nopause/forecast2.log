@@ -1,0 +1,16 @@
+per contract entered: $18.69 backtest, $17.75 at 0.75 tick; entries 2064
+{0.0: 0, 0.15: 0, 0.3: 0}
+0 backtest late 0 missed 0/0 {'y1': 16431, 'y2': 161833, 'y3': 196274, '3y': 340666} broke 0.5
+1 + fills 0.75 tick late 0 missed 0/0 {'y1': 14487, 'y2': 142883, 'y3': 160458, '3y': 305085} broke 1.2
+2 + late nights (draw 1) late 0 missed 0/0 {'y1': 14487, 'y2': 142883, 'y3': 160458, '3y': 305085} broke 1.2
+2b + late nights (draw 2) late 0 missed 0/0 {'y1': 14487, 'y2': 142883, 'y3': 160458, '3y': 305085} broke 1.2
+3 + edge cut 15% (draw 1) late 0 missed 0/0 {'y1': 10185, 'y2': 51349, 'y3': 112184, '3y': 154266} broke 4.0
+3b + edge cut 15% (draw 2) late 0 missed 0/0 {'y1': 10185, 'y2': 51349, 'y3': 112184, '3y': 154266} broke 4.0
+edge cut 30% (draw 1) late 0 missed 0/0 {'y1': 6609, 'y2': 44288, 'y3': 91997, '3y': 117429} broke 1.8
+edge cut 30% (draw 2) late 0 missed 0/0 {'y1': 6609, 'y2': 44288, 'y3': 91997, '3y': 117429} broke 1.8
+check: middle at 0.5 tick late 0 missed 0/0 {'y1': 10508, 'y2': 77376, 'y3': 147894, '3y': 225380} broke 2.4
+check: middle at 1 tick late 0 missed 0/0 {'y1': 9518, 'y2': 41566, 'y3': 76114, '3y': 108222} broke 5.0
+check: middle, never late late 0 missed 0/0 {'y1': 10185, 'y2': 51349, 'y3': 112184, '3y': 154266} broke 4.0
+check: middle, both firms tighten late 0 missed 0/0 {'y1': 8200, 'y2': 31570, 'y3': 73231, '3y': 101379} broke 9.6
+check: backtest edge, 1 tick, as forecast.py late 0 missed 0/0 {'y1': 13042, 'y2': 116709, 'y3': 175746, '3y': 282176} broke 2.8
+{'scenario': 'FORECAST (edge 0/15/30% at 0.25/0.5/0.25, two late draws)', 'y1 median': 10185, 'y1 p10': 521, 'y1 p90': 39777, 'y1 mean': 15831, 'y2 median': 72200, 'y2 p10': 22078, 'y2 p90': 158286, 'y2 mean': 80833, 'y3 median': 124789, 'y3 p10': 30848, 'y3 p90': 181477, 'y3 mean': 116667, '3y median': 183183, '3y p10': 56240, '3y p90': 327390, '3y mean': 191021, 'broke pct': 2.7}

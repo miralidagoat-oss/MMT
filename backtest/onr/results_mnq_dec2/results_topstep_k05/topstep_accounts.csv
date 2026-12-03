@@ -1,0 +1,7 @@
+id,size,payout_path,accounts,with_payout_pct,payouts_median,payouts_mean,payouts_max,paid_per_account_usd,life_median_sessions,longest_wait_median_sessions,longest_wait_max_sessions,still_open_pct,open_balance_mean_usd
+50-standard,50K,Standard payouts (5 days of $150),105,50.5,1.0,1.38,16,2251,15.0,12.0,64,0.0,0
+50-consistency,50K,Consistency payouts (40%),105,41.0,0.0,2.34,16,6704,16.0,14.0,321,21.9,45804
+100-standard,100K,Standard payouts (5 days of $150),105,49.5,0.0,1.19,13,2764,16.0,11.0,64,0.0,0
+100-consistency,100K,Consistency payouts (40%),105,35.2,0.0,2.16,14,8421,19.0,18.0,330,20.0,82957
+150-standard,150K,Standard payouts (5 days of $150),105,50.5,1.0,1.49,18,5282,15.0,11.0,41,0.0,0
+150-consistency,150K,Consistency payouts (40%),105,36.2,0.0,2.38,17,13863,18.0,15.0,327,20.0,112037

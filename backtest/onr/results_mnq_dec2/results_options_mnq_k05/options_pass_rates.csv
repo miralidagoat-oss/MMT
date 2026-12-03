@@ -1,0 +1,16 @@
+period,option,evals_finished,evals_passed,pass_pct,median_sessions_to_pass
+since 2019-12-20,"default (40% rule, wide bracket, news skip)",1787,674,37.7,7.0
+since 2019-12-20,50% consistency add-on,1786,662,37.1,6.0
+since 2019-12-20,medium bracket x0.75,1787,617,34.5,6.0
+since 2019-12-20,tight bracket x0.5,1787,619,34.6,5.0
+since 2019-12-20,no news skip,1784,673,37.7,7.0
+2019-12-20 - 2021-11-14,"default (40% rule, wide bracket, news skip)",491,176,35.8,7.5
+2019-12-20 - 2021-11-14,50% consistency add-on,491,178,36.3,6.0
+2019-12-20 - 2021-11-14,medium bracket x0.75,491,154,31.4,6.0
+2019-12-20 - 2021-11-14,tight bracket x0.5,491,174,35.4,5.0
+2019-12-20 - 2021-11-14,no news skip,491,179,36.5,7.0
+last 5 years,"default (40% rule, wide bracket, news skip)",1296,498,38.4,7.0
+last 5 years,50% consistency add-on,1295,484,37.4,6.0
+last 5 years,medium bracket x0.75,1296,463,35.7,6.0
+last 5 years,tight bracket x0.5,1296,445,34.3,5.0
+last 5 years,no news skip,1293,494,38.2,7.0

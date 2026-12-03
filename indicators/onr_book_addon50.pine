@@ -1,16 +1,19 @@
 //@version=6
-indicator("ONR Book v2.7.4 (50% add-on) - Lucid Flex / Topstep (overnight reversion + opening drive)", shorttitle = "ONR Book 50%", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
+indicator("ONR Book v2.7.5 (50% add-on) - Lucid Flex / Topstep (overnight reversion + opening drive)", shorttitle = "ONR Book 50%", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
 
 // =====================================================================================================================
-// ONR BOOK v2.7.4, 50% CONSISTENCY ADD-ON EDITION (2026-12-01). Chart: MNQ1! (or NQ1!), 1-5 minute bars, 24h (ETH)
+// ONR BOOK v2.7.5, 50% CONSISTENCY ADD-ON EDITION (2026-12-02). Chart: MNQ1! (or NQ1!), 1-5 minute bars, 24h (ETH)
 // session. Sizes in MNQ ($2/pt). Same trading logic as onr_book.pine: only "LUCID EVAL: consistency rule you bought"
 // defaults to the 50% add-on, and the Lucid backtest text below leads with the add-on's figures. At drive 0.05 the
-// add-on no longer paid for itself in the backtest (40% rule $70.4k a year at Lucid 50K, add-on $67.5k): use this
-// edition only if you bought the add-on.
-// v2.7.4: the 09:35 opening drive (eval trigger 2, the funded pyramid and the IB's drive side) now fires when the first
-//          5 minutes move at least 0.05 ADR (0.10 before). No other rule changed. The backtest figures below, in the
-//          tooltips and the panel, and the live alarm bands are rerun at 0.05 (Dec 1 2026; backtest/onr README,
-//          "Indicator v2.7.4"); the few not rerun say "drive 0.10". YOUR PLAN is the plan of Dec 1 2026.
+// add-on does not pay for itself in the backtest (40% rule $60.6k a year at Lucid 50K, add-on $57.8k): use this edition
+// only if you bought the add-on.
+// v2.7.5: no rule changed. Every backtest figure below, in the tooltips and the panel, and the live alarm bands are now
+//          from your original 5-minute MNQ file and S&P 500 futures file (v2.7.4's came from a rebuild on full-size NQ
+//          1-minute data: Topstep 50K $83.1k a year there against $69.1k here, Lucid 50K $70.4k against $60.6k, your
+//          plan's 3 years $334.9k against $248.3k), drive 0.05, the eval-width and news-skip pass rates included
+//          (backtest/onr README, "Your original MNQ file"). v2.7.4: the 09:35 opening drive (eval trigger 2, the funded
+//          pyramid and the IB's drive side) fires when the first 5 minutes move at least 0.05 ADR (0.10 before). YOUR
+//          PLAN is the plan of Dec 1 2026.
 // ACCOUNT: Lucid Flex 25K / 50K / 100K / 150K or Topstep 25K / 50K / 100K / 150K (inputs "Prop firm" and "Account size",
 //          default Topstep 50K; TOPSTEP below). The $ amounts below are for 25K; every one scales
 //          with the account's max loss (x2 at 50K, x3 at 100K, x4.5 at 150K). Target, qualifying day and payout cap
@@ -70,28 +73,32 @@ indicator("ONR Book v2.7.4 (50% add-on) - Lucid Flex / Topstep (overnight revers
 //            otherwise at 25K); at most 20 MNQ (funded legs at most 6); XFA payout cap $4,000 on either path. The
 //            Combine costs $75 once, expires 90 days after purchase and cannot be reset; up to 5 can be bought a month.
 //          Topstep may call a trader up to a live account at its discretion, which closes every XFA: not modelled.
-//          BACKTEST on your MNQ file with the S&P 500 futures input, the last 5 years (Nov 15 2021 - Nov 20 2026), drive
-//          0.05, 5 XFAs + 5 Combines, Standard payouts, No Activation Fee path: about $83.1k a year at 50K (worst full
-//          year +$64.1k), $110.6k at 100K (+$78.4k), $182.1k at 150K (+$122.6k); Consistency payouts $38.1k / $54.5k /
-//          $81.3k. A best case: the call-up to live is not in it. 25K ($75 Combines, at most 5 a month): Standard
-//          payouts $26.1k a year (worst full year +$7.1k), Consistency $31.2k (+$5.4k); Lucid 25K with the add-on made
-//          $33.7k (+$17.1k), with the 40% rule $32.8k (+$15.0k).
+//          BACKTEST on your MNQ file with the S&P 500 futures input, the last 5 years (Nov 15 2021 - Nov 20 2026),
+//          drive 0.05, 5 XFAs + 5 Combines, Standard payouts, No Activation Fee path: about $69.1k a year at 50K (worst
+//          full year +$49.4k), $91.0k at 100K (+$60.9k), $177.9k at 150K (+$88.1k); Consistency payouts $37.5k / $46.5k
+//          / $81.0k. A best case: the call-up to live is not in it. 25K ($75 Combines, at most 5 a month): Standard
+//          payouts $25.2k a year (worst full year +$4.0k), Consistency $28.2k (+$6.0k); Lucid 25K with the add-on made
+//          $31.4k (+$23.5k), with the 40% rule $32.0k (+$20.1k).
 //          v2.7 ORB LEG (round 7 of the research: 13 published strategy families, 1,556 settings, picked on 2019-2022
-//          and judged once on 2023-2026; the 5-minute ORB passed), the same test at drive 0.05 (rerun Dec 1 2026), net a
-//          year without -> with it: 50K $83.1k -> $98.9k (worst full year +$64.1k -> +$57.2k; 2023-26 $78.3k -> $100.5k;
-//          1 tick of slippage on every fill $76.3k -> $96.5k); 150K $182.1k -> $239.4k (worst full year +$122.6k ->
-//          +$165.3k; 1 tick $156.1k -> $225.9k); 25K $26.1k -> $33.4k (1 tick $26.2k -> $22.8k); 100K $110.6k ->
-//          $156.8k (worst full year +$78.4k -> +$110.2k). At 0.05 the leg's gain passes rule 5Y at all four Topstep sizes
-//          on this input (the S&P 500 CFD input was not rerun); Auto still turns it on at 50K and 150K only. Lucid 50K
-//          (5 funded + 5 evals): 40% rule $70.4k -> $63.6k (2023-26 $68.3k -> $60.7k), add-on $67.5k -> $59.9k: it loses
-//          at Lucid, so Auto keeps it off there. backtest/onr/r7_accounts.py and r7_v27.py (results_r7_k05).
-//          v2.7.1 CHECKS of two proposals (another assistant, Nov 27 2026; backtest/onr/check_proposals.py, r7_skip.py):
+//          and judged once on 2023-2026; the 5-minute ORB passed), the same test at drive 0.05 (rerun on your MNQ file
+//          Dec 2 2026), net a year without -> with it: 50K $69.1k -> $97.5k (worst full year +$49.4k -> +$57.9k;
+//          2023-26 $69.2k -> $96.6k; 1 tick of slippage on every fill $62.4k -> $89.2k); 150K $177.9k -> $208.6k (worst
+//          full year +$88.1k -> +$108.7k; 1 tick $158.2k -> $226.7k); 25K $25.2k -> $29.5k (1 tick $23.1k -> $22.5k);
+//          100K $91.0k -> $148.1k (worst full year +$60.9k -> +$102.0k). At 0.05 the leg's gain passes rule 5Y at all
+//          four Topstep sizes on this input (the S&P 500 CFD input was not rerun); Auto still turns it on at 50K and
+//          150K only. Lucid 50K (5 funded + 5 evals): 40% rule $60.6k -> $67.0k (2023-26 $58.3k -> $64.7k), add-on
+//          $57.8k -> $66.6k: on this input it passes rule 5Y at Lucid too, but Auto keeps it off there: Auto's choice
+//          also needs the S&P 500 CFD input, not rerun at 0.05 (On turns it on). backtest/onr/r7_accounts.py and
+//          r7_v27.py (results_mnq_dec2/results_r7_k05).
+//          v2.7.1 CHECKS of two proposals (another assistant, Nov 27 2026; backtest/onr/check_proposals.py,
+//          r7_skip.py):
 //          - "skip the overnight trade in funded accounts": the overnight leg alone is weak in almost every year
 //            (Nasdaq-100 CFD 2011-2019 $0.79 a trade at 1 MNQ). At drive 0.05, 5 funded + 5 evals, last 5 years, net a
-//            year keeping -> skipping it: Topstep 50K $83.1k -> $89.5k (worst full year +$64.1k -> +$60.2k; Dec 2019 -
-//            Nov 2021 $84.5k -> $82.6k); with the ORB leg $98.9k -> $102.5k (Dec 2019 - Nov 2021 $98.3k -> $86.0k);
-//            Lucid 50K 40% rule $70.4k -> $60.2k, add-on $67.5k -> $61.3k. Without the ORB leg it fails rule 5Y in
-//            every account: an option, off by default;
+//            year keeping -> skipping it: Topstep 50K $69.1k -> $64.4k (worst full year +$49.4k -> +$45.1k; Dec 2019 -
+//            Nov 2021 $94.1k -> $72.6k); with the ORB leg $97.5k -> $92.7k (Dec 2019 - Nov 2021 $97.5k -> $82.8k);
+//            Lucid 50K 40% rule $60.6k -> $55.0k, add-on $57.8k -> $52.0k. Without the ORB leg it fails rule 5Y in
+//            every account, and with the ORB leg skipping makes less in both windows in every account too: an option,
+//            off by default;
 //          - "the ORB lost before 2021": not this rule on NQ. Nasdaq-100 CFD 2011-2020 +0.33R a trade, t 4.1, 9 of 10
 //            years up (+0.22R at 1 tick of slippage); real NQ futures Jan 2017 - Jun 2019 +0.29R a trade, t 1.9, 3 of 3
 //            years up (backtest/onr/nq1719.py); it loses on the S&P 500 CFD after costs. Kept on (Auto).
@@ -115,58 +122,59 @@ indicator("ONR Book v2.7.4 (50% add-on) - Lucid Flex / Topstep (overnight revers
 //          or remote server) and the API is not for live funded accounts; Tradeify allows copying across your own
 //          accounts and a bot only if you prove you own it, not the same bot across firms. No firm allows hedging across
 //          accounts. Accounts of different sizes need their own contract counts (this panel's per account).
-// YOUR PLAN (v2.7.4, Dec 1 2026; backtest/onr/friend_ladder8.py, README "Your plan"): your friend's order of steps.
-//          Months 0-9: one Lucid 25K eval ($50.30, 40% rule) every 7 trading days, paid from your pocket until the
-//          business's spare cash (90% of each payout, 30% of that set aside for tax, minus what the business paid for
-//          evals) first reaches $2,000, then by the business (the pocket only fills a gap under $90). The steps ("5
-//          open" = 5 of that firm's accounts at its current size, evals and funded together): Topstep 25K Combines ($75,
-//          at most 5 a month) once Lucid has 5 open; Lucid 50K once Topstep has 5 open and $3,000 is spare; Topstep 50K
-//          once Lucid has 5 open at 50K and $3,000; Lucid 150K once Topstep has 5 open at 50K and $5,400; Topstep 150K
-//          once Lucid has 5 open at 150K and $5,400 (tick the PLAN box then). Each firm runs 5 funded + 5 evals once
-//          Topstep has 5 open: at most 20 accounts at once, 10 funded. At 25K the business buys with $90 spare (Topstep:
-//          $500 left after the price); at 50K / 150K it keeps $3,000 / $5,400 after the price and buys that firm's 25K
-//          when that blocks. Nothing open and nothing affordable: the pocket starts again. Backtest on your MNQ file
-//          with the S&P 500 futures input, drive 0.05, the book's three legs (no ORB leg), 205 starts every 5 sessions
-//          Dec 2019 - Nov 2023, 36 months each: your pocket typically $855 (1 start in 10 above $1,408), 1.5% went
-//          broke; typical years 1 / 2 / 3 after tax $8.6k / $125.9k / $159.9k, $334.9k in 3 years (weak tenth $194.3k;
-//          $271.6k at 38% tax). Spare cash typically reaches $15k / $30k / $50k / $100k at months 12.6 / 15.3 / 17.2 /
-//          22.1. The 52 held-out starts (Dec 2022 - Nov 2023): $231.1k, 5.8% broke. Tradeify from month 12: $436.9k
-//          typical, but a weaker bad tenth ($164.5k) and 3.4% broke, so it is left out.
+// YOUR PLAN (Dec 1 2026; backtest/onr/friend_ladder8.py, README "Your plan"): your friend's order of steps. Months 0-9:
+//          one Lucid 25K eval ($50.30, 40% rule) every 7 trading days, paid from your pocket until the business's spare
+//          cash (90% of each payout, 30% of that set aside for tax, minus what the business paid for evals) first
+//          reaches $2,000, then by the business (the pocket only fills a gap under $90). The steps ("5 open" = 5 of
+//          that firm's accounts at its current size, evals and funded together): Topstep 25K Combines ($75, at most 5 a
+//          month) once Lucid has 5 open; Lucid 50K once Topstep has 5 open and $3,000 is spare; Topstep 50K once Lucid
+//          has 5 open at 50K and $3,000; Lucid 150K once Topstep has 5 open at 50K and $5,400; Topstep 150K once Lucid
+//          has 5 open at 150K and $5,400 (tick the PLAN box then). Each firm runs 5 funded + 5 evals once Topstep has 5
+//          open: at most 20 accounts at once, 10 funded. At 25K the business buys with $90 spare (Topstep: $500 left
+//          after the price); at 50K / 150K it keeps $3,000 / $5,400 after the price and buys that firm's 25K when that
+//          blocks. Nothing open and nothing affordable: the pocket starts again. Backtest on your MNQ file with the S&P
+//          500 futures input, drive 0.05, the book's three legs (no ORB leg), 205 starts every 5 sessions Dec 2019 -
+//          Nov 2023, 36 months each: your pocket typically $805 (1 start in 10 above $1,408), 1.0% went broke; typical
+//          years 1 / 2 / 3 after tax $9.8k / $108.2k / $143.6k, $248.3k in 3 years (weak tenth $131.6k; $194.6k at 38%
+//          tax). Spare cash typically reaches $15k / $30k / $50k / $100k at months 12.5 / 15.3 / 17.2 / 22.5. The 52
+//          held-out starts (Dec 2022 - Nov 2023): $219.3k, 1.9% broke. Tradeify from month 12: $347.1k typical (bad
+//          tenth $154.2k), but 6.3% broke against 1.0%, so it is left out. The funded pause of Dec 1 (README "Your
+//          original MNQ file") is not in these figures.
 // LUCID BACKTEST at 50K on your MNQ file with the S&P 500 futures input, the last 5 years (Nov 15 2021 - Nov 20 2026;
-//          5-minute bars, as recorded), drive 0.05, $1.00 commission, after Lucid's 10%, evals at $98.20 with the add-on
-//          (a discount-code price of $88.20 plus the add-on's $10; $88.20 with the 40% rule): 37.0% of evals pass with the
-//          add-on (38.7% with the 40% rule) and the first payout comes a median 45 days after the first eval (46). 5
-//          funded + 5 evals, each account closed after its 4th payout: about $67.5k a year ($70.4k with the 40% rule),
-//          every full year positive, worst 12 months +$16.6k (+$26.8k), longest payout wait 6.6 months (6.6). Taking 5th
-//          payouts and going live instead: $68.1k a year ($69.6k with the 40% rule), about the same as closing; going
-//          live rests on this backtest's simple model of a live account. Lucid's risk team decides who goes live and may
-//          move a trader for other reasons, such as total payouts. At 0.10 the add-on made $12.6k a year more than the
-//          40% rule over the last 5 years; at 0.05 it makes $2.9k a year less (Dec 2019 - Nov 2021: $0.2k less), inside
-//          the noise. Sizes (closing after the 4th payout, add-on / 40% rule): 25K $33.7k / $32.8k, 100K $80.3k / $82.0k,
-//          150K $98.7k / $113.7k (100K and 150K at assumed prices).
+//          5-minute bars, as recorded), drive 0.05, $1.00 commission, after Lucid's 10%, evals at $98.20 with the
+//          add-on (a discount-code price of $88.20 plus the add-on's $10; $88.20 with the 40% rule): 37.4% of evals
+//          pass with the add-on (38.4% with the 40% rule) and the first payout comes a median 51 days after the first
+//          eval (49). 5 funded + 5 evals, each account closed after its 4th payout: about $57.8k a year ($60.6k with
+//          the 40% rule), every full year positive, worst 12 months +$4.3k (+$2.9k), longest payout wait 8.6 months
+//          (8.4). Taking 5th payouts and going live instead: $58.5k a year ($60.6k with the 40% rule), about the same
+//          as closing; going live rests on this backtest's simple model of a live account. Lucid's risk team decides
+//          who goes live and may move a trader for other reasons, such as total payouts. At 0.10 the add-on made $12.6k
+//          a year more than the 40% rule over the last 5 years; at 0.05 it makes $2.8k a year less (Dec 2019 - Nov
+//          2021: $1.0k more), inside the noise. Sizes (closing after the 4th payout, add-on / 40% rule): 25K $31.4k /
+//          $32.0k, 100K $74.5k / $69.7k, 150K $95.6k / $102.3k (100K and 150K at assumed prices).
 //          NOT live-tested; past results do not guarantee future payouts. Full study: backtest/onr in the MMT repo.
 // =====================================================================================================================
 
 grpA = "Account - update before each session"
-firm = input.string("Topstep", "Prop firm", options = ["Topstep", "Lucid Flex"], group = grpA, tooltip = "Topstep: Trading Combine = Phase EVAL, Express Funded Account (XFA) = Phase FUNDED; 25K (Topstep Labs $25K Static: a static $1,000 max loss and a $500 daily loss limit) / 50K / 100K / 150K. Sets Topstep's rules as the backtests used them: the max loss stops trailing at the start balance ($0) and is $0 in an XFA after any payout; the Combine passes at the target with the best day <= 55% (the plan caps each day at 50%) and holds at most 50 / 100 / 150 MNQ; the XFA payout path's rules and caps; no payout limit; at most 6 / 10 / 10 MNQ per funded leg (the backtest's Scaling Plan assumption: check your XFA's limit). Lucid Flex: Lucid's rules. Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05, 5 funded + 5 evals: Topstep 50K with Standard payouts (No Activation Fee path) ~$83.1k a year vs ~$70.4k for Lucid 50K with the 40% rule ($67.5k with the add-on), each Lucid account closed after its 4th payout. Topstep's discretionary call-up to a live account (it closes every XFA) is not modelled, so its figure is a best case.")
+firm = input.string("Topstep", "Prop firm", options = ["Topstep", "Lucid Flex"], group = grpA, tooltip = "Topstep: Trading Combine = Phase EVAL, Express Funded Account (XFA) = Phase FUNDED; 25K (Topstep Labs $25K Static: a static $1,000 max loss and a $500 daily loss limit) / 50K / 100K / 150K. Sets Topstep's rules as the backtests used them: the max loss stops trailing at the start balance ($0) and is $0 in an XFA after any payout; the Combine passes at the target with the best day <= 55% (the plan caps each day at 50%) and holds at most 50 / 100 / 150 MNQ; the XFA payout path's rules and caps; no payout limit; at most 6 / 10 / 10 MNQ per funded leg (the backtest's Scaling Plan assumption: check your XFA's limit). Lucid Flex: Lucid's rules. Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05, 5 funded + 5 evals: Topstep 50K with Standard payouts (No Activation Fee path) ~$69.1k a year vs ~$60.6k for Lucid 50K with the 40% rule ($57.8k with the add-on), each Lucid account closed after its 4th payout. Topstep's discretionary call-up to a live account (it closes every XFA) is not modelled, so its figure is a best case.")
 phase = input.string("EVAL", "Phase", options = ["EVAL", "FUNDED", "LIVE"], group = grpA, tooltip = "EVAL: an evaluation (one bracket trade a day); at Topstep, a Trading Combine. FUNDED: a sim-funded account (the 3-trade book; 4 with the v2.7 ORB leg); at Topstep, an Express Funded Account (XFA). LIVE: a LucidLive account, after Lucid moves you live: it trades exactly the FUNDED plan; only the drawdown and payout guidance differ. Lucid only: a Topstep live account is not modelled.")
-acctSize = input.string("50K", "Account size", options = ["25K", "50K", "100K", "150K"], group = grpA, tooltip = "Sets the firm's target, max loss, qualifying-day amount, payout cap and position limits for that size (Topstep 25K = the Labs $25K Static account: $2,000 target, a static $1,000 max loss, a $500 daily loss limit, 20 MNQ, payout cap $4,000), and scales every $ limit of the plan (stop cap, day budget, cushion levels, funded size) by max loss / $1,000. Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05, 5 funded + 5 evals, each Lucid account closed after its 4th payout: Lucid with the 40% rule 25K ~$32.8k a year, 50K ~$70.4k, 100K ~$82.0k, 150K ~$113.7k (worst 12 months +$13.3k / +$26.8k / +$27.4k / +$28.3k); with the add-on $33.7k / $67.5k / $80.3k / $98.7k (100K and 150K at assumed prices); Topstep with Standard payouts (No Activation Fee path): 25K Static ~$26.1k, 50K ~$83.1k, 100K ~$110.6k, 150K ~$182.1k.")
+acctSize = input.string("50K", "Account size", options = ["25K", "50K", "100K", "150K"], group = grpA, tooltip = "Sets the firm's target, max loss, qualifying-day amount, payout cap and position limits for that size (Topstep 25K = the Labs $25K Static account: $2,000 target, a static $1,000 max loss, a $500 daily loss limit, 20 MNQ, payout cap $4,000), and scales every $ limit of the plan (stop cap, day budget, cushion levels, funded size) by max loss / $1,000. Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05, 5 funded + 5 evals, each Lucid account closed after its 4th payout: Lucid with the 40% rule 25K ~$32.0k a year, 50K ~$60.6k, 100K ~$69.7k, 150K ~$102.3k (worst 12 months +$14.1k / +$2.9k / +$6.8k / +$9.5k); with the add-on $31.4k / $57.8k / $74.5k / $95.6k (100K and 150K at assumed prices); Topstep with Standard payouts (No Activation Fee path): 25K Static ~$25.2k, 50K ~$69.1k, 100K ~$91.0k, 150K ~$177.9k.")
 pnlNow = input.float(0.0, "P&L now ($ vs account start; funded / live: after payouts)", group = grpA)
 peakEod = input.float(0.0, "Highest end-of-day P&L so far ($)", minval = 0.0, group = grpA)
 bestDay = input.float(0.0, "Best day so far ($): EVAL since the start; Topstep Consistency XFA since the last payout", minval = 0.0, group = grpA, tooltip = "EVAL (a Lucid eval or a Topstep Combine): your best day since the account started; it sets the profit you need. FUNDED at Topstep on the Consistency payout path: your best day since the last payout (since the start before the first): no day may be above 40% of the profit since then. Not used otherwise.")
-consOpt = input.string("50% (paid add-on)", "LUCID EVAL: consistency rule you bought", options = ["40% (standard)", "50% (paid add-on)"], group = grpA, tooltip = "Lucid only (at Topstep the Combine plan always caps a day at 50%, inside Topstep's 55% best-day rule). This edition defaults to the 50% add-on: set it to what you actually bought at checkout (it applies to the eval only). With 50% the eval passes when the best day is <= 50% of the profit, and the bracket's target cap is 50% of the profit target ($1,500 at 50K). Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05: 37.0% of evals passed with the add-on vs 38.7% with the 40% rule (an eval started every session), and the first payout came a median 45 days after the first eval vs 46. Income: 5 funded + 5 evals closing each account after its 4th payout made $67,533 a year with the add-on at $98.20 an eval vs $70,405 at $88.20 ($68,632 with the add-on before its own $10); taking 5th payouts and going live, $68,079 vs $69,595. Dec 2019 - Nov 2021: $63,634 vs $63,864. At 0.05 the add-on does not pay for itself (at 0.10 it made $12.6k a year more); the difference is inside the noise.")
-widthOpt = input.string("Wide x1.0 (recommended)", "EVAL: bracket width", options = ["Wide x1.0 (recommended)", "Medium x0.75", "Tight x0.5 (old)"], group = grpA, tooltip = "Wide = fewer contracts with a wider stop and target (at a 650-point range: 2 MNQ at 50K, 1 at 25K, stop ~300 pts). Backtest pass rate at 50K on your MNQ file with the S&P 500 futures input (40% rule, not re-run with the add-on), drive 0.10 (not rerun at 0.05), last 5 years: wide 42.7%, medium 37.5%, tight 37.6%; since Dec 2019: 41.6%, 35.2%, 37.9% (in Dec 2019 - Nov 2021 alone tight did best: 38.9% vs 38.7% wide).")
-newsSkip = input.bool(true, "EVAL: no overnight trade into Thursday / first-Friday 08:30 news", group = grpA, tooltip = "Skips the 18:10 overnight eval trade on Wednesday evenings (jobless claims Thursday 08:30) and on the evening before the first Friday of the month (jobs report; the release occasionally falls on another day). The 09:35 opening drive can still trade that day. Eval only. Backtest at 50K on your MNQ file with the S&P 500 futures input (40% rule, not re-run with the add-on), drive 0.10 (not rerun at 0.05): pass rate 42.7% with the skip vs 43.3% without over the last 5 years, 41.6% vs 42.4% since Dec 2019 and 38.7% vs 40.1% in Dec 2019 - Nov 2021: no gain on your file: without it slightly more passed in every window (0.6 to 1.4 points); the skip is kept as a risk rule (no overnight eval trade into the 08:30 news).")
+consOpt = input.string("50% (paid add-on)", "LUCID EVAL: consistency rule you bought", options = ["40% (standard)", "50% (paid add-on)"], group = grpA, tooltip = "Lucid only (at Topstep the Combine plan always caps a day at 50%, inside Topstep's 55% best-day rule). This edition defaults to the 50% add-on: set it to what you actually bought at checkout (it applies to the eval only). With 50% the eval passes when the best day is <= 50% of the profit, and the bracket's target cap is 50% of the profit target ($1,500 at 50K). Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05: 37.4% of evals passed with the add-on vs 38.4% with the 40% rule (an eval started every session), and the first payout came a median 51 days after the first eval vs 49. Income: 5 funded + 5 evals closing each account after its 4th payout made $57,822 a year with the add-on at $98.20 an eval vs $60,600 at $88.20 ($59,043 with the add-on before its own $10); taking 5th payouts and going live, $58,468 vs $60,601. Dec 2019 - Nov 2021: $72,163 vs $71,184. At 0.05 the add-on does not pay for itself (at 0.10 it made $12.6k a year more); the difference is inside the noise.")
+widthOpt = input.string("Wide x1.0 (recommended)", "EVAL: bracket width", options = ["Wide x1.0 (recommended)", "Medium x0.75", "Tight x0.5 (old)"], group = grpA, tooltip = "Wide = fewer contracts with a wider stop and target (at a 650-point range: 2 MNQ at 50K, 1 at 25K, stop ~300 pts). Backtest pass rate at 50K on your MNQ file with the S&P 500 futures input (40% rule, not re-run with the add-on), drive 0.05, last 5 years: wide 38.4%, medium 35.7%, tight 34.3%; since Dec 2019: 37.7%, 34.5%, 34.6%; Dec 2019 - Nov 2021: 35.8%, 31.4%, 35.4%. Wide passed most in every window.")
+newsSkip = input.bool(true, "EVAL: no overnight trade into Thursday / first-Friday 08:30 news", group = grpA, tooltip = "Skips the 18:10 overnight eval trade on Wednesday evenings (jobless claims Thursday 08:30) and on the evening before the first Friday of the month (jobs report; the release occasionally falls on another day). The 09:35 opening drive can still trade that day. Eval only. Backtest at 50K on your MNQ file with the S&P 500 futures input (40% rule, not re-run with the add-on), drive 0.05: pass rate 38.4% with the skip vs 38.2% without over the last 5 years, 37.7% vs 37.7% since Dec 2019 and 35.8% vs 36.5% in Dec 2019 - Nov 2021: mixed across the windows; the skip is kept as a risk rule (no overnight eval trade into the 08:30 news).")
 nPay = input.int(0, "Payouts taken on this account", minval = 0, maxval = 99, group = grpA, tooltip = "FUNDED: payouts taken so far. Lucid: with the default payout plan the account is closed after its 4th. Topstep: no limit; after any payout the XFA's max loss is $0. LIVE (Lucid): enter 1 once you have taken any live payout: that locks a live account's drawdown at +$100.")
 qDays = input.int(0, "FUNDED: qualifying days since last payout (Lucid >= $100 / $150 / $200 / $250 by size; Topstep: see tooltip)", minval = 0, group = grpA, tooltip = "Days since the last payout (since the start before the first) that count. Lucid: days of at least $100 / $150 / $200 / $250 at 25K / 50K / 100K / 150K, 5 needed. Topstep Standard payouts: winning days of $150 or more at every size, 5 needed. Topstep Consistency payouts: every day you traded, 3 needed.")
 pnlAfterPay = input.float(0.0, "FUNDED: P&L right after your last payout ($; 0 before the first)", group = grpA, tooltip = "The panel asks for a payout only when the account is up since the last payout (Lucid's rule; the Topstep backtest used it too, and Topstep's Consistency path measures its 40% from here). Enter the P&L your account showed right after the last payout was taken.")
-payPlan = input.string("Close after the 4th payout (recommended)", "LUCID FUNDED: payout plan", options = ["Close after the 4th payout (recommended)", "Take the 5th payout (Lucid moves you live)"], group = grpA, tooltip = "Lucid only; Topstep has no payout limit. Lucid: a Flex account can take up to 5 payouts, after which the trader is moved to a live account and EVERY sim account (funded and evals) is closed. Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05, 5 funded + 5 evals at $88.20 ($98.20 with the add-on's $10): closing each funded account right after its 4th payout (a passed eval takes its slot) made $70,405 a year with the 40% rule and $67,533 with the 50% add-on; taking the 5th payout and going live made $69,595 and $68,079, with worst full years of $49,110 and $43,512 against $47,968 and $45,974 closing. About the same either way, and going live rests on this backtest's simple model of a live account (each move also costs the evals in reserve). Lucid's risk team decides who goes live and may move a trader for other reasons, such as total payouts.")
-tsPath = input.string("Standard (recommended)", "TOPSTEP FUNDED: XFA payout path", options = ["Standard (recommended)", "Consistency"], group = grpA, tooltip = "Pick the path you chose when you activated this XFA. Standard: 5 winning days of $150 or more since the last payout, then up to 50% of the balance, cap $2,000 / $3,000 / $5,000 at 50K / 100K / 150K. Consistency: 3 traded days with no day above 40% of the profit since the last payout, cap $3,000 / $4,000 / $6,000. Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05, 5 XFAs + 5 Combines (No Activation Fee path): Standard ~$83.1k / $110.6k / $182.1k a year, Consistency ~$38.1k / $54.5k / $81.3k: its 40% rule holds payouts back for months. At 25K (Labs Static) Consistency made more ($31.2k vs $26.1k) with a worse worst full year (+$5.4k vs +$7.1k).")
+payPlan = input.string("Close after the 4th payout (recommended)", "LUCID FUNDED: payout plan", options = ["Close after the 4th payout (recommended)", "Take the 5th payout (Lucid moves you live)"], group = grpA, tooltip = "Lucid only; Topstep has no payout limit. Lucid: a Flex account can take up to 5 payouts, after which the trader is moved to a live account and EVERY sim account (funded and evals) is closed. Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05, 5 funded + 5 evals at $88.20 ($98.20 with the add-on's $10): closing each funded account right after its 4th payout (a passed eval takes its slot) made $60,600 a year with the 40% rule and $57,822 with the 50% add-on; taking the 5th payout and going live made $60,601 and $58,468, with worst full years of $39,536 and $38,180 against $44,874 and $40,308 closing. About the same either way, and going live rests on this backtest's simple model of a live account (each move also costs the evals in reserve). Lucid's risk team decides who goes live and may move a trader for other reasons, such as total payouts.")
+tsPath = input.string("Standard (recommended)", "TOPSTEP FUNDED: XFA payout path", options = ["Standard (recommended)", "Consistency"], group = grpA, tooltip = "Pick the path you chose when you activated this XFA. Standard: 5 winning days of $150 or more since the last payout, then up to 50% of the balance, cap $2,000 / $3,000 / $5,000 at 50K / 100K / 150K. Consistency: 3 traded days with no day above 40% of the profit since the last payout, cap $3,000 / $4,000 / $6,000. Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05, 5 XFAs + 5 Combines (No Activation Fee path): Standard ~$69.1k / $91.0k / $177.9k a year, Consistency ~$37.5k / $46.5k / $81.0k: its 40% rule holds payouts back for months. At 25K (Labs Static) Consistency made more ($28.2k vs $25.2k) with a better worst full year (+$6.0k vs +$4.0k).")
 plan150 = input.bool(false, "PLAN: I am at the Topstep 150K step (starts the ORB leg on Auto)", group = grpA, tooltip = "Your plan (Dec 1 2026; backtest/onr/friend_ladder8.py, header YOUR PLAN): Lucid 25K evals, then Topstep 25K, Lucid 50K, Topstep 50K, Lucid 150K, and Topstep 150K once Lucid has 5 accounts open at 150K and your spare cash (business cash after setting aside 30% of each payout for tax) is at least $5,400. Tick this when you reach that step: the panel line 'Next Topstep Combine' then says 150K while NQ's 14-day range (the NQ ADR line) is at least 151 points, else 50K (below 151 points a 150K XFA's legs are capped at 10 MNQ, so it trades no more than a 100K). Accounts already open keep their size; set Account size to each account's own size. With the ORB leg on Auto, ticking this also starts it in Topstep 50K / 150K XFAs. The plan's backtest ran without the ORB leg (the book's three legs); the leg's own test at drive 0.05 is in its tooltip.")
 commIn = input.float(1.00, "Commission per MNQ round turn ($)", minval = 0.0, step = 0.01, group = grpA, tooltip = "Cost per micro contract, in and out: yours is $0.50 to enter + $0.50 to exit = $1.00 a round turn, and every backtest figure quoted here uses $1.00. Used for the eval stop (a full stop-out, commission included, stays inside the $ limit) and for the simulated trade list.")
 fundSize = input.string("Auto (ADR-normalised)", "FUNDED: contracts per leg", options = ["Auto (ADR-normalised)", "Fixed 1 MNQ (v1)"], group = grpA, tooltip = "Auto = round(350 / ADR) MNQ per $1,000 of max loss. At 50K that is round(700 / ADR): 1 MNQ while NQ's daily range is above 467 points, 2 MNQ at 280-467, 3 MNQ at 200-280 and more below that (at most 10 / 20 / 30 / 40 MNQ for 25K / 50K / 100K / 150K at Lucid; 6 / 10 / 10 at Topstep 50K / 100K / 150K, the backtest's Scaling Plan assumption). Fixed 1 MNQ is v1's sizing, which stalled payouts in low-range years.")
-orbOpt = input.string("Auto (Topstep 50K / 150K)", "FUNDED: 5-minute ORB leg (v2.7)", options = ["Auto (Topstep 50K / 150K)", "On (every funded account)", "Off (the v2.6.6 book)"], group = grpA, tooltip = "v2.7: a 4th funded leg from round 7 of the research (13 published strategy families, 1,556 settings, picked on 2019-2022 and judged once on 2023-2026). At 09:35 ET, if the first 5 minutes (09:30-09:35) moved at least 0.05 ADR: N MNQ in that direction, stop 0.10 ADR, target 1 ADR (10x the risk), exit 16:00. It is taken after the pyramid, inside the day budget, and always faces the pyramid's way (since v2.7.4 the pyramid needs the same move, at least 0.05 ADR). While it is open, the IB's other side waits. Not on half days; never in an eval. Auto: on for Topstep 50K and 150K XFAs once the PLAN box is ticked, off before that. Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05, 5 XFAs + 5 Combines (Standard payouts, No Activation Fee path), net a year without -> with it: 50K $83.1k -> $98.9k (worst full year +$64.1k -> +$57.2k; 2023-26 $78.3k -> $100.5k; at 1 tick of slippage on every fill $76.3k -> $96.5k); 150K $182.1k -> $239.4k (worst full year +$122.6k -> +$165.3k; 1 tick $156.1k -> $225.9k); 25K $26.1k -> $33.4k (1 tick $26.2k -> $22.8k); 100K $110.6k -> $156.8k. At Lucid 50K (5 funded + 5 evals) it loses: 40% rule $70.4k -> $63.6k, add-on $67.5k -> $59.9k. Your plan's backtest ran without it. Before 2021 (checked Nov 27 2026): on the Nasdaq-100 CFD, 2011-2020, the same rule made +0.33R a trade (t 4.1, 9 of 10 years up; +0.22R and 7 of 10 at 1 tick of slippage on every fill); on real NQ futures, Jan 2017 - Jun 2019, +0.29R a trade (t 1.9, 3 of 3 years up); on the S&P 500 CFD it lost after costs, so it is for NQ / MNQ only. On = every funded and live account; Off = the v2.6.6 book.")
-skipON = input.bool(false, "FUNDED / LIVE: skip the overnight trade (v2.7.1)", group = grpA, tooltip = "v2.7.1. Off (recommended): funded and live accounts take the 18:10 overnight trade as before. On: they skip it (evals and Combines still take it), its 0.5 ADR risk stays free for the 09:35 and 10:30 legs, nothing is held overnight, and each skipped signal is followed on the chart: the panel shows what the skipped trades would have made. Checked on your MNQ file with the S&P 500 futures input, drive 0.05 (5 funded + 5 evals, last 5 years, net a year keeping -> skipping): Topstep 50K $83.1k -> $89.5k (worst full year $64.1k -> $60.2k; Dec 2019 - Nov 2021 $84.5k -> $82.6k); with the ORB leg on $98.9k -> $102.5k (Dec 2019 - Nov 2021 $98.3k -> $86.0k); Lucid 50K 40% rule $70.4k -> $60.2k, add-on $67.5k -> $61.3k. Without the ORB leg skipping fails rule 5Y in every account.")
+orbOpt = input.string("Auto (Topstep 50K / 150K)", "FUNDED: 5-minute ORB leg (v2.7)", options = ["Auto (Topstep 50K / 150K)", "On (every funded account)", "Off (the v2.6.6 book)"], group = grpA, tooltip = "v2.7: a 4th funded leg from round 7 of the research (13 published strategy families, 1,556 settings, picked on 2019-2022 and judged once on 2023-2026). At 09:35 ET, if the first 5 minutes (09:30-09:35) moved at least 0.05 ADR: N MNQ in that direction, stop 0.10 ADR, target 1 ADR (10x the risk), exit 16:00. It is taken after the pyramid, inside the day budget, and always faces the pyramid's way (since v2.7.4 the pyramid needs the same move, at least 0.05 ADR). While it is open, the IB's other side waits. Not on half days; never in an eval. Auto: on for Topstep 50K and 150K XFAs once the PLAN box is ticked, off before that. Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05, 5 XFAs + 5 Combines (Standard payouts, No Activation Fee path), net a year without -> with it: 50K $69.1k -> $97.5k (worst full year +$49.4k -> +$57.9k; 2023-26 $69.2k -> $96.6k; at 1 tick of slippage on every fill $62.4k -> $89.2k); 150K $177.9k -> $208.6k (worst full year +$88.1k -> +$108.7k; 1 tick $158.2k -> $226.7k); 25K $25.2k -> $29.5k (1 tick $23.1k -> $22.5k); 100K $91.0k -> $148.1k. At Lucid 50K (5 funded + 5 evals) it passes rule 5Y on this input, though Auto keeps it off there (Auto's choice also needs the S&P 500 CFD input, not rerun at 0.05): 40% rule $60.6k -> $67.0k, add-on $57.8k -> $66.6k. Your plan's backtest ran without it. Before 2021 (checked Nov 27 2026): on the Nasdaq-100 CFD, 2011-2020, the same rule made +0.33R a trade (t 4.1, 9 of 10 years up; +0.22R and 7 of 10 at 1 tick of slippage on every fill); on real NQ futures, Jan 2017 - Jun 2019, +0.29R a trade (t 1.9, 3 of 3 years up); on the S&P 500 CFD it lost after costs, so it is for NQ / MNQ only. On = every funded and live account; Off = the v2.6.6 book.")
+skipON = input.bool(false, "FUNDED / LIVE: skip the overnight trade (v2.7.1)", group = grpA, tooltip = "v2.7.1. Off (recommended): funded and live accounts take the 18:10 overnight trade as before. On: they skip it (evals and Combines still take it), its 0.5 ADR risk stays free for the 09:35 and 10:30 legs, nothing is held overnight, and each skipped signal is followed on the chart: the panel shows what the skipped trades would have made. Checked on your MNQ file with the S&P 500 futures input, drive 0.05 (5 funded + 5 evals, last 5 years, net a year keeping -> skipping): Topstep 50K $69.1k -> $64.4k (worst full year $49.4k -> $45.1k; Dec 2019 - Nov 2021 $94.1k -> $72.6k); with the ORB leg on $97.5k -> $92.7k (Dec 2019 - Nov 2021 $97.5k -> $82.8k); Lucid 50K 40% rule $60.6k -> $55.0k, add-on $57.8k -> $52.0k. Without the ORB leg skipping fails rule 5Y in every account. With the ORB leg on, skipping makes less in both windows in every account too.")
 grpL = "Live tracking (alarm levels) - update each weekend"
 liveDays = input.int(0, "Trading days since this funded account started trading ONR", minval = 0, group = grpL)
 livePnl = input.float(0.0, "Live ONR trade P&L since then ($, this one funded account)", group = grpL, tooltip = "Sum of this funded account's ONR trade results since it started (no eval fees, no payouts). The bands come from the backtest: one 50K funded account (scaled to your size), Nov 2021 - Nov 2026 on your MNQ file, 20,000 bootstrap paths - median, 5th percentile (yellow) and 1st percentile (red). With the v2.7 ORB leg on, or the overnight trade skipped (v2.7.1), the bands come from the same test with that setup.")
@@ -206,8 +214,9 @@ float TPCAP = TARGET * CONS                                    // eval target ca
 float SPAN = widthOpt == "Tight x0.5 (old)" ? 0.5 : (widthOpt == "Medium x0.75" ? 0.75 : 1.0)   // eval bracket width (stop + target) in ADRs
 int PAYMAX = TS ? 1000000 : (payPlan == "Take the 5th payout (Lucid moves you live)" ? 5 : 4)   // Lucid: payouts before a funded account is closed (4) or moved live (5); Topstep: no limit
 // v2.7 5-minute ORB leg (funded / live only): Auto = Topstep 50K and 150K, the sizes where its gain passed rule 5Y on
-// both S&P inputs at drive 0.10 (backtest/onr/results_r7/v27_topstep_sizes.csv; at 0.05 all four Topstep sizes pass on
-// the futures input, results_r7_k05), and only once the PLAN box says the plan has reached its Topstep 150K step
+// both S&P inputs at drive 0.10 (backtest/onr/results_r7/v27_topstep_sizes.csv; at 0.05 on your original files it
+// passes rule 5Y at all four Topstep sizes, results_mnq_dec2/results_r7_k05/v27_topstep_sizes.csv), and only once the
+// PLAN box says the plan has reached its Topstep 150K step
 bool ORBSIZE = TS and (acctSize == "50K" or acctSize == "150K")
 bool ORBON = orbOpt == "On (every funded account)" or (orbOpt == "Auto (Topstep 50K / 150K)" and ORBSIZE and plan150)
 
@@ -1032,7 +1041,7 @@ alertcondition(sellNow, "ONR SELL", "ONR: SELL signal - check the alert message 
 
 // ---------- live alarm levels: block bootstrap (10-session blocks, 20,000 paths) of one 50K funded account's daily trade P&L,
 // Nov 15 2021 - Nov 20 2026 backtest on your MNQ file (5-minute bars, as recorded; the S&P 500 futures input since v2.7.3;
-// the indicator's trading rules, $1.00 commission; drive 0.05 since v2.7.4, backtest/onr/results_v23_nqfut_5y_k05); median, 5th pct = yellow, 1st pct = red; scaled by size
+// the indicator's trading rules, $1.00 commission; drive 0.05 since v2.7.4; your original MNQ file since v2.7.5, backtest/onr/results_mnq_dec2/results_v23_nqfut_5y_k05); median, 5th pct = yellow, 1st pct = red; scaled by size
 f_interp(float d, array<float> xs, array<float> ys) =>
     float out = array.get(ys, 0)
     if d >= array.get(xs, array.size(xs) - 1)
@@ -1045,20 +1054,20 @@ f_interp(float d, array<float> xs, array<float> ys) =>
                 out := array.get(ys, k) + (array.get(ys, k + 1) - array.get(ys, k)) * (d - x0) / (x1 - x0)
     out
 var array<float> AX = array.from(20.0, 40.0, 60.0, 120.0, 250.0)
-var array<float> AMED = array.from(1704.0, 3500.0, 5390.0, 11099.0, 23477.0)
-var array<float> AYEL = array.from(-3012.0, -3299.0, -3166.0, -1273.0, 5289.0)
-var array<float> ARED = array.from(-4689.0, -5796.0, -6429.0, -6172.0, -1868.0)
-// the same test with the v2.7 ORB leg (backtest/onr/r7_v27.py, results_r7_k05/v27_alarm_bands.csv): used while it is on
-var array<float> AMEDB = array.from(1912.0, 4121.0, 6478.0, 13547.0, 28643.0)
-var array<float> AYELB = array.from(-3720.0, -4284.0, -4216.0, -2082.0, 5462.0)
-var array<float> AREDB = array.from(-5587.0, -7053.0, -8076.0, -7872.0, -3346.0)
-// v2.7.1: with the overnight trade skipped (backtest/onr/r7_skip.py, results_r7_k05/skip_alarm_bands.csv), without / with the ORB leg
-var array<float> AMEDN = array.from(1728.0, 3686.0, 5646.0, 11767.0, 24709.0)
-var array<float> AYELN = array.from(-2554.0, -2654.0, -2326.0, -118.0, 7531.0)
-var array<float> AREDN = array.from(-3910.0, -4955.0, -5216.0, -4268.0, 1015.0)
-var array<float> AMEDNB = array.from(2129.0, 4703.0, 7331.0, 15443.0, 32271.0)
-var array<float> AYELNB = array.from(-3250.0, -3425.0, -2999.0, -123.0, 9548.0)
-var array<float> AREDNB = array.from(-4703.0, -6157.0, -6647.0, -5496.0, 702.0)
+var array<float> AMED = array.from(1555.0, 3234.0, 4985.0, 10306.0, 21819.0)
+var array<float> AYEL = array.from(-3060.0, -3509.0, -3463.0, -1947.0, 3760.0)
+var array<float> ARED = array.from(-4706.0, -5839.0, -6563.0, -6717.0, -2978.0)
+// the same test with the v2.7 ORB leg (backtest/onr/r7_v27.py, results_mnq_dec2/results_r7_k05/v27_alarm_bands.csv): used while it is on
+var array<float> AMEDB = array.from(1711.0, 3781.0, 5867.0, 12507.0, 26440.0)
+var array<float> AYELB = array.from(-3773.0, -4516.0, -4598.0, -3003.0, 3388.0)
+var array<float> AREDB = array.from(-5647.0, -7298.0, -8357.0, -8589.0, -5203.0)
+// v2.7.1: with the overnight trade skipped (backtest/onr/r7_skip.py, results_mnq_dec2/results_r7_k05/skip_alarm_bands.csv), without / with the ORB leg
+var array<float> AMEDN = array.from(1539.0, 3330.0, 5090.0, 10713.0, 22434.0)
+var array<float> AYELN = array.from(-2675.0, -2993.0, -2842.0, -1165.0, 5360.0)
+var array<float> AREDN = array.from(-4007.0, -5247.0, -5662.0, -5174.0, -1418.0)
+var array<float> AMEDNB = array.from(1895.0, 4258.0, 6735.0, 14105.0, 29613.0)
+var array<float> AYELNB = array.from(-3406.0, -3848.0, -3591.0, -1426.0, 6850.0)
+var array<float> AREDNB = array.from(-4834.0, -6566.0, -7248.0, -6599.0, -2005.0)
 
 // ---------- next step on the clock (ET and PT)
 f_nextStep(bool ev, bool orb, bool skip) =>
@@ -1123,9 +1132,9 @@ if showPanel and barstate.islast
     else if isLive and not liveLocked
         warn := "LIVE: no withdrawal until live profit reaches $" + str.tostring(MLL, "#") + " (a payout before that locks the drawdown at +$100 at once)"
     string skipHead = skipON and not isEval ? " | OVERNIGHT TRADE SKIPPED on this account (setting; in the backtest it made less money: see the setting's tooltip)" : ""
-    string orbHead = not ORBON or isEval ? "" : TS ? " | ORB leg ON (v2.7), same test at drive 0.05: 50K ~$98.9k/yr (worst full year +$57.2k), 150K ~$239.4k; 25K ~$33.4k, 100K ~$156.8k (worst full year +$110.2k)" : " | ORB leg ON (v2.7), same test at 50K, drive 0.05: ~" + (CONS == 0.5 ? "$59.9k/yr with the add-on vs ~$67.5k without the leg (2023-26 ~$56.1k vs ~$65.5k)" : "$63.6k/yr vs ~$70.4k without the leg (2023-26 ~$60.7k vs ~$68.3k)")
-    table.cell(T, 0, 0, "ONR Book v2.7.4 (50%)", bgcolor = color.new(color.navy, 0), text_color = color.white)
-    table.cell(T, 1, 0, (TS ? "Backtest Nov 2021 - Nov 2026 on your MNQ file (S&P 500 futures input), drive 0.05, Topstep, 5 XFAs + 5 Combines, Standard payouts, No Activation Fee path: 50K ~$83.1k/yr (worst full year +$64.1k), 100K ~$110.6k (+$78.4k), 150K ~$182.1k (+$122.6k); Consistency payouts ~$38.1k / $54.5k / $81.3k; 25K Static (5 Combines a month): Standard ~$26.1k (+$7.1k), Consistency ~$31.2k (+$5.4k) | Topstep's call-up to live is not modelled: a best case | not live-tested" : "Lucid backtest Nov 2021 - Nov 2026 on your MNQ file (S&P 500 futures input, drive 0.05; 50K, 50% add-on, $98.20 evals): eval pass 37.0%, first payout median 45 days; 5 funded + 5 evals closing each account after its 4th payout ~$67.5k/yr (every full year positive, longest gap ~7 mo); taking 5th payouts and going live ~$68.1k/yr | not live-tested") + orbHead + skipHead, bgcolor = color.new(color.navy, 0), text_color = color.yellow)
+    string orbHead = not ORBON or isEval ? "" : TS ? " | ORB leg ON (v2.7), same test at drive 0.05: 50K ~$97.5k/yr (worst full year +$57.9k), 150K ~$208.6k; 25K ~$29.5k, 100K ~$148.1k (worst full year +$102.0k)" : " | ORB leg ON (v2.7), same test at 50K, drive 0.05: ~" + (CONS == 0.5 ? "$66.6k/yr with the add-on vs ~$57.8k without the leg (2023-26 ~$62.4k vs ~$55.7k)" : "$67.0k/yr vs ~$60.6k without the leg (2023-26 ~$64.7k vs ~$58.3k)")
+    table.cell(T, 0, 0, "ONR Book v2.7.5 (50%)", bgcolor = color.new(color.navy, 0), text_color = color.white)
+    table.cell(T, 1, 0, (TS ? "Backtest Nov 2021 - Nov 2026 on your MNQ file (S&P 500 futures input), drive 0.05, Topstep, 5 XFAs + 5 Combines, Standard payouts, No Activation Fee path: 50K ~$69.1k/yr (worst full year +$49.4k), 100K ~$91.0k (+$60.9k), 150K ~$177.9k (+$88.1k); Consistency payouts ~$37.5k / $46.5k / $81.0k; 25K Static (5 Combines a month): Standard ~$25.2k (+$4.0k), Consistency ~$28.2k (+$6.0k) | Topstep's call-up to live is not modelled: a best case | not live-tested" : "Lucid backtest Nov 2021 - Nov 2026 on your MNQ file (S&P 500 futures input, drive 0.05; 50K, 50% add-on, $98.20 evals): eval pass 37.4%, first payout median 51 days; 5 funded + 5 evals closing each account after its 4th payout ~$57.8k/yr (every full year positive, longest gap ~9 mo); taking 5th payouts and going live ~$58.5k/yr | not live-tested") + orbHead + skipHead, bgcolor = color.new(color.navy, 0), text_color = color.yellow)
     table.cell(T, 0, 1, "Account", text_color = color.white, bgcolor = color.new(color.gray, 40))
     table.cell(T, 1, 1, acct, text_color = color.white, bgcolor = color.new(color.gray, 40))
     table.cell(T, 0, 2, "Cushion / day budget", text_color = color.white, bgcolor = color.new(color.gray, 40))
