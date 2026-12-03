@@ -6,15 +6,30 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
-- **Every drive setting (Dec 2 2026): keep 0.05.** 34 settings from 0 to 0.50: none beats 0.05 in both the tuning
-  and the held-out years; 0.05 to 0.08 are tied within noise, and above 0.12 results fall clearly in both. 0.05 also
-  gets the first payout soonest (a median 47 days). See *Every opening drive setting* below.
-- **The opening drive at 0.05 ADR (Dec 1 2026), your rerun:** at 0.05 your $1,000 start plan runs out in 4 of 205
-  starts; $1,250 with the careful start to $3,000 runs out in none (typical 3 years $183,618 against $194,175 at 0.10),
-  and his ladder makes more ($268,402 against $205,245). See *The opening drive at 0.05 ADR* below. Defaults stay 0.10.
-- **Your start plan (Dec 1 2026): replaces the slow start.** $1,000 put in once, one Lucid 25K eval at a time until
-  the pot reaches $2,000, then buy only while $500 stays, Topstep from $3,000. On his 205 starts it never ran out of
-  money and a typical start made $194,175 in 3 years. See *Your start plan* below.
+- **Your original MNQ file again (Dec 2 2026): the Dec 1-2 results rerun on it.** The Dec 1-2 sections below were run
+  on a rebuild from full-size NQ and ES 1-minute exports, not on your MNQ file, and on your files almost every figure is
+  lower. At drive 0.05, one funded 50K account made $165,709 from Dec 20 2019 to Nov 20 2026 ($78,865 in the tuning
+  years, $86,844 held out). Over the last 5 years the Topstep 50K pool makes $69,077 a year (the rebuild: $83,135) and
+  the Lucid 50K pool $60,600 with the 40% rule ($70,405). Keep 0.05: 0.07 beats it in both periods, but within the
+  noise. Your plan (his order, 30% tax, no pause): a typical start has $248,259 after 3 years (the rebuild: $334,856),
+  and 1.0% of starts go broke. At month 18 the 2023 starts at 0.75 tick have a typical $38,254 after tax (the rebuild:
+  $46,456) and 55% reach $35,000; that median is fragile, so read the shares. In the forecast the pause halves the
+  3-year median ($89,021 with it, $183,183 without), so it stays out of the plan. Indicator v2.7.5 quotes these
+  figures; no rule changed. See *Your original MNQ file (Dec 2 2026)* below.
+- **Every drive setting (Dec 2 2026, on the rebuild; rerun on your file above): keep 0.05.** 34 settings from 0 to
+  0.50. On the rebuild none beat 0.05 in both the tuning and the held-out years, and 0.05 got the first payout soonest
+  (a median 47 days). On your file 0.07 beats 0.05 in both, by $352 and $2,993 (t 0.06 and 0.44: noise), and 0.05
+  still gets the first payout soonest (50 days). On both, 0.05 to 0.08 are tied within noise and above 0.12 results
+  fall clearly in both periods. See *Every opening drive setting* below.
+- **The opening drive at 0.05 ADR (Dec 1 2026, on the rebuild; these start plans were not rerun on your file), your
+  rerun:** at 0.05 your $1,000 start plan runs out in 4 of 205 starts; $1,250 with the careful start to $3,000 runs
+  out in none (typical 3 years $183,618 against $194,175 at 0.10), and his ladder makes more ($268,402 against
+  $205,245). See *The opening drive at 0.05 ADR* below. Defaults stayed 0.10 until v2.7.4 moved them to 0.05 the same
+  day.
+- **Your start plan (Dec 1 2026, on the rebuild, not rerun on your file; your plan replaced it the same evening): it
+  replaced the slow start.** $1,000 put in once, one Lucid 25K eval at a time until the pot reaches $2,000, then buy
+  only while $500 stays, Topstep from $3,000. On his 205 starts it never ran out of money and a typical start made
+  $194,175 in 3 years. See *Your start plan* below.
 - **Correction (Nov 30 2026): round 7's F8 does not pass.** The other assistant found that our stop-order entry
   (`research7._stop_entry`) counted a 5-minute bar that touched both of F8's levels as "no trade" even when the bar had
   opened beyond one of them, where a live stop order is filled at that open before anything else. On your MNQ file that
@@ -34,8 +49,8 @@ futures, including several Lucid accounts side by side.
   $30,831 / $30,185 / $60,616 (worse side). Nothing you trade changes: F8 was never in the indicator or the plan, the book's IB,
   which uses the same kind of orders, never had a bar touching both its levels on your file (0 of 1,298 sessions),
   and the ORB leg enters at market.
-- **Your MNQ file and real S&P 500 futures (Nov 23-28 2026):** every published figure comes from your futures files and nothing else for prices: your MNQ file (Dec 2019 - Nov 20 2026) for every trade and, since Nov 28, your S&P 500 futures file for the overnight signal's S&P input (it was an S&P 500 CFD). Over the last 5 years your Topstep plan (50K, 5 XFAs + 5 Combines, Standard payouts, No Activation Fee path) made $71,651 a year after every cost, worst full year $39,333, and your Lucid plan (5 funded + 5 evals with the add-on, each closed after its 4th payout) $58,958. On the CFD input they were $73,075 ($47,523) and $58,262: the score is 99.86% correlated across the two inputs, but the pools follow one path and a few overnight trades that cross the cutoff move them. See *Your MNQ file and real S&P 500 futures* below. The next two bullets give what the futures changed; the round 7 to 9 bullets after them are as first published, on the S&P 500 CFD input, and the rest are the research's findings on its earlier series.
-- **The research rechecked on the S&P 500 futures (Nov 28 2026):** the decisions of rounds 7 to 9 hold. The 5-minute ORB leg passes rule 5Y at Topstep 50K and 150K on both S&P inputs (where the indicator's Auto runs it), though no longer at Lucid; round 7's F8 in place of the overnight trade is now the one change that passes in all three account types (on the CFD it failed with the Lucid add-on), so it is reported, not adopted (withdrawn Nov 30 2026: F8's entry was wrong, see the correction above); skipping the funded overnight trade still fails rule 5Y in every pool, on the as-built book and on round 9's blind rebuild; round 8's actual-loss charge is still not adopted. Your plan moved: its Topstep 150K step is now $26,000 (indicator v2.7.3), and a slow start from $1,000 without the ORB leg ran out of money in 12 of 153 starts (2 on the CFD). Skipping the overnight trade in that slow start ran out in 0 (keeping it, 12), but made less for a typical start and ran out more often in the $500 Lucid 25K starts (66.8% against 53.2%). See *Real S&P 500 futures: the research rechecked* below.
+- **Your MNQ file and real S&P 500 futures (Nov 23-28 2026):** every published figure comes from your futures files and nothing else for prices: your MNQ file (Dec 2019 - Nov 20 2026) for every trade and, since Nov 28, your S&P 500 futures file for the overnight signal's S&P input (it was an S&P 500 CFD). Over the last 5 years your Topstep plan (50K, 5 XFAs + 5 Combines, Standard payouts, No Activation Fee path) made $71,651 a year after every cost, worst full year $39,333, and your Lucid plan (5 funded + 5 evals with the add-on, each closed after its 4th payout) $58,958. These are at drive 0.10; at 0.05, the indicator's setting since v2.7.4, they are $69,077 (worst full year $49,362) and $57,822 (see *Your original MNQ file* above). On the CFD input they were $73,075 ($47,523) and $58,262: the score is 99.86% correlated across the two inputs, but the pools follow one path and a few overnight trades that cross the cutoff move them. See *Your MNQ file and real S&P 500 futures* below. The next two bullets give what the futures changed; the round 7 to 9 bullets after them are as first published, on the S&P 500 CFD input, and the rest are the research's findings on its earlier series.
+- **The research rechecked on the S&P 500 futures (Nov 28 2026):** the decisions of rounds 7 to 9 hold. The 5-minute ORB leg passes rule 5Y at Topstep 50K and 150K on both S&P inputs (where the indicator's Auto runs it), though no longer at Lucid (at drive 0.05 on your files it passes at all four Topstep sizes and at Lucid too; Auto is unchanged); round 7's F8 in place of the overnight trade is now the one change that passes in all three account types (on the CFD it failed with the Lucid add-on), so it is reported, not adopted (withdrawn Nov 30 2026: F8's entry was wrong, see the correction above); skipping the funded overnight trade still fails rule 5Y in every pool, on the as-built book and on round 9's blind rebuild; round 8's actual-loss charge is still not adopted. Your plan moved: its Topstep 150K step is now $26,000 (indicator v2.7.3), and a slow start from $1,000 without the ORB leg ran out of money in 12 of 153 starts (2 on the CFD). Skipping the overnight trade in that slow start ran out in 0 (keeping it, 12), but made less for a typical start and ran out more often in the $500 Lucid 25K starts (66.8% against 53.2%). See *Real S&P 500 futures: the research rechecked* below.
 - **NQ futures before your MNQ file (Jan 2017 - Jun 2019, Nov 28 2026):** on your NQ export the overnight trade lost money (-$602 at 1 MNQ over 204 trades; on the CFD for the same sessions -$565), while the 09:35 pyramid, the IB breakout and the ORB leg made money, and every 5 + 5 pool made money in every full year. Nothing was tuned on these years and no decision changes. See *NQ futures before your MNQ file* below.
 - **Research round 7 (Nov 27 2026; as first published, on the S&P 500 CFD input; rechecked on the futures above):** 1,556 configurations of 13 published strategy families on your MNQ file, picked on
   2019-2022 and judged once on 2023-2026. Four passed (a 5-minute ORB, the noise area, Crabel's stretch breakout,
@@ -100,9 +115,405 @@ futures, including several Lucid accounts side by side.
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
 
+## Your original MNQ file (Dec 2 2026): the Dec 1-2 results rerun on it (`results_mnq_dec2/`)
+
+**Why this rerun.** The Dec 1-2 sections further down, from *Every opening drive setting* to *His income without his
+restarts*, and the Dec 2 sections at the end of this README, were run in other sessions on `prep_fresh.py`'s rebuild
+(the second-strategy tests on the full-size NQ 1-minute file it is made from). That rebuild is 5-minute bars made from
+1-minute exports of the full-size NQ and ES contracts, because your original files were not in those sessions'
+containers. NQ and MNQ are separate contracts with their own trades, so their 5-minute bars are not the same, and on
+the rebuild the strategy made more. Your original files are in this container again: `NQFUT.npz` from your MNQ parquet
+and `SPXUSD.npz` from your S&P 500 futures parquet, as `prep_mnq.py` and `prep_es.py` built them for the Nov 28
+results. So every Dec 1-2 result that the indicator or your plan uses was rerun on them.
+
+**The files are the originals.** At the old 0.10 setting they reproduce the published Nov 28 figures exactly:
+- one funded 50K account over the last 5 years: 1,779 trades and $20,857 a year;
+- the overnight leg by year: 2022 -$1,051, 2023 -$3,519, 2024 +$2,983, 2025 +$129, 2026 +$6,492.
+
+Everything below uses the opening drive at 0.05 ADR (indicator v2.7.4 and later) and $1.00 commission per MNQ round
+turn. **Almost every figure is lower than on the rebuild.** The exceptions: the ORB leg at Lucid (it now passes rule
+5Y), Topstep 25K Consistency's worst full year ($6,007 against $5,397) and the add-on's eval pass rate (37.4% against
+37.0%).
+
+| Last 5 years, 5 funded + 5 evals, net a year | Rebuild (v2.7.4) | Your original files (v2.7.5) |
+|---|---|---|
+| Topstep 50K / 100K / 150K, Standard (worst full year) | $83,135 ($64,067) / $110,564 ($78,355) / $182,101 ($122,558) | $69,077 ($49,362) / $91,010 ($60,923) / $177,869 ($88,063) |
+| Topstep 50K / 100K / 150K, Consistency | $38,138 / $54,491 / $81,262 | $37,507 / $46,504 / $80,995 |
+| Topstep 25K Labs, Standard / Consistency (worst full year) | $26,064 ($7,111) / $31,178 ($5,397) | $25,239 ($3,972) / $28,245 ($6,007) |
+| Lucid 50K, 40% rule, close after the 4th payout (worst full year; worst 12 months) | $70,405 ($47,968; $26,787) | $60,600 ($44,874; $2,872) |
+| Lucid 50K, add-on, close after the 4th payout (worst full year; worst 12 months) | $67,533 ($45,974; $16,640) | $57,822 ($40,308; $4,266) |
+| Lucid 50K, 40% rule, going live (worst full year; worst 12 months) | $69,595 ($49,110; $27,140) | $60,601 ($39,536; $3,578) |
+| Lucid 50K, add-on, going live (worst full year; worst 12 months) | $68,079 ($43,512; $17,128) | $58,468 ($38,180; $6,308) |
+| Lucid 25K / 100K / 150K, 40% rule | $32,826 / $81,992 / $113,724 | $31,984 / $69,710 / $102,272 |
+| Lucid 25K / 100K / 150K, add-on | $33,744 / $80,287 / $98,737 | $31,350 / $74,500 / $95,623 |
+| Lucid 50K eval pass, 40% rule / add-on | 38.7% / 37.0% | 38.4% / 37.4% |
+| Lucid 50K first payout, median days (40% / add-on) | 46 / 45 | 49 / 51 |
+| Topstep 25K with the ORB leg (rule 5Y) | $33,362 (PASS) | $29,466 (PASS) |
+| Topstep 50K with the ORB leg (rule 5Y) | $98,884 (PASS) | $97,463 (PASS) |
+| Topstep 100K with the ORB leg (rule 5Y) | $156,777 (PASS) | $148,065 (PASS) |
+| Topstep 150K with the ORB leg (rule 5Y) | $239,393 (PASS) | $208,642 (PASS) |
+| Lucid 50K 40% rule with the ORB leg (rule 5Y) | $63,559 (fail) | $67,023 (PASS) |
+| Lucid 50K add-on with the ORB leg (rule 5Y) | $59,927 (fail) | $66,586 (PASS) |
+| Topstep 50K skipping the overnight trade (rule 5Y) | $89,502 (fail) | $64,442 (fail) |
+| Alarm band, one 50K funded account after 250 sessions: median / 5th / 1st percentile | $23,477 / $5,289 / -$1,868 | $21,819 / $3,760 / -$2,978 |
+
+Lucid's worst 12 months is the pool's worst 12 calendar months in a row, averaged over the 12 start dates. On your file
+it falls to $2,872 for Lucid 50K with the 40% rule and $4,266 with the add-on (the rebuild: $26,787 and $16,640). The
+worst full years are much better: $44,874 and $40,308.
+
+### The opening drive at 0.05 ADR on your file (`results_ind_k05`, `results_drive_sweep`)
+
+One funded 50K account (the indicator's book: a fresh Lucid 50K funded account every session, the ORB leg off),
+Dec 20 2019 - Nov 20 2026:
+
+| Drive | Trades | Win % | Profit factor | Net | Max drawdown | Tuning Dec 2019 - Nov 2022 | Held out Dec 2022 - Nov 2026 |
+|---|---|---|---|---|---|---|---|
+| 0.10 | 2,454 | 42.2% | 1.33 | $148,430 | $21,963 | $65,566, PF 1.34, DD $5,930 | $82,864, PF 1.32, DD $21,963 |
+| 0.05 | 2,614 | 39.9% | 1.35 | $165,709 | $21,047 | $78,865, PF 1.39, DD $9,047 | $86,844, PF 1.32, DD $21,047 |
+
+**By year, net at 0.10 → 0.05:**
+- 2020: $22,817 → $23,594
+- 2021: $21,214 → $28,857
+- 2022: $24,978 → $30,170
+- 2023: $6,600 → $11,416
+- 2024: $27,122 → $25,882
+- 2025: $18,174 → $17,173
+- 2026 (to Nov 20): $26,442 → $27,533
+- Dec 20-31 2019: $1,083 at both
+
+**By leg:**
+- The drive fires on 1,314 of 1,789 sessions instead of 870.
+- The pyramid goes from 743 trades (PF 1.64, $75,001) to 1,107 (PF 1.54, $97,616).
+- The IB breakout goes from 1,120 trades ($55,876) to 916 ($50,540).
+- The overnight leg is the same at both settings: 591 trades, $17,553.
+
+**Evals** (Lucid 50K with the add-on, one started every session):
+- The pass rate falls from 41.8% to 37.1%.
+- A pass takes a median 6 sessions instead of 8.
+- The first payout comes a median 50 days after the first eval instead of 53, with 5.3 evals bought on the way instead
+  of 4.6. On the rebuild it was 47 days and 4.5 evals, against 55 and 4.8.
+
+**Every setting from 0 to 0.50** (`drive_sweep.py all --ladder`, 34 settings, as in *Every opening drive setting*
+below, on your files). The ladder columns are `friend_ladder8.py`'s "his order", with 30% tax and 205 starts. "With the
+pause" means the funded accounts sit out while the paper book's last 60 sessions are below $0.
+
+| Drive | Trades | Win % | PF | Net | Max DD | Worst month | Tuning net (PF, DD) | Held-out net (PF, DD) | Eval pass | First payout | Ladder 3 yrs, no pause: median / p10 / broke | With the pause |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.00 | 2,756 | 37.4 | 1.29 | $145,977 | $18,138 | -$5,776 | $74,004 (1.35, $11,016) | $71,973 (1.25, $18,138) | 36.4% | 55 d, 6.8 evals | $126,589 / $61,502 / 4.4% | $9,996 / $1,578 / 11.2% |
+| 0.02 | 2,700 | 38.5 | 1.32 | $155,337 | $17,070 | -$5,902 | $70,225 (1.33, $11,463) | $85,113 (1.30, $17,070) | 36.1% | 53 d, 5.2 evals | $150,872 / $80,148 / 3.4% | $151,818 / $36,284 / 0.0% |
+| 0.03 | 2,675 | 38.9 | 1.32 | $156,661 | $18,759 | -$6,190 | $71,054 (1.34, $10,091) | $85,606 (1.31, $18,759) | 36.3% | 53 d, 5.3 evals | $184,558 / $69,709 / 5.9% | $178,129 / $36,213 / 1.5% |
+| 0.04 | 2,644 | 39.4 | 1.33 | $158,295 | $18,757 | -$5,701 | $71,445 (1.34, $9,582) | $86,850 (1.31, $18,757) | 37.2% | 54 d, 5.2 evals | $234,497 / $125,700 / 5.9% | $165,956 / $56,893 / 2.0% |
+| **0.05** | 2,614 | 39.9 | 1.35 | $165,709 | $21,047 | -$5,827 | $78,865 (1.39, $9,047) | $86,844 (1.32, $21,047) | 37.1% | 50 d, 5.3 evals | $248,259 / $131,596 / 1.0% | $297,038 / $155,042 / 0.0% |
+| 0.06 | 2,586 | 40.3 | 1.34 | $161,124 | $21,607 | -$5,906 | $78,278 (1.39, $8,352) | $82,846 (1.30, $21,607) | 37.5% | 53 d, 4.7 evals | $217,741 / $77,439 / 7.8% | $179,456 / $77,098 / 2.9% |
+| 0.07 | 2,552 | 41.1 | 1.36 | $169,054 | $19,574 | -$5,906 | $79,217 (1.40, $6,679) | $89,837 (1.34, $19,574) | 37.5% | 53 d, 5.0 evals | $221,518 / $101,918 / 3.9% | $214,258 / $118,349 / 0.5% |
+| 0.08 | 2,510 | 41.4 | 1.35 | $162,743 | $19,732 | -$5,817 | $75,049 (1.38, $6,364) | $87,695 (1.33, $19,732) | 36.7% | 54 d, 4.8 evals | $181,438 / $63,802 / 6.3% | $192,003 / $75,471 / 1.5% |
+| 0.09 | 2,482 | 41.8 | 1.35 | $159,664 | $19,161 | -$5,935 | $72,892 (1.37, $6,132) | $86,772 (1.33, $19,161) | 40.2% | 55 d, 4.9 evals | $209,874 / $121,353 / 9.8% | $179,648 / $55,812 / 2.0% |
+| 0.10 | 2,454 | 42.2 | 1.33 | $148,430 | $21,963 | -$5,741 | $65,566 (1.34, $5,930) | $82,864 (1.32, $21,963) | 41.8% | 53 d, 4.6 evals | $209,802 / $107,959 / 2.4% | $161,448 / $62,576 / 2.4% |
+| 0.12 | 2,395 | 42.5 | 1.31 | $138,016 | $21,696 | -$5,741 | $60,339 (1.32, $5,830) | $77,677 (1.30, $21,696) | 42.3% | 64 d, 4.5 evals | $212,000 / $126,370 / 1.0% | $177,215 / $112,368 / 0.5% |
+| 0.15 | 2,313 | 42.9 | 1.25 | $111,970 | $19,037 | -$5,741 | $57,918 (1.31, $6,446) | $54,051 (1.21, $19,037) | 34.6% | 69 d, 4.9 evals | $59,757 / $4,031 / 13.2% | $67,333 / $2,423 / 2.9% |
+| 0.20 | 2,221 | 43.8 | 1.22 | $94,777 | $18,048 | -$5,788 | $54,841 (1.30, $5,428) | $39,936 (1.16, $18,048) | 31.7% | 90 d, 5.8 evals | $10,987 / $79 / 15.6% | $12,421 / $514 / 9.3% |
+| 0.25 | 2,146 | 44.5 | 1.21 | $86,416 | $16,972 | -$5,423 | $50,457 (1.28, $5,100) | $35,958 (1.15, $16,972) | 33.0% | 112 d, 6.2 evals | $8,779 / $363 / 4.4% | $7,096 / $67 / 3.4% |
+| 0.30 | 2,112 | 44.6 | 1.18 | $74,447 | $16,029 | -$5,108 | $50,072 (1.28, $5,022) | $24,376 (1.10, $16,029) | 36.1% | 108 d, 5.2 evals | $4,270 / $72 / 4.4% | $2,626 / $80 / 7.8% |
+| 0.50 | 2,068 | 45.0 | 1.17 | $68,196 | $14,495 | -$4,873 | $43,865 (1.25, $6,459) | $24,331 (1.10, $14,495) | 35.1% | 152 d, 6.9 evals | $766 / $63 / 4.4% | $83 / $56 / 5.9% |
+
+All 34 settings are in `results_drive_sweep/sweep_book.csv` (each period and each leg), `sweep_ladder.csv` and
+`sweep_vs_005.csv`.
+
+**What it says: keep 0.05.**
+- **The tuning pick:** picking on the tuning years only, the best net and the best daily Sharpe are both at 0.07
+  ($79,217, Sharpe 2.23, against 0.05's $78,865 and 2.22). Held out, 0.07 then makes $2,993 more than 0.05 ($89,837
+  against $86,844).
+- **0.07 is the only setting that beats 0.05 in both periods,** by $352 and $2,993. That is a tie:
+  - t 0.06 and 0.44 on the monthly differences;
+  - 90% ranges from resampling months of -$8,810 to +$9,275 and -$7,994 to +$13,970;
+  - 65 and 97 sessions differ.
+- **The neighbour-averaged tuning pick is 0.06.** It makes $587 less than 0.05 in tuning (t -0.19) and $3,998 less held
+  out (t -0.76).
+- **0.08:** -$3,816 / +$850 (t -0.53 / 0.11).
+- **Clearly worse:**
+  - 0.10: -$13,299 / -$3,981 (t -1.51 / -0.42).
+  - 0.15: -$20,947 / -$32,793 (t -1.76 / -2.00, both ranges below $0).
+  - 0.20: -$24,024 / -$46,908 (t -1.63 / -2.60).
+  - 0.00: -$4,861 / -$14,871 (t -0.56 / -1.93).
+- **Single settings are noisy.** 0.04 makes $7,420 less than 0.05 in tuning (t -2.12) from only 32 changed sessions, and
+  $6 more held out.
+- **Why keep 0.05.** 0.05 was ONR-B's blind pick (round 9). Moving to 0.07 now would be choosing on all seven years for
+  a gain inside the noise.
+- **Payouts and the ladder.** 0.05 gets the first payout soonest of all 34 settings (50 days; 0.01 is next at 52). It
+  leads the ladder with and without the pause. The ladder's steps and the pause were chosen at 0.05, so that lead is not
+  evidence on its own.
+
+**Checked a second way:**
+- `drive_check.py` (separate code, `results_drive_sweep/drive_check.txt`) gives, for all 34 settings, the same P&L on
+  every session as the engine and the same drive days. The printed totals differ by at most $1 of rounding.
+- `overnight_check.py` (new, `overnight_check.txt`) rebuilds the overnight leg from the bars and the indicator's rules
+  without `engine.py` or `account.py`: the S&P stretch score, the cutoff, ADR, sizing, the 18:10 entry, the stop and the
+  09:30 exit. It finds the same 591 trades as the engine, each on the same side and the same in dollars to the cent:
+  $17,552.88 in all. So every leg of the funded book now has a second calculation.
+
+### Indicator v2.7.5 (Dec 2 2026; `make_v275.py`)
+
+No rule changed. Both editions quote every figure above, and their live alarm bands are:
+- `results_mnq_dec2/results_v23_nqfut_5y_k05/alarm_bands.csv`;
+- with the ORB leg, `results_mnq_dec2/results_r7_k05/v27_alarm_bands.csv`;
+- with the overnight trade skipped, `results_mnq_dec2/results_r7_k05/skip_alarm_bands.csv`.
+
+Alarm bands, one 50K funded account after 250 sessions (median / 5th / 1st percentile): $21,819 / $3,760 / -$2,978
+(the rebuild: $23,477 / $5,289 / -$1,868).
+
+The eval-width and news-skip tooltips, which v2.7.4 left at 0.10, now give the 0.05 pass rates
+(`options50k.py --mnq`).
+
+How it was built: `make_v275.py` treats every passage of v2.7.4 that quotes a figure as a template.
+- Filled from the rebuild's folders, each template must give v2.7.4's text exactly. That proves where every figure
+  came from.
+- Only then is it filled from `results_mnq_dec2/`.
+- Sentences that state a result are chosen from the numbers, so they stay true. On your files:
+  - the ORB leg passes rule 5Y at all four Topstep sizes and also at Lucid;
+  - skipping the overnight trade makes less in both windows in every account, with the ORB leg too.
+
+Auto still runs the ORB leg only at Topstep 50K and 150K. Its choice also rests on the S&P 500 CFD input, which was not
+rerun at 0.05. "On" turns the leg on at Lucid.
+
+Both editions parse with no undeclared, reassigned or doubly declared names. Their code lines are v2.7.4's except the
+12 alarm-band arrays.
+
+### Your plan on your file (`friend_ladder8.py` → `results_friend_ladder8_k05/`)
+
+The plan is as described in *Your plan (Dec 1 2026, evening)* below: his order, your pocket until the business has
+$2,000, and 205 starts every 5 sessions from Dec 2019 to Nov 2023, 36 months each, no pause. "Held-out starts" are the
+52 starts from Dec 2022 to Nov 2023. Figures are after tax: the business's cash after the 30% (or 38%) set-aside and
+every eval and fee.
+
+| Version | Pocket: typical, p90, max | Broke / any restart | Years 1 / 2 / 3, typical | 3 years: typical, weak tenth | Held-out starts: 3 years typical, broke |
+|---|---|---|---|---|---|
+| His order, 30% tax | $805, $1,408, $2,213 | 1.0% / 5.4% | $9,838 / $108,190 / $143,579 | $248,259, $131,596 | $219,320, 1.9% |
+| + Tradeify from month 12 | $855, $1,559, $2,817 | 6.3% / 12.2% | $9,791 / $150,849 / $192,387 | $347,069, $154,224 | $294,313, 17.3% |
+| His order, 38% tax | $855, $1,408, $2,264 | 1.0% / 6.3% | $7,621 / $88,601 / $115,944 | $194,572, $101,585 | $182,748, 3.8% |
+| + Tradeify from month 12, 38% tax | $905, $1,640, $2,666 | 4.9% / 16.6% | $7,535 / $106,255 / $144,778 | $245,877, $101,154 | $171,232, 11.5% |
+
+**Before tax and in the business** (30% case):
+- A typical start made $392,798 before tax over 3 years, from $549,117 of payouts. Evals cost $93,622.
+- The first payout came at a typical 2.1 months.
+- The steps came at a typical month 4.9 (Topstep 25K), 7.8 (Lucid 50K), 9.2 (Topstep 50K), 10.8 (Lucid 150K) and 12.3
+  (Topstep 150K). The business first reached $2,000 at 5.1.
+- Cash in the business, month typical (1 start in 10 later than): $15,000 at 12.5 (19.2), $30,000 at 15.3 (22.6),
+  $50,000 at 17.2 (26.9) and $100,000 at 22.5 (30.4).
+
+**Taking money out once** (X, the first time the cash reaches X + $5,400):
+- Broke stays 1.0%.
+- The 3-year business cash plus what was taken is $234,218 / $231,949 / $231,202 / $229,773 for $15k / $30k / $50k /
+  $100k. Taking nothing gives $248,259.
+
+**Tradeify** from month 12 raises the typical start's income, and the chance of going broke with it: 6.3% of all starts
+and 17.3% of the held-out starts, against 1.0% and 1.9% without it. It stays out of the plan.
+
+**By start year, with and without the pause** (`pauses.py payouts`, 30% tax; 3 years after tax):
+
+| Starts | n | No pause: 3 years typical (weak tenth, worst) | broke | With the pause: 3 years typical (weak tenth, worst) | broke |
+|---|---|---|---|---|---|
+| Dec 2019 - Nov 2020 | 49 | $371,048 ($346,430, $338,291) | 0.0% | $354,327 ($318,804, $297,038) | 0.0% |
+| Dec 2020 - Nov 2021 | 52 | $235,250 ($133,372, $110,617) | 0.0% | $198,210 ($107,929, $90,219) | 0.0% |
+| Dec 2021 - Nov 2022 | 52 | $186,557 ($133,248, $103,700) | 1.9% | $279,366 ($172,071, $105,915) | 0.0% |
+| Dec 2022 - Nov 2023 | 52 | $219,320 ($111,869, $99,088) | 1.9% | $234,675 ($189,433, $181,242) | 0.0% |
+| All | 205 | $248,259 ($131,596, $99,088) | 1.0% | $297,038 ($155,042, $90,219) | 0.0% |
+
+**The broke starts.** The two that went broke without the pause started Nov 15 2022 and Jan 5 2023. They ran out at
+months 13.2 and 10.9 and put in $2,113 and $2,213 of pocket money in all, against a typical $805.
+
+**The 2023 starts.** The starts of Dec 2022 - Nov 2023 had the weakest first year: a typical $1,871 after tax, against
+$9,838 for all starts. 19.2% of them restarted at least once, against 5.4% of all starts.
+
+### Month 18 on your file (the plan without the pause; `month18_mnq.py` → `month18.txt`)
+
+`friend_ladder8.py` now records month 18 (the other session's Dec 2 change), so both runs that use it were redone on
+your files. Every column they had before is identical, start by start: `results_friend_ladder8_k05/runs.csv` (2,460
+rows) and `results_forecast_k05_nopause/forecast2_runs.csv` (13,078 rows). Read as `month18.py` reads it:
+- before tax: 90% of payouts minus every eval and fee, minus what your pocket paid by month 18;
+- after tax: 30% off that when it is above $0;
+- the set-aside reading: the ladder's own (30% of every payout put aside before eval costs).
+
+Nothing is taken out. Month 18 is about June 2028 for a start now.
+
+| Month 18, no pause | Starts | Before tax: median (80% range), reach $35k / $45k | After tax: median (80% range), reach $35k / $45k | Set-aside reading: median, reach $35k |
+|---|---|---|---|---|
+| Backtest, every 5th session Dec 2019 - Nov 2023 | 205 | $88,359 ($14,846 - $231,322), 76% / 73% | $61,851 ($10,392 - $161,925), 70% / 62% | $54,523, 66% |
+| Backtest, Dec 2019 - Nov 2022 starts | 153 | $103,992 ($22,410 - $249,961), 88% / 84% | $72,795 ($15,687 - $174,973), 80% / 72% | $59,923, 75% |
+| Backtest, Dec 2022 - Nov 2023 starts | 52 | $25,600 ($1,797 - $115,154), 40% / 40% | $17,920 ($1,258 - $80,607), 40% / 35% | $14,704, 40% |
+| 2023 starts, every session, 0.75 tick, no edge cut | 258 | $54,649 ($2,873 - $113,258), 60% / 56% | $38,254 ($2,011 - $79,281), 55% / 43% | $34,599, 50% |
+| The forecast: every session from Jan 2023, 0.75 tick, edge cut 0 / 15 / 30% | 628 | $36,693 ($888 - $99,016), 52% / 41% | $25,685 ($622 - $69,311), 37% / 27% | $18,852, 27% |
+
+- **Against the rebuild:** the row to compare with *The plan without the pause, at month 18* at the end of this README
+  is "2023 starts, every session, 0.75 tick, no edge cut". On your file a typical start has $38,254 after tax and 55%
+  reach $35,000, against $46,456 and 67% on the rebuild.
+- **With the edge cut:** the forecast row adds it. A typical start has $25,685 after tax at month 18, and 37% reach
+  $35,000.
+- **The 2023 starts are the weak ones in every reading:** the backtest's Dec 2022 - Nov 2023 starts have $17,920 after
+  tax at month 18, against $72,795 for the 2019-2022 starts.
+- **One month-18 median is fragile.** It depends mostly on when in 2023 a start falls: at 0.75 tick the Jan 2023 starts
+  have a typical $722 after tax at month 18, the Oct 2023 starts $75,904. Small changes move starts across the step
+  where the bigger accounts start paying. In the same run without slippage the 2023 starts' median is lower ($31,651)
+  than at 0.75 tick ($38,254), which no real cost can do. Read the shares that reach $35,000 and the ranges, not one
+  median.
+
+### The pause on your file (`pauses.py` → `results_pauses_k05/`)
+
+The pause is out of the plan (your decision, Dec 2), and on your files that is the right call: see the forecast below.
+These are the Dec 1 pause results rerun on your files.
+
+**One account** (`pauses.py book`: the indicator's own trades; the funded account sits out while the last 60 sessions
+are below $0 on paper):
+
+| Period | Net: no pause → pause | Max drawdown | Worst month | Sessions traded |
+|---|---|---|---|---|
+| Tuning (Dec 2019 - Nov 2022) | $78,865 → $78,064 | $9,047 → $6,046 | -$3,672 → -$3,672 | 96.2% → 82.7% |
+| Held out (Dec 2022 - Nov 2026) | $86,844 → $76,077 | $21,047 → $9,318 | -$5,827 → -$4,383 | 96.2% → 81.3% |
+
+**Your ladder: payouts, going broke and each year** (all 205 starts / the 52 starts of Dec 2022 - Nov 2023; "before
+tax" is the business's cash with the tax set-aside added back, "after tax" is the business's cash):
+
+| | none, 30% | pause, 30% | none, 38% | pause, 38% |
+|---|---|---|---|---|
+| funded accounts that reach a payout | 56% / 46% | 63% / 55% | 56% / 46% | 63% / 55% |
+| payouts per funded account | 1.35 / 1.10 | 1.44 / 1.26 | 1.34 / 1.09 | 1.44 / 1.26 |
+| broke | 1.0% / 1.9% | 0.0% / 0.0% | 1.0% / 3.8% | 0.0% / 0.0% |
+| year 1, before / after tax | $17,617 / $9,838 | $16,639 / $8,859 | $18,425 / $7,621 | $17,002 / $6,882 |
+| year 2, before / after tax | $166,772 / $108,190 | $163,467 / $105,619 | $164,234 / $88,601 | $156,819 / $84,157 |
+| year 3, before / after tax | $222,122 / $143,579 | $218,025 / $139,787 | $211,072 / $115,944 | $210,810 / $112,941 |
+| 3 years, before / after tax | $392,798 / $248,259 | $457,956 / $297,038 | $372,282 / $194,572 | $411,975 / $214,542 |
+| 3 years after tax, weakest tenth | $131,596 | $155,042 | $101,585 | $98,793 |
+| 2023 starts: 3 years before / after tax | $346,072 / $219,320 | $371,054 / $234,675 | $341,019 / $182,748 | $355,738 / $189,455 |
+
+**Only the starts from Jan 2023 on, before tax** (`pauses.py recent`):
+- 201 starts, Jan 5 2023 - Nov 17 2026.
+- A year counts only where the data covers it: 152 starts have year 1, 100 have year 2 and 48 have all 3 years.
+
+| | no pause | pause |
+|---|---|---|
+| year 1, typical / weakest tenth | $15,801 / $1,764 | $16,321 / $2,384 |
+| year 1 under $1,000 | 7.2% | 3.9% |
+| year 2 | $161,542 / $55,912 | $173,570 / $131,070 |
+| year 3 | $193,522 / $132,109 | $189,785 / $129,085 |
+| 3 years (48 starts) | $346,072 / $188,456 | $371,634 / $301,391 |
+| broke (152 starts with a year 1) | 0.7% | 0.0% |
+| funded accounts with a payout | 47.3% | 53.8% |
+| $15k / $30k / $50k / $100k, month typical | 14.6 / 17.6 / 19.3 / 21.1 | 14.1 / 15.9 / 16.8 / 18.3 |
+
+**Sturdier versions of the 60-session pause** (`pauses.py robust`, before tax):
+
+| rule | paused | 3 years, 2019-2022: typical / weak tenth | 3 years, 2023-2026 | broke 2023-2026 | worst drop, typical 2019-22 / 2023-26 |
+|---|---|---|---|---|---|
+| no pause | 0.0% | $516,594 / $241,348 | $346,072 / $188,456 | 0.7% | $25,076 / $25,182 |
+| 60 sessions below $0 (the pick) | 14.6% | $494,588 / $221,996 | $371,634 / $301,391 | 0.0% | $21,390 / $25,025 |
+| vote 40/60/80 | 13.5% | $538,079 / $295,021 | $327,990 / $218,941 | 0.0% | $21,175 / $25,182 |
+| any of 40/60/80 | 24.1% | $363,952 / $207,375 | $173,996 / $52,316 | 0.7% | $26,703 / $34,736 |
+| all of 40/60/80 | 9.9% | $540,042 / $281,064 | $356,795 / $278,556 | 0.0% | $18,264 / $25,182 |
+| average of 40/60/80 | 14.0% | $540,133 / $297,452 | $320,948 / $241,482 | 0.0% | $14,050 / $25,182 |
+| 60, restart above $1,000 | 15.9% | $472,955 / $199,839 | $308,158 / $221,036 | 0.0% | $22,289 / $29,364 |
+| 60, restart above $2,000 | 17.3% | $453,597 / $191,829 | $193,356 / $164,831 | 2.0% | $24,129 / $26,170 |
+| 60, restart after 5 sessions above $0 | 18.0% | $269,717 / $109,400 | $161,486 / $125,112 | 0.7% | $22,253 / $29,364 |
+| 60, restart after 10 sessions above $0 | 21.1% | $217,250 / $66,823 | $155,478 / $112,736 | 4.6% | $25,993 / $30,597 |
+
+Every row was tried on the same seven years. "All of 40/60/80" (sit out only while the last 40, 60 and 80 sessions are
+all below $0) paused the least and made more than no pause in both start periods here, but it was not run through the
+forecast below, which is where the 60-session pause failed.
+
+**The forecast** (`forecast2.py` through `forecast_never_late.py` → `results_forecast_k05_nopause/` and
+`results_forecast_k05/`):
+- Starts from Jan 2023: 242 with 3 years and 758 with a year 1, before tax.
+- Fills are 0.75 tick against you.
+- The edge is cut 0 / 15 / 30% with weights 0.25 / 0.5 / 0.25, charged on every contract and on the pause's paper book.
+  Per contract entered the edge is $18.69 in the backtest and $17.75 at 0.75 tick, over 2,064 entries.
+- The late-night layer needs the 1-minute NQ file, which is not in this container, so every entry is on time here.
+
+| Before tax, starts from Jan 2023 | Without the pause: most likely (80% range) | mean | With the pause: most likely (80% range) | mean |
+|---|---|---|---|---|
+| Year 1 | $10,185 ($521 - $39,777) | $15,831 | $8,526 ($239 - $38,639) | $14,634 |
+| Year 2 | $72,200 ($22,078 - $158,286) | $80,833 | $45,165 ($15,522 - $150,431) | $66,561 |
+| Year 3 | $124,789 ($30,848 - $181,477) | $116,667 | $65,176 ($9,446 - $159,197) | $73,887 |
+| 3 years | $183,183 ($56,240 - $327,390) | $191,021 | $89,021 ($34,966 - $322,168) | $145,206 |
+| Broke (refilled from your pocket at least once) | 2.7% | | 1.1% | |
+
+| Step by step (3 years, median before tax; broke) | Without the pause | With the pause |
+|---|---|---|
+| The backtest | $340,666, 0.5% | $371,028, 0.0% |
+| + 0.75 tick a fill | $305,085, 1.2% | $316,726, 0.3% |
+| + a 15% edge cut (the middle) | $154,266, 4.0% | $67,065, 0.8% |
+| a 30% cut instead | $117,429, 1.8% | $94,510, 2.5% |
+| the middle at 0.5 tick | $225,380, 2.4% | $68,978, 1.3% |
+| the middle at 1 tick | $108,222, 5.0% | $57,306, 1.2% |
+| the middle, both firms tighten (prices +25%, payout caps -25%) | $101,379, 9.6% | $42,501, 18.3% |
+
+**What the forecast says about the pause.**
+- The pause's paper book carries the same edge cut. With a smaller edge it is below $0 more often: 264, 312 and 373
+  sessions are paused at a 0, 15 and 30% cut.
+- At a 15% cut the funded accounts sit out through the recoveries. The 3-year median falls to $67,065 with the pause,
+  against $154,266 without it.
+- With the pause, a 30% cut makes more than a 15% cut ($94,510 against $67,065). The pause's timing decides those
+  results more than the edge does.
+
+**So the pause stays out.**
+- It helps only when the edge holds in full: in the backtest a typical $297,038 against $248,259 after tax, and no
+  broke start against 2 of 205.
+- It costs the most when the edge is smaller: in the forecast $89,021 against $183,183 before tax.
+- Going broke is cheap by comparison. A broke start puts in a second round of pocket money (the two broke starts put in
+  $2,113 and $2,213 in all, against a typical $805). That is far less than the income the pause gave up in the forecast.
+
+### Not rerun on your file
+
+These figures stay as first run on the rebuild:
+- `friend_ladder7.py` (his ladder at his pace);
+- `ladder_search.py` and `start_money.py` (the start plan, his income without his restarts);
+- `friend_ladder.py` and `pause_test.py` (Nov 30);
+- `vol_filters.py`;
+- `pauses.py ladder` (the 80 rules and the neighbours) and `pauses.py pocket`;
+- `forecast.py` and `levers.py` (they need the 1-minute NQ file), and the late-night layer of `forecast2.py`;
+- the Dec 2 work at the end of the forecast section and at the end of this README: `paths3.py`, `blind3.py`,
+  `blind4.py`, `pause_off_orig.py`, `pause_off_blind.py`, `second_prop.py` and `williams_prop.py`. `month18.py`'s
+  "original settings" reading is redone on your file above.
+
+Each of those sections now starts with a note saying so. The website (v38) still shows the Nov 28 figures at drive 0.10.
+
+### Reproduce
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz and SPXUSD.npz as built in the Reproduce block below, plus:
+python3 -I research7.py prep MICRONASDAQ100_futures_5m_2019-12-01_2026-11-23.parquet $FD   # NQFUT_V.npz for the r7 scripts
+cp MICRONASDAQ100_futures_5m_2019-12-01_2026-11-23.parquet $FD/NQ_futures_5m.parquet   # drive_check.py reads the bars from it
+O=results_mnq_dec2
+export ONR_OD_K=0.05   # (-O: these scripts assert the 0.10 figures)
+ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -O report50k.py $FD $O/results_v23_nqfut_5y_addon_k05 2021-11-15
+python3 -O topstep_report.py $FD $O/results_v23_nqfut_5y_addon_k05 $O/results_topstep_report_k05
+ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=88.20 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -O report50k.py $FD $O/results_v23_nqfut_5y_k05 2021-11-15
+ONR_EVAL_FEE_50K=88.20 python3 -O live50k.py $FD $O/results_live_fee8820_k05
+ONR_EVAL_FEE_50K=88.20 ONR_ADDON_FEE_50K=10 python3 -O live50k.py $FD $O/results_live_fee8820_addon10_k05
+python3 -O scale_sizes.py $FD - $O/results_scale_sizes_k05
+python3 -O topstep_sim.py $FD - $O/results_topstep_k05 && python3 -O topstep25k.py $FD - $O/results_topstep25k_k05
+python3 -I -O r7_v27.py $FD $O/results_r7_k05 && python3 -I -O r7_accounts.py $FD $O/results_r7_k05 && python3 -I -O r7_accounts.py table $O/results_r7_k05 && python3 -I -O r7_skip.py $FD $O/results_r7_k05
+python3 -O options50k.py --mnq $FD $O/results_options_mnq_k05
+python3 -I friend_ladder8.py $FD $O/results_friend_ladder8_k05
+python3 -I ind_k05.py $FD $O/results_ind_k05
+python3 -I pauses.py book $FD $O/results_pauses_k05 && python3 -I pauses.py payouts $FD $O/results_pauses_k05 && python3 -I pauses.py recent $FD $O/results_pauses_k05 && python3 -I pauses.py robust $FD $O/results_pauses_k05
+mkdir -p $O/results_forecast_k05 $O/results_forecast_k05_nopause
+python3 -I forecast_never_late.py . $FD $O/results_forecast_k05 > $O/results_forecast_k05/forecast2.log
+python3 -I forecast_never_late.py . $FD $O/results_forecast_k05_nopause --no-pause > $O/results_forecast_k05_nopause/forecast2.log
+unset ONR_OD_K
+python3 -I drive_sweep.py all $FD $O/results_drive_sweep --ladder && python3 -I drive_sweep.py noise $O/results_drive_sweep
+python3 -I drive_check.py $FD $O/results_drive_sweep $(python3 -c "print(' '.join(f'{0.01*i:.2f}' for i in range(31)))") 0.35 0.40 0.50 > $O/results_drive_sweep/drive_check.txt
+python3 -I overnight_check.py $FD $O/results_drive_sweep/book_k0.050.json > $O/overnight_check.txt
+python3 -I month18_mnq.py $O > $O/month18.txt   # month 18, read as month18.py reads it
+# indicator v2.7.5 from v2.7.4 (commit 901416f) and the two sets of folders
+mkdir -p /tmp/v274 && git show 901416f:indicators/onr_book.pine > /tmp/v274/onr_book.pine && git show 901416f:indicators/onr_book_addon50.pine > /tmp/v274/onr_book_addon50.pine
+python3 -I make_v275.py . $O /tmp/v275 /tmp/v274   # writes both editions; compare with ../../indicators/
+```
+
+`drive_sweep.py --ladder` also writes a `pauses.json` into each `ladder_k*` folder; those are not kept here, nor are
+the runs' screen logs, except the two forecasts' (`forecast2.log`).
+
 ## Your MNQ file and real S&P 500 futures (Nov 23-28 2026): every result
 
-**Every figure in this section, on the website and in both indicators' texts comes from your two futures files and nothing else for prices**: your MNQ file `MICRONASDAQ100_futures_5m_2019-12-01_2026-11-23.parquet` for every trade (5-minute bars from 2019-12-01 18:00 ET to 2026-11-20 16:55 ET, 492,923 bars, 1,803 sessions, used as recorded), and since Nov 28 2026 your S&P 500 futures file `SP500_futures_5m_2019-11-29_2026-11-28.parquet` for the S&P 500 input of the overnight signal (from 2019-11-27 18:00 ET; the first scores' 60-session lookback before it is the S&P 500 CFD the research used until Nov 28). No trade is on the S&P. The Nasdaq-100 CFD, your earlier NQ export and Yahoo's MNQ bars are not used here; the sections after this one are the history of the research, and their figures are not these files'.
+**Every figure in this section and on the website comes from your two futures files and nothing else for prices**, at the opening drive of 0.10 ADR (the indicator's setting until v2.7.4; its texts quoted this section until v2.7.3, and v2.7.5 quotes your files at 0.05, see *Your original MNQ file (Dec 2 2026)* above): your MNQ file `MICRONASDAQ100_futures_5m_2019-12-01_2026-11-23.parquet` for every trade (5-minute bars from 2019-12-01 18:00 ET to 2026-11-20 16:55 ET, 492,923 bars, 1,803 sessions, used as recorded), and since Nov 28 2026 your S&P 500 futures file `SP500_futures_5m_2019-11-29_2026-11-28.parquet` for the S&P 500 input of the overnight signal (from 2019-11-27 18:00 ET; the first scores' 60-session lookback before it is the S&P 500 CFD the research used until Nov 28). No trade is on the S&P. The Nasdaq-100 CFD, your earlier NQ export and Yahoo's MNQ bars are not used here; the sections after this one are the history of the research, and their figures are not these files'.
 
 Windows: the **last 5 years** are Nov 15 2021 - Nov 20 2026 (research rule 5Y); **since Dec 20 2019** starts at the file's first tradable session (the 14-day range needs 14 full sessions); full years are 2020-2025 (2019 is Dec 20-31 and 2026 ends Nov 20). Every figure is after your commission of $1.00 per MNQ round turn ($0.50 to enter and $0.50 to exit), the firm's 10% share of each payout and every eval or Combine fee, including the failed ones; money figures are the mean of 12 start dates (Nov 15 2021 and every 5 sessions after it) unless a row says otherwise.
 
@@ -237,6 +648,10 @@ Sep 9 - Nov 20 2026 (53 sessions), cut from the same file (`prep_mnq.py --cut`; 
 
 ### The indicator (`indicators/onr_book.pine` and `onr_book_addon50.pine`, v2.7.3)
 
+**Now v2.7.5** (note added Dec 2 2026): v2.7.4 (Dec 1) moved the opening drive to 0.05 ADR, and v2.7.5 (Dec 2) quotes
+your files at 0.05 with new alarm bands; see *Indicator v2.7.4* below and *Your original MNQ file (Dec 2 2026)* above.
+What follows describes v2.7.3 and earlier.
+
 v2.7.3 (Nov 29 2026) changes no trading rule. It reads the S&P 500 input of the overnight signal from `CME_MINI:ES1!`, back-adjusted at each roll (`ticker.modify(sigSym, backadjustment = backadjustment.on)`), as the backtest now reads your S&P 500 futures file; `OANDA:SPX500USD`, the CFD it read until v2.7.2, still works if you set it (it has no rolls, so the setting does nothing to it). The PLAN box moves to $26,000, the plan's 150K step on the new input, and every quoted figure and the live alarm bands come from the futures rerun: `results_nqfut_5y_addon_fee8820/alarm_bands.csv`, with the ORB leg on `results_r7/v27_alarm_bands.csv`, with the overnight trade skipped `results_r7/skip_alarm_bands.csv`. Each text was rebuilt from the result files by templates that first had to reproduce v2.7.2's text exactly from the CFD-input results. Before v2.7.3:
 
 Both editions quote the figures above, and their live alarm bands are `results_nqfut_5y_addon_fee8820/alarm_bands.csv`. v2.7 (Nov 27 2026) adds the 5-minute ORB leg from research round 7 (see "Indicator v2.7" below), on by default for Topstep 50K and 150K only; with the leg on, the alarm bands are `results_r7/v27_alarm_bands.csv`. v2.7.1 adds an optional switch to skip the overnight trade in funded and live accounts, off by default (see "Checked: two proposals" below). v2.7.2 (Nov 28 2026) makes Auto wait for the plan's 150K step: the leg starts in Topstep 50K / 150K XFAs once "PLAN: my spare cash has reached $25,000" is ticked, and its plan text quotes the rerun (see "Your plan with the ORB leg" below). v2.6.6 (Nov 25 2026) changes no rule: the commission input defaults to your $1.00 per MNQ round turn ($0.50 to enter and $0.50 to exit), and every quoted figure and the alarm bands come from the $1.00 rerun. v2.6.5 (Nov 24) changed no trade either. A check of every session in your file found three that halt early without being in the indicator's half-day list: the Good Fridays of 2021, 2023 and 2026 (Apr 2, Apr 7 and Apr 3), when the jobs report fell on Good Friday and CME traded from 18:00 ET Thursday to 09:15 ET Friday. An overnight trade cannot wait for its 09:30 exit on those mornings, so the panel now says so from the Thursday evening and an alert at 09:05 ET says to close it. The backtest exits it at 09:15, the session's last bar, and so does the indicator's own trade list. The next such Good Friday is Apr 7 2034. The one other early halt in the file, Jan 9 2025 (a national day of mourning), stopped at 09:30 ET, so its 09:30 exit still works.
@@ -311,6 +726,9 @@ python3 -I r7_skip.py $FD results_r7
 python3 -I r7_ts25k.py $FD results_r7
 python3 -I check_proposals.py $FD $CFD results_r7
 python3 -I check_actual_loss.py $FD $CFD results_r7
+# Dec 1-2, down to the k05 block's "unset ONR_OD_K": run on prep_fresh.py's rebuild (FD set to its output folder),
+# which is what these result folders hold. The ones rerun on your files (FD=../../data_es) are in
+# results_mnq_dec2/, with their own block in *Your original MNQ file (Dec 2 2026)* above.
 python3 -I ind_k05.py $FD results_ind_k05   # indicator v2.7.4: drive 0.05 vs 0.10
 ONR_OD_K=0.05 python3 -I friend_ladder7.py $FD results_friend_ladder7_k05_biztarget --fix25 --biz-target   # pocket until $2k / $3k
 ONR_OD_K=0.05 python3 -I friend_ladder8.py $FD results_friend_ladder8_k05   # your plan: his order, tax, withdrawals, Tradeify
@@ -362,6 +780,12 @@ python3 -I site_r8.py results_site_r8
 ```
 
 ## Every opening drive setting, 0 to 0.50 (Dec 2 2026; `drive_sweep.py`, `drive_check.py` → `results_drive_sweep/`)
+
+**Run on the rebuild, not your MNQ file** (note added Dec 2 2026). Rerun on your file in *Your original MNQ file (Dec
+2 2026)* above: there 0.07 beats 0.05 in both periods, by $352 and $2,993 (t 0.06 and 0.44, inside the noise), 0.05
+still gets the first payout soonest (50 days, not 47), and 0.05 stays. In *The data* below: the MNQ file was missing
+only from that session's container, and the rebuild's prices are not identical to MNQ's: NQ and MNQ are separate
+contracts with their own trades.
 
 **Answer: keep 0.05.** No other setting beats it in both the tuning years (Dec 2019 - Nov 2022) and the held-out years
 (Dec 2022 - Nov 2026). The best region is 0.05 to 0.08, and inside it the differences are noise. Above 0.12 results
@@ -438,6 +862,10 @@ in these figures (see the forecast section), and they hit every setting about eq
 
 ## Your friend's ladder and the pause rule (Nov 30 2026; `prep_fresh.py`, `friend_ladder.py`, `pause_test.py`)
 
+**Run on the rebuild, not your MNQ file** (note added Dec 2 2026). Your original files were not lost: they were
+missing only from that session's container, and they are in this one. These Nov 30 results were not rerun on them; the
+plan that replaced them is, in *Your original MNQ file (Dec 2 2026)* above.
+
 **The data.** The folder the research ran on was lost with the session that built it, and your original files with it.
 You re-exported NQ (the full-size contract; MNQ's prices) and ES in 1-minute bars, Nov 2018 - Nov 27 2026.
 `prep_fresh.py` joins the parts (every overlapping minute identical), makes 5-minute bars, cuts NQ to the original MNQ
@@ -469,6 +897,9 @@ month) cuts the fall-backs to 10.7% from 19.0%, but the weaker quarter of starts
 against $136,279); the other rules cost more for less.
 
 ## Indicator v2.7.4: the opening drive at 0.05 ADR (Dec 1 2026; `ind_k05.py` → `results_ind_k05/`, `report50k.py` → `results_ind_k*_5y`, `results_ind_k*_full`)
+
+**Its figures come from the rebuild** (note added Dec 2 2026). The rule change stands. v2.7.5 quotes the same results
+rerun on your files (*Your original MNQ file (Dec 2 2026)* above); every figure below is the rebuild's.
 
 `indicators/onr_book.pine` v2.7.4 changes one rule: the 09:35 opening drive fires when the first 5 minutes move at least
 0.05 ADR (was 0.10). That one threshold drives the eval's trigger 2, the funded pyramid and the IB's with-the-drive side,
@@ -515,6 +946,8 @@ takes a median 6 sessions instead of 8 and the first payout comes a median 47 da
 (4.51 evals bought on the way instead of 4.85).
 
 ## His ladder at his pace (Dec 1 2026; `friend_ladder7.py` → `results_friend_ladder7_*`)
+
+**Run on the rebuild, not your MNQ file** (note added Dec 2 2026). Not rerun.
 
 **His numbers, as you passed them on:** since switching the drive to 0.05 ADR, about 1% of starts restart; he buys one
 eval every 7 trading days (about 3 a month) for the plan's first 9 months, paid from his own pocket the whole 9 months
@@ -572,6 +1005,10 @@ is no safer.
 
 ## The opening drive at 0.05 ADR (Dec 1 2026; `ONR_OD_K=0.05`, results in the `_k05` folders)
 
+**Run on the rebuild, not your MNQ file** (note added Dec 2 2026). "The indicator still uses 0.10" was true that
+afternoon; v2.7.4 moved it to 0.05 the same day. The start-plan figures here were not rerun; the one-account book and
+the drive are, in *Your original MNQ file (Dec 2 2026)* above.
+
 **The change.** You asked to replace the opening drive's 0.10 ADR threshold (the 09:30-09:35 move the pyramid needs,
 and the IB's with-the-drive side) with 0.05, because 0.10 was chosen with the out-of-sample years in view; 0.05 is
 ONR-B's blind choice (round 9). `engine.OD_K` now reads it from the environment variable `ONR_OD_K` (default 0.10, so
@@ -607,6 +1044,10 @@ with a floor, both added after round 3 found no plan that kept every start in mo
   leaves 1 out; 60 sessions below -$500 keeps all in ($1,891 / $54,678 / $64,934, 15% of sessions paused).
 
 ## Your plan (Dec 1 2026, evening): his order, your pocket until the business has $2,000 (`friend_ladder8.py` → `results_friend_ladder8_k05/`)
+
+**Run on the rebuild, not your MNQ file** (note added Dec 2 2026). Rerun on your file in *Your original MNQ file (Dec
+2 2026)* above: his order with 30% tax makes a typical $248,259 in 3 years there (weakest tenth $131,596, 1.0% broke),
+against $334,856 ($194,330, 1.5%) here.
 
 This replaces the $1,000 start plan below. Opening drive 0.05 ADR (indicator v2.7.4), the 50K fix, every account on the
 indicator's defaults, 90% of each payout to you, then 30% of that set aside for tax; "made" is what the business's cash
@@ -663,6 +1104,12 @@ during the 150K build-up (month 14-16) costs more than one after it.
   that clashes with running his order on three firms.
 
 ## Pauses, looked at more closely (Dec 1 2026, night; `pauses.py` → `results_pauses_k05/`)
+
+**Run on the rebuild, not your MNQ file** (note added Dec 2 2026). `pauses.py book`, `payouts`, `recent` and `robust`,
+and `forecast2.py`'s forecast with every entry on time, with and without the pause, are rerun on your files in *Your
+original MNQ file (Dec 2 2026)* above. There the forecast's 3-year median is $89,021 with the pause and $183,183
+without it, and the pause is out of the plan. `pauses.py ladder` and `pocket`, `forecast.py`, `levers.py`, the
+late-night layer and the Dec 2 additions below (`paths3.py`, `blind3.py`, `blind4.py`) are not rerun.
 
 Signal: the one-account book (the indicator's own trades) is tracked on paper every session. 80 rules on your ladder
 ("his order", 205 starts): triggers on the last 10/20/60 sessions' paper P&L (with a normal or a fast restart on the
@@ -904,6 +1351,8 @@ makes less. The blind rebuild keeping 80-95% of the edge per contract does not c
 
 ## Volatility filters, a drawdown pause and a cash buffer (Dec 1 2026, night; `vol_filters.py` → `results_vol_filters_k05/`)
 
+**Run on the rebuild, not your MNQ file** (note added Dec 2 2026). Not rerun.
+
 Asked: can a bad stretch be seen coming and sat out? Every threshold below was picked on the sessions before Dec 2022
 only; the Dec 2022 - Nov 2026 sessions (and the 52 ladder starts after Dec 2022, which hold all 3 broke starts) were
 looked at once, afterwards. No VIX or VXN file is in the data, so volatility is measured from the NQ futures bars
@@ -949,6 +1398,9 @@ Your ladder (`friend_ladder8.py` "his order", 30% tax, 205 starts):
 
 ## Your start plan (Dec 1 2026; replaced the same evening by the plan above; `ladder_search.py`, `start_money.py`)
 
+**Run on the rebuild, not your MNQ file** (note added Dec 2 2026). Not rerun. It was replaced the same evening by your
+plan, which is rerun on your file in *Your original MNQ file (Dec 2 2026)* above.
+
 You chose the plan found in *His income without his restarts* below as your start plan, in place of the slow start.
 It was modelled as `friend_ladder.py` models his ladder: every account trades the indicator's defaults, 90% of each
 payout to you. The full plan's later steps (the Lucid 50K add-on at $11,000, the Topstep 150K step at $26,000, the ORB
@@ -984,6 +1436,8 @@ Taking some out was not tested, and taking it out before the pot is past its ste
 | Slow start, no pause | 10 | $1,597 / $11,939 / $90,146 | $99,002 |
 
 ## His income without his restarts (Dec 1 2026; `ladder_search.py` → `results_ladder_search/`)
+
+**Run on the rebuild, not your MNQ file** (note added Dec 2 2026). Not rerun.
 
 **The question.** Can a ladder match your friend's income (above, 1 eval a month: typical year 1 / 2 / 3 $3,688 /
 $63,437 / $128,834, 3-year total $205,245, restarted from your pocket in 73% of starts) without ever needing more of
@@ -3785,6 +4239,9 @@ minute bars can differ slightly from the 1-minute replica; Lucid's rules can cha
 
 ## A second prop strategy beside ONR (Dec 2 2026)
 
+**Not run on your MNQ file** (note added Dec 2 2026): `second_prop.py` and `williams_prop.py` (below) ran on the
+full-size NQ 1-minute file, and their separate checks on the rebuild's `NQFUT_V.npz`. Not rerun.
+
 second_prop.py takes round 7's two survivors that are not ONR's own legs, unchanged: F3 (noise area) and F9 (long
 every Monday 09:30-16:00), alone and together. Only the prop knobs were picked, on 2019-22 starts: 1-6 MNQ and a daily
 stop at 50% of the max loss or none. 2023-26 is not untouched for F3 and F9 (round 7 kept them because they passed it).
@@ -3823,6 +4280,12 @@ round 7's 5-minute engine: 98.7-100% of sessions within $10. Correlation with th
 
 ## The funded pause, on and off (Dec 2 2026; `pause_off_orig.py`, `pause_off_blind.py` -> `results_pause_off/`)
 
+**Run on the rebuild, not your MNQ file** (note added Dec 2 2026). On your files the same comparison for the original
+settings (the 2023 starts, 0.75 tick a fill, no edge cut, every entry on time; 3-year median before tax, 80% range) is
+$316,726 ($265,738 - $356,553, 0.3% broke) with the pause and $305,085 ($185,961 - $348,987, 1.2% broke) without it:
+step "1 + fills 0.75 tick" in `results_mnq_dec2/results_forecast_k05/` and `results_forecast_k05_nopause/`. The blind
+settings were not rerun.
+
 Same setup as the uncut table: 0.05, the plan, 242 starts in 2023, 0.75 tick a fill + $1, no edge cut, no late nights.
 The pause-on runs reproduce forecast2's "1 + fills 0.75 tick" ($349,082) and blind3's "blind, 0.75 tick" ($150,871).
 3-year median before tax (80% range), after 30% tax a year, broke = had to refill from your pocket at least once:
@@ -3840,6 +4303,10 @@ failed on the 2023 starts.
 
 
 ## The plan without the pause, at month 18 (Dec 2 2026; `month18.py` -> `results_m18/`)
+
+**Run on the rebuild, not your MNQ file** (note added Dec 2 2026). The original-settings reading is redone on your
+file in *Your original MNQ file (Dec 2 2026)* above: a typical 2023 start has $38,254 after tax at month 18 there, and
+55% reach $35,000 (here $46,456 and 67%). The blind settings were not rerun.
 
 The pause is out of the plan (Mirali, Dec 2). It was never in the indicator: the v2.7.4 header's plan figures come
 from `friend_ladder8.py`, which has no pause. `friend_ladder8.py` now also records month 18 (`made_18`, `pre_tax_18`,

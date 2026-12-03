@@ -1,0 +1,9 @@
+| Month 18, no pause | Starts | Before tax: median (80% range), reach $35k / $45k | After tax: median (80% range), reach $35k / $45k | Set-aside reading: median, reach $35k |
+|---|---|---|---|---|
+| Backtest, every 5th session Dec 2019 - Nov 2023 | 205 | $88,359 ($14,846 - $231,322), 76% / 73% | $61,851 ($10,392 - $161,925), 70% / 62% | $54,523, 66% |
+| Backtest, Dec 2019 - Nov 2022 starts | 153 | $103,992 ($22,410 - $249,961), 88% / 84% | $72,795 ($15,687 - $174,973), 80% / 72% | $59,923, 75% |
+| Backtest, Dec 2022 - Nov 2023 starts | 52 | $25,600 ($1,797 - $115,154), 40% / 40% | $17,920 ($1,258 - $80,607), 40% / 35% | $14,704, 40% |
+| 2023 starts, every session, 0.75 tick, no edge cut | 258 | $54,649 ($2,873 - $113,258), 60% / 56% | $38,254 ($2,011 - $79,281), 55% / 43% | $34,599, 50% |
+| The forecast: every session from Jan 2023, 0.75 tick, edge cut 0 / 15 / 30% | 628 | $36,693 ($888 - $99,016), 52% / 41% | $25,685 ($622 - $69,311), 37% / 27% | $18,852, 27% |
+
+pocket by month 18, backtest median: $805; forecast step-1 starts 2023-01-03 - 2023-12-29
