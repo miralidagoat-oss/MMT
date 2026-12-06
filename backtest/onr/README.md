@@ -6,6 +6,18 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **The volatility envelope (round 11, Dec 6 2026): it describes the session well, but it doesn't improve the trades.**
+  The test was pre-registered in `PREREG_R11.md`. VXN (Nasdaq-100 implied volatility), spread over the session by a
+  time-of-day variance profile, gives an expected-move envelope and a displacement z.
+  - From Dec 2022 to Nov 2026, VXN forecast the size of the night's and the first half hour's moves better than the
+    indicator's ADR (p 0.013 and 0.004). It did not do so for the drive trade's window (p 0.20).
+  - The profile puts the envelope in the right place through the day.
+  - No drift helped. z didn't predict the direction of the rest of the session. A big z predicted a bigger rest of the
+    session: 1.5 to 1.8 times its envelope.
+  - As trading rules, both versions lost:
+    - the drive trigger on the envelope made $3,090 less on the evaluation trade in 2019–22 and $1,353 less in 2022–26;
+    - VXN as the scale everywhere made $1,652 and $7,466 less there, and $12,105 and $10,279 less in funded 25K days.
+  - Keep the ADR. See *Round 11* below.
 - **Moving the stop to break-even (round 10, Dec 3 2026): no.** The test was pre-registered in `PREREG_R10.md`: once
   a trade is 0.5, 1, 1.5, 2 or 3 times its first risk in profit, its stop moves to the entry.
   - On the legs, every trigger up to 2R made less: overnight + IB + ORB at 1 MNQ made $52,366 as built, $22,071 at
@@ -145,6 +157,152 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Round 11: the volatility envelope (Dec 6 2026; `PREREG_R11.md`, `env_test.py` → `results_mnq_dec2/results_env_r11/`)
+
+You proposed a framework with three parts:
+- options implied volatility for the size of the move;
+- a time-of-day variance profile to spread it across the session;
+- a drift for direction.
+
+Together they give an expected-move envelope for any part of the session, and a standardized displacement z: how many
+envelopes price has moved. `PREREG_R11.md` (commit e9edd0e) set the tests and the pass rules before any result.
+
+**Setup**
+- Data: your original MNQ file (5-minute bars, Dec 2 2019 – Nov 20 2026) and Cboe's VXN (Nasdaq-100 30-day implied
+  volatility). Each session uses the last VXN close before it opens.
+- Halves: A (tuning) is before Dec 1 2022, and every constant is fitted there. B (hold-out) is Dec 1 2022 – Nov 20 2026.
+- The envelope for a window, 1 sd: k × VXN / √252 × √(the window's share of a day's variance).
+- The k's came out at 0.70–0.78: in half A, realized variance ran at 70–78% of what VXN implied. In half B the day
+  session's envelope ran 3–11% narrow and the night's 4–10% wide.
+- At Friday's VXN (30.33) and Thursday's NQ close (27,656), 1 sd is:
+  - the night (18:10–09:30): ±0.93%, about ±257 points;
+  - 09:30–10:00: ±0.54%, about ±149;
+  - the drive trade (09:35–16:00): ±1.26%, about ±348. Your 25K evaluation's 300-point stop is about 0.9 sd of it.
+
+The variance profile (half A; each window's share of a day's close-to-close variance; `profile.csv`):
+
+| Window (ET) | Share |
+|---|---|
+| 18:00–09:30 | 38.1% |
+| … of which the 18:00 bar (the move since 17:00, or since Friday) | 4.0% |
+| … of which the 08:30 bar | 2.9% |
+| 09:30–10:00 | 11.4% |
+| 10:00–12:00 | 19.2% |
+| 12:00–14:00 | 11.3% |
+| 14:00–16:00 | 17.0% |
+| 16:00–17:00 | 2.9% |
+
+**Verdict:** H2 passes. H1, H3, H4 and H5 fail.
+- Neither trading version beat the indicator's ADR.
+- So, as pre-registered, the shuffle control and the plan were not run.
+- The indicator stays as it is.
+
+**Checks** (`env_test.py` asserts these before it writes anything)
+- Window returns and realized variance were computed a second way (pandas on the raw bars, by timestamp). They agree on
+  every session, 1,735 to 1,794 per window. The close-to-close variance (1,802 sessions) and the profile (both halves)
+  agree too.
+- No look-ahead:
+  - every session's VXN close is dated before the session (by 4 days at most, over long weekends);
+  - the last close is the previous session's.
+- With nothing changed, the patched engine reproduces the engine: the evaluation trade on 1,789 sessions, 1,789 +
+  1,789 evaluations and 3,578 funded days.
+- Lucid's rules, written out again, agree on every evaluation.
+- Rebuilt bar by bar from the raw bars, these all agree:
+  - every evaluation trade a version changed (53 for (a), 504 for (b)), plus 200 it didn't change and 200 as built;
+  - the funded overnight trade with its stop and size: 1,175 trades as built and 1,179 with (b).
+- The Diebold-Mariano and White statistics, computed two ways, agree.
+
+**H1, scale: fails** (`h1_scale.csv`)
+- The test is QLIKE loss on each window's realized variance, with Diebold-Mariano (Newey-West, 10 lags).
+- "VXN ahead" means VXN forecast better.
+
+| Window | VXN vs ADR, half B | VXN vs the last 21 sessions' realized, half B | VXN vs ADR, half A |
+|---|---|---|---|
+| Night (18:10–09:30) | VXN ahead, p 0.013 | VXN ahead, p 0.005 | ADR ahead, p 0.82 |
+| 09:30–10:00 | VXN ahead, p 0.004 | VXN ahead, p 0.0002 | VXN ahead, p 0.014 |
+| Drive (09:35–16:00) | VXN ahead, p 0.20 | VXN ahead, p 0.006 | VXN ahead, p 0.49 |
+| 09:30–16:00 (reported) | VXN ahead, p 0.18 | VXN ahead, p 0.008 | VXN ahead, p 0.11 |
+
+- To pass, VXN had to be ahead with p < 0.05 in all three of the night, 09:30–10:00 and the drive window. The drive
+  window missed.
+- VXN beat recent realized volatility everywhere.
+- Over the full day, the indicator's 14-session range was nearly as good as VXN.
+
+**H2, profile: passes** (`h2_profile.csv`, `profile.csv`)
+- RMS of z from 09:30 in half B (1 = the right width), with the profile against a flat one:
+  - 10:00: 1.03 against 1.64;
+  - 12:00: 1.10 against 1.28;
+  - 15:30: 1.10 against 1.08.
+- Average error: 0.083 with the profile, 0.220 flat.
+- With the profile, 66–69% of sessions were inside ±1 envelope and 93–95% inside ±2. A normal distribution gives 68%
+  and 95%.
+- The night (reported): RMS 0.90–0.96 with the profile, against 0.79–0.96 flat.
+- The profile refitted on half B stays within 3.3 points of half A's.
+
+**H3, drift: fails for every candidate** (`h3_drift.csv`). This is the gain in squared standardized error. t is given
+for half A, then half B:
+- **A constant:** none. At night t −0.49 / +0.09; in the drive window +0.17 / −0.20.
+- **The last 20 sessions' average:** worse in both halves, significantly in half B. At night t −1.93 / −3.62; in the drive
+  window −3.15 / −2.67.
+- **The indicator's own call:** slightly better, not significant. At night t +1.10 / +0.83; in the drive window
+  +0.70 / +1.36.
+
+**H4, context: fails for all three** (`h4_context.csv`, `h4_buckets.csv`). The model is y = a + b·z, where b > 0 means
+continuation.
+
+| z over | predicts | b, half A | b, half B |
+|---|---|---|---|
+| the night | 09:30–16:00 | +0.012 (p 0.80) | −0.002 (p 0.96) |
+| 09:30–10:00 | 10:00–16:00 | +0.081 (p 0.051) | +0.066 (p 0.058) |
+| 09:30–12:00 | 12:00–16:00 | +0.089 (p 0.024) | +0.029 (p 0.36) |
+
+- The first half hour shows a slight continuation in both halves. It is under the bar (p < 0.01 in half A).
+- What z does predict is size:
+  - after |z| ≥ 2 at 10:00, the rest of the session's variance was 1.67 (half A) and 1.72 (half B) times its envelope;
+  - after |z| < 1 it was 0.89;
+  - the night and 12:00 show the same pattern: 1.54–1.80 against 0.85–0.96.
+
+**H5, trading: both fail** (`h5_trading.csv`, `h5_drive_days.csv`)
+- **(a) The drive trigger on the envelope.**
+  - The drive is traded when the first 5-minute bar moved at least 0.28 envelopes.
+  - That threshold gives the same 557 half-A drive days as 0.05 ADR.
+  - It swapped 17 days for 17 others in half A. In half B it added 29 and dropped 9.
+- **(b) VXN as the scale everywhere.**
+  - Every rule's ADR is replaced by 0.991 × VXN / √252 × the last close (level-matched on half A).
+  - Day to day it ran at 0.73–1.37 times the ADR in half A and 0.78–1.29 in half B (10th to 90th percentile).
+
+Half A / half B, no slippage:
+
+| Measure | As built | (a) | (b) |
+|---|---|---|---|
+| Evaluation trade, net (a fresh Lucid 25K bracket every session) | $23,605 / $29,342 | $20,515 / $27,989 | $21,954 / $21,876 |
+| Lucid 25K, passes per 100 sessions of one slot | 5.517 / 5.832 | 5.451 / 6.217 | 5.537 / 6.066 |
+| Lucid 50K, the same | 4.664 / 5.554 | 4.500 / 5.732 | 4.665 / 5.571 |
+| A fresh funded 25K account's day, net | $36,133 / $43,914 | $34,859 / $43,740 | $24,027 / $33,635 |
+| A fresh funded 50K account's day, net | $78,865 / $86,844 | $73,625 / $86,547 | $53,142 / $61,640 |
+
+- **(a)** made less on the evaluation trade and in funded days in both halves. It passed more evaluations per slot in
+  half B only.
+- **(b)** passed slightly more evaluations per slot in both halves (at 50K in half A by only 0.001).
+  - But it made $7,466 less on the evaluation trade in half B.
+  - It made $10,279–$25,723 less in funded days in each half. The funded stops and sizes worked better off the ADR.
+- With 1 tick of slippage, the order is the same.
+
+**What it means for you**
+- The envelope is a sound way to read the session. Where price sits against it says how big the rest of the day is
+  likely to be, not which way it goes.
+- It doesn't improve the trades:
+  - the indicator's ADR was as good a scale for the stops and sizes, and better in funded days;
+  - the 0.05 ADR drive rule was as good a trigger.
+- Nothing in the indicator changes.
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz, NQFUT_V.npz and SPXUSD.npz, as in "Your original MNQ file" -> Reproduce
+curl -sL -o $FD/VXN_History.csv https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv   # not committed
+ONR_OD_K=0.05 python3 -I env_test.py $FD $FD/VXN_History.csv results_mnq_dec2/results_env_r11   # asserts its checks first
+```
 
 ## Round 10: moving the stop to break-even (Dec 3 2026; `PREREG_R10.md`, `be_test.py` → `results_mnq_dec2/results_be_r10/`)
 
