@@ -6,6 +6,19 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **A correlation scan of the book's trades (round 13, Dec 7 2026): nothing to act on.** The test was pre-registered
+  in `PREREG_R13.md`. Every trade of the evaluation (overnight and drive) and of the funded legs (overnight, pyramid,
+  IB) was checked against about 60 things known before its entry: weekday, month, FOMC, options expiry, holidays, ADR,
+  VXN, trend, the score and its 14 parts, streaks, drawdown, volume and side.
+  - 255 pairs were tested. 40 passed the screen in 2019–22, where about 13 would pass by chance. 6 held up in
+    2022–26, all volatility: the ADR or VXN with the pyramid, the IB and the evaluation drive.
+  - All 6 are about the trade's size in dollars, not whether it works:
+    - the funded stops are in ADR, so a high ADR makes every trade bigger, win or lose;
+    - the evaluation bracket uses fewer contracts at a high ADR, so a target nets a few dollars more after
+      commission.
+  - Per dollar risked (the evaluation trade: $ rounded to $25), every one of them is gone. On that measure, none of
+    the 42 pairs that passed a screen held at p < 0.05 in both halves.
+  - Nothing in the indicator changes. See *Round 13* below.
 - **MAE stops (round 12, Dec 7 2026): no.** The test was pre-registered in `PREREG_R12.md`. MAE (maximum adverse
   excursion) is how far a trade went against you before it closed.
   - The evaluation trade's winners went a median 0.13 ADR against you (about 90 points at Dec 3's ADR of 690). 90% of
@@ -169,6 +182,164 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Round 13: a correlation scan of the book's trades (Dec 7 2026; `PREREG_R13.md`, `corr_scan.py` → `results_mnq_dec2/results_corr_r13/`)
+
+You asked, for the evaluation you started on Dec 1, whether anything has a major correlation with the book. A scan of
+many things always finds some by chance: at p < 0.05, about 1 test in 20 passes on noise. So `PREREG_R13.md` (commit
+3c92a71) fixed the list of things, the test and the bar for "major" before any result.
+
+**Setup**
+- Data: your original MNQ file and the S&P 500 futures input, 5-minute bars, sessions Dec 20 2019 – Nov 20 2026.
+  Drive 0.05, $1.00 a round turn. VXN daily closes from Cboe (not committed). FOMC statement days from the Federal
+  Reserve's calendar pages, written into the script.
+- Halves: A (screen) is before Dec 1 2022; B (confirm) is Dec 1 2022 – Nov 20 2026.
+- The trades, as built, no slippage, each trade's net $ (trades in A / B):
+  - the evaluation trade, a fresh Lucid 25K bracket every session (round 12's): 443 overnight (203 / 240) and 968
+    drive trades (399 / 569);
+  - the funded legs at 1 MNQ: overnight 591 (266 / 325), pyramid 1,295 (552 / 743), IB 1,081 (462 / 619).
+- The things, each known before the trade's entry (the full list is in `PREREG_R13.md`):
+  - calendar: weekday, month, the first 3 and last 2 sessions of the month, options-expiry Friday and week, FOMC day
+    and the day after, after a market holiday, before a holiday or half day, jobs-report Friday;
+  - volatility: the ADR, the ADR against its 100-session mean, the prior session's range, VXN and its 5-day change,
+    VXN's implied move / ADR, and for the later trades the night's range, the first 5 minutes' move and the IB range;
+  - price and trend, in the trade's direction: the prior session's, 5- and 20-session returns, the close against its
+    50-session average, the distance below the 250-session high, the prior close's place in its range, NQ against the
+    S&P, the gap or the overnight entry against the prior close;
+  - the score: its size in the trade's direction; for the overnight trades its 14 parts; for the 09:35 and IB trades
+    the night's side and that morning's overnight $;
+  - the book's own state: the previous trade won, losses in a row, $ below the running high, sessions since the
+    previous trade;
+  - volume: the prior session's and the night's against their 20-session averages;
+  - the side (long or short).
+- A thing was tested in a set when both halves had at least 30 trades with it (yes/no things: at least 15 in the
+  smaller group). 255 pairs qualified. Too few trades: FOMC day and after a market holiday in most sets, and several
+  months and calendar days for the evaluation overnight trade (`scan.csv`, column `tested`).
+- The test: Spearman's rank correlation with the trade's net $.
+  - Screen (A): two-sided permutation p < 0.05 (10,000 shuffles).
+  - Confirm (B): one-sided permutation p in the screened direction, Benjamini–Hochberg at 10% across all screened
+    pairs, and a one-sided circular-shift p < 0.05 (the trades' $ shifted against the thing in time order, which
+    keeps their runs).
+  - Major means confirmed.
+
+**Verdict: 6 major correlations, all volatility, and all about the trade's size in dollars. None says when a trade
+is more likely to work.**
+
+| Set | Tested | Screened in A | Confirmed in B |
+|---|---|---|---|
+| Evaluation overnight | 49 | 11 | 0 |
+| Evaluation drive | 50 | 8 | 1 |
+| Funded overnight | 55 | 3 | 0 |
+| Pyramid | 51 | 9 | 4 |
+| IB | 50 | 9 | 1 |
+| All | 255 | 40 (about 13 by chance) | 6 |
+
+- By group, screened / tested: volatility 14 / 37, calendar 7 / 106, the score 6 / 39, state 6 / 20, price and trend
+  4 / 40, side 2 / 5, volume 1 / 8.
+- In B, 7 screened pairs passed Benjamini–Hochberg. One of them, the pyramid's distance below the 250-session high,
+  then failed the circular-shift test (p 0.11).
+
+The 6 (`scan.csv`; the last column was added after the results, see below):
+
+| Set | Thing | Spearman, A / B | B, one-sided p | B, circular p | Size-free, A / B |
+|---|---|---|---|---|---|
+| Evaluation drive | ADR (points) | +0.148 / +0.179 | 0.0002 | 0.009 | −0.038 / +0.012 |
+| Pyramid | ADR (points) | −0.362 / −0.346 | 0.0001 | 0.0013 | +0.034 / +0.009 |
+| Pyramid | ADR against its 100-session mean | −0.232 / −0.229 | 0.0001 | 0.0013 | +0.033 / −0.013 |
+| Pyramid | VXN | −0.257 / −0.228 | 0.0001 | 0.0013 | +0.000 / +0.020 |
+| Pyramid | VXN's implied move / ADR | +0.308 / +0.120 | 0.0006 | 0.035 | −0.039 / +0.032 |
+| IB | ADR (points) | −0.140 / −0.118 | 0.0014 | 0.008 | +0.036 / +0.087 |
+
+0.0001 is the floor of 10,000 shuffles. 0.0013 is the circular test's floor on 743 trades.
+
+**Why they are about size** (added after the results, deciding nothing; `posthoc.csv`)
+- The funded legs' stops are in ADR. At 1 MNQ, the pyramid's first stop (0.35 ADR) is about $127 at an ADR of 180
+  points and $484 at 690. So at a high ADR every trade is bigger in dollars, win or lose.
+  - Most pyramid trades lose (about 70%), and about half of the IB's. Bigger dollars push most of their trades down
+    the ranking, so the correlation with the ADR is negative. VXN moves with the ADR, so it shows the same.
+  - On R, the result per dollar risked ($ / the first stop's $ with commission), all five are gone: the pyramid and
+    the ADR +0.034 (p 0.42) and +0.009 (p 0.81); the IB and the ADR +0.036 (p 0.45) and +0.087 (p 0.028, the other
+    way from the screen).
+  - Per dollar risked, the pyramid's bottom ADR third averaged more than its top third: 0.35 against 0.10 R a trade in
+    A, 0.34 against 0.13 in B. Neither gap is beyond chance (p 0.08 and 0.28).
+- The evaluation bracket buys more contracts at a low ADR: from 1 to 11 MNQ. Its stop is $600 with commission and
+  its target $500 before it, so a target nets $500 less $1 a contract: $489–$497 in the bottom ADR third, $498–$499
+  in the top.
+  - About 45% of the drive trades end at the target, and Spearman ranks those few dollars. Among the target exits
+    alone, the correlation with the ADR is +0.94 / +0.89.
+  - With the $ rounded to $25, it is gone: −0.038 (p 0.45) and +0.012 (p 0.77).
+  - In dollars, the bottom ADR third made more in A (+$78.50 a trade against −$0.05) and less in B (−$7.72 against
+    +$59.03). Neither gap is beyond chance (p 0.18 and 0.35). B's bottom third is only 52 trades, as the ADR has
+    risen.
+- The same size-free test on all 42 pairs that passed the screen or the all-sessions list below: none has p < 0.05
+  in both halves with the same sign.
+
+**Near misses** (screened in A, not confirmed in B)
+- VXN with the evaluation overnight trade: +0.221 / +0.131 (B p 0.021, circular 0.063). Size-free: +0.145 / +0.101
+  (B p 0.12). Only 8 of B's trades came with VXN in A's top third.
+- VXN with the IB: −0.119 / −0.079 (B p 0.025, circular 0.032). It's the size again: +0.015 / +0.049 size-free.
+- Long against short on the evaluation overnight trade: +0.280 / +0.097 (B p 0.068).
+  - In A, longs made +$145.08 a trade (68.1% won) and shorts −$18.11 (46.7%). In B: +$13.52 (57.5%) and −$31.60
+    (41.5%).
+  - Skipping the overnight sells was tested as a rule twice before and rejected: round 3 (D, the evaluation) and
+    round 5 (S, the funded overnight leg), both inside the noise. It didn't clear the bar here either.
+- The score's size on the evaluation overnight trade: +0.204 in A, +0.029 in B (p 0.33). A bigger score didn't mean
+  a better overnight trade in 2022–26.
+- No weekday, month, FOMC day, options expiry, holiday, gap, trend, score part, streak, drawdown or volume measure
+  held up in B.
+
+**Over all sessions** (descriptive, deciding nothing): 13 of the 255 pairs pass Benjamini–Hochberg at 10%. They are
+the 7 that passed it in B, plus the evaluation overnight trade with VXN (+0.189) and with long (+0.176), the IB with
+the gap in its direction (+0.101) and with VXN's implied move / ADR (+0.095), the pyramid in March (−0.084) and the
+evaluation drive in June (−0.092).
+
+**How the legs move together** (descriptive; `legs.csv`, and size-free in `legs_posthoc.csv`, added after the
+results). Spearman (p), on net $ / size-free:
+
+| | A | B |
+|---|---|---|
+| Pyramid and IB, same session | +0.261 (0.0001) / +0.109 (0.062) | +0.110 (0.029) / +0.080 (0.12) |
+| Funded overnight and pyramid, same session | −0.060 (0.40) / −0.049 (0.49) | −0.005 (0.94) / +0.027 (0.68) |
+| Funded overnight and IB, same session | +0.032 (0.69) / +0.026 (0.74) | −0.127 (0.077) / −0.134 (0.061) |
+| Evaluation overnight, each trade against the next | +0.064 (0.36) / +0.078 (0.27) | +0.044 (0.50) / +0.044 (0.50) |
+| Evaluation drive, each trade against the next | −0.084 (0.089) / −0.126 (0.012) | +0.031 (0.46) / +0.024 (0.57) |
+| Funded overnight, each trade against the next | −0.030 (0.62) / −0.010 (0.86) | −0.011 (0.85) / −0.017 (0.76) |
+| Pyramid, each trade against the next | +0.058 (0.18) / −0.070 (0.098) | +0.130 (0.0004) / +0.054 (0.15) |
+| IB, each trade against the next | −0.114 (0.014) / −0.097 (0.034) | −0.025 (0.53) / −0.015 (0.73) |
+
+- In dollars, the pyramid and the IB win and lose on the same days more than chance would: both are bigger on
+  high-ADR days. Size-free, the link is weaker (+0.11 and +0.08) and inside the noise.
+- No set's result predicts its next trade in both halves. The pyramid's +0.130 in B is the ADR again (+0.054, p 0.15,
+  size-free).
+
+**Checks**
+- Asserted before anything was written:
+  - 1,411 evaluation trades' exits equal round 12's raw-bar loop's. 2,967 funded-leg trades equal
+    `r7_accounts.precompute`'s.
+  - Every price and volume quantity equals a separately written pandas pipeline over the raw bars, on every session
+    (1,553–1,803 sessions each).
+  - The score equals the mean of its 14 parts on all 1,034 overnight trades.
+  - Spearman equals pandas' ranks and Pearson on all 765 (pair, half) correlations. Benjamini–Hochberg computed two
+    ways (step-up and adjusted p) gives the same answer.
+- Reported: the permutation and t-approximation p's agree on p < 0.05 for every pair (largest gap 0.013).
+- A rerun gives the same `scan.csv` and `legs.csv` (seeded). Adding the post-hoc parts after the results didn't
+  change either file.
+
+**What it means for you (the Dec 1 evaluation)**
+- Nothing on the list predicts whether the evaluation trade works. That covers the weekday, the month, FOMC days,
+  options expiry, holidays, VXN, the trend, the score's size and its parts, a losing streak, and how far you are below
+  your high.
+- The only links that held are mechanical. When the ADR is high, the funded trades are bigger in dollars, and the
+  evaluation bracket uses fewer contracts, so its target nets a few dollars more.
+- So there's no day to skip and no condition to wait for. Take every signal the indicator gives.
+- Nothing in the indicator changes.
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz, NQFUT_V.npz and SPXUSD.npz, as in "Your original MNQ file" -> Reproduce
+curl -sL -o $FD/VXN_History.csv https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv   # not committed
+ONR_OD_K=0.05 python3 -I corr_scan.py $FD $FD/VXN_History.csv results_mnq_dec2/results_corr_r13   # asserts its checks first; about 35 s
+```
 
 ## Round 12: MAE stops (Dec 7 2026; `PREREG_R12.md`, `mae_test.py` → `results_mnq_dec2/results_mae_r12/`)
 

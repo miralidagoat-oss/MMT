@@ -1,0 +1,17 @@
+kind,a,b,half,n,rho,p
+same session,funded overnight,pyramid,A,201,-0.0596,0.395
+same session,funded overnight,pyramid,B,227,-0.0048,0.9401
+same session,funded overnight,IB,A,161,0.0322,0.6892
+same session,funded overnight,IB,B,197,-0.1269,0.0767
+same session,pyramid,IB,A,297,0.2606,0.0001
+same session,pyramid,IB,B,394,0.1103,0.029
+lag 1,eval overnight,eval overnight (next trade),A,202,0.0644,0.3648
+lag 1,eval overnight,eval overnight (next trade),B,239,0.0437,0.5024
+lag 1,eval drive,eval drive (next trade),A,398,-0.0839,0.0893
+lag 1,eval drive,eval drive (next trade),B,568,0.031,0.4643
+lag 1,funded overnight,funded overnight (next trade),A,265,-0.0305,0.6187
+lag 1,funded overnight,funded overnight (next trade),B,324,-0.0108,0.8466
+lag 1,pyramid,pyramid (next trade),A,551,0.0578,0.179
+lag 1,pyramid,pyramid (next trade),B,742,0.1295,0.0004
+lag 1,IB,IB (next trade),A,461,-0.1144,0.0144
+lag 1,IB,IB (next trade),B,618,-0.0252,0.5275
