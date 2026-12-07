@@ -6,6 +6,24 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Everything against everything (round 14, Dec 7 2026): nothing to act on; one weak evaluation finding.** The test
+  was pre-registered in `PREREG_R14.md`. Every measure of the book was correlated with every other: the five trade
+  sets (sizes, lengths, $, how they ended, entry and exit times), Lucid 25K and 50K evaluations started on every
+  session, the evaluation trade's and the funded book's dry stretches, and the evaluation trade's losing streaks.
+  - 2,553 pairs. 953 passed the screen in 2019–22, where about 124 would pass by chance. 608 held up in 2022–26.
+  - Nearly all of the 608 are built in: a long trade is a time exit, a deep dry stretch is a long one, a failed
+    evaluation had a deep drop.
+  - 89 were something known in advance predicting a size-free outcome. 87 of them are about how a trade ends (its
+    bracket hit or the clock), not whether it wins. High VXN, an overnight long and a high score all come with wider
+    nights, more brackets hit and shorter trades.
+  - The 2 about winning:
+    - the overnight evaluation trade's longs won 68% / 57% of the time and its shorts 47% / 42% (2019–22 / 2022–26),
+      but the $ difference did not hold in 2022–26;
+    - a Lucid 25K evaluation started after a strong 5 sessions of the evaluation trade (about +$535 or more) passed
+      32% / 37% of the time, and one started after a weak 5 (about −$205 or less) 47% / 51%. The 50K showed the same
+      but missed the bar on the test that allows for overlapping evaluations, so this one is weak.
+  - Nothing known at the start of a dry stretch or a losing streak predicts its length or depth.
+  - Nothing in the indicator changes. See *Round 14* below.
 - **A correlation scan of the book's trades (round 13, Dec 7 2026): nothing to act on.** The test was pre-registered
   in `PREREG_R13.md`. Every trade of the evaluation (overnight and drive) and of the funded legs (overnight, pyramid,
   IB) was checked against about 60 things known before its entry: weekday, month, FOMC, options expiry, holidays, ADR,
@@ -182,6 +200,123 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Round 14: everything against everything (Dec 7 2026; `PREREG_R14.md`, `everything_scan.py` → `results_mnq_dec2/results_all_r14/`)
+
+You asked for correlations "between ANYTHING whether its plan sizes trade length dry stretch length trade money amount
+endings times literally everything". With thousands of pairs, many pass by chance and many are true by construction, so
+`PREREG_R14.md` (commit 6d3d221) fixed the tables, the measures, the test and how pairs are sorted before any result.
+
+**Setup**
+- Data, halves and test: the same as round 13. Your original MNQ file and the S&P 500 futures input, 5-minute bars,
+  sessions Dec 20 2019 – Nov 20 2026, drive 0.05, $1.00 a round turn, no slippage, VXN closes from Cboe (the last
+  close before the session). Half A (screen) is before Dec 1 2022, half B (confirm) is Dec 1 2022 – Nov 20 2026.
+- Ten tables:
+  - trades: the evaluation trade overnight (443) and on the drive (968), a fresh Lucid 25K bracket every session; the
+    funded overnight (591), pyramid (1,295) and IB (1,081) legs at 1 MNQ;
+  - evaluations: a Lucid 25K and a Lucid 50K evaluation started on every session and traded alone (1,787 each; still
+    open on Nov 20 2026 left out);
+  - the evaluation trade's dry stretches (167; from a new high of its cumulative $ to the first session above it), its
+    losing streaks (358), and the funded book's dry stretches (207).
+- Measures (`PREREG_R14.md` has them all): for trades, before entry: session number, weekday, month, day of the month,
+  entry time, ADR, VXN, side, contracts, stop and target in points, the previous trade's $, length and result, losses
+  in a row, the dry stretch so far, $ below the high, the score; after: $, the size-free result, won, how it ended,
+  length, exit time, MAE, MFE and giveback / ADR, the pyramid's add, the realized range and trend / ADR. For
+  evaluations: passed, failed, sessions used, trades, deepest drop, best, worst and first day, the first 3 sessions,
+  losing days, the best day's share. For stretches and streaks: length, trades, depth, sessions to the low and back,
+  the new high's margin, $ lost, the winning streak after.
+- The test: Spearman's rank correlation. Screen: two-sided permutation p < 0.05 in A (10,000 shuffles). Confirm in B:
+  one-sided permutation p in the same direction, Benjamini–Hochberg at 10% across all screened pairs, and a one-sided
+  circular-shift p < 0.05 (which keeps runs of neighbouring rows together, so overlapping evaluations count once).
+  Major means confirmed.
+- Sorting, fixed in advance: definitional (two measures of the same thing), predictive (known before → known after),
+  co-occurring (two outcomes) and context (two things known before). A **finding** is a major predictive pair whose
+  outcome is size-free (not $, giveback or depth in $).
+
+**Checks** (all passed before any result was read)
+- Every trade equals round 12's: the evaluation trades' exits its raw-bar loop's, the funded legs' $, MAE and MFE its
+  `funded_trades`. 4,378 exit bars and endings equal a separately written walk over the raw bars.
+- 3,578 evaluations equal round 12's separately written Lucid rules.
+- The stretches and streaks equal a vectorised (pandas) computation; Spearman equals pandas' on 5,162 correlations;
+  Benjamini–Hochberg computed two ways agrees.
+- The headline numbers below were computed again from the CSVs by a separate script (numpy ranks, thirds within each
+  half): the same correlations, and the same rates within 2 points (the cut point's ties split differently).
+
+**Results**
+
+| | pairs | screened in A | major |
+|---|---:|---:|---:|
+| definitional (not tested for discovery) | 78 | | |
+| predictive (before → after) | | 321 | 113 |
+| co-occurring (after ~ after) | | 397 | 384 |
+| context (before ~ before) | | 235 | 111 |
+| all | 2,553 | 953 (about 124 by chance) | 608 |
+
+The 113 major predictive pairs: 24 are on $ alone, which is size (as in round 13: ADR and VXN with the pyramid's, IB's
+and drive's $, the evaluations' best day, the funded book's new high's margin). 89 are findings. By what they say:
+
+- **Volatility sets how a trade ends, not whether it wins.** VXN (the last close) predicts the night's range / ADR
+  (+0.37 / +0.42 for the evaluation overnight; +0.37 / +0.41 funded), its MFE / ADR, fewer time exits and shorter
+  trades. A high ADR predicts a smaller range / ADR next (−0.21 / −0.23 on the drive: volatility falls back to its
+  mean), so wide brackets (high ADR, high stop and target in points, few contracts) end at time more often and last
+  longer: the evaluation drive ends at time in 21% / 11% of trades in its narrowest-stop third and 53% / 53% in
+  its widest. A long previous trade (a quiet day) predicts a smaller range next. None of these predicts won or the size-free result.
+- **The side.** The overnight trades' longs come on wider nights (range / ADR 0.87–0.90 against 0.56–0.62 for
+  shorts), hit the bracket more and end sooner (evaluation overnight: 650 / 685 minutes against 840 / 852). The
+  evaluation overnight's longs won 68% / 57%, its shorts 47% / 42% (major on won). Mean $ per trade: longs +$145 /
+  +$14, shorts −$18 / −$32, but long against $ and against the size-free result did not confirm in B (one-sided p
+  0.07 and 0.10). NQ rose through both halves. The IB's longs end at time more (32% against 17–19%) and at the
+  target less (20–21% against 30%).
+- **The score.** A high evaluation-overnight score comes with wider nights and more targets (lowest / highest third:
+  28% / 51% of targets in A, 21% / 30% in B), but score against won and the size-free result did not hold in B
+  (+0.04, +0.02).
+- **Smaller ones.** The IB later in the week ends at time less (Mon–Tue third 35%, Thu–Fri 24% in B) and is shorter;
+  the drive's trade length follows the previous trade's (+0.16 / +0.16); the pyramid lasts longer after losses
+  (+0.14 / +0.10); funded overnight MAE / ADR rises a little through the week.
+- **Evaluations.** Two findings, both 25K:
+  - The last 5 sessions' evaluation-trade $ before the start predicts passing, negatively (−0.13 / −0.11). Passed, by
+    the whole period's thirds of that $ (about −$205 or less, between, about +$535 or more): A 46.6% / 43.5% /
+    32.1%, B 50.8% / 40.7% / 37.1%. The 50K: the same direction (−0.15 / −0.09, Benjamini–Hochberg yes) but the
+    circular-shift p was 0.070, so it is not major there. Evaluations started on neighbouring sessions share most
+    of their trades, which is why the circular-shift test matters: on it the 25K passed with p = 0.031. Weak.
+  - A higher ADR at the start means more sessions and trades to finish (25K, B: 5.3 sessions in the lowest ADR third
+    against 7.0 in the highest), with no confirmed change in the pass rate.
+
+Nothing else known before an evaluation predicts passing: the dry stretch so far (+0.12 / +0.08) and $ below the high
+passed the screen or Benjamini–Hochberg but not the circular shift; the previous session's $, VXN and ADR did not pass
+the screen.
+
+**Co-occurring (after ~ after), 384 major.** Mostly built in. The ones worth knowing for a running evaluation (25K):
+- the first 3 sessions' $ with passing: +0.52 / +0.56. Passed: below $0 after 3 sessions 21% / 18.5%, $1–500 46.5% /
+  50%, above $500 77% / 81%;
+- the first day: a losing first day 23% / 27%, a winning one 53% / 57.5%;
+- losing days with failing: +0.58 / +0.64; passing took longer than failing (median 7 / 6 sessions against 5 / 5).
+- Dry stretches: depth and length go together (+0.90 / +0.92), and a long stretch ends with a smaller new high
+  (−0.54 / −0.43). Losing streaks: length and $ lost (−0.73 / −0.77).
+
+**Dry stretches and losing streaks: nothing predicts them.** Across the three tables, no predictive pair on a
+size-free outcome passed: not the session number, month, ADR, VXN, the previous stretch's length or depth, or the
+winning streak before. 5 passed the screen in A and none held in B (the 2 major ones are ADR and VXN with the funded
+book's new high's margin in $, which is size).
+
+**Plan sizes (descriptive, an evaluation started on every session):**
+
+| | passed, A | passed, B | sessions used, median (passed / failed) |
+|---|---:|---:|---|
+| Lucid 25K | 41.2% (762) | 43.6% (1,025) | 6 (7 / 5) and 6 (6 / 5) |
+| Lucid 50K | 35.6% (762) | 39.3% (1,025) | 6 (7 / 5) and 6 (6 / 5) |
+
+**What it means**
+- Almost every strong correlation in the book is arithmetic: how a trade or evaluation is built and scored.
+- The things that predict something real (VXN, ADR, side, score) change how a trade ends and how long it lasts, not
+  whether it makes money per dollar risked.
+- The one finding about passing (start after a weak week, not a strong one) is weak: overlapping evaluations, 25K
+  only, and the 50K missed. A rule built on it would be a new round, written down first, with data it has not seen.
+- Nothing in the indicator changes.
+
+**Files** (`results_mnq_dec2/results_all_r14/`): `trades.csv`, `evals.csv`, `stretches.csv`, `streaks.csv` (every row
+and measure) and `pairs.csv` (every pair: rows, rho and p in each half, screened, Benjamini–Hochberg, circular-shift p,
+major, finding, and the thirds' means).
 
 ## Round 13: a correlation scan of the book's trades (Dec 7 2026; `PREREG_R13.md`, `corr_scan.py` → `results_mnq_dec2/results_corr_r13/`)
 
