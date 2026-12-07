@@ -311,6 +311,18 @@ funded book's new high's margin in $, which is size.
 | Lucid 25K | 41.2% (762) | 43.6% (1,025) | 6 (7 / 5) and 6 (6 / 5) |
 | Lucid 50K | 35.6% (762) | 39.3% (1,025) | 6 (7 / 5) and 6 (6 / 5) |
 
+**Streaks, dry stretches and the next trade (descriptive, added Dec 7; computed from the CSVs two ways)**
+- The next evaluation trade (one bracket a session, in order) won 57.1% after a win, 55.4% after a loss, 51.2% after
+  2 losses in a row and 52.7% after 3 or more in 2022–26 (2019–22: 52.5%, 61.8%, 67.2%, 66.7%; the drive's version
+  passed the screen but did not hold in 2022–26).
+- Losing streaks (358; a loss is $0 or less): 58% one trade, 24% two, 10% three, 7% four or more. The longest: 11
+  from Apr 9 2026 (13 sessions, −$3,502) and 7 from Jul 14 2023 (−$3,087). Median $600 lost; 1 in 10 lost $1,417 or
+  more.
+- Dry stretches (167 closed): median 3 sessions, 90% within 19; 18% lasted 10 sessions or more and 10% 20 or more.
+  The longest: 412 sessions, Apr 21 2023 – Nov 21 2024 (322 trades, 53.1% won, +$1 a trade on average, $10,993 down
+  at its low 70 sessions in). Lucid 25K evaluations started inside it passed 36.2% (412) against 48.6% in the rest of
+  2022–26.
+
 **What it means**
 - Almost every strong correlation in the book is arithmetic: how a trade or evaluation is built and scored.
 - The things that predict something real (VXN, ADR, side, score) change how a trade ends and how long it lasts, not

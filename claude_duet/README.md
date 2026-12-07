@@ -65,6 +65,19 @@ amount endings times literally everything". Pre-registered in `backtest/onr/PRER
 - **Decision:** nothing in the indicator changes. A rule built on the evaluation finding would be a new round,
   written down first, tested on data it has not seen.
 
+## For the user's psychology (descriptive, from round 14's files)
+
+- The last trades don't predict the next: in 2022–26 the evaluation trade won 57% after a win, 55% after a loss,
+  51–53% after 2 or more losses in a row.
+- Losing streaks: 58% are one trade, 24% two, 10% three, 7% four or more. The longest was 11 (from Apr 9 2026,
+  −$3,502). Nothing known at a streak's start predicts its length.
+- Dry stretches: half end within 3 sessions, 1 in 10 lasts 19 or more. The longest was 412 sessions (Apr 2023 – Nov
+  2024): break-even trading, and 25K evaluations started in it passed 36% against 49% at other times in 2022–26.
+  Nothing known at the start tells a short one from a long one.
+- Evaluations fail more often than they pass (25K: 41–44% passed, about 2.3–2.4 evaluations per pass). A losing first
+  day: 23–27% passed; above $500 after 3 sessions: 77–81%.
+- Nothing tested predicts winning per dollar risked: weekday, month, VXN, ADR, the score, the side, the trades before.
+
 ## Rounds 10–13 in one line each
 
 - Round 13 (Dec 7): each trade against about 60 things known before entry. 6 confirmed, all volatility and all trade
