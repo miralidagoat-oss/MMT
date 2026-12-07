@@ -6,6 +6,18 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **MAE stops (round 12, Dec 7 2026): no.** The test was pre-registered in `PREREG_R12.md`. MAE (maximum adverse
+  excursion) is how far a trade went against you before it closed.
+  - The evaluation trade's winners went a median 0.13 ADR against you (about 90 points at Dec 3's ADR of 690). 90% of
+    them stayed within 0.36 ADR overnight and 0.42 ADR on the drive (249 and 288 points). Its losers went a median
+    0.42–0.55 ADR.
+  - A stop at that 90% line (the stop as built or 0.36 / 0.42 ADR, whichever is tighter) made less everywhere:
+    - $14,706 less on the evaluation trade in 2019–22 and $1,396 less in 2022–26;
+    - Lucid 25K passes per 100 sessions of one slot fell from 5.99 to 4.28 and from 6.31 to 5.23;
+    - every funded leg made less in both halves. The 80% and 95% lines lost too.
+  - Each winner it cut swung about $740 the wrong way; each loser it shortened saved about $75.
+  - The evaluation's 299.5-point stop is 0.43 ADR today, just past the winners' 90% line. Keep the stops. See
+    *Round 12* below.
 - **The volatility envelope (round 11, Dec 6 2026): it describes the session well, but it doesn't improve the trades.**
   The test was pre-registered in `PREREG_R11.md`. VXN (Nasdaq-100 implied volatility), spread over the session by a
   time-of-day variance profile, gives an expected-move envelope and a displacement z.
@@ -157,6 +169,130 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Round 12: MAE stops (Dec 7 2026; `PREREG_R12.md`, `mae_test.py` → `results_mnq_dec2/results_mae_r12/`)
+
+You asked what the MAE is and whether it can limit the losses. MAE, the maximum adverse excursion (Sweeney, *Campaign
+Trading*, 1996), is the furthest a trade moves against its entry before it closes. MFE is the same in its favour. The
+usual use: if nearly all winners stay within some distance, a stop just past it cuts the losers short and keeps most
+of the winners. `PREREG_R12.md` (commit 64e45fe) set the rule, the measures and the pass rules before any result.
+
+**Setup**
+- Data: your original MNQ file and the S&P 500 futures input, 5-minute bars, sessions Dec 20 2019 – Nov 20 2026.
+  Drive 0.05, $1.00 a round turn.
+- Halves: A (tuning) is before Dec 1 2022; B (held out) is Dec 1 2022 – Nov 20 2026. Every percentile comes from half A.
+- MAE and MFE come from the 5-minute bars, from the entry to the exit bar included (for the IB's stop-order entry, its
+  fill bar too), in points and in ADR. A winner made money after commission.
+- The trades:
+  - the evaluation trade: a fresh Lucid 25K bracket (the 18:10 overnight on its score side, else the 09:35 drive;
+    stop $600 with commission, target $500);
+  - the funded legs at 1 MNQ: overnight (stop 0.5 ADR, out at 09:30), pyramid (stop 0.35 ADR), IB (stop 0.25 ADR,
+    target 0.5 ADR).
+- The MAE stop: the smaller of the stop as built and q90 × ADR, where q90 is the 90th percentile of half A winners'
+  MAE / ADR for that leg. Everything else stays as built.
+
+MAE as built (no slippage), in ADR, half A / half B (`mae_profile.csv`):
+
+| Leg | Winners, median | Winners, 90% within | Losers, median | Losers, 90% within |
+|---|---|---|---|---|
+| Evaluation overnight | 0.135 / 0.139 | 0.361 / 0.396 | 0.421 / 0.444 | 0.631 / 0.611 |
+| Evaluation drive | 0.125 / 0.126 | 0.418 / 0.377 | 0.544 / 0.552 | 0.691 / 0.704 |
+| Funded overnight (stop 0.5) | 0.146 / 0.143 | 0.384 / 0.401 | 0.465 / 0.468 | 0.572 / 0.564 |
+| Pyramid (stop 0.35) | 0.043 / 0.061 | 0.146 / 0.160 | 0.187 / 0.196 | 0.336 / 0.337 |
+| IB (stop 0.25) | 0.122 / 0.125 | 0.211 / 0.200 | 0.274 / 0.272 | 0.339 / 0.339 |
+
+- A loser's MAE can pass its stop: the bar that hits the stop counts to its extreme.
+- On the evaluation trade, 32% / 36% of the overnight losers and 70% / 68% of the drive losers hit the full stop.
+- At Dec 3's ADR (690 points), the winners' median is about 90 points.
+
+The stops, in ADR (`mae_stops.csv`):
+
+| Leg | As built | q80 | q90 (the rule) | q95 |
+|---|---|---|---|---|
+| Evaluation overnight | $600 (299.5 points at 1 MNQ; 0.43 ADR on Dec 3) | 0.306 | 0.361 | 0.413 |
+| Evaluation drive | the same | 0.296 | 0.418 | 0.489 |
+| Funded overnight | 0.5 | 0.314 | 0.384 | 0.423 |
+| Pyramid | 0.35 | 0.102 | 0.146 | 0.175 |
+| IB | 0.25 | 0.187 | 0.211 | 0.227 |
+
+**Verdict: it fails.**
+- The MAE stop lowered the evaluation trade's net and the passes per 100 slot-sessions in both halves.
+- It lowered every funded leg's net in both halves.
+- Both hold at no slippage and at 1 tick. As pre-registered, no account test follows, and the indicator keeps its stops.
+
+Evaluations, half A / half B, no slippage (`evals.csv`):
+
+| Measure | As built | q90 (the rule) | q80 | q95 |
+|---|---|---|---|---|
+| Evaluation trade, net (a fresh 25K bracket every session) | $23,605 / $29,342 | $8,899 / $27,946 | $10,097 / $16,078 | $13,984 / $25,348 |
+| Lucid 25K, passes per 100 sessions of one slot | 5.986 / 6.308 | 4.281 / 5.231 | 3.418 / 4.238 | 4.826 / 5.573 |
+| … counted as round 11 did (see *Checks*) | 5.517 / 5.832 | 3.993 / 4.896 | 3.223 / 3.997 | 4.453 / 5.168 |
+| Lucid 25K pass rate | 41.2% / 43.6% | 37.3% / 43.3% | 36.1% / 41.3% | 36.5% / 41.6% |
+| Lucid 25K sessions to a pass (median) | 7 / 6 | 8 / 7 | 8 / 8 | 7 / 6 |
+| Lucid 50K, passes per 100 sessions of one slot | 5.095 / 6.075 | 4.344 / 4.863 | 3.703 / 3.927 | 4.859 / 5.660 |
+
+- At 1 tick, q90: the evaluation trade −$15,305 / −$1,140; 25K passes per 100 from 5.894 to 4.123 and from 6.233 to
+  5.139.
+- One evaluation leg at a time (q90; reported, deciding nothing):
+  - overnight only: the evaluation trade −$7,027 / −$4,636; 25K passes per 100 5.184 / 5.579;
+  - drive only: −$7,680 / +$3,240; 25K passes per 100 5.149 / 5.815. Its pass rate rose (41.2% → 43.4%, 43.6% →
+    43.7%), but each evaluation took longer (7 → 8 and 6 → 7 sessions to a pass), so fewer passed per slot. The
+    Dec 5 $300 cap on the drive stop did the same.
+
+Funded legs at 1 MNQ, change in net $, half A / half B, no slippage (`legs.csv`):
+
+| Leg (net as built) | q80 | q90 (the rule) | q95 |
+|---|---|---|---|
+| Overnight ($3,633 / $5,505) | −$3,747 / −$5,376 | −$3,077 / −$4,554 | −$1,671 / −$3,936 |
+| Pyramid, 1 + 1 MNQ ($10,900 / $21,570) | −$961 / −$5,549 | −$154 / −$4,046 | +$259 / −$3,942 |
+| IB ($9,114 / $12,783) | −$5,308 / −$1,383 | −$2,057 / −$331 | −$781 / −$210 |
+
+At 1 tick the q90 changes are −$3,128 / −$4,533, −$635 / −$3,832 and −$1,878 / −$264.
+
+**Why it loses**
+- On the evaluation trade at q90, 535 trades changed:
+  - 69 winners were stopped out first. They had made $22,813 and now lost $28,166: about $740 each the wrong way.
+  - 466 losers were stopped sooner. −$240,244 became −$205,367: about $75 each saved.
+  - Breaking even would take about 10 losers saved per winner cut. It got about 7.
+- The funded overnight leg is the same: 32 winners cut ($5,728 → −$7,084) against 186 losers shortened (−$44,146 →
+  −$38,965).
+- A winner cut turns its gain into a loss at the new stop. A loser stopped sooner saves at most the gap between the
+  two stops.
+- The evaluation's stop is already near the MAE line: at Dec 3's ADR the q90 stops are 249 points overnight and 288 on
+  the drive, against 299.5 as built.
+
+**Checks** (asserted before anything was written)
+- MAE, MFE and every exit computed a second way, by a separately written loop over the raw 5-minute bars, agree on:
+  1,411 evaluation trades as built, 18,343 across the versions, 55,267 distinct exits inside the evaluation runs and
+  23,736 funded-leg trades.
+- With the stop off, 84,121 evaluation exits equal `engine.bracket_exit` and 3,578 evaluations equal the unpatched
+  engine's. The funded legs equal `r7_accounts.precompute`'s on 2,967 trades.
+- At every q, the 23,736 funded-leg trades equal the engine's own functions run with that stop.
+- 42,936 evaluations re-derived with Lucid's rules, written out separately, agree.
+- Every percentile computed a second way (sort and interpolate) agrees.
+- Sessions of a slot:
+  - This round counts them as the engine's `run_eval` does. An evaluation abandoned before a session (its cushion
+    under 5% of the max loss) isn't traded that session, so the slot is free for the next one. Round 11 counted that
+    session.
+  - Counted round 11's way, the as-built figures here are 5.517 / 5.832 (25K) and 4.664 / 5.554 (50K), the same as
+    round 11's. The evaluation trade's $23,605 / $29,342 match too.
+  - The decision is the same under both counts.
+
+**What it means for you**
+- MAE is how far a trade goes against you before it ends.
+  - Your winners usually dip about 0.13 ADR first (about 90 points now), and 90% of them stay within 0.36–0.42 ADR
+    (about 250–290 points).
+  - Losers go further: a median 0.42–0.55 ADR, and 7 in 10 drive losers hit the full stop.
+- A stop at the winners' MAE line lost money here, in both halves. It cut too many winners that dip and come back.
+- So in this backtest, closing a trade by hand when it is 250 points against you does worse than leaving the stop where
+  it is.
+- The stops stay as built. Nothing in the indicator changes.
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz, NQFUT_V.npz and SPXUSD.npz, as in "Your original MNQ file" -> Reproduce
+ONR_OD_K=0.05 python3 -I mae_test.py $FD results_mnq_dec2/results_mae_r12   # asserts its checks first; about 20 s
+```
 
 ## Round 11: the volatility envelope (Dec 6 2026; `PREREG_R11.md`, `env_test.py` → `results_mnq_dec2/results_env_r11/`)
 

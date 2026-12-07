@@ -1,0 +1,21 @@
+leg,half,group,trades,mae_adr_p50,mae_adr_p75,mae_adr_p90,mae_adr_p95,mae_pts_p50,mae_pts_p90,mfe_adr_p50,mfe_adr_p90,full_stop_share
+evaluation overnight,A,winners,119,0.135,0.277,0.361,0.413,28.0,86.8,0.434,0.579,0.0
+evaluation overnight,A,losers,84,0.421,0.515,0.631,0.697,83.6,179.2,0.126,0.309,0.321
+evaluation overnight,B,winners,121,0.139,0.268,0.396,0.485,36.2,137.8,0.401,0.552,0.0
+evaluation overnight,B,losers,119,0.444,0.556,0.611,0.694,107.2,249.8,0.134,0.291,0.361
+evaluation drive,A,winners,221,0.125,0.265,0.418,0.489,27.5,87.8,0.481,0.615,0.0
+evaluation drive,A,losers,178,0.544,0.626,0.691,0.722,110.8,184.7,0.167,0.371,0.697
+evaluation drive,B,winners,335,0.126,0.262,0.377,0.421,34.0,112.9,0.478,0.611,0.0
+evaluation drive,B,losers,234,0.552,0.635,0.704,0.742,139.1,274.5,0.162,0.342,0.675
+funded overnight,A,winners,135,0.146,0.28,0.384,0.423,29.8,86.8,0.502,0.981,
+funded overnight,A,losers,131,0.465,0.524,0.572,0.626,92.8,193.0,0.156,0.429,
+funded overnight,B,winners,160,0.143,0.27,0.401,0.432,38.0,136.4,0.45,0.943,
+funded overnight,B,losers,165,0.468,0.53,0.564,0.604,109.8,206.6,0.139,0.314,
+funded pyramid,A,winners,150,0.043,0.087,0.146,0.175,8.5,35.5,0.576,1.013,
+funded pyramid,A,losers,402,0.187,0.256,0.336,0.38,40.4,83.9,0.129,0.268,
+funded pyramid,B,winners,219,0.061,0.106,0.16,0.179,16.0,47.6,0.523,1.009,
+funded pyramid,B,losers,524,0.196,0.266,0.337,0.381,49.5,112.3,0.12,0.259,
+funded IB,A,winners,213,0.122,0.175,0.211,0.227,27.2,56.8,0.506,0.579,
+funded IB,A,losers,249,0.274,0.302,0.339,0.395,61.2,108.2,0.106,0.323,
+funded IB,B,winners,278,0.125,0.163,0.2,0.226,33.0,62.7,0.506,0.566,
+funded IB,B,losers,341,0.272,0.299,0.339,0.373,71.2,125.2,0.103,0.31,
