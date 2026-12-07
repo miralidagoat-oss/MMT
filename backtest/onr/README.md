@@ -13,14 +13,14 @@ futures, including several Lucid accounts side by side.
   - 2,553 pairs. 953 passed the screen in 2019–22, where about 124 would pass by chance. 608 held up in 2022–26.
   - Nearly all of the 608 are built in: a long trade is a time exit, a deep dry stretch is a long one, a failed
     evaluation had a deep drop.
-  - 89 were something known in advance predicting a size-free outcome. 87 of them are about how a trade ends (its
-    bracket hit or the clock), not whether it wins. High VXN, an overnight long and a high score all come with wider
-    nights, more brackets hit and shorter trades.
-  - The 2 about winning:
+  - 89 were something known in advance predicting a size-free outcome. 84 are about a trade's range, length and how
+    it ended (its bracket hit or the clock), not whether it wins: high VXN, an overnight long and a high score all
+    come with wider nights, more brackets hit and shorter trades. 2 say a high ADR makes an evaluation take longer.
+  - The ones about winning:
     - the overnight evaluation trade's longs won 68% / 57% of the time and its shorts 47% / 42% (2019–22 / 2022–26),
       but the $ difference did not hold in 2022–26;
-    - a Lucid 25K evaluation started after a strong 5 sessions of the evaluation trade (about +$535 or more) passed
-      32% / 37% of the time, and one started after a weak 5 (about −$205 or less) 47% / 51%. The 50K showed the same
+    - a Lucid 25K evaluation started after a strong 5 sessions of the evaluation trade (above +$534) passed 32% /
+      37% of the time, and one started after a weak 5 (−$206 or less) 47% / 51%. The 50K showed the same
       but missed the bar on the test that allows for overlapping evaluations, so this one is weak.
   - Nothing known at the start of a dry stretch or a losing streak predicts its length or depth.
   - Nothing in the indicator changes. See *Round 14* below.
@@ -239,8 +239,9 @@ endings times literally everything". With thousands of pairs, many pass by chanc
 - 3,578 evaluations equal round 12's separately written Lucid rules.
 - The stretches and streaks equal a vectorised (pandas) computation; Spearman equals pandas' on 5,162 correlations;
   Benjamini–Hochberg computed two ways agrees.
-- The headline numbers below were computed again from the CSVs by a separate script (numpy ranks, thirds within each
-  half): the same correlations, and the same rates within 2 points (the cut point's ties split differently).
+- The headline numbers below were computed again from the CSVs by a separate script (numpy ranks): the same
+  correlations, and the same rates by thirds within 2 points (that script cut each half at its own thirds; the scan
+  cuts both at half A's).
 
 **Results**
 
@@ -253,7 +254,9 @@ endings times literally everything". With thousands of pairs, many pass by chanc
 | all | 2,553 | 953 (about 124 by chance) | 608 |
 
 The 113 major predictive pairs: 24 are on $ alone, which is size (as in round 13: ADR and VXN with the pyramid's, IB's
-and drive's $, the evaluations' best day, the funded book's new high's margin). 89 are findings. By what they say:
+and drive's $, the evaluations' best day, the funded book's new high's margin). 89 are findings: 84 on a trade's range,
+length, exit time, MAE / MFE and how it ended, 1 on won, 2 on passed / failed (one finding, both ways) and 2 on an
+evaluation's sessions and trades. Thirds below are cut at half A's values. By what they say:
 
 - **Volatility sets how a trade ends, not whether it wins.** VXN (the last close) predicts the night's range / ADR
   (+0.37 / +0.42 for the evaluation overnight; +0.37 / +0.41 funded), its MFE / ADR, fewer time exits and shorter
@@ -270,21 +273,23 @@ and drive's $, the evaluations' best day, the funded book's new high's margin). 
 - **The score.** A high evaluation-overnight score comes with wider nights and more targets (lowest / highest third:
   28% / 51% of targets in A, 21% / 30% in B), but score against won and the size-free result did not hold in B
   (+0.04, +0.02).
-- **Smaller ones.** The IB later in the week ends at time less (Mon–Tue third 35%, Thu–Fri 24% in B) and is shorter;
+- **Smaller ones.** The IB later in the week ends at time less (Mon–Tue 29% / 35%, Fri 19% / 24%) and is shorter;
   the drive's trade length follows the previous trade's (+0.16 / +0.16); the pyramid lasts longer after losses
   (+0.14 / +0.10); funded overnight MAE / ADR rises a little through the week.
 - **Evaluations.** Two findings, both 25K:
-  - The last 5 sessions' evaluation-trade $ before the start predicts passing, negatively (−0.13 / −0.11). Passed, by
-    the whole period's thirds of that $ (about −$205 or less, between, about +$535 or more): A 46.6% / 43.5% /
-    32.1%, B 50.8% / 40.7% / 37.1%. The 50K: the same direction (−0.15 / −0.09, Benjamini–Hochberg yes) but the
+  - The last 5 sessions' evaluation-trade $ before the start predicts passing, negatively (−0.13 / −0.11). Passed in
+    half A's bottom third of that $ (−$206 or less) against its top third (above +$534): A 46.6% against 32.1%, B
+    50.8% against 37.1%. Cut at each half's own thirds: A 46.9% / 43.5% / 32.0% and B 52.9% / 40.7% / 37.1%
+    (bottom / middle / top). The 50K: the same direction (−0.15 / −0.09, Benjamini–Hochberg yes) but the
     circular-shift p was 0.070, so it is not major there. Evaluations started on neighbouring sessions share most
     of their trades, which is why the circular-shift test matters: on it the 25K passed with p = 0.031. Weak.
-  - A higher ADR at the start means more sessions and trades to finish (25K, B: 5.3 sessions in the lowest ADR third
-    against 7.0 in the highest), with no confirmed change in the pass rate.
+  - A higher ADR at the start means more sessions and trades to finish (25K, B: 5.3 sessions on average in the
+    lowest ADR third against 7.0 in the highest), with no change in the pass rate (ADR against passed did not pass
+    the screen).
 
-Nothing else known before an evaluation predicts passing: the dry stretch so far (+0.12 / +0.08) and $ below the high
-passed the screen or Benjamini–Hochberg but not the circular shift; the previous session's $, VXN and ADR did not pass
-the screen.
+Nothing else known before an evaluation predicts passing: the dry stretch so far (+0.12 / +0.08) passed the screen and
+Benjamini–Hochberg but not the circular shift (p 0.29); $ below the high, the previous session's $, VXN and ADR did not
+pass the screen.
 
 **Co-occurring (after ~ after), 384 major.** Mostly built in. The ones worth knowing for a running evaluation (25K):
 - the first 3 sessions' $ with passing: +0.52 / +0.56. Passed: below $0 after 3 sessions 21% / 18.5%, $1–500 46.5% /
@@ -296,8 +301,8 @@ the screen.
 
 **Dry stretches and losing streaks: nothing predicts them.** Across the three tables, no predictive pair on a
 size-free outcome passed: not the session number, month, ADR, VXN, the previous stretch's length or depth, or the
-winning streak before. 5 passed the screen in A and none held in B (the 2 major ones are ADR and VXN with the funded
-book's new high's margin in $, which is size).
+winning streak before. Of 96 predictive pairs, 6 passed the screen in A; the only 2 that held are ADR and VXN with the
+funded book's new high's margin in $, which is size.
 
 **Plan sizes (descriptive, an evaluation started on every session):**
 

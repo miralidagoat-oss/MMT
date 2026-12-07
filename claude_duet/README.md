@@ -42,19 +42,19 @@ amount endings times literally everything". Pre-registered in `backtest/onr/PRER
   again from the CSVs by a separate script.
 - **Counts:** 2,553 pairs; 953 passed the screen (about 124 by chance); **608 held up**. Nearly all are built in
   (a long trade is a time exit; a deep dry stretch is a long one; a failed evaluation had a deep drop).
-- **89 findings** (something known in advance predicting a size-free outcome). 87 are about how a trade ends, not
-  whether it wins:
+- **89 findings** (something known in advance predicting a size-free outcome). 84 are about a trade's range, length
+  and how it ended, not whether it wins; 2 say a high ADR makes an evaluation take more sessions:
   - VXN predicts a wider night relative to ADR (+0.37 / +0.42), more brackets hit and shorter trades;
   - a high ADR predicts a narrower next session relative to ADR (volatility falls back), so wide brackets end at time
     more often (evaluation drive: 21% / 11% of trades in the narrowest-stop third, 53% / 53% in the widest);
   - the overnight trades' longs come on wider nights (range / ADR 0.87–0.90 against 0.56–0.62 for shorts) and end
     sooner; a high overnight score likewise means wider nights and more targets, but not more wins in 2022–26.
-- **The 2 about winning:**
+- **The ones about winning:**
   - the evaluation overnight trade's longs won 68% / 57% and its shorts 47% / 42% (2019–22 / 2022–26). Mean $ per
     trade: longs +$145 / +$14, shorts −$18 / −$32, but the $ and per-risk difference did not confirm in 2022–26. NQ
     rose through both halves.
-  - a Lucid 25K evaluation started after a strong 5 sessions of the evaluation trade (about +$535 or more) passed
-    32% / 37%; after a weak 5 (about −$205 or less) 47% / 51%. The 50K showed the same direction but missed the
+  - a Lucid 25K evaluation started after a strong 5 sessions of the evaluation trade (above +$534) passed
+    32% / 37%; after a weak 5 (−$206 or less) 47% / 51%. The 50K showed the same direction but missed the
     circular-shift test (p 0.070), and neighbouring evaluations share most of their trades. **Weak.**
 - **Nothing predicts dry stretches or losing streaks.** Nothing known at their start (session number, month, ADR,
   VXN, the previous stretch, the winning streak before) predicts their length or depth.
