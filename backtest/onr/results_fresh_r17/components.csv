@@ -1,0 +1,7 @@
+component,half,trades,win_pct,usd_per_trade,usd_total,corr_with_book_daily
+SMT,A,649,24.8,0.99,644,-0.17
+SMT,B,823,23.9,-6.29,-5180,-0.043
+PDL,A,649,37.0,9.4,6099,0.238
+PDL,B,865,34.7,8.0,6919,0.328
+MID,A,517,47.2,8.49,4390,-0.003
+MID,B,666,42.6,-7.67,-5111,0.042

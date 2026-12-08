@@ -139,6 +139,7 @@ def precompute16(D, P, slip):
 # ------------------------------------------------------------------------------------------------ the accounts
 class Funded16(X.Funded7):
     """r7_accounts.Funded7 with any subset of FUND_POOL (legs in entry order, budget and opposite-side rules unchanged)."""
+    EXTRA = ("F1", "F3", "F9s", "B1")   # the per-session item lists a funded set may hold (round 17 adds its own)
 
     def step(self, d):
         S, r = self.S, self.S.S[d]
@@ -168,7 +169,7 @@ class Funded16(X.Funded7):
                 for nm in ("pyr", "ib"):
                     if nm in self.r7legs and lg[nm] is not None:
                         items.append(lg[nm])
-                for nm in ("F1", "F3", "F9s", "B1"):
+                for nm in self.EXTRA:
                     if nm in self.r7legs:
                         items += lg[nm]
             items.sort(key=lambda x: x[0])
