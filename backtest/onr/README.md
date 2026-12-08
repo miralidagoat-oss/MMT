@@ -6,6 +6,18 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 16 (Dec 8 2026): sleeves for the evaluation and the funded accounts searched as a set; one pass, on the
+  rebuild only, and it does not carry through your plan.** You asked for an edge "as a set of sleeves, exactly like ONR
+  (different strategies for the eval and different for the funded)". `PREREG_R16.md` fixed the search before any run:
+  31 evaluation sets from {on, od, F9s, B1, F3} and 127 funded sets from {on, pyr, ib, F1, F3, F9s, B1}, picked on
+  Dec 2019 - Nov 2022 per account type and judged in the pools in both halves against 8 placebos.
+  - No evaluation set beats the book's (overnight, else the 09:35 drive) in any account type.
+  - One funded set passes: Topstep 150K funded accounts trading the book plus the ORB leg, the noise area and your
+    0.67 sigma break (+$95,000 to +$102,000 a year in the pools in both halves, noise band $12,500 - $28,000, also
+    at 1 tick). Lucid 25K / 50K and Topstep 50K: nothing passes.
+  - In your plan (friend_ladder8, descriptive) it moves the 3-year median by +$21,000 or -$14,000 (with Tradeify)
+    and makes the worst starts about $22,000 - $26,000 worse: Topstep 150K comes in only around month 12.
+  - On `prep_fresh.py`'s rebuild, not your MNQ file; nothing here is blind. The indicator stays v2.7.6. See *Round 16*.
 - **Round 15 (Dec 8 2026): one firm option worth taking at 150K; nothing for the indicator.** You asked for realistic
   recommendations and for every strategy idea to be backtested. The published strategies the research found are round
   7's (only the 5-minute ORB helped in the accounts: it is the ORB leg). Four new ideas, pre-registered in
@@ -237,6 +249,61 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Round 16: sleeves for the evaluation and the funded accounts (Dec 8 2026; `PREREG_R16.md`, `r16_sleeves.py`, `r16_check.py`, `r16_ladder.py` → `results_fresh_r16/`)
+
+Run on `prep_fresh.py`'s rebuild of the NQ and ES 1-minute exports (your MNQ 5-minute file and the S&P input are not in
+this container); everything is rerun unchanged on your file when it is. Nothing is blind: every session has been looked
+at in rounds 1-15, F1 and F3 were picked on 2019-22 in round 7, and B1 (your sigma break) was found on all of 2019-26.
+
+```
+ONR_OD_K=0.05 python3 -I r16_sleeves.py FUT_DATA_DIR results_fresh_r16     # 4 processes, a few minutes
+ONR_OD_K=0.05 python3 -I r16_check.py   FUT_DATA_DIR results_fresh_r16
+ONR_OD_K=0.05 python3 -I r16_ladder.py  FUT_DATA_DIR results_fresh_r16/ladder T150n on+pyr+ib+F1+F3+B1
+```
+
+Checks, all passed before anything was written: the book-only sleeve accounts give the published classes' events
+exactly in the four account types (pools in both halves, 40 single evaluations), and the on + od + F9s evaluation gives
+round 7's eval+F9 exactly; every one of the stage E evaluations' outcomes recomputed from its daily $ by separately
+written firm rules; F9s (355 Mondays) and B1 (1,295 trades) rebuilt from the engine's own bars at 0 and 1 tick, equal to
+$0.01; all 64 pool means (768 pools) rebuilt from their events with separate cash code, within $1.
+
+**Picks (half A, Dec 20 2019 - Nov 30 2022):**
+
+| Type | Evaluation pick | Funded pick |
+|---|---|---|
+| Lucid 25K | on + od + F9s + F3 | on + ib + F1 + F3 + F9s |
+| Lucid 50K | on + od + F9s + F3 | on + ib + F1 + F3 + F9s |
+| Topstep 50K | od + F9s + B1 | on + ib + F1 + F3 + F9s |
+| Topstep 150K | od + F9s + B1 | on + pyr + ib + F1 + F3 + B1 |
+
+**The decision (pools, 5 funded + 5 evaluations, mean of 12 starts, net a year vs the book; band = the placebos'):**
+
+| Type | Variant | Half A (band) | Half B (band) | 1 tick A / B | Worst 12 months A / B | |
+|---|---|---|---|---|---|---|
+| Lucid 25K | funded pick | +10,046 (2,962) | +1,259 (3,286) | +14,675 / -6,197 | +10,061 / -4,751 | no |
+| Lucid 50K | funded pick | +4,477 (5,742) | -1,933 (17,052) | -539 / +2,864 | +4,525 / -8,359 | no |
+| Topstep 50K | funded pick | +25,245 (9,026) | -6,116 (6,801) | +19,646 / +9,659 | +49,056 / -8,189 | no |
+| Topstep 150K | evaluation pick | -36,964 (28,249) | -24,950 (12,524) | -42,111 / +1,215 | +29,581 / -14,060 | no |
+| Topstep 150K | **funded pick** | **+101,728** (28,249) | **+95,139** (12,524) | +116,223 / +105,864 | +64,562 / +11,304 | **adopt** |
+| Topstep 150K | both picks | +102,554 (28,249) | +83,211 (12,524) | +115,416 / +96,506 | +73,104 / -4,347 | adopt |
+
+Every other evaluation pick and both-picks variant fails (`summary.txt`, `stage_p.csv`). The Topstep 150K book makes
+$195,485 / $168,929 a year in the two halves on the rebuild; with the funded pick $297,213 / $264,069, with fewer
+evaluations bought (54 vs 321 in A, 123 vs 423 in B: the funded accounts last longer) and a lowest cash point $1,000 higher
+in A and $1,800 lower in B.
+
+**Your plan, descriptive** (`r16_ladder.py`: friend_ladder8's "his order", 205 starts, 36 months, after 30% tax; the
+rebuild makes more than your MNQ file, so compare the two columns, not with earlier figures):
+
+| Scenario | Book: median / 10th pct | Topstep 150K funded pick: median / 10th pct |
+|---|---|---|
+| his order | $334,856 / $194,330 | $355,868 / $167,938 |
+| his order, Tradeify year 2 | $436,890 / $164,450 | $422,923 / $142,604 |
+
+**Verdict:** no change to the indicator. The one pass is Topstep 150K's funded accounts only, on the rebuild, and in
+the plan it is a coin flip on the median and worse for the worst starts. If it holds on your MNQ file, the next step
+would be paper-trading the three extra legs on new sessions before any Topstep 150K account trades them.
 
 ## Round 15: four ideas from the Dec 8 research (Dec 8 2026; `PREREG_R15.md`, `r15_tests.py` → `results_mnq_dec2/results_r15/`)
 

@@ -1,0 +1,15 @@
+data: /home/claude/data_fresh
+halves: A 2019-12-20 .. 2022-11-30, B 2022-12-01 .. 2026-11-20
+picks (half A): L25f: eval on+od+F9s+F3, funded on+ib+F1+F3+F9s; L50f: eval on+od+F9s+F3, funded on+ib+F1+F3+F9s; T50n: eval od+F9s+B1, funded on+ib+F1+F3+F9s; T150n: eval od+F9s+B1, funded on+pyr+ib+F1+F3+B1
+L25f eval pick    [on+od+F9s+F3 | on+pyr+ib]: A +2,323 (band 2,962, 1 tick -444, worst12 +3,706); B +386 (band 3,286, 1 tick -2,342, worst12 -295) -> no
+L25f funded pick  [on+od | on+ib+F1+F3+F9s]: A +10,046 (band 2,962, 1 tick +14,675, worst12 +10,061); B +1,259 (band 3,286, 1 tick -6,197, worst12 -4,751) -> no
+L25f both picks   [on+od+F9s+F3 | on+ib+F1+F3+F9s]: A +10,381 (band 2,962, 1 tick +14,697, worst12 +8,617); B +137 (band 3,286, 1 tick -5,533, worst12 -7,382) -> no
+L50f eval pick    [on+od+F9s+F3 | on+pyr+ib]: A +3,672 (band 5,742, 1 tick +1,755, worst12 -151); B +617 (band 17,052, 1 tick +7,680, worst12 -7,802) -> no
+L50f funded pick  [on+od | on+ib+F1+F3+F9s]: A +4,477 (band 5,742, 1 tick -539, worst12 +4,525); B -1,933 (band 17,052, 1 tick +2,864, worst12 -8,359) -> no
+L50f both picks   [on+od+F9s+F3 | on+ib+F1+F3+F9s]: A +4,876 (band 5,742, 1 tick +752, worst12 +2,338); B +477 (band 17,052, 1 tick +10,425, worst12 -6,943) -> no
+T50n eval pick    [od+F9s+B1 | on+pyr+ib]: A -3,369 (band 9,026, 1 tick -4,951, worst12 -8,442); B +7,260 (band 6,801, 1 tick +7,113, worst12 +277) -> no
+T50n funded pick  [on+od | on+ib+F1+F3+F9s]: A +25,245 (band 9,026, 1 tick +19,646, worst12 +49,056); B -6,116 (band 6,801, 1 tick +9,659, worst12 -8,189) -> no
+T50n both picks   [od+F9s+B1 | on+ib+F1+F3+F9s]: A +23,624 (band 9,026, 1 tick +18,404, worst12 +48,656); B -827 (band 6,801, 1 tick +19,239, worst12 +3,284) -> no
+T150n eval pick    [od+F9s+B1 | on+pyr+ib]: A -36,964 (band 28,249, 1 tick -42,111, worst12 +29,581); B -24,950 (band 12,524, 1 tick +1,215, worst12 -14,060) -> no
+T150n funded pick  [on+od | on+pyr+ib+F1+F3+B1]: A +101,728 (band 28,249, 1 tick +116,223, worst12 +64,562); B +95,139 (band 12,524, 1 tick +105,864, worst12 +11,304) -> ADOPT
+T150n both picks   [od+F9s+B1 | on+pyr+ib+F1+F3+B1]: A +102,554 (band 28,249, 1 tick +115,416, worst12 +73,104); B +83,211 (band 12,524, 1 tick +96,506, worst12 -4,347) -> ADOPT
