@@ -1,0 +1,4 @@
+id,period,streaks,one_pct,two_pct,three_pct,four_plus_pct,longest,longest_start,longest_sessions,longest_lost_usd,median_cost_usd,p90_cost_usd,worst_cost_usd
+all,Dec 2019 to Nov 2026,358,58.4,24.3,10.3,7.0,11,2026-04-09,13,-3502,600,1417,3502
+A,Dec 2019 to Nov 2022,162,58.6,27.8,9.3,4.3,6,2021-10-19,7,-1712,600,1246,2537
+B,Dec 2022 to Nov 2026,196,58.2,21.4,11.2,9.2,11,2026-04-09,13,-3502,600,1649,3502

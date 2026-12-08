@@ -6,6 +6,28 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Everything rerun, the code checked and the website updated (Dec 8 2026; website v40).** You asked for the website
+  updated, everything run again, and every error and mistake checked.
+  - Your data: `NQFUT.npz`, `NQFUT_V.npz` and `SPXUSD.npz`, rebuilt from your two parquet files, came out identical,
+    array for array.
+  - Every result: the README's Reproduce blocks (now one script, `rerun_all.sh`) were rerun in place: 54 steps.
+    Every committed result file came out byte for byte the same, except four run files (`forecast2_runs.csv` and three
+    pause `*_runs.csv`) that now carry 8 month-18 columns the code has written since Dec 2; every value they already
+    had is unchanged. The two studies that reuse saved runs (the account sizes and the drive sweep) were also rerun
+    from empty folders: the same, except the drive sweep's 34 per-start ladder files, which gained the same 8
+    columns.
+  - One mistake, in this README: the v39 Reproduce block ran `topstep_charts.py` without `ONR_RESULTS_DIR` and
+    `ONR_RESULTS_SUFFIX`, so it read the old `results_topstep/` folder and stopped at its own check. With them it passes
+    and gives the committed files. Fixed.
+  - The code, no errors: ruff's pyflakes rules on all 118 Python scripts found no undefined name, syntax error or
+    redefinition. 25 leftovers (13 unused imports, 11 unused variables, 1 f-string without a value) change no result,
+    and the 84 helper functions defined inside loops are each used inside their own loop. Both indicator editions parse
+    with no undeclared, reassigned or doubly declared name, and a line-by-line read found no error. `make_v276.py`
+    rebuilds both from v2.7.5 and the rerun results byte for byte, and `site_v39.py` confirms every figure they quote.
+  - The indicator stays v2.7.6: rounds 10 to 14 changed nothing.
+  - Website v40 adds a Research tab: rounds 10 to 14, the evaluation trade's losing streaks, dry stretches and next
+    trades, and how an evaluation's start goes (7 new datasets, `site_v40.py`). See *Everything rerun and the website
+    v40* below.
 - **Everything against everything (round 14, Dec 7 2026): nothing to act on; one weak evaluation finding.** The test
   was pre-registered in `PREREG_R14.md`. Every measure of the book was correlated with every other: the five trade
   sets (sizes, lengths, $, how they ended, entry and exit times), Lucid 25K and 50K evaluations started on every
@@ -201,6 +223,71 @@ futures, including several Lucid accounts side by side.
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
 
+## Everything rerun and the website v40 (Dec 8 2026; `rerun_all.sh`, `site_v40.py` → `results_mnq_dec2/results_site_v40/`, `site_v40/`)
+
+**The data.** `prep_mnq.py` and `research7.py prep` on your MNQ parquet and `prep_es.py` on your S&P 500 futures parquet
+rebuilt `NQFUT.npz` (5 arrays), `NQFUT_V.npz` (6) and `SPXUSD.npz` (5): every array equal to the files every result
+uses.
+
+**Every result.** `rerun_all.sh` runs the Reproduce blocks of *Your original MNQ file*, *Your plan with the indicator's
+defaults*, *Every month* and rounds 10 to 14 in place, five lanes side by side, then the steps that read their results:
+54 steps, every one exited 0 once `topstep_charts.py` had its two folder settings (below), then the indicator's rebuild
+and the website's two builders. Then `git status`:
+- byte for byte the same: every result folder the indicator, the website and rounds 10 to 14 read, including round 10's
+  plan runs, the plan's 3 slippage runs with their check, parity and trace, both forecasts' summaries, the reports, the
+  Topstep and Lucid pools, the stress test, the monthly tables and rounds 11 to 14;
+- four run files gained 8 columns (`own_12`, `made_18`, `pre_tax_18`, `gross_18`, `evals_18`, `own_18`, `own_24`,
+  `own_36`): `results_forecast_k05/forecast2_runs.csv` and `results_pauses_k05/{payout,recent,robust}_runs.csv`. They were
+  written before `friend_ladder8.py` began recording month 18 (Dec 2, commit `40e6a76`). Their other 81 / 72 columns
+  are unchanged, row for row. The new files are committed;
+- `scale_sizes.py` reuses its saved runs when the data is unchanged, and `drive_sweep.py` skips settings whose files
+  exist, so both were also run into empty folders. The account sizes' 4 files came out byte for byte the same. Of the
+  drive sweep's 140 committed files, 106 (every setting's book, the summaries, the noise bands and `drive_check.txt`)
+  came out byte for byte the same, and its 34 `ladder_runs_neighbours.csv` gained the same 8 columns with every other
+  value unchanged; they are committed too. `overnight_check.txt` is the same.
+
+**One mistake, in this README.** The Reproduce block of *Your plan with the indicator's defaults* ran `topstep_charts.py`
+without `ONR_RESULTS_DIR=$O ONR_RESULTS_SUFFIX=_k05`. Without them it reads `results_topstep/` (the Nov 20 run) instead
+of `results_mnq_dec2/results_topstep_k05/`, and its own check stops it: the every-year pool's $601,365 against that
+folder's $527,961. With them every check passes (the every-year pool equals `topstep_sim.py`'s $601,365) and the 13
+files in its folder are the committed ones. The block is fixed, and `rerun_all.sh` has it right.
+
+**The code.**
+- ruff, pyflakes rules, on all 118 Python scripts: no undefined name, syntax error or redefinition. 25 leftovers change
+  no result: 13 unused imports, 11 unused variables (an accumulator or alias no longer read) and 1 f-string with nothing
+  to fill. They are left as they are, since those scripts are the record of their rounds.
+- The 84 places where a helper function is defined inside a loop (ruff's B023, a possible late-binding bug) were read
+  one by one: each helper is called within the same pass of its loop, so each sees its own loop's values.
+- Both indicator editions parse (pynescript) with no undeclared, reassigned or doubly declared name. Read line by line:
+  the session clock and its 18:10 / 09:30 / 09:35 / 10:30 / 13:00 / 16:00 events, the holiday, half-day and Good Friday
+  rules, the ADR and the score (with their non-repainting requests), the eval bracket and its sizes, the funded legs'
+  stops, adds, trails and day budget, the IB orders and the ORB hold-back, the payouts, the panel and the trade list:
+  no error found.
+- `make_v276.py`, run on the committed v2.7.5 files (commit `d55e5f4`) and the rerun results, rebuilt both editions byte
+  for byte, and `site_v39.py`'s checks of every figure and alarm band they quote passed.
+
+**Website v40.** v39 with a 7th tab, Research:
+- the five tests since the plan (rounds 10 to 14), each figure from its result file;
+- the evaluation trade as you trade it: the next trade after wins and losses, losing streaks, dry stretches and the
+  longest one (Apr 21 2023 to Nov 21 2024);
+- Lucid evaluations started on every session: the pass rate, evaluations per pass and sessions used by size, and the
+  25K pass rate by how the first day and the first 3 sessions went.
+
+`site_v40.py` builds its 7 datasets from round 10 to 14's files. It checks each derived table a second way, and checks
+the README's and the hand-off's typed figures against them. Round 14's scan put 3 evaluations tied at the bottom cut
+(-$206) on the other side through float noise in its unrounded totals; its bottom-third pass rate is 46.6% / 50.8%
+against 46.9% / 51.1% from the file, and the page shows the scan's. The page passed the headless-browser harness on all
+46 files: 42 drawings, every figure equal to its cell, no error, no empty table, no broken link, every page within a
+390-pixel phone screen. After publishing, the page and the 7 new files were read back byte for byte, and all 46
+datasets point at the files `site_v40/datasets.json` names.
+
+```bash
+cd backtest/onr
+bash rerun_all.sh ../../data_es ../../data_live_es ../../data_es/VXN_History.csv   # about 25 minutes on 4 cores; then git status
+ONR_OD_K=0.05 python3 -O scale_sizes.py ../../data_es - /tmp/scale_fresh   # compare with results_mnq_dec2/results_scale_sizes_k05
+python3 -I drive_sweep.py all ../../data_es /tmp/drive_fresh --ladder && python3 -I drive_sweep.py noise /tmp/drive_fresh   # compare with results_drive_sweep
+```
+
 ## Round 14: everything against everything (Dec 7 2026; `PREREG_R14.md`, `everything_scan.py` → `results_mnq_dec2/results_all_r14/`)
 
 You asked for correlations "between ANYTHING whether its plan sizes trade length dry stretch length trade money amount
@@ -334,6 +421,12 @@ funded book's new high's margin in $, which is size.
 **Files** (`results_mnq_dec2/results_all_r14/`): `trades.csv`, `evals.csv`, `stretches.csv`, `streaks.csv` (every row
 and measure) and `pairs.csv` (every pair: rows, rho and p in each half, screened, Benjamini–Hochberg, circular-shift p,
 major, finding, and the thirds' means).
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz, NQFUT_V.npz and SPXUSD.npz, as in "Your original MNQ file" -> Reproduce
+ONR_OD_K=0.05 python3 -I everything_scan.py $FD $FD/VXN_History.csv results_mnq_dec2/results_all_r14   # asserts its checks first; about 1 minute
+```
 
 ## Round 13: a correlation scan of the book's trades (Dec 7 2026; `PREREG_R13.md`, `corr_scan.py` → `results_mnq_dec2/results_corr_r13/`)
 
@@ -1222,7 +1315,7 @@ ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR
 for C in 0.4 0.5; do for M in 4 5; do ONR_EVAL_CONS=$C ONR_MAX_PAY=$M python3 mnq_real50k.py $LD; done; done   # export_charts.py's 0.05 references
 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_MAX_PAY=4 ONR_ADDON_FEE_50K=10 python3 export_charts.py $LD $O/results_v23_charts_k05 $FD $O/results_v23_nqfut_5y_addon_k05 $O/results_v23_nqfut_addon_k05
 python3 make_kpis.py $O/results_v23_nqfut_5y_addon_k05 $O/results_v23_charts_k05/kpis.csv 'Nov 15 2021 - Nov 20 2026' '2022-2025' $O/results_v23_charts_k05
-python3 topstep_charts.py $LD $FD $O/results_v23_charts_k05 $O/results_topstep_report_k05 $O/results_topstep_site_k05
+ONR_RESULTS_DIR=$O ONR_RESULTS_SUFFIX=_k05 python3 topstep_charts.py $LD $FD $O/results_v23_charts_k05 $O/results_topstep_report_k05 $O/results_topstep_site_k05   # (Dec 8: the two folder settings were missing here)
 ONR_RESULTS_DIR=$O ONR_RESULTS_SUFFIX=_k05 ONR_MAX_PAY=4 python3 site_v23.py $FD - $LD $O/results_v23_site_k05
 ONR_RESULTS_DIR=$O ONR_RESULTS_SUFFIX=_k05 ONR_MAX_PAY=4 python3 site_v23.py --fut-tables $FD $O/results_v23_site_k05 && rm -rf $O/results_v23_site_k05/_fut_tmp
 ONR_MAX_PAY=4 ONR_EVAL_FEE_50K=98.20 ONR_EVAL_CONS=0.5 ONR_NQ_FILE=NQFUT.npz ONR_NQ_TF=5 python3 -I stress_pairs.py $FD $O/results_topstep_report_k05 $O/results_v23_nqfut_5y_addon_k05 $O/results_stress_pairs_k05

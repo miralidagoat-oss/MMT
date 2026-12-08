@@ -1,0 +1,4 @@
+id,period,stretches,median_sessions,p75_sessions,p90_sessions,longest_sessions,ge10_pct,ge20_pct
+all,Dec 2019 to Nov 2026,167,3,6,19,412,18.0,10.2
+A,Dec 2019 to Nov 2022,78,3,7,18,148,19.2,10.3
+B,Dec 2022 to Nov 2026,89,2,6,19,412,16.9,10.1

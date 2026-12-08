@@ -78,6 +78,21 @@ amount endings times literally everything". Pre-registered in `backtest/onr/PRER
   day: 23–27% passed; above $500 after 3 sessions: 77–81%.
 - Nothing tested predicts winning per dollar risked: weekday, month, VXN, ADR, the score, the side, the trades before.
 
+## Dec 8 2026: everything rerun, the code checked, website v40
+
+- **Rerun:** `backtest/onr/rerun_all.sh FD LD VXN_CSV` runs every Reproduce block (54 steps, then the indicator's rebuild and the website's builders; about 25 minutes). On
+  Dec 8 every committed result came out byte for byte the same, except 38 per-start run files that gained 8 month-18
+  columns (their other values unchanged). `scale_sizes.py` and `drive_sweep.py` reuse saved runs, so to rerun them
+  for real, point them at empty folders (README, "Everything rerun"). The data files rebuild identically from the user's parquet files.
+- **One README mistake fixed:** the v39 Reproduce block ran `topstep_charts.py` without `ONR_RESULTS_DIR` /
+  `ONR_RESULTS_SUFFIX`, so it read an old folder and stopped at its own check.
+- **Code:** no errors (ruff pyflakes rules on 118 scripts; both Pine editions parse clean; `make_v276.py` rebuilds the
+  indicator byte for byte; every quoted figure checked by `site_v39.py`).
+- **Indicator:** still v2.7.6, unchanged.
+- **Website v40** (https://claude.ai/artifact/88XNfz6hF39nrXEm1snxS6, a Data artifact whose page and datasets live in
+  its store): a Research tab built by `backtest/onr/site_v40.py` (7 datasets; `site_v40/` holds the page and the
+  manifest of all 46 datasets with their uploads).
+
 ## Rounds 10–13 in one line each
 
 - Round 13 (Dec 7): each trade against about 60 things known before entry. 6 confirmed, all volatility and all trade

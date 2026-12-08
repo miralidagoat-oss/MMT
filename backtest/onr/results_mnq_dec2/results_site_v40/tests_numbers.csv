@@ -1,0 +1,44 @@
+id,value,unit,note
+r10_legs_built,52366,usd,"round 10: overnight + IB + ORB at 1 MNQ, Dec 2019 - Nov 2026, as built"
+r10_legs_05,22071,usd,"round 10: overnight + IB + ORB at 1 MNQ, Dec 2019 - Nov 2026, break-even at 0.5R"
+r10_legs_1,38166,usd,"round 10: overnight + IB + ORB at 1 MNQ, Dec 2019 - Nov 2026, break-even at 1R"
+r10_plan_built,236214,usd,"round 10: the plan's 52 held-out starts, typical 3 years after tax, as built"
+r10_plan_05,13772,usd,"round 10: the plan's 52 held-out starts, typical 3 years after tax, break-even at 0.5R"
+r10_plan_1,62694,usd,"round 10: the plan's 52 held-out starts, typical 3 years after tax, break-even at 1R"
+r11_p_night,0.013,raw,"round 11: p, VXN against the ADR, the night's move, Dec 2022 - Nov 2026"
+r11_p_open,0.004,raw,"round 11: p, the first half hour's move"
+r11_p_drive,0.20,raw,"round 11: p, the drive trade's window"
+r11_a_A,-3090,usd,"round 11: change on the evaluation trade, (a) drive trigger on the envelope, Dec 2019 to Nov 2022"
+r11_a_B,-1353,usd,"round 11: change on the evaluation trade, (a) drive trigger on the envelope, Dec 2022 to Nov 2026"
+r11_b_A,-1652,usd,"round 11: change on the evaluation trade, (b) VXN as the scale everywhere, Dec 2019 to Nov 2022"
+r11_b_B,-7466,usd,"round 11: change on the evaluation trade, (b) VXN as the scale everywhere, Dec 2022 to Nov 2026"
+r12_win_lo,0.13,ratio,"round 12: the evaluation trade's winners, median MAE / ADR, lowest of 4 (overnight / drive, 2 halves)"
+r12_win_hi,0.14,ratio,"round 12: the same, highest of 4"
+r12_q90_on,0.36,ratio,round 12: 90% of the overnight evaluation trade's winners stayed within (ADR)
+r12_q90_od,0.42,ratio,round 12: the same on the drive
+r12_eval_A,-14706,usd,"round 12: change on the evaluation trade with the 90% stop, Dec 2019 to Nov 2022"
+r12_pass_A_built,5.99,ratio,"round 12: Lucid 25K passes per 100 sessions of one slot, as built, Dec 2019 to Nov 2022"
+r12_pass_A_q90,4.28,ratio,"round 12: the same with the 90% stop, Dec 2019 to Nov 2022"
+r12_eval_B,-1396,usd,"round 12: change on the evaluation trade with the 90% stop, Dec 2022 to Nov 2026"
+r12_pass_B_built,6.31,ratio,"round 12: Lucid 25K passes per 100 sessions of one slot, as built, Dec 2022 to Nov 2026"
+r12_pass_B_q90,5.23,ratio,"round 12: the same with the 90% stop, Dec 2022 to Nov 2026"
+r13_pairs,255,count,round 13: pairs tested
+r13_screened,40,count,round 13: passed the Dec 2019 - Nov 2022 screen
+r13_chance,13,count,round 13: about this many would pass by chance (5%)
+r13_major,6,count,round 13: held in Dec 2022 - Nov 2026
+r14_pairs,2553,count,round 14: pairs
+r14_screened,953,count,round 14: passed the screen (not definitional)
+r14_chance,124,count,round 14: about this many by chance
+r14_major,608,count,round 14: held
+r14_findings,89,count,round 14: known in advance -> a size-free outcome
+r14_range,84,count,"round 14: of them about a trade's range, length or ending"
+r14_long_A,68.1,pct,"round 14: overnight evaluation trade, longs won, Dec 2019 to Nov 2022"
+r14_short_A,46.7,pct,"round 14: shorts won, Dec 2019 to Nov 2022"
+r14_weak_A,46.6,pct,"round 14: 25K passed after a weak 5 sessions, Dec 2019 to Nov 2022"
+r14_strong_A,32.1,pct,"round 14: 25K passed after a strong 5 sessions, Dec 2019 to Nov 2022"
+r14_long_B,57.5,pct,"round 14: overnight evaluation trade, longs won, Dec 2022 to Nov 2026"
+r14_short_B,41.5,pct,"round 14: shorts won, Dec 2022 to Nov 2026"
+r14_weak_B,50.8,pct,"round 14: 25K passed after a weak 5 sessions, Dec 2022 to Nov 2026"
+r14_strong_B,37.1,pct,"round 14: 25K passed after a strong 5 sessions, Dec 2022 to Nov 2026"
+r14_weak_cut,-206,usd,round 14: a weak 5 sessions: this much or less (half A's bottom third)
+r14_strong_cut,534,usd,round 14: a strong 5 sessions: above this (half A's top third)

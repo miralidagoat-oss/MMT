@@ -1,0 +1,15 @@
+id,measure,start,period,evaluations,passed_pct
+lost|first day $|A,First day,a losing first day,Dec 2019 to Nov 2022,262,23.3
+lost|first day $|B,First day,a losing first day,Dec 2022 to Nov 2026,351,27.4
+zero|first day $|A,First day,no trade or $0,Dec 2019 to Nov 2022,160,46.2
+zero|first day $|B,First day,no trade or $0,Dec 2022 to Nov 2026,218,40.8
+won|first day $|A,First day,a winning first day,Dec 2019 to Nov 2022,340,52.6
+won|first day $|B,First day,a winning first day,Dec 2022 to Nov 2026,456,57.5
+neg|first 3 sessions $|A,First 3 sessions,below $0,Dec 2019 to Nov 2022,376,21.0
+neg|first 3 sessions $|B,First 3 sessions,below $0,Dec 2022 to Nov 2026,465,18.5
+zero|first 3 sessions $|A,First 3 sessions,$0,Dec 2019 to Nov 2022,8,62.5
+zero|first 3 sessions $|B,First 3 sessions,$0,Dec 2022 to Nov 2026,8,37.5
+up500|first 3 sessions $|A,First 3 sessions,$1 to $500,Dec 2019 to Nov 2022,200,46.5
+up500|first 3 sessions $|B,First 3 sessions,$1 to $500,Dec 2022 to Nov 2026,289,50.2
+over500|first 3 sessions $|A,First 3 sessions,above $500,Dec 2019 to Nov 2022,178,77.0
+over500|first 3 sessions $|B,First 3 sessions,above $500,Dec 2022 to Nov 2026,263,81.0

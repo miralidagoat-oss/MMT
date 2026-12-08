@@ -1,0 +1,9 @@
+id,period,after,trades,won_pct,mean_usd
+A|win,Dec 2019 to Nov 2022,a win,339,52.5,3
+A|loss,Dec 2019 to Nov 2022,a loss,262,61.8,88
+A|loss2,Dec 2019 to Nov 2022,2 losses in a row,67,67.2,140
+A|loss3,Dec 2019 to Nov 2022,3 or more losses in a row,33,66.7,96
+B|win,Dec 2022 to Nov 2026,a win,457,57.1,41
+B|loss,Dec 2022 to Nov 2026,a loss,352,55.4,30
+B|loss2,Dec 2022 to Nov 2026,2 losses in a row,82,51.2,-27
+B|loss3,Dec 2022 to Nov 2026,3 or more losses in a row,74,52.7,42

@@ -1,0 +1,232 @@
+{
+ "accounts_5y": {
+  "served": "results_mnq_dec2/results_site_v39/accounts_5y.csv",
+  "made_from": "results_mnq_dec2/results_v23_site_k05/accounts_5y.csv",
+  "blob": "/_blob/a7886dc3bb0fd6847d2dd62dcc8b5cd4"
+ },
+ "accounts_table": {
+  "served": "results_mnq_dec2/results_site_v39/accounts_table.csv",
+  "made_from": "results_mnq_dec2/results_v23_site_k05/accounts_table.csv",
+  "blob": "/_blob/1ae5241025304d12eb4cd4bc6d9cd9d9"
+ },
+ "addon_50k": {
+  "served": "results_mnq_dec2/results_site_v39/addon_50k.csv",
+  "made_from": "results_mnq_dec2/results_v23_site_k05/addon_summary.csv",
+  "blob": "/_blob/f9cdbac7e55d93a4232397cec1da5cb4"
+ },
+ "addon_kpis": {
+  "served": "results_mnq_dec2/results_site_v39/addon_kpis.csv",
+  "made_from": "results_mnq_dec2/results_v23_site_k05/addon_kpis.csv",
+  "blob": "/_blob/1ed2a03dee4cea0a2876ca6c70031391"
+ },
+ "alarm_bands": {
+  "served": "results_mnq_dec2/results_site_v39/alarm_bands.csv",
+  "made_from": "results_mnq_dec2/results_v23_nqfut_5y_addon_k05/alarm_bands.csv",
+  "blob": "/_blob/599d5199825543349e728352a8716489"
+ },
+ "alarm_settings": {
+  "served": "results_mnq_dec2/results_site_v39/alarm_settings.csv",
+  "made_from": "site_v39.py from results_mnq_dec2/results_r7_k05/skip_alarm_bands.csv",
+  "blob": "/_blob/16e029ce4eef32fd89bf9b97d6096ded"
+ },
+ "book_days": {
+  "served": "results_mnq_dec2/results_site_v39/book_days.csv",
+  "made_from": "results_mnq_dec2/results_v23_charts_k05/book_days.csv",
+  "blob": "/_blob/6ff9584a0c1e078e9f89cd405cea22fd"
+ },
+ "costs": {
+  "served": "results_mnq_dec2/results_site_v39/costs.csv",
+  "made_from": "results_mnq_dec2/results_v23_charts_k05/costs.csv",
+  "blob": "/_blob/13f453c037722d6336f5960a57a7fd07"
+ },
+ "dry_stretches": {
+  "served": "results_mnq_dec2/results_site_v40/dry_stretches.csv",
+  "made_from": "site_v40.py from results_mnq_dec2/results_be_r10, results_env_r11, results_mae_r12, results_corr_r13 and results_all_r14",
+  "blob": "/_blob/f28eabc0ba0ad14976424bdc28cab9a8"
+ },
+ "eval_sizes": {
+  "served": "results_mnq_dec2/results_site_v40/eval_sizes.csv",
+  "made_from": "site_v40.py from results_mnq_dec2/results_be_r10, results_env_r11, results_mae_r12, results_corr_r13 and results_all_r14",
+  "blob": "/_blob/9c1af5c86b67e9ca5cd39e684255fa71"
+ },
+ "eval_start": {
+  "served": "results_mnq_dec2/results_site_v40/eval_start.csv",
+  "made_from": "site_v40.py from results_mnq_dec2/results_be_r10, results_env_r11, results_mae_r12, results_corr_r13 and results_all_r14",
+  "blob": "/_blob/c4000d5fcf86cf6e24388cd0ba85a8b6"
+ },
+ "fut_data": {
+  "served": "results_mnq_dec2/results_site_v39/fut_data.csv",
+  "made_from": "results_mnq_dec2/results_v23_site_k05/fut_data.csv",
+  "blob": "/_blob/d0fede78ec951ec61e7fda7ac4640d28"
+ },
+ "kpis": {
+  "served": "results_mnq_dec2/results_site_v39/kpis.csv",
+  "made_from": "results_mnq_dec2/results_v23_charts_k05/kpis.csv",
+  "blob": "/_blob/926fadec995b2e8cbfd5c302c5fe0674"
+ },
+ "ladder8": {
+  "served": "results_mnq_dec2/results_site_v39/ladder8.csv",
+  "made_from": "results_mnq_dec2/results_friend_ladder8_k05/summary.csv",
+  "blob": "/_blob/0ef5a734508ba0378fae549a38971185"
+ },
+ "legs": {
+  "served": "results_mnq_dec2/results_site_v39/legs.csv",
+  "made_from": "results_mnq_dec2/results_v23_nqfut_5y_addon_k05/legs.csv",
+  "blob": "/_blob/d109973e69566a922b11fff57d137904"
+ },
+ "live_rule": {
+  "served": "results_mnq_dec2/results_site_v39/live_rule.csv",
+  "made_from": "site_v39.py: results_mnq_dec2/results_live_fee8820_addon10_k05/live_summary.csv with an id column",
+  "blob": "/_blob/562cae48536c5a3301da42f76e777bf6"
+ },
+ "longest_dry": {
+  "served": "results_mnq_dec2/results_site_v40/longest_dry.csv",
+  "made_from": "site_v40.py from results_mnq_dec2/results_be_r10, results_env_r11, results_mae_r12, results_corr_r13 and results_all_r14",
+  "blob": "/_blob/5b1cc1620aa42c90b0703967847e7199"
+ },
+ "losing_streaks": {
+  "served": "results_mnq_dec2/results_site_v40/losing_streaks.csv",
+  "made_from": "site_v40.py from results_mnq_dec2/results_be_r10, results_env_r11, results_mae_r12, results_corr_r13 and results_all_r14",
+  "blob": "/_blob/a5a4241a91e8634781ec37880d1e4bfb"
+ },
+ "lucid_5y": {
+  "served": "results_mnq_dec2/results_site_v39/lucid_5y.csv",
+  "made_from": "results_mnq_dec2/results_live_fee8820_addon10_k05/lucid_5y.csv",
+  "blob": "/_blob/d77516db7d224254b151b6b89a0e4587"
+ },
+ "lucid_5y_years": {
+  "served": "results_mnq_dec2/results_site_v39/lucid_5y_years.csv",
+  "made_from": "results_mnq_dec2/results_live_fee8820_addon10_k05/lucid_5y_years.csv",
+  "blob": "/_blob/cb1be0866f2b132373f2f8f7c1f80d97"
+ },
+ "lucid_sizes": {
+  "served": "results_mnq_dec2/results_site_v39/lucid_sizes.csv",
+  "made_from": "results_mnq_dec2/results_scale_sizes_k05/sizes.csv",
+  "blob": "/_blob/30a3e8231c8589120392e2894821fdaf"
+ },
+ "lucid_sizes_years": {
+  "served": "results_mnq_dec2/results_site_v39/lucid_sizes_years.csv",
+  "made_from": "results_mnq_dec2/results_scale_sizes_k05/sizes_years.csv",
+  "blob": "/_blob/b8d979ef5d263ca2b93dcb8ca74dbb91"
+ },
+ "next_trade": {
+  "served": "results_mnq_dec2/results_site_v40/next_trade.csv",
+  "made_from": "site_v40.py from results_mnq_dec2/results_be_r10, results_env_r11, results_mae_r12, results_corr_r13 and results_all_r14",
+  "blob": "/_blob/712535357504cd8255cd535eb6bb3d42"
+ },
+ "plan_v39": {
+  "served": "results_mnq_dec2/results_site_v39/plan_v39.csv",
+  "made_from": "site_v39.py from plan_orb.py's runs (results_mnq_dec2/results_plan_orb/runs_slip*.csv)",
+  "blob": "/_blob/02cf367b3e5d542b61f9d751da5fad4f"
+ },
+ "plan_v39_pairs": {
+  "served": "results_mnq_dec2/results_site_v39/plan_v39_pairs.csv",
+  "made_from": "site_v39.py from plan_orb.py's runs (results_mnq_dec2/results_plan_orb/runs_slip*.csv)",
+  "blob": "/_blob/3207b65de889e81bcde924db367e738c"
+ },
+ "plan_v39_steps": {
+  "served": "results_mnq_dec2/results_site_v39/plan_v39_steps.csv",
+  "made_from": "site_v39.py from plan_orb.py's runs (results_mnq_dec2/results_plan_orb/runs_slip0.csv)",
+  "blob": "/_blob/2064adbeee521d9395ddae55a1a62449"
+ },
+ "real_kpis": {
+  "served": "results_mnq_dec2/results_site_v39/real_kpis.csv",
+  "made_from": "results_mnq_dec2/results_v23_charts_k05/real_kpis.csv",
+  "blob": "/_blob/c330e9d48827dc62a98558a6e4230e62"
+ },
+ "stress_pairs": {
+  "served": "results_mnq_dec2/results_site_v39/stress_pairs.csv",
+  "made_from": "results_mnq_dec2/results_stress_pairs_k05/stress_pairs.csv",
+  "blob": "/_blob/8c772542df6a3b38f632cde016d4340d"
+ },
+ "tests_numbers": {
+  "served": "results_mnq_dec2/results_site_v40/tests_numbers.csv",
+  "made_from": "site_v40.py from results_mnq_dec2/results_be_r10, results_env_r11, results_mae_r12, results_corr_r13 and results_all_r14",
+  "blob": "/_blob/16e393c0084c7b6c02467686c4cbabfc"
+ },
+ "topstep": {
+  "served": "results_mnq_dec2/results_site_v39/topstep.csv",
+  "made_from": "results_mnq_dec2/results_topstep_k05/topstep.csv",
+  "blob": "/_blob/76e6b5cfcbaf788531cd689459a01d2b"
+ },
+ "topstep_cap": {
+  "served": "results_mnq_dec2/results_site_v39/topstep_cap.csv",
+  "made_from": "results_mnq_dec2/results_topstep_k05/topstep_cap.csv",
+  "blob": "/_blob/361ae1c8cf73de38da6493916a72048d"
+ },
+ "topstep_rules": {
+  "served": "results_mnq_dec2/results_site_v39/topstep_rules.csv",
+  "made_from": "results_mnq_dec2/results_topstep_k05/topstep_rules.csv",
+  "blob": "/_blob/82c140e97ed2292368467757511030bc"
+ },
+ "topstep_years": {
+  "served": "results_mnq_dec2/results_site_v39/topstep_years.csv",
+  "made_from": "results_mnq_dec2/results_topstep_k05/topstep_years.csv",
+  "blob": "/_blob/c8769424c64d18fce5bb7cb3bacc9cc4"
+ },
+ "ts_all_days": {
+  "served": "results_mnq_dec2/results_site_v39/ts_all_days.csv",
+  "made_from": "results_mnq_dec2/results_topstep_site_k05/ts_all_days.csv",
+  "blob": "/_blob/2644943e872c6e99537ca52782c372c8"
+ },
+ "ts_all_trades": {
+  "served": "results_mnq_dec2/results_site_v39/ts_all_trades.csv",
+  "made_from": "results_mnq_dec2/results_topstep_site_k05/ts_all_trades.csv",
+  "blob": "/_blob/27547414f52c67c7bd2ae0ad08009b3d"
+ },
+ "ts_costs": {
+  "served": "results_mnq_dec2/results_site_v39/ts_costs.csv",
+  "made_from": "results_mnq_dec2/results_topstep_site_k05/ts_costs.csv",
+  "blob": "/_blob/9e8e1e61c0d36669da5dabc426be25b9"
+ },
+ "ts_distributions": {
+  "served": "results_mnq_dec2/results_site_v39/ts_distributions.csv",
+  "made_from": "results_mnq_dec2/results_topstep_report_k05/distributions.csv",
+  "blob": "/_blob/6bd9ba981c94484df9097f157fb660dd"
+ },
+ "ts_history": {
+  "served": "results_mnq_dec2/results_site_v39/ts_history.csv",
+  "made_from": "results_mnq_dec2/results_topstep_site_k05/ts_history.csv",
+  "blob": "/_blob/dfc3540afa0f829ee279102c7969299d"
+ },
+ "ts_kpis": {
+  "served": "results_mnq_dec2/results_site_v39/ts_kpis.csv",
+  "made_from": "results_mnq_dec2/results_topstep_report_k05/kpis.csv",
+  "blob": "/_blob/ac6c1eff6aa15a26460df1123fbfa8bb"
+ },
+ "ts_months_all": {
+  "served": "results_mnq_dec2/results_site_v39/ts_months_all.csv",
+  "made_from": "results_mnq_dec2/results_topstep_site_k05/ts_months_all.csv",
+  "blob": "/_blob/9c3e20022d8ca27b60b33e70d7ae35be"
+ },
+ "ts_real_kpis": {
+  "served": "results_mnq_dec2/results_site_v39/ts_real_kpis.csv",
+  "made_from": "results_mnq_dec2/results_topstep_site_k05/ts_real_kpis.csv",
+  "blob": "/_blob/68ef9005b9fd58efc1b14005a98d42b2"
+ },
+ "ts_sizes": {
+  "served": "results_mnq_dec2/results_site_v39/ts_sizes.csv",
+  "made_from": "results_mnq_dec2/results_topstep_site_k05/ts_sizes.csv",
+  "blob": "/_blob/3580a004b9fdd78a13e9e9a0d127cfe6"
+ },
+ "ts_slot_all": {
+  "served": "results_mnq_dec2/results_site_v39/ts_slot_all.csv",
+  "made_from": "results_mnq_dec2/results_topstep_site_k05/ts_slot_all.csv",
+  "blob": "/_blob/d38bad36614bef4ee73e3ca28babf871"
+ },
+ "ts_years_all": {
+  "served": "results_mnq_dec2/results_site_v39/ts_years_all.csv",
+  "made_from": "results_mnq_dec2/results_topstep_site_k05/ts_years_all.csv",
+  "blob": "/_blob/7e9bec57b0d65ed0a4abafd68e8d62f0"
+ },
+ "v27_sizes": {
+  "served": "results_mnq_dec2/results_site_v39/v27_sizes.csv",
+  "made_from": "site_v39.py from results_mnq_dec2/results_r7_k05/v27_topstep_sizes.csv",
+  "blob": "/_blob/5e62200404a999b3be84393f9e579e2f"
+ },
+ "years_all": {
+  "served": "results_mnq_dec2/results_site_v39/years_all.csv",
+  "made_from": "results_mnq_dec2/results_v23_charts_k05/years_all.csv",
+  "blob": "/_blob/639de7a2b9af5558334e80121a231f75"
+ }
+}

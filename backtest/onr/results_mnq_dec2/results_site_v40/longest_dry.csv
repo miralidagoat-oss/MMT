@@ -1,0 +1,2 @@
+id,start,end,sessions,trades,won_pct,mean_usd,depth_usd,low_after_sessions,evals_inside,passed_inside_pct,passed_rest_pct
+longest,2023-04-21,2024-11-21,412,322,53.1,1,10993,70,412,36.2,48.6

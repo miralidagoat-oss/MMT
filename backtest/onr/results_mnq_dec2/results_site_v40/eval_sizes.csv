@@ -1,0 +1,5 @@
+id,size,period,evaluations,passed_pct,per_pass,sessions_median,sessions_passed_median,sessions_failed_median
+Lucid 25K|A,Lucid 25K,Dec 2019 to Nov 2022,762,41.2,2.43,6.0,7.0,5.0
+Lucid 25K|B,Lucid 25K,Dec 2022 to Nov 2026,1025,43.6,2.29,6.0,6.0,5.0
+Lucid 50K|A,Lucid 50K,Dec 2019 to Nov 2022,762,35.6,2.81,6.0,7.0,5.0
+Lucid 50K|B,Lucid 50K,Dec 2022 to Nov 2026,1025,39.3,2.54,6.0,6.0,5.0
