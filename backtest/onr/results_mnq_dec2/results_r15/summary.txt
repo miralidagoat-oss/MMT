@@ -1,0 +1,57 @@
+sessions 2019-12-20 - 2026-11-20 (1789 from the first tradable one); half B from 2022-12-01
+overnight signals 591: 337 long, 254 short; 100 placebos hide 254 random signals each (on average 109 of them shorts)
+runs: 10224 pools, 412 evaluation sweeps, 12 DLL day counts
+check a: 72 published pool runs reproduced at every start date (Topstep 50K / 150K and Lucid 50K, both windows; Lucid 50K last 5 years $60,600 a year as published); this file's pool = research4.sim_pool on 120 runs
+check b: round 12's Lucid 25K / 50K evaluation figures reproduced (8 rows: 2 sizes x 2 halves x 0 and 1 tick); check d: every evaluation of every sweep (737,068) equals Lucid's rules written out separately
+check c: long only through the engine's flag equals the session proxy on 196 sweeps and pool runs (every evaluation's daily $ and every pool event identical); each placebo hides exactly 254 signals
+check e: round 14's 1787 Lucid 25K evaluations (result, sessions used, last-5 total) equal a fresh run; the slot simulation agrees two ways on 480 runs (at 0 tick route 1 reads round 14's file)
+test 1 Topstep 50K  5y 0 tick: net a year $69,077 -> $69,175 with the DLL; worst 12 months $13,491 -> $15,504; payouts at the cap 47% -> 4%; average payout $1,635 -> $1,759
+test 1 Topstep 50K  5y 1 tick: net a year $62,411 -> $64,012 with the DLL; worst 12 months $8,234 -> $6,402; payouts at the cap 51% -> 4%; average payout $1,603 -> $1,740  (rule not met)
+test 1 Topstep 50K all 0 tick: net a year $86,920 -> $74,069 with the DLL; worst 12 months $13,301 -> $15,504; payouts at the cap 72% -> 3%; average payout $1,795 -> $1,854  (rule not met)
+test 1 Topstep 50K all 1 tick: net a year $82,760 -> $69,049 with the DLL; worst 12 months $7,474 -> $6,402; payouts at the cap 66% -> 3%; average payout $1,754 -> $1,831  (rule not met)
+test 1 verdict, Topstep 50K: not worth taking
+test 1 Topstep 150K  5y 0 tick: net a year $177,869 -> $194,716 with the DLL; worst 12 months $3,633 -> $28,643; payouts at the cap 38% -> 3%; average payout $3,890 -> $4,219
+test 1 Topstep 150K  5y 1 tick: net a year $158,243 -> $168,561 with the DLL; worst 12 months $14,726 -> $41,614; payouts at the cap 33% -> 1%; average payout $3,640 -> $4,011
+test 1 Topstep 150K all 0 tick: net a year $182,895 -> $194,368 with the DLL; worst 12 months $3,633 -> $28,643; payouts at the cap 42% -> 2%; average payout $4,004 -> $4,303
+test 1 Topstep 150K all 1 tick: net a year $159,636 -> $166,298 with the DLL; worst 12 months $14,726 -> $41,614; payouts at the cap 37% -> 1%; average payout $3,740 -> $4,053
+test 1 verdict, Topstep 150K: WORTH TAKING where Topstep offers it
+test 2 Lucid 25K   eval 0 tick: 4 of 9,740 traded account-days past the $600 DLL (0.41 per 1,000; 4 by more than $10, 4 by more than $50, at most $103.00); worst day $-703.00
+test 2 Lucid 25K   eval 1 tick: 1,655 of 9,739 traded account-days past the $600 DLL (169.94 per 1,000; 4 by more than $10, 4 by more than $50, at most $105.00); worst day $-705.00
+test 2 Lucid 25K funded 0 tick: 31 of 38,836 traded account-days past the $600 DLL (0.80 per 1,000; 10 by more than $10, 10 by more than $50, at most $52.16); worst day $-652.16
+test 2 Lucid 25K funded 1 tick: 30 of 36,716 traded account-days past the $600 DLL (0.82 per 1,000; 8 by more than $10, 8 by more than $50, at most $53.66); worst day $-653.66
+test 2 Lucid 50K   eval 0 tick: 4 of 9,393 traded account-days past the $1,200 DLL (0.43 per 1,000; 4 by more than $10, 4 by more than $50, at most $206.00); worst day $-1,406.00
+test 2 Lucid 50K   eval 1 tick: 1,912 of 9,373 traded account-days past the $1,200 DLL (203.99 per 1,000; 17 by more than $10, 4 by more than $50, at most $210.00); worst day $-1,410.00
+test 2 Lucid 50K funded 0 tick: 65 of 36,652 traded account-days past the $1,200 DLL (1.77 per 1,000; 14 by more than $10, 14 by more than $50, at most $104.32); worst day $-1,304.32
+test 2 Lucid 50K funded 1 tick: 63 of 34,866 traded account-days past the $1,200 DLL (1.81 per 1,000; 15 by more than $10, 15 by more than $50, at most $107.32); worst day $-1,307.32
+test 2 Topstep 50K   eval 0 tick: 2 of 8,778 traded account-days past the $1,000 DLL (0.23 per 1,000; 2 by more than $10, 2 by more than $50, at most $363.50); worst day $-1,363.50
+test 2 Topstep 50K   eval 1 tick: 2,281 of 8,677 traded account-days past the $1,000 DLL (262.88 per 1,000; 14 by more than $10, 2 by more than $50, at most $366.50); worst day $-1,366.50
+test 2 Topstep 50K funded 0 tick: 23 of 41,443 traded account-days past the $1,000 DLL (0.55 per 1,000; 23 by more than $10, 23 by more than $50, at most $54.50); worst day $-1,054.50
+test 2 Topstep 50K funded 1 tick: 21 of 38,377 traded account-days past the $1,000 DLL (0.55 per 1,000; 21 by more than $10, 21 by more than $50, at most $57.50); worst day $-1,057.50
+test 2 verdict, Lucid 25K: NOT a free choice by the pre-registered count (fewer than 1 in 1,000 traded account-days past the DLL, evaluations and funded, 0 and 1 tick: eval 0 tick yes, eval 1 tick no, funded 0 tick yes, funded 1 tick yes)
+test 2 verdict, Lucid 50K: NOT a free choice by the pre-registered count (fewer than 1 in 1,000 traded account-days past the DLL, evaluations and funded, 0 and 1 tick: eval 0 tick yes, eval 1 tick no, funded 0 tick no, funded 1 tick no)
+test 3 eval Lucid 25K 0 tick half A: passes per 100 sessions 5.99 -> 6.37 long only (placebos 5.64, 98 below); pass rate 41.2% -> 40.8% (placebos 37.5%, 92 below)  (rule not met)
+test 3 eval Lucid 25K 0 tick half B: passes per 100 sessions 6.31 -> 6.59 long only (placebos 6.56, 53 below); pass rate 43.6% -> 45.8% (placebos 44.8%, 71 below)  (rule not met)
+test 3 eval Lucid 25K 1 tick half A: passes per 100 sessions 5.89 -> 6.20 long only (placebos 5.51, 97 below); pass rate 40.7% -> 40.2% (placebos 37.0%, 90 below)  (rule not met)
+test 3 eval Lucid 25K 1 tick half B: passes per 100 sessions 6.23 -> 6.51 long only (placebos 6.49, 49 below); pass rate 43.0% -> 45.3% (placebos 44.2%, 72 below)  (rule not met)
+test 3 verdict, Lucid 25K evaluations: not adopted
+test 3 eval Lucid 50K 0 tick half A: passes per 100 sessions 5.09 -> 5.87 long only (placebos 5.04, 100 below); pass rate 35.6% -> 37.8% (placebos 33.2%, 99 below)
+test 3 eval Lucid 50K 0 tick half B: passes per 100 sessions 6.07 -> 6.38 long only (placebos 5.92, 99 below); pass rate 39.3% -> 40.4% (placebos 38.0%, 96 below)
+test 3 eval Lucid 50K 1 tick half A: passes per 100 sessions 4.96 -> 5.84 long only (placebos 4.93, 100 below); pass rate 34.6% -> 37.7% (placebos 32.5%, 99 below)
+test 3 eval Lucid 50K 1 tick half B: passes per 100 sessions 5.96 -> 6.31 long only (placebos 5.83, 100 below); pass rate 38.4% -> 39.9% (placebos 37.0%, 98 below)
+test 3 verdict, Lucid 50K evaluations: ADOPT after new data confirms
+test 3 pool Lucid 50K (40%, closed after the 4th payout)  5y 0 tick: net a year $60,600 -> $52,293 funded long only ($53,801 long only everywhere); placebos $57,302 ($43,521 to $74,685), 19 below  (rule not met)
+test 3 pool Lucid 50K (40%, closed after the 4th payout)  5y 1 tick: net a year $50,486 -> $42,884 funded long only ($47,719 long only everywhere); placebos $53,337 ($40,709 to $63,990), 1 below  (rule not met)
+test 3 pool Lucid 50K (40%, closed after the 4th payout) all 0 tick: net a year $62,566 -> $58,284 funded long only ($59,545 long only everywhere); placebos $59,173 ($46,028 to $73,316), 43 below  (rule not met)
+test 3 pool Lucid 50K (40%, closed after the 4th payout) all 1 tick: net a year $53,043 -> $49,955 funded long only ($54,180 long only everywhere); placebos $55,007 ($43,508 to $63,325), 5 below  (rule not met)
+test 3 verdict, Lucid 50K (40%, closed after the 4th payout): not adopted
+test 3 pool Topstep 50K (Standard, No Activation Fee)  5y 0 tick: net a year $69,077 -> $63,472 funded long only ($69,430 long only everywhere); placebos $73,410 ($48,817 to $92,797), 13 below  (rule not met)
+test 3 pool Topstep 50K (Standard, No Activation Fee)  5y 1 tick: net a year $62,411 -> $66,845 funded long only ($72,657 long only everywhere); placebos $68,221 ($50,456 to $87,336), 44 below  (rule not met)
+test 3 pool Topstep 50K (Standard, No Activation Fee) all 0 tick: net a year $86,920 -> $88,509 funded long only ($92,664 long only everywhere); placebos $88,390 ($66,436 to $106,619), 53 below  (rule not met)
+test 3 pool Topstep 50K (Standard, No Activation Fee) all 1 tick: net a year $82,760 -> $83,744 funded long only ($87,608 long only everywhere); placebos $81,262 ($64,664 to $97,230), 66 below  (rule not met)
+test 3 verdict, Topstep 50K (Standard, No Activation Fee): not adopted
+test 4 0 tick half A: passes per 100 sessions 6.23 at once -> 3.84 waiting (0 of 60 starts better); evaluations per pass 2.41 -> 2.37; evaluations bought 110.2 -> 66.6  (rule not met)
+test 4 0 tick half B: passes per 100 sessions 6.74 at once -> 4.33 waiting (0 of 60 starts better); evaluations per pass 2.20 -> 1.95; evaluations bought 147.8 -> 83.8  (rule not met)
+test 4 1 tick half A: passes per 100 sessions 6.23 at once -> 3.99 waiting (0 of 60 starts better); evaluations per pass 2.44 -> 2.35; evaluations bought 111.5 -> 69.3  (rule not met)
+test 4 1 tick half B: passes per 100 sessions 6.74 at once -> 4.51 waiting (0 of 60 starts better); evaluations per pass 2.22 -> 1.91; evaluations bought 148.8 -> 85.7  (rule not met)
+test 4: sessions that qualify (last 5 at -$206 or less, 0 tick): 256 of 762 in half A, 321 of 1027 in half B
+test 4 verdict: not recommended

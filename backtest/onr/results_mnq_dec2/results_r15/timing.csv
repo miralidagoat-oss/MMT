@@ -1,0 +1,9 @@
+slip_ticks,half,policy,starts,passes_per_100_sessions,evaluations_per_pass,passes_per_100_sessions_pooled,evaluations_per_pass_pooled,evaluations,passes,sessions
+0,A,at once,60,6.233,2.413,6.234,2.412,110.2,45.7,732.5
+0,A,wait for a weak 5 sessions,60,3.835,2.371,3.836,2.37,66.6,28.1,732.5
+0,B,at once,60,6.739,2.202,6.739,2.202,147.8,67.2,996.5
+0,B,wait for a weak 5 sessions,60,4.326,1.947,4.326,1.947,83.8,43.1,995.5
+1,A,at once,60,6.235,2.44,6.237,2.44,111.5,45.7,732.5
+1,A,wait for a weak 5 sessions,60,3.986,2.347,3.987,2.346,69.3,29.6,741.5
+1,B,at once,60,6.739,2.216,6.739,2.216,148.8,67.2,996.5
+1,B,wait for a weak 5 sessions,60,4.512,1.908,4.512,1.908,85.7,44.9,995.5

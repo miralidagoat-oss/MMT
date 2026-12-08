@@ -1,6 +1,6 @@
-# Claude duet: hand-off write-up (Dec 7 2026)
+# Claude duet: hand-off write-up (Dec 8 2026)
 
-For another Claude (or anyone) picking up this project from the session that ran rounds 10–14. Everything here is in
+For another Claude (or anyone) picking up this project from the session that ran rounds 10–15. Everything here is in
 the repo; the full detail of every result is in `backtest/onr/README.md` (newest first under *Verdict*).
 
 ## The project
@@ -25,7 +25,37 @@ the repo; the full detail of every result is in `backtest/onr/README.md` (newest
   13–14 VXN daily closes from Cboe (`VXN_History.csv`).
 - Cite web sources with links when web search is used.
 
-## Round 14 (the last round): everything against everything
+## Round 15 (the last round, Dec 8 2026): four ideas from the recommendations research
+
+The user asked for realistic recommendations after heavy research, and for every strategy found to be backtested.
+The published strategies (ORB, intraday momentum, overnight drift, gap fades, VWAP, mean reversion, calendar days,
+indicator mixes) were round 7 (only the 5-minute ORB helped in the accounts; it is the indicator's ORB leg). Four new
+ideas were pre-registered in `backtest/onr/PREREG_R15.md` and run by `backtest/onr/r15_tests.py`
+(`results_mnq_dec2/results_r15/`, about 15 minutes on 4 cores) at 0 and 1 tick:
+
+- **Topstep's optional daily loss limit at Combine checkout** (it doubles the XFA payout cap): worth taking at 150K
+  (the same trades, cap $5,000 → $10,000: +$6,662 to +$16,847 a year, worst 12 months better in every case; at 1 tick
+  the worst calendar year is lower), not at 50K (its $1,000 limit cuts the day's legs: about $13,000 a year less since
+  Dec 2019). Only new Combines with the limit chosen at checkout qualify; whether Topstep still runs the offer is not
+  known. The indicator quotes the normal caps.
+- **Lucid's daily loss limit** ($600 / $1,200): not free by the pre-registered count (the evaluation stop sits right at
+  the limit, so 1 tick of slippage ends $0.50 a contract past it; 50K funded days pass it by the commission on 1.8 in
+  1,000 account-days). Every overshoot of more than $50 came from the limit-down nights of Mar 9 and 16 2020. In money
+  it changes a few dollars; the user's Lucid accounts have it on (cheaper, on-demand payouts).
+- **The overnight trade longs only:** no in funded accounts (worse at Lucid in all four columns, no better than 100
+  random-skip placebos at either firm) and no in 25K evaluations. 50K evaluations passed the rule (both halves, both
+  ticks, above 96–100 of 100 placebos) but in-sample (round 14 found the long/short gap in the same data): rerun the
+  50K evaluation sweep on the sessions after Nov 20 2026 alone once a year of them exists (about Dec 2027); adopt for
+  50K evaluations only if long only beats as built on both measures there.
+- **Starting an evaluation only after a weak 5 sessions:** no (33–39% fewer passes for the time, 2–14% fewer
+  evaluations per pass).
+
+Checks: the published Topstep and Lucid pools reproduced at every start date, round 12's evaluation figures exactly,
+the long-only switch equal to a hide-the-shorts session copy, every evaluation equal to Lucid's rules written out
+separately, round 14's evaluations equal to a fresh run, the timing simulation two ways, and all 32 pool net-a-year
+figures recomputed with separate cash code (`r15_check.py`). Nothing changes in the indicator (still v2.7.6).
+
+## Round 14: everything against everything
 
 The user asked for correlations "between ANYTHING whether its plan sizes trade length dry stretch length trade money
 amount endings times literally everything". Pre-registered in `backtest/onr/PREREG_R14.md`; script
@@ -111,6 +141,9 @@ ONR_OD_K=0.05 python3 -I everything_scan.py DIR_WITH_NQFUT_AND_SPXUSD_NPZ VXN_Hi
 
 ## Open items
 
-- Nothing pending from the user after round 14.
+- Nothing pending from the user after round 15.
+- About Dec 2027: round 15's 50K-evaluation long-only check on the new sessions (rule above).
+- If the user reaches the Topstep 150K step while Topstep still doubles the caps for the daily loss limit: an
+  indicator setting for the doubled payout cap.
 - Optional, only if asked: an indicator "panel position" input; other markets (S&P 500, crude, gold against NQ) with a
   coin-flip baseline.

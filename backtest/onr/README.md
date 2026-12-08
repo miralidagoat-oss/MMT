@@ -6,6 +6,21 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 15 (Dec 8 2026): one firm option worth taking at 150K; nothing for the indicator.** You asked for realistic
+  recommendations and for every strategy idea to be backtested. The published strategies the research found are round
+  7's (only the 5-minute ORB helped in the accounts: it is the ORB leg). Four new ideas, pre-registered in
+  `PREREG_R15.md`, were run at 0 and 1 tick:
+  - Topstep's daily loss limit at checkout, which doubles the XFA payout cap: worth taking at 150K (the same trades,
+    the cap $5,000 → $10,000: +$6,662 to +$16,847 a year and a better worst 12 months in every case), not at 50K (its
+    $1,000 limit cuts the day's trades: about $13,000 a year less since Dec 2019).
+  - Lucid's daily loss limit: not free by the count written before the test, because the evaluation's stop sits right
+    at the limit and 1 tick of slippage ends $0.50 a contract past it. Every larger overshoot came from the limit-down
+    nights of Mar 9 and 16 2020. Keep it on your accounts.
+  - The overnight trade longs only: no for funded accounts (worse at Lucid, no better than random skips at either
+    firm) and for 25K evaluations. 50K evaluations passed the rule, but in-sample: checked again after a year of new
+    sessions.
+  - Starting an evaluation only after a weak 5 sessions: no (33–39% fewer passes for the time).
+  - The indicator stays v2.7.6. See *Round 15* below.
 - **Everything rerun, the code checked and the website updated (Dec 8 2026; website v40).** You asked for the website
   updated, everything run again, and every error and mistake checked.
   - Your data: `NQFUT.npz`, `NQFUT_V.npz` and `SPXUSD.npz`, rebuilt from your two parquet files, came out identical,
@@ -222,6 +237,160 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Round 15: four ideas from the Dec 8 research (Dec 8 2026; `PREREG_R15.md`, `r15_tests.py` → `results_mnq_dec2/results_r15/`)
+
+You asked for realistic recommendations after heavy research, and for every strategy the research turned up to be
+backtested with realistic results. The published strategies it found (the opening range breakout, intraday momentum,
+the overnight drift, gap fades, VWAP, mean reversion, calendar days and 402 indicator mixes) were already run on this
+file in round 7: 13 families, 1,556 configurations, picked on 2019–22 and judged once on 2023–26 with $1.00 a round
+turn and 1 tick on every fill. Only the 5-minute opening range breakout helped inside the accounts, and it is the
+indicator's ORB leg. Four ideas were new. They were written into `PREREG_R15.md` and committed before any result, then
+run on the MNQ file (Dec 20 2019 – Nov 20 2026, drive 0.05, $1.00 a round turn) at 0 and 1 tick of slippage on every
+fill. Halves: A before Dec 1 2022, B from Dec 1 2022.
+
+### 1. Topstep's daily loss limit at checkout, with its doubled payout caps: yes at 150K, no at 50K
+
+Since Jun 2 2026 (sold as limited-time; whether it still runs is not known here), a Combine bought with Topstep's
+optional daily loss limit ($1,000 at 50K, $3,000 at 150K) earns an XFA whose payout cap is doubled (Standard path:
+$2,000 → $4,000 at 50K, $5,000 → $10,000 at 150K). Tested on `topstep_sim.py`'s pool (5 XFAs + 5 Combines, Standard
+payouts, No Activation Fee path, 12 start dates per window), with the Combine's stop and the XFA's day budget kept
+inside the limit (`topstep_dll.csv`):
+
+| net a year (worst 12 months) | last 5 years, 0 tick | last 5 years, 1 tick | since Dec 2019, 0 tick | since Dec 2019, 1 tick |
+|---|---|---|---|---|
+| 50K as published | $69,077 ($13,491) | $62,411 ($8,234) | $86,920 ($13,301) | $82,760 ($7,474) |
+| 50K with the limit | $69,175 ($15,504) | $64,012 ($6,402) | $74,069 ($15,504) | $69,049 ($6,402) |
+| 150K as published | $177,869 ($3,633) | $158,243 ($14,726) | $182,895 ($3,633) | $159,636 ($14,726) |
+| 150K with the limit | $194,716 ($28,643) | $168,561 ($41,614) | $194,368 ($28,643) | $166,298 ($41,614) |
+
+- **50K: not worth taking.** The $1,000 limit is below the plan's $1,200 of day risk, so the XFAs take fewer legs
+  (the overnight trade and the pyramid no longer fit in one day). The doubled cap hardly matters there: accounts are
+  paid as soon as they qualify, before half the balance reaches $2,000 (payouts at the cap 47% → 4%, average payout
+  $1,635 → $1,759 over the last 5 years). The Combine passes more often with its smaller stop (40.4% → 45.6%), but
+  since Dec 2019 the plan makes about $13,000 a year less, and the worst 12 months are lower at 1 tick.
+- **150K: worth taking where Topstep offers it.** The plan's day risk at 150K ($2,700) is already inside $3,000, so
+  the trades are the same and only the cap changes. Half the balance often passes $5,000 at that size (33–42% of
+  payouts were at the cap): with $10,000 more money leaves the accounts before a bad stretch can take it. Net a year
+  +$6,662 to +$16,847 and the worst 12 months higher in all four columns. Not everything is better: over the last 5
+  years at 1 tick the worst calendar year is lower ($100,983 → $88,198; at 0 tick higher, $88,063 → $128,985) and the
+  deepest drop a little deeper ($22,133 → $24,652).
+- Only new Combines with the limit chosen at checkout get the doubled cap (third-party pages; check Topstep's payout
+  policy page when you buy). The indicator's payout line quotes the normal caps: at the 150K step it would need a
+  setting for the doubled one.
+
+### 2. Lucid's daily loss limit: not "free" by the count written before the test, but only by a few dollars
+
+Lucid's Flex daily loss limit ($600 at 25K, $1,200 at 50K; third-party pages call it soft: trading stops for the
+session, the account stays open) is the plan's own day budget, so the planned trades are the same. Counted: traded
+account-days that lost more than the limit anyway, for evaluations and funded accounts started on every session,
+each traded alone (`dll_days.csv`; per 1,000 traded account-days):
+
+| | traded account-days (0 tick) | past the limit, 0 tick | past the limit, 1 tick | by more than $10 (0 / 1 tick) |
+|---|---|---|---|---|
+| 25K evaluations | 9,740 | 4 (0.41) | 1,655 (170) | 4 / 4 |
+| 25K funded | 38,836 | 31 (0.80) | 30 (0.82) | 10 / 8 |
+| 50K evaluations | 9,393 | 4 (0.43) | 1,912 (204) | 4 / 17 |
+| 50K funded | 36,652 | 65 (1.77) | 63 (1.81) | 14 / 15 |
+
+- **By the pre-registered rule (fewer than 1 in 1,000 account-days at 0 and 1 tick) it is not a free choice** at
+  either size: the evaluations fail at 1 tick, and the 50K funded accounts at both.
+- **Why, and what it costs.** The evaluation's stop is set so that a stop-out loses exactly the limit, commission
+  included. Filled 1 tick worse, it ends $0.50 a contract past it ($10 at most at 25K, $20 at 50K). A soft limit
+  closes the position when the loss reaches the limit, which for these trades is the moment the stop is hit, give or
+  take that tick, and the evaluation trades once a session, so nothing later is locked out. The funded overshoots of
+  a few dollars are the commission and, at 1 tick, the slippage (the day budget counts the stops, not those). Every
+  overshoot of more than $50 (at 0 tick, every one of more than $10) came from two sessions, the limit-down nights of
+  Mar 9 and Mar 16 2020, when the price gapped through the stops: no limit could have stopped those. Round 9's intraday
+  check (25K funded, every session, every bar) found the limit reached on 2 of 1,694 sessions; flattening at the limit
+  would have added $54.71 in all.
+- So keeping the limit on (your Lucid 25K accounts have it: it is the cheaper option and allows on-demand payouts)
+  cost a few dollars over 7 years in these tests, not trades. Only end-of-day losses were counted at 50K: a day whose
+  open loss touched $1,200 a few dollars before the last stop and then recovered was not looked for there. The same
+  holds at Topstep 50K with its $1,000 limit (test 1's settings): 2 Combine days past it at 0 tick (Mar 16 2020) and
+  23 XFA account-days (all Mar 9 2020).
+
+### 3. The overnight trade longs only: no for funded accounts and 25K evaluations; 50K evaluations wait for new data
+
+Round 14 found the overnight evaluation trade's longs won 68% / 57% of the time and its shorts 47% / 42%. Here the
+254 short signals of the 591 were skipped (the 09:35 drive may then trade in an evaluation, as on any night without
+an overnight trade). Control: 100 placebos that each skip 254 overnight signals chosen at random (on average 109 of
+them shorts). In brackets: how many of the 100 placebos long only beat.
+
+Evaluations started on every session (round 12's measures; `longs_evals.csv`):
+
+| | half A, 0 tick | half B, 0 tick | half A, 1 tick | half B, 1 tick |
+|---|---|---|---|---|
+| 25K passes per 100 sessions | 5.99 → 6.37 (98) | 6.31 → 6.59 (53) | 5.89 → 6.20 (97) | 6.23 → 6.51 (49) |
+| 25K pass rate | 41.2% → 40.8% (92) | 43.6% → 45.8% (71) | 40.7% → 40.2% (90) | 43.0% → 45.3% (72) |
+| 50K passes per 100 sessions | 5.09 → 5.87 (100) | 6.07 → 6.38 (99) | 4.96 → 5.84 (100) | 5.96 → 6.31 (100) |
+| 50K pass rate | 35.6% → 37.8% (99) | 39.3% → 40.4% (96) | 34.6% → 37.7% (99) | 38.4% → 39.9% (98) |
+
+Pools, net a year, the funded accounts' overnight trade long only (`longs_pools.csv`):
+
+| | last 5 years, 0 tick | last 5 years, 1 tick | since Dec 2019, 0 tick | since Dec 2019, 1 tick |
+|---|---|---|---|---|
+| Lucid 50K (40%, closed after the 4th payout) | $60,600 → $52,293 (19) | $50,486 → $42,884 (1) | $62,566 → $58,284 (43) | $53,043 → $49,955 (5) |
+| Topstep 50K (Standard, No Activation Fee) | $69,077 → $63,472 (13) | $62,411 → $66,845 (44) | $86,920 → $88,509 (53) | $82,760 → $83,744 (66) |
+
+- **Funded accounts: no.** Less money at Lucid in all four columns, and at both firms no better than skipping 254
+  random overnight trades (placebo averages $57,302 / $53,337 / $59,173 / $55,007 at Lucid, $73,410 / $68,221 /
+  $88,390 / $81,262 at Topstep).
+- **25K evaluations: no.** Faster in both halves, but the pass rate fell in 2019–22, and in 2022–26 random skips did
+  as well.
+- **50K evaluations: passed the rule** (both measures, both halves, 0 and 1 tick, above 96–100 of the 100
+  placebos). But the long/short difference was found in this same data (round 14), so this is in-sample, and as
+  pre-registered nothing enters the indicator on it. The check, fixed now: once a year of sessions after Nov 20 2026
+  exists (about Dec 2027), rerun the 50K evaluation sweep on the new sessions alone; long only goes into 50K
+  evaluations only if it beats as built on both measures there. A year can catch a large failure, not prove the gain.
+- Shown, not judged (no placebos): long only in the evaluations and the funded accounts together made $53,801 /
+  $47,719 / $59,545 / $54,180 at Lucid (less than as built in three columns) and $69,430 / $72,657 / $92,664 /
+  $87,608 at Topstep (more in all four): the Combines pass more often, as the 50K evaluations above do.
+
+### 4. Starting an evaluation only after a weak 5 sessions: no
+
+Round 14's weak finding: a 25K evaluation started after the evaluation trade's last 5 sessions totalled −$206 or less
+passed 47% / 51% of the time. Here one Lucid 25K slot (40%) was started at each of the first 60 sessions of each half,
+either buying the next evaluation as soon as the slot frees, or only on a session whose last 5 total −$206 or less
+(about a third of sessions: 256 of 762 in half A, 321 of 1,027 in half B), with the waiting counted as time used
+(`timing.csv`):
+
+| | half A, 0 tick | half B, 0 tick | half A, 1 tick | half B, 1 tick |
+|---|---|---|---|---|
+| passes per 100 sessions | 6.23 → 3.84 | 6.74 → 4.33 | 6.23 → 3.99 | 6.74 → 4.51 |
+| evaluations per pass | 2.41 → 2.37 | 2.20 → 1.95 | 2.44 → 2.35 | 2.22 → 1.91 |
+
+Waiting buys 2–14% fewer evaluations per pass but passes 33–39% less often per session, and no start did better
+waiting (the 60 starts share most of their evaluations, so that is not 60 separate results, but the gap is large).
+Buy the next evaluation when the slot frees.
+
+### Checks (all passed before anything was written)
+
+- The published pools were reproduced at every one of their start dates: Topstep 50K and 150K and the Lucid 50K plan,
+  both windows, net a year, worst full year, worst 12 months, longest wait and deepest drop: 72 runs. Their means
+  equal `topstep.csv` ($69,077 a year at 50K over the last 5 years) and `lucid_5y.csv` (B5-stop4, $60,600). The
+  script's pool, which can give the evaluations and the funded accounts different session data, gives
+  `research4.sim_pool`'s events exactly (120 runs).
+- Round 12's Lucid 25K and 50K evaluation figures (started, passed, finished, sessions used, passes per 100 sessions,
+  pass rate; both halves, 0 and 1 tick) were reproduced exactly.
+- Long only through the engine's own switch equals long only through a session copy that hides the short signals,
+  on every evaluation's daily $ and every pool event (196 sweeps and pool runs). Each placebo hides exactly 254
+  signals.
+- Every evaluation of every sweep (737,068) equals Lucid's rules written out separately on its daily $.
+- Round 14's 1,787 Lucid 25K evaluations (result, sessions used, last-5 total) equal a fresh run, and the timing
+  simulation agrees start by start (480 runs) between a loop over round 14's file and a separately written walk over
+  arrays.
+- Separately (`r15_check.py`), all 32 net-a-year figures in `topstep_dll.csv` and `longs_pools.csv` (as built,
+  with the limit and funded long only) were recomputed from the event lists with cash code written apart from
+  `topstep_sim.py`: equal within $1.
+
+### Reproduce (about 15 minutes on 4 cores)
+
+```bash
+cd backtest/onr
+ONR_OD_K=0.05 python3 -I r15_tests.py DIR_WITH_NQFUT_AND_SPXUSD_NPZ results_mnq_dec2/results_r15
+ONR_OD_K=0.05 python3 -I r15_check.py DIR_WITH_NQFUT_AND_SPXUSD_NPZ results_mnq_dec2/results_r15   # the independent check
+```
 
 ## Everything rerun and the website v40 (Dec 8 2026; `rerun_all.sh`, `site_v40.py` → `results_mnq_dec2/results_site_v40/`, `site_v40/`)
 

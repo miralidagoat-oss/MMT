@@ -1,5 +1,5 @@
 #!/bin/bash
-# Rerun every result the indicator, the website and rounds 10-14 use, in place, as the README's Reproduce blocks do,
+# Rerun every result the indicator, the website and rounds 10-15 use, in place, as the README's Reproduce blocks do,
 # then rebuild the indicator and the website's files and check them. Afterwards `git status` / `git diff` shows any
 # result that changed (Dec 8 2026: none, except 38 per-start run files that gained 8 month-18 columns; README
 # "Everything rerun"). scale_sizes.py reuses its saved runs on unchanged data and drive_sweep.py skips settings whose
@@ -10,7 +10,8 @@
 #   LD       the last 53 sessions (MNQ_5m_60d.npz) with NQFUT.npz and SPXUSD.npz beside them
 #   VXN_CSV  Cboe's VXN_History.csv (rounds 11, 13 and 14)
 #   LOG_DIR  one log per step and summary.txt (default: a new folder under /tmp)
-# Five lanes run side by side (about 25 minutes on 4 cores), then the steps that read their results, in order.
+# Five lanes run side by side (about 25 minutes on 4 cores), then the steps that read their results, in order, then
+# round 15 and its independent check (about 20 minutes: it runs its own 4 processes).
 set -u
 FD=$1; LD=$2; VX=$3; L=${4:-$(mktemp -d)}
 cd "$(dirname "$0")"
@@ -91,5 +92,8 @@ git reset -q HEAD -- ../../indicators/onr_book.pine ../../indicators/onr_book_ad
 # the website: v39's 39 files (with the checks of the indicator's quoted figures), then v40's Research page
 run site_v39 python3 -I site_v39.py $O/results_site_v39
 run site_v40 python3 -I site_v40.py $O/results_site_v40 site_v40
+# round 15 (Dec 8 2026): its four tests, then the net-a-year figures recomputed with separately written cash code
+run r15 $K python3 -I r15_tests.py "$FD" $O/results_r15
+run r15_check $K python3 -I r15_check.py "$FD" $O/results_r15
 echo "ALL DONE $(date +%T)" >> "$S"
 grep END "$S" | grep -v "rc=0" || echo "every step exited 0"
