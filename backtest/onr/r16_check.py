@@ -40,22 +40,6 @@ def bars(S, d):
     return {int(m): (o[a + q], h[a + q], l[a + q], c[a + q]) for q, m in enumerate(mins)}
 
 
-def hold(bs, side, entry, stop, first_min, exit_open_min):
-    """Hold from the bar starting at first_min. Out at a bar's open beyond the stop (gap) or at the stop when touched;
-    else at the open of the first bar at or after exit_open_min, or the last bar's close if the session ends first."""
-    last = None
-    for m in sorted(bs):
-        if m < first_min:
-            continue
-        if m >= exit_open_min:
-            return bs[m][0]
-        op, hi, lo, cl = bs[m]
-        last = cl
-        if stop is not None and ((side == 1 and lo <= stop) or (side == -1 and hi >= stop)):
-            return op if (side == 1 and op <= stop) or (side == -1 and op >= stop) else stop
-    return last if last is not None else entry
-
-
 def f9s(S, d, slip):
     """Monday: long at the close of the 09:25 bar, stop 0.5 ADR below, out at the close of the last bar before 16:00."""
     if day_of(d).weekday() != 0 or np.isnan(S.S[d]["adr"]):
