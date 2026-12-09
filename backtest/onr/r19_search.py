@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Round 16 (PREREG_R16.md): a large search for legs that beat or join the ONR book, on the user's MNQ file.
+"""Round 19 (PREREG_R19.md): a large search for legs that beat or join the ONR book, on the user's MNQ file.
 
 usage:
-  ONR_OD_K=0.05 python3 -I r16_search.py selftest DATA_DIR          # parity with the book's legs, fills, look-ahead
-  ONR_OD_K=0.05 python3 -I r16_search.py screen DATA_DIR OUT_DIR    # every configuration, the picks, one OOS look
+  ONR_OD_K=0.05 python3 -I r19_search.py selftest DATA_DIR          # parity with the book's legs, fills, look-ahead
+  ONR_OD_K=0.05 python3 -I r19_search.py screen DATA_DIR OUT_DIR    # every configuration, the picks, one OOS look
   DATA_DIR holds NQFUT_V.npz (research7.py prep), NQFUT.npz and SPXUSD.npz.
 
-13 families, about 11,000 configurations (PREREG_R16.md lists every grid). N1-N9 are new legs; N10-N13 are new
+13 families, 10,707 configurations (PREREG_R19.md lists every grid). N1-N9 are new legs; N10-N13 are new
 versions of the book's overnight trade, IB, 09:35 drive and ORB leg, each grid holding the leg as built. Conventions,
 costs and statistics are research7's (strict fills, $1.00 a round turn and 1 tick a market or stop fill, net points /
 ADR per session, design Dec 20 2019 - Dec 30 2022, OOS Jan 3 2023 - Nov 20 2026), with stop entries corrected (a bar
@@ -658,7 +658,7 @@ def _after(T, mins):
 
 
 def configs():
-    """Every configuration of PREREG_R16, in a fixed order. Each: fam, id, kind ('single' or 'window'), parameters."""
+    """Every configuration of PREREG_R19, in a fixed order. Each: fam, id, kind ('single' or 'window'), parameters."""
     out = []
 
     def add(fam, cid, kind, **p):

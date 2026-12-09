@@ -1,4 +1,4 @@
-# Round 16 pre-registration: a large search for legs that beat or join the ONR book (written 2026-12-09, before any result)
+# Round 19 pre-registration: a large search for legs that beat or join the ONR book (written 2026-12-09, before any result)
 
 ## Why
 
@@ -27,7 +27,7 @@ proves necessary (a rule that cannot be computed) is added at the end under a da
   the sessions with a finite ADR; $ at 1 MNQ shown.
 - Periods: design Dec 20 2019 - Dec 30 2022; out of sample (OOS) Jan 3 2023 - Nov 20 2026 (research7's split).
 
-## The families (every grid fixed here; `r16_search.py`'s `configs()` builds them in this order and asserts the count)
+## The families (every grid fixed here; `r19_search.py`'s `configs()` builds them in this order and asserts the count)
 
 Times are ET. ADR multiples are of that session's ADR. "Exit 16:00" means the open of the 16:00 bar.
 
@@ -150,3 +150,9 @@ month's last session) were computed from whether a next session exists in the da
 exchange calendar and the FOMC schedule are published in advance, so every N7 flag now comes from the full calendar of
 the bar file (`calendar_flags`), and check 3 now compares entries in both directions (an entry before the cut in either
 run must be identical in the other). With that, the self-test passes: 28,346 entries checked, none different.
+
+## Dec 9 2026, before any result: renamed from round 16 to round 19
+
+When this plan was first pushed, another session had already pushed its own rounds 16, 17 and 18 to this branch
+(`PREREG_R16.md` there is its sleeve search). This search was renamed round 19 (`PREREG_R19.md`, `r19_search.py`,
+results in `results_mnq_dec2/results_r19/`); nothing else in it changed.
