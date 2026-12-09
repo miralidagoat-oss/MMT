@@ -1,0 +1,93 @@
+{
+ "N1": [
+  "N1|ref:ro|T:15:00|X:15:30|q:0.2|mom|stop:0.0",
+  "N1|ref:pc|T:06:00|X:07:00|q:0.5|rev|stop:0.0",
+  "N1|ref:go|T:06:00|X:07:00|q:0.35|rev|stop:0.0",
+  "N1|ref:ro|T:13:30|X:15:30|q:0.2|mom|stop:0.0",
+  "N1|ref:pc|T:13:30|X:15:30|q:0.5|mom|stop:0.25"
+ ],
+ "N2": [
+  "N2|or60|until13:00|stop:0.3adr|tgt2.0R|with_gap",
+  "N2|or45|until13:00|stop:0.3adr|tgt2.0R|with_gap",
+  "N2|or45|until13:00|stop:0.2adr|tgt3.0R|with_gap",
+  "N2|or60|until13:00|stop:0.3adr|tgt1.5R|with_gap",
+  "N2|or60|until15:00|stop:0.3adr|tgt2.0R|with_gap"
+ ],
+ "N3": [
+  "N3|on|failed|until15:00|stop0.1|tgt0.0R",
+  "N3|on|failed|until13:00|stop0.1|tgt0.0R",
+  "N3|on|failed|until15:00|stop0.2|tgt0.0R",
+  "N3|on|failed|until13:00|stop0.2|tgt0.0R",
+  "N3|pc|fade|until13:00|stop0.2|tgt0.0R"
+ ],
+ "N4": [
+  "N4|pull|from11:00|until15:00|n3|stop0.25|tgt3.0R",
+  "N4|pull|from10:00|until15:00|n3|stop0.25|tgt3.0R",
+  "N4|pull|from10:00|until15:00|n6|stop0.1|tgt0.0R",
+  "N4|pull|from11:00|until15:00|n3|stop0.25|tgt0.0R",
+  "N4|pull|from10:00|until15:00|n6|stop0.25|tgt3.0R"
+ ],
+ "N5": [
+  "N5|move3b_0.3|follow|from11:00|until12:00|hold6|stop0.25",
+  "N5|rsi2_5|follow|from10:00|until15:00|hold3|stop0.25",
+  "N5|rsi2_5|follow|from10:00|until12:00|hold12|stop0.25",
+  "N5|rsi2_5|follow|from10:00|until12:00|hold3|stop0.25",
+  "N5|move12b_0.3|follow|from09:45|until15:00|hold3|stop0.25"
+ ],
+ "N6": [
+  "N6|asia18-03|breakout|until06:00|exit09:30|stop:0.15adr|tgt1.0R",
+  "N6|asia18-03|breakout|until06:00|exit08:30|stop:0.15adr|tgt1.0R",
+  "N6|asia18-03|breakout|until06:00|exit08:30|stop:0.25adr|tgt1.0R",
+  "N6|asia18-03|breakout|until06:00|exit08:30|stop:0.15adr|tgt2.0R",
+  "N6|asia18-03|breakout|until08:00|exit08:30|stop:0.25adr|tgt1.0R"
+ ],
+ "N7": [
+  "N7|month_start|18:10-09:30|long|stop0.0",
+  "N7|friday|14:00-16:00|long|stop0.0",
+  "N7|opex|09:30-12:00|short|stop0.0",
+  "N7|nfp|14:00-16:00|long|stop0.0",
+  "N7|nfp|14:00-16:00|long|stop0.5"
+ ],
+ "N8": [
+  "N8|T:10:30|q0.1|follow|X:16:00|stop0.25",
+  "N8|T:10:30|q0.05|follow|X:16:00|stop0.25",
+  "N8|T:14:00|q0.05|follow|X:16:00|stop0.0",
+  "N8|T:14:00|q0.1|follow|X:16:00|stop0.0",
+  "N8|T:13:00|q0.2|follow|X:16:00|stop0.25"
+ ],
+ "N9": [
+  "N9|11:30-13:30|breakout|until15:30|stop:edge|tgt0.0R",
+  "N9|11:30-13:30|breakout|until15:00|stop:edge|tgt0.0R",
+  "N9|12:00-14:00|breakout|until15:30|stop:edge|tgt2.0R",
+  "N9|12:00-14:00|breakout|until15:30|stop:edge|tgt0.0R",
+  "N9|11:30-13:30|breakout|until15:30|stop:edge|tgt2.0R"
+ ],
+ "N10": [
+  "N10|in18:10|out03:00|stop0.0|tgt0.0R",
+  "N10|in20:00|out03:00|stop0.5|tgt0.0R",
+  "N10|in20:00|out03:00|stop0.35|tgt0.0R",
+  "N10|in18:10|out03:00|stop0.35|tgt0.0R",
+  "N10|in18:10|out03:00|stop0.75|tgt0.0R"
+ ],
+ "N11": [
+  "N11|ib60|until13:00|drive|stop:mid|tgt0.35",
+  "N11|ib90|until13:00|drive|stop:mid|tgt0.35",
+  "N11|ib60|until13:00|drive|stop:mid|tgt0.5",
+  "N11|ib60|until13:00|both|stop:0.25adr|tgt0.5",
+  "N11|ib90|until13:00|both|stop:mid|tgt0.35"
+ ],
+ "N12": [
+  "N12|at09:35|k0.05|stop0.25|add0.15|trail0.5",
+  "N12|at10:00|k0.1|stop0.25|add0.25|trail0.5",
+  "N12|at10:00|k0.1|stop0.25|add0.25|trail0.0",
+  "N12|at10:00|k0.1|stop0.35|add0.25|trail0.0",
+  "N12|at10:00|k0.1|stop0.35|add0.25|trail0.5"
+ ],
+ "N13": [
+  "N13|or5|f0.05|stop0.1|tgt10.0R",
+  "N13|or5|f0.0|stop0.1|tgt10.0R",
+  "N13|or5|f0.05|stop0.1|tgt20.0R",
+  "N13|or5|f0.05|stop0.1|tgt0.0R",
+  "N13|or15|f0.05|stop0.1|tgt10.0R"
+ ]
+}

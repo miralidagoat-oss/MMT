@@ -1,0 +1,24 @@
+sessions 2019-12-02 - 2026-11-20; design to 2022-12-30, OOS 2023-01-03 - 2026-11-20; 10707 configurations: N1 3620, N2 2250, N3 243, N4 288, N5 1080, N6 264, N7 384, N8 156, N9 192, N10 754, N11 900, N12 384, N13 192
+design statistics done
+picks (best design t): N1 N1|ref:ro|T:15:00|X:15:30|q:0.2|mom|stop:0.0 (t 3.93); N2 N2|or60|until13:00|stop:0.3adr|tgt2.0R|with_gap (t 3.79); N3 N3|on|failed|until15:00|stop0.1|tgt0.0R (t 1.78); N4 N4|pull|from11:00|until15:00|n3|stop0.25|tgt3.0R (t 2.30); N5 N5|move3b_0.3|follow|from11:00|until12:00|hold6|stop0.25 (t 2.26); N6 N6|asia18-03|breakout|until06:00|exit09:30|stop:0.15adr|tgt1.0R (t 1.59); N7 N7|month_start|18:10-09:30|long|stop0.0 (t 2.94); N8 N8|T:10:30|q0.1|follow|X:16:00|stop0.25 (t 2.72); N9 N9|11:30-13:30|breakout|until15:30|stop:edge|tgt0.0R (t 2.49); N10 N10|in18:10|out03:00|stop0.0|tgt0.0R (t 2.00); N11 N11|ib60|until13:00|drive|stop:mid|tgt0.35 (t 2.97); N12 N12|at09:35|k0.05|stop0.25|add0.15|trail0.5 (t 3.08); N13 N13|or5|f0.05|stop0.1|tgt10.0R (t 3.11)
+check 4: the 13 picks equal the plain-Python rules on every session
+reference book_overnight: OOS t 0.76, net 5.97 ADR
+reference book_pyramid: OOS t 2.85, net 36.35 ADR
+reference book_ib: OOS t 2.64, net 21.01 ADR
+reference F1: OOS t 2.20, net 18.57 ADR
+reference book (3 legs): OOS t 3.62, net 63.33 ADR
+N1: N1|ref:ro|T:15:00|X:15:30|q:0.2|mom|stop:0.0 | design t 3.929 | OOS t 1.967, 724 trades, years [4.794, 0.521, 1.16, 1.837], 2-tick 6.922, control 4.19 | PBO 0.055 DSR 0.043 | -> fails
+N2: N2|or60|until13:00|stop:0.3adr|tgt2.0R|with_gap | design t 3.794 | OOS t 1.812, 471 trades, years [-1.024, 11.154, -1.582, 5.283], 2-tick 13.003, control 13.969 | PBO 0.041 DSR 0.0 | -> fails
+N3: N3|on|failed|until15:00|stop0.1|tgt0.0R | design t 1.783 | OOS t 0.438, 802 trades, years [-1.532, -0.504, 4.24, 1.631], 2-tick 2.282, control 7.41 | PBO 0.048 DSR 0.0 | -> fails
+N4: N4|pull|from11:00|until15:00|n3|stop0.25|tgt3.0R | design t 2.303 | OOS t -0.379, 752 trades, years [6.74, -5.493, -3.27, -1.155], 2-tick -3.857, control 7.929 | PBO 0.577 DSR 0.04 | -> fails
+N5: N5|move3b_0.3|follow|from11:00|until12:00|hold6|stop0.25 | design t 2.257 | OOS t -0.618, 168 trades, years [-1.162, -3.442, 1.024, 1.633], 2-tick -2.28, control 3.693 | PBO 0.388 DSR 0.004 | -> fails
+N6: N6|asia18-03|breakout|until06:00|exit09:30|stop:0.15adr|tgt1.0R | design t 1.595 | OOS t -1.547, 763 trades, years [-1.054, 0.003, -2.992, -2.233], 2-tick -7.43, control 2.167 | PBO 0.424 DSR 0.071 | -> fails
+N7: N7|month_start|18:10-09:30|long|stop0.0 | design t 2.937 | OOS t -1.32, 47 trades, years [-0.142, -0.768, -2.923, -0.796], 2-tick -4.722, control 6.585 | PBO 0.177 DSR 0.15 | -> fails
+N8: N8|T:10:30|q0.1|follow|X:16:00|stop0.25 | design t 2.723 | OOS t 1.394, 598 trades, years [5.953, 10.604, 3.022, -5.668], 2-tick 12.734, control 7.978 | PBO 0.021 DSR 0.052 | -> fails
+N9: N9|11:30-13:30|breakout|until15:30|stop:edge|tgt0.0R | design t 2.486 | OOS t 0.201, 809 trades, years [-1.726, 6.178, -3.166, 0.575], 2-tick 0.266, control 10.552 | PBO 0.061 DSR 0.0 | -> fails
+N10: N10|in18:10|out03:00|stop0.0|tgt0.0R | design t 1.995 | OOS t 1.43, 317 trades, years [1.992, -1.265, 1.345, 5.267], 2-tick 6.728, paired t 0.23, diff years [4.85, -2.88, -0.03, -0.57] | PBO 0.453 DSR 0.368 | -> fails
+N11: N11|ib60|until13:00|drive|stop:mid|tgt0.35 | design t 2.969 | OOS t 1.181, 632 trades, years [-3.109, 5.523, 1.574, 4.579], 2-tick 7.576, paired t -2.53, diff years [-5.14, -3.48, -3.66, -0.17] | PBO 0.142 DSR 0.097 | -> fails
+N12: N12|at09:35|k0.05|stop0.25|add0.15|trail0.5 | design t 3.077 | OOS t 1.659, 742 trades, years [2.547, 7.467, 8.302, 9.387], 2-tick 25.376, paired t -0.86, diff years [-3.11, -4.41, -0.95, -0.18] | PBO 0.4 DSR 0.693 | -> fails
+N13: N13|or5|f0.05|stop0.1|tgt10.0R | design t 3.113 | OOS t 2.198, 742 trades, years [1.986, 5.569, 3.912, 7.106], 2-tick 17.184 | PBO 0.311 DSR 0.796 | -> the leg as built is the best on 2019-22
+PBO over all 10707 configurations: 0.069
+survivors: none

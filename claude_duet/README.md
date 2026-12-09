@@ -1,4 +1,4 @@
-# Claude duet: hand-off write-up (Dec 8 2026)
+# Claude duet: hand-off write-up (Dec 9 2026)
 
 For another Claude (or anyone) picking up this project from the session that ran rounds 10–15. Everything here is in
 the repo; the full detail of every result is in `backtest/onr/README.md` (newest first under *Verdict*).
@@ -25,7 +25,28 @@ the repo; the full detail of every result is in `backtest/onr/README.md` (newest
   13–14 VXN daily closes from Cboe (`VXN_History.csv`).
 - Cite web sources with links when web search is used.
 
-## Round 15 (the last round, Dec 8 2026): four ideas from the recommendations research
+## Round 19 (the last round, Dec 9 2026): a grid search of 10,707 settings; round 18's A09 on the MNQ file
+
+Two sessions worked this branch on Dec 8-9. The other one pushed rounds 16-18 (`PREREG_R16.md`-`PREREG_R18.md`,
+`r16_*` - `r18_*`, `results_fresh_r16/` - `results_fresh_r18/`, on `prep_fresh.py`'s rebuild of NQ data, not the
+user's MNQ file); this one's search became round 19 to avoid a name clash.
+
+- **Round 19** (`PREREG_R19.md`, `r19_search.py` -> `results_mnq_dec2/results_r19/`; self-test then screen, about 3
+  minutes): 13 families on the MNQ file, research7's strict fills; picked on Dec 2019 - Dec 2022, judged once on Jan
+  2023 - Nov 20 2026. Nothing passed (round 7's five tests for new legs; a paired test against the leg as built for
+  new versions of the overnight trade, IB, drive and ORB leg; Benjamini-Hochberg across families). The ORB leg as
+  built was its family's pick. Near miss: late-day momentum, `N1|ref:ro|T:15:00|X:15:30|q:0.2|mom|stop:0.0`, failed
+  only t >= 2 (1.97): watch it, unchanged, on sessions after Nov 20 2026. Checks: parity of the as-built settings with
+  the book's legs, the fill rules, research7._manage against a plain-Python manager on 3,000 random paths, the
+  look-ahead test in both directions (a calendar look-ahead was found and fixed before any result), and every pick
+  recomputed by separately written Python.
+- **A09 on the MNQ file:** round 18's screen and account test rerun unchanged on the user's files
+  (`results_mnq_dec2/results_r18_on_mnq/`): A09 is again the only rule past the Romano-Wolf guard (t 3.45 vs 3.11) and
+  passes round 18's account rule as a funded add-on in Lucid 50K, Topstep 50K and Topstep 150K (not Lucid 25K at 1 tick);
+  `r19_a09_check.py` matches all 1,718 trades with separately written code. Picked on the same years and weak in its one
+  untouched year: the advice is to paper-trade it as a funded add-on, not to add it yet.
+
+## Round 15 (Dec 8 2026): four ideas from the recommendations research
 
 The user asked for realistic recommendations after heavy research, and for every strategy found to be backtested.
 The published strategies (ORB, intraday momentum, overnight drift, gap fades, VWAP, mean reversion, calendar days,
@@ -141,7 +162,8 @@ ONR_OD_K=0.05 python3 -I everything_scan.py DIR_WITH_NQFUT_AND_SPXUSD_NPZ VXN_Hi
 
 ## Open items
 
-- Nothing pending from the user after round 15.
+- Nothing pending from the user after round 19.
+- About Dec 2027: round 19's late-day momentum pick on the new sessions, unchanged; A09's paper-trade record.
 - About Dec 2027: round 15's 50K-evaluation long-only check on the new sessions (rule above).
 - If the user reaches the Topstep 150K step while Topstep still doubles the caps for the daily loss limit: an
   indicator setting for the doubled payout cap.

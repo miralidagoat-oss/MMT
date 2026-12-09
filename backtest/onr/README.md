@@ -6,6 +6,21 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 19 (Dec 9 2026): a grid search of 10,707 settings found nothing that beats or joins the book; round 18's one
+  candidate holds up on your MNQ file but is not proven.** You asked for a huge search for strategies that beat the
+  current legs. `PREREG_R19.md` fixed 13 families before any result: 9 new legs (momentum and reversal at every time of
+  day, opening ranges, prior highs and lows, VWAP, bar patterns, overnight ranges, calendar events, NQ against the
+  S&P 500, the afternoon range) and new versions of the overnight trade, the IB, the drive and the ORB leg.
+  - No new leg passed round 7's five tests on 2023-26, no version of the book's legs beat the leg as built, and no
+    family passed Benjamini-Hochberg: nothing goes to the accounts and nothing changes. The ORB leg as built was its
+    own family's best.
+  - Near miss: late-day momentum (the day's move at least 0.2 ADR at 15:00, traded 15:00-15:30) passed four tests and
+    missed t >= 2 by 0.03. Watch list only: the same rule, unchanged, on the sessions after Nov 20 2026.
+  - Round 18's A09 (another session's search; a fair-value-gap retrace with the day's direction), rerun on your file:
+    again the only one of 252 rules past its guard (t 3.45), and as a funded add-on it passes round 18's account rule in
+    Lucid 50K, Topstep 50K and Topstep 150K. A separately written version matches all 1,718 trades. It was picked on
+    these same years and its one untouched year made a fifth as much: paper-trade it before adding it. The indicator
+    stays v2.7.6. See *Round 19* below.
 - **Round 17 (Dec 8 2026): three new components and two trades a day in the evaluation; one Topstep 50K funded set
   passes, but not because of the new parts, and it changes nothing in your plan.** `PREREG_R17.md` fixed one setting
   each before any run: SMT (NQ makes a new RTH high or low on a bar closing 10:05-15:00 while ES does not, faded), PDL
@@ -262,6 +277,103 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Round 19: a grid search of 10,707 settings for legs that beat or join the book (Dec 9 2026; `PREREG_R19.md`, `r19_search.py` → `results_mnq_dec2/results_r19/`)
+
+You asked for "a huge search, grid search and everything to find potential strategies to add to ONR that beat its
+current strings". 13 families were fixed in `PREREG_R19.md` before any result (committed in d89994e, renamed from
+round 16 in 61eccde because another session had pushed its own rounds 16-18 to this branch, and pushed before the screen
+ran). N1-N9 are new legs; N10-N13 are new versions of the book's own legs (the overnight trade, the IB, the 09:35 drive
+and pyramid, the ORB leg), each grid holding the leg exactly as built. Run on your MNQ file with research7's strict fills: decisions on closed bars,
+market orders at the next open, stop orders at the level or the gapped open, limits need a 1-tick trade-through, $1.00
+a round turn and 1 tick on every market and stop fill. In each family the setting with the best t on Dec 2019 - Dec 2022
+was picked, then judged once on Jan 2023 - Nov 20 2026.
+
+| | family (settings) | the pick on 2019-22 | t 2019-22 | t 2023-26 | trades | $ at 1 MNQ 2023-26 | verdict |
+|---|---|---|---|---|---|---|---|
+| N1 | momentum / reversal map (3,620) | day's move from the 09:30 open >= 0.2 ADR at 15:00 -> with it to 15:30 | 3.93 | 1.97 | 724 | +$5,071 | fails (t < 2 only) |
+| N2 | ORB with stop orders (2,250) | 60-minute range, orders until 13:00, gap's side, stop 0.3 ADR, 2R | 3.79 | 1.81 | 471 | +$8,627 | fails |
+| N3 | prior levels (243) | overnight high / low failed breakout, stop 0.1 ADR | 1.78 | 0.44 | 802 | +$2,861 | fails |
+| N4 | VWAP (288) | pullback to VWAP after 3 closes beyond it, from 11:00 | 2.30 | -0.38 | 752 | -$3,765 | fails |
+| N5 | bar patterns (1,080) | 3-bar move >= 0.3 ADR, followed, 11:00-12:00 | 2.26 | -0.62 | 168 | -$15 | fails |
+| N6 | overnight structure (264) | 18:00-03:00 range breakout to 06:00, out 09:30 | 1.60 | -1.55 | 763 | -$4,737 | fails |
+| N7 | calendar and events (384) | long overnight into a month's first session | 2.94 | -1.32 | 47 | -$2,536 | fails |
+| N8 | NQ against the S&P 500 futures (156) | NQ stronger by >= 0.1 ADR at 10:30 -> with it to 16:00 | 2.72 | 1.39 | 598 | +$5,953 | fails |
+| N9 | afternoon range (192) | 11:30-13:30 range breakout until 15:30 | 2.49 | 0.20 | 809 | +$238 | fails |
+| N10 | the overnight trade's timing (754) | exit at 03:00 instead of 09:30, no stop | 2.00 | 1.43 | 317 | +$5,282 | fails: vs as built, paired t +0.23 |
+| N11 | the IB (900) | stop at the IB's middle, target 0.35 ADR | 2.97 | 1.18 | 632 | +$6,120 | fails: vs as built, paired t -2.53 |
+| N12 | the drive and pyramid (384) | stop 0.25 ADR, trail 0.5 | 3.08 | 1.66 | 742 | +$12,289 | fails: vs as built, paired t -0.86 |
+| N13 | the ORB leg (192) | the leg as built | 3.11 | 2.20 | 742 | +$9,238 | the leg as built is the best |
+
+- **Nothing passed.** No new leg passed the five tests (t >= 2, 3 of 4 years positive, above 95% of 400 random-side
+  copies, positive at 2 ticks, 30 trades), and no version of the book's legs beat the leg as built on 2023-26. No family
+  passes Benjamini-Hochberg at 10% either. So no account test was run (the plan runs it on survivors only), and nothing
+  changes in the indicator.
+- **The book's own legs on the same terms (2023-26, 1 tick):** the overnight trade t 0.76, the pyramid 2.85, the IB
+  2.64, the ORB leg 2.20; the three book legs together 3.62. The new picks that kept a positive t sit below the pyramid
+  and the IB.
+- **The near miss, late-day momentum (N1):** when the day has moved at least 0.2 ADR from the 09:30 open by 15:00, trading
+  its direction 15:00-15:30 passed four of the five tests (all four years positive, above the random-side copies, +6.9
+  ADR at 2 ticks) and missed the fifth by 0.03 (t 1.97). Settings next to it with a larger threshold (0.35 ADR) made more
+  in 2023-26 (t up to 3.5), but choosing them now would be choosing on the test years. Round 7's last-hour momentum
+  (10:00-15:00 direction traded 15:00-16:00) failed. It is a candidate for new data only: the same pick, unchanged, on
+  the sessions after Nov 20 2026.
+- **Many settings were strong in both periods because they are the book:** 53 of the 10,707 had t >= 2 in both, 26 of
+  them versions of the pyramid, 6 of the IB and 3 of the ORB leg (and 12 late-day momentum settings). Some did better
+  than the leg as built in 2023-26 (the ORB leg with a 0.10 ADR threshold: t 3.02 against 2.20), but no family's pick on
+  2019-22 did, and picking the 2023-26 winner now would be choosing on the test years.
+- **Overfitting measures:** the probability of backtest overfitting over all 10,707 settings is 0.069; the picks'
+  deflated Sharpe ratios against their own grids are 0.00 to 0.37, except the versions of the pyramid and the ORB leg
+  (0.69 and 0.80).
+
+### Round 18's candidate, A09, on your MNQ file (`r18_screen.py`, `r18_pools.py`, `r19_a09_check.py` → `results_mnq_dec2/results_r18_on_mnq/`)
+
+Another session's round 18 (pushed to this branch while this round was being set up) screened 252 rules under a
+family-wise guard on a rebuild of NQ data, not your file, and found one: A09, an ICT "fair value gap" retrace with the
+day's direction. In plain terms: on an up day (a bar closing above the RTH open), when a bar between 10:10 and 14:00
+leaves a gap (its low above the high two bars earlier), wait for a later bar within 2 hours (by 15:00) to dip into the
+gap and close above its bottom; buy at the next open, stop 0.02 ADR below the gap, out at 15:55. Mirrored on down days;
+at most one trade a day. Round 18's code was rerun unchanged on your files:
+
+- **The screen:** again the only rule of 252 past the guard, t 3.45 against a critical 3.11 (on the rebuild 3.75 against
+  3.09); 1,718 trades, winning 22% of the time; $10.68 a day per contract in Dec 2019 - Nov 2022 and $13.37 from Dec
+  2022, at 1 tick (rebuild $13.40 / $13.50).
+- **Round 18's account test** (the book in the funded accounts, plus A09): passes in Lucid 50K (+$16,077 / +$12,179 a
+  year in the two halves against noise bands of $12,030 / $1,987, also at 1 tick), Topstep 50K (+$26,017 / +$29,760,
+  bands $6,661 / $6,295) and Topstep 150K (+$112,239 / +$50,269, bands $26,207 / $28,305); fails Lucid 25K (half B at 1
+  tick: -$1,197). On the rebuild it passed Lucid 25K, Topstep 50K and 150K, and failed Lucid 50K. As an evaluation
+  trade it fails everywhere, on both data sets.
+- **Checked:** `r19_a09_check.py` writes A09 out again from its description with a separately written trade manager
+  and equals all 1,718 of round 18's trades on your file (slot, side, entry, stop, exit, $).
+- **What it does not settle:** A09 was picked from 252 rules on these same years (the guard allows for those 252, not
+  for the more than 12,000 settings all the rounds have tried between them); its one untouched year (Nov 2018 - Nov
+  2019, on the rebuild) made a fifth as much (t 0.74); the account test uses the same years. With a daily $ that varies
+  by about $147, confirming $12 a day at t 2 takes about 580 new sessions (over 2 years): a few months of paper trading
+  can catch a large failure, not prove the edge. Round 18's advice stands: keep v2.7.6, paper-trade A09 as a funded
+  add-on before adding it.
+
+### Checks (all passed before any result)
+
+- The as-built settings of N10, N11, N12 and N13 equal research7's strict overnight, IB and pyramid legs and round 7's F1
+  on every session (591, 1,127, 1,314 and 1,314 trades).
+- Hand-made bars through the fill rules; research7's trade manager equals a separately written plain-Python one on
+  3,000 random price paths.
+- Look-ahead: the data cut at 7 moments inside sessions, every setting rerun, every entry before a cut identical in
+  both directions (28,346 entries). The first run caught three calendar flags (the day before an FOMC day, a month's
+  turn and last session) that read the next session in the data; they now come from the full calendar, which is
+  published in advance (dated note in the plan, before any result).
+- Each family's pick recomputed by separately written plain-Python rules (signals and fills) on every session: equal.
+
+### Reproduce (under a minute for the screen; about 2 minutes with the self-test; round 18's screen about a minute)
+
+```bash
+cd backtest/onr
+ONR_OD_K=0.05 python3 -I r19_search.py selftest DIR_WITH_NQFUT_V_AND_SPXUSD_NPZ
+ONR_OD_K=0.05 python3 -I r19_search.py screen DIR_WITH_NQFUT_V_AND_SPXUSD_NPZ results_mnq_dec2/results_r19
+ONR_OD_K=0.05 python3 -I r18_screen.py DIR_WITH_NQFUT_V_AND_SPXUSD_NPZ OUT 4            # round 18, unchanged
+ONR_OD_K=0.05 python3 -I r18_pools.py DIR_WITH_NQFUT_V_AND_SPXUSD_NPZ OUT/pools A09
+ONR_OD_K=0.05 python3 -I r19_a09_check.py DIR_WITH_NQFUT_V_AND_SPXUSD_NPZ OUT/trades_1.csv.gz
+```
 
 ## Round 18: about 250 mechanisms under a family-wise guard (Dec 8-9 2026; `PREREG_R18.md`, `r18_core.py`, `r18_mech.py`, `r18_screen.py`, `r18_check.py`, `r18_oos.py`, `r18_pools.py`, `r18_ladder.py` → `results_fresh_r18/`)
 

@@ -1,0 +1,21 @@
+data: the user's MNQ and S&P 500 futures files (NQFUT_V.npz, SPXUSD.npz); rules: A09
+L25f funded +A09 : A +13,803 (band 2,396, 1 tick +13,205, worst12 +9,733); B +7,542 (band 1,880, 1 tick -1,197, worst12 -9,689) -> no
+L25f eval +A09   : A +1,920 (band 2,396, 1 tick +2,740, worst12 +1,012); B +386 (band 1,880, 1 tick -4,002, worst12 -1,081) -> no
+L25f both +A09   : A +9,757 (band 2,396, 1 tick +13,074, worst12 +3,947); B +9,068 (band 1,880, 1 tick +2,209, worst12 -6,758) -> no
+L50f funded +A09 : A +16,077 (band 12,030, 1 tick +20,871, worst12 +22,190); B +12,179 (band 1,987, 1 tick +20,123, worst12 +10,846) -> ADOPT
+L50f eval +A09   : A +903 (band 12,030, 1 tick -980, worst12 -3,704); B +4,824 (band 1,987, 1 tick +9,675, worst12 +4,472) -> no
+L50f both +A09   : A +27,271 (band 12,030, 1 tick +20,879, worst12 +7,042); B +10,287 (band 1,987, 1 tick +19,582, worst12 +8,710) -> ADOPT
+T50n funded +A09 : A +26,017 (band 6,661, 1 tick +29,176, worst12 +9,777); B +29,760 (band 6,295, 1 tick +25,285, worst12 +9,020) -> ADOPT
+T50n eval +A09   : A -13,815 (band 6,661, 1 tick -15,402, worst12 -30,480); B +9,446 (band 6,295, 1 tick +12,116, worst12 +1,271) -> no
+T50n both +A09   : A +11,460 (band 6,661, 1 tick +14,821, worst12 -14,461); B +32,541 (band 6,295, 1 tick +35,998, worst12 +10,203) -> no
+T150n funded +A09 : A +112,239 (band 26,207, 1 tick +110,985, worst12 +56,747); B +50,269 (band 28,305, 1 tick +35,432, worst12 +50,999) -> ADOPT
+T150n eval +A09   : A -20,645 (band 26,207, 1 tick -9,849, worst12 -41,532); B +292 (band 28,305, 1 tick -13,703, worst12 +20,884) -> no
+T150n both +A09   : A +86,331 (band 26,207, 1 tick +86,648, worst12 +7,920); B +42,931 (band 28,305, 1 tick +43,155, worst12 +58,899) -> ADOPT
+L25f book half A: net a year 30,818
+L25f book half B: net a year 30,051
+L50f book half A: net a year 69,069
+L50f book half B: net a year 57,277
+T50n book half A: net a year 111,786
+T50n book half B: net a year 67,994
+T150n book half A: net a year 205,913
+T150n book half B: net a year 169,078
