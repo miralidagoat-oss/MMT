@@ -1,0 +1,20 @@
+# Scheduled FOMC statement days (the meeting's last day; statement at 14:00 ET), 2017 and 2018, for round 20's check on
+# the NQ futures years (Jan 2017 - Jun 2019; 2019 is in fomc_dates.txt). Source: the Federal Reserve's
+# fomchistorical2017.htm and fomchistorical2018.htm, read 2026-12-09: 8 meetings a year, the statement day taken from
+# each meeting's statement link (monetaryYYYYMMDDa.htm). Neither page lists an unscheduled meeting in these years.
+2017-02-01
+2017-03-15
+2017-05-03
+2017-06-14
+2017-07-26
+2017-09-20
+2017-11-01
+2017-12-13
+2018-01-31
+2018-03-21
+2018-05-02
+2018-06-13
+2018-08-01
+2018-09-26
+2018-11-08
+2018-12-19
