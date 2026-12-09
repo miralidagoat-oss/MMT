@@ -1,0 +1,21 @@
+data: /home/claude/data_fresh
+halves: A 2019-12-20 .. 2022-11-30, B 2022-12-01 .. 2026-11-20
+component SMT half A: 649 trades, 24.8% win, $0.99 a trade per contract (0 tick), correlation with the book's daily $ -0.17
+component SMT half B: 823 trades, 23.9% win, $-6.29 a trade per contract (0 tick), correlation with the book's daily $ -0.043
+component PDL half A: 649 trades, 37.0% win, $9.4 a trade per contract (0 tick), correlation with the book's daily $ 0.238
+component PDL half B: 865 trades, 34.7% win, $8.0 a trade per contract (0 tick), correlation with the book's daily $ 0.328
+component MID half A: 517 trades, 47.2% win, $8.49 a trade per contract (0 tick), correlation with the book's daily $ -0.003
+component MID half B: 666 trades, 42.6% win, $-7.67 a trade per contract (0 tick), correlation with the book's daily $ 0.042
+picks (half A): L25f: eval on+F9s+B1+SMT, funded on+ib+F1+F3+F9s+MID; L50f: eval on+F9s+B1+F3+SMT+MID, funded on+pyr+ib+F1+F3+MID; T50n: eval on+F9s+B1+F3+SMT+MID+x2, funded on+pyr+ib+F1+F3+MID; T150n: eval on+F9s+F3+SMT+x2, funded on+pyr+ib+F1+F3+MID
+L25f eval pick    [on+F9s+B1+SMT | on+pyr+ib]: A +116 (band 2,962, 1 tick -738, worst12 +4,649); B -5,797 (band 3,286, 1 tick -9,242, worst12 -3,837) -> no
+L25f funded pick  [on+od | on+ib+F1+F3+F9s+MID]: A +10,762 (band 2,962, 1 tick +13,375, worst12 +9,438); B +1,039 (band 3,286, 1 tick -5,634, worst12 +3,340) -> no
+L25f both picks   [on+F9s+B1+SMT | on+ib+F1+F3+F9s+MID]: A +18,049 (band 2,962, 1 tick +17,366, worst12 +16,870); B -6,292 (band 3,286, 1 tick -9,217, worst12 +2,729) -> no
+L50f eval pick    [on+F9s+B1+F3+SMT+MID | on+pyr+ib]: A -3,254 (band 5,742, 1 tick +274, worst12 -2,270); B -19,458 (band 17,052, 1 tick -18,073, worst12 -30,372) -> no
+L50f funded pick  [on+od | on+pyr+ib+F1+F3+MID]: A +22,337 (band 5,742, 1 tick +17,006, worst12 +14,958); B -10,030 (band 17,052, 1 tick -5,616, worst12 -17,169) -> no
+L50f both picks   [on+F9s+B1+F3+SMT+MID | on+pyr+ib+F1+F3+MID]: A +24,923 (band 5,742, 1 tick +25,863, worst12 +13,679); B -24,018 (band 17,052, 1 tick -14,424, worst12 -32,111) -> no
+T50n eval pick    [on+F9s+B1+F3+SMT+MID+x2 | on+pyr+ib]: A +678 (band 9,026, 1 tick -710, worst12 -366); B -5,045 (band 6,801, 1 tick -7,681, worst12 -4,417) -> no
+T50n funded pick  [on+od | on+pyr+ib+F1+F3+MID]: A +23,671 (band 9,026, 1 tick +22,007, worst12 +30,456); B +15,049 (band 6,801, 1 tick +21,905, worst12 -7,615) -> ADOPT
+T50n both picks   [on+F9s+B1+F3+SMT+MID+x2 | on+pyr+ib+F1+F3+MID]: A +26,747 (band 9,026, 1 tick +21,185, worst12 +38,402); B +17,047 (band 6,801, 1 tick +21,461, worst12 +750) -> ADOPT
+T150n eval pick    [on+F9s+F3+SMT+x2 | on+pyr+ib]: A -10,254 (band 28,249, 1 tick -10,502, worst12 +43,223); B -37,716 (band 12,524, 1 tick -40,533, worst12 -38,463) -> no
+T150n funded pick  [on+od | on+pyr+ib+F1+F3+MID]: A +153,363 (band 28,249, 1 tick +159,229, worst12 +132,806); B +43,036 (band 12,524, 1 tick +54,557, worst12 -52,399) -> no
+T150n both picks   [on+F9s+F3+SMT+x2 | on+pyr+ib+F1+F3+MID]: A +146,361 (band 28,249, 1 tick +149,538, worst12 +115,422); B +30,718 (band 12,524, 1 tick +43,691, worst12 -82,708) -> no

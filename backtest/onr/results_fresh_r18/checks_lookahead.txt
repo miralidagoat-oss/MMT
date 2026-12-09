@@ -1,0 +1,1 @@
+1 look-ahead: 72324 rule-session comparisons at 7 cuts, mismatches 0

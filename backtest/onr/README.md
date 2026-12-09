@@ -6,6 +6,31 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 17 (Dec 8 2026): three new components and two trades a day in the evaluation; one Topstep 50K funded set
+  passes, but not because of the new parts, and it changes nothing in your plan.** `PREREG_R17.md` fixed one setting
+  each before any run: SMT (NQ makes a new RTH high or low on a bar closing 10:05-15:00 while ES does not, faded), PDL
+  (a close beyond the prior RTH high / low, followed), MID (a close beyond the 11:30-13:25 range after 13:30) and x2 (the
+  evaluation takes the overnight trade and then the day's first RTH trigger). Only sets holding one of them were
+  searched (351 evaluation, 896 funded).
+  - Alone, per contract: SMT +$0.99 / -$6.29 a trade (A / B), PDL +$9.40 / +$8.00, MID +$8.49 / -$7.67.
+  - No evaluation pick passes, x2 included: each passes more often in half A and less often (as a share) in half B.
+  - Topstep 50K funded on+pyr+ib+F1+F3+MID passes (+$23,700 / +$15,000 a year vs bands $9,000 / $6,800, also at 1
+    tick), and so does it with the evaluation pick. But MID lowers half B against book+F1+F3 (pools $91,814 vs
+    $98,646 a year, looked at after the rule): the gain is round 7's F1 and F3, which round 16's pick rule passed over.
+  - In your plan it moves the 3-year median by -$2,100 / +$100 (his order) and -$10,200 / -$1,500 (Tradeify year 2).
+  - On the rebuild, the second sleeve search on the same years; nothing is blind. The indicator stays v2.7.6.
+- **Round 16 (Dec 8 2026): sleeves for the evaluation and the funded accounts searched as a set; one pass, on the
+  rebuild only, and it does not carry through your plan.** You asked for an edge "as a set of sleeves, exactly like ONR
+  (different strategies for the eval and different for the funded)". `PREREG_R16.md` fixed the search before any run:
+  31 evaluation sets from {on, od, F9s, B1, F3} and 127 funded sets from {on, pyr, ib, F1, F3, F9s, B1}, picked on
+  Dec 2019 - Nov 2022 per account type and judged in the pools in both halves against 8 placebos.
+  - No evaluation set beats the book's (overnight, else the 09:35 drive) in any account type.
+  - One funded set passes: Topstep 150K funded accounts trading the book plus the ORB leg, the noise area and your
+    0.67 sigma break (+$95,000 to +$102,000 a year in the pools in both halves, noise band $12,500 - $28,000, also
+    at 1 tick). Lucid 25K / 50K and Topstep 50K: nothing passes.
+  - In your plan (friend_ladder8, descriptive) it moves the 3-year median by +$21,000 or -$14,000 (with Tradeify)
+    and makes the worst starts about $22,000 - $26,000 worse: Topstep 150K comes in only around month 12.
+  - On `prep_fresh.py`'s rebuild, not your MNQ file; nothing here is blind. The indicator stays v2.7.6. See *Round 16*.
 - **Round 15 (Dec 8 2026): one firm option worth taking at 150K; nothing for the indicator.** You asked for realistic
   recommendations and for every strategy idea to be backtested. The published strategies the research found are round
   7's (only the 5-minute ORB helped in the accounts: it is the ORB leg). Four new ideas, pre-registered in
@@ -237,6 +262,130 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Round 18: about 250 mechanisms under a family-wise guard (Dec 8-9 2026; `PREREG_R18.md`, `r18_core.py`, `r18_mech.py`, `r18_screen.py`, `r18_check.py`, `r18_oos.py`, `r18_pools.py`, `r18_ladder.py` → `results_fresh_r18/`)
+
+Pre-registered and pushed (bc7b96d) before any screen: 252 rules in 15 families (literature and own ideas), each rated 0-2
+for prior plausibility before results; screen on NQ Dec 2019 - Nov 2026 (1726 sessions; halves A to Nov 2022, B after),
+Romano-Wolf step-down (stationary bootstrap, FWER 10%) plus BH, deflated Sharpe and a 200-copy random-side placebo;
+tier 1 = guard + both halves + 100 trades, tier 2 (the user's type II ask) = rated 2 + both halves + 40 trades;
+candidates then run on the untouched year Nov 2018 - Nov 2019 (sign check), then round 16's pool adopt rule.
+
+* Screen at 1 tick: 71 of 252 positive in both halves, 11 nominal t>2, **1 passes the guard: A09** (ICT fair value gap
+  retrace with the day's direction, 10:00-14:00; rated 0), 1720 trades, $13.40/$13.50 a day per contract A/B, t 3.75,
+  placebo p95 $5.38. Tier 2: D09-D13 (trend/TSMOM filters; their placebos sit at the placebo mean, i.e. long bias), X04,
+  C20, Q15. Most other high-t rules are "follow the day's direction" variants.
+* Checks: look-ahead 0 mismatches in 72,324 rule-session comparisons at 7 cuts (after fixing a Q05 leak, not a
+  candidate); fills 0 mismatches in 577,787 trades rebuilt from engine bars; guard step-1 t equals separate max-t (3.092);
+  pool cash rebuilt for all 112 pool means within $1.
+* Out-of-sample year (238 sessions, 1 tick): A09 +$2.51/day (t 0.74) and Q15 +$2.74 (t 0.51) pass the sign check;
+  D09-D13 and C20 lose; X04 has 10 trades. Always-long RTH that year: -$0.27/day. A09 keeps the sign but at a fifth of
+  its in-sample size. This year is untouched by these rules but not virgin (Dec 3 vol hunts and round 10 read parts).
+* Pools: funded +A09 (and both +A09) ADOPT in L25f, T50n, T150n; not L50f. Eval +A09 fails everywhere; all Q15 variants
+  fail.
+* Plan (friend_ladder8, funded +A09 in L25f/T50n/T150n vs round 16's book run): 36-month median +$13.7k (his order,
+  $348.5k) and +$15.6k (Tradeify year 2, $452.5k); p10 +$52k/+$54k; per start, 31% worse, worst start -$234k (-$425k with
+  Tradeify), and the Tradeify worst starts get worse ($7k vs $50k). In-sample on the plan.
+* Verdict: A09 is the first rule in 18 rounds to pass a family-wise guard and the pool rule, but it has no prior
+  rationale and a weak out-of-sample year. Keep v2.7.6 live; paper-trade A09 as a funded add-on before adding it.
+
+## Round 17: new sleeve components (Dec 8 2026; `PREREG_R17.md`, `r17_sleeves.py`, `r17_check.py`, `r17_ladder.py` → `results_fresh_r17/`)
+
+Run on `prep_fresh.py`'s rebuild, as round 16; rerun unchanged on your MNQ and S&P files when they are here. Nothing is
+blind, and this is the second search of sleeve sets on the same years: the placebo band does not correct for that.
+
+```
+ONR_OD_K=0.05 python3 -I r17_sleeves.py FUT_DATA_DIR results_fresh_r17     # 4 processes, about 10 minutes
+ONR_OD_K=0.05 python3 -I r17_check.py   FUT_DATA_DIR results_fresh_r17
+ONR_OD_K=0.05 python3 -I r17_ladder.py  FUT_DATA_DIR results_fresh_r17/ladder T50n book on+pyr+ib+F1+F3+MID
+ONR_OD_K=0.05 python3 -I r17_ladder.py  FUT_DATA_DIR results_fresh_r17/ladder T50n on+F9s+B1+F3+SMT+MID+x2 on+pyr+ib+F1+F3+MID
+```
+
+Checks, all passed: round 17's accounts on the book's sets give the published classes' pools in every account type,
+and on every round 16 evaluation set (12 starts each) and 15 round 16 funded sets give round 16's accounts exactly;
+1,518 SMT, 1,550 PDL and 1,183 MID trades rebuilt from the engine's bars (ES read straight from `SPXUSD.npz`, prior
+levels from `engine.rth_sessions`) agree to $0.01 at 0 and 1 tick; every evaluation's outcome agrees with the firm's
+rules applied to its daily $; all 64 pool means agree with round 16's separate cash code within $1.
+
+Per contract, 0 tick (half A 2019-12 - 2022-11 / half B 2022-12 - 2026-11), correlation with the book's daily $:
+
+| | trades A / B | win % A / B | $ a trade A / B | correlation A / B |
+|---|---|---|---|---|
+| SMT | 649 / 823 | 24.8 / 23.9 | +0.99 / -6.29 | -0.17 / -0.04 |
+| PDL | 649 / 865 | 37.0 / 34.7 | +9.40 / +8.00 | +0.24 / +0.33 |
+| MID | 517 / 666 | 47.2 / 42.6 | +8.49 / -7.67 | -0.00 / +0.04 |
+
+Picks on half A and the pools (change in net a year vs the book, noise band; `summary.txt`, `stage_p.csv`):
+
+- Evaluation picks (on+F9s+B1+SMT, on+F9s+B1+F3+SMT+MID, on+F9s+B1+F3+SMT+MID+x2, on+F9s+F3+SMT+x2) pass more often per
+  session in half A; in half B their pass rate is below the book's in every type (passes per session too, except
+  Topstep 50K's 6.8 vs 6.6 per 100); none passes the pools.
+- Funded pick on+pyr+ib+F1+F3+MID (Lucid 50K, Topstep 50K and 150K; Lucid 25K on+ib+F1+F3+F9s+MID):
+  Topstep 50K **adopted** (A +$23,671 vs band $9,026, B +$15,049 vs $6,801, 1 tick +$22,007 / +$21,905, worst 12 months
+  +$30,456 / -$7,615 within the band); with the evaluation pick too, A +$26,747, B +$17,047, also adopted. Topstep 150K
+  fails on half B's worst 12 months (-$52,399 vs band $12,524); Lucid 25K and 50K fail half B.
+- Looked at after the rule, Topstep 50K pools (net a year A / B): book $107,291 / $76,764; +F1+F3 $122,344 / $98,646;
+  +F1+F3+MID $130,963 / $91,814; +MID $103,388 / $84,644. MID helps one half and hurts the other each time.
+- The plan (friend_ladder8, 205 starts, 36-month median after tax; book from round 16): his order $334,856 → $332,734
+  (funded pick) / $334,989 (both picks); Tradeify year 2 $436,890 → $426,669 / $435,436; 10th percentiles within
+  about $6,300 either way.
+
+Verdict: the rule's pass rests on F1 and F3, not on anything new, and does not reach the plan. Keep v2.7.6.
+
+## Round 16: sleeves for the evaluation and the funded accounts (Dec 8 2026; `PREREG_R16.md`, `r16_sleeves.py`, `r16_check.py`, `r16_ladder.py` → `results_fresh_r16/`)
+
+Run on `prep_fresh.py`'s rebuild of the NQ and ES 1-minute exports (your MNQ 5-minute file and the S&P input are not in
+this container); everything is rerun unchanged on your file when it is. Nothing is blind: every session has been looked
+at in rounds 1-15, F1 and F3 were picked on 2019-22 in round 7, and B1 (your sigma break) was found on all of 2019-26.
+
+```
+ONR_OD_K=0.05 python3 -I r16_sleeves.py FUT_DATA_DIR results_fresh_r16     # 4 processes, a few minutes
+ONR_OD_K=0.05 python3 -I r16_check.py   FUT_DATA_DIR results_fresh_r16
+ONR_OD_K=0.05 python3 -I r16_ladder.py  FUT_DATA_DIR results_fresh_r16/ladder T150n on+pyr+ib+F1+F3+B1
+```
+
+Checks, all passed before anything was written: the book-only sleeve accounts give the published classes' events
+exactly in the four account types (pools in both halves, 40 single evaluations), and the on + od + F9s evaluation gives
+round 7's eval+F9 exactly; every one of the stage E evaluations' outcomes recomputed from its daily $ by separately
+written firm rules; F9s (355 Mondays) and B1 (1,295 trades) rebuilt from the engine's own bars at 0 and 1 tick, equal to
+$0.01; all 64 pool means (768 pools) rebuilt from their events with separate cash code, within $1.
+
+**Picks (half A, Dec 20 2019 - Nov 30 2022):**
+
+| Type | Evaluation pick | Funded pick |
+|---|---|---|
+| Lucid 25K | on + od + F9s + F3 | on + ib + F1 + F3 + F9s |
+| Lucid 50K | on + od + F9s + F3 | on + ib + F1 + F3 + F9s |
+| Topstep 50K | od + F9s + B1 | on + ib + F1 + F3 + F9s |
+| Topstep 150K | od + F9s + B1 | on + pyr + ib + F1 + F3 + B1 |
+
+**The decision (pools, 5 funded + 5 evaluations, mean of 12 starts, net a year vs the book; band = the placebos'):**
+
+| Type | Variant | Half A (band) | Half B (band) | 1 tick A / B | Worst 12 months A / B | |
+|---|---|---|---|---|---|---|
+| Lucid 25K | funded pick | +10,046 (2,962) | +1,259 (3,286) | +14,675 / -6,197 | +10,061 / -4,751 | no |
+| Lucid 50K | funded pick | +4,477 (5,742) | -1,933 (17,052) | -539 / +2,864 | +4,525 / -8,359 | no |
+| Topstep 50K | funded pick | +25,245 (9,026) | -6,116 (6,801) | +19,646 / +9,659 | +49,056 / -8,189 | no |
+| Topstep 150K | evaluation pick | -36,964 (28,249) | -24,950 (12,524) | -42,111 / +1,215 | +29,581 / -14,060 | no |
+| Topstep 150K | **funded pick** | **+101,728** (28,249) | **+95,139** (12,524) | +116,223 / +105,864 | +64,562 / +11,304 | **adopt** |
+| Topstep 150K | both picks | +102,554 (28,249) | +83,211 (12,524) | +115,416 / +96,506 | +73,104 / -4,347 | adopt |
+
+Every other evaluation pick and both-picks variant fails (`summary.txt`, `stage_p.csv`). The Topstep 150K book makes
+$195,485 / $168,929 a year in the two halves on the rebuild; with the funded pick $297,213 / $264,069, with fewer
+evaluations bought (54 vs 321 in A, 123 vs 423 in B: the funded accounts last longer) and a lowest cash point $1,000 higher
+in A and $1,800 lower in B.
+
+**Your plan, descriptive** (`r16_ladder.py`: friend_ladder8's "his order", 205 starts, 36 months, after 30% tax; the
+rebuild makes more than your MNQ file, so compare the two columns, not with earlier figures):
+
+| Scenario | Book: median / 10th pct | Topstep 150K funded pick: median / 10th pct |
+|---|---|---|
+| his order | $334,856 / $194,330 | $355,868 / $167,938 |
+| his order, Tradeify year 2 | $436,890 / $164,450 | $422,923 / $142,604 |
+
+**Verdict:** no change to the indicator. The one pass is Topstep 150K's funded accounts only, on the rebuild, and in
+the plan it is a coin flip on the median and worse for the worst starts. If it holds on your MNQ file, the next step
+would be paper-trading the three extra legs on new sessions before any Topstep 150K account trades them.
 
 ## Round 15: four ideas from the Dec 8 research (Dec 8 2026; `PREREG_R15.md`, `r15_tests.py` → `results_mnq_dec2/results_r15/`)
 
