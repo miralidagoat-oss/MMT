@@ -2779,7 +2779,7 @@ def _onfeat(q):
         return x.cache[key]
     res = None
     a = prior(q)
-    if a is not None and x.A[q] == x.A[q] and x.has[q]:
+    if a is not None and x.A[q] == x.A[q]:   # (look-ahead fix: no test of whether session q has RTH bars)
         A = x.A[q]
         h, l_, o, c = on_range(q)
         f = np.array([(c - a[4]) / A, (h - l_) / A, mv(q, 0, 95) / A, mv(q, 96, 185) / A, (c - (h + l_) / 2) / A])

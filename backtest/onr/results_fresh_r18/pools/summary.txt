@@ -1,0 +1,33 @@
+data: /home/claude/data_fresh; rules: A09, Q15
+L25f funded +A09 : A +21,218 (band 2,962, 1 tick +18,891, worst12 +15,467); B +8,394 (band 3,286, 1 tick +4,455, worst12 -3,497) -> ADOPT
+L25f eval +A09   : A +3,020 (band 2,962, 1 tick -105, worst12 +4,375); B -134 (band 3,286, 1 tick -2,892, worst12 +550) -> no
+L25f both +A09   : A +16,780 (band 2,962, 1 tick +17,273, worst12 +2,137); B +9,841 (band 3,286, 1 tick +6,262, worst12 -2,799) -> ADOPT
+L25f funded +Q15 : A -7,388 (band 2,962, 1 tick -8,524, worst12 -9,904); B -9,227 (band 3,286, 1 tick -16,054, worst12 -17,350) -> no
+L25f eval +Q15   : A +5,056 (band 2,962, 1 tick +1,692, worst12 +4,456); B -3,916 (band 3,286, 1 tick -6,782, worst12 -6,628) -> no
+L25f both +Q15   : A -11,788 (band 2,962, 1 tick -11,118, worst12 -11,088); B -10,712 (band 3,286, 1 tick -15,540, worst12 -18,827) -> no
+L50f funded +A09 : A +23,701 (band 5,742, 1 tick +7,188, worst12 +15,160); B +7,604 (band 17,052, 1 tick +10,109, worst12 -9,077) -> no
+L50f eval +A09   : A +1,145 (band 5,742, 1 tick -7,838, worst12 -883); B +2,461 (band 17,052, 1 tick +4,977, worst12 -1,405) -> no
+L50f both +A09   : A +29,819 (band 5,742, 1 tick +10,803, worst12 +3,204); B +5,528 (band 17,052, 1 tick +10,205, worst12 -13,705) -> no
+L50f funded +Q15 : A -30,209 (band 5,742, 1 tick -33,937, worst12 -23,833); B -28,031 (band 17,052, 1 tick -14,152, worst12 -34,526) -> no
+L50f eval +Q15   : A -4,115 (band 5,742, 1 tick -4,956, worst12 -4,890); B -21,585 (band 17,052, 1 tick -13,369, worst12 -32,651) -> no
+L50f both +Q15   : A -33,692 (band 5,742, 1 tick -34,907, worst12 -33,709); B -34,417 (band 17,052, 1 tick -25,527, worst12 -43,431) -> no
+T50n funded +A09 : A +25,772 (band 9,026, 1 tick +25,740, worst12 +14,674); B +21,881 (band 6,801, 1 tick +22,188, worst12 -1,551) -> ADOPT
+T50n eval +A09   : A -2,309 (band 9,026, 1 tick -6,347, worst12 -1,895); B +10,557 (band 6,801, 1 tick +8,483, worst12 -2,684) -> no
+T50n both +A09   : A +20,459 (band 9,026, 1 tick +13,616, worst12 +3,206); B +21,693 (band 6,801, 1 tick +22,176, worst12 +107) -> ADOPT
+T50n funded +Q15 : A -60,385 (band 9,026, 1 tick -59,457, worst12 -54,238); B -5,956 (band 6,801, 1 tick -10,205, worst12 -21,164) -> no
+T50n eval +Q15   : A -709 (band 9,026, 1 tick -7,467, worst12 -1,569); B -402 (band 6,801, 1 tick +3,291, worst12 +5,272) -> no
+T50n both +Q15   : A -57,374 (band 9,026, 1 tick -63,983, worst12 -42,335); B -30,394 (band 6,801, 1 tick -29,707, worst12 -42,240) -> no
+T150n funded +A09 : A +89,641 (band 28,249, 1 tick +132,492, worst12 -23,317); B +38,942 (band 12,524, 1 tick +40,932, worst12 -14,707) -> ADOPT
+T150n eval +A09   : A +8,466 (band 28,249, 1 tick -4,674, worst12 +49,574); B -20,395 (band 12,524, 1 tick -8,751, worst12 -20,301) -> no
+T150n both +A09   : A +97,429 (band 28,249, 1 tick +95,307, worst12 +35,059); B +26,685 (band 12,524, 1 tick +34,343, worst12 -2,220) -> ADOPT
+T150n funded +Q15 : A -125,866 (band 28,249, 1 tick -114,520, worst12 -82,324); B -60,696 (band 12,524, 1 tick -38,236, worst12 -69,495) -> no
+T150n eval +Q15   : A +31,194 (band 28,249, 1 tick -5,919, worst12 +59,666); B -36,143 (band 12,524, 1 tick -45,601, worst12 -23,599) -> no
+T150n both +Q15   : A -105,193 (band 28,249, 1 tick -86,106, worst12 -106,906); B -92,633 (band 12,524, 1 tick -89,884, worst12 -95,050) -> no
+L25f book half A: net a year 26,976
+L25f book half B: net a year 32,011
+L50f book half A: net a year 65,335
+L50f book half B: net a year 67,227
+T50n book half A: net a year 107,291
+T50n book half B: net a year 76,764
+T150n book half A: net a year 195,485
+T150n book half B: net a year 168,929

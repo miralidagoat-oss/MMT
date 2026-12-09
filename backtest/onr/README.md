@@ -263,6 +263,32 @@ futures, including several Lucid accounts side by side.
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
 
+## Round 18: about 250 mechanisms under a family-wise guard (Dec 8-9 2026; `PREREG_R18.md`, `r18_core.py`, `r18_mech.py`, `r18_screen.py`, `r18_check.py`, `r18_oos.py`, `r18_pools.py`, `r18_ladder.py` → `results_fresh_r18/`)
+
+Pre-registered and pushed (bc7b96d) before any screen: 252 rules in 15 families (literature and own ideas), each rated 0-2
+for prior plausibility before results; screen on NQ Dec 2019 - Nov 2026 (1726 sessions; halves A to Nov 2022, B after),
+Romano-Wolf step-down (stationary bootstrap, FWER 10%) plus BH, deflated Sharpe and a 200-copy random-side placebo;
+tier 1 = guard + both halves + 100 trades, tier 2 (the user's type II ask) = rated 2 + both halves + 40 trades;
+candidates then run on the untouched year Nov 2018 - Nov 2019 (sign check), then round 16's pool adopt rule.
+
+* Screen at 1 tick: 71 of 252 positive in both halves, 11 nominal t>2, **1 passes the guard: A09** (ICT fair value gap
+  retrace with the day's direction, 10:00-14:00; rated 0), 1720 trades, $13.40/$13.50 a day per contract A/B, t 3.75,
+  placebo p95 $5.38. Tier 2: D09-D13 (trend/TSMOM filters; their placebos sit at the placebo mean, i.e. long bias), X04,
+  C20, Q15. Most other high-t rules are "follow the day's direction" variants.
+* Checks: look-ahead 0 mismatches in 72,324 rule-session comparisons at 7 cuts (after fixing a Q05 leak, not a
+  candidate); fills 0 mismatches in 577,787 trades rebuilt from engine bars; guard step-1 t equals separate max-t (3.092);
+  pool cash rebuilt for all 112 pool means within $1.
+* Out-of-sample year (238 sessions, 1 tick): A09 +$2.51/day (t 0.74) and Q15 +$2.74 (t 0.51) pass the sign check;
+  D09-D13 and C20 lose; X04 has 10 trades. Always-long RTH that year: -$0.27/day. A09 keeps the sign but at a fifth of
+  its in-sample size. This year is untouched by these rules but not virgin (Dec 3 vol hunts and round 10 read parts).
+* Pools: funded +A09 (and both +A09) ADOPT in L25f, T50n, T150n; not L50f. Eval +A09 fails everywhere; all Q15 variants
+  fail.
+* Plan (friend_ladder8, funded +A09 in L25f/T50n/T150n vs round 16's book run): 36-month median +$13.7k (his order,
+  $348.5k) and +$15.6k (Tradeify year 2, $452.5k); p10 +$52k/+$54k; per start, 31% worse, worst start -$234k (-$425k with
+  Tradeify), and the Tradeify worst starts get worse ($7k vs $50k). In-sample on the plan.
+* Verdict: A09 is the first rule in 18 rounds to pass a family-wise guard and the pool rule, but it has no prior
+  rationale and a weak out-of-sample year. Keep v2.7.6 live; paper-trade A09 as a funded add-on before adding it.
+
 ## Round 17: new sleeve components (Dec 8 2026; `PREREG_R17.md`, `r17_sleeves.py`, `r17_check.py`, `r17_ladder.py` → `results_fresh_r17/`)
 
 Run on `prep_fresh.py`'s rebuild, as round 16; rerun unchanged on your MNQ and S&P files when they are here. Nothing is
