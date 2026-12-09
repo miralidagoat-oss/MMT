@@ -1,0 +1,29 @@
+window,leg,fed_trades,fed_winners,fed_net,fed_per_trade,other_trades,other_win_pct,other_per_trade,skip_changes_net_by,perm_p
+Jan 2017 - Jun 2019,evaluation 09:35 drive (Lucid 25K bracket),14,8,572.5,40.89,320,59.4,64.58,-572.5,0.4222
+Jan 2017 - Jun 2019,evaluation overnight (Lucid 25K bracket),4,1,-689.5,-172.38,151,51.0,12.84,0.0,
+Jan 2017 - Jun 2019,funded overnight (1 MNQ),5,2,42.5,8.5,199,44.2,-3.24,0.0,
+Jan 2017 - Jun 2019,09:35 pyramid (1 MNQ),17,4,-17.9,-1.05,420,27.6,4.52,17.9,0.4193
+Jan 2017 - Jun 2019,IB breakout (1 MNQ),12,3,-129.04,-10.75,392,43.4,4.65,129.04,0.1833
+Jan 2017 - Jun 2019,ORB leg (1 MNQ),17,0,-286.12,-16.83,420,18.6,4.32,286.12,0.0236
+Jan 2017 - Jun 2019,funded day legs: pyramid + IB + ORB (1 MNQ),46,7,-433.06,-9.41,1232,29.5,4.49,433.06,0.0576
+2017,evaluation 09:35 drive (Lucid 25K bracket),4,2,-228.0,-57.0,126,61.1,75.56,228.0,
+2017,evaluation overnight (Lucid 25K bracket),3,0,-866.5,-288.83,48,52.1,36.82,0.0,
+2017,funded overnight (1 MNQ),3,0,-87.5,-29.17,66,45.5,-2.1,0.0,
+2017,09:35 pyramid (1 MNQ),6,1,-78.72,-13.12,158,31.0,2.63,78.72,
+2017,IB breakout (1 MNQ),5,1,-39.04,-7.81,147,44.2,3.55,39.04,
+2017,ORB leg (1 MNQ),6,0,-59.51,-9.92,158,22.2,3.61,59.51,
+2017,funded day legs: pyramid + IB + ORB (1 MNQ),17,2,-177.28,-10.43,463,32.2,3.26,177.28,
+2018,evaluation 09:35 drive (Lucid 25K bracket),6,4,728.5,121.42,124,65.3,115.44,-728.5,
+2018,evaluation overnight (Lucid 25K bracket),1,1,177.0,177.0,72,52.8,42.78,0.0,
+2018,funded overnight (1 MNQ),2,2,130.0,65.0,94,42.6,-0.93,0.0,
+2018,09:35 pyramid (1 MNQ),7,3,132.88,18.98,174,26.4,3.56,-132.88,
+2018,IB breakout (1 MNQ),5,1,-139.45,-27.89,175,42.3,5.1,139.45,
+2018,ORB leg (1 MNQ),7,0,-160.28,-22.9,174,16.7,5.26,160.28,
+2018,funded day legs: pyramid + IB + ORB (1 MNQ),19,4,-166.85,-8.78,523,28.5,4.64,166.85,
+Jan - Jun 2019,evaluation 09:35 drive (Lucid 25K bracket),4,2,72.0,18.0,70,45.7,-45.26,-72.0,
+Jan - Jun 2019,evaluation overnight (Lucid 25K bracket),0,0,0,,31,45.2,-93.82,0.0,
+Jan - Jun 2019,funded overnight (1 MNQ),0,0,0,,39,46.2,-10.73,0.0,
+Jan - Jun 2019,09:35 pyramid (1 MNQ),4,0,-72.07,-18.02,88,23.9,9.83,72.07,
+Jan - Jun 2019,IB breakout (1 MNQ),2,1,49.46,24.73,70,44.3,5.83,-49.46,
+Jan - Jun 2019,ORB leg (1 MNQ),4,0,-66.33,-16.58,88,15.9,3.72,66.33,
+Jan - Jun 2019,funded day legs: pyramid + IB + ORB (1 MNQ),10,1,-88.94,-8.89,246,26.8,6.51,88.94,

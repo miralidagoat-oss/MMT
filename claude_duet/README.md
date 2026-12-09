@@ -25,7 +25,31 @@ the repo; the full detail of every result is in `backtest/onr/README.md` (newest
   13–14 VXN daily closes from Cboe (`VXN_History.csv`).
 - Cite web sources with links when web search is used.
 
-## Round 19 (the last round, Dec 9 2026): a grid search of 10,707 settings; round 18's A09 on the MNQ file
+## Round 20 (the last round, Dec 9 2026): skip the day trades on Fed decision days
+
+The user's Lucid 25K evaluation took a full loss on Dec 9, an FOMC statement day, and they asked whether skipping Fed
+days helps. `PREREG_R20.md` was committed (1b08e97) before any result, then run with `r20_fed.py` ->
+`results_mnq_dec2/results_r20/`. The plan's 820 runs take most of the running time.
+
+- **The rule:** on FOMC statement days, no 09:35 drive in evaluations and no pyramid, IB or ORB in funded accounts.
+  The overnight trade into the day is unchanged.
+- **The bar:**
+  1. on the untouched NQ years (Jan 2017 - Jun 2019), the FOMC-day drive trades and the funded day legs both lose;
+  2. no evaluation's pass rate falls (MNQ file, both halves);
+  3. the plan's medians (all starts and held-out) do not fall and the broke share does not rise.
+- **The result:**
+  1. Fails. The drive made money on 2017-19's FOMC days (8 of 14 won, +$573). The funded day legs lost (-$433 at
+     1 MNQ, every year, p 0.06).
+  2. Holds.
+  3. Fails. The held-out median went from $236,214 to $230,706.
+
+  Not recommended; the indicator stays v2.7.6.
+- **A lead, not a result:** the funded day legs on FOMC days. Test it, pre-registered, on sessions after Nov 20 2026.
+- **Checks:** reproduces the Combines (664 of 1,786), the Topstep 5+5 ($601,365.02), the plan (runs_slip0.csv) and
+  the 2017-19 pools (at drive 0.10, the setting that file was made with). Every evaluation trade and every FOMC-day
+  funded trade agrees with the raw-bar loops.
+
+## Round 19 (Dec 9 2026): a grid search of 10,707 settings; round 18's A09 on the MNQ file
 
 Two sessions worked this branch on Dec 8-9. The other one pushed rounds 16-18 (`PREREG_R16.md`-`PREREG_R18.md`,
 `r16_*` - `r18_*`, `results_fresh_r16/` - `results_fresh_r18/`, on `prep_fresh.py`'s rebuild of NQ data, not the
@@ -162,8 +186,9 @@ ONR_OD_K=0.05 python3 -I everything_scan.py DIR_WITH_NQFUT_AND_SPXUSD_NPZ VXN_Hi
 
 ## Open items
 
-- Nothing pending from the user after round 19.
+- Nothing pending from the user after round 20.
 - About Dec 2027: round 19's late-day momentum pick on the new sessions, unchanged; A09's paper-trade record.
+- About Dec 2027: round 20's lead, the funded day legs on FOMC days, as a pre-registered test on the new sessions.
 - About Dec 2027: round 15's 50K-evaluation long-only check on the new sessions (rule above).
 - If the user reaches the Topstep 150K step while Topstep still doubles the caps for the daily loss limit: an
   indicator setting for the doubled payout cap.

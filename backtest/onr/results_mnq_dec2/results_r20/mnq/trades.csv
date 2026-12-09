@@ -1,0 +1,22 @@
+window,leg,fed_trades,fed_winners,fed_net,fed_per_trade,other_trades,other_win_pct,other_per_trade,skip_changes_net_by,perm_p
+Dec 2019 - Nov 2026,evaluation 09:35 drive (Lucid 25K bracket),32,12,-5927.0,-185.22,936,58.1,48.77,5927.0,0.0019
+Dec 2019 - Nov 2026,evaluation overnight (Lucid 25K bracket),10,8,2235.5,223.55,433,53.6,25.38,0.0,
+Dec 2019 - Nov 2026,funded overnight (1 MNQ),11,8,1812.5,164.77,580,49.5,12.63,0.0,
+Dec 2019 - Nov 2026,09:35 pyramid (1 MNQ),40,7,-1145.01,-28.63,1255,28.8,26.78,1145.01,0.0713
+Dec 2019 - Nov 2026,IB breakout (1 MNQ),31,7,-2144.42,-69.17,1050,46.1,22.9,2144.42,0.0013
+Dec 2019 - Nov 2026,ORB leg (1 MNQ),40,3,-1095.25,-27.38,1255,18.6,17.87,1095.25,0.0362
+Dec 2019 - Nov 2026,funded day legs: pyramid + IB + ORB (1 MNQ),111,17,-4384.67,-39.5,3560,30.3,22.5,4384.67,0.0
+half A (Dec 20 2019 - Nov 30 2022),evaluation 09:35 drive (Lucid 25K bracket),14,6,-1945.0,-138.93,385,55.8,28.02,1945.0,
+half A (Dec 20 2019 - Nov 30 2022),evaluation overnight (Lucid 25K bracket),4,3,1270.5,317.63,199,58.3,67.8,0.0,
+half A (Dec 20 2019 - Nov 30 2022),funded overnight (1 MNQ),4,3,1049.0,262.25,262,50.4,9.86,0.0,
+half A (Dec 20 2019 - Nov 30 2022),09:35 pyramid (1 MNQ),17,3,-236.39,-13.91,535,27.5,20.81,236.39,
+half A (Dec 20 2019 - Nov 30 2022),IB breakout (1 MNQ),10,3,-485.79,-48.58,452,46.5,21.24,485.79,
+half A (Dec 20 2019 - Nov 30 2022),ORB leg (1 MNQ),17,0,-843.59,-49.62,535,18.7,20.02,843.59,
+half A (Dec 20 2019 - Nov 30 2022),funded day legs: pyramid + IB + ORB (1 MNQ),44,6,-1565.77,-35.59,1522,30.0,20.66,1565.77,
+half B (Dec 1 2022 - Nov 20 2026),evaluation 09:35 drive (Lucid 25K bracket),18,6,-3982.0,-221.22,551,59.7,63.27,3982.0,
+half B (Dec 1 2022 - Nov 20 2026),evaluation overnight (Lucid 25K bracket),6,5,965.0,160.83,234,49.6,-10.69,0.0,
+half B (Dec 1 2022 - Nov 20 2026),funded overnight (1 MNQ),7,5,763.5,109.07,318,48.7,14.91,0.0,
+half B (Dec 1 2022 - Nov 20 2026),09:35 pyramid (1 MNQ),23,4,-908.62,-39.51,720,29.9,31.22,908.62,
+half B (Dec 1 2022 - Nov 20 2026),IB breakout (1 MNQ),21,4,-1658.62,-78.98,598,45.8,24.15,1658.63,
+half B (Dec 1 2022 - Nov 20 2026),ORB leg (1 MNQ),23,3,-251.66,-10.94,720,18.6,16.27,251.66,
+half B (Dec 1 2022 - Nov 20 2026),funded day legs: pyramid + IB + ORB (1 MNQ),67,11,-2818.9,-42.07,2038,30.6,23.86,2818.9,

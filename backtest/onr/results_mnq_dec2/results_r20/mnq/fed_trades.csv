@@ -1,0 +1,165 @@
+date,leg,side,usd,ended,exit_bar,after_14_00
+2020-04-29,evaluation 09:35 drive (Lucid 25K bracket),short,-600.0,stop,12:10,False
+2020-04-29,09:35 pyramid (1 MNQ),,-60.1,,,
+2020-04-29,ORB leg (1 MNQ),,-39.73,,,
+2020-06-10,evaluation 09:35 drive (Lucid 25K bracket),short,-600.0,stop,14:15,True
+2020-06-10,09:35 pyramid (1 MNQ),,-69.34,,,
+2020-06-10,IB breakout (1 MNQ),,-79.84,,,
+2020-06-10,ORB leg (1 MNQ),,-32.54,,,
+2020-07-29,IB breakout (1 MNQ),,34.5,,,
+2020-09-16,IB breakout (1 MNQ),,298.05,,,
+2020-11-05,evaluation 09:35 drive (Lucid 25K bracket),short,-282.0,time,15:55,True
+2020-11-05,09:35 pyramid (1 MNQ),,-111.71,,,
+2020-11-05,ORB leg (1 MNQ),,-50.49,,,
+2020-12-16,evaluation 09:35 drive (Lucid 25K bracket),short,-600.0,stop,15:30,True
+2020-12-16,09:35 pyramid (1 MNQ),,-50.27,,,
+2020-12-16,ORB leg (1 MNQ),,-33.18,,,
+2021-01-27,evaluation 09:35 drive (Lucid 25K bracket),short,497.0,target,09:50,False
+2021-01-27,09:35 pyramid (1 MNQ),,-22.6,,,
+2021-01-27,ORB leg (1 MNQ),,-36.74,,,
+2021-03-17,evaluation 09:35 drive (Lucid 25K bracket),short,-600.0,stop,14:10,True
+2021-03-17,09:35 pyramid (1 MNQ),,-83.97,,,
+2021-03-17,ORB leg (1 MNQ),,-65.19,,,
+2021-04-28,evaluation 09:35 drive (Lucid 25K bracket),short,48.0,time,15:55,True
+2021-04-28,09:35 pyramid (1 MNQ),,-42.38,,,
+2021-04-28,IB breakout (1 MNQ),,-79.88,,,
+2021-04-28,ORB leg (1 MNQ),,-32.55,,,
+2021-06-16,evaluation 09:35 drive (Lucid 25K bracket),long,-600.0,stop,12:25,False
+2021-06-16,09:35 pyramid (1 MNQ),,-7.64,,,
+2021-06-16,ORB leg (1 MNQ),,-25.56,,,
+2021-07-28,evaluation 09:35 drive (Lucid 25K bracket),short,497.0,target,09:40,False
+2021-07-28,09:35 pyramid (1 MNQ),,121.63,,,
+2021-07-28,ORB leg (1 MNQ),,-35.36,,,
+2021-09-22,evaluation overnight (Lucid 25K bracket),long,497.0,target,02:25,False
+2021-09-22,funded overnight (1 MNQ),,123.5,,,
+2021-09-22,09:35 pyramid (1 MNQ),,-54.0,,,
+2021-09-22,ORB leg (1 MNQ),,-35.6,,,
+2021-11-03,evaluation overnight (Lucid 25K bracket),short,-223.5,time,09:25,False
+2021-11-03,funded overnight (1 MNQ),,-74.5,,,
+2021-11-03,09:35 pyramid (1 MNQ),,-76.35,,,
+2021-11-03,ORB leg (1 MNQ),,-33.24,,,
+2021-12-15,evaluation 09:35 drive (Lucid 25K bracket),short,498.0,target,12:15,False
+2021-12-15,09:35 pyramid (1 MNQ),,-94.74,,,
+2021-12-15,IB breakout (1 MNQ),,-155.56,,,
+2021-12-15,ORB leg (1 MNQ),,-62.83,,,
+2022-01-26,evaluation overnight (Lucid 25K bracket),long,499.0,target,04:00,False
+2022-01-26,funded overnight (1 MNQ),,775.0,,,
+2022-01-26,09:35 pyramid (1 MNQ),,-123.61,,,
+2022-01-26,IB breakout (1 MNQ),,-203.69,,,
+2022-01-26,ORB leg (1 MNQ),,-82.08,,,
+2022-03-16,evaluation 09:35 drive (Lucid 25K bracket),long,499.0,target,15:50,True
+2022-03-16,09:35 pyramid (1 MNQ),,335.04,,,
+2022-03-16,IB breakout (1 MNQ),,-209.06,,,
+2022-03-16,ORB leg (1 MNQ),,-84.22,,,
+2022-05-04,evaluation 09:35 drive (Lucid 25K bracket),short,-600.0,stop,15:00,True
+2022-05-04,09:35 pyramid (1 MNQ),,254.3,,,
+2022-05-04,IB breakout (1 MNQ),,-195.88,,,
+2022-05-04,ORB leg (1 MNQ),,-78.95,,,
+2022-06-15,evaluation overnight (Lucid 25K bracket),long,498.0,target,08:45,False
+2022-06-15,funded overnight (1 MNQ),,225.0,,,
+2022-07-27,IB breakout (1 MNQ),,264.86,,,
+2022-09-21,evaluation 09:35 drive (Lucid 25K bracket),short,498.0,target,14:00,True
+2022-09-21,09:35 pyramid (1 MNQ),,-122.07,,,
+2022-09-21,ORB leg (1 MNQ),,-51.03,,,
+2022-11-02,evaluation 09:35 drive (Lucid 25K bracket),short,-600.0,stop,14:00,True
+2022-11-02,09:35 pyramid (1 MNQ),,-28.57,,,
+2022-11-02,IB breakout (1 MNQ),,-159.29,,,
+2022-11-02,ORB leg (1 MNQ),,-64.32,,,
+2022-12-14,evaluation 09:35 drive (Lucid 25K bracket),long,-600.0,stop,14:05,True
+2022-12-14,09:35 pyramid (1 MNQ),,-20.8,,,
+2022-12-14,IB breakout (1 MNQ),,-124.0,,,
+2022-12-14,ORB leg (1 MNQ),,-50.2,,,
+2023-02-01,evaluation 09:35 drive (Lucid 25K bracket),short,-600.0,stop,14:40,True
+2023-02-01,09:35 pyramid (1 MNQ),,-88.83,,,
+2023-02-01,IB breakout (1 MNQ),,-111.83,,,
+2023-02-01,ORB leg (1 MNQ),,-45.33,,,
+2023-03-22,IB breakout (1 MNQ),,-126.59,,,
+2023-05-03,IB breakout (1 MNQ),,-86.32,,,
+2023-06-14,evaluation overnight (Lucid 25K bracket),short,78.0,time,09:25,False
+2023-06-14,funded overnight (1 MNQ),,26.0,,,
+2023-06-14,09:35 pyramid (1 MNQ),,-55.39,,,
+2023-06-14,ORB leg (1 MNQ),,-42.56,,,
+2023-07-26,evaluation 09:35 drive (Lucid 25K bracket),short,-600.0,stop,14:40,True
+2023-07-26,09:35 pyramid (1 MNQ),,-67.78,,,
+2023-07-26,IB breakout (1 MNQ),,-95.78,,,
+2023-07-26,ORB leg (1 MNQ),,-38.91,,,
+2023-09-20,evaluation overnight (Lucid 25K bracket),long,210.0,time,09:25,False
+2023-09-20,funded overnight (1 MNQ),,70.0,,,
+2023-09-20,09:35 pyramid (1 MNQ),,-82.98,,,
+2023-09-20,IB breakout (1 MNQ),,165.96,,,
+2023-09-20,ORB leg (1 MNQ),,-34.39,,,
+2023-11-01,evaluation 09:35 drive (Lucid 25K bracket),long,498.0,target,14:30,True
+2023-11-01,09:35 pyramid (1 MNQ),,-75.79,,,
+2023-11-01,IB breakout (1 MNQ),,-123.99,,,
+2023-11-01,ORB leg (1 MNQ),,406.0,,,
+2023-12-13,evaluation overnight (Lucid 25K bracket),short,18.0,time,09:25,False
+2023-12-13,funded overnight (1 MNQ),,6.0,,,
+2023-12-13,09:35 pyramid (1 MNQ),,-57.7,,,
+2023-12-13,ORB leg (1 MNQ),,-34.88,,,
+2024-01-31,evaluation 09:35 drive (Lucid 25K bracket),long,-600.0,stop,10:30,False
+2024-01-31,09:35 pyramid (1 MNQ),,-76.41,,,
+2024-01-31,ORB leg (1 MNQ),,-37.96,,,
+2024-03-20,evaluation 09:35 drive (Lucid 25K bracket),short,-600.0,stop,14:55,True
+2024-03-20,09:35 pyramid (1 MNQ),,-60.29,,,
+2024-03-20,ORB leg (1 MNQ),,-46.28,,,
+2024-05-01,evaluation 09:35 drive (Lucid 25K bracket),short,-600.0,stop,14:40,True
+2024-05-01,09:35 pyramid (1 MNQ),,-87.88,,,
+2024-05-01,IB breakout (1 MNQ),,-144.12,,,
+2024-05-01,ORB leg (1 MNQ),,-58.25,,,
+2024-06-12,evaluation 09:35 drive (Lucid 25K bracket),long,497.0,target,10:15,False
+2024-06-12,09:35 pyramid (1 MNQ),,162.83,,,
+2024-06-12,IB breakout (1 MNQ),,-108.76,,,
+2024-06-12,ORB leg (1 MNQ),,112.0,,,
+2024-07-31,evaluation overnight (Lucid 25K bracket),long,498.0,target,22:20,True
+2024-07-31,funded overnight (1 MNQ),,770.5,,,
+2024-07-31,09:35 pyramid (1 MNQ),,-172.79,,,
+2024-07-31,ORB leg (1 MNQ),,-69.72,,,
+2024-09-18,evaluation 09:35 drive (Lucid 25K bracket),short,-600.0,stop,14:00,True
+2024-09-18,09:35 pyramid (1 MNQ),,2.62,,,
+2024-09-18,IB breakout (1 MNQ),,-175.38,,,
+2024-09-18,ORB leg (1 MNQ),,-70.75,,,
+2024-11-07,evaluation 09:35 drive (Lucid 25K bracket),long,498.0,target,10:55,False
+2024-11-07,funded overnight (1 MNQ),,-188.0,,,
+2024-11-07,09:35 pyramid (1 MNQ),,406.1,,,
+2024-11-07,IB breakout (1 MNQ),,233.54,,,
+2024-11-07,ORB leg (1 MNQ),,362.0,,,
+2024-12-18,evaluation 09:35 drive (Lucid 25K bracket),short,-600.0,stop,10:40,False
+2024-12-18,09:35 pyramid (1 MNQ),,-56.88,,,
+2024-12-18,ORB leg (1 MNQ),,-39.55,,,
+2025-01-29,evaluation 09:35 drive (Lucid 25K bracket),short,498.0,target,13:00,False
+2025-01-29,09:35 pyramid (1 MNQ),,-89.5,,,
+2025-01-29,IB breakout (1 MNQ),,-146.84,,,
+2025-01-29,ORB leg (1 MNQ),,-59.34,,,
+2025-03-19,IB breakout (1 MNQ),,-255.31,,,
+2025-05-07,IB breakout (1 MNQ),,-190.21,,,
+2025-06-18,evaluation 09:35 drive (Lucid 25K bracket),short,-600.0,stop,10:25,False
+2025-06-18,09:35 pyramid (1 MNQ),,-123.04,,,
+2025-06-18,ORB leg (1 MNQ),,-52.02,,,
+2025-07-30,IB breakout (1 MNQ),,-92.38,,,
+2025-09-17,evaluation 09:35 drive (Lucid 25K bracket),short,497.0,target,10:45,False
+2025-09-17,09:35 pyramid (1 MNQ),,-63.15,,,
+2025-09-17,IB breakout (1 MNQ),,-102.92,,,
+2025-09-17,ORB leg (1 MNQ),,-41.77,,,
+2025-10-29,evaluation overnight (Lucid 25K bracket),short,-337.0,time,09:25,False
+2025-10-29,funded overnight (1 MNQ),,-168.5,,,
+2025-10-29,IB breakout (1 MNQ),,357.96,,,
+2025-12-10,evaluation 09:35 drive (Lucid 25K bracket),short,-369.0,time,15:55,True
+2025-12-10,09:35 pyramid (1 MNQ),,-110.06,,,
+2025-12-10,IB breakout (1 MNQ),,-207.56,,,
+2025-12-10,ORB leg (1 MNQ),,-83.62,,,
+2026-01-28,IB breakout (1 MNQ),,112.5,,,
+2026-04-29,evaluation 09:35 drive (Lucid 25K bracket),short,-600.0,stop,10:35,False
+2026-04-29,09:35 pyramid (1 MNQ),,-105.91,,,
+2026-04-29,ORB leg (1 MNQ),,-61.56,,,
+2026-06-17,evaluation 09:35 drive (Lucid 25K bracket),short,499.0,target,14:00,True
+2026-06-17,09:35 pyramid (1 MNQ),,-183.03,,,
+2026-06-17,IB breakout (1 MNQ),,-302.72,,,
+2026-06-17,ORB leg (1 MNQ),,-121.69,,,
+2026-07-29,evaluation 09:35 drive (Lucid 25K bracket),long,-600.0,stop,10:10,False
+2026-07-29,09:35 pyramid (1 MNQ),,-143.5,,,
+2026-07-29,ORB leg (1 MNQ),,-88.73,,,
+2026-09-16,evaluation overnight (Lucid 25K bracket),long,498.0,target,03:00,False
+2026-09-16,funded overnight (1 MNQ),,247.5,,,
+2026-09-16,09:35 pyramid (1 MNQ),,241.55,,,
+2026-09-16,IB breakout (1 MNQ),,-133.87,,,
+2026-09-16,ORB leg (1 MNQ),,-54.15,,,

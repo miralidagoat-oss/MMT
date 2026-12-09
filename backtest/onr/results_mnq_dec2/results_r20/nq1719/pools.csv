@@ -1,0 +1,11 @@
+account,version,starts,net_per_year,worst_full_year,deepest_drop,months_with_payout_pct,evals_per_year
+topstep,keep,12,23802,11068,-7141,62.0,130.1
+topstep,keep + Fed skip,12,24740,8745,-6658,57.7,122.6
+topstep,keep+ORB,12,45286,26353,-7410,58.3,99.3
+topstep,keep+ORB + Fed skip,12,43709,21539,-7101,58.3,95.4
+lucid_addon,keep,12,31547,26354,-7406,68.6,149.8
+lucid_addon,keep + Fed skip,12,35444,29097,-7210,68.6,149.4
+lucid40,keep,12,38601,30712,-7218,61.8,134.3
+lucid40,keep + Fed skip,12,35015,24623,-7269,61.8,133.8
+lucid25_40,keep,12,14752,10571,-4838,41.2,130.6
+lucid25_40,keep + Fed skip,12,21313,19044,-4204,54.9,113.3

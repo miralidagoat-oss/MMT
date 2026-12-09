@@ -1,0 +1,10 @@
+1. Untouched years (Jan 2017 - Jun 2019): FOMC-day evaluation drive 14 trades 8 won, net $572.50 (permutation p 0.4222); funded day legs 46 trades, net $-433.06 (p 0.0576) -> fails
+2. Evaluations (MNQ file), pass rate as built -> Fed skip -> holds
+   Lucid 25K evaluation (40%), half A: 41.21% -> 41.99%
+   Lucid 25K evaluation (40%), half B: 43.61% -> 44.00%
+   Lucid 50K evaluation (40%), half A: 35.56% -> 37.01%
+   Lucid 50K evaluation (40%), half B: 39.32% -> 40.20%
+   Topstep 50K Combine, half A: 36.09% -> 37.14%
+   Topstep 50K Combine, half B: 37.99% -> 38.57%
+3. The plan (MNQ file): 3-year after-tax median $266,619 -> $341,549; held-out $236,214 -> $230,706; broke 1.0% -> 1.0% -> fails
+Decision (PREREG_R20.md): NOT recommended: the indicator stays as it is

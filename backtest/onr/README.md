@@ -6,6 +6,22 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 20 (Dec 9 2026): skipping the day trades on Fed decision days fails its test; the indicator stays v2.7.6.**
+  Your evaluation took a full loss on Dec 9, an FOMC statement day. The indicator never skipped those days; its one
+  news rule only skips the evaluation's overnight trade into 08:30 news. On your MNQ file the 09:35 drive had lost on
+  FOMC days (12 of 32 won, -$5,927 at the Lucid 25K bracket), but that was found after the loss. So `PREREG_R20.md` set
+  the bar before any new result:
+  - the untouched NQ years (Jan 2017 - Jun 2019) had to show the same losses;
+  - no evaluation's pass rate could fall;
+  - the plan could not do worse.
+
+  The results:
+  - On the untouched years the drive made money on FOMC days: 8 of 14 won, +$573. The funded day legs lost there too:
+    -$433 at 1 MNQ over 46 trades, in every year (p 0.06).
+  - On your MNQ file the skip raised every evaluation's pass rate in both halves. But the plan's 52 held-out starts did
+    worse: the median fell from $236,214 to $230,706, and 3.8% went broke against 1.9%.
+  - Two of the three rules fail, so nothing changes. A skip in funded accounts alone is a lead, not a result. See
+    *Round 20* below.
 - **Round 19 (Dec 9 2026): a grid search of 10,707 settings found nothing that beats or joins the book; round 18's one
   candidate holds up on your MNQ file but is not proven.** You asked for a huge search for strategies that beat the
   current legs. `PREREG_R19.md` fixed 13 families before any result: 9 new legs (momentum and reversal at every time of
@@ -277,6 +293,107 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Round 20: skip the day trades on Fed decision days (Dec 9 2026; `PREREG_R20.md`, `r20_fed.py` → `results_mnq_dec2/results_r20/`)
+
+Your Dec 9 evaluation trade took a full loss on an FOMC statement day, and you asked whether skipping Fed days would
+make things better. The indicator never skipped them. Its one news rule skips the evaluation's overnight trade into
+Thursday's 08:30 jobless claims and into the first-Friday jobs report.
+
+**The rule** (`PREREG_R20.md`, commit 1b08e97, before any result): on an FOMC statement day, an evaluation takes no
+09:35 drive trade, and a funded account takes no pyramid, IB or ORB trade.
+- The overnight trade into the day is out at 09:30, before the 14:00 statement, and is unchanged.
+- The dates come from the Fed's calendars (`fomc_dates.txt`, `fomc_dates_2017_2018.txt`).
+
+**What was seen first:** the trade-level numbers on your MNQ file were looked at after the loss, so they cannot confirm
+the rule. The decision rests on two things:
+- your NQ futures years Jan 2017 - Jun 2019 (20 FOMC days), which no decision had used;
+- the accounts.
+
+**Trades on FOMC days.** The evaluation's trade is at a fresh Lucid 25K bracket; the funded legs are at 1 MNQ. p is the
+share of 10,000 random draws of other-day trades that did as badly.
+
+| | MNQ file, Dec 2019 - Nov 2026 (seen) | NQ, Jan 2017 - Jun 2019 (untouched) |
+|---|---|---|
+| Evaluation 09:35 drive | 32 trades, 12 won, -$5,927 (other days +$48.77 a trade), p 0.002 | 14 trades, 8 won, **+$573** (other days +$64.58 a trade), p 0.42 |
+| Funded day legs (pyramid + IB + ORB) | 111 trades, 17 won, -$4,385 (other days +$22.50 a trade), p < 0.0001 | 46 trades, 7 won, -$433 (other days +$4.49 a trade), p 0.06 |
+| Pyramid / IB / ORB | -$1,145 / -$2,144 / -$1,095 | -$18 / -$129 / -$286 |
+| Overnight trades into FOMC days (unchanged) | evaluation 10 trades +$2,236; funded 11 trades +$1,813 | evaluation 4 trades -$690; funded 5 trades +$43 |
+
+- **By year on the untouched data.** The drive: 2017 -$228 (4 trades), 2018 +$729 (6), Jan - Jun 2019 +$72 (4). The
+  funded day legs lost in each year: -$177, -$167 and -$89.
+- **Where the FOMC-day drive trades ended:**
+  - MNQ file: 18 stops (11 of them in a bar from 14:00 on), 11 targets, 3 at 16:00.
+  - 2017-19: 4 stops (2 from 14:00), 6 targets, 4 at 16:00.
+
+**Evaluations.** Each was started on every session and traded alone to its pass or fail. Pass rate as built → with the
+skip:
+
+| | half A (2019-22) | half B (2022-26) | Jan 2017 - Jun 2019 |
+|---|---|---|---|
+| Lucid 25K (40% rule) | 41.21% → 41.99% | 43.61% → 44.00% | 40.45% → 40.22% |
+| Lucid 50K (40% rule) | 35.56% → 37.01% | 39.32% → 40.20% | 37.48% → 35.85% |
+| Topstep 50K Combine | 36.09% → 37.14% | 37.99% → 38.57% | 36.97% → 37.04% |
+
+**The plan** (`plan_orb.py`'s "Lucid 50K 40% + ORB on Auto": 205 starts, 36 months, after tax):
+
+| | 3-year median | weak tenth | broke | 52 held-out starts: median | held-out broke |
+|---|---|---|---|---|---|
+| As built | $266,619 | $150,040 | 1.0% | $236,214 | 1.9% |
+| Fed skip | $341,549 | $175,318 | 1.0% | $230,706 | 3.8% |
+| Skip in the evaluations alone | $262,427 | $154,262 | 0.5% | $215,508 | 1.9% |
+| Skip in the funded accounts alone | $312,159 | $176,410 | 0.0% | $234,126 | 0.0% |
+
+**Reported, not decided on:**
+- One 50K funded account on every session: the book $162,294 → $171,533; with the ORB leg $215,482 → $227,368.
+- Topstep 50K, 5 XFAs + 5 Combines from Dec 2019: $601,365 → $672,630.
+- Jan 2017 - Jun 2019, 5 + 5 pools over 12 starts, net a year and worst full year:
+
+  | | as built | with the skip |
+  |---|---|---|
+  | Topstep 50K | $23,802 / $11,068 | $24,740 / $8,745 |
+  | Topstep 50K with the ORB leg | $45,286 / $26,353 | $43,709 / $21,539 |
+  | Lucid 50K add-on | $31,547 / $26,354 | $35,444 / $29,097 |
+  | Lucid 50K 40% rule | $38,601 / $30,712 | $35,015 / $24,623 |
+  | Lucid 25K 40% rule | $14,752 / $10,571 | $21,313 / $19,044 |
+
+**Decision** (`decision.txt`):
+1. Fails: the drive made money on FOMC days in the untouched years.
+2. Holds: no evaluation's pass rate fell on the MNQ file.
+3. Fails: the held-out starts' median is lower.
+
+**Not recommended: the indicator stays v2.7.6.**
+
+What it means:
+- The evaluation drive's FOMC-day losses on your MNQ file did not repeat in 2017-19. A Fed-day loss like Dec 9's is
+  part of the trade, not a pattern to avoid.
+- The funded day legs lost on FOMC days in both windows, including every year of 2017-19 (p 0.06 there). That is a
+  lead for funded accounts, not a result: it was not the rule tested, and the plan's held-out starts did not improve
+  with it. It needs its own pre-registered test on the sessions after Nov 20 2026.
+- There are 8 Fed days a year. If you sit one out by choice, the backtest says it costs or saves little either way.
+
+**Checks**, asserted before anything was written:
+- **The FOMC lists:** 55 statement days in the MNQ file's sessions and 20 in Jan 2017 - Jun 2019, each a weekday with
+  a regular session.
+- **With the skip off:**
+  - the evaluation trades equal `mae_test.eval_series`'s (1,411 and 489 trades);
+  - the Topstep 50K Combines from every session pass 664 of 1,786;
+  - the Topstep 5 + 5 run ends at $601,365.02;
+  - the plan equals `results_plan_orb/runs_slip0.csv` in all 205 starts and every column;
+  - the 2017-19 pools equal `results_nq1719/pools.csv` at drive 0.10, the setting that file was made with on Nov 29
+    (see the note in `PREREG_R20.md`). The comparison runs at 0.05.
+- **With the skip on:** the 32 and 14 FOMC-day drive trades are gone and every other session is unchanged, and the
+  funded legs lose exactly their FOMC-day day legs.
+- **Raw-bar recomputation:** every evaluation trade (1,411 and 489) and every FOMC-day funded day-leg trade (111 and
+  46) agrees with the separately written loops.
+
+Reproduce:
+```
+ONR_OD_K=0.05 python3 -I r20_fed.py mnq DIR_WITH_NQFUT_AND_SPXUSD_NPZ results_mnq_dec2/results_r20
+ONR_OD_K=0.05 python3 -I r20_fed.py nq1719 NQ_2017_19_DIR results_mnq_dec2/results_r20
+ONR_OD_K=0.10 python3 -I r20_fed.py nq1719 NQ_2017_19_DIR - parity
+python3 -I r20_fed.py decide results_mnq_dec2/results_r20
+```
 
 ## Round 19: a grid search of 10,707 settings for legs that beat or join the book (Dec 9 2026; `PREREG_R19.md`, `r19_search.py` → `results_mnq_dec2/results_r19/`)
 

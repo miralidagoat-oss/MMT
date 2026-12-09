@@ -1,0 +1,7 @@
+account,version,started_all,passed_all,pass_pct_all
+Lucid 25K evaluation (40%),as built,628,254,40.45
+Lucid 25K evaluation (40%),Fed skip,624,251,40.22
+Lucid 50K evaluation (40%),as built,627,235,37.48
+Lucid 50K evaluation (40%),Fed skip,622,223,35.85
+Topstep 50K Combine,as built,633,234,36.97
+Topstep 50K Combine,Fed skip,629,233,37.04

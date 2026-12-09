@@ -107,3 +107,14 @@ suggested the rule. The write-up will say so.
   Jan 2017 - Jun 2019. Each is a weekday with a regular session in the data.
 - **A second calculation:** the skip's change to the trade-level net is recomputed separately, in plain Python from
   the bars' trade lists. It must equal minus the FOMC-day net.
+
+## Note (Dec 9 2026, added during the run; no decision rule changes)
+
+The first 2017 - Jun 2019 pools run stopped on its parity check. `results_nq1719/pools.csv` was made on Nov 29 2026,
+when the drive's setting was 0.10 ADR. It moved to 0.05 on Dec 1 (commit 6420cdb).
+
+So the parity check now runs at `ONR_OD_K=0.10`, the setting that file was made with. The comparison itself (as built
+against the Fed skip) runs at 0.05, like everything else in this round.
+
+This note was written after the trade-level, evaluation and plan results were seen. It concerns a check of the code,
+not the decision, which stays as written above.

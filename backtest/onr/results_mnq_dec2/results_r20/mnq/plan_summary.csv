@@ -1,0 +1,5 @@
+version,starts,3y after tax median,3y after tax p10,3y after tax p90,y1 median,y2 median,y3 median,broke pct,held-out starts,held-out 3y after tax median,held-out broke pct,first payout month median
+as built,205,266619,150040,471938,9308,116828,148747,1.0,52,236214,1.9,2.1
+Fed skip,205,341549,175318,463093,12200,128269,174843,1.0,52,230706,3.8,1.9
+Fed skip: evaluations only,205,262427,154262,451551,11603,120913,139953,0.5,52,215508,1.9,2.1
+Fed skip: funded only,205,312159,176410,494918,9997,128381,166100,0.0,52,234126,0.0,2.0
