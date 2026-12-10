@@ -11,6 +11,9 @@ lists at about $37,000-$52,000 in Dec 2026; Kelley Blue Book's fair purchase pri
 roughly that with sales tax and fees). Three ways from startbig.py: your plan now ($3,000 ladder), $10,000 at 50K and
 $20,000 at 150K; 205 starts each, 36 months.
 Writes OUT_DIR/runs_slip{T}.csv.gz (startbig.py's columns + price, keep, low_after_car) and OUT_DIR/summary_slip{T}.csv.
+mclaren (asked Dec 10 2026: "will there ever be a time we can buy a mclaren or a cheap used one for like 100k"): a
+$100,000 and a $120,000 car, each with the plan's $5,400 and with $40,000 kept after it; writes runs_mclaren_slip{T}.csv.gz
+and summary_mclaren_slip{T}.csv.
 keep: the $45,000 car bought only once the business would keep $20,000 or $40,000 after it (instead of $5,400), to
 see whether waiting for a bigger cushion avoids the starts where an early purchase dropped the business back to 25K
 accounts; writes runs_keep_slip{T}.csv.gz and summary_keep_slip{T}.csv (same checks but the parity run).
@@ -33,12 +36,17 @@ import startbig as SB  # noqa: E402
 F8 = SB.F8
 PRICES = (40000.0, 45000.0, 50000.0)
 KEEPS = (20000.0, 40000.0)       # keep mode: the cushion left after the $45,000 car
+BIG_PRICES = (100000.0, 120000.0)  # mclaren mode: a used McLaren (12C / 570S), and with tax and fees
+BIG_KEEPS = (5400.0, 40000.0)      # mclaren mode: the plan's cushion and the safer $40,000
 NEVER = 1e9                       # a price no start reaches: the parity run
 WAYS = (0, 4, 11)                 # SB.WAYS: ladder, "50K, $10,000", "150K, $20,000"
 for _p in PRICES + (NEVER,):
     F8.SCEN[f"car {_p:.0f}"] = dict(tf=None, tax=0.30, wd=_p)
 for _c in KEEPS:
     F8.SCEN[f"car 45000 keep {_c:.0f}"] = dict(tf=None, tax=0.30, wd=45000.0, keep=_c)
+for _p in BIG_PRICES:
+    for _c in BIG_KEEPS:
+        F8.SCEN[f"car {_p:.0f} keep {_c:.0f}"] = dict(tf=None, tax=0.30, wd=_p, keep=_c)
 
 # startbig.py's run (its source, SB._src after its replacements) with the lowest cash after the car recorded
 _src = SB._src
@@ -155,6 +163,9 @@ def main(fd, out, slip_ticks=0.75, mode=""):
     ks = F8.PS.starts(S, F8.PS.FUT_FIRST, "2023-11", every=5)
     if mode == "keep":
         jobs = [(i, f"car 45000 keep {c:.0f}", 45000.0, c, k) for i in WAYS for c in KEEPS for k in ks]
+    elif mode == "mclaren":
+        jobs = [(i, f"car {p:.0f} keep {c:.0f}", p, c, k) for i in WAYS for p in BIG_PRICES for c in BIG_KEEPS
+                for k in ks]
     else:
         jobs = [(i, f"car {p:.0f}", p, 5400.0, k) for i in WAYS for p in PRICES + (NEVER,) for k in ks]
     with get_context("fork").Pool(4) as p:
@@ -167,7 +178,7 @@ def main(fd, out, slip_ticks=0.75, mode=""):
     cols = list(rows[0])
     for r in rows:
         cols += [c for c in r if c not in cols]
-    pre = "keep_" if mode == "keep" else ""
+    pre = f"{mode}_" if mode in ("keep", "mclaren") else ""
     with gzip.GzipFile(os.path.join(out, f"runs_{pre}slip{tag}.csv.gz"), "wb", mtime=0) as gz:
         tx = io.TextIOWrapper(gz, newline="")
         w = csv.DictWriter(tx, fieldnames=cols, lineterminator="\n")
