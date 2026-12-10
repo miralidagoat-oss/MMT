@@ -1,0 +1,7 @@
+id,period,trade,trades,won,net_usd,other_usd
+mnq|od,"Your MNQ file, Dec 2019 to Nov 2026 (where the idea came from)",Evaluation 09:35 drive (Lucid 25K bracket),32,12,-5927.0,48.77
+mnq|day,"Your MNQ file, Dec 2019 to Nov 2026 (where the idea came from)","Funded day trades: pyramid, IB and ORB (1 MNQ)",111,17,-4384.67,22.5
+mnq|on,"Your MNQ file, Dec 2019 to Nov 2026 (where the idea came from)",Evaluation overnight trade into the day (unchanged),10,8,2235.5,25.38
+nq|od,"Your NQ futures, Jan 2017 to Jun 2019 (untouched)",Evaluation 09:35 drive (Lucid 25K bracket),14,8,572.5,64.58
+nq|day,"Your NQ futures, Jan 2017 to Jun 2019 (untouched)","Funded day trades: pyramid, IB and ORB (1 MNQ)",46,7,-433.06,4.49
+nq|on,"Your NQ futures, Jan 2017 to Jun 2019 (untouched)",Evaluation overnight trade into the day (unchanged),4,1,-689.5,12.84

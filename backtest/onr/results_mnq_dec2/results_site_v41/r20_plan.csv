@@ -1,0 +1,5 @@
+id,version,median_usd,p10_usd,broke_pct,ho_median_usd,ho_broke_pct
+built,As built,266619,150040,1.0,236214,1.9
+skip,Skipping Fed days,341549,175318,1.0,230706,3.8
+skip_evals,Skipping them in evaluations only,262427,154262,0.5,215508,1.9
+skip_funded,Skipping them in funded accounts only,312159,176410,0.0,234126,0.0

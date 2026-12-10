@@ -1,0 +1,10 @@
+id,evaluation,period,built_pct,skip_pct
+L25|A,Lucid 25K (40% rule),Dec 2019 to Nov 2022,41.21,41.99
+L25|B,Lucid 25K (40% rule),Dec 2022 to Nov 2026,43.61,44.00
+L25|all,Lucid 25K (40% rule),Jan 2017 to Jun 2019 (untouched),40.45,40.22
+L50|A,Lucid 50K (40% rule),Dec 2019 to Nov 2022,35.56,37.01
+L50|B,Lucid 50K (40% rule),Dec 2022 to Nov 2026,39.32,40.20
+L50|all,Lucid 50K (40% rule),Jan 2017 to Jun 2019 (untouched),37.48,35.85
+T50|A,Topstep 50K Combine,Dec 2019 to Nov 2022,36.09,37.14
+T50|B,Topstep 50K Combine,Dec 2022 to Nov 2026,37.99,38.57
+T50|all,Topstep 50K Combine,Jan 2017 to Jun 2019 (untouched),36.97,37.04

@@ -167,6 +167,8 @@ amount endings times literally everything". Pre-registered in `backtest/onr/PRER
 - **Website v40** (https://claude.ai/artifact/88XNfz6hF39nrXEm1snxS6, a Data artifact whose page and datasets live in
   its store): a Research tab built by `backtest/onr/site_v40.py` (7 datasets; `site_v40/` holds the page and the
   manifest of all 46 datasets with their uploads).
+- **Website v41** (Dec 10, same link): rounds 19 and 20 open the Research tab (`site_v41.py`, 5 new datasets checked a
+  second way; harness passed on all 51 files; page, script and new files read back byte for byte).
 
 ## Rounds 10–13 in one line each
 

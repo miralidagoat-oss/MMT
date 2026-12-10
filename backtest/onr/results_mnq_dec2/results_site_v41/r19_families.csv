@@ -1,0 +1,14 @@
+id,family,settings,pick,t_design,t_test,trades,usd,verdict
+N1,Momentum or reversal at a time of day,3620,The day's move from the 09:30 open is 0.2 ADR or more at 15:00: with it to 15:30,3.93,1.97,724,5071,Fails: only t is below 2
+N2,Opening range breakout,2250,"60-minute range, orders until 13:00 on the gap's side, stop 0.3 ADR, target 2R",3.79,1.81,471,8627,Fails
+N3,Prior highs and lows,243,"A failed breakout of the overnight high or low, stop 0.1 ADR",1.78,0.44,802,2861,Fails
+N4,VWAP,288,"A pullback to VWAP after 3 closes beyond it, from 11:00",2.30,-0.38,752,-3765,Fails
+N5,Bar patterns,1080,"A 3-bar move of 0.3 ADR or more, followed, 11:00 to 12:00",2.26,-0.62,168,-15,Fails
+N6,Overnight range,264,"A breakout of the 18:00 to 03:00 range until 06:00, out at 09:30",1.60,-1.55,763,-4737,Fails
+N7,Calendar and events,384,Long overnight into a month's first session,2.94,-1.32,47,-2536,Fails
+N8,NQ against the S&P 500,156,NQ ahead of the S&P 500 by 0.1 ADR or more at 10:30: with it to 16:00,2.72,1.39,598,5953,Fails: only t is below 2
+N9,Afternoon range,192,A breakout of the 11:30 to 13:30 range until 15:30,2.49,0.20,809,238,Fails
+N10,Your overnight trade's timing,754,"Out at 03:00 instead of 09:30, no stop",2.00,1.43,317,5282,Fails: paired t 0.23 against the leg as built
+N11,Your IB trade,900,"Stop at the IB's middle, target 0.35 ADR",2.97,1.18,632,6120,Fails: paired t -2.53 against the leg as built
+N12,Your 09:35 drive and pyramid,384,"Stop 0.25 ADR, trail 0.5 ADR",3.08,1.66,742,12289,Fails: paired t -0.86 against the leg as built
+N13,Your ORB leg,192,The leg as built,3.11,2.20,742,9238,The leg as built is its family's best

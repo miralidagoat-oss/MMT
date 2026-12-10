@@ -1,0 +1,14 @@
+id,value,unit,note
+r19_settings,10707,count,round 19: settings searched (all_configs.csv)
+r19_families,13,count,round 19: families (decisions.csv)
+a09_rules,252,count,round 18's screen on the MNQ file: rules screened (screen.txt)
+a09_t,3.45,ratio,"A09's t at 1 tick, Dec 2019 - Nov 2026 (screen.csv)"
+a09_crit,3.11,ratio,"the guard's critical t, Romano-Wolf step 1 (screen.txt)"
+a09_trades,1718,count,A09's trades on the MNQ file (screen.csv; r19_a09_check.py matched each one)
+a09_usd_A,10.68,usd,"A09's $ a day per MNQ at 1 tick, Dec 2019 - Nov 2022 (screen.csv)"
+a09_usd_B,13.37,usd,"A09's $ a day per MNQ at 1 tick, Dec 2022 - Nov 2026 (screen.csv)"
+a09_oos_usd,2.51,usd,"A09's $ a day per MNQ at 1 tick, Dec 17 2018 - Nov 27 2019, the untouched year (results_fresh_r18/oos.txt)"
+a09_oos_t,0.74,ratio,A09's t at 1 tick in the untouched year (results_fresh_r18/oos.txt)
+r20_nq_day_p,0.06,ratio,"round 20: share of 10,000 random draws of other-day funded day trades that did as badly, Jan 2017 - Jun 2019 (nq1719/trades.csv perm_p, to 2 decimals)"
+r20_fed_mnq,55,count,"round 20: FOMC statement days in the MNQ file's sessions, Dec 2 2019 - Nov 20 2026 (fomc_dates.txt)"
+r20_fed_nq,20,count,"round 20: FOMC statement days, Jan 3 2017 - Jun 28 2019 (fomc_dates_2017_2018.txt, fomc_dates.txt)"

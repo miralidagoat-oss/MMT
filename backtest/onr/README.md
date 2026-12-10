@@ -6,6 +6,8 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Website v41 (Dec 10 2026): rounds 19 and 20 on the Research tab.** The tab now opens with the Fed-day test (no)
+  and the search for new trades (nothing passed), every figure from their result files. See *Website v41* below.
 - **Round 20 (Dec 9 2026): skipping the day trades on Fed decision days fails its test; the indicator stays v2.7.6.**
   Your evaluation took a full loss on Dec 9, an FOMC statement day. The indicator never skipped those days; its one
   news rule only skips the evaluation's overnight trade into 08:30 news. On your MNQ file the 09:35 drive had lost on
@@ -293,6 +295,41 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Website v41: rounds 19 and 20 on the Research tab (Dec 10 2026; `site_v41.py` → `results_mnq_dec2/results_site_v41/`, `site_v41/`)
+
+You asked for the website to show rounds 19 and 20. The Research tab now opens with them:
+- **Skipping the day trades on Fed decision days (Dec 9): no.** Why it was tested, the trades on Fed days in both
+  periods, the evaluations' pass rates and the plan, all from round 20's files.
+- **A search for new trades (Dec 9): nothing passed.** The 13 families, each with:
+  - its pick;
+  - its t in both periods, its trades and $ at 1 MNQ;
+  - its verdict.
+
+  Then the near miss, and round 18's A09 on your MNQ file.
+- The page head now says Dec 3 to Dec 9, and the five earlier tests keep their own heading.
+
+`site_v41.py` builds the 5 new datasets (`dec9_numbers`, `r19_families`, `r20_fed_trades`, `r20_evals`, `r20_plan`) from
+the committed result files. It checks each table a second way:
+- round 19's picks against `all_configs.csv` and `summary.txt`;
+- A09 against `screen.txt` and `oos.txt`;
+- the Fed-day trades re-added one by one from `fed_trades.csv`;
+- the pass rates against passed / started and `decision.txt`;
+- the plan recomputed from its 205 runs.
+
+It also checks the README's typed figures for both rounds against those values. `app.js` gains two table formats (a
+percent and a number, each to 2 decimals); nothing else in it changed.
+
+**Checks:**
+- The page passed the headless-browser harness on all 51 files: 42 drawings run 417 times, every figure equal to its
+  cell, no empty table, no error, no broken link, and every page within a 390-pixel phone screen.
+- After publishing, the page, the script and the 5 new files were read back from the site, each identical to
+  `site_v41/` and `results_site_v41/`.
+
+```bash
+cd backtest/onr
+python3 -I site_v41.py results_mnq_dec2/results_site_v41 site_v41
+```
 
 ## Round 20: skip the day trades on Fed decision days (Dec 9 2026; `PREREG_R20.md`, `r20_fed.py` → `results_mnq_dec2/results_r20/`)
 
