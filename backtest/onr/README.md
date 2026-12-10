@@ -24,6 +24,9 @@ futures, including several Lucid accounts side by side.
     it was in all but 0-2 of 205 starts. See *The car*.
   - 2 Lucid 50K a month instead of your 3 Lucid 25K: made less in about 2 starts in 3 (typically about $26,000 less
     over 3 years); your plan's pace stays. See *Starting with 2 Lucid 50K a month*.
+  - Faster on about $200 a month: 4 Lucid 25K a month ($201.20 at most) beat your plan in 128 of 205 starts
+    (Topstep 150K at month 11.1 against 12.7; 4.4% broke against 3.4%). Letting the business buy at full speed made
+    it run dry far more often. See *Faster on about $200 a month*.
 
   See *Starting bigger* below.
 - **Website v41 and v42 (Dec 10 2026): every test since the plan is on the Research tab, and every other page is
@@ -589,6 +592,53 @@ evaluation); the cash adds up in all 820 runs (to $2).
 cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I start50pace.py $FD results_mnq_dec2/results_start50pace 0.75   # after startbig.py's runs
+```
+
+## Faster on about $200 a month (Dec 10 2026; `faster200.py` → `results_mnq_dec2/results_faster200/`)
+
+You asked: "isn't it supposed to be faster? What are ways we can do it faster, with a budget of $200 a month?" 2 Lucid
+50K a month was slower than your 3 Lucid 25K (*Starting with 2 Lucid 50K a month*, below) because your plan opens
+Topstep only once Lucid has 5 accounts open, and fewer evaluations a month got there later: at month 9.3 typically
+against 5.5, so Topstep's 150K step came at 14.0 against 12.7, and year 1's payouts were $16,367 against $25,706.
+Speed comes from how many accounts are open, not their size. `faster200.py` tries six ways to open more accounts
+sooner, each inside about $200 a month from your pocket, fixed before any result: more Lucid 25K a month; 2 Lucid 25K
+and 1 Topstep 25K a month with Topstep open from day one; and each with the business at full speed once the pocket
+phase ends (the plan's first-9-months pace, one Lucid every 7 sessions, off: one a firm a session whenever the business
+has the plan's cash for it). The pocket phase is the plan's: until the business has $2,000 after its first payout.
+0.75 tick, 205 starts, 36 months, after tax and after paying back the pocket.
+
+| Way | Pocket a month | Pocket: typical / most | Year 1 | Years 2 / 3 | 3 years (1 in 10 below) | Against your plan, start by start (3 years) | First payout / Topstep opens / Topstep 150K (month) | Broke |
+|---|---|---|---|---|---|---|---|---|
+| Now: 3 Lucid 25K a month | about $151 | $905 / $2,414 | $7,011 | $111,847 / $147,032 | $238,845 ($152,247) | - | 2.2 / 5.5 / 12.7 | 3.4% |
+| 4 Lucid 25K a month | $201.20 at most | $1,056 / $3,018 | $8,456 | $129,155 / $149,147 | $270,908 ($158,110) | better in 128 of 205, median $2,961 | 1.9 / 2.9 / 11.1 | 4.4% |
+| Now, then full speed | about $151 | $604 / $2,364 | $2,167 | $56,667 / $146,817 | $199,151 ($103,578) | better in 91 of 205, median -$2,683 | 2.2 / 2.3 / 15.5 | 11.2% |
+| 4 Lucid 25K a month, then full speed | $201.20 at most | $654 / $2,314 | $4,650 | $87,931 / $163,153 | $271,634 ($142,119) | better in 123 of 205, median $3,554 | 1.9 / 1.9 / 12.8 | 17.1% |
+| 2 Lucid 25K + 1 Topstep 25K a month | $175.60 at most | $928 / $2,736 | $5,023 | $115,807 / $136,746 | $262,856 ($129,101) | better in 90 of 205, median -$482 | 2.0 / day one / 12.8 | 1.5% |
+| 2 Lucid 25K + 1 Topstep 25K a month, then full speed | $175.60 at most | $677 / $2,332 | $2,624 | $73,221 / $148,850 | $204,678 ($119,717) | better in 88 of 205, median -$5,632 | 2.0 / day one / 15.4 | 11.7% |
+| 2 Lucid 50K a month, then full speed | $176.40 at most | $617 / $2,558 | $4,308 | $96,182 / $146,170 | $254,215 ($134,375) | better in 97 of 205, median -$2,927 | 2.2 / 8.2 / 13.5 | 7.8% |
+
+- **4 Lucid 25K a month (one every 5 trading days, at most 4 in a calendar month, $201.20) was the fastest way inside
+  the budget.** Topstep opened at month 2.9 instead of 5.5 and its 150K step came at 11.1 instead of 12.7; year 1 made
+  $8,456 against $7,011, and it beat your plan over 3 years in 128 of the 205 starts. It ran dry a little more often
+  (4.4% against 3.4%), and 3 starts needed more than $3,000 from the pocket (up to $3,018).
+- **Full speed after the pocket phase never helped:** the business spent its cash as fast as it came, its first year
+  was smaller in every form, and it ran dry in 7.8% to 17.1% of starts (restarted in 33.7% to 55.6%). At best it
+  matched the same pocket pace over 3 years (4 Lucid a month: $271,634 against $270,908, but 17.1% broke against
+  4.4%). The plan's first-9-months pace is what keeps the business from running dry.
+- **2 Lucid + 1 Topstep 25K a month** ran dry least (1.5%) but was about even with your plan over 3 years (better in
+  90 of 205 starts) and smaller in year 1.
+- The big jump in speed comes from money up front, not from the monthly pace: $3,000 in the business on day one made
+  $35,113 in year 1 (*Starting at 50K with your $3,000*).
+
+**Checks:** "now" equals `startbig.py`'s ladder (so `plan_orb.py`'s) in all 205 starts, every column; no calendar
+month's pocket spending passed its way's budget in any run; the cash adds up in all 1,435 runs (to $2).
+
+### Reproduce
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
+ONR_OD_K=0.05 python3 -I faster200.py $FD results_mnq_dec2/results_faster200 0.75   # after startbig.py's runs
 ```
 
 ## Website v42: every test since the plan, and every page checked current (Dec 10 2026; `site_v42.py` → `results_mnq_dec2/results_site_v42/`, `site_v42/`)
