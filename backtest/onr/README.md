@@ -446,6 +446,68 @@ python3 -I startbig_check.py $O 0.75 0 1
 ONR_OD_K=0.05 python3 -I startbig_trace.py $FD 10 0.75
 ```
 
+## The car: when the plan can buy a used 2024 BMW M240i (Dec 10 2026; `startbig_car.py` → `results_mnq_dec2/results_startbig_car/`)
+
+You asked how long it would take to afford a 2024 M240i, not necessarily new. On Dec 10 2026 used ones were listed at
+about $37,000 to $52,000 (Carfax, Kelley Blue Book, Autotrader, Edmunds, Carvana); Kelley Blue Book's fair purchase
+price for the coupe was $42,040, so $45,000 is roughly that with sales tax and fees (it depends on your state).
+`startbig.py`'s runs (0.75 tick) with the car bought out of the business by `friend_ladder8.py`'s withdrawal rule:
+the price is taken out once, the first session the business's spare cash reaches the price + $5,400 (a 150K's cushion,
+so the plan keeps running). The spare cash is after the 10% split, every evaluation and fee and the 30% tax
+set-aside, so the car is paid with money after tax. Three ways: your plan now ($3,000 ladder), $10,000 at 50K and
+$20,000 at 150K; 205 starts each, 36 months. Every start bought the car within the 36 months at every price.
+
+**When the car is bought** (months after the start: typical / 9 in 10 by / latest; `summary_slip0.75.csv`):
+
+| Start | $40,000 | $45,000 | $50,000 |
+|---|---|---|---|
+| Ladder (your plan now) | 17.1 / 27.5 / 32.9 | 17.6 / 28.0 / 33.1 | 17.9 / 28.5 / 33.1 |
+| $10,000 at 50K | 8.2 / 15.4 / 22.4 | 8.7 / 15.7 / 22.4 | 9.0 / 17.8 / 25.1 |
+| $20,000 at 150K | 4.7 / 15.0 / 23.3 | 5.5 / 16.0 / 23.3 | 6.2 / 16.3 / 23.7 |
+
+**What buying it did to the next 3 years.** With $5,400 left after the car, the business had too little to keep
+buying 150K evaluations through a bad stretch in some starts, so it fell back to 25K ones for months. In the worst
+start of $20,000 at 150K (Nov 15 2022, the car at month 3.3) the business had $252,284 plus the car after 3 years
+against $554,660 without it. Counting the car as money made, the $45,000 car changed the 3-year result in 34, 43 and
+30 of the 205 starts (ladder, $10,000 at 50K, $20,000 at 150K): by -$6,708, -$9,156 and -$7,615 a start on average,
+the worst -$134,024, -$223,191 and -$257,376 (a few starts did better by chance of timing).
+
+**Waiting for a bigger cushion** (`startbig_car.py ... keep`, `summary_keep_slip0.75.csv`): the $45,000 car bought
+only once the business keeps $20,000 or $40,000 after it.
+
+| Start | Keeps after the car | Bought: typical / 9 in 10 by / latest (month) | Starts the car changed | Average change | Worst |
+|---|---|---|---|---|---|
+| Ladder (your plan now) | $20,000 | 18.7 / 29.3 / 34.5 | 9 | -$3,723 | -$161,009 |
+| Ladder (your plan now) | $40,000 | 20.5 / 30.6 / 35.5 | 2 | -$1,087 | -$161,009 |
+| $10,000 at 50K | $20,000 | 10.2 / 18.7 / 25.6 | 7 | -$4,853 | -$195,975 |
+| $10,000 at 50K | $40,000 | 11.7 / 19.4 / 26.3 | 0 | $0 | $0 |
+| $20,000 at 150K | $20,000 | 6.5 / 16.6 / 23.9 | 8 | -$3,849 | -$178,671 |
+| $20,000 at 150K | $40,000 | 7.8 / 17.6 / 24.7 | 1 | +$1 | $0 |
+
+Keeping $40,000 after the car costs 2 to 3 months and leaves the plan as it was in all but 2 of the 205 starts in the
+ladder (Oct 1 2021: -$61,910; Feb 14 2022: -$161,009), none with $10,000 at 50K and 1 with $20,000 at 150K ($154
+better).
+
+**Checks:**
+- With a price no start reaches, all 615 runs equal `startbig.py`'s run of the same way and start, in every shared
+  column (`startbig_car.py` stops otherwise).
+- With each car, every month before the purchase equals `startbig.py`'s run of the same start: nothing changes
+  before the car.
+- The cash adds up with the car taken out in all 2,460 runs (and in the 1,230 of the keep runs): the business's cash
+  = the start money + 90% x 70% of the payouts - the evaluations and fees it paid - the car (to $2).
+- After the keep mode was added, the default runs were made again: the same 1,845 rows, every cell identical (one
+  column added, `keep`).
+
+### Reproduce
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
+O=results_mnq_dec2/results_startbig_car
+ONR_OD_K=0.05 python3 -I startbig_car.py $FD $O 0.75        # after startbig.py's runs (above)
+ONR_OD_K=0.05 python3 -I startbig_car.py $FD $O 0.75 keep
+```
+
 ## Website v42: every test since the plan, and every page checked current (Dec 10 2026; `site_v42.py` → `results_mnq_dec2/results_site_v42/`, `site_v42/`)
 
 You asked for the website to be updated completely. The Research tab now has every test since the plan was set,
