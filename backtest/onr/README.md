@@ -734,8 +734,13 @@ You asked whether this comes with a lot of emotional turmoil. The losing and the
 - **Most evaluations fail:** about 6 in 10 (Lucid 25K passed 41.2% / 43.6% in halves A / B, Lucid 50K 35.6% / 39.3%;
   *Round 13*), and 126 of the plan's 205 very first evaluations failed (*The very first evaluation of the best runs*).
   The plan buys 485 evaluations in 3 years typically (356 to 695).
-- **Most trades lose:** one 50K funded account won 1,045 of 2,619 trades (39.9%) from Dec 2019 to Nov 2026; the
-  winners are larger.
+- **Funded accounts: most trades lose, the winners are larger.** One 50K funded account won 1,045 of 2,619 trades
+  (39.9%) from Dec 2019 to Nov 2026. By leg (`results_all_r14/trades.csv`): the pyramid won 28.5% of 1,295 trades,
+  averaging +$314 against -$90; the IB 45.4% of 1,081, +$195 against -$125; the overnight trade 49.9% of 591, +$205
+  against -$174.
+- **Evaluations: the other way round, most trades win and the winners are smaller.** The evaluation trade at Lucid 25K
+  won 57.4% of 968 drive trades, averaging +$432 against -$487 (typically +$497 against -$600: the 40% rule caps a
+  day's gain near $500), and 54.2% of 443 overnight trades, +$336 against -$332.
 - **Losing months:** that account lost money in 27 of 84 months (32%), at most 6 in a row; its worst month -$5,827,
   its best +$10,447 (+$162,294 in all).
 - **The evaluation trade's streaks** (*Round 13*): the longest losing streak was 11 trades (-$3,502, from Apr 9 2026),
@@ -744,10 +749,16 @@ You asked whether this comes with a lot of emotional turmoil. The losing and the
   more in 1 start in 10); it spent up to 9 months below its last high typically (12 or more in 1 in 10, 20 at worst);
   its biggest drop from a high was $18,134 typically ($50,522 or more in 1 in 10, $52,254 at worst).
 - Nothing known at the start of a dry stretch or a losing streak predicted its length or depth (*Round 13*).
+- **Now** (`flat_now.py`, your MNQ file with the sessions to Dec 3 2026 appended; every session to Nov 20 equals round
+  14's trades): the evaluation trade made a new high on Nov 17 2026 and was $1,004 below it on Dec 3, 12 sessions
+  later (+$499, -$600, +$499, +$499, -$600, +$499 on the sessions it traded after Nov 20). The funded book also made
+  a new high on Nov 17 and was $716 below it on Nov 20. Half of the evaluation trade's dry stretches ended within 3
+  sessions and 9 in 10 within 19 (*Round 13*).
 
 ```bash
 cd backtest/onr
 python3 -I rough_patches.py results_mnq_dec2 0.75
+ONR_OD_K=0.05 python3 -I flat_now.py ../../data_dec results_mnq_dec2/results_all_r14/trades.csv   # the file to Dec 3
 ```
 
 ## Website v42: every test since the plan, and every page checked current (Dec 10 2026; `site_v42.py` → `results_mnq_dec2/results_site_v42/`, `site_v42/`)
