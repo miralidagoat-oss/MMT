@@ -27,6 +27,8 @@ futures, including several Lucid accounts side by side.
   - Faster on about $200 a month: 4 Lucid 25K a month ($201.20 at most) beat your plan in 128 of 205 starts
     (Topstep 150K at month 11.1 against 12.7; 4.4% broke against 3.4%). Letting the business buy at full speed made
     it run dry far more often. See *Faster on about $200 a month*.
+  - A used McLaren (about $100,000), with $40,000 kept in the business after it: month 24.3 typically on your plan
+    (not within 3 years in 14 of 205 starts), 15.4 with $10,000 at 50K, 12.3 with $20,000 at 150K. See *The McLaren*.
 
   See *Starting bigger* below.
 - **Website v41 and v42 (Dec 10 2026): every test since the plan is on the Research tab, and every other page is
@@ -639,6 +641,52 @@ month's pocket spending passed its way's budget in any run; the cash adds up in 
 cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I faster200.py $FD results_mnq_dec2/results_faster200 0.75   # after startbig.py's runs
+```
+
+## The McLaren: a used one for about $100,000 (Dec 10 2026; `startbig_car.py ... mclaren` → `results_mnq_dec2/results_startbig_car/summary_mclaren_slip0.75.csv`)
+
+You asked whether there will ever be a time you can buy a McLaren, a cheap used one for about $100,000. On Dec 10
+2026 the cheapest used McLaren, the MP4-12C, typically sold for about $92,000 at auction (the middle half of 22 sales
+$81,400 to $116,038; dealer listings from $84,159, averaging $113,155), and a 570S for about $113,100 (Hypercars,
+CarGurus). `startbig_car.py`'s mclaren mode buys a $100,000 car, and a $120,000 one (with sales tax and fees, or a
+570S), out of the business by the same rule as the M240i above: the price is taken out the first session the
+business's spare cash (after tax) reaches the price plus what it keeps (the plan's $5,400, or the safer $40,000).
+0.75 tick, 205 starts, 36 months.
+
+| Start | Car | Keeps after it | Bought within 3 years | Month bought: typical / 9 in 10 by / latest | Starts the car changed | Average change over 3 years | Worst | Broke |
+|---|---|---|---|---|---|---|---|---|
+| Your plan now ($3,000 ladder) | $100,000 | $5,400 | 203 of 205 | 22.4 / 31.6 / 35.4 | 57 | -$6,010 | -$127,274 | 3.4% |
+| Your plan now ($3,000 ladder) | $100,000 | $40,000 | 191 of 205 | 24.3 / 32.8 / 36.0 | 3 | -$764 | -$73,713 | 3.4% |
+| Your plan now ($3,000 ladder) | $120,000 | $5,400 | 199 of 205 | 23.5 / 32.8 / 35.8 | 62 | -$7,072 | -$119,506 | 3.4% |
+| Your plan now ($3,000 ladder) | $120,000 | $40,000 | 186 of 205 | 24.9 / 34.2 / 36.0 | 3 | -$1,061 | -$96,116 | 3.4% |
+| $10,000 at 50K | $100,000 | $5,400 | 205 of 205 | 13.3 / 20.5 / 28.4 | 56 | -$16,386 | -$185,732 | 0.0% |
+| $10,000 at 50K | $100,000 | $40,000 | 205 of 205 | 15.4 / 22.2 / 29.7 | 16 | -$12,385 | -$185,732 | 0.0% |
+| $10,000 at 50K | $120,000 | $5,400 | 205 of 205 | 14.8 / 21.8 / 29.5 | 48 | -$14,955 | -$162,096 | 0.0% |
+| $10,000 at 50K | $120,000 | $40,000 | 205 of 205 | 17.0 / 25.7 / 34.0 | 5 | -$3,182 | -$151,637 | 0.0% |
+| $20,000 at 150K | $100,000 | $5,400 | 205 of 205 | 9.5 / 18.8 / 25.6 | 28 | -$9,974 | -$203,515 | 0.0% |
+| $20,000 at 150K | $100,000 | $40,000 | 205 of 205 | 12.3 / 20.1 / 27.2 | 0 | $0 | $0 | 0.0% |
+| $20,000 at 150K | $120,000 | $5,400 | 205 of 205 | 10.9 / 19.9 / 27.0 | 31 | -$12,781 | -$215,994 | 0.0% |
+| $20,000 at 150K | $120,000 | $40,000 | 205 of 205 | 13.1 / 21.3 / 28.3 | 6 | -$5,331 | -$209,810 | 0.0% |
+
+- On your plan now, with $40,000 kept after it, the $100,000 car came at month 24.3 typically, and in 14 of the 205
+  starts not within the 3 years (the $120,000 one: month 24.9, not within 3 years in 19).
+- $10,000 at 50K: month 15.4 typically, though the purchase still changed 16 starts (worst -$185,732); $20,000 at
+  150K: month 12.3, and keeping $40,000 left its runs exactly as they were in all 205 starts.
+- With the plan's $5,400 the car came about 2 months sooner but changed the next years in 28 to 62 starts, by up to
+  -$215,994.
+- Caution: the cautious forecast (the strategy up to 30% weaker, `forecast2.py`) left your plan's business with a
+  typical $99,438 after tax after 3 years, less than the $140,000 the car and its cushion need.
+
+**Checks:** with each car every month before the purchase equals `startbig.py`'s run of the same start; the cash adds
+up with the car taken out in all 2,460 runs (to $2). (The parity run with a price no start reaches is in the default
+mode above.)
+
+### Reproduce
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
+ONR_OD_K=0.05 python3 -I startbig_car.py $FD results_mnq_dec2/results_startbig_car 0.75 mclaren
 ```
 
 ## Website v42: every test since the plan, and every page checked current (Dec 10 2026; `site_v42.py` → `results_mnq_dec2/results_site_v42/`, `site_v42/`)
