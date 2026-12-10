@@ -16,6 +16,12 @@ futures, including several Lucid accounts side by side.
   - $20,000 at 150K: year 1 $112,757, 3 years $519,653. Past $30,000 year 1 hardly grows.
   - The start money dips first: with $10,000 by $5,944 in a typical start, and to almost nothing in the worst. 21 of
     the 205 starts were down at the end of year 1.
+  - With your $3,000: opening 50K accounts at once made less and ran dry more often (8.8% to 17.1% broke). All
+    $3,000 in on day one under the plan's rules made $35,113 in year 1, but 1 start in 5 needed more pocket money (up
+    to $1,861 more). See *Starting at 50K with your $3,000*.
+  - The car (a used 2024 M240i, about $45,000 with tax and fees): month 17.6 typically on your plan, 8.7 with $10,000
+    at 50K, 5.5 with $20,000 at 150K. Keeping $40,000 in the business after it (2-3 months later) leaves the plan as
+    it was in all but 0-2 of 205 starts. See *The car*.
 
   See *Starting bigger* below.
 - **Website v41 and v42 (Dec 10 2026): every test since the plan is on the Research tab, and every other page is
@@ -506,6 +512,46 @@ FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original
 O=results_mnq_dec2/results_startbig_car
 ONR_OD_K=0.05 python3 -I startbig_car.py $FD $O 0.75        # after startbig.py's runs (above)
 ONR_OD_K=0.05 python3 -I startbig_car.py $FD $O 0.75 keep
+```
+
+## Starting at 50K with your $3,000 (Dec 10 2026; `start50k3.py` → `results_mnq_dec2/results_start50k3/`)
+
+You asked what happens if you start with 50K accounts. `startbig.py` (above) started at Lucid 50K + Topstep 50K with
+$4,000 to $20,000. With your $3,000 the plan's own rule ($3,000 kept spare after every 50K purchase) buys no 50K
+evaluation at first: the business buys 25K ones at full speed (one a firm a session) until it has $3,000 spare.
+`start50k3.py` runs that, and the same start with the cushion lowered to $1,000 and to $0, so that the business opens
+50K accounts at once. 0.75 tick, 205 starts, 36 months. "More pocket" counts the starts where the business ran dry
+and the pocket started the ladder again, so you put in more than the start money.
+
+| Start | You put in: typical / most | Year 1 (1 in 10 below) | Years 2 / 3 | 3 years (1 in 10 below) | Starts that needed more pocket | Broke |
+|---|---|---|---|---|---|---|
+| Your plan now ($3,000 pocket ladder) | $905 / $2,414 | $7,011 (-$762) | $111,847 / $147,032 | $238,845 ($152,247) | 0 above $3,000 | 3.4% |
+| $3,000 in on day one, the plan's $3,000 cushion | $3,000 / $4,861 | $35,113 ($697) | $143,981 / $169,512 | $369,380 ($206,511) | 39 | 3.4% |
+| $3,000 at 50K, $1,000 cushion | $3,000 / $4,962 | $32,669 ($488) | $144,569 / $168,153 | $386,265 ($195,342) | 62 | 17.1% |
+| $3,000 at 50K, no cushion | $3,000 / $4,962 | $29,484 (-$361) | $134,450 / $160,375 | $376,715 ($168,684) | 76 | 8.8% |
+| $4,000 at 50K (`startbig.py`) | $4,000 / $5,760 | $42,400 ($319) | $154,128 / $175,926 | $376,360 ($249,288) | 30 | 8.8% |
+| $6,000 at 50K (`startbig.py`) | $6,000 / $6,905 | $57,842 (-$61) | $156,727 / $186,738 | $406,890 ($251,991) | 14 | 1.0% |
+| $10,000 at 50K (`startbig.py`) | $10,000 / $10,000 | $74,099 ($297) | $169,311 / $179,132 | $423,618 ($275,186) | 0 | 0.0% |
+
+**What it means for you:**
+- With $3,000, opening 50K accounts at once made less and ran dry more often than keeping the plan's cushion: year 1
+  $29,484 to $32,669 against $35,113, broke 8.8% to 17.1% against 3.4%.
+- The plan's own rule with all $3,000 in on day one made five times your plan's year 1 ($35,113 against $7,011) at the
+  same broke rate, because the business buys 25K accounts at full speed instead of one Lucid every 7 sessions. But all
+  of the money is at risk from day one: the business's cash fell to $701 typically before the payouts caught up, and
+  39 of the 205 starts (1 in 5) ran dry and needed more pocket money, up to $1,861 more ($4,861 in all). Your plan now
+  never needed more than $2,414.
+- 50K accounts from day one pay off from about $6,000 (1.0% broke) and needed no extra pocket from $10,000.
+
+**Checks:** with the plan's cushion and $10,000, all 205 runs equal `startbig.py`'s "50K, $10,000" in every column;
+the cash adds up in all 820 runs (to $2).
+
+### Reproduce
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
+ONR_OD_K=0.05 python3 -I start50k3.py $FD results_mnq_dec2/results_start50k3 0.75   # after startbig.py's runs
 ```
 
 ## Website v42: every test since the plan, and every page checked current (Dec 10 2026; `site_v42.py` → `results_mnq_dec2/results_site_v42/`, `site_v42/`)
