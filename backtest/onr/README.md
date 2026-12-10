@@ -728,6 +728,28 @@ FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original
 ONR_OD_K=0.05 python3 -I first_eval.py $FD results_mnq_dec2/results_first_eval 0.75   # after startbig.py's runs
 ```
 
+## How rough the ride is (Dec 10 2026; `rough_patches.py`, from saved results)
+
+You asked whether this comes with a lot of emotional turmoil. The losing and the waiting in the saved results:
+- **Most evaluations fail:** about 6 in 10 (Lucid 25K passed 41.2% / 43.6% in halves A / B, Lucid 50K 35.6% / 39.3%;
+  *Round 13*), and 126 of the plan's 205 very first evaluations failed (*The very first evaluation of the best runs*).
+  The plan buys 485 evaluations in 3 years typically (356 to 695).
+- **Most trades lose:** one 50K funded account won 1,045 of 2,619 trades (39.9%) from Dec 2019 to Nov 2026; the
+  winners are larger.
+- **Losing months:** that account lost money in 27 of 84 months (32%), at most 6 in a row; its worst month -$5,827,
+  its best +$10,447 (+$162,294 in all).
+- **The evaluation trade's streaks** (*Round 13*): the longest losing streak was 11 trades (-$3,502, from Apr 9 2026),
+  and its longest dry stretch ran from Apr 21 2023 to Nov 21 2024, when Lucid 25K evaluations passed 36.2%.
+- **Your plan's business** (205 starts, 0.75 tick, month ends): its money fell in 13 of 36 months typically (18 or
+  more in 1 start in 10); it spent up to 9 months below its last high typically (12 or more in 1 in 10, 20 at worst);
+  its biggest drop from a high was $18,134 typically ($50,522 or more in 1 in 10, $52,254 at worst).
+- Nothing known at the start of a dry stretch or a losing streak predicted its length or depth (*Round 13*).
+
+```bash
+cd backtest/onr
+python3 -I rough_patches.py results_mnq_dec2 0.75
+```
+
 ## Website v42: every test since the plan, and every page checked current (Dec 10 2026; `site_v42.py` → `results_mnq_dec2/results_site_v42/`, `site_v42/`)
 
 You asked for the website to be updated completely. The Research tab now has every test since the plan was set,
