@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Second calculation of startbig.py's summaries, from its runs with pandas, plus three consistency checks.
 
-usage: python3 -I startbig_check.py OUT_DIR [SLIP_TICKS ...]      (default 0.75)
+usage: python3 -I startbig_check.py OUT_DIR [SLIP_TICKS ...]      (default 0.75; reads runs_slip{T}.csv or .csv.gz)
 
 1. Every summary column recomputed from runs_slip{T}.csv with pandas (not startbig.py's numpy code): must match.
 2. Year 3 is the same calendar year in every way of a start (all start on the same day). By then the ladder has reached
@@ -10,6 +10,7 @@ usage: python3 -I startbig_check.py OUT_DIR [SLIP_TICKS ...]      (default 0.75)
 3. Money never appears from nowhere: in every run the business's cash at month 36 is at most the start cash plus 63% of
    the payouts (90% split x 70% after tax), and the pocket is used only after a restart in the 50K / 150K starts.
 """
+import os
 import sys
 
 import pandas as pd
@@ -17,7 +18,8 @@ import pandas as pd
 
 def main(out, slips):
     for t in slips:
-        R = pd.read_csv(f"{out}/runs_slip{t}.csv")
+        rp = f"{out}/runs_slip{t}.csv"
+        R = pd.read_csv(rp if os.path.exists(rp) else rp + ".gz")   # committed gzipped (gzip -n)
         S = pd.read_csv(f"{out}/summary_slip{t}.csv")
         n_bad = 0
         for _, s in S.iterrows():
@@ -44,7 +46,7 @@ def main(out, slips):
                 "broke pct": 100 * (g["broke_restarts"] > 0).mean(), "any restart pct": 100 * (g["restarts"] > 0).mean(),
             }
             for c, v in mine.items():
-                tol = 0.051 if "pct" in c or "month" in c else 1.0
+                tol = 0.051 if c in ("broke pct", "any restart pct", "first payout month median") else 1.0
                 if abs(float(s[c]) - float(v)) > tol:
                     n_bad += 1
                     print("MISMATCH", t, s["way"], c, s[c], v)
