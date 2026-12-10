@@ -1,0 +1,15 @@
+First evaluation (Lucid 25K, 40% rule) of each of your plan's 205 starts, 0.75 tick of slippage
+Best 21 (top tenth): 21 starts, 3 years typical $492,841; first evaluation passed in 9 (43%), failed in 12; sessions to pass 7 typical, to fail 6; trades 5 typical; first trade won in 15 of 21; first payout month 2.5 typical
+Middle: 163 starts, 3 years typical $238,845; first evaluation passed in 62 (38%), failed in 101; sessions to pass 7 typical, to fail 7; trades 5 typical; first trade won in 100 of 163; first payout month 2.1 typical
+Worst 21 (bottom tenth): 21 starts, 3 years typical $130,660; first evaluation passed in 8 (38%), failed in 13; sessions to pass 6 typical, to fail 5; trades 4 typical; first trade won in 15 of 21; first payout month 2.5 typical
+All 205: 205 starts, 3 years typical $238,845; first evaluation passed in 79 (39%), failed in 126; sessions to pass 7 typical, to fail 6; trades 5 typical; first trade won in 130 of 205; first payout month 2.2 typical
+First evaluation passed: 3 years typical $273,857 (79 starts); failed: $221,248 (126 starts); difference +52,609, permutation p 0.037
+Of the best 21 runs, 12 began with a first evaluation that failed
+The best run (start 2020-08-12, $565,078 in 3 years): its first evaluation, session by session:
+   1 2020-08-12 09:35 drive long       +497.00  total   +497.00 
+   2 2020-08-13 no trade                 +0.00  total   +497.00 
+   3 2020-08-14 09:35 drive short       +35.25  total   +532.25 
+   4 2020-08-17 no trade                 +0.00  total   +532.25 
+   5 2020-08-18 09:35 drive long       +332.25  total   +864.50 
+   6 2020-08-19 no trade                 +0.00  total   +864.50 
+   7 2020-08-20 09:35 drive long       +397.50  total  +1262.00 pass

@@ -29,6 +29,8 @@ futures, including several Lucid accounts side by side.
     it run dry far more often. See *Faster on about $200 a month*.
   - A used McLaren (about $100,000), with $40,000 kept in the business after it: month 24.3 typically on your plan
     (not within 3 years in 14 of 205 starts), 15.4 with $10,000 at 50K, 12.3 with $20,000 at 150K. See *The McLaren*.
+  - The very first evaluation hardly decides a run: 12 of the 21 best runs failed theirs, and all 21 started in
+    2020. See *The very first evaluation of the best runs*.
 
   See *Starting bigger* below.
 - **Website v41 and v42 (Dec 10 2026): every test since the plan is on the Research tab, and every other page is
@@ -687,6 +689,43 @@ mode above.)
 cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I startbig_car.py $FD results_mnq_dec2/results_startbig_car 0.75 mclaren
+```
+
+## The very first evaluation of the best runs (Dec 10 2026; `first_eval.py` → `results_mnq_dec2/results_first_eval/`)
+
+You asked what the very first evaluation looked like in the really good runs. `first_eval.py` replays the first
+evaluation of each of your plan's 205 starts (the Lucid 25K on the 40% rule its pocket buys on the start session),
+session by session with the plan's settings at 0.75 tick, and ranks the starts by the plan's 3 years after tax less the
+pocket (`startbig.py`'s ladder).
+
+| Runs | 3 years, typical | First evaluation passed | Sessions to pass / to fail, typical | First trade won |
+|---|---|---|---|---|
+| Best 21 (top tenth) | $492,841 | 9 of 21 (43%) | 7 / 6 | 15 of 21 |
+| Middle 163 | $238,845 | 62 of 163 (38%) | 7 / 7 | 100 of 163 |
+| Worst 21 (bottom tenth) | $130,660 | 8 of 21 (38%) | 6 / 5 | 15 of 21 |
+| All 205 | $238,845 | 79 of 205 (39%) | 7 / 6 | 130 of 205 |
+
+- **The first evaluation hardly told the good runs from the bad ones.** 12 of the 21 best runs failed theirs (out
+  after -$117 to -$997, within 4 to 15 sessions), and the best runs passed it about as often as the worst. Starts
+  whose first evaluation passed made $273,857 in 3 years typically against $221,248 (a difference of $52,609,
+  permutation p 0.037): a small tilt, and the market behind both is the same.
+- **What the best 21 shared was when they started:** all 21 started in 2020 (Jan 7 to Oct 7), so their first years
+  ran through 2020-21.
+- **The best run** (start Aug 12 2020, $565,078): four 09:35 drive trades, all won (+$497.00, +$35.25, +$332.25,
+  +$397.50), passed on its 7th session with +$1,262.
+- **The best run whose first evaluation failed** (start Feb 25 2020, $514,698, 3rd of 205): an overnight long +$495.00,
+  an overnight long -$601.50, a 09:35 drive short -$394.63, then out with under $50 of room left (-$501.13); its
+  first payout still came at month 2.3.
+
+**Check:** the plan itself was run for every start with its evaluations recorded; its first evaluation's result,
+number of sessions and final P&L equal the replay in all 205 starts.
+
+### Reproduce
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
+ONR_OD_K=0.05 python3 -I first_eval.py $FD results_mnq_dec2/results_first_eval 0.75   # after startbig.py's runs
 ```
 
 ## Website v42: every test since the plan, and every page checked current (Dec 10 2026; `site_v42.py` → `results_mnq_dec2/results_site_v42/`, `site_v42/`)
