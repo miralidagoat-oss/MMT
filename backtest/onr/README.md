@@ -6,6 +6,18 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Starting bigger (Dec 10 2026): about $10,000 in the business makes year 1 a big year in the backtest, but that
+  money dips hard first.** You asked how much you need to start with to be making big money already. Your plan's year
+  1 is small ($7,011 typically after tax and after paying back your pocket, at 0.75 tick) because it reaches the 150K
+  accounts only around month 13. `startbig.py` starts the same plan on day one at Lucid + Topstep 50K or 150K with
+  $4,000 to $50,000 in the business (205 starts, 36 months, 0.75 tick):
+  - $10,000 at 50K (the plan's steps reach 150K in about two weeks): year 1 typically $74,099, years 2 and 3 $169,311
+    and $179,132, 3 years $423,618. None of the 205 starts went broke or lost money over 3 years.
+  - $20,000 at 150K: year 1 $112,757, 3 years $519,653. Past $30,000 year 1 hardly grows.
+  - The start money dips first: with $10,000 by $5,944 in a typical start, and to almost nothing in the worst. 21 of
+    the 205 starts were down at the end of year 1.
+
+  See *Starting bigger* below.
 - **Website v41 and v42 (Dec 10 2026): every test since the plan is on the Research tab, and every other page is
   current.**
   - v41 added rounds 19 and 20.
@@ -300,6 +312,139 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Starting bigger: how much to start with to make the big money from year 1 (Dec 10 2026; `startbig.py`, `startbig_check.py`, `startbig_trace.py` → `results_mnq_dec2/results_startbig/`)
+
+You asked: "How much should I need to start with to already be making big money". Your plan starts from your pocket at
+Lucid 25K and climbs by its steps, so its year 1 is small: it typically reaches Topstep's 150K step at month 12.7
+(0.75 tick). `startbig.py` runs the same plan with the indicator's main-edition defaults (`plan_orb.py`'s "Lucid 50K
+40% + ORB on Auto": his order, 30% tax, 205 starts every 5 sessions Dec 2019 - Nov 2023, 36 months each), started three
+ways:
+- **Ladder:** the plan as it is. Your pocket pays a Lucid 25K every 7 sessions until the business has $2,000 after its
+  first payout.
+- **50K with $X:** $X in the business on day one; Lucid 50K (40% rule, $88.20) and Topstep 50K ($95 a month) at once,
+  5 funded + 5 evaluations at each firm. The plan's steps from there: Lucid to 150K once Topstep has 5 open at 50K and
+  $5,400 is spare, then Topstep to 150K; the ORB leg on Auto from that step.
+- **150K with $X:** $X on day one; Lucid 150K ($226.10) and Topstep 150K ($229 a month), 5 funded + 5 evaluations at
+  each firm, and the ORB leg in Topstep's XFAs from the start (the PLAN box ticked on day one).
+
+Buying is the plan's: one purchase a firm a session while the business has the price plus its cushion ($3,000 at 50K,
+$5,400 at 150K, with a month of every open Combine), else that firm's 25K. The pocket's pace (one Lucid every 7
+sessions in the first 9 months) is off in the 50K and 150K starts, since the money is already there. Everything closed
+and nothing affordable: the pocket restarts the ladder, as in the plan (in the big starts at any month). "Made" is the
+business's cash after the 10% split, every evaluation and fee and the 30% tax set-aside, less everything you put in
+(the start money and any pocket money), so the ladder's year 1 here is its published one less its pocket.
+
+**0.75 tick of slippage on every fill** (`summary_slip0.75.csv`). Typical is the median of the 205 starts; "1 in 10
+below" is the 10th percentile; the dip is how far the business's cash fell below the start money at its lowest;
+broke is a restart with under $50.30 spare.
+
+| Start | You put in | Year 1 | Year 1, 1 in 10 below | Years 2 / 3 | 3 years (1 in 10 below) | Start money's dip: typical / worst | Broke |
+|---|---|---|---|---|---|---|---|
+| Ladder (your plan now) | $905 typical, $2,414 at most | $7,011 | -$762 | $111,847 / $147,032 | $238,845 ($152,247) | - | 3.4% |
+| $4,000 at 50K | $4,000 (+ pocket after a restart, at most $5,760) | $42,400 | $319 | $154,128 / $175,926 | $376,360 ($249,288) | $2,620 / $3,960 | 8.8% |
+| $6,000 at 50K | $6,000 (+ pocket after a restart, at most $6,905) | $57,842 | -$61 | $156,727 / $186,738 | $406,890 ($251,991) | $3,681 / $5,958 | 1.0% |
+| $8,000 at 50K | $8,000 (+ pocket after a restart, at most $8,453) | $69,056 | -$650 | $161,977 / $177,994 | $398,846 ($264,446) | $4,583 / $7,950 | 0.5% |
+| $10,000 at 50K | $10,000 | $74,099 | $297 | $169,311 / $179,132 | $423,618 ($275,186) | $5,944 / $9,942 | 0.0% |
+| $15,000 at 50K | $15,000 | $89,070 | -$4,568 | $170,100 / $189,133 | $471,287 ($291,114) | $10,022 / $14,762 | 0.0% |
+| $20,000 at 50K | $20,000 | $108,110 | -$9,681 | $176,622 / $192,003 | $477,737 ($319,699) | $13,506 / $19,476 | 0.0% |
+| $6,000 at 150K | $6,000 (+ pocket after a restart, at most $6,503) | $42,828 | -$420 | $174,563 / $175,435 | $413,977 ($273,618) | $2,978 / $5,959 | 2.9% |
+| $8,000 at 150K | $8,000 (+ pocket after a restart, at most $8,453) | $49,555 | -$2,482 | $176,523 / $177,994 | $426,302 ($273,568) | $4,567 / $7,952 | 0.5% |
+| $10,000 at 150K | $10,000 (+ pocket after a restart, at most $10,453) | $60,308 | -$4,409 | $178,515 / $181,936 | $452,137 ($272,823) | $6,249 / $9,949 | 0.0% |
+| $15,000 at 150K | $15,000 | $83,780 | -$5,198 | $192,646 / $187,029 | $498,607 ($287,899) | $10,726 / $14,830 | 0.0% |
+| $20,000 at 150K | $20,000 | $112,757 | -$9,509 | $193,814 / $194,496 | $519,653 ($296,214) | $14,724 / $19,507 | 0.0% |
+| $30,000 at 150K | $30,000 | $135,391 | -$14,613 | $202,195 / $201,533 | $531,800 ($336,414) | $16,709 / $28,240 | 0.0% |
+| $50,000 at 150K | $50,000 | $142,409 | -$25,051 | $217,058 / $221,739 | $536,174 ($371,388) | $16,709 / $47,277 | 0.0% |
+
+- **How fast:** with $10,000 at 50K the plan took its Topstep 150K step at month 0.5 and the first payout came at
+  month 1.4 (the ladder: 12.7 and 2.2). Months 1-6 made $13,318 and months 7-12 $53,668 (the ladder: $801 and $5,568).
+  With $20,000 at 150K: $32,803 and $73,923.
+- **Losing first years:** the business keeps buying evaluations through a bad stretch, and the more cash it has the
+  more it buys, so more starts are down at the end of year 1 as the start money grows: 28 of 205 in the ladder, 21 with
+  $10,000 at 50K, 31 with $20,000 at 150K, 40 with $50,000 at 150K. None of the 205 starts lost money over 3 years, in
+  any way.
+- **How low the cash went:** under $1,000 at some point in 18 starts with $10,000 at 50K, 9 with $20,000 at 150K, none
+  with $30,000 or more.
+
+**No slippage** (`summary_slip0.csv`):
+
+| Start | You put in | Year 1 | Year 1, 1 in 10 below | Years 2 / 3 | 3 years (1 in 10 below) | Start money's dip: typical / worst | Broke |
+|---|---|---|---|---|---|---|---|
+| Ladder (your plan now) | $805 typical, $2,213 at most | $8,406 | $17 | $116,828 / $148,747 | $265,211 ($148,832) | - | 1.0% |
+| $4,000 at 50K | $4,000 (+ pocket after a restart, at most $5,760) | $43,363 | $237 | $150,751 / $164,627 | $387,414 ($258,274) | $2,560 / $3,958 | 8.3% |
+| $6,000 at 50K | $6,000 (+ pocket after a restart, at most $6,905) | $57,715 | $208 | $157,923 / $169,540 | $417,340 ($267,078) | $3,632 / $5,958 | 1.0% |
+| $8,000 at 50K | $8,000 (+ pocket after a restart, at most $8,453) | $75,034 | $77 | $162,750 / $176,841 | $435,431 ($291,824) | $4,591 / $7,950 | 0.5% |
+| $10,000 at 50K | $10,000 (+ pocket after a restart, at most $10,402) | $81,248 | -$1,533 | $176,485 / $178,318 | $447,182 ($309,636) | $5,845 / $9,945 | 0.0% |
+| $15,000 at 50K | $15,000 | $93,727 | -$2,642 | $178,951 / $182,732 | $476,526 ($317,444) | $9,893 / $14,934 | 0.0% |
+| $20,000 at 50K | $20,000 | $106,102 | -$5,730 | $179,343 / $189,096 | $487,342 ($327,391) | $12,897 / $19,547 | 0.0% |
+| $6,000 at 150K | $6,000 (+ pocket after a restart, at most $6,503) | $49,513 | -$283 | $174,977 / $180,171 | $420,715 ($291,709) | $2,687 / $5,954 | 2.4% |
+| $8,000 at 150K | $8,000 (+ pocket after a restart, at most $8,453) | $66,220 | -$2,151 | $178,279 / $185,055 | $452,306 ($305,840) | $4,267 / $7,955 | 0.0% |
+| $10,000 at 150K | $10,000 (+ pocket after a restart, at most $10,453) | $80,006 | -$4,055 | $178,658 / $181,342 | $461,668 ($304,882) | $6,174 / $9,952 | 0.0% |
+| $15,000 at 150K | $15,000 (+ pocket after a restart, at most $15,252) | $110,020 | -$5,105 | $186,477 / $181,342 | $510,142 ($314,432) | $10,514 / $14,947 | 0.0% |
+| $20,000 at 150K | $20,000 | $123,852 | -$5,684 | $187,187 / $185,144 | $518,573 ($309,486) | $14,487 / $19,490 | 0.0% |
+| $30,000 at 150K | $30,000 | $138,510 | -$16,178 | $194,513 / $201,534 | $553,336 ($326,404) | $14,795 / $28,224 | 0.0% |
+| $50,000 at 150K | $50,000 | $145,395 | -$24,654 | $245,085 / $227,409 | $553,534 ($410,598) | $14,795 / $47,073 | 0.0% |
+
+**1 tick of slippage on every fill** (`summary_slip1.csv`):
+
+| Start | You put in | Year 1 | Year 1, 1 in 10 below | Years 2 / 3 | 3 years (1 in 10 below) | Start money's dip: typical / worst | Broke |
+|---|---|---|---|---|---|---|---|
+| Ladder (your plan now) | $905 typical, $2,414 at most | $6,092 | -$881 | $99,062 / $127,229 | $227,367 ($113,078) | - | 2.0% |
+| $4,000 at 50K | $4,000 (+ pocket after a restart, at most $5,760) | $40,926 | -$11 | $138,228 / $154,800 | $363,188 ($216,431) | $2,613 / $3,960 | 9.3% |
+| $6,000 at 50K | $6,000 (+ pocket after a restart, at most $6,805) | $45,955 | $573 | $144,802 / $171,879 | $386,079 ($230,656) | $3,667 / $5,960 | 2.0% |
+| $8,000 at 50K | $8,000 (+ pocket after a restart, at most $8,453) | $64,979 | -$1,025 | $145,504 / $171,591 | $387,685 ($252,019) | $4,655 / $7,950 | 0.5% |
+| $10,000 at 50K | $10,000 | $76,371 | -$1,906 | $148,064 / $170,140 | $407,604 ($249,500) | $5,944 / $9,959 | 0.0% |
+| $15,000 at 50K | $15,000 | $92,048 | -$5,792 | $159,401 / $177,104 | $455,205 ($258,818) | $10,054 / $14,644 | 0.0% |
+| $20,000 at 50K | $20,000 | $112,687 | -$9,745 | $164,009 / $174,411 | $470,336 ($254,757) | $13,694 / $19,511 | 0.0% |
+| $6,000 at 150K | $6,000 (+ pocket after a restart, at most $6,503) | $39,639 | -$537 | $160,340 / $171,469 | $389,245 ($233,182) | $2,888 / $5,954 | 2.4% |
+| $8,000 at 150K | $8,000 (+ pocket after a restart, at most $8,453) | $44,914 | -$2,600 | $161,615 / $171,935 | $404,675 ($249,810) | $4,481 / $7,955 | 0.5% |
+| $10,000 at 150K | $10,000 (+ pocket after a restart, at most $10,453) | $57,892 | -$4,420 | $162,163 / $175,185 | $433,566 ($248,328) | $6,250 / $9,945 | 0.0% |
+| $15,000 at 150K | $15,000 | $83,600 | -$7,160 | $178,334 / $180,556 | $485,731 ($260,675) | $10,628 / $14,830 | 0.0% |
+| $20,000 at 150K | $20,000 | $110,714 | -$10,655 | $184,870 / $178,269 | $494,225 ($255,106) | $14,863 / $19,549 | 0.0% |
+| $30,000 at 150K | $30,000 | $140,780 | -$17,211 | $191,643 / $185,679 | $502,367 ($257,198) | $16,616 / $28,286 | 0.0% |
+| $50,000 at 150K | $50,000 | $146,426 | -$25,690 | $209,568 / $217,947 | $512,363 ($397,859) | $16,616 / $47,116 | 0.0% |
+
+**Why years 2 and 3 are higher too.** Year 3 is the same calendar year in every way of a start. The big starts' year
+3 moves with the ladder's (correlation 0.85-0.86 at 0.75 tick, over the 196 starts where the ladder had reached
+Topstep 150K by month 24) but is higher: a median $23,318 more a start with $10,000 at 150K (`startbig_check.py`).
+`startbig_trace.py` follows every payout in 21 of the starts (every 10th) at 0.75 tick. Topstep XFAs stay open until
+they fail, so in year 3 the ladder's Topstep slots still hold some of the 25K and 50K XFAs it opened on the way up. Its
+Topstep 150K XFAs opened in years 1 and 2 paid $43,382 a start in year 3, against $118,464 with $15,000 at 150K, where
+every Topstep XFA is 150K. Year-3 payouts to you: $267,860 against $345,641.
+
+**Checks:**
+- The ladder equals `plan_orb.py`'s "Lucid 50K 40% + ORB on Auto" in all 205 starts, in every column the two share,
+  at 0, 0.75 and 1 tick (`startbig.py` stops otherwise).
+- In all 2,870 runs at each slippage the cash adds up at months 12, 24 and 36: the business's cash = the start money
+  + 90% x 70% of the payouts - what the business paid for evaluations and fees (to $2).
+- No pocket money in a 50K or 150K start without a restart; every 150K start bought both firms' 150K on its first
+  session.
+- `startbig_check.py` recomputes every summary column from the runs with pandas: all match at all three slippages.
+- `startbig_trace.py` from the repository gives the same year-3 payouts as the first trace (scratch copy).
+
+**What it means for you:**
+- About $10,000 is where a big start pays. Started at 50K it made $74,099 in year 1 typically at 0.75 tick, against
+  $7,011, and no start went broke. $20,000 started at 150K made $112,757. Past $30,000 year 1 hardly grows ($135,391 at
+  $30,000, $142,409 at $50,000): the plan runs at most 5 funded accounts at each firm.
+- Below $10,000 some starts ran dry: 8.8% with $4,000 at 50K, 2.9% with $6,000 at 150K, 0.5% with $8,000 at either
+  size.
+- The start money can be lost: with $10,000 to $30,000 it fell by more than half in a typical start before the
+  payouts caught up, and to almost nothing in the worst one.
+- These are backtests. The cautious forecast (`forecast2.py`) was not run on these starts; for your plan now it was
+  less than half of the backtest after tax ($99,438 against $239,700 in 3 years). A weaker edge should cost a big start
+  more in its first months, since its failed evaluations cost more (not tested).
+
+### Reproduce
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
+O=results_mnq_dec2/results_startbig
+for T in 0.75 0 1; do ONR_OD_K=0.05 python3 -I startbig.py $FD $O $T; done
+gzip -n -f $O/runs_slip*.csv   # committed gzipped
+python3 -I startbig_check.py $O 0.75 0 1
+ONR_OD_K=0.05 python3 -I startbig_trace.py $FD 10 0.75
+```
 
 ## Website v42: every test since the plan, and every page checked current (Dec 10 2026; `site_v42.py` → `results_mnq_dec2/results_site_v42/`, `site_v42/`)
 
