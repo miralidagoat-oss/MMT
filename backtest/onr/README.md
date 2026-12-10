@@ -22,6 +22,8 @@ futures, including several Lucid accounts side by side.
   - The car (a used 2024 M240i, about $45,000 with tax and fees): month 17.6 typically on your plan, 8.7 with $10,000
     at 50K, 5.5 with $20,000 at 150K. Keeping $40,000 in the business after it (2-3 months later) leaves the plan as
     it was in all but 0-2 of 205 starts. See *The car*.
+  - 2 Lucid 50K a month instead of your 3 Lucid 25K: made less in about 2 starts in 3 (typically about $26,000 less
+    over 3 years); your plan's pace stays. See *Starting with 2 Lucid 50K a month*.
 
   See *Starting bigger* below.
 - **Website v41 and v42 (Dec 10 2026): every test since the plan is on the Research tab, and every other page is
@@ -552,6 +554,41 @@ the cash adds up in all 820 runs (to $2).
 cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I start50k3.py $FD results_mnq_dec2/results_start50k3 0.75   # after startbig.py's runs
+```
+
+## Starting with 2 Lucid 50K a month instead of 3 Lucid 25K (Dec 10 2026; `start50pace.py` → `results_mnq_dec2/results_start50pace/`)
+
+You asked whether starting with 2 Lucid 50K evaluations a month beats 3 Lucid 25K. Your plan's pocket pays one Lucid
+25K ($50.30) every 7 trading days, about 3 a month ($151). `start50pace.py` changes only that: one Lucid 50K (40% rule,
+$88.20) every 10 or 11 trading days, 2 a month ($176), until the business has $2,000 after its first payout. Lucid's
+size starts at 50K, so Topstep 25K comes once Lucid has 5 open at 50K, and Topstep 50K once there is also $3,000 spare.
+3 Lucid 50K a month ($265) is shown for comparison. 0.75 tick, 205 starts, 36 months, after tax and after paying back
+the pocket.
+
+| Start | Pocket: typical / 1 in 10 above / most | Year 1 | Years 2 / 3 | 3 years (1 in 10 below) | Against your plan, start by start (3 years) | Broke |
+|---|---|---|---|---|---|---|
+| 3 Lucid 25K a month (your plan now) | $905 / $1,408 / $2,414 | $7,011 | $111,847 / $147,032 | $238,845 ($152,247) | - | 3.4% |
+| 2 Lucid 50K a month, every 10 trading days | $970 / $1,764 / $2,999 | $3,414 | $86,670 / $130,129 | $212,289 ($130,684) | better in 66 of 205, median -$27,482 | 1.0% |
+| 2 Lucid 50K a month, every 11 trading days | $882 / $1,588 / $3,616 | $3,161 | $91,341 / $131,823 | $208,869 ($119,911) | better in 68 of 205, median -$25,051 | 1.5% |
+| 3 Lucid 50K a month, every 7 trading days | $1,058 / $2,470 / $2,646 | $4,888 | $107,996 / $148,239 | $246,916 ($154,740) | better in 93 of 205, median -$1,573 | 0.0% |
+
+- 2 Lucid 50K a month made less than your plan in about 2 starts in 3: typically about $26,000 less over 3 years and
+  about half the first year. It reached Topstep's 150K step later (month 14.0-14.2 against 12.7). It ran dry less
+  often (1.0-1.5% against 3.4%), but in 2 starts its pocket went past $3,000 (up to $3,616).
+- 3 Lucid 50K a month was about even with your plan (better in 93 of 205 starts) and never ran dry, but it takes about
+  $265 a month from the pocket instead of $151.
+- Your plan's 3 Lucid 25K a month stays.
+
+**Checks:** the plan as it is equals `startbig.py`'s ladder (so `plan_orb.py`'s) in all 205 starts, every column;
+every run's pocket money is a whole number of its starting evaluation's price (the pocket bought only that
+evaluation); the cash adds up in all 820 runs (to $2).
+
+### Reproduce
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
+ONR_OD_K=0.05 python3 -I start50pace.py $FD results_mnq_dec2/results_start50pace 0.75   # after startbig.py's runs
 ```
 
 ## Website v42: every test since the plan, and every page checked current (Dec 10 2026; `site_v42.py` → `results_mnq_dec2/results_site_v42/`, `site_v42/`)
