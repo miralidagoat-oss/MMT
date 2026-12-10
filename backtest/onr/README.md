@@ -6,8 +6,13 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
-- **Website v41 (Dec 10 2026): rounds 19 and 20 on the Research tab.** The tab now opens with the Fed-day test (no)
-  and the search for new trades (nothing passed), every figure from their result files. See *Website v41* below.
+- **Website v41 and v42 (Dec 10 2026): every test since the plan is on the Research tab, and every other page is
+  current.**
+  - v41 added rounds 19 and 20.
+  - v42 added round 15 and the other session's rounds 16 to 18, and rebuilt all 46 older data files from today's
+    results: each is identical to what the site serves.
+
+  See *Website v42* and *Website v41* below.
 - **Round 20 (Dec 9 2026): skipping the day trades on Fed decision days fails its test; the indicator stays v2.7.6.**
   Your evaluation took a full loss on Dec 9, an FOMC statement day. The indicator never skipped those days; its one
   news rule only skips the evaluation's overnight trade into 08:30 news. On your MNQ file the 09:35 drive had lost on
@@ -295,6 +300,41 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Website v42: every test since the plan, and every page checked current (Dec 10 2026; `site_v42.py` → `results_mnq_dec2/results_site_v42/`, `site_v42/`)
+
+You asked for the website to be updated completely. The Research tab now has every test since the plan was set,
+newest first:
+- the Fed-day test and the search (Dec 9, v41);
+- the other session's three rounds (Dec 8 to Dec 9: rounds 16 to 18, on its rebuild of the NQ and S&P 500 data, said
+  so on the page);
+- round 15's four ideas (Dec 8);
+- rounds 10 to 14 (Dec 3 to Dec 7).
+
+The page head says the tests run Dec 3 to Dec 9, newest first.
+
+`site_v42.py` writes one new dataset, `dec8_numbers` (30 figures). It reads them from round 15's CSV files and from
+rounds 16 and 17's `stage_p.csv` and plan summaries, and checks each against its round's `summary.txt` and the
+README's typed figures. It also rebuilds v41's 5 datasets and page and checks they are unchanged.
+
+**The rest of the site is current:**
+- `site_v39.py` and `site_v40.py`, rerun today, rebuild all 46 older data files byte for byte;
+- the site's 46 data entries point at the same uploads that were read back byte for byte when v40 was published.
+
+Nothing they show has changed since: no round since then changed the indicator or the plan.
+
+**Checks:**
+- The page passed the headless-browser harness on all 52 files: 42 drawings run 449 times, every figure equal to its
+  cell, no empty table, no error, no broken link, and every page within a 390-pixel phone screen.
+- After publishing, the page and the new file were read back from the site, each identical to `site_v42/` and
+  `results_site_v42/`.
+
+```bash
+cd backtest/onr
+python3 -I site_v39.py /tmp/v39 && diff -rq /tmp/v39 results_mnq_dec2/results_site_v39
+python3 -I site_v40.py /tmp/v40 /tmp/v40page && diff -rq /tmp/v40 results_mnq_dec2/results_site_v40
+python3 -I site_v42.py results_mnq_dec2/results_site_v42 site_v42
+```
 
 ## Website v41: rounds 19 and 20 on the Research tab (Dec 10 2026; `site_v41.py` → `results_mnq_dec2/results_site_v41/`, `site_v41/`)
 

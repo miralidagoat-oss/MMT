@@ -169,6 +169,9 @@ amount endings times literally everything". Pre-registered in `backtest/onr/PRER
   manifest of all 46 datasets with their uploads).
 - **Website v41** (Dec 10, same link): rounds 19 and 20 open the Research tab (`site_v41.py`, 5 new datasets checked a
   second way; harness passed on all 51 files; page, script and new files read back byte for byte).
+- **Website v42** (Dec 10, same link): every test since the plan on the Research tab (adds round 15 and the other
+  session's rounds 16-18 via `site_v42.py`, 1 dataset); `site_v39.py` / `site_v40.py` rebuild all 46 older files byte
+  for byte, so every page is current; harness passed on all 52 files; page and new file read back byte for byte.
 
 ## Rounds 10–13 in one line each
 

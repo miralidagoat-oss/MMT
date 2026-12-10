@@ -1,0 +1,31 @@
+id,value,unit,note
+r15_t150_base,158243,usd,"round 15 (results_r15/topstep_dll.csv): Topstep 150K pool, net a year, last 5 years, 1 tick, as published"
+r15_t150_dll,168561,usd,round 15 (results_r15/topstep_dll.csv): the same with the daily loss limit and its doubled payout cap
+r15_t150_w_base,14726,usd,"round 15 (results_r15/topstep_dll.csv): Topstep 150K pool, worst 12 months, last 5 years, 1 tick, as published"
+r15_t150_w_dll,41614,usd,round 15 (results_r15/topstep_dll.csv): the same with the daily loss limit
+r15_t50_base,86920,usd,"round 15 (results_r15/topstep_dll.csv): Topstep 50K pool, net a year since Dec 2019, 0 tick, as published"
+r15_t50_dll,74069,usd,round 15 (results_r15/topstep_dll.csv): the same with the daily loss limit
+r15_l25_past,31,count,"round 15 (results_r15/dll_days.csv): Lucid 25K funded account-days past the $600 limit, 0 tick"
+r15_l25_days,38836,count,"round 15 (results_r15/dll_days.csv): Lucid 25K funded traded account-days, 0 tick"
+r15_l25_most,52.16,usd,round 15 (results_r15/dll_days.csv): the most any of them went past the limit
+r15_l50_A_base,35.6,pct,"round 15 (results_r15/longs_evals.csv): Lucid 50K evaluation pass rate, Dec 2019 - Nov 2022, 0 tick, as built"
+r15_l50_A_long,37.8,pct,round 15 (results_r15/longs_evals.csv): the same with the overnight trade long only
+r15_l50_B_base,39.3,pct,"round 15 (results_r15/longs_evals.csv): Lucid 50K evaluation pass rate, Dec 2022 - Nov 2026, 0 tick, as built"
+r15_l50_B_long,40.4,pct,round 15 (results_r15/longs_evals.csv): the same with the overnight trade long only
+r15_wait_A_now,6.23,ratio,"round 15 (results_r15/timing.csv): Lucid 25K passes per 100 sessions of one slot, Dec 2019 - Nov 2022, 0 tick, buying at once"
+r15_wait_A_wait,3.84,ratio,"round 15 (results_r15/timing.csv): the same, waiting for a weak 5 sessions"
+r15_wait_B_now,6.74,ratio,"round 15 (results_r15/timing.csv): Lucid 25K passes per 100 sessions of one slot, Dec 2022 - Nov 2026, 0 tick, buying at once"
+r15_wait_B_wait,4.33,ratio,"round 15 (results_r15/timing.csv): the same, waiting for a weak 5 sessions"
+r16_A,101728,usd,"round 16 (results_fresh_r16, on the rebuild): Topstep 150K funded pick, change in net a year vs the book, Dec 2019 - Nov 2022 (stage_p.csv)"
+r16_B,95139,usd,"round 16 (results_fresh_r16, on the rebuild): the same, Dec 2022 - Nov 2026"
+r16_band_A,28249,usd,"round 16 (results_fresh_r16, on the rebuild): its noise band, Dec 2019 - Nov 2022"
+r16_band_B,12524,usd,"round 16 (results_fresh_r16, on the rebuild): its noise band, Dec 2022 - Nov 2026"
+r16_book_med,334856,usd,"round 16 (results_fresh_r16, on the rebuild): the plan as built, 205 starts, 36 months after tax: median (ladder/book/summary.csv)"
+r16_book_p10,194330,usd,"round 16 (results_fresh_r16, on the rebuild): the same, 10th percentile"
+r16_pick_med,355868,usd,"round 16 (results_fresh_r16, on the rebuild): the plan with the Topstep 150K pick: median (ladder/T150n_on_pyr_ib_F1_F3_B1/summary.csv)"
+r16_pick_p10,167938,usd,"round 16 (results_fresh_r16, on the rebuild): the same, 10th percentile"
+r17_A,23671,usd,"round 17 (results_fresh_r17, on the rebuild): Topstep 50K funded pick, change in net a year vs the book, Dec 2019 - Nov 2022 (stage_p.csv)"
+r17_B,15049,usd,"round 17 (results_fresh_r17, on the rebuild): the same, Dec 2022 - Nov 2026"
+r17_band_A,9026,usd,"round 17 (results_fresh_r17, on the rebuild): its noise band, Dec 2019 - Nov 2022"
+r17_band_B,6801,usd,"round 17 (results_fresh_r17, on the rebuild): its noise band, Dec 2022 - Nov 2026"
+r17_pick_med,332734,usd,"round 17 (results_fresh_r17, on the rebuild): the plan with the Topstep 50K pick: median (ladder/T50n_book_on_pyr_ib_F1_F3_MID/summary.csv)"
