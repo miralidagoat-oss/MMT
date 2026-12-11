@@ -1,0 +1,19 @@
+period,rule,started,passed,pass_pct,chain_passes,chain_sessions,throughput,share_of_sessions_allowed
+A,every session (as now),762,312,40.94,969,15050,6.439,100.0
+A,T1 $600 under the high,527,230,43.64,906,15050,6.02,69.2
+A,T2 after a loss,313,136,43.45,744,15230,4.885,41.1
+A,T3 after two losses,124,55,44.35,504,14790,3.408,16.3
+A,T4 ADR above its 60-session median,380,170,44.74,540,15050,3.588,49.9
+A,T5 ADR below its 60-session median,336,116,34.52,420,15230,2.758,44.1
+B,every session (as now),1025,447,43.61,1360,20330,6.69,100.0
+B,T1 $600 under the high,764,375,49.08,1320,20250,6.519,74.6
+B,T2 after a loss,440,210,47.73,1220,20250,6.025,43.0
+B,T3 after two losses,192,99,51.56,848,20250,4.188,18.8
+B,T4 ADR above its 60-session median,544,195,35.85,820,20330,4.033,53.2
+B,T5 ADR below its 60-session median,481,252,52.39,880,19890,4.424,46.8
+NQ,every session (as now),628,252,40.13,780,12470,6.255,100.0
+NQ,T1 $600 under the high,405,129,31.85,540,12470,4.33,64.9
+NQ,T2 after a loss,275,113,41.09,660,12350,5.344,43.9
+NQ,T3 after two losses,122,50,40.98,380,12470,3.047,19.4
+NQ,T4 ADR above its 60-session median,326,137,42.02,440,12470,3.528,51.7
+NQ,T5 ADR below its 60-session median,256,109,42.58,480,11770,4.078,41.1

@@ -6,7 +6,7 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
-- **Rounds 24-30 (Dec 11 2026): the "do not stop" series; two ideas pass the evaluation race, and both make less in
+- **Rounds 24-31 (Dec 11 2026): the "do not stop" series; two ideas pass the evaluation race, and both make less in
   your plan; the indicator stays v2.7.6.** You asked to keep going until something works, on anything at all.
   - The ORB leg inside the evaluation passes far more often (Lucid 25K 78% / 65% / 56%), but 6-9 times more slowly.
   - Tight brackets with more contracts (120 settings) found nothing.
@@ -16,9 +16,10 @@ futures, including several Lucid accounts side by side.
   - Flex with the 50% add-on passes slightly more and faster at 25K, but the extra $10 per evaluation costs more than
     it saves: $219,838 against $238,845, broke 17.6% against 3.4%.
   - The S&P (MES) instead of NQ passes less often; holding the overnight trade to 16:00 nearly qualified and makes
-    less in your plan.
+    less in your plan; evaluations started after a loss pass more often, but waiting for those days costs more time
+    than it gains.
   - Your plan needs cheap passes, and your $50.30 Flex 25K evaluation as traded now is still the best found (about
-    260 candidates across rounds 21-30). See *Rounds 24-30* below.
+    265 candidates across rounds 21-31). See *Rounds 24-31* below.
 - **Round 23 (Dec 11 2026): 15 different strategies in the evaluation race; none beats the book's evaluation trade;
   the indicator stays v2.7.6.** You meant a different strategy. `PREREG_R23.md` fixed 15 before any run, each on the
   same race:
@@ -946,7 +947,7 @@ FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
 
-## Rounds 24-30: the "do not stop until something works" series (Dec 11 2026; `PREREG_R24.md` ... `PREREG_R30.md`, `r24_orb.py`, `r25_tight.py`, `r26_pro.py`, `r27_proplan.py`, `r28_addon.py`, `r29_mes.py`, `r30_hold.py` → `results_mnq_dec2/results_r24/` ... `results_r30/`)
+## Rounds 24-31: the "do not stop until something works" series (Dec 11 2026; `PREREG_R24.md` ... `PREREG_R31.md`, `r24_orb.py`, `r25_tight.py`, `r26_pro.py`, `r27_proplan.py`, `r28_addon.py`, `r29_mes.py`, `r30_hold.py`, `r31_timing.py` → `results_mnq_dec2/results_r24/` ... `results_r31/`)
 
 You asked to keep going until something works, on any market or anything at all. Each round was pre-registered and
 committed before any result, picked on Dec 2019 - Nov 2022 (half A), confirmed on Dec 2022 - Nov 2026 (half B) and the
@@ -1017,12 +1018,21 @@ passed more often in two: 40.2% / 44.4% / 43.3% at 7.00 / 6.62 / 6.80 passes per
 In your plan (information only) it makes much less: $187,945 against $238,845 typically, 19 of 205 starts more. Held to
 10:00 or 12:00 did not qualify either.
 
+**Round 31: when to start an evaluation** (the evaluation unchanged; a start only on days allowed by information to the
+previous session). Evaluations started right after the evaluation trade lost pass more often in every period (43.5% /
+47.7% / 41.1% against 40.9% / 43.6% / 40.1%): its results mean-revert. But waiting for such days costs a slot's time, so
+no rule qualified (after a loss: 4.89 / 6.03 / 5.34 passes per 100 slot sessions against 6.44 / 6.69 / 6.26). In your
+plan (information only), buying Lucid evaluations only after a loss makes much less ($172,839); buying them only when the
+trade series is $600 or more under its high makes about the same over 3 years ($238,916 against $238,845, 93 of 205
+starts more, median -$2,177) with year 1 at $10,374 against $7,011 and 0.5% broke against 3.4%, but that rule passed
+only 31.9% of evaluations on the untouched NQ years against 40.1%, so it is a lead, not a result.
+
 **Checks** (all passed): every "as now" reproduces `account.run_eval` with each type's own rules on every start; every
 plan "as now" reproduces `startbig.py`'s ladder in every column; round 30's 09:30 window built from the bars equals
 the engine's on every session; confirmed ORB-type picks' half-B trades were
 recomputed on the raw bars and their results re-derived with each type's rules written out separately.
 
-**What it means.** About 260 candidates have now been run in the evaluation race (rounds 21-30). Two passed it (Pro
+**What it means.** About 265 candidates have now been run in the evaluation race (rounds 21-31). Two passed it (Pro
 with the whole target, Flex with the add-on), and both make less in your plan because they cost more. What your plan
 needs is cheap passes, and your current $50.30 LucidFlex 25K evaluation, traded as the indicator does, is still the best
 found. The indicator stays v2.7.6.
