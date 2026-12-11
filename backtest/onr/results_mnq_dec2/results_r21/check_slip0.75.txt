@@ -1,0 +1,7 @@
+A drive 0.05: 312 of 762 passed (40.94%), 969 passes in 15050 slot sessions (6.439 per 100) - agrees
+A drive 0.1: 333 of 762 passed (43.70%), 709 passes in 15230 slot sessions (4.655 per 100) - agrees
+B drive 0.05: 447 of 1025 passed (43.61%), 1360 passes in 20330 slot sessions (6.690 per 100) - agrees
+B drive 0.1: 553 of 1025 passed (53.95%), 1100 passes in 20330 slot sessions (5.411 per 100) - agrees
+NQ drive 0.05: 252 of 628 passed (40.13%), 780 passes in 12470 slot sessions (6.255 per 100) - agrees
+NQ drive 0.1: 302 of 631 passed (47.86%), 620 passes in 12490 slot sessions (4.964 per 100) - agrees
+check: 42 figures of as-now and the drive-0.10 lead recomputed with account.run_eval and a separate slot loop agree with settings_slip0.75.csv

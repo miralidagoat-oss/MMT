@@ -6,6 +6,21 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 21 (Dec 11 2026): no better way to pass the evaluation; the indicator stays v2.7.6.** You asked for a better
+  way to pass the evaluation. `PREREG_R21.md` fixed 54 settings before any run: which trades the evaluation takes (as
+  now; the 09:35 drive only; as now, else the 10:30 IB breakout), its drive threshold (0.05 as now, 0.10, 0.15) and
+  smaller bracket caps (stop x0.75 or x0.53, target x0.84). A Lucid 25K evaluation was started on every session, at
+  0.75 tick.
+  - None qualifies on Dec 2019 - Nov 2022: every setting that passes 2+ points more often than yours is slower. Yours
+    passes 40.9% / 43.6% / 40.1% (Dec 2019 - Nov 2022 / Dec 2022 - Nov 2026 / NQ 2017-19), about one pass every 15
+    to 16 sessions of one slot.
+  - The simplest lead, the drive threshold at 0.10 in the evaluation only, passes 43.7% / 54.0% / 47.9%, and fewer
+    evaluations are over within 5 sessions (28.7% / 29.5% / 24.1% against 44.2% / 44.8% / 37.9%). But it makes
+    19-28% fewer passes per 100 sessions. In your plan (for information) year 1 is higher ($9,295 against $7,011),
+    but over 3 years 126 of 205 start dates make less, by a median $9,102. Smaller stops pass up to about 50% but cut
+    the speed by about half: with the smallest one the typical start makes $69,961 less.
+  - Rounds 3, 16 and 17 and the smaller-risk test found the same thing: your plan pays for the evaluation's speed. Not
+    adopted. See *Round 21* below.
 - **Starting bigger (Dec 10 2026): about $10,000 in the business makes year 1 a big year in the backtest, but that
   money dips hard first.** You asked how much you need to start with to be making big money already. Your plan's year
   1 is small ($7,011 typically after tax and after paying back your pocket, at 0.75 tick) because it reaches the 150K
@@ -885,6 +900,80 @@ before the down payment equals `startbig.py`'s run; the cash adds up in all 4,30
 cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
+```
+
+## Round 21: a better way to pass the evaluation (Dec 11 2026; `PREREG_R21.md`, `r21_evals.py`, `r21_check.py` → `results_mnq_dec2/results_r21/`)
+
+You asked for a better way to pass the evaluation ("thats the biggest goal"). The evaluation takes one bracket trade a
+session: the 18:10 overnight trade, else the 09:35 opening drive (the first five minutes moved at least 0.05 ADR). At
+Lucid 25K that is 1 MNQ with a $600 stop and a $500 target, so three wins pass before two losses fail.
+
+**The test** (`PREREG_R21.md`, commit e32a38e, before any result): 54 settings, every mix of
+- the trades: as now; the drive only; as now, else the 10:30 IB breakout (round 6's fallback);
+- the evaluation's drive threshold: 0.05 (as now), 0.10, 0.15 (funded accounts keep 0.05);
+- the bracket caps (stop x, target x): (1, 1) as now; (0.75, 1); (0.53, 1), so three losses fit inside $1,000;
+  (1, 0.84), a $420 target, so three wins still pass; (0.75, 0.84); (0.53, 0.84).
+
+A Lucid 25K evaluation (40% rule) started on every session at 0.75 tick and $1.00 commission, traded alone. The pick had
+to come from evaluations started Dec 20 2019 - Nov 30 2022 (half A): at least as many passes per 100 sessions of one slot
+as now, and a pass rate 2+ points higher. It then had to hold on Dec 2022 - Nov 2026 (half B), on the untouched NQ years
+(Jan 12 2017, the first session with a 14-session range, to Jun 28 2019) and in your plan.
+
+**Result: no setting qualifies in half A (0 of 53), so the round ends and nothing changes.** Every setting that passes
+more often is slower:
+
+| Setting | Pass rate A / B / NQ | Passes per 100 slot sessions A / B / NQ | Sessions to pass / fail (A) | Over within 5 sessions A / B / NQ |
+|---|---|---|---|---|
+| **As now** (overnight, else drive 0.05; $600 / $500) | 40.9% / 43.6% / 40.1% | 6.44 / 6.69 / 6.26 | 7 / 5 | 44.2% / 44.8% / 37.9% |
+| Drive 0.10 | 43.7% / 54.0% / 47.9% | 4.66 / 5.41 / 4.96 | 9 / 7 | 28.7% / 29.5% / 24.1% |
+| Drive 0.10, stop x0.75 ($450) | 48.6% / 48.0% / 42.9% | 3.81 / 3.74 / 3.10 | 14 / 9 | 16.1% / 19.6% / 15.8% |
+| Drive 0.10, stop x0.53 ($318), half A's top pass rate | 49.9% / 46.3% / 52.3% | 3.02 / 3.35 / 2.74 | 15 / 12 | 9.6% / 15.0% / 7.6% |
+| IB fallback, drive 0.10, stop x0.53 | 46.5% / 45.2% / 42.3% | 3.81 / 4.73 / 4.04 | 11 / 9 | 17.2% / 26.1% / 23.6% |
+| Drive only | 31.6% / 44.7% / 39.2% | 4.89 / 6.40 / 6.74 | 6 / 5 | 50.5% / 46.1% / 42.5% |
+| IB fallback (drive 0.05), half A's fastest | 36.6% / 46.7% / 37.7% | 6.73 / 7.28 / 6.26 | 5 / 5 | 57.6% / 52.6% / 53.0% |
+
+A stricter drive takes fewer trades, and a smaller stop lets an evaluation survive a third loss, so each evaluation runs
+longer. The IB fallback is the only faster one, and it passes less often. Every setting is in `settings_slip0.75.csv`.
+
+**Your plan with the leads (for information only: with no pick, rule 3 decides nothing).** `startbig.py`'s ladder, 205
+starts, 36 months, 0.75 tick, with the setting on Lucid's evaluations (Topstep's Combines as now):
+
+| On Lucid's evaluations | 3 years, typical | Starts making more | Difference start by start: median (average) | Broke | Year 1, typical | First payout month |
+|---|---|---|---|---|---|---|
+| **As now** | $238,845 | - | - | 3.4% | $7,011 | 2.2 |
+| Drive 0.10 | $242,759 | 79 of 205 | -$9,102 (-$20,702) | 3.4% | $9,295 | 2.5 |
+| Drive 0.10, stop x0.75 | $248,966 | 75 of 205 | -$11,994 (-$25,213) | 3.9% | $9,501 | 2.7 |
+| Drive 0.10, stop x0.53 | $150,610 | 15 of 205 | -$69,961 (-$86,110) | 1.0% | $5,521 | 2.8 |
+
+- The first two make more in year 1, and less over 3 years in most starts. Their typical 3-year figure is a little higher
+  because each column's middle start is a different date; compared date by date, most starts make less.
+- On every evaluation (Topstep's Combines too) each makes far less: a median -$57,648 / -$58,678 / -$144,542 a start.
+
+**Checks** (all passed):
+- As now equals `account.run_eval` on every start of the three periods; the plan as now equals `startbig.py`'s ladder in
+  every column (in each of the three plan runs).
+- The bracket caps for a fresh evaluation on Nov 20 2026 (ADR 685.1 points), checked against the formula: 1 MNQ in every
+  case, stop $600 / $450 / $318 (commission inside), target $500 / $420.
+- `r21_check.py`: as now and the drive-0.10 lead recomputed with `account.run_eval` itself and a separately written
+  session-by-session slot loop; all 42 figures agree.
+- The drive-0.10 lead's 5,990 trades in the 1,027 evaluations started in half B recomputed on the raw 5-minute bars
+  (round 12's reader): same entries and exits. All 1,027 results re-derived from those trades with Lucid's rules written
+  out separately agree.
+
+**What it means.** Your evaluation is already the fastest way to pass of everything tried here, in rounds 3, 16 and 17
+and in the smaller-risk test. Its pass rate is set by the trade's edge: at 56% winners with a $600 stop and a $500
+target, three wins before two losses is about 41%. Raising it means fewer or smaller trades, and that slows every pass.
+The indicator stays v2.7.6. Its drive threshold is one 0.05 for the evaluation and the funded accounts, so an
+evaluation-only 0.10 would need a new input.
+
+Reproduce (`MNQ_DIR` = your MNQ file's folder, `NQ1719_DIR` = the NQ 2017-19 folder):
+```
+ONR_OD_K=0.05 python3 -I r21_evals.py screen MNQ_DIR NQ1719_DIR results_mnq_dec2/results_r21 0.75
+ONR_OD_K=0.05 python3 -I r21_evals.py plan MNQ_DIR results_mnq_dec2/results_r21 now,0.10,1.0,1.0 0.75
+ONR_OD_K=0.05 python3 -I r21_evals.py plan MNQ_DIR results_mnq_dec2/results_r21 now,0.10,0.75,1.0 0.75
+ONR_OD_K=0.05 python3 -I r21_evals.py plan MNQ_DIR results_mnq_dec2/results_r21 now,0.10,0.53,1.0 0.75
+ONR_OD_K=0.05 python3 -I r21_evals.py rawcheck MNQ_DIR results_mnq_dec2/results_r21 now,0.10,1.0,1.0 0.75
+ONR_OD_K=0.05 python3 -I r21_check.py MNQ_DIR NQ1719_DIR results_mnq_dec2/results_r21
 ```
 
 ## Website v42: every test since the plan, and every page checked current (Dec 10 2026; `site_v42.py` → `results_mnq_dec2/results_site_v42/`, `site_v42/`)

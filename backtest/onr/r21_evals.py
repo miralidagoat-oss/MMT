@@ -3,6 +3,7 @@
 
 usage: ONR_OD_K=0.05 python3 -I r21_evals.py screen MNQ_DIR NQ1719_DIR OUT_DIR [SLIP_TICKS]   (SLIP_TICKS default 0.75)
        ONR_OD_K=0.05 python3 -I r21_evals.py plan MNQ_DIR OUT_DIR SETTING [SLIP_TICKS]
+       ONR_OD_K=0.05 python3 -I r21_evals.py rawcheck MNQ_DIR OUT_DIR SETTING [SLIP_TICKS]   (a lead's raw-bar check)
        SETTING: legs,drive,stop_cap,target_cap, e.g. drive,0.10,0.75,1.0
 
 screen: the 54 settings (legs x the evaluation's drive threshold x bracket caps) on Lucid 25K evaluations (40% rule)
@@ -10,7 +11,8 @@ started on every session of half A, half B and the untouched NQ years; pass rate
 of one slot, 20 chains), sessions to pass and to fail, share over within 5 sessions; rules 1 and 2; the pick's half-B
 trades recomputed on the raw bars. Writes OUT_DIR/settings_slip{T}.csv and OUT_DIR/decision_slip{T}.txt.
 plan: rule 3, your plan (startbig.py's ladder, 205 starts) with SETTING on Lucid's evaluations, and on every
-evaluation for information. Writes OUT_DIR/plan_slip{T}.csv.gz and appends to OUT_DIR/decision_slip{T}.txt.
+evaluation for information (for a setting that is not rule 2's pick, all of it is information only). Writes
+OUT_DIR/plan_{SETTING}_slip{T}.csv.gz and appends to OUT_DIR/decision_slip{T}.txt.
 """
 import csv
 import gzip
@@ -227,7 +229,7 @@ def raw_check(fd, setting, slip):
         assert hand == (res, k_end - k), (days[k], hand, res, k_end - k)
         n_ev += 1
     A.eval_bracket, A.bracket_exit = eval_bracket2, orig
-    return (f"raw bars: the pick's {n_tr} evaluation trades in the {n_ev} evaluations started in half B recomputed on the raw "
+    return (f"raw bars: the setting's {n_tr} evaluation trades in the {n_ev} evaluations started in half B recomputed on the raw "
             f"bars agree (entry and exit); every one of the {n_ev} results re-derived from those trades with Lucid's rules "
             f"written out separately agrees" + (f"; {n_ib} IB-fallback trades are not on the raw-bar list" if n_ib else ""))
 
@@ -335,9 +337,14 @@ def plan(fd, out, setting, slip_ticks):
             if not ((str(va) == vb) or (vb != "" and va != "" and abs(float(va) - float(vb)) < 1e-6)):
                 bad += 1
     assert bad == 0, f"{bad} cells differ from startbig.py"
-    lines = [f"check: the plan as now (205 runs) equals startbig.py's ladder in every column; setting {setting}"]
+    dec = os.path.join(out, f"decision_slip{tag}.txt")
+    info = not (os.path.exists(dec) and "the pick goes to the plan (rule 3)" in open(dec).read() and str(setting) in open(dec).read())
+    lines = [f"plan, setting {setting}" + (" (for information only: rules 1-2 found no pick, so rule 3 decides nothing)" if info else " (rule 3)"),
+             "check: the plan as now (205 runs) equals startbig.py's ladder in every column"]
     base = {r["start"]: float(r["made_36"]) - float(r["own_36"]) for r in rows if r["mode"] == "now"}
     bro0 = 100 * np.mean([r["broke_restarts"] > 0 for r in rows if r["mode"] == "now"])
+    y1_0 = np.median([float(r["made_12"]) - float(r["own_12"]) for r in rows if r["mode"] == "now"])
+    fp0 = np.median([float(r["first_payout_month"]) for r in rows if r["mode"] == "now"])
     for mode in ("lucid", "every"):
         R = [r for r in rows if r["mode"] == mode]
         m3 = np.array([float(r["made_36"]) - float(r["own_36"]) for r in R])
@@ -346,22 +353,26 @@ def plan(fd, out, setting, slip_ticks):
         verdict = ""
         if mode == "lucid":
             ok3 = (d > 0).mean() >= 0.5 and np.median(d) >= 0 and bro <= bro0 + 0.5
-            verdict = " -> rule 3 " + ("holds" if ok3 else "fails")
+            verdict = (" -> rule 3's test would " + ("hold" if ok3 else "fail")) if info else (" -> rule 3 " + ("holds" if ok3 else "fails"))
+        y1 = np.median([float(r["made_12"]) - float(r["own_12"]) for r in R])
+        fp = np.median([float(r["first_payout_month"]) for r in R])
         lines.append(f"plan with the setting on {'Lucid evaluations' if mode == 'lucid' else 'every evaluation'}: 3 years typical "
                      f"${np.median(m3):,.0f} (as now ${np.median(list(base.values())):,.0f}); more in {int((d > 0).sum())} of {len(d)}, "
-                     f"median difference {np.median(d):+,.0f}, average {d.mean():+,.0f}; broke {bro:.1f}% (as now {bro0:.1f}%){verdict}")
+                     f"median difference {np.median(d):+,.0f}, average {d.mean():+,.0f}; broke {bro:.1f}% (as now {bro0:.1f}%); "
+                     f"year 1 typical ${y1:,.0f} (as now ${y1_0:,.0f}); first payout month {fp:.1f} (as now {fp0:.1f}){verdict}")
     os.makedirs(out, exist_ok=True)
     cols = list(rows[0])
     for r in rows:
         cols += [c for c in r if c not in cols]
-    with gzip.GzipFile(os.path.join(out, f"plan_slip{tag}.csv.gz"), "wb", mtime=0) as gz:
+    name = f"plan_{lg}_{ok:g}_{kst:g}_{ktt:g}_slip{tag}.csv.gz"
+    with gzip.GzipFile(os.path.join(out, name), "wb", mtime=0) as gz:
         tx = io.TextIOWrapper(gz, newline="")
         w = csv.DictWriter(tx, fieldnames=cols, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
         tx.flush()
         tx.detach()
-    with open(os.path.join(out, f"decision_slip{tag}.txt"), "a") as fh:
+    with open(dec, "a") as fh:
         fh.write("\n".join(lines) + "\n")
     print("\n".join(lines), flush=True)
 
@@ -370,9 +381,21 @@ def _pjob(a):
     return G["pjob"](a)
 
 
+def rawcheck(fd, out, setting, slip_ticks):
+    """The raw-bar and by-hand checks for a lead (a setting that is not a pick), appended to the decision file."""
+    A.eval_bracket = eval_bracket2
+    line = f"lead {setting}: " + raw_check(fd, setting, 0.25 * slip_ticks)
+    with open(os.path.join(out, f"decision_slip{slip_ticks:g}.txt"), "a") as fh:
+        fh.write(line + "\n")
+    print(line, flush=True)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "screen":
         screen(sys.argv[2], sys.argv[3], sys.argv[4], float(sys.argv[5]) if len(sys.argv) > 5 else 0.75)
+    elif sys.argv[1] == "rawcheck":
+        lg, ok, ks, kt = sys.argv[4].split(",")
+        rawcheck(sys.argv[2], sys.argv[3], (lg, float(ok), float(ks), float(kt)), float(sys.argv[5]) if len(sys.argv) > 5 else 0.75)
     else:
         lg, ok, ks, kt = sys.argv[4].split(",")
         plan(sys.argv[2], sys.argv[3], (lg, float(ok), float(ks), float(kt)), float(sys.argv[5]) if len(sys.argv) > 5 else 0.75)

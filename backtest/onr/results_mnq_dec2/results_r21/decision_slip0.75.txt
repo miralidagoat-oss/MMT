@@ -1,0 +1,38 @@
+check: as-now equals account.run_eval on every start of half A, half B and the NQ years
+caps (1, 1), a fresh Lucid 25K evaluation on 2026-11-20 (ADR 685.1 points): 1 MNQ, stop 299.50 points ($600.00 with the $1 commission), target 250.00 points ($500.00)
+caps (0.75, 1), a fresh Lucid 25K evaluation on 2026-11-20 (ADR 685.1 points): 1 MNQ, stop 224.50 points ($450.00 with the $1 commission), target 250.00 points ($500.00)
+caps (0.53, 1), a fresh Lucid 25K evaluation on 2026-11-20 (ADR 685.1 points): 1 MNQ, stop 158.50 points ($318.00 with the $1 commission), target 250.00 points ($500.00)
+caps (1, 0.84), a fresh Lucid 25K evaluation on 2026-11-20 (ADR 685.1 points): 1 MNQ, stop 299.50 points ($600.00 with the $1 commission), target 210.00 points ($420.00)
+caps (0.75, 0.84), a fresh Lucid 25K evaluation on 2026-11-20 (ADR 685.1 points): 1 MNQ, stop 224.50 points ($450.00 with the $1 commission), target 210.00 points ($420.00)
+caps (0.53, 0.84), a fresh Lucid 25K evaluation on 2026-11-20 (ADR 685.1 points): 1 MNQ, stop 158.50 points ($318.00 with the $1 commission), target 210.00 points ($420.00)
+as now, A: 312 of 762 passed (40.94%), throughput 6.439, sessions to pass 7 / fail 5, over within 5 sessions 44.2%
+as now, B: 447 of 1025 passed (43.61%), throughput 6.69, sessions to pass 6 / fail 5, over within 5 sessions 44.8%
+as now, NQ: 252 of 628 passed (40.13%), throughput 6.255, sessions to pass 7 / fail 7, over within 5 sessions 37.9%
+rule 1 (half A): 0 of 53 settings keep the throughput and pass 2+ points more
+  half A top by pass rate: ('now', 0.1, 0.53, 1.0) 49.87% throughput 3.02 (B: 46.29% / 3.348; NQ: 52.34% / 2.735)
+  half A top by pass rate: ('now', 0.1, 0.75, 1.0) 48.56% throughput 3.806 (B: 48.05% / 3.738; NQ: 42.93% / 3.097)
+  half A top by pass rate: ('now', 0.1, 0.53, 0.84) 47.24% throughput 2.337 (B: 40.23% / 2.659; NQ: 50.24% / 2.186)
+  half A top by pass rate: ('ib', 0.1, 0.53, 1.0) 46.46% throughput 3.812 (B: 45.21% / 4.727; NQ: 42.28% / 4.04)
+  half A top by pass rate: ('now', 0.1, 0.75, 0.84) 46.06% throughput 3.106 (B: 43.65% / 3.404; NQ: 49.36% / 3.586)
+  half A top by pass rate: ('now', 0.15, 0.53, 1.0) 44.62% throughput 2.039 (B: 47.85% / 1.969; NQ: 49.27% / 1.831)
+  half A top by pass rate: ('now', 0.05, 0.75, 1.0) 44.23% throughput 4.642 (B: 41.5% / 4.54; NQ: 38.42% / 4.727)
+  half A top by pass rate: ('now', 0.05, 0.75, 0.84) 43.83% throughput 4.146 (B: 40.14% / 4.127; NQ: 39.1% / 4.564)
+  half A top by throughput: ('ib', 0.05, 1.0, 1.0) 36.61% throughput 6.735
+  half A top by throughput: ('ib', 0.1, 1.0, 1.0) 37.93% throughput 6.629
+  half A top by throughput: ('now', 0.05, 1.0, 1.0) 40.94% throughput 6.439
+  half A top by throughput: ('ib', 0.1, 1.0, 0.84) 36.48% throughput 6.266
+  half A top by throughput: ('ib', 0.15, 1.0, 1.0) 41.99% throughput 6.257
+rule 1 fails: no setting qualifies on half A; the round ends with no better evaluation found
+plan, setting ('now', 0.1, 1.0, 1.0) (for information only: rules 1-2 found no pick, so rule 3 decides nothing)
+check: the plan as now (205 runs) equals startbig.py's ladder in every column
+plan with the setting on Lucid evaluations: 3 years typical $242,759 (as now $238,845); more in 79 of 205, median difference -9,102, average -20,702; broke 3.4% (as now 3.4%); year 1 typical $9,295 (as now $7,011); first payout month 2.5 (as now 2.2) -> rule 3's test would fail
+plan with the setting on every evaluation: 3 years typical $189,954 (as now $238,845); more in 40 of 205, median difference -57,648, average -68,252; broke 3.4% (as now 3.4%); year 1 typical $5,906 (as now $7,011); first payout month 2.5 (as now 2.2)
+plan, setting ('now', 0.1, 0.75, 1.0) (for information only: rules 1-2 found no pick, so rule 3 decides nothing)
+check: the plan as now (205 runs) equals startbig.py's ladder in every column
+plan with the setting on Lucid evaluations: 3 years typical $248,966 (as now $238,845); more in 75 of 205, median difference -11,994, average -25,213; broke 3.9% (as now 3.4%); year 1 typical $9,501 (as now $7,011); first payout month 2.7 (as now 2.2) -> rule 3's test would fail
+plan with the setting on every evaluation: 3 years typical $180,749 (as now $238,845); more in 58 of 205, median difference -58,678, average -63,207; broke 4.4% (as now 3.4%); year 1 typical $5,612 (as now $7,011); first payout month 2.7 (as now 2.2)
+plan, setting ('now', 0.1, 0.53, 1.0) (for information only: rules 1-2 found no pick, so rule 3 decides nothing)
+check: the plan as now (205 runs) equals startbig.py's ladder in every column
+plan with the setting on Lucid evaluations: 3 years typical $150,610 (as now $238,845); more in 15 of 205, median difference -69,961, average -86,110; broke 1.0% (as now 3.4%); year 1 typical $5,521 (as now $7,011); first payout month 2.8 (as now 2.2) -> rule 3's test would fail
+plan with the setting on every evaluation: 3 years typical $144,646 (as now $238,845); more in 14 of 205, median difference -144,542, average -132,609; broke 1.5% (as now 3.4%); year 1 typical $5,254 (as now $7,011); first payout month 2.8 (as now 2.2)
+lead ('now', 0.1, 1.0, 1.0): raw bars: the setting's 5990 evaluation trades in the 1027 evaluations started in half B recomputed on the raw bars agree (entry and exit); every one of the 1027 results re-derived from those trades with Lucid's rules written out separately agrees
