@@ -1,0 +1,13 @@
+period,candidate,started,passed,pass_pct,chain_passes,chain_sessions,throughput
+A,as now,762,312,40.94,969,15050,6.439
+A,N1 no overnight trade into CPI,762,319,41.86,969,15050,6.439
+A,N2 no drive on CPI sessions,762,328,43.04,929,15250,6.092
+A,N3 both,762,325,42.65,969,15250,6.354
+B,as now,1025,447,43.61,1360,20330,6.69
+B,N1 no overnight trade into CPI,1025,456,44.49,1300,20330,6.394
+B,N2 no drive on CPI sessions,1025,427,41.66,1267,20330,6.232
+B,N3 both,1025,417,40.68,1167,20330,5.74
+NQ,as now,628,252,40.13,780,12470,6.255
+NQ,N1 no overnight trade into CPI,628,252,40.13,793,12470,6.359
+NQ,N2 no drive on CPI sessions,628,263,41.88,680,12470,5.453
+NQ,N3 both,628,264,42.04,680,12470,5.453
