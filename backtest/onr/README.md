@@ -788,6 +788,13 @@ You asked whether this comes with a lot of emotional turmoil. The losing and the
   wins 10.2% of the time, and from a random trade the next such run was complete after 14 trades typically (9 in 10
   within 39). With every win $400 or more (what clears $1,562 in four trades): 27 runs (3.9 a year), 3.1% of 4-trade
   windows, typically 33 trades away (9 in 10 within 105).
+- **Starting inside a dry stretch** (`start_in_dry.py`, your plan's 205 starts at 0.75 tick): 184 began below the
+  evaluation trade's last high, so that is the usual case. The 131 that began 10 or more sessions into a dry stretch
+  (as your first evaluation did, on Dec 1 2026) made $229,228 in 3 years typically against $295,659 for the other 74,
+  but those 74 include 12 starts of 2020 that began at a high, the best years of the file; compared inside the same
+  start year they made $40,055 more on average (permutation within years p 0.011: more in 2021 and 2023, a little
+  less in 2020 and 2022). Year 1 $7,685 against $5,596; broke 3.8% against 2.7%; first evaluation passed 40% against
+  36%. The 121 that began $1,000 or more below the high: $29,136 more inside the same year (p 0.058).
 - **When it ends:** of the 19 earlier dry stretches that lasted 17 sessions, 6 ended by session 25 (Dec 22 2026 for
   this one), 11 by session 30 (Dec 30), 12 by 40 (Jan 14 2027), 14 by 60 (Feb 11) and 5 lasted 100 or more (lengths 18,
   18, 21, 25, 25, 25, 26, 26, 27, 28, 28, 34, 45, 59, 100, 101, 108, 148, 412).
