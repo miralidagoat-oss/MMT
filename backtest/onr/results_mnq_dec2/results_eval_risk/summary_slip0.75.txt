@@ -1,0 +1,7 @@
+check: with risk_k 1.0 all 205 plan runs equal startbig.py's ladder
+Lucid 25K evaluations, risk x1: 1787 finished from 2019-12-20; passed 42.5%; sessions to pass 7 typical, to fail 6; over within 5 sessions 37.0%; losing trades before a fail 3 typical; evaluations per pass 2.35
+Lucid 25K evaluations, risk x0.75: 1786 finished from 2019-12-20; passed 39.0%; sessions to pass 11 typical, to fail 9; over within 5 sessions 13.2%; losing trades before a fail 4 typical; evaluations per pass 2.56
+Lucid 25K evaluations, risk x0.5: 1755 finished from 2019-12-20; passed 44.3%; sessions to pass 21 typical, to fail 17; over within 5 sessions 1.4%; losing trades before a fail 8 typical; evaluations per pass 2.26
+plan, risk x1: 3 years typical $238,845 (1 in 10 below $152,247); year 1 $7,011; broke 3.4%; pocket typical $905 (most $2,414); first payout month 2.2
+plan, risk x0.75: 3 years typical $133,140 (1 in 10 below $61,968); year 1 $5,396; broke 1.0%; pocket typical $956 (most $2,766); first payout month 2.6; against x1: more in 19 of 205, average -99,928 (p 0.000), median -82,561
+plan, risk x0.5: 3 years typical $43,904 (1 in 10 below $1,530); year 1 $781; broke 20.5%; pocket typical $1,408 (most $3,370); first payout month 4.0; against x1: more in 1 of 205, average -201,240 (p 0.000), median -200,727

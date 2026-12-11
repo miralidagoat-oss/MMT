@@ -803,6 +803,12 @@ You asked whether this comes with a lot of emotional turmoil. The losing and the
   average (p < 0.001). Year 1 $1,860 against $7,662. It did avoid every run-dry: 0.0% broke against 3.8%. Over every
   start: $57,694 less on average, more in 38 of 205; starts $1,000 or more below the high: $83,991 less, more in 16 of
   121, broke 0.0% against 3.3%.
+- **Smaller evaluation trades** (`eval_risk.py`; risk x0.75 / x0.5 scales the bracket's $600 stop cap and its target
+  cap): Lucid 25K evaluations started on every session passed 42.5% / 39.0% / 44.3% (x1 / x0.75 / x0.5), lasted 7 / 11
+  / 21 sessions to pass and 6 / 9 / 17 to fail, and were over within 5 sessions 37.0% / 13.2% / 1.4% of the time. In
+  your plan, x0.5 on every evaluation made $43,904 in 3 years typically against $238,845 (20.5% broke; Topstep's
+  Combines pay a monthly fee, so longer evaluations cost more); on Lucid's evaluations only (a follow-up written after
+  those results) x0.75 made $178,036 and x0.5 $146,279 (17.6% broke). Not adopted.
 - **When it ends:** of the 19 earlier dry stretches that lasted 17 sessions, 6 ended by session 25 (Dec 22 2026 for
   this one), 11 by session 30 (Dec 30), 12 by 40 (Jan 14 2027), 14 by 60 (Feb 11) and 5 lasted 100 or more (lengths 18,
   18, 21, 25, 25, 25, 26, 26, 27, 28, 28, 34, 45, 59, 100, 101, 108, 148, 412).

@@ -2,7 +2,8 @@
 """Smaller evaluation trades so an evaluation is not over in 4 sessions (asked Dec 11 2026: "results once a week is hard
 to do when your eval is blown in 4 trading days").
 
-usage: ONR_OD_K=0.05 python3 -I eval_risk.py FUT_DATA_DIR OUT_DIR [SLIP_TICKS]       (SLIP_TICKS default 0.75)
+usage: ONR_OD_K=0.05 python3 -I eval_risk.py FUT_DATA_DIR OUT_DIR [SLIP_TICKS [lucid_only]]   (SLIP_TICKS default 0.75)
+       lucid_only: the follow-up written after the first results, risk_k on Lucid evaluations only
 
 The evaluation's bracket risks up to $600 (x max loss / $1,000) to make up to 40% of the target ($500 at Lucid 25K),
 so two losses end a Lucid 25K evaluation. account.EvalAccount's risk_k scales both caps (round 3's hypothesis C,
@@ -32,15 +33,20 @@ F8 = SB.F8
 KS = (1.0, 0.75, 0.5)
 
 
-def set_risk(k):
+LUCID = ("L25f", "L50a", "L50f", "L150f")
+
+
+def set_risk(k, only=None):
     for c in SB.PO.FUNDED:
-        F8.CFG[c]["ek"] = dict(F8.CFG[c]["ek"], risk_k=k)
+        if only is None or c in only:
+            F8.CFG[c]["ek"] = dict(F8.CFG[c]["ek"], risk_k=k)
 
 
 def plan_job(a):
-    rk, k0 = a
+    rk, k0 = a[0], a[1]
+    only = a[2] if len(a) > 2 else None
     SB.PO.set_variant(SB.BASE)
-    set_risk(rk)
+    set_risk(rk, only)
     SB.G.update(size=25, cash=0.0)
     row = F8.run_big(("his order", k0))
     row.update(way="ladder (your plan now)", start_size=25, start_cash=0.0, variant=SB.BASE, risk_k=rk)
@@ -132,5 +138,46 @@ def main(fd, out, slip_ticks=0.75):
     print("\n".join(lines), flush=True)
 
 
+def lucid_only(fd, out, slip_ticks=0.75):
+    """Follow-up written after the results above (so not pre-registered): risk_k 0.75 and 0.5 on Lucid's evaluations
+    only (one-time fee), Topstep's Combines (a monthly fee while open) as now."""
+    slip = 0.25 * slip_ticks
+    SB.PO.X.init(fd, slip)
+    F8.PS._init("fut", fd)
+    F8.FundedAccount = SB.PO.FA
+    F8.CONFIGS = tuple(F8.CONFIGS) + ("L50f",)
+    SB.PO.G["slip"] = slip
+    SB.PO.G["base_fk"] = {c: dict(F8.CFG[c]["fk"]) for c in SB.PO.FUNDED}
+    SB.PO.G["base_ek"] = {c: dict(F8.CFG[c]["ek"]) for c in SB.PO.FUNDED}
+    S = F8.PS._S["S"]
+    ks = F8.PS.starts(S, F8.PS.FUT_FIRST, "2023-11", every=5)
+    with get_context("fork").Pool(4) as p:
+        rows = p.map(plan_job, [(rk, k, LUCID) for rk in (0.75, 0.5) for k in ks], chunksize=4)
+    tag = f"{slip_ticks:g}"
+    here = os.path.dirname(os.path.abspath(__file__))
+    ref = {r["start"]: r for r in csv.DictReader(gzip.open(os.path.join(
+        here, "results_mnq_dec2", "results_startbig", f"runs_slip{tag}.csv.gz"), "rt")) if r["way"] == "ladder (your plan now)"}
+    rng = np.random.default_rng(13)
+    lines = []
+    for rk in (0.75, 0.5):
+        R = [r for r in rows if r["risk_k"] == rk]
+        m3 = np.array([float(r["made_36"]) - float(r["own_36"]) for r in R])
+        y1 = np.array([float(r["made_12"]) - float(r["own_12"]) for r in R])
+        d = m3 - np.array([float(ref[r["start"]]["made_36"]) - float(ref[r["start"]]["own_36"]) for r in R])
+        flips = [np.mean(d * rng.choice([-1, 1], len(d))) for _ in range(10000)]
+        p = (sum(abs(x) >= abs(d.mean()) for x in flips) + 1) / 10001
+        lines.append(f"plan, Lucid evaluations only at risk x{rk:g}: 3 years typical ${np.median(m3):,.0f} (1 in 10 below "
+                     f"${np.percentile(m3, 10):,.0f}); year 1 ${np.median(y1):,.0f}; broke {100 * np.mean([r['broke_restarts'] > 0 for r in R]):.1f}%; "
+                     f"pocket typical ${np.median([float(r['own_money']) for r in R]):,.0f} (most ${max(float(r['own_money']) for r in R):,.0f}); "
+                     f"first payout month {np.median([float(r['first_payout_month']) for r in R if r['first_payout_month'] != '']):.1f}; "
+                     f"against x1: more in {int((d > 0).sum())} of {len(d)}, average {d.mean():+,.0f} (p {p:.3f}), median {np.median(d):+,.0f}")
+    os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, f"summary_lucid_only_slip{tag}.txt"), "w").write("\n".join(lines) + "\n")
+    print("\n".join(lines), flush=True)
+
+
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 0.75)
+    if len(sys.argv) > 4 and sys.argv[4] == "lucid_only":
+        lucid_only(sys.argv[1], sys.argv[2], float(sys.argv[3]))
+    else:
+        main(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 0.75)

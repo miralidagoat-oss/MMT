@@ -1,0 +1,2 @@
+plan, Lucid evaluations only at risk x0.75: 3 years typical $178,036 (1 in 10 below $93,966); year 1 $5,222; broke 2.0%; pocket typical $905 (most $2,917); first payout month 2.6; against x1: more in 31 of 205, average -57,318 (p 0.000), median -39,596
+plan, Lucid evaluations only at risk x0.5: 3 years typical $146,279 (1 in 10 below $4,896); year 1 $860; broke 17.6%; pocket typical $1,207 (most $3,219); first payout month 4.0; against x1: more in 20 of 205, average -122,815 (p 0.000), median -118,505
