@@ -1,0 +1,13 @@
+period,candidate,started,passed,pass_pct,chain_passes,chain_sessions,throughput,sessions_to_pass,sessions_to_fail,over_within_5_pct
+A,MNQ as now,762,312,40.94,969,15050,6.439,7.0,5.0,44.2
+A,M1 MES as now,762,264,34.65,806,15170,5.313,6.0,6.0,39.9
+A,"M2 MNQ as now, else MES drive",762,290,38.06,1009,15190,6.643,6.0,5.0,52.2
+A,"M3 MES as now, else MNQ drive",762,289,37.93,946,15190,6.228,6.0,5.0,50.5
+B,MNQ as now,1025,447,43.61,1360,20330,6.69,6.0,5.0,44.8
+B,M1 MES as now,1025,368,35.9,1140,20330,5.607,6.0,6.0,46.9
+B,"M2 MNQ as now, else MES drive",1025,458,44.68,1443,20330,7.098,6.0,5.0,51.3
+B,"M3 MES as now, else MNQ drive",1025,415,40.49,1420,20330,6.985,5.0,5.0,56.3
+NQ,MNQ as now,628,252,40.13,780,12470,6.255,7.0,7.0,37.9
+NQ,M1 MES as now,622,222,35.69,580,12310,4.712,9.0,6.0,37.5
+NQ,"M2 MNQ as now, else MES drive",628,226,35.99,720,12350,5.83,6.0,6.0,46.7
+NQ,"M3 MES as now, else MNQ drive",627,230,36.68,782,12350,6.332,7.0,5.0,47.8

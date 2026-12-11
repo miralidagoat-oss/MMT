@@ -1,0 +1,9 @@
+check: MNQ as now through the mixed-market class equals account.run_eval on every start of A, B and the NQ years
+MNQ as now, A: 40.94% / 6.439
+MNQ as now, B: 43.61% / 6.690
+MNQ as now, NQ: 40.13% / 6.255
+  M1 MES as now: A 34.65% / 5.313 (0.698); B 35.90% / 5.607 (0.690); NQ 35.69% / 4.712 (0.670)
+  M2 MNQ as now, else MES drive: A 38.06% / 6.643 (0.959); B 44.68% / 7.098 (1.087); NQ 35.99% / 5.830 (0.836)
+  M3 MES as now, else MNQ drive: A 37.93% / 6.228 (0.896); B 40.49% / 6.985 (0.969); NQ 36.68% / 6.332 (0.925)
+rule 1: 0 qualify
+no candidate qualifies on half A: the round ends
