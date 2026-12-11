@@ -1,0 +1,5 @@
+check: the plan at $50.30 equals startbig.py's ladder in every column
+Lucid 25K at $50.30: 3 years typical $238,845; more than at $50.30 in 0 of 205, median +0; year 1 $7,011; broke 3.4%; you put in $905 typically
+Lucid 25K at $45.50: 3 years typical $243,476; more than at $50.30 in 170 of 205, median +128; year 1 $7,250; broke 0.0%; you put in $864 typically
+Lucid 25K at $40.00: 3 years typical $245,382; more than at $50.30 in 176 of 205, median +343; year 1 $7,506; broke 0.0%; you put in $720 typically
+Lucid 25K at $35.00: 3 years typical $245,492; more than at $50.30 in 167 of 205, median +444; year 1 $7,882; broke 0.0%; you put in $630 typically

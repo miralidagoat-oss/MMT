@@ -19,7 +19,8 @@ futures, including several Lucid accounts side by side.
     less in your plan; evaluations started after a loss pass more often, but waiting for those days costs more time
     than it gains; a CPI news rule changes nothing.
   - Your plan needs cheap passes, and your $50.30 Flex 25K evaluation as traded now is still the best found (about
-    270 candidates across rounds 21-32). See *Rounds 24-32* below.
+    270 candidates across rounds 21-32). A cheaper evaluation does help a little: at $45.50 instead of $50.30 the
+    typical 3 years is $243,476 and no start goes broke. See *Rounds 24-32* below.
 - **Round 23 (Dec 11 2026): 15 different strategies in the evaluation race; none beats the book's evaluation trade;
   the indicator stays v2.7.6.** You meant a different strategy. `PREREG_R23.md` fixed 15 before any run, each on the
   same race:
@@ -1031,6 +1032,14 @@ only 31.9% of evaluations on the untouched NQ years against 40.1%, so it is a le
 trade into CPI, the drive on CPI sessions, or both, moves the pass rate by under a point either way, differently in each
 period (no overnight trade into CPI: 41.9% / 44.5% / 40.1% against 40.9% / 43.6% / 40.1%, at about the same speed).
 Nothing qualified.
+
+**What a cheaper evaluation is worth** (`price_whatif.py` → `results_price_whatif/`; a what-if, not a strategy test).
+Every idea that passed the race lost in your plan on cost, so: your plan with the Lucid 25K Flex evaluation at lower
+prices, everything else as it is. At $45.50 (about Lucid's list price with the optional daily loss limit on, less your
+30%, from a third-party price table) the typical 3 years is $243,476 against $238,845, 170 of 205 starts make more
+(median +$128 a start), none go broke (3.4% now), and you put in $864 against $905. At $40.00: $245,382, 0% broke.
+If your checkout offers the daily loss limit and you bought it off, check the price with it on: your evaluation's
+largest planned loss in a day is today's bracket, about $600 at 25K.
 
 **Checks** (all passed): every "as now" reproduces `account.run_eval` with each type's own rules on every start; every
 plan "as now" reproduces `startbig.py`'s ladder in every column; round 30's 09:30 window built from the bars equals
