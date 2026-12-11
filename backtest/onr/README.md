@@ -6,6 +6,17 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Rounds 24-28 (Dec 11 2026): the "do not stop" series; two ideas pass the evaluation race, and both make less in
+  your plan; the indicator stays v2.7.6.** You asked to keep going until something works, on anything at all.
+  - The ORB leg inside the evaluation passes far more often (Lucid 25K 78% / 65% / 56%), but 6-9 times more slowly.
+  - Tight brackets with more contracts (120 settings) found nothing.
+  - A LucidPro evaluation (no consistency rule) traded with the whole target passes as often and twice as fast (25K:
+    45.5% against 43.6% on 2022-26, at 1.8x the passes per day). But LucidPro's funded payout rules and higher price
+    make your plan earn far less: $169,387 against $238,845 your way (Flex until the first payout), broke 21.5%.
+  - Flex with the 50% add-on passes slightly more and faster at 25K, but the extra $10 per evaluation costs more than
+    it saves: $219,838 against $238,845, broke 17.6% against 3.4%.
+  - Your plan needs cheap passes, and your $50.30 Flex 25K evaluation as traded now is still the best found (about
+    250 candidates across rounds 21-28). See *Rounds 24-28* below.
 - **Round 23 (Dec 11 2026): 15 different strategies in the evaluation race; none beats the book's evaluation trade;
   the indicator stays v2.7.6.** You meant a different strategy. `PREREG_R23.md` fixed 15 before any run, each on the
   same race:
@@ -932,6 +943,75 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## Rounds 24-28: the "do not stop until something works" series (Dec 11 2026; `PREREG_R24.md` ... `PREREG_R28.md`, `r24_orb.py`, `r25_tight.py`, `r26_pro.py`, `r27_proplan.py`, `r28_addon.py` → `results_mnq_dec2/results_r24/` ... `results_r28/`)
+
+You asked to keep going until something works, on any market or anything at all. Each round was pre-registered and
+committed before any result, picked on Dec 2019 - Nov 2022 (half A), confirmed on Dec 2022 - Nov 2026 (half B) and the
+untouched NQ 2017-19 years, then run in your plan. From round 25 the race rule also counts "faster at the same pass rate":
+score = (throughput / as-now's) x (pass rate / as-now's), at least 1.05 with the pass rate no more than 0.5 points under.
+
+**Round 24: the ORB leg inside the evaluation** (its own exits: stop 0.10 ADR, target 1 ADR or the daily cap), on the
+plan's six evaluation types. It passes far more often in every period and every type, but 6-9 times more slowly, so
+nothing qualifies:
+
+| Evaluation | As now: pass rate A / B / NQ, passes per 100 slot sessions | ORB only: pass rate A / B / NQ, passes per 100 slot sessions |
+|---|---|---|
+| Lucid 25K | 40.9% / 43.6% / 40.1%; 6.44 / 6.69 / 6.26 | 78.0% / 65.1% / 55.9%; 0.73 / 1.19 / 1.09 (58 sessions to pass) |
+| Topstep 50K | 36.1% / 37.8% / 36.5%; 6.27 / 6.43 / 6.73 | 64.4% / 66.3% / 46.5%; 1.71 / 1.12 / 1.79 |
+
+In your plan (information only) ORB-only Lucid evaluations make $98,738 against $238,845 typically over 3 years (0 of
+205 starts make more; the first payout moves from month 2.2 to 6.6). Lucid allows 10 accounts at most, 5 of them funded,
+so slow evaluations clog the slots; Topstep has no cap but bills monthly.
+
+**Round 25: tight brackets with more contracts** (stop 0.08-0.30 ADR, 1-4 MNQ, target the daily cap; 120 candidates on
+Lucid 25K / 50K and Topstep 50K). One qualified on half A (Lucid 50K) and failed both confirmations. Nothing else
+qualified.
+
+**Round 26: the LucidPro evaluation** (Lucid's help center: same target and max loss as Flex, no consistency rule in the
+evaluation). Your own evaluation logic with the bracket's target at the whole profit target passed confirmation at 25K:
+
+| Lucid 25K | Pass rate A / B / NQ | Passes per 100 slot sessions A / B / NQ | Sessions to pass (A) |
+|---|---|---|---|
+| Flex as now | 40.9% / 43.6% / 40.1% | 6.44 / 6.69 / 6.26 | 7 |
+| Pro, the book with the whole target | 46.6% / 45.5% / 41.1% | 12.63 / 12.10 / 10.65 | 3 |
+
+At 50K it failed (half B 38.4% against 39.1%).
+
+**Round 27: LucidPro in your plan** (amended before any result with your rule: Flex until the first payout, Pro from the
+start only if a lot better). LucidPro funded accounts pay only from profit above the initial max loss + $100 ($1,600 of
+profit before the first payout at 25K), with a 40% rule in every payout cycle, and Pro costs about 1.6x Flex
+(third-party prices; Lucid's page refused automated reading). Every version makes much less:
+
+| Your plan, 3 years | Typical | Starts making more | Median start by start | Broke |
+|---|---|---|---|---|
+| **Flex as now** | **$238,845** | - | - | 3.4% |
+| Flex until the first payout, then Pro 25K (your way) | $169,387 | 27 of 205 | -$64,619 | 21.5% |
+| Pro 25K from the start | $184,972 | 36 of 205 | -$48,001 | 7.8% |
+| Pro at every size from the start | $125,988 | 8 of 205 | -$103,119 | 8.3% |
+
+The Pro payouts were re-derived by a separately written ledger (420 payouts in 451 accounts agree).
+
+**Round 28: Flex with the 50% add-on** ($10 more; two winning days instead of three; the same Flex funded account).
+At 25K it passes the race:
+
+| Lucid 25K Flex | Pass rate A / B / NQ | Passes per 100 slot sessions A / B / NQ |
+|---|---|---|
+| 40% rule (now) | 40.9% / 43.6% / 40.1% | 6.44 / 6.69 / 6.26 |
+| 50% add-on | 42.9% / 44.2% / 41.4% | 6.68 / 8.01 / 6.64 |
+
+But in your plan it makes less: $219,838 against $238,845 typically, 79 of 205 starts more, median -$2,602, broke 17.6%
+against 3.4%, year 1 $4,944 against $7,011. The extra $10 per evaluation costs more than the small pass-rate gain saves
+while your pocket pays. At 50K it failed the race (half B 37.6% against 39.1%).
+
+**Checks** (all passed): every "as now" reproduces `account.run_eval` with each type's own rules on every start; every
+plan "as now" reproduces `startbig.py`'s ladder in every column; confirmed ORB-type picks' half-B trades were
+recomputed on the raw bars and their results re-derived with each type's rules written out separately.
+
+**What it means.** About 250 candidates have now been run in the evaluation race (rounds 21-28). Two passed it (Pro
+with the whole target, Flex with the add-on), and both make less in your plan because they cost more. What your plan
+needs is cheap passes, and your current $50.30 LucidFlex 25K evaluation, traded as the indicator does, is still the best
+found. The indicator stays v2.7.6.
 
 ## Round 23: a different strategy in the evaluation race (Dec 11 2026; `PREREG_R23.md`, `r23_strats.py`, `r23_check.py` → `results_mnq_dec2/results_r23/`)
 

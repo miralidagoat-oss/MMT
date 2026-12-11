@@ -1,0 +1,13 @@
+race: both configs are account.EvalAccount itself (account.run_eval with each config's settings)
+L25a vs L25f, A: 42.91% / 6.684 against 40.94% / 6.439; score 1.088; sessions to pass 6 vs 7 -> holds
+L25a vs L25f, B: 44.20% / 8.013 against 43.61% / 6.690; score 1.214; sessions to pass 5 vs 6 -> holds
+L25a vs L25f, NQ: 41.40% / 6.640 against 40.13% / 6.255; score 1.095; sessions to pass 6 vs 7 -> holds
+  L25a: confirmed
+L50a vs L50f, A: 36.09% / 6.140 against 34.65% / 5.280; score 1.211; sessions to pass 6 vs 7 -> holds
+L50a vs L50f, B: 37.60% / 6.429 against 39.12% / 5.804; score 1.064; sessions to pass 5 vs 6 -> fails
+L50a vs L50f, NQ: 36.18% / 6.565 against 35.73% / 5.174; score 1.285; sessions to pass 6 vs 7 -> holds
+  L50a: not confirmed
+plan: check: the plan as now equals startbig.py's ladder in every column
+  A add-on 25K: 3 years typical $219,838 (now $238,845); more in 79 of 205, median -2,602, average -28,788; broke 17.6% (now 3.4%); year 1 $4,944 (now $7,011) -> rule 3 test fails
+  B add-on 25K and 50K: 3 years typical $212,453 (now $238,845); more in 82 of 205, median -4,723, average -27,589; broke 16.1% (now 3.4%); year 1 $4,966 (now $7,011) -> rule 3 test fails
+confirmed in the race: L25a
