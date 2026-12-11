@@ -754,11 +754,23 @@ You asked whether this comes with a lot of emotional turmoil. The losing and the
   later (+$499, -$600, +$499, +$499, -$600, +$499 on the sessions it traded after Nov 20). The funded book also made
   a new high on Nov 17 and was $716 below it on Nov 20. Half of the evaluation trade's dry stretches ended within 3
   sessions and 9 in 10 within 19 (*Round 13*).
+- **To Dec 10 2026** (`append_yahoo.py`: Yahoo's free NQ=F / ES=F 5-minute bars appended after your files' last
+  session, Dec 3): Dec 4 -$600, Dec 7 +$67.50, Dec 8 +$77.00, Dec 9 -$600 (the full loss you took), Dec 10 +$499.
+  On Dec 10 the evaluation trade was $1,560 below its Nov 17 high, 17 sessions in. Of the 167 closed dry stretches
+  since Dec 2019, 19 (11%) reached 17 sessions; of those, 11 ended within 30 sessions, 14 within 60, and 5 ran 100 or
+  more (the longest 412, from Apr 21 2023). 17 of 167 went $1,560 or more below their high.
+- **How far Yahoo's bars can be trusted:** where both exist (Nov 20 to Dec 3), 6 of the 8 sessions gave the same
+  evaluation trade on Yahoo's bars as on yours. The two that did not: Nov 27 (Yahoo lacks most of the Thanksgiving
+  half day's bars: 43 against 159) and Dec 1 (-$12 against -$600: one midnight bar differs by about 20 points, enough
+  to decide a stop). Built from your files to Nov 20 and Yahoo after, Dec 10 is $1,970 below the high, 16 sessions in.
 
 ```bash
 cd backtest/onr
 python3 -I rough_patches.py results_mnq_dec2 0.75
 ONR_OD_K=0.05 python3 -I flat_now.py ../../data_dec results_mnq_dec2/results_all_r14/trades.csv   # the file to Dec 3
+# to Dec 10: Yahoo's chart JSON for NQ=F and ES=F (interval=5m, range=1mo) saved as NQ_5m.json / ES_5m.json in YDIR
+python3 -I append_yahoo.py ../../data_dec YDIR ../../data_dec10
+ONR_OD_K=0.05 python3 -I flat_now.py ../../data_dec10 results_mnq_dec2/results_all_r14/trades.csv
 ```
 
 ## Website v42: every test since the plan, and every page checked current (Dec 10 2026; `site_v42.py` → `results_mnq_dec2/results_site_v42/`, `site_v42/`)
