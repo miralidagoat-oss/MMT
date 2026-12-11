@@ -1,0 +1,10 @@
+A as now: 312 of 762 passed (40.94%), 969 passes in 15050 slot sessions (6.439 per 100) - agrees
+A B2 overnight, else intraday momentum: 388 of 762 passed (50.92%), 1137 passes in 15090 slot sessions (7.535 per 100) - agrees
+A C meta-labeled book 0.60: 567 of 762 passed (74.41%), 420 passes in 16310 slot sessions (2.575 per 100) - agrees
+B as now: 447 of 1025 passed (43.61%), 1360 passes in 20330 slot sessions (6.690 per 100) - agrees
+B B2 overnight, else intraday momentum: 372 of 1025 passed (36.29%), 1127 passes in 20330 slot sessions (5.544 per 100) - agrees
+B C meta-labeled book 0.60: 551 of 989 passed (55.71%), 245 passes in 19530 slot sessions (1.254 per 100) - agrees
+NQ as now: 252 of 628 passed (40.13%), 780 passes in 12470 slot sessions (6.255 per 100) - agrees
+NQ B2 overnight, else intraday momentum: 200 of 629 passed (31.80%), 687 passes in 12390 slot sessions (5.545 per 100) - agrees
+NQ C meta-labeled book 0.60: 248 of 597 passed (41.54%), 180 passes in 12150 slot sessions (1.481 per 100) - agrees
+check: 63 figures of as-now, B2 overnight, else intraday momentum and C meta-labeled book 0.60 recomputed with a separate slot loop agree with candidates.csv

@@ -1,0 +1,4 @@
+long: 731 half-A sessions, 55.5% won; intercept +0.225; d5 -0.010, gap +0.011, onpos +0.082, r1 -0.023, clv1 -0.015, rng1 +0.013, r5 -0.006, r20 -0.008, score -0.015, monday +0.133, friday -0.040
+short: 731 half-A sessions, 51.0% won; intercept +0.041; d5 -0.023, gap -0.055, onpos -0.020, r1 +0.001, clv1 +0.039, rng1 +0.008, r5 -0.033, r20 +0.078, score +0.096, monday -0.158, friday -0.007
+on: 199 half-A sessions, 59.3% won; intercept +0.424; r1 -0.222, clv1 +0.035, rng1 +0.190, r5 +0.298, r20 +0.323, score +0.388, monday -0.121, friday -0.406
+od: 549 half-A sessions, 54.8% won; intercept +0.195; d5 -0.060, gap -0.016, onpos +0.032, r1 +0.075, clv1 -0.028, rng1 +0.037, r5 +0.134, r20 +0.045, score +0.186, monday +0.041, friday -0.061

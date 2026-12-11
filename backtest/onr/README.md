@@ -6,6 +6,22 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 23 (Dec 11 2026): 15 different strategies in the evaluation race; none beats the book's evaluation trade;
+  the indicator stays v2.7.6.** You meant a different strategy. `PREREG_R23.md` fixed 15 before any run, each on the
+  same race:
+  - 6 published rules: always long, gap fade, time-series momentum, intraday momentum at 10:00, turn of the month,
+    short-term reversal;
+  - 3 hybrids with the overnight trade;
+  - 6 machine-learning models of the race's own outcome (triple-barrier labels and meta-labeling).
+
+  The results:
+  - No published rule beats the book in any period.
+  - The pick on Dec 2019 - Nov 2022 (the overnight trade, else 10:00 momentum: 50.9% passed against 40.9%) fell to
+    36.3% against 43.6% on Dec 2022 - Nov 2026, and 31.8% against 40.1% on NQ 2017-19.
+  - The models predict almost nothing about the day's side. Their strictest filter passed 55.7% on 2022-26 but is 4-5
+    times slower.
+
+  See *Round 23* below.
 - **Round 22 (Dec 11 2026): a race-optimal evaluation from the gambling and drawdown literature fails too; the
   indicator stays v2.7.6.** You asked for another mechanism built on the same race. `PREREG_R22.md` fixed 29
   candidates before any run:
@@ -915,6 +931,75 @@ before the down payment equals `startbig.py`'s run; the cash adds up in all 4,30
 cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
+```
+
+## Round 23: a different strategy in the evaluation race (Dec 11 2026; `PREREG_R23.md`, `r23_strats.py`, `r23_check.py` → `results_mnq_dec2/results_r23/`)
+
+You meant a different strategy for the same race. The race is unchanged: Lucid 25K, today's bracket ($600 stop cap,
+$500 target cap), one trade a session. What changes is the strategy that picks each session's trade.
+
+**The test** (`PREREG_R23.md`, commit 9889fd3, before any result): 15 candidates.
+- **6 published rules**, each as the evaluation's only trade:
+  - always long at 09:35 (the index drift; the control);
+  - gap fade at 09:35 (Lou, Polk & Skouras 2019);
+  - 20-session time-series momentum (Moskowitz, Ooi & Pedersen 2012);
+  - intraday momentum at 10:00, the move from the prior close (Gao, Han, Li & Zhou 2018);
+  - turn of the month (Lakonishok & Smidt 1988);
+  - short-term reversal.
+- **3 hybrids:** the overnight trade, else the gap fade, the 10:00 momentum or long at 09:35.
+- **6 models of the race's own outcome** (Lopez de Prado 2018, triple-barrier labels and meta-labeling): logistic
+  regressions fitted on half A that predict whether a fresh $600 / $500 bracket wins.
+  - A learned day trade: the overnight trade, else the side the model favours, at a threshold of 0.50 / 0.55 / 0.60.
+  - A meta-labeled book: the book's trades, each taken only when the model gives it at least 0.50 / 0.55 / 0.60.
+
+**Result: two qualify on Dec 2019 - Nov 2022, and the pick fails in both later periods, so nothing changes.**
+
+| Candidate | Pass rate A / B / NQ | Passes per 100 slot sessions A / B / NQ | Sessions with a trade (A) |
+|---|---|---|---|
+| **As now** (overnight, else the 09:35 drive) | 40.9% / 43.6% / 40.1% | 6.44 / 6.69 / 6.26 | 79% |
+| The pick: overnight, else intraday momentum 10:00 | 50.9% / 36.3% / 31.8% | 7.53 / 5.54 / 5.54 | 93% |
+| Learned day trade 0.50 (the other qualifier) | 45.4% / 33.9% / 35.1% | 7.57 / 6.39 / 7.04 | 97% |
+| Meta-labeled book 0.60 | 74.4% / 55.7% / 41.5% | 2.58 / 1.25 / 1.48 | 19% |
+| Meta-labeled book 0.55 | 54.7% / 35.3% / 49.8% | 4.30 / 3.60 / 4.73 | 46% |
+| Meta-labeled book 0.50 | 44.2% / 43.7% / 41.4% | 6.10 / 6.04 / 5.45 | 70% |
+| Intraday momentum 10:00 alone | 40.9% / 33.6% / 34.0% | 6.89 / 5.48 / 6.38 | 89% |
+| Always long 09:35 | 36.2% / 36.2% / 30.5% | 6.26 / 7.42 / 7.39 | 97% |
+| Short-term reversal | 34.8% / 30.9% / 29.1% | 7.59 / 6.03 / 5.30 | 96% |
+| Time-series momentum | 32.0% / 28.7% / 28.0% | 6.26 / 6.94 / 7.06 | 96% |
+| Gap fade | 26.4% / 33.9% / 33.4% | 4.71 / 4.91 / 6.04 | 77% |
+| Turn of the month | 30.7% / 31.0% / 14.8% | 1.48 / 1.80 / 0.99 | 19% |
+
+- **No published rule beats the book in any period.** Even always long passes only 36% / 36% / 31%.
+- **Both qualifiers fell apart later.**
+  - The pick passed 50.9% on 2019-22, then 36.3% on 2022-26 and 31.8% on 2017-19.
+  - The learned day trade passed 45.4%, then 33.9% and 35.1%.
+  - The 10:00 momentum worked in the trending markets of 2020-22, not after.
+- **The day models predict almost nothing.** Their coefficients are near zero, and in half A 55.5% of long brackets and
+  51.0% of short ones won, so the learned side is mostly long.
+- **The strictest filter buys pass rate with time.** The meta-labeled book at 0.60 passed 55.7% on 2022-26 and 41.5% on
+  2017-19, but it trades on 19% of sessions and is 4-5 times slower. That is round 21's trade-off again.
+- The plan check was not run: no pick passed confirmation, and both qualifiers are worse than the book later, in pass
+  rate and in speed.
+
+**Checks** (all passed):
+- No look-ahead: 176 features and signals of 8 random sessions were recomputed from the data cut at 18:10 / 09:35 /
+  10:00, and agree. The ADR was recomputed on the cut data by the rule written again, because the loader's own table
+  ends the day after the cut data's last session; it equals the full data's.
+- Every logistic fit has a zero gradient by separately written finite differences (largest 5.7e-9).
+- As now through the strategy-driven evaluation equals `account.run_eval` on every start of the three periods.
+- The pick's 5,871 half-B trades (1,467 overnight, 4,404 at 10:00) were recomputed on the raw 5-minute bars and agree.
+  All 1,027 results were re-derived with Lucid's rules written out separately and agree.
+- `r23_check.py`: 63 figures of as-now, the pick and the meta-labeled book at 0.60 were recomputed with a separate slot
+  loop, and agree.
+
+**What it means.** Rounds 7 and 16-19 searched thousands of strategies for profit per trade. This round put 15 more
+straight into the evaluation race. The book's evaluation trade (overnight, else the 09:35 drive) is still the best way
+to run the race found so far. The indicator stays v2.7.6.
+
+Reproduce:
+```
+ONR_OD_K=0.05 python3 -I r23_strats.py screen MNQ_DIR NQ1719_DIR results_mnq_dec2/results_r23
+ONR_OD_K=0.05 python3 -I r23_check.py MNQ_DIR NQ1719_DIR results_mnq_dec2/results_r23
 ```
 
 ## Round 22: a race-optimal evaluation (Dec 11 2026; `PREREG_R22.md`, `r22_race.py`, `r22_check.py` → `results_mnq_dec2/results_r22/`)

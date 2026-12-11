@@ -319,11 +319,21 @@ def lookahead_check(fd, info, n_each=8, seed=23):
     pool = [s["d"] for s in info if s["f"] is not None and "d5" in s["f"] and s["day_ok"]]
     S0 = G["A_S"]
     n = 0
+    def adr_at(Dc, d):
+        """The ADR rule (engine.adr_by_session) written again on the cut data: the mean range of the last 14 full RTH
+        sessions before d. (The loader's own table ends the day after the cut data's last session, so a Monday cut on
+        Sunday evening has none.)"""
+        full_s = [x for x in sorted(Dc.rth) if Dc.rth[x]["nb"] >= 13 and x < d]
+        return float(np.mean([Dc.rth[x]["h"] - Dc.rth[x]["l"] for x in full_s[-14:]])) if len(full_s) >= 14 else np.nan
     for d in rng.choice(pool, n_each, replace=False):
         d = int(d)
         for when, cut, keys in (("18:10", d * 1440 - 350, F_ON), ("09:35", d * 1440 + 575, F_DAY), ("10:00", d * 1440 + 600, ())):
             Dc = R7.load(fd, cut_t=cut)
             i = int(np.flatnonzero(Dc.days == d)[0])
+            a = adr_at(Dc, d)
+            assert abs(a - S0.S[d]["adr"]) < 1e-9, (d, when, "adr", a, S0.S[d]["adr"])
+            Dc.adr[i] = a
+            Dc.S.S[d]["adr"] = a
             fc = feats(Dc, i)
             for k in keys:
                 assert abs(fc[k] - full[d]["f"][k]) < 1e-9, (d, when, k, fc[k], full[d]["f"][k])
@@ -336,7 +346,8 @@ def lookahead_check(fd, info, n_each=8, seed=23):
             if when == "10:00":
                 assert abs(m10_of(Dc, i) - full[d]["m10"]) < 1e-12, (d, "10:00 move")
             n += 1
-    return f"check: no look-ahead: {n} features and signals of {n_each} random sessions recomputed from the data cut at 18:10 / 09:35 / 10:00 agree"
+    return (f"check: no look-ahead: {n} features and signals of {n_each} random sessions recomputed from the data cut at 18:10 / "
+            f"09:35 / 10:00 agree (the ADR recomputed on the cut data by the rule written again, equal to the full data's)")
 
 
 def lucid25_by_hand(day_pnl, traded, n_sessions):

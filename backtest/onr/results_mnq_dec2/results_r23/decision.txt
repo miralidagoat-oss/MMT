@@ -1,0 +1,26 @@
+check: no look-ahead: 176 features and signals of 8 random sessions recomputed from the data cut at 18:10 / 09:35 / 10:00 agree (the ADR recomputed on the cut data by the rule written again, equal to the full data's)
+check: every logistic fit has a zero gradient by separately written finite differences (largest 5.7e-09)
+check: as-now (the strategy-driven evaluation with the book's signals) equals account.run_eval on every start of half A, half B and the NQ years
+as now, A: 312 of 762 passed (40.94%), 6.439 passes per 100 slot sessions, sessions to pass 7 / fail 5, over within 5 sessions 44.2%, a trade on 79.0% of sessions
+as now, B: 447 of 1025 passed (43.61%), 6.690 passes per 100 slot sessions, sessions to pass 6 / fail 5, over within 5 sessions 44.8%, a trade on 78.8% of sessions
+as now, NQ: 252 of 628 passed (40.13%), 6.255 passes per 100 slot sessions, sessions to pass 7 / fail 7, over within 5 sessions 37.9%, a trade on 77.0% of sessions
+  C meta-labeled book 0.60: A 74.41% / 2.575; B 55.71% / 1.254; NQ 41.54% / 1.481; trades on 18.6% of sessions
+  C meta-labeled book 0.55: A 54.72% / 4.300; B 35.32% / 3.601; NQ 49.76% / 4.731; trades on 45.5% of sessions
+  B2 overnight, else intraday momentum: A 50.92% / 7.535; B 36.29% / 5.544; NQ 31.80% / 5.545; trades on 92.7% of sessions
+  C learned day trade 0.60: A 48.82% / 3.375; B 33.43% / 1.569; NQ 24.96% / 1.400; trades on 37.3% of sessions
+  C learned day trade 0.50: A 45.41% / 7.571; B 33.85% / 6.394; NQ 35.13% / 7.036; trades on 97.4% of sessions
+  C meta-labeled book 0.50: A 44.23% / 6.102; B 43.71% / 6.035; NQ 41.40% / 5.453; trades on 70.2% of sessions
+  C learned day trade 0.55: A 42.52% / 5.711; B 34.93% / 4.427; NQ 32.91% / 4.330; trades on 67.7% of sessions
+  A4 intraday momentum 10:00: A 40.94% / 6.892; B 33.56% / 5.485; NQ 34.02% / 6.376; trades on 89.4% of sessions
+  B3 overnight, else long 09:35: A 36.88% / 7.032; B 34.05% / 7.191; NQ 31.65% / 6.217; trades on 97.8% of sessions
+  A1 always long 09:35: A 36.22% / 6.259; B 36.23% / 7.420; NQ 30.54% / 7.386; trades on 96.7% of sessions
+  B1 overnight, else gap fade: A 35.04% / 6.132; B 33.33% / 4.815; NQ 28.98% / 4.828; trades on 83.5% of sessions
+  A6 short-term reversal 09:35: A 34.78% / 7.591; B 30.86% / 6.033; NQ 29.11% / 5.301; trades on 95.8% of sessions
+  A3 time-series momentum 09:35: A 32.02% / 6.259; B 28.71% / 6.937; NQ 28.01% / 7.065; trades on 95.9% of sessions
+  A5 turn of the month: A 30.71% / 1.476; B 31.03% / 1.796; NQ 14.80% / 0.991; trades on 18.5% of sessions
+  A2 gap fade 09:35: A 26.38% / 4.706; B 33.89% / 4.909; NQ 33.44% / 6.038; trades on 77.0% of sessions
+rule 1 (half A): 2 of 15 candidates keep the throughput and pass 2+ points more
+rule 2, B: B2 overnight, else intraday momentum passed 36.29% against 43.61% (fails), throughput 5.544 against 6.690 (fails)
+rule 2, NQ: B2 overnight, else intraday momentum passed 31.80% against 40.13% (fails), throughput 5.545 against 6.255 (fails)
+pick: B2 overnight, else intraday momentum; rules 1-2: it fails confirmation: no change
+raw bars: the pick's 5871 trades (1467 on, 4404 w10) in the 1027 evaluations started in half B recomputed on the raw bars agree; all 1027 results re-derived with Lucid's rules written out separately agree
