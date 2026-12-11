@@ -795,6 +795,14 @@ You asked whether this comes with a lot of emotional turmoil. The losing and the
   start year they made $40,055 more on average (permutation within years p 0.011: more in 2021 and 2023, a little
   less in 2020 and 2022). Year 1 $7,685 against $5,596; broke 3.8% against 2.7%; first evaluation passed 40% against
   36%. The 121 that began $1,000 or more below the high: $29,136 more inside the same year (p 0.058).
+- **Waiting for the dry stretch to end before starting** (`wait_test.py`, your plan's 205 starts at 0.75 tick; the wait
+  starts the same plan on the session after the evaluation trade passes its last high; both measured 36 months after
+  the original start, every original start checked against `startbig.py`): of the 130 starts 10 or more sessions into
+  a dry stretch, the wait lasted 2.8 months typically (1 in 10 longer than 15.5, the longest 18.4), and waiting made
+  $168,596 by the same date typically against $230,017 for starting at once: more in 22 of 130 starts, $74,737 less on
+  average (p < 0.001). Year 1 $1,860 against $7,662. It did avoid every run-dry: 0.0% broke against 3.8%. Over every
+  start: $57,694 less on average, more in 38 of 205; starts $1,000 or more below the high: $83,991 less, more in 16 of
+  121, broke 0.0% against 3.3%.
 - **When it ends:** of the 19 earlier dry stretches that lasted 17 sessions, 6 ended by session 25 (Dec 22 2026 for
   this one), 11 by session 30 (Dec 30), 12 by 40 (Jan 14 2027), 14 by 60 (Feb 11) and 5 lasted 100 or more (lengths 18,
   18, 21, 25, 25, 25, 26, 26, 27, 28, 28, 34, 45, 59, 100, 101, 108, 148, 412).
