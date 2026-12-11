@@ -779,9 +779,13 @@ You asked whether this comes with a lot of emotional turmoil. The losing and the
   2019) Lucid 25K evaluations passed 40.45% and the pyramid, IB and ORB legs made money in all 3 years (the overnight
   trade lost: -$602 at 1 MNQ, 1 of 3 years up; *NQ futures before your MNQ file*); round 9's blind rebuild kept 79-93%
   of the daily Sharpe in 2024-26. A line drawn now, from the 167 closed dry stretches: 5 (3.0%) lasted 100 sessions or
-  more and 7 (4.2%) went more than $3,000 below their high. Still below the Nov 17 high on Apr 12 2027 (the 100th
-  trading day), or more than $3,000 below it before then, would be rarer than 97% of the history: the point to stop
+  more and 7 (4.2%) went more than $3,000 below their high. Still below the Nov 17 high on Apr 9 2027 (the 100th
+  session, counting sessions as the file does: Thanksgiving's short session is one; first written as Apr 12, which
+  skipped it), or more than $3,000 below it before then, would be rarer than 97% of the history: the point to stop
   adding evaluations and rerun the tests.
+- **When it ends:** of the 19 earlier dry stretches that lasted 17 sessions, 6 ended by session 25 (Dec 22 2026 for
+  this one), 11 by session 30 (Dec 30), 12 by 40 (Jan 14 2027), 14 by 60 (Feb 11) and 5 lasted 100 or more (lengths 18,
+  18, 21, 25, 25, 25, 26, 26, 27, 28, 28, 34, 45, 59, 100, 101, 108, 148, 412).
 - **How far Yahoo's bars can be trusted:** where both exist (Nov 20 to Dec 3), 6 of the 8 sessions gave the same
   evaluation trade on Yahoo's bars as on yours. The two that did not: Nov 27 (Yahoo lacks most of the Thanksgiving
   half day's bars: 43 against 159) and Dec 1 (-$12 against -$600: one midnight bar differs by about 20 points, enough
