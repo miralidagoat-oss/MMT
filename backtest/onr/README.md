@@ -783,6 +783,11 @@ You asked whether this comes with a lot of emotional turmoil. The losing and the
   session, counting sessions as the file does: Thanksgiving's short session is one; first written as Apr 12, which
   skipped it), or more than $3,000 below it before then, would be rarer than 97% of the history: the point to stop
   adding evaluations and rerun the tests.
+- **Four wins in a row** (the evaluation trade's 1,411 trades, Dec 2019 - Nov 2026; 56.4% won, 40.5% won $400 or more,
+  0.79 trades a session): 58 runs of 4 or more wins in a row (8.4 a year; the longest 16), any 4 trades in a row were all
+  wins 10.2% of the time, and from a random trade the next such run was complete after 14 trades typically (9 in 10
+  within 39). With every win $400 or more (what clears $1,562 in four trades): 27 runs (3.9 a year), 3.1% of 4-trade
+  windows, typically 33 trades away (9 in 10 within 105).
 - **When it ends:** of the 19 earlier dry stretches that lasted 17 sessions, 6 ended by session 25 (Dec 22 2026 for
   this one), 11 by session 30 (Dec 30), 12 by 40 (Jan 14 2027), 14 by 60 (Feb 11) and 5 lasted 100 or more (lengths 18,
   18, 21, 25, 25, 25, 26, 26, 27, 28, 28, 34, 45, 59, 100, 101, 108, 148, 412).
