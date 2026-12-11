@@ -31,6 +31,8 @@ futures, including several Lucid accounts side by side.
     (not within 3 years in 14 of 205 starts), 15.4 with $10,000 at 50K, 12.3 with $20,000 at 150K. See *The McLaren*.
   - The very first evaluation hardly decides a run: 12 of the 21 best runs failed theirs, and all 21 started in
     2020. See *The very first evaluation of the best runs*.
+  - The M240i on a loan ($5,000 down, 60 months at 13.95%, $929.69 a month): month 17.0 typically on your plan with
+    $40,000 kept in the business after the down payment (paying cash: 20.5). See *The M240i on a loan*.
 
   See *Starting bigger* below.
 - **Website v41 and v42 (Dec 10 2026): every test since the plan is on the Research tab, and every other page is
@@ -771,6 +773,62 @@ ONR_OD_K=0.05 python3 -I flat_now.py ../../data_dec results_mnq_dec2/results_all
 # to Dec 10: Yahoo's chart JSON for NQ=F and ES=F (interval=5m, range=1mo) saved as NQ_5m.json / ES_5m.json in YDIR
 python3 -I append_yahoo.py ../../data_dec YDIR ../../data_dec10
 ONR_OD_K=0.05 python3 -I flat_now.py ../../data_dec10 results_mnq_dec2/results_all_r14/trades.csv
+```
+
+## The M240i on a loan (Dec 11 2026; `car_loan.py` → `results_mnq_dec2/results_car_loan/`)
+
+You asked how long it would take with a down payment and monthly payments instead of paying cash. `car_loan.py` buys
+the $45,000 M240i (*The car*, above) on a 60-month loan out of the business: the down payment leaves the first session
+the business's spare cash (after tax) covers it plus what it keeps, then a payment every 30.44 days; when the business
+cannot cover a payment your pocket pays the rest. Rate 13.95% a year (Experian's Q3 2026 average for used cars at
+credit scores 601-660): $929.69 a month with $5,000 down, $813.48 with $10,000 down. Fixed before any result: $5,000
+or $10,000 down; kept after the down payment the plan's $5,400, a year of payments ($11,156 / $9,762) or $40,000. 0.75
+tick, 205 starts, 36 months. "Change over 3 years" is the business's cash at month 36 plus the down payment and the
+payments it made, against the same start with no car: what the car cost the plan beyond the money that went into it.
+
+| Start | Down | Kept after it | Month bought: typical / 9 in 10 by / latest | Starts where your pocket paid | Change over 3 years: average | Worst | Broke (no car) |
+|---|---|---|---|---|---|---|---|
+| Your plan now | $5,000 | the plan's $5,400 | 11.8 / 18.3 / 24.9 | 26 (up to $8,009) | -$41,230 | -$289,157 | 9.3% (3.4%) |
+| Your plan now | $5,000 | a year of payments | 13.4 / 20.5 / 27.1 | 7 (up to $3,962) | -$12,875 | -$179,801 | 3.9% (3.4%) |
+| Your plan now | $5,000 | $40,000 | 17.0 / 27.3 / 32.9 | 0 | -$4,650 | -$180,423 | 3.4% (3.4%) |
+| Your plan now | $10,000 | the plan's $5,400 | 13.3 / 20.5 / 27.1 | 10 (up to $5,272) | -$26,202 | -$248,059 | 4.9% (3.4%) |
+| Your plan now | $10,000 | a year of payments | 14.3 / 21.5 / 28.3 | 6 (up to $3,167) | -$10,594 | -$192,042 | 3.9% (3.4%) |
+| Your plan now | $10,000 | $40,000 | 17.5 / 27.8 / 33.1 | 0 | -$5,131 | -$173,413 | 3.4% (3.4%) |
+| $10,000 at 50K | $5,000 | the plan's $5,400 | 3.2 / 10.3 / 15.9 | 12 (up to $6,743) | -$23,309 | -$285,852 | 1.5% (0.0%) |
+| $10,000 at 50K | $5,000 | a year of payments | 4.1 / 11.4 / 19.2 | 8 (up to $1,269) | -$13,733 | -$285,852 | 0.0% (0.0%) |
+| $10,000 at 50K | $5,000 | $40,000 | 8.1 / 15.4 / 22.4 | 0 | -$4,993 | -$282,081 | 0.0% (0.0%) |
+| $10,000 at 50K | $10,000 | the plan's $5,400 | 3.9 / 11.0 / 19.2 | 10 (up to $2,049) | -$24,836 | -$322,017 | 0.0% (0.0%) |
+| $10,000 at 50K | $10,000 | a year of payments | 4.4 / 12.0 / 19.5 | 7 (up to $1,020) | -$16,441 | -$301,646 | 0.0% (0.0%) |
+| $10,000 at 50K | $10,000 | $40,000 | 8.7 / 15.7 / 22.4 | 0 | -$5,677 | -$296,107 | 0.0% (0.0%) |
+| $20,000 at 150K | $5,000 | the plan's $5,400 | 0.0 / 0.0 / 0.0 | 57 (up to $12,323) | -$72,347 | -$433,411 | 17.6% (0.0%) |
+| $20,000 at 150K | $5,000 | a year of payments | 0.0 / 0.0 / 0.0 | 57 (up to $12,323) | -$72,347 | -$433,411 | 17.6% (0.0%) |
+| $20,000 at 150K | $5,000 | $40,000 | 4.7 / 14.9 / 23.3 | 0 | -$4,663 | -$236,461 | 0.0% (0.0%) |
+| $20,000 at 150K | $10,000 | the plan's $5,400 | 0.0 / 0.0 / 0.0 | 76 (up to $10,355) | -$109,322 | -$429,217 | 16.1% (0.0%) |
+| $20,000 at 150K | $10,000 | a year of payments | 2.4 / 11.1 / 21.0 | 5 (up to $2,617) | -$16,301 | -$219,220 | 1.0% (0.0%) |
+| $20,000 at 150K | $10,000 | $40,000 | 5.5 / 15.9 / 23.3 | 0 | -$4,992 | -$286,754 | 0.0% (0.0%) |
+
+- On your plan now, the safe way (keep $40,000 after the down payment) buys it at month 17.0 to 17.5 typically, against
+  20.5 paying cash with $40,000 kept: about 3 months sooner. No start needed your pocket for a payment, and the broke
+  rate was unchanged.
+- Keeping a year of payments buys it at month 13.4 to 14.3, but in 6 or 7 starts the business could not cover a
+  payment (your pocket paid up to $3,962), the plan made about $11,000 to $13,000 less on average, and 3.9% went broke
+  against 3.4%.
+- Buying as soon as the down payment and $5,400 are there is the worst: 26 starts needed your pocket (up to $8,009) and
+  9.3% went broke with $5,000 down. With $20,000 at 150K, that rule and the year-of-payments rule with $5,000 down both
+  buy on day one out of the start money itself (17.6% broke).
+- The monthly payment for $40,000 over 60 months at Experian's Q3 2026 used-car averages: $780.03 (6.36%, scores
+  781+), $827.43 (8.85%, 661-780), $929.69 (13.95%, 601-660), $1,038.50 (19.04%, 501-600); with $10,000 down $682.52,
+  $724.00, $813.48 and $908.69. Interest over the 5 years at 13.95% with $5,000 down: $15,781.
+
+**Checks:** with a down payment no start reaches, all 615 runs equal `startbig.py`'s; with each loan every month
+before the down payment equals `startbig.py`'s run; the cash adds up in all 4,305 runs (to $2).
+
+### Reproduce
+
+```bash
+cd backtest/onr
+FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
+ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
 
 ## Website v42: every test since the plan, and every page checked current (Dec 10 2026; `site_v42.py` → `results_mnq_dec2/results_site_v42/`, `site_v42/`)
