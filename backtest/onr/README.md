@@ -761,6 +761,18 @@ You asked whether this comes with a lot of emotional turmoil. The losing and the
   On Dec 10 the evaluation trade was $1,560 below its Nov 17 high, 17 sessions in. Of the 167 closed dry stretches
   since Dec 2019, 19 (11%) reached 17 sessions; of those, 11 ended within 30 sessions, 14 within 60, and 5 ran 100 or
   more (the longest 412, from Apr 21 2023). 17 of 167 went $1,560 or more below their high.
+- **On your own NQ export to Dec 10** (`append_1m.py`: your `NASDAQ100_futures_1m_2026-12-04_2026-12-14.parquet`, which
+  runs from Dec 3 18:00 to Dec 10 16:59 New York time, as 5-minute bars; the same conversion rebuilds your Nov 20 - Dec 3
+  bars exactly; the S&P 500 input after Dec 3 is still Yahoo's ES=F): the same trades to the cent but Dec 7 (+$65.50)
+  and Dec 8 (+$77.50), and on Dec 10 the evaluation trade is $1,562 below its Nov 17 high, 17 sessions in. Your bars
+  and Yahoo's differ by 0.75 points typically (99% within 5.82).
+- **Is it normal?** (`recent_check.py`, `pass_windows.py`, on that file) The last 10 sessions made +$339, in the middle
+  of every 10-session window since Dec 2019 (51.9% did as badly or worse); the last 20 made -$531 (22.3% did as badly or
+  worse). Lucid 25K evaluations started Oct 15 - Dec 10 passed 8 and failed 29 (4 still open): 21.6% against 42.6% for
+  all finished evaluations before. 15.1% of 8-week windows since Dec 2019 passed as few or fewer, in 10 separate earlier
+  periods (Nov 2020 - Feb 2021, Jul 2021, Nov 2021 - Feb 2022, Dec 2022, May - Aug 2023, Oct - Dec 2023, Feb 2024,
+  Apr - May 2024, May 2025, Apr 2026). A Lucid 25K evaluation started Dec 1 (0.75 tick): -$600.38, +$499.00, -$600.38,
+  -$293.62, out of room before Dec 8; one started Dec 10: +$499.00 on its first session.
 - **How far Yahoo's bars can be trusted:** where both exist (Nov 20 to Dec 3), 6 of the 8 sessions gave the same
   evaluation trade on Yahoo's bars as on yours. The two that did not: Nov 27 (Yahoo lacks most of the Thanksgiving
   half day's bars: 43 against 159) and Dec 1 (-$12 against -$600: one midnight bar differs by about 20 points, enough
@@ -773,6 +785,11 @@ ONR_OD_K=0.05 python3 -I flat_now.py ../../data_dec results_mnq_dec2/results_all
 # to Dec 10: Yahoo's chart JSON for NQ=F and ES=F (interval=5m, range=1mo) saved as NQ_5m.json / ES_5m.json in YDIR
 python3 -I append_yahoo.py ../../data_dec YDIR ../../data_dec10
 ONR_OD_K=0.05 python3 -I flat_now.py ../../data_dec10 results_mnq_dec2/results_all_r14/trades.csv
+# your NQ export to Dec 10 in place of Yahoo's NQ (the S&P 500 input stays Yahoo's): check the conversion, append
+python3 -I append_1m.py check NASDAQ100_futures_1m_2026-11-20_2026-12-04.parquet ../../data_dec/NQ_new.npz
+python3 -I append_1m.py append ../../data_dec NASDAQ100_futures_1m_2026-12-04_2026-12-14.parquet ../../data_dec10u
+cp ../../data_dec10/SPXUSD.npz ../../data_dec10u/
+for s in flat_now.py recent_check.py pass_windows.py; do ONR_OD_K=0.05 python3 -I $s ../../data_dec10u $( [ $s = flat_now.py ] && echo results_mnq_dec2/results_all_r14/trades.csv ); done
 ```
 
 ## The M240i on a loan (Dec 11 2026; `car_loan.py` → `results_mnq_dec2/results_car_loan/`)
