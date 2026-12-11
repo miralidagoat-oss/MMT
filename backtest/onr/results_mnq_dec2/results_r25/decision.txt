@@ -1,0 +1,35 @@
+check: as-now through the race class equals account.run_eval with each type's rules on every start
+L25f: as now A 40.94% / 6.439; B 43.61% / 6.690; NQ 40.13% / 6.255
+  tight s0.08 n4 +overnight: A 59.71% / 4.907 (score 1.111); B 27.76% / 2.757 (0.262); NQ 40.35% / 1.794 (0.288)
+  tight s0.1 n3 +overnight: A 61.42% / 4.717 (score 1.099); B 41.27% / 3.667 (0.519); NQ 40.51% / 1.770 (0.286)
+  tight s0.2 n4 +overnight: A 48.56% / 5.906 (score 1.088); B 41.25% / 4.929 (0.697); NQ 41.80% / 2.267 (0.378)
+  tight s0.2 n3 +overnight: A 52.62% / 5.103 (score 1.019); B 40.96% / 4.815 (0.676); NQ 41.00% / 1.943 (0.317)
+  tight s0.08 n3 +overnight: A 63.39% / 4.187 (score 1.007); B 31.96% / 3.050 (0.334); NQ 44.21% / 1.609 (0.283)
+  tight s0.3 n4: A 49.92% / 5.294 (score 1.002); B 59.11% / 1.010 (0.205); NQ 41.82% / 1.938 (0.323)
+  tight s0.1 n4 +overnight: A 55.91% / 4.598 (score 0.975); B 38.44% / 3.845 (0.507); NQ 38.59% / 2.284 (0.351)
+  tight s0.3 n4 +overnight: A 48.82% / 5.023 (score 0.930); B 40.68% / 4.820 (0.672); NQ 38.91% / 2.275 (0.353)
+  rule 1 (L25f): 0 of 40 qualify
+L50f: as now A 34.65% / 5.280; B 39.12% / 5.804; NQ 35.73% / 5.174
+  tight s0.2 n4 +overnight: A 43.18% / 5.322 (score 1.256); B 39.12% / 5.337 (0.919); NQ 31.03% / 1.625 (0.273)
+  tight s0.15 n4 +overnight: A 45.41% / 4.944 (score 1.227); B 35.51% / 4.633 (0.725); NQ 27.01% / 1.619 (0.237)
+  tight s0.08 n3 +overnight: A 53.02% / 3.914 (score 1.134); B 26.49% / 2.459 (0.287); NQ 28.94% / 1.287 (0.202)
+  tight s0.2 n3 +overnight: A 41.60% / 4.904 (score 1.115); B 37.27% / 4.530 (0.743); NQ 30.87% / 1.457 (0.243)
+  tight s0.1 n4 +overnight: A 46.33% / 4.361 (score 1.104); B 36.00% / 4.259 (0.675); NQ 32.15% / 1.453 (0.253)
+  tight s0.08 n2 +overnight: A 53.81% / 3.739 (score 1.100); B 26.35% / 2.066 (0.240); NQ 19.45% / 0.965 (0.102)
+  tight s0.3 n4 +overnight: A 40.68% / 4.865 (score 1.082); B 37.33% / 4.830 (0.794); NQ 31.51% / 2.104 (0.359)
+  tight s0.08 n4 +overnight: A 50.13% / 3.894 (score 1.067); B 25.85% / 2.856 (0.325); NQ 32.64% / 1.287 (0.227)
+  rule 1 (L50f): 1 of 40 qualify
+  rule 2 (L50f, B): tight s0.2 n4 +overnight 39.12% against 39.12%, 5.337 against 5.804, score 0.919 -> fails
+  rule 2 (L50f, NQ): tight s0.2 n4 +overnight 31.03% against 35.73%, 1.625 against 5.174, score 0.273 -> fails
+  pick (L50f): tight s0.2 n4 +overnight -> fails confirmation
+T50n: as now A 36.09% / 6.272; B 37.79% / 6.429; NQ 36.49% / 6.725
+  tight s0.1 n4 +overnight: A 48.43% / 5.056 (score 1.082); B 33.72% / 4.727 (0.656); NQ 33.60% / 1.558 (0.213)
+  tight s0.2 n4 +overnight: A 41.08% / 5.614 (score 1.019); B 37.17% / 6.788 (1.038); NQ 31.99% / 2.071 (0.270)
+  tight s0.08 n4 +overnight: A 49.61% / 4.462 (score 0.978); B 27.57% / 3.350 (0.380); NQ 32.80% / 1.858 (0.248)
+  tight s0.15 n4 +overnight: A 43.31% / 4.990 (score 0.955); B 33.66% / 5.903 (0.818); NQ 27.33% / 1.692 (0.188)
+  tight s0.3 n4 +overnight: A 39.24% / 5.169 (score 0.896); B 37.52% / 5.544 (0.856); NQ 32.96% / 2.413 (0.324)
+  tight s0.2 n3 +overnight: A 38.71% / 5.209 (score 0.891); B 37.05% / 4.820 (0.735); NQ 32.64% / 2.170 (0.289)
+  tight s0.15 n3 +overnight: A 45.14% / 4.388 (score 0.875); B 33.56% / 4.427 (0.611); NQ 25.56% / 1.848 (0.193)
+  tight s0.08 n2 +overnight: A 50.52% / 3.899 (score 0.870); B 24.80% / 2.400 (0.245); NQ 24.92% / 1.545 (0.157)
+  rule 1 (T50n): 0 of 40 qualify
+confirmed picks: none: the round ends
