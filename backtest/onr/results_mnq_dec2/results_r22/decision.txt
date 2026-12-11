@@ -1,0 +1,48 @@
+check: on a synthetic race (85 states) the solver's optimal values agree with a separately written value iteration (largest difference 1.6e-14)
+check: all 121440 moves of the Lucid 25K grid agree with Lucid's rules worked in $
+model: 762 sessions of half A; overnight signal on 26.6%; drive kinds given an overnight signal (none/0.05-0.10/>=0.10) 0.246/0.276/0.478, without 0.286/0.229/0.485; 1760 states, 741 brackets per signal
+check: every race-optimal policy's pass rate and length from the linear solve agree with a Monte Carlo of the model (200,000 evaluations) within 4 standard errors
+check: as-now (the policy-driven evaluation with today's bracket) equals account.run_eval on every start of half A, half B and the NQ years
+as now, A: 312 of 762 passed (40.94%), 6.439 passes per 100 slot sessions, sessions to pass 7 / fail 5, over within 5 sessions 44.2%
+as now, B: 447 of 1025 passed (43.61%), 6.690 passes per 100 slot sessions, sessions to pass 6 / fail 5, over within 5 sessions 44.8%
+as now, NQ: 252 of 628 passed (40.13%), 6.255 passes per 100 slot sessions, sessions to pass 7 / fail 7, over within 5 sessions 37.9%
+  race-optimal lambda 0.0100: A 62.07% / 3.028; B 42.54% / 1.659; NQ 41.07% / 2.031
+  race-optimal lambda 0.0115: A 61.42% / 3.502; B 40.24% / 1.913; NQ 41.38% / 1.979
+  race-optimal lambda 0.0132: A 55.12% / 4.273; B 44.71% / 3.089; NQ 38.84% / 1.950
+  race-optimal lambda 0.0152: A 52.10% / 4.984; B 43.00% / 3.527; NQ 37.38% / 3.242
+  race-optimal lambda 0.0175: A 47.90% / 5.916; B 42.05% / 4.506; NQ 37.48% / 3.719
+  race-optimal lambda 0.0201: A 45.14% / 7.399; B 44.49% / 6.085; NQ 38.06% / 5.344
+  race-optimal lambda 0.0231: A 41.60% / 8.246; B 42.98% / 6.626; NQ 39.49% / 6.405
+  Grossman-Zhou k 0.5: A 40.42% / 4.216; B 44.03% / 4.528; NQ 39.07% / 3.082
+  race-optimal lambda 0.0306: A 39.50% / 7.594; B 40.94% / 7.777; NQ 38.47% / 6.124
+  race-optimal lambda 0.0266: A 39.24% / 7.261; B 40.64% / 7.275; NQ 39.59% / 6.608
+  Grossman-Zhou k 0.6: A 39.24% / 4.256; B 44.70% / 4.731; NQ 38.38% / 3.333
+  race-optimal lambda 0.0615: A 38.19% / 8.551; B 38.11% / 8.721; NQ 37.62% / 7.575
+  race-optimal lambda 0.0465: A 38.06% / 8.279; B 38.30% / 8.524; NQ 37.46% / 7.897
+  Grossman-Zhou k 0.4: A 38.06% / 2.447; B 41.68% / 3.108; NQ 45.18% / 2.256
+  race-optimal lambda 0.0535: A 37.80% / 8.418; B 38.21% / 8.426; NQ 37.14% / 7.897
+  race-optimal lambda 0.0405: A 37.66% / 8.147; B 38.60% / 8.328; NQ 38.63% / 7.575
+  race-optimal lambda 0.0708: A 37.66% / 8.418; B 38.60% / 9.562; NQ 37.62% / 7.575
+  Grossman-Zhou k 0.8: A 37.66% / 5.949; B 39.90% / 6.581; NQ 36.88% / 6.712
+  race-optimal lambda 0.0814: A 37.53% / 8.544; B 39.08% / 9.562; NQ 38.25% / 7.736
+  race-optimal lambda 0.0352: A 37.40% / 7.617; B 38.60% / 8.313; NQ 38.00% / 7.091
+  race-optimal lambda 0.0936: A 37.40% / 8.412; B 39.38% / 9.464; NQ 39.05% / 7.736
+  race-optimal lambda 0.1238: A 37.01% / 8.987; B 38.50% / 8.933; NQ 38.16% / 7.897
+  race-optimal lambda 0.1076: A 36.88% / 8.987; B 38.69% / 8.834; NQ 37.52% / 8.058
+  race-optimal lambda 0.1882: A 36.88% / 8.987; B 38.69% / 9.326; NQ 38.95% / 7.897
+  race-optimal lambda 0.1423: A 36.75% / 8.987; B 38.79% / 9.031; NQ 38.63% / 7.897
+  race-optimal lambda 0.1637: A 36.48% / 8.987; B 38.89% / 9.129; NQ 38.63% / 8.058
+  race-optimal lambda 0.2164: A 36.35% / 8.127; B 38.60% / 8.657; NQ 37.68% / 8.219
+  race-optimal lambda 0.2489: A 36.09% / 8.127; B 38.60% / 8.657; NQ 37.84% / 8.058
+  race-optimal lambda 0.2863: A 36.09% / 8.127; B 38.50% / 8.657; NQ 37.20% / 7.897
+rule 1 (half A): 1 of 29 candidates keep the throughput and pass 2+ points more
+rule 2, B: race-optimal lambda 0.0201 passed 44.49% against 43.61% (fails), throughput 6.085 against 6.690 (fails)
+rule 2, NQ: race-optimal lambda 0.0201 passed 38.06% against 40.13% (fails), throughput 5.344 against 6.255 (fails)
+pick: race-optimal lambda 0.0201; rules 1-2: it fails confirmation: no change
+raw bars: the pick's 5647 trades in the 1027 evaluations started in half B recomputed on the raw bars agree (entry and exit); all 1027 results re-derived from them with Lucid's rules written out separately agree
+plan, race-optimal lambda 0.0936 on Lucid's evaluations (for information only: no pick passed rules 1-2, so rule 3 decides nothing)
+  Lucid 25K in the model: pass 39.5% in 4.0 sessions (as now on the grid 41.1% in 6.5); start: overnight: stop $975 / target $500; drive 0.05-0.10: stop $975 / target $500; drive >= 0.10: stop $975 / target $500
+  Lucid 50K in the model: pass 35.5% in 3.9 sessions (as now on the grid 34.6% in 6.2); start: overnight: stop $1950 / target $1200; drive 0.05-0.10: stop $1950 / target $1200; drive >= 0.10: stop $1950 / target $1200
+  Lucid 150K in the model: pass 26.4% in 3.6 sessions (as now on the grid 26.3% in 5.8); start: overnight: skip; drive 0.05-0.10: stop $4388 / target $3600; drive >= 0.10: stop $4388 / target $3600
+check: the plan as now (205 runs) equals startbig.py's ladder in every column
+  3 years typical $181,934 (as now $238,845); more in 43 of 205, median difference -46,659, average -69,799; broke 4.9% (as now 3.4%); year 1 typical $2,528 (as now $7,011); first payout month 2.3 (as now 2.2); evaluations and fees the business paid in 3 years $95,934 typical (as now $87,566) -> rule 3's test would fail

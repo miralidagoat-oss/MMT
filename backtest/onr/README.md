@@ -6,6 +6,21 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 22 (Dec 11 2026): a race-optimal evaluation from the gambling and drawdown literature fails too; the
+  indicator stays v2.7.6.** You asked for another mechanism built on the same race. `PREREG_R22.md` fixed 29
+  candidates before any run:
+  - 25 policies solved exactly on a model of the race from Dec 2019 - Nov 2022, choosing in every state the stop, the
+    target, and whether to take each kind of signal;
+  - 4 Grossman-Zhou rules (stop in proportion to the cushion).
+
+  The results:
+  - The one policy that qualified on Dec 2019 - Nov 2022 (45.1% passed against 40.9%, and faster) failed on Dec 2022 -
+    Nov 2026 (44.5% against 43.6%, 9% slower) and on NQ 2017-19 (38.1% against 40.1%).
+  - Bold play (risk nearly the whole cushion; any loss ends the evaluation that day) makes 24-41% more passes per 100
+    sessions in every period, at a 1-4 point lower pass rate. In your plan it makes far less: $181,934 against
+    $238,845 typically over 3 years, and year 1 $2,528 against $7,011.
+  - With round 21 (calmer evaluations: year 1 up, 3 years down in most starts), your evaluation sits where your plan
+    makes the most. See *Round 22* below.
 - **Round 21 (Dec 11 2026): no better way to pass the evaluation; the indicator stays v2.7.6.** You asked for a better
   way to pass the evaluation. `PREREG_R21.md` fixed 54 settings before any run: which trades the evaluation takes (as
   now; the 09:35 drive only; as now, else the 10:30 IB breakout), its drive threshold (0.05 as now, 0.10, 0.15) and
@@ -900,6 +915,79 @@ before the down payment equals `startbig.py`'s run; the cash adds up in all 4,30
 cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
+```
+
+## Round 22: a race-optimal evaluation (Dec 11 2026; `PREREG_R22.md`, `r22_race.py`, `r22_check.py` → `results_mnq_dec2/results_r22/`)
+
+After round 21 you asked for "another mechanism from literature or not based on this exact same race". The evaluation
+is a race: reach +$1,250 before the trailing floor. The literature on such races:
+- Dubins & Savage, *How to Gamble If You Must* (1965); Pestien & Sudderth, "Continuous-time red and black" (1985):
+  bold play is best in an unfavourable game, timid play in a favourable one, and with odds that depend on where you
+  are (the trailing floor, the capped target) neither need be best.
+- Grossman & Zhou (1993): with a floor that trails the high, risk in proportion to the cushion above the floor.
+- Renewal-reward and semi-Markov decision processes (Fox 1966, Lippman 1971): with evaluations back to back in a slot,
+  passes per session = P(pass) / sessions per evaluation, so the policies to look at maximize P(pass) - lambda x sessions.
+
+**The test** (`PREREG_R22.md`, commit e379592, before any result): 29 candidates.
+- **25 race-optimal policies**, one for each lambda = 0.01 x 1.15^i (i = 0..24). Each is solved exactly (policy
+  iteration) on a model of the race built from half A's 762 sessions. In each of 1,760 states (balance and high, in
+  $25 steps) and for each signal (the overnight trade; a drive of 0.05-0.10 ADR; a drive of 0.10 ADR or more) it
+  either skips or picks one of 741 brackets (stop $25-$975, target $50-$500).
+- **4 Grossman-Zhou rules:** stop = k x (cushion - $5), with k = 0.4 / 0.5 / 0.6 / 0.8.
+
+Every candidate was then run on the real order of sessions. The rules were round 21's: pick on half A (Dec 2019 - Nov
+2022), confirm on half B (Dec 2022 - Nov 2026) and the untouched NQ years (2017-19), then your plan.
+
+**Result: one policy qualifies in half A and it fails confirmation, so nothing changes.**
+
+| Candidate | Pass rate A / B / NQ | Passes per 100 slot sessions A / B / NQ | Sessions to fail (A) | Over within 5 sessions A / B / NQ |
+|---|---|---|---|---|
+| **As now** | 40.9% / 43.6% / 40.1% | 6.44 / 6.69 / 6.26 | 5 | 44.2% / 44.8% / 37.9% |
+| The pick (lambda 0.0201) | 45.1% / 44.5% / 38.1% | 7.40 / 6.08 / 5.34 | 4 | 50.0% / 48.0% / 43.8% |
+| The slowest (lambda 0.01) | 62.1% / 42.5% / 41.1% | 3.03 / 1.66 / 2.03 | | |
+| The model's fastest (lambda 0.0936) | 37.4% / 39.4% / 39.0% | 8.41 / 9.46 / 7.74 | 3 | 68.6% / 69.8% / 62.2% |
+| Grossman-Zhou, k 0.6 | 39.2% / 44.7% / 38.4% | 4.26 / 4.73 / 3.33 | | |
+
+- **The pick** passes 4.2 points more often in half A and is faster there. But in half B it passes only 0.9 points more
+  and is 9% slower, and on the NQ years it passes 2.1 points less and is 15% slower. It fails both tests in both.
+- **The slow policies are the clearest overfit.** The slowest passes 62% in half A (the model said 64%), but 43% and
+  41% on the other periods. Its tiny drive stops ($75-$125 with $475 targets) fit half A's particular trades.
+- **One effect does hold in every period: bold play.** The model's fastest policy risks almost the whole cushion on
+  every trade ($975 stop, $500 target): three wins in a row pass, and any loss ends the evaluation the same day. It
+  makes 24-41% more passes per 100 sessions in all three periods, at a pass rate 1-4 points lower. It was not the
+  pre-registered pick (it fails rule 1's pass-rate test).
+- In your plan (for information; its Lucid 50K and 150K policies were solved the same way) bold play makes much less.
+  The typical 3 years is $181,934 against $238,845, with 43 of 205 starts making more, a median of -$46,659 start by
+  start and 4.9% broke against 3.4%. Year 1 is $2,528 against $7,011, and the business pays $95,934 in evaluations
+  and fees against $87,566.
+- The Grossman-Zhou rules do no better: k 0.4-0.6 are 29-64% slower in every period, and k 0.8 passes 3-4 points
+  less often.
+
+**Checks** (all passed):
+- The solver agrees with a separately written value iteration on a synthetic race (largest difference 1.6e-14).
+- All 121,440 moves of the Lucid 25K grid agree with Lucid's rules worked in $.
+- Every race-optimal policy's pass rate and length from the solve agree with a Monte Carlo of the model (200,000
+  evaluations) within 4 standard errors.
+- As now through the policy-driven evaluation equals `account.run_eval` on every start of the three periods. The plan
+  as now equals `startbig.py`'s ladder in every column.
+- The pick's 5,647 half-B trades and the fastest policy's 3,677 were recomputed on the raw 5-minute bars, and agree.
+  All 1,027 results of each were re-derived with Lucid's rules written out separately, and agree.
+- `r22_check.py`: 42 figures of as-now and the fastest policy recomputed with a separate slot loop agree.
+
+**What it means.** Rounds 21 and 22 together cover both directions:
+- Calmer evaluations (round 21) pass more often but slowly. Your plan makes more in year 1 and less over 3 years in
+  most starts.
+- Bolder ones (round 22) pass less often but quickly. Your plan makes far less, because every pass costs more fees
+  while your pocket is paying for them.
+- Tuning the bracket state by state on 2019-22 did not carry over to other years.
+
+Your evaluation already sits where your plan makes the most. The indicator stays v2.7.6.
+
+Reproduce:
+```
+ONR_OD_K=0.05 python3 -I r22_race.py screen MNQ_DIR NQ1719_DIR results_mnq_dec2/results_r22
+ONR_OD_K=0.05 python3 -I r22_race.py plan MNQ_DIR results_mnq_dec2/results_r22 16
+ONR_OD_K=0.05 python3 -I r22_check.py MNQ_DIR NQ1719_DIR results_mnq_dec2/results_r22 16
 ```
 
 ## Round 21: a better way to pass the evaluation (Dec 11 2026; `PREREG_R21.md`, `r21_evals.py`, `r21_check.py` → `results_mnq_dec2/results_r21/`)

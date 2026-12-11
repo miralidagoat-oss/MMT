@@ -2,6 +2,7 @@
 """Round 22 (PREREG_R22.md): a race-optimal evaluation.
 
 usage: ONR_OD_K=0.05 python3 -I r22_race.py screen MNQ_DIR NQ1719_DIR OUT_DIR
+       ONR_OD_K=0.05 python3 -I r22_race.py plan MNQ_DIR OUT_DIR I     (race-optimal policy I in your plan)
 
 Builds the model of the Lucid 25K race (40% rule) from half A's sessions, solves the 25 race-optimal policies (each
 maximizes P(pass) - lambda x sessions, lambda = 0.01 x 1.15^i) by policy iteration, checks the solver (a Monte Carlo of
@@ -612,6 +613,109 @@ def screen(fd, fd_nq, out):
     print("\n".join(lines), flush=True)
 
 
+# ------------------------------------------------------------------------------------------------ the plan
+def _pjob(a):
+    import startbig as SB
+    mode, k = a
+    SB.PO.set_variant(SB.BASE)
+    if mode == "lucid":
+        for c, size in (("L25f", 25), ("L50f", 50), ("L150f", 150)):
+            SB.F8.CFG[c]["ek"] = dict(SB.F8.CFG[c]["ek"], r22policy=G["plan_pols"][size])
+    SB.G.update(size=25, cash=0.0)
+    row = SB.F8.run_big(("his order", k))
+    row.update(way="ladder (your plan now)", start_size=25, start_cash=0.0, variant=SB.BASE, mode=mode)
+    return row
+
+
+def make_eval(S, **kw):
+    pol = kw.pop("r22policy", None)
+    return A.EvalAccount(S, **kw) if pol is None else PolicyEval(S, pol, **kw)
+
+
+def plan(fd, out, li):
+    """Your plan (startbig.py's ladder, 205 starts, 36 months, 0.75 tick) with race-optimal policy li on Lucid's
+    evaluations at every size (the same lambda; each size's model rebuilt from half A with its rules); Topstep as now.
+    Writes OUT_DIR/plan_dp{li}.csv.gz and appends to OUT_DIR/decision.txt."""
+    import gzip
+    import io
+    import startbig as SB
+    F8 = SB.F8
+    lam = LAMBDAS[li]
+    dec = os.path.join(out, "decision.txt")
+    info_only = "the pick goes to the plan (rule 3)" not in open(dec).read()
+    lines = [f"plan, race-optimal lambda {lam:.4f} on Lucid's evaluations"
+             + (" (for information only: no pick passed rules 1-2, so rule 3 decides nothing)" if info_only else " (rule 3)")]
+    D = X.R7.load(fd)
+    G["A_k0"] = BT.live_mask(D)[1]
+    ks = period_ks(D.S, "A")
+    pols = {}
+    for size in (25, 50, 150):
+        grid = grid_for(size)
+        info, xo, xd = tables(D.S, ks, grid, A.RULES[size])
+        mdl = Model(grid, info, xo, xd)
+        pol, pp, et, it = solve(grid, mdl, lam, asnow_grid(grid))
+        p0, e0 = evaluate(grid, mdl, asnow_grid(grid))
+        pols[size] = DPPolicy(grid, pol)
+        lines.append(f"  Lucid {size}K in the model: pass {100 * pp[grid.fresh]:.1f}% in {et[grid.fresh]:.1f} sessions "
+                     f"(as now on the grid {100 * p0[grid.fresh]:.1f}% in {e0[grid.fresh]:.1f}); "
+                     + "; ".join(describe(grid, pol)[:1]))
+    G["plan_pols"] = pols
+    SB.PO.X.init(fd, SLIP)
+    F8.PS._init("fut", fd)
+    F8.FundedAccount = SB.PO.FA
+    F8.CONFIGS = tuple(F8.CONFIGS) + ("L50f",)
+    SB.PO.G["slip"] = SLIP
+    SB.PO.G["base_fk"] = {c: dict(F8.CFG[c]["fk"]) for c in SB.PO.FUNDED}
+    SB.PO.G["base_ek"] = {c: dict(F8.CFG[c]["ek"]) for c in SB.PO.FUNDED}
+    F8.EvalAccount = make_eval
+    S = F8.PS._S["S"]
+    starts = F8.PS.starts(S, F8.PS.FUT_FIRST, "2023-11", every=5)
+    with get_context("fork").Pool(4) as p:
+        rows = p.map(_pjob, [(m, k) for m in ("now", "lucid") for k in starts], chunksize=4)
+    here = os.path.dirname(os.path.abspath(__file__))
+    ref = {r["start"]: r for r in csv.DictReader(gzip.open(os.path.join(
+        here, "results_mnq_dec2", "results_startbig", "runs_slip0.75.csv.gz"), "rt")) if r["way"] == "ladder (your plan now)"}
+    bad = 0
+    for r in rows:
+        if r["mode"] == "now":
+            for c, vb in ref[r["start"]].items():
+                va = r.get(c, "")
+                if not ((str(va) == vb) or (vb != "" and va != "" and abs(float(va) - float(vb)) < 1e-6)):
+                    bad += 1
+    assert bad == 0, f"{bad} cells differ from startbig.py"
+    lines.append("check: the plan as now (205 runs) equals startbig.py's ladder in every column")
+    f = lambda R, c: np.array([float(r[c]) for r in R])  # noqa: E731
+    R0 = sorted([r for r in rows if r["mode"] == "now"], key=lambda r: r["start"])
+    R1 = sorted([r for r in rows if r["mode"] == "lucid"], key=lambda r: r["start"])
+    m0, m1 = f(R0, "made_36") - f(R0, "own_36"), f(R1, "made_36") - f(R1, "own_36")
+    y0, y1 = f(R0, "made_12") - f(R0, "own_12"), f(R1, "made_12") - f(R1, "own_12")
+    d = m1 - m0
+    b0, b1 = 100 * np.mean(f(R0, "broke_restarts") > 0), 100 * np.mean(f(R1, "broke_restarts") > 0)
+    ok3 = (d > 0).mean() >= 0.5 and np.median(d) >= 0 and b1 <= b0 + 0.5
+    lines.append(f"  3 years typical ${np.median(m1):,.0f} (as now ${np.median(m0):,.0f}); more in {int((d > 0).sum())} of {len(d)}, "
+                 f"median difference {np.median(d):+,.0f}, average {d.mean():+,.0f}; broke {b1:.1f}% (as now {b0:.1f}%); "
+                 f"year 1 typical ${np.median(y1):,.0f} (as now ${np.median(y0):,.0f}); first payout month "
+                 f"{np.median(f(R1, 'first_payout_month')):.1f} (as now {np.median(f(R0, 'first_payout_month')):.1f}); evaluations and "
+                 f"fees the business paid in 3 years ${np.median(f(R1, 'evals_36') - f(R1, 'own_36')):,.0f} typical (as now "
+                 f"${np.median(f(R0, 'evals_36') - f(R0, 'own_36')):,.0f})"
+                 + (f" -> rule 3's test would {'hold' if ok3 else 'fail'}" if info_only else f" -> rule 3 {'holds' if ok3 else 'fails'}"))
+    cols = list(rows[0])
+    for r in rows:
+        cols += [c for c in r if c not in cols]
+    with gzip.GzipFile(os.path.join(out, f"plan_dp{li}.csv.gz"), "wb", mtime=0) as gz:
+        tx = io.TextIOWrapper(gz, newline="")
+        w = csv.DictWriter(tx, fieldnames=cols, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+        tx.flush()
+        tx.detach()
+    with open(dec, "a") as fh:
+        fh.write("\n".join(lines) + "\n")
+    print("\n".join(lines), flush=True)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "screen":
         screen(sys.argv[2], sys.argv[3], sys.argv[4])
+    else:
+        plan(sys.argv[2], sys.argv[3], int(sys.argv[4]))

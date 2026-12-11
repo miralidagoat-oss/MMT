@@ -1,0 +1,12 @@
+A as now: 312 of 762 passed (40.94%), 969 passes in 15050 slot sessions (6.439 per 100) - agrees
+A race-optimal lambda 0.0936: 285 of 762 passed (37.40%), 1271 passes in 15110 slot sessions (8.412 per 100) - agrees
+B as now: 447 of 1025 passed (43.61%), 1360 passes in 20330 slot sessions (6.690 per 100) - agrees
+B race-optimal lambda 0.0936: 404 of 1026 passed (39.38%), 1924 passes in 20330 slot sessions (9.464 per 100) - agrees
+NQ as now: 252 of 628 passed (40.13%), 780 passes in 12470 slot sessions (6.255 per 100) - agrees
+NQ race-optimal lambda 0.0936: 246 of 630 passed (39.05%), 960 passes in 12410 slot sessions (7.736 per 100) - agrees
+check: 42 figures of as-now and race-optimal lambda 0.0936 recomputed with a separate slot loop agree with candidates.csv
+race-optimal lambda 0.0936: raw bars: the policy's 3677 trades in the 1027 evaluations started in half B recomputed on the raw bars agree (entry and exit); all 1027 results re-derived from them with Lucid's rules written out separately agree
+
+real	0m16.492s
+user	0m17.267s
+sys	0m0.695s
