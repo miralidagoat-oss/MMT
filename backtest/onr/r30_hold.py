@@ -216,5 +216,67 @@ def main(fd, fd_nq, out):
     print("\n".join(lines), flush=True)
 
 
+def _pjob(a):
+    import startbig as SB
+    mode, k = a
+    SB.PO.set_variant(SB.BASE)
+    for c in G["plan_modes"][mode]:
+        SB.F8.CFG[c]["ek"] = dict(SB.F8.CFG[c]["ek"], r30x=1320)
+    SB.G.update(size=25, cash=0.0)
+    row = SB.F8.run_big(("his order", k))
+    row.update(way="ladder (your plan now)", start_size=25, start_cash=0.0, variant=SB.BASE, mode=mode)
+    return row
+
+
+def make_eval(S, **kw):
+    x = kw.pop("r30x", None)
+    return A.EvalAccount(S, **kw) if x is None else HoldEval(S, x=x, **kw)
+
+
+def plan(fd, out):
+    """Information only (round 30 found no pick): your plan with the overnight trade held to 16:00 in Lucid's evaluations,
+    and in every evaluation."""
+    import gzip
+    import startbig as SB
+    F8 = SB.F8
+    G["plan_modes"] = {"now": (), "hold 16:00, Lucid": ("L25f", "L50f", "L150f"),
+                       "hold 16:00, every evaluation": ("L25f", "L50f", "L150f", "T25", "T50n", "T150n")}
+    SB.PO.X.init(fd, SLIP)
+    F8.PS._init("fut", fd)
+    F8.FundedAccount = SB.PO.FA
+    F8.CONFIGS = tuple(F8.CONFIGS) + ("L50f",)
+    SB.PO.G["slip"] = SLIP
+    SB.PO.G["base_fk"] = {c: dict(F8.CFG[c]["fk"]) for c in SB.PO.FUNDED}
+    SB.PO.G["base_ek"] = {c: dict(F8.CFG[c]["ek"]) for c in SB.PO.FUNDED}
+    F8.EvalAccount = make_eval
+    S = F8.PS._S["S"]
+    starts = F8.PS.starts(S, F8.PS.FUT_FIRST, "2023-11", every=5)
+    with get_context("fork").Pool(4) as p:
+        rows = p.map(_pjob, [(m, k) for m in G["plan_modes"] for k in starts], chunksize=4)
+    here = os.path.dirname(os.path.abspath(__file__))
+    ref = {r["start"]: r for r in csv.DictReader(gzip.open(os.path.join(
+        here, "results_mnq_dec2", "results_startbig", "runs_slip0.75.csv.gz"), "rt")) if r["way"] == "ladder (your plan now)"}
+    bad = sum(1 for r in rows if r["mode"] == "now" for c, vb in ref[r["start"]].items()
+              if not ((str(r.get(c, "")) == vb) or (vb != "" and r.get(c, "") != "" and abs(float(r[c]) - float(vb)) < 1e-6)))
+    assert bad == 0, f"{bad} cells differ from startbig.py"
+    f = lambda R, c: np.array([float(r[c]) for r in R])  # noqa: E731
+    R = {m: sorted([r for r in rows if r["mode"] == m], key=lambda r: r["start"]) for m in G["plan_modes"]}
+    made = {m: f(R[m], "made_36") - f(R[m], "own_36") for m in R}
+    lines = ["plan (information only): check: the plan as now equals startbig.py's ladder in every column"]
+    for m in list(R)[1:]:
+        d = made[m] - made["now"]
+        lines.append(f"  {m}: 3 years typical ${np.median(made[m]):,.0f} (now ${np.median(made['now']):,.0f}); more in "
+                     f"{int((d > 0).sum())} of 205, median {np.median(d):+,.0f}, average {d.mean():+,.0f}; broke "
+                     f"{100 * np.mean(f(R[m], 'broke_restarts') > 0):.1f}% (now {100 * np.mean(f(R['now'], 'broke_restarts') > 0):.1f}%); "
+                     f"year 1 ${np.median(f(R[m], 'made_12') - f(R[m], 'own_12')):,.0f} (now "
+                     f"${np.median(f(R['now'], 'made_12') - f(R['now'], 'own_12')):,.0f})")
+    with open(os.path.join(out, "decision.txt"), "a") as fh:
+        fh.write("\n".join(lines) + "\n")
+    print("\n".join(lines), flush=True)
+
+
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    if sys.argv[1] == "plan":
+        plan(sys.argv[2], sys.argv[3])
+    else:
+        main(*sys.argv[1:4])

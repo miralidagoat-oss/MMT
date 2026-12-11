@@ -1,0 +1,12 @@
+check: the 09:30 window built from the bars equals the engine's on every session; as now equals account.run_eval on every start
+as now, A: 40.94% / 6.439
+as now, B: 43.61% / 6.690
+as now, NQ: 40.13% / 6.255
+  H1 hold to 10:00: A 40.03% / 6.133 (0.931); B 42.63% / 6.394 (0.934); NQ 39.33% / 5.992 (0.939); sessions to pass 7 (A)
+  H2 hold to 12:00: A 39.63% / 6.645 (0.999); B 44.10% / 6.805 (1.029); NQ 43.70% / 6.478 (1.128); sessions to pass 6 (A)
+  H3 hold to 16:00: A 40.16% / 7.002 (1.067); B 44.39% / 6.617 (1.007); NQ 43.31% / 6.802 (1.174); sessions to pass 6 (A)
+rule 1: 0 qualify
+no candidate qualifies on half A: the round ends
+plan (information only): check: the plan as now equals startbig.py's ladder in every column
+  hold 16:00, Lucid: 3 years typical $187,945 (now $238,845); more in 19 of 205, median -36,428, average -50,343; broke 5.9% (now 3.4%); year 1 $4,638 (now $7,011)
+  hold 16:00, every evaluation: 3 years typical $146,112 (now $238,845); more in 14 of 205, median -75,141, average -92,760; broke 4.9% (now 3.4%); year 1 $4,198 (now $7,011)
