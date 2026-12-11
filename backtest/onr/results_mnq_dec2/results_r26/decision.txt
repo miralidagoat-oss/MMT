@@ -1,0 +1,24 @@
+check: the Flex baseline equals account.run_eval on every start; P0 is account.EvalAccount itself
+25K: Flex as now A 40.94% / 6.439; B 43.61% / 6.690; NQ 40.13% / 6.255
+  P0 Pro, book with the whole target: A 46.59% / 12.625 (2.231); B 45.46% / 12.097 (1.885); NQ 41.07% / 10.649 (1.743); sessions to pass 3 / fail 3 (A)
+  P1 Pro, ORB 1: A 73.36% / 1.041 (0.290); B 63.55% / 1.284 (0.280); NQ 100.00% / 0.248 (0.099); sessions to pass 52 / fail 79 (A)
+  P2 Pro, ORB 2: A 62.60% / 2.541 (0.603); B 56.24% / 2.791 (0.538); NQ 71.63% / 0.405 (0.116); sessions to pass 16 / fail 32 (A)
+  P3 Pro, ORB 3: A 59.06% / 4.401 (0.986); B 54.20% / 4.297 (0.798); NQ 64.79% / 0.969 (0.250); sessions to pass 8 / fail 15 (A)
+  P4 Pro, overnight else ORB 1: A 64.83% / 3.243 (0.798); B 34.80% / 2.366 (0.282); NQ 41.26% / 1.287 (0.212); sessions to pass 19 / fail 14 (A)
+  P5 Pro, overnight else ORB 2: A 60.63% / 4.977 (1.145); B 39.73% / 3.780 (0.515); NQ 46.14% / 1.609 (0.296); sessions to pass 11 / fail 12 (A)
+  rule 1 (25K): 1 qualify
+  rule 2 (25K, B): P0 Pro, book with the whole target 45.46% against 43.61%, 12.097 against 6.690, score 1.885 -> holds
+  rule 2 (25K, NQ): P0 Pro, book with the whole target 41.07% against 40.13%, 10.649 against 6.255, score 1.743 -> holds
+  pick (25K): P0 Pro, book with the whole target -> confirmed
+50K: Flex as now A 34.65% / 5.280; B 39.12% / 5.804; NQ 35.73% / 5.174
+  P0 Pro, book with the whole target: A 40.81% / 11.236 (2.507); B 38.44% / 11.108 (1.880); NQ 35.44% / 9.384 (1.799); sessions to pass 3 / fail 3 (A)
+  P1 Pro, ORB 1: A 80.31% / 1.038 (0.456); B 59.16% / 0.985 (0.257); NQ 100.00% / 0.225 (0.122); sessions to pass 78 / fail 51.5 (A)
+  P2 Pro, ORB 2: A 55.77% / 2.680 (0.817); B 49.51% / 2.907 (0.634); NQ 67.47% / 0.405 (0.148); sessions to pass 18 / fail 26 (A)
+  P3 Pro, ORB 3: A 53.28% / 4.507 (1.313); B 48.29% / 5.313 (1.130); NQ 58.35% / 0.807 (0.255); sessions to pass 9 / fail 13 (A)
+  P4 Pro, overnight else ORB 1: A 53.54% / 2.779 (0.813); B 28.12% / 1.785 (0.221); NQ 17.52% / 0.805 (0.076); sessions to pass 20 / fail 16 (A)
+  P5 Pro, overnight else ORB 2: A 52.10% / 4.347 (1.238); B 32.00% / 3.081 (0.434); NQ 23.15% / 0.805 (0.101); sessions to pass 13 / fail 12 (A)
+  rule 1 (50K): 1 qualify
+  rule 2 (50K, B): P0 Pro, book with the whole target 38.44% against 39.12%, 11.108 against 5.804, score 1.880 -> fails
+  rule 2 (50K, NQ): P0 Pro, book with the whole target 35.44% against 35.73%, 9.384 against 5.174, score 1.799 -> holds
+  pick (50K): P0 Pro, book with the whole target -> fails confirmation
+confirmed picks: 25K=P0 Pro, book with the whole target
