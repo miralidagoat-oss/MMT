@@ -1,0 +1,5 @@
+forward run through 2026-12-10 (14 new sessions from 2026-11-23; judged after 120 with 60 finished per arm):
+  baseline (as now): 14 started, 0 passed, 10 failed, 4 open, 0.0% of the finished passed
+  lead 1 (failed-drive reversal): 14 started, 0 passed, 0 failed, 14 open
+  lead 2 (start only $600+ under the high): 14 started, 0 passed, 10 failed, 4 open, 0.0% of the finished passed
+  lead 1 first-day results minus the baseline's, summed over the new sessions: +303.76 $
