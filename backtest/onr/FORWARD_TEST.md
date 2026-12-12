@@ -30,3 +30,14 @@ After 120 new sessions (about June 2027) with at least 60 finished evaluations p
 
 The data folder needs your NQ bars and the S&P input through the latest session: NQ from your 1-minute export
 (`append_1m.py append`), the S&P input from Yahoo's ES bars (`append_yahoo.py`), as for `data_dec10u`.
+
+## Amendment, Dec 12 2026 (rounds 36-37), written before any new-session result of it was looked at
+
+- **Lead 3, N1** (round 36): the evaluation as now, plus on sessions with no overnight trade and no drive (not half
+  days) the session's first noise-area entry with the same bracket, held to 16:00 (`r36_r7legs.R36Eval`, mode N1).
+  It passed the race on 2019-22 and 2022-26 and failed on 2017-19 and on the 2011-16 CFD years (round 37); its gain is
+  mostly speed, so it is judged on speed as the race is.
+- **Judged** at the same time as the others (120 new sessions, at least 60 finished evaluations per arm): it earns a
+  full test only if its passes per 100 sessions of finished evaluations are at least 1.05 times the baseline's and its
+  finished pass rate is no more than 0.5 points below the baseline's.
+

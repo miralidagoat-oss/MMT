@@ -1,0 +1,16 @@
+check (MNQ file): the noise area's first entries of all 1803 sessions written separately agree (656 sessions with an entry, 115 of them Mondays); Mondays 360
+check (NQ 2017-19): the noise area's first entries of all 649 sessions written separately agree (238 sessions with an entry, 48 of them Mondays); Mondays 127
+check: as now through the class equals account.run_eval on every start
+as now, A: 40.94% / 6.439
+as now, B: 43.61% / 6.690
+as now, NQ: 40.13% / 6.255
+  N1 overnight, else drive, else noise area: A 41.86% / 7.226 (1.148); B 50.24% / 7.078 (1.219); NQ 38.06% / 5.830 (0.884)
+  N2 overnight, else noise area: A 66.01% / 5.260 (1.317); B 45.53% / 3.585 (0.559); NQ 30.55% / 3.223 (0.392)
+  M1 overnight, else Mondays long, else drive: A 39.50% / 6.192 (0.928); B 44.49% / 6.985 (1.065); NQ 33.76% / 5.293 (0.712)
+rule 1: 1 qualify
+rule 2, B: N1 overnight, else drive, else noise area 50.24% / 7.078, score 1.219 -> holds
+rule 2, NQ: N1 overnight, else drive, else noise area 38.06% / 5.830, score 0.884 -> fails
+pick: N1 overnight, else drive, else noise area -> fails confirmation
+plan (information only): check: the plan as now equals startbig.py's ladder in every column
+  N1, Lucid: 3 years typical $260,344 (now $238,845); more in 161 of 205, median +16,113, average +17,425; broke 1.5% (now 3.4%); year 1 $8,402 (now $7,011)
+  N1, every evaluation: 3 years typical $276,995 (now $238,845); more in 167 of 205, median +26,142, average +30,484; broke 1.0% (now 3.4%); year 1 $8,839 (now $7,011)

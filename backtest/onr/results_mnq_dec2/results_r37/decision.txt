@@ -1,0 +1,13 @@
+check (CFD 2011-16): the noise area's first entries of all 1584 sessions written separately agree (585 with an entry); sessions 2010-11-15 to 2016-12-30, starts from 2011-02-15
+check: as now through the class equals account.run_eval on every start of all four periods; A, B and NQ equal round 36's results
+A: as now 40.94% / 6.439; N1 41.86% / 7.226; score 1.148
+B: as now 43.61% / 6.690; N1 50.24% / 7.078; score 1.219
+NQ: as now 40.13% / 6.255; N1 38.06% / 5.830; score 0.884
+CFD: as now 39.68% / 4.969; N1 38.69% / 5.568; score 1.093 -> fails
+pooled untouched years (CFD 2011-16 + NQ 2017-19): as now 39.81% / 5.345; N1 38.51% / 5.644; score 1.021 -> fails
+decision: N1 stays a lead for the forward test only
+information: fixed $600 / $500 bracket at 1 MNQ, after costs (trades, share won, average $)
+  A: drive 399, 52.6%, $+12.64; noise 40, 70.0%, $+122.05
+  B: drive 569, 56.2%, $+28.23; noise 62, 62.9%, $+102.69
+  NQ: drive 334, 51.8%, $+11.38; noise 46, 52.2%, $+4.40
+  CFD: drive 726, 52.6%, $+2.66; noise 135, 54.8%, $+4.73

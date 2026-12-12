@@ -1,0 +1,9 @@
+period,candidate,started,passed,pass_pct,chain_passes,chain_sessions,throughput,sessions_to_pass
+A,as now,762,312,40.94,969,15050,6.439,7.0
+A,"N1 overnight, else drive, else noise area",762,319,41.86,1089,15070,7.226,6.0
+B,as now,1025,447,43.61,1360,20330,6.69,6.0
+B,"N1 overnight, else drive, else noise area",1025,515,50.24,1439,20330,7.078,7.0
+NQ,as now,628,252,40.13,780,12470,6.255,7.0
+NQ,"N1 overnight, else drive, else noise area",628,239,38.06,720,12350,5.83,6.0
+CFD,as now,1517,602,39.68,1499,30170,4.969,7.0
+CFD,"N1 overnight, else drive, else noise area",1517,587,38.69,1680,30170,5.568,7.0
