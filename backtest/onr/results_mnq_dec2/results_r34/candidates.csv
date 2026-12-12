@@ -1,0 +1,13 @@
+period,candidate,started,passed,pass_pct,chain_passes,chain_sessions,throughput,sessions_to_pass
+A,as now,762,312,40.94,969,15050,6.439,7.0
+A,P1 pullback limit 0.05 ADR,762,208,27.3,588,15050,3.907,7.5
+A,P2 pullback limit 0.10 ADR,762,211,27.69,603,15170,3.975,8.0
+A,M1 pre-market move,762,306,40.16,830,15050,5.515,7.0
+B,as now,1025,447,43.61,1360,20330,6.69,6.0
+B,P1 pullback limit 0.05 ADR,1025,456,44.49,1200,20330,5.903,8.0
+B,P2 pullback limit 0.10 ADR,1025,413,40.29,883,20330,4.343,8.0
+B,M1 pre-market move,1023,313,30.6,935,20290,4.608,7.0
+NQ,as now,628,252,40.13,780,12470,6.255,7.0
+NQ,P1 pullback limit 0.05 ADR,622,284,45.66,600,12250,4.898,9.0
+NQ,P2 pullback limit 0.10 ADR,622,280,45.02,467,12250,3.812,11.0
+NQ,M1 pre-market move,618,187,30.26,514,12190,4.217,8.0

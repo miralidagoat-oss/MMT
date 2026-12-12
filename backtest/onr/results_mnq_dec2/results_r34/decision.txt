@@ -1,0 +1,9 @@
+check: as now through the class equals account.run_eval on every start
+as now, A: 40.94% / 6.439
+as now, B: 43.61% / 6.690
+as now, NQ: 40.13% / 6.255
+  P1 pullback limit 0.05 ADR: A 27.30% / 3.907 (0.405); B 44.49% / 5.903 (0.900); NQ 45.66% / 4.898 (0.891)
+  P2 pullback limit 0.10 ADR: A 27.69% / 3.975 (0.418); B 40.29% / 4.343 (0.600); NQ 45.02% / 3.812 (0.684)
+  M1 pre-market move: A 40.16% / 5.515 (0.840); B 30.60% / 4.608 (0.483); NQ 30.26% / 4.217 (0.508)
+rule 1: 0 qualify
+no candidate qualifies on half A: the round ends
