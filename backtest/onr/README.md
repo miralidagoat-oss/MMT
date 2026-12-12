@@ -6,6 +6,9 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Rounds 45-46 (Dec 12 2026): sizing each funded day by the account's state (dynamic programming, for payouts per
+  account and then for payouts per slot) makes your plan far worse ($13k-$46k against $238,845): the book's results come
+  in streaks, so nursing a struggling account holds a slot for little. The plan's sizing stays as it is.**
 - **Round 44 (Dec 12 2026): seven published strategies, run as their papers state them under Lucid's rules, all fall
   short of a 0.8 Sharpe after costs (best: the noise area +0.67 on 2019-26); your book's three legs together make +1.86
   on 2019-26 (+0.39 / +0.12 before 2019). See *Round 44*.**
@@ -966,6 +969,25 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## Round 46: each funded day's size for the best payout rate per slot (Dec 12 2026; `PREREG_R46.md`, `r46_rate.py` → `results_mnq_dec2/results_r46/`)
+
+Round 45's objective with the slot's time and the replacement cost put in: maximize (payouts to you - the cost of a new
+account) / (sessions alive + 15 to get one), by Dinkelbach's method from the plan's rate as it is, 6 updates. One fix
+during the run, before the plan test, found on the design years: half or one-and-a-half size cannot scale a 1-contract
+position, so each size now uses the day results the account actually gets at that size (contracts rounded, legs that no
+longer fit the budget dropped) instead of a scaled copy.
+
+The measured rate per slot-session fell at every update instead of rising (Lucid 25K: $19.60 as it is, $4.58 after;
+Lucid 50K $38.30 to $7.05; Lucid 150K $63.04 to $11.64; Topstep 25K $22.55 to $10.15; Topstep 50K $66.35 to $55.47;
+only Topstep 150K rose, $107.26 to $123.45), because the policies again keep accounts alive 3-5 times longer for about
+the same payouts. In your plan: $20,083 typical against $238,845, 0 of 205 better; it fails.
+
+**What rounds 45-46 show:** the programme treats every day as independent, but the book's results come in streaks (its
+dry spells): an account that starts to struggle tends to keep struggling, so nursing it at a smaller size holds a slot
+for little. The plan's rule as it is (full size; an account near its max loss is given up and replaced) suits streaky
+results better than any sizing by account state we tried. The checks passed (the programme with the day cost equals a
+separately written value iteration; the plan as now and the policy account at k = 1 equal `startbig.py`'s ladder).
 
 ## Round 45: each funded day's size from the account's state (Dec 12 2026; `PREREG_R45.md`, `r45_dp.py`, `r45_diag.py` → `results_mnq_dec2/results_r45/`)
 
