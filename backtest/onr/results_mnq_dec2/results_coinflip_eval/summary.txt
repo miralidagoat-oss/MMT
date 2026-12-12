@@ -1,0 +1,3 @@
+Dec 2019 - Nov 2022: your signals 40.9% passed; coin flips 35.5% on average (lowest 26.4%, highest 45.5%); 3 of 20 coin flips did as well
+Dec 2022 - Nov 2026: your signals 43.6% passed; coin flips 33.8% on average (lowest 28.0%, highest 43.8%); 1 of 20 coin flips did as well
+NQ Jan 2017 - Jun 2019: your signals 40.1% passed; coin flips 32.0% on average (lowest 17.7%, highest 40.9%); 1 of 20 coin flips did as well
