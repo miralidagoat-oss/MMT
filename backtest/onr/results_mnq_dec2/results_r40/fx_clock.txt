@@ -1,0 +1,14 @@
+  6E: 27 weeks opened an hour early and were moved +60 minutes
+EURUSD -> 6E: 6,186,531 bars 2010-01-03T17:00 to 2026-11-13T16:58; week opens at 17:00 in 97% of winter weeks; in summer at 16:00 5% / 17:00 93% -> already New York time
+  6J: 28 weeks opened an hour early and were moved +60 minutes
+USDJPY -> 6J: 6,096,703 bars 2010-01-03T17:00 to 2026-11-13T16:58; week opens at 17:00 in 97% of winter weeks; in summer at 16:00 5% / 17:00 92% -> already New York time
+  6B: 27 weeks opened an hour early and were moved +60 minutes
+GBPUSD -> 6B: 6,174,432 bars 2010-01-03T17:00 to 2026-11-13T16:58; week opens at 17:00 in 97% of winter weeks; in summer at 16:00 5% / 17:00 92% -> already New York time
+  6A: 29 weeks opened an hour early and were moved +60 minutes
+AUDUSD -> 6A: 6,165,332 bars 2010-01-03T17:00 to 2026-11-13T16:58; week opens at 17:00 in 97% of winter weeks; in summer at 16:00 5% / 17:00 92% -> already New York time
+  6C: 27 weeks opened an hour early and were moved +60 minutes
+USDCAD -> 6C: 6,083,682 bars 2010-01-03T17:00 to 2026-11-13T16:58; week opens at 17:00 in 96% of winter weeks; in summer at 16:00 5% / 17:00 93% -> already New York time
+  6S: 23 weeks opened an hour early and were moved +60 minutes
+USDCHF -> 6S: 6,133,997 bars 2010-01-03T17:01 to 2026-11-13T16:58; week opens at 17:00 in 96% of winter weeks; in summer at 16:00 4% / 17:00 88% -> already New York time
+  SIL: 29 weeks opened an hour early and were moved +60 minutes
+XAGUSD -> SIL: 5,704,436 bars 2010-01-03T18:00 to 2026-11-13T16:58; week opens at 17:00 in 0% of winter weeks; in summer at 16:00 0% / 17:00 5% -> already New York time

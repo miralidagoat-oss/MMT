@@ -6,6 +6,9 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Rounds 40-41 (Dec 12 2026): under Lucid's rules only, about 7,400 settings on 11 markets (indices, gold, crude,
+  currencies, silver) and every bar size from 1 to 60 minutes found nothing that beats luck on 2011-18 and holds on
+  2019-26; see *Rounds 40-41* below.**
 - **Rounds 24-39 (Dec 11-12 2026): the "do not stop" series; two ideas pass the evaluation race, and both make less in
   your plan; the indicator stays v2.7.6.** You asked to keep going until something works, on anything at all.
   - The ORB leg inside the evaluation passes far more often (Lucid 25K 78% / 65% / 56%), but 6-9 times more slowly.
@@ -957,6 +960,43 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## Rounds 40-41: a broad and deep hunt under Lucid's rules only (Dec 12 2026; `PREREG_R40.md`, `PREREG_R41.md`, `r40_data.py`, `r40_engine.py`, `r40_hunt.py`, `r40_fx_prep.py`, `r40_reversal_design.py`, `r41_reversal_test.py` → `results_mnq_dec2/results_r40/`, `results_r41/`)
+
+You set Lucid's rules as the only limits (help center, read Dec 12 2026): approved CME products only (no Treasuries,
+VIX, crypto or micro currencies), flat by 4:45 PM ET, news trading, bots and trade copiers allowed, no high-frequency
+trading, no microscalping (over half the profit from trades held 5 seconds or less), no hedging across accounts.
+
+**The data:** 1-minute bars 2010-2026 for 11 Lucid markets: the Nasdaq (MNQ), S&P (MES), gold (MGC), crude (MCL),
+the six currency futures (6E, 6J, 6B, 6A, 6C, 6S) and micro silver (SIL), all HistData price feeds (crude filled from
+Dukascopy). Checked against real futures: the S&P feed 0.997 (5-minute moves, 2019-26), the Nasdaq feed 0.997
+(2017-19); the Nasdaq feed against your MNQ file was 0.914 until a repair: in the US/European clock-change weeks from
+2020 on, some sessions are labelled an hour early (164 sessions compared with real futures, 38 moved an hour, 11
+dropped; after it 0.990-0.999 in every year). The currency and silver files are on New York time (not EST as
+HistData's notes say), with 23-29 weeks per market an hour early; moved, and checked against gold (correlation in those
+weeks 0.01-0.04 before, 0.22-0.68 after, 0.28-0.74 in normal weeks).
+
+**The search:** 11 families (opening range breakouts at each market's own open, intraday momentum, overnight, opening
+gaps, mean reversion on 1 / 5 / 15-minute bars, trend following on 5-60-minute bars, prior-day levels, scheduled events,
+time of day and weekday, volatility breakouts, one market's move traded in another) on every market: 2,540 settings in
+stage 1 (indices, gold, crude), 4,816 in stage 2 (currencies, silver, every new pair). Picked on 2011-18 with a guard
+for the number of settings tried (t at least 3.0 and above the 95th percentile of the family's best t when every
+session's result takes a random sign), refined, then tested once on 2019-26.
+
+**Result: no pick passed the guard in either stage, so the test years were never used.** Strongest: the Nasdaq
+volatility breakout (t 2.28 against a guard of 2.39), crude's 1-minute opening breakout (2.20 against 2.93); in stage 2
+nothing above 1.37 (long the euro on Mondays). Most families' best settings lose money after Lucid's commissions and a
+tick of slippage (mean reversion t -1.0 to -3.8, prior-day breakouts, S&P and gold opening breakouts). CPI, payrolls and
+FOMC events cannot reach 150 trades on 2011-18 (and the repo's CPI and FOMC dates start in 2017 and 2019).
+
+**Round 41:** fading a big day the next day looked positive on 2011-18 in crude (t +2.57, 7 of 8 years) and the Nasdaq
+(t +1.05) out of 132 versions tried (`r40_reversal_design.py`, design years only). Tested once on 2019-26 with the rule
+fixed first: crude t +0.33 ($4 a trade, slightly negative at 2 ticks), the Nasdaq t +0.78 with 3 of 8 years up. Both fail.
+
+**Checks** (all passed): 290,205 (stage 1) and 535,250 (stage 2) trades re-walked by a separately written exit rule
+with every fill checked against the raw bars; five families written again in plain Python equal the kernels on every
+session; 264 and 462 sampled entries unchanged with every bar after the entry removed; round 41's rule written again
+equals the kernel on every session.
 
 ## What to optimize: each lever by 10% in your plan (Dec 12 2026; `lever_whatif.py` → `results_mnq_dec2/results_levers/`)
 

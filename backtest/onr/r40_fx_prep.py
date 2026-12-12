@@ -68,6 +68,20 @@ def main(src, out):
         if fixed_est:                          # EST labels: add an hour while New York is on daylight saving time
             dd = is_dst(t // 1440)
             t = t + np.array([60 if dd[int(x)] else 0 for x in t // 1440], np.int64)
+        # weeks that open an hour early (the daylight-saving mismatch weeks, as the index CFDs): shifted +60 minutes
+        expect = 17 * 60 if name != "SIL" else 18 * 60
+        firsts = np.flatnonzero(np.r_[True, np.diff(t) >= 24 * 60])
+        ends = np.r_[firsts[1:], len(t)]
+        early = 0
+        add = np.zeros(len(t), np.int64)
+        for a, b in zip(firsts, ends):
+            if abs(int(t[a] % 1440) - (expect - 60)) <= 10:
+                add[a:b] = 60
+                early += 1
+        t = t + add
+        lines.append(f"  {name}: {early} weeks opened an hour early and were moved +60 minutes")
+        if early:
+            np.save(os.path.join(out, f"{name}_shifted_mask.npy"), add > 0)
         lines.append(f"{sym} -> {name}: {len(t):,} bars {np.datetime64(int(t[0]), 'm')} to {np.datetime64(int(t[-1]), 'm')}; "
                      f"week opens at 17:00 in {w17:.0%} of winter weeks; in summer at 16:00 {s16:.0%} / 17:00 {s17:.0%} -> "
                      f"{'fixed EST, converted' if fixed_est else 'already New York time'}")
