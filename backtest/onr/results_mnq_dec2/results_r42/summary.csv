@@ -1,0 +1,13 @@
+change,scope,typical_3y,more_in,median_gain,broke_pct,year1,median_gain_first_half,median_gain_second_half,passes
+A 25% smaller,every funded account,177408.0,27,-75135.0,3.9,5360.0,-76411.0,-73903.0,False
+A 25% smaller,Lucid only,192332.0,66,-17688.0,3.4,4714.0,5125.0,-45653.0,False
+B 25% bigger,every funded account,232379.0,94,-6026.0,6.3,4505.0,-11370.0,5834.0,False
+B 25% bigger,Lucid only,185538.0,26,-54159.0,5.4,4383.0,-54159.0,-54363.0,False
+C smaller near the floor,every funded account,99359.0,0,-143844.0,2.9,2694.0,-194450.0,-126848.0,False
+C smaller near the floor,Lucid only,149247.0,13,-69810.0,2.4,3296.0,-47384.0,-89446.0,False
+D minimum payouts,every funded account,31059.0,0,-209090.0,1.5,3208.0,-341623.0,-171688.0,False
+D minimum payouts,Lucid only,107232.0,1,-127827.0,2.0,4022.0,-142142.0,-114233.0,False
+E add the noise-area leg,every funded account,223438.0,103,1150.0,7.8,5397.0,44439.0,-56997.0,False
+E add the noise-area leg,Lucid only,213601.0,98,-2222.0,8.3,5653.0,28197.0,-38003.0,False
+F add the ORB leg,every funded account,176839.0,57,-33843.0,5.4,2994.0,-43211.0,-29772.0,False
+F add the ORB leg,Lucid only,161962.0,41,-51822.0,5.4,3055.0,-27381.0,-57161.0,False

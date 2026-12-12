@@ -3,6 +3,7 @@
 
 usage: python3 -I r40_hunt.py run NQ_CFD_DIR GOLD_CRUDE_DIR NQ1619_DIR MNQ_DIR OUT_DIR
        python3 -I r40_hunt.py run2 NQ_CFD_DIR GOLD_CRUDE_DIR NQ1619_DIR MNQ_DIR FX_DIR OUT_DIR    # stage 2
+       python3 -I r40_hunt.py run3 NQ_CFD_DIR GOLD_CRUDE_DIR NQ1619_DIR MNQ_DIR FX_DIR OUT_DIR    # round 43
 Markets: Nasdaq (MNQ), S&P (MES), gold (MGC), crude (MCL) on 1-minute CFD bars (r40_data.py, the Nasdaq CFD repaired in
 the daylight-saving mismatch weeks against real futures). Families 1-11 of the pre-registration on every market; design
 Jan 2011 - Dec 2018, test Jan 2019 - Nov 2026 once, for the final settings only.
@@ -761,8 +762,106 @@ def main2(dcfd, dgc, dnq, dmnq, dfx, out):
     print("\n".join(lines[-(len(finals) * 2 + 1):]), flush=True)
 
 
+def walk_forward3(MK, cs):
+    """Round 43: each design year from 2021 on, the best setting (150+ trades pro rata) on the years before it."""
+    M = MK[cs[0]["mkt"]]
+    yr = M.year[period_mask(M, DES)]
+    out = []
+    for y in (2021, 2022):
+        tr, te = yr < y, yr == y
+        need = 150 * (y - 2019) / 4
+        el = [c for c in cs if G["trs"][c["id"]][tr].sum() >= need]
+        if el:
+            b = max(el, key=lambda c: tstat(G["units"][c["id"]][tr]))
+            out.append(G["units"][b["id"]][te])
+    return tstat(np.concatenate(out)) if out else 0.0
+
+
+def main3(dcfd, dgc, dnq, dmnq, dfx, out):
+    """Round 43 (PREREG_R43.md): today's market. Design 2019-22, test 2023-26 once; all 11 markets and every pair."""
+    global DES, TST
+    DES, TST = ("2019-01-01", "2022-12-31"), ("2023-01-01", "2026-11-13")
+    os.makedirs(out, exist_ok=True)
+    allm = MKTS + MKTS2
+    MK = load_all(dcfd, dgc, dnq, dmnq, dfx, markets=allm)
+    G["MK"] = MK
+    allc = configs(allm, srcs=allm)
+    lines = [f"round 43 configurations: {len(allc)} on {len(allm)} markets; design {DES[0]} - {DES[1]}, test {TST[0]} - {TST[1]}"]
+    lines += run_checks(MK, allc, markets=allm, ind_mkts=("ES", "6B"))
+    print("\n".join(lines), flush=True)
+    with get_context("fork").Pool(4) as pool:
+        full = dict(pool.map(_job_design, allc, chunksize=8))
+    res = {k: v[0] for k, v in full.items()}
+    G["units"] = {k: v[1] for k, v in full.items()}
+    G["trs"] = {k: v[2] for k, v in full.items()}
+    with open(os.path.join(out, "design_all.csv"), "w", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["id", "family", "market", "design_t", "design_trades", "design_usd", "usd_trade", "years_pos"])
+        for c in allc:
+            s_ = res[c["id"]]
+            w.writerow([c["id"], c["fam"], c["mkt"], round(s_["t"], 3), s_["trades"], round(s_["usd"], 2), round(s_["usd_trade"], 2),
+                        f"{s_['years_pos']}/{s_['years']}"])
+    rng = np.random.default_rng(43)
+    picks = []
+    for fam in FAMS:
+        for mkt in allm:
+            lab = f"F{fam} {FAMS[fam]}, {mkt}"
+            cs = [c for c in allc if c["fam"] == fam and c["mkt"] == mkt and res[c["id"]]["trades"] >= 150]
+            if not cs:
+                lines.append(f"{lab}: no setting with 150 design trades")
+                continue
+            best = max(cs, key=lambda c: res[c["id"]]["t"])
+            X = np.array([G["units"][c["id"]] for c in cs], dtype=float)
+            n = X.shape[1]
+            S = rng.choice((-1.0, 1.0), size=(n, 400))
+            M1 = X @ S / n
+            SS = (X ** 2).sum(axis=1)[:, None]
+            T = M1 / np.sqrt(np.maximum(SS - n * M1 ** 2, 1e-300) / (n - 1)) * math.sqrt(n)
+            crit = float(np.percentile(T.max(axis=0), 95))
+            tb = res[best["id"]]["t"]
+            passed = tb >= 3.0 and tb > crit
+            picks.append(dict(c=best, t=tb, crit=crit, passed=passed, nset=len(cs)))
+            lines.append(f"{lab}: pick {best['id']} design t {tb:.2f} ({res[best['id']]['trades']} trades); family guard "
+                         f"{crit:.2f} over {len(cs)} settings -> {'GUARDED' if passed else 'fails the guard'}")
+    print("\n".join(lines[-len(picks):]), flush=True)
+    finals = []
+    for pk in [p for p in picks if p["passed"]]:
+        cands, axes = deep_grid(pk["c"])
+        with get_context("fork").Pool(4) as pool:
+            dres = {k: v[0] for k, v in pool.map(_job_design, cands, chunksize=4)}
+        elig = [c for c in cands if dres[c["id"]]["trades"] >= 150]
+
+        def robust(c):
+            ts = [dres[c["id"]]["t"]] + [dres[d["id"]]["t"] for d in neighbours_in(elig, axes, c)]
+            return float(np.median(ts))
+        final = max(elig, key=robust)
+        wf = walk_forward3(MK, [c for c in allc if c["fam"] == pk["c"]["fam"] and c["mkt"] == pk["c"]["mkt"]])
+        finals.append(dict(pick=pk, final=final, design=dres[final["id"]], robust=robust(final), deep_n=len(cands), wf=wf))
+        lines.append(f"deep F{pk['c']['fam']} {pk['c']['mkt']}: {len(cands)} settings around the pick; final {final['id']} "
+                     f"(design t {dres[final['id']]['t']:.2f}, neighbourhood median {robust(final):.2f}); walk-forward t {wf:.2f}")
+    surv = []
+    for f in finals:
+        s_, _ = summarize(MK, f["final"], TST)
+        s2, _ = summarize(MK, f["final"], TST, slip_ticks=2.0)
+        ok = s_["t"] >= 2.0 and s_["years_pos"] >= 3 and s2["mean_unit"] > 0 and s_["trades"] >= 100
+        f["test"], f["test2"], f["survivor"] = s_, s2, ok
+        lines.append(f"TEST {f['final']['id']}: t {s_['t']:.2f}, {s_['trades']} trades, ${s_['usd']:,.0f} at 1 contract "
+                     f"(${s_['usd_trade']:.2f} a trade), years positive {s_['years_pos']}/{s_['years']}, at 2 ticks mean "
+                     f"{s2['mean_unit']:+.4f} ADR -> {'SURVIVOR' if ok else 'fails'}")
+        if ok:
+            surv.append(f)
+    lines.append(f"round 43 survivors: {len(surv)}" + (": " + ", ".join(f["final"]["id"] for f in surv) if surv else ""))
+    json.dump([dict(pick=f["pick"]["c"]["id"], final=f["final"]["id"], design=f["design"], test=f["test"], test2=f["test2"],
+                    survivor=f["survivor"], robust=f["robust"], wf=f["wf"]) for f in finals],
+              open(os.path.join(out, "finals.json"), "w"), indent=1, default=float)
+    open(os.path.join(out, "decision.txt"), "w").write("\n".join(lines) + "\n")
+    print("\n".join(lines[-(len(finals) * 2 + 1):]), flush=True)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "run":
         main(*sys.argv[2:7])
     elif sys.argv[1] == "run2":
         main2(*sys.argv[2:8])
+    elif sys.argv[1] == "run3":
+        main3(*sys.argv[2:8])

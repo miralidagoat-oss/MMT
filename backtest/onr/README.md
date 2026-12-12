@@ -6,6 +6,9 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Rounds 42-43 (Dec 12 2026): no change to the funded accounts beats the plan as it is (bigger, smaller,
+  cushion sizing, minimum payouts, extra legs), and a today's-market hunt (2019-22 picks, 2023-26 test, 11 markets)
+  found nothing that passes; closest: the Nasdaq 60-minute opening breakout (t 1.59 on 2023-26). See *Rounds 42-43*.**
 - **Rounds 40-41 (Dec 12 2026): under Lucid's rules only, about 7,400 settings on 11 markets (indices, gold, crude,
   currencies, silver) and every bar size from 1 to 60 minutes found nothing that beats luck on 2011-18 and holds on
   2019-26; see *Rounds 40-41* below.**
@@ -960,6 +963,34 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## Rounds 42-43: the funded accounts, and a "today's market" hunt (Dec 12 2026; `PREREG_R42.md`, `PREREG_R43.md`, `r42_funded.py`, `r40_hunt.py run3` → `results_mnq_dec2/results_r42/`, `results_r43/`)
+
+**Round 42: six changes to the plan's funded accounts** (every funded type; your plan, 205 starts, 36 months). None
+passes; the funded book as it is sits at its sweet spot:
+
+| Change (every funded account) | Typical 3 years | More in (of 205) | Median a start | Broke |
+|---|---|---|---|---|
+| As now | $238,845 | | | 3.4% |
+| 25% bigger (contracts and day budget) | $232,379 | 94 | -$6,026 | 6.3% |
+| Add the noise-area leg | $223,438 | 103 | +$1,150 (halves +$44,439 / -$56,997) | 7.8% |
+| 25% smaller | $177,408 | 27 | -$75,135 | 3.9% |
+| Add the ORB leg from the start | $176,839 | 57 | -$33,843 | 5.4% |
+| Smaller near the max loss (round 3's cushion rule) | $99,359 | 0 | -$143,844 | 2.9% |
+| Minimum payouts ($500 each) | $31,059 | 0 | -$209,090 | 1.5% |
+
+Payouts are capped in number, so taking the most allowed each time is worth far more than the cushion it would keep;
+smaller trading slows every payout; bigger trading breaks more accounts. Lucid-only versions are in `summary.csv`.
+Checks: the plan as now, and the new cushion class with its rule off, equal `startbig.py`'s ladder in every column.
+
+**Round 43: today's market** (round 40's families and engine, all 11 markets and every pair, 7,356 settings; picked on
+2019-22, tested once on 2023-26). Two picks passed the guard; both fail the test:
+- the Nasdaq's 60-minute opening range breakout (stop orders at the first hour's high / low until 3 hours later, stop
+  0.25 ADR, target 2R): design t 3.09, test t 1.59 (778 trades, +$7.66 a trade at 1 micro, 3 of 4 years up). The same
+  edge as round 19's near-miss (t 1.81 then); positive in today's market, not strong enough;
+- the yen following an extreme close overnight to 16:40: design t 3.08, test t 0.38.
+Checks: 852,166 trades re-walked, independent code (S&P, pound) equal on every session, 726 entries unchanged with later
+bars removed. The Nasdaq's 2019-26 years were used in earlier rounds, so its result is not clean either way.
 
 ## Rounds 40-41: a broad and deep hunt under Lucid's rules only (Dec 12 2026; `PREREG_R40.md`, `PREREG_R41.md`, `r40_data.py`, `r40_engine.py`, `r40_hunt.py`, `r40_fx_prep.py`, `r40_reversal_design.py`, `r41_reversal_test.py` → `results_mnq_dec2/results_r40/`, `results_r41/`)
 
