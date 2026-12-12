@@ -1,0 +1,6 @@
+check (CL): the rule written again in plain Python equals the kernel on every session; 928 trades re-walked
+CL 2011-18 (where it was found): t +2.57, 467 trades, $6,544 at 1 micro ($14.01 a trade), years positive 7/8, at 2 ticks +0.0176 ADR a session; by year: 2011 $1,642, 2012 $1,133, 2013 $842, 2014 $1,139, 2015 $978, 2016 $504, 2017 $491, 2018 $-185
+CL 2019-26 TEST: t +0.33, 459 trades, $1,857 at 1 micro ($4.05 a trade), years positive 6/8, at 2 ticks -0.0002 ADR a session -> fails; by year: 2019 $-722, 2020 $439, 2021 $346, 2022 $-584, 2023 $104, 2024 $866, 2025 $886, 2026 $521
+check (NQ): the rule written again in plain Python equals the kernel on every session; 920 trades re-walked
+NQ 2011-18 (where it was found): t +1.05, 466 trades, $2,475 at 1 micro ($5.31 a trade), years positive 6/8, at 2 ticks +0.0059 ADR a session; by year: 2011 $-572, 2012 $282, 2013 $-438, 2014 $257, 2015 $608, 2016 $2, 2017 $449, 2018 $1,886
+NQ 2019-26 TEST: t +0.78, 452 trades, $7,099 at 1 micro ($15.70 a trade), years positive 3/8, at 2 ticks +0.0060 ADR a session -> fails; by year: 2019 $555, 2020 $3,397, 2021 $-2,245, 2022 $-2,075, 2023 $-70, 2024 $-93, 2025 $11,283, 2026 $-3,655
