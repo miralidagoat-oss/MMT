@@ -6,7 +6,7 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
-- **Rounds 24-37 (Dec 11-12 2026): the "do not stop" series; two ideas pass the evaluation race, and both make less in
+- **Rounds 24-38 (Dec 11-12 2026): the "do not stop" series; two ideas pass the evaluation race, and both make less in
   your plan; the indicator stays v2.7.6.** You asked to keep going until something works, on anything at all.
   - The ORB leg inside the evaluation passes far more often (Lucid 25K 78% / 65% / 56%), but 6-9 times more slowly.
   - Tight brackets with more contracts (120 settings) found nothing.
@@ -23,9 +23,11 @@ futures, including several Lucid accounts side by side.
     race on 2019-22 and 2022-26 and makes $260,344 typical in your plan against $238,845 (information only), but it
     fails on the untouched 2017-19 NQ years and on the 2011-16 CFD years (round 37), so it is a lead, followed on new
     sessions in the forward test with the two earlier leads.
+  - The three leads together (round 38) do worse than N1 alone: N1 + the failed-drive reversal makes $234,597, N1 +
+    the drawdown start rule $261,450 but 3.9% broke, all three $224,772 and 6.3% broke; none holds in all four periods.
   - Your plan needs cheap passes, and your $50.30 Flex 25K evaluation as traded now is still the best found (about
-    290 candidates across rounds 21-37). A cheaper evaluation does help a little: at $45.50 instead of $50.30 the
-    typical 3 years is $243,476 and no start goes broke. See *Rounds 24-37* below.
+    293 candidates across rounds 21-38). A cheaper evaluation does help a little: at $45.50 instead of $50.30 the
+    typical 3 years is $243,476 and no start goes broke. See *Rounds 24-38* below.
 - **Round 23 (Dec 11 2026): 15 different strategies in the evaluation race; none beats the book's evaluation trade;
   the indicator stays v2.7.6.** You meant a different strategy. `PREREG_R23.md` fixed 15 before any run, each on the
   same race:
@@ -953,7 +955,7 @@ FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
 
-## Rounds 24-37: the "do not stop until something works" series (Dec 11-12 2026; `PREREG_R24.md` ... `PREREG_R37.md`, `r24_orb.py`, `r25_tight.py`, `r26_pro.py`, `r27_proplan.py`, `r28_addon.py`, `r29_mes.py`, `r30_hold.py`, `r31_timing.py`, `r32_cpi.py`, `r33_simple.py`, `r34_entry.py`, `r35_volume.py`, `r36_r7legs.py`, `r37_cfd.py` → `results_mnq_dec2/results_r24/` ... `results_r37/`)
+## Rounds 24-38: the "do not stop until something works" series (Dec 11-12 2026; `PREREG_R24.md` ... `PREREG_R38.md`, `r24_orb.py`, `r25_tight.py`, `r26_pro.py`, `r27_proplan.py`, `r28_addon.py`, `r29_mes.py`, `r30_hold.py`, `r31_timing.py`, `r32_cpi.py`, `r33_simple.py`, `r34_entry.py`, `r35_volume.py`, `r36_r7legs.py`, `r37_cfd.py`, `r38_combo.py` → `results_mnq_dec2/results_r24/` ... `results_r38/`)
 
 You asked to keep going until something works, on any market or anything at all. Each round was pre-registered and
 committed before any result, picked on Dec 2019 - Nov 2022 (half A), confirmed on Dec 2022 - Nov 2026 (half B) and the
@@ -1074,6 +1076,25 @@ faster but 1.0 point lower (the floor is 0.5), score 1.09; pooled with 2017-19, 
 at 1 MNQ, the noise-area trades on idle sessions won 70% (+$122 a trade) on 2019-22 and 63% (+$103) on 2022-26, but
 52% (+$4) on 2017-19 and 55% (+$5) on 2011-16: the edge belongs to the 2020s market so far.
 
+**Round 38: the three leads together** (`PREREG_R38.md`; you asked whether they can be used). Each lead unchanged, in
+the race on all four periods (2019-22 / 2022-26 / 2017-19 / 2011-16 CFD) and in your plan (every Lucid evaluation):
+
+| | Pass rate (four periods) | Passes per 100 slot sessions | Plan: 3 years typical | More in (of 205) | Broke |
+|---|---|---|---|---|---|
+| As now | 40.9 / 43.6 / 40.1 / 39.7% | 6.44 / 6.69 / 6.26 / 4.97 | $238,845 | | 3.4% |
+| N1 alone | 41.9 / 50.2 / 38.1 / 38.7% | 7.23 / 7.08 / 5.83 / 5.57 | $260,344 | 161 | 1.5% |
+| S1 alone | 37.1 / 42.2 / 46.3 / 39.1% | 6.26 / 7.38 / 7.06 / 5.87 | $225,089 | 63 | 4.4% |
+| T1 alone | 43.6 / 49.1 / 31.9 / 38.9% | 6.02 / 6.52 / 4.33 / 4.88 | $238,916 | 93 | 0.5% |
+| N1 + S1 | 38.1 / 45.8 / 44.6 / 37.7% | 7.50 / 7.98 / 7.77 / 6.52 | $234,597 | 111 | 3.9% |
+| N1 + T1 | 44.0 / 55.5 / 29.4 / 39.2% | 6.28 / 6.73 / 3.73 / 5.47 | $261,450 | 138 | 3.9% |
+| All three | 40.6 / 48.3 / 37.8 / 39.3% | 6.68 / 7.31 / 5.18 / 6.50 | $224,772 | 103 | 6.3% |
+
+No combination holds in all four periods, so nothing changes. S1 and T1 on 2011-16 (their first run there) were close
+but below the pass-rate floor (S1 39.1% at 5.87, T1 38.9% at 4.88, against 39.7% at 4.97). Adding S1 makes evaluations
+faster but fail more often, which costs money in the plan; adding T1 to N1 earns about the same as N1 with more broke
+starts. Of the three, N1 alone remains the only one that earns more without more risk on 2019-26, and it still fails
+on 2011-19.
+
 A placebo for scale (`coinflip_eval.py`): the same evaluation with a coin-flip direction on every trade (same sessions,
 legs and bracket) passes 35.5% / 33.8% / 32.0% on average over 20 coin flips against your signals' 40.9% / 43.6% /
 40.1%; 3, 1 and 1 of the 20 did as well. The signals' edge is real, and much of the pass rate is the bracket and rules.
@@ -1090,10 +1111,12 @@ largest planned loss in a day is today's bracket, about $600 at 25K.
 plan "as now" reproduces `startbig.py`'s ladder in every column; round 30's 09:30 window built from the bars equals
 the engine's on every session; round 35's volume measures, recomputed from the raw volume file by separately written
 code, agree on all 1,803 + 649 sessions; round 36-37's noise-area entries, written separately, agree on every
-session of the three files, and round 37's 5-minute CFD bars rebuilt separately agree on every bar; confirmed ORB-type picks' half-B trades were
+session of the three files, and round 37's 5-minute CFD bars rebuilt separately agree on every bar; round 38's
+combined class with its parts off / only S1 / only N1 equals run_eval / round 33 / round 36 on every start of all four
+periods, and T1, S1 and N1 alone reproduce rounds 31, 33, 36 and 37; confirmed ORB-type picks' half-B trades were
 recomputed on the raw bars and their results re-derived with each type's rules written out separately.
 
-**What it means.** About 290 candidates have now been run in the evaluation race (rounds 21-37). Two passed it (Pro
+**What it means.** About 293 candidates have now been run in the evaluation race (rounds 21-38). Two passed it (Pro
 with the whole target, Flex with the add-on), and both make less in your plan because they cost more. What your plan
 needs is cheap passes, and your current $50.30 LucidFlex 25K evaluation, traded as the indicator does, is still the best
 found. The indicator stays v2.7.6.

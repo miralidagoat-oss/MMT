@@ -1,0 +1,17 @@
+check: the combined class with its parts off equals account.run_eval, with only S1 on equals round 33's S1, with only N1 on equals round 36's N1, on every start of all four periods; T1, S1 and N1 alone reproduce rounds 31, 33, 36 and 37
+  as now: A 40.94% / 6.439; B 43.61% / 6.690; NQ 40.13% / 6.255; CFD 39.68% / 4.969
+  N1 alone: A 41.86% / 7.226 (1.148); B 50.24% / 7.078 (1.219); NQ 38.06% / 5.830 (0.884 x); CFD 38.69% / 5.568 (1.093 x) -> fails
+  S1 alone: A 37.14% / 6.256 (0.881 x); B 42.24% / 7.378 (1.068 x); NQ 46.34% / 7.057 (1.303); CFD 39.08% / 5.865 (1.163 x) -> fails
+  T1 alone: A 43.64% / 6.020 (0.997 x); B 49.08% / 6.519 (1.097); NQ 31.85% / 4.330 (0.550 x); CFD 38.89% / 4.876 (0.962 x) -> fails
+  C1 N1+S1: A 38.06% / 7.502 (1.083 x); B 45.76% / 7.978 (1.251); NQ 44.59% / 7.773 (1.381); CFD 37.68% / 6.523 (1.247 x) -> fails
+  C2 N1+T1: A 44.02% / 6.277 (1.048 x); B 55.50% / 6.731 (1.280); NQ 29.38% / 3.725 (0.436 x); CFD 39.20% / 5.472 (1.088) -> fails
+  C3 N1+S1+T1: A 40.61% / 6.684 (1.030 x); B 48.30% / 7.311 (1.210); NQ 37.78% / 5.182 (0.780 x); CFD 39.34% / 6.497 (1.296) -> fails
+combinations holding in all four periods: none
+plan: check: the plan as now equals startbig.py's ladder in every column
+  N1 alone: 3 years typical $260,344 (now $238,845); more in 161 of 205, median +16,113; broke 1.5% (now 3.4%); year 1 $8,402 (now $7,011); first payout month 2.0 (now 2.2) -> plan rule passes
+  S1 alone: 3 years typical $225,089 (now $238,845); more in 63 of 205, median -10,174; broke 4.4% (now 3.4%); year 1 $4,566 (now $7,011); first payout month 2.3 (now 2.2) -> plan rule fails
+  T1 alone: 3 years typical $238,916 (now $238,845); more in 93 of 205, median -2,177; broke 0.5% (now 3.4%); year 1 $10,374 (now $7,011); first payout month 2.1 (now 2.2) -> plan rule fails
+  C1 N1+S1: 3 years typical $234,597 (now $238,845); more in 111 of 205, median +2,404; broke 3.9% (now 3.4%); year 1 $5,848 (now $7,011); first payout month 2.1 (now 2.2) -> plan rule passes
+  C2 N1+T1: 3 years typical $261,450 (now $238,845); more in 138 of 205, median +14,703; broke 3.9% (now 3.4%); year 1 $8,622 (now $7,011); first payout month 2.1 (now 2.2) -> plan rule passes
+  C3 N1+S1+T1: 3 years typical $224,772 (now $238,845); more in 103 of 205, median +1,321; broke 6.3% (now 3.4%); year 1 $5,911 (now $7,011); first payout month 2.2 (now 2.2) -> plan rule fails
+decision: no combination holds in all four periods and passes the plan rule: nothing changes, the forward test decides
