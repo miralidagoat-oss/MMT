@@ -1,0 +1,49 @@
+configurations: 2540 (F1 720, F2 720, F3 144, F4 192, F5 96, F6 96, F7 64, F8 180, F9 216, F10 64, F11 48)
+check: 290,205 trades of 2 sampled settings per family and market re-walked by the plain-Python exit rule, every fill checked against the raw bars, and the trades add up to the kernels' results
+check: families 1, 2, 4, 9 and 10 written again in plain Python equal the kernels on every session (20 settings, Nasdaq and gold)
+check: look-ahead: 264 sampled entries of every family and market are unchanged with the bars after the entry removed
+F1 opening range breakout, NQ: pick F1|NQ|orlen=1|cut=+60|stop=0.25|tgt=4 design t 0.46 (1873 trades); family guard 2.94 over 180 settings -> fails the guard
+F1 opening range breakout, ES: pick F1|ES|orlen=60|cut=+60|stop=0.25|tgt=0 design t -1.33 (1453 trades); family guard 2.95 over 180 settings -> fails the guard
+F1 opening range breakout, GC: pick F1|GC|orlen=1|cut=+60|stop=side|tgt=0 design t -0.08 (2044 trades); family guard 2.98 over 180 settings -> fails the guard
+F1 opening range breakout, CL: pick F1|CL|orlen=1|cut=+60|stop=0.25|tgt=0 design t 2.20 (1959 trades); family guard 2.93 over 180 settings -> fails the guard
+F2 intraday momentum, NQ: pick F2|NQ|ref=pc|k=2|q=0.25|mode=1|hold=close design t -0.35 (1276 trades); family guard 3.32 over 180 settings -> fails the guard
+F2 intraday momentum, ES: pick F2|ES|ref=pc|k=2|q=0.25|mode=1|hold=close design t -0.81 (1257 trades); family guard 3.20 over 180 settings -> fails the guard
+F2 intraday momentum, GC: pick F2|GC|ref=pc|k=1|q=0.25|mode=1|hold=close design t -0.21 (1445 trades); family guard 3.27 over 180 settings -> fails the guard
+F2 intraday momentum, CL: pick F2|CL|ref=pc|k=1|q=0.25|mode=1|hold=close design t 1.44 (1354 trades); family guard 3.24 over 180 settings -> fails the guard
+F3 overnight, NQ: pick F3|NQ|sig=move|q=2|mode=-1|exit=16:40 design t 1.24 (817 trades); family guard 2.86 over 36 settings -> fails the guard
+F3 overnight, ES: pick F3|ES|sig=move|q=2|mode=-1|exit=16:40 design t 1.35 (768 trades); family guard 2.77 over 36 settings -> fails the guard
+F3 overnight, GC: pick F3|GC|sig=move|q=1|mode=-1|exit=16:40 design t 0.67 (1342 trades); family guard 2.76 over 36 settings -> fails the guard
+F3 overnight, CL: pick F3|CL|sig=move|q=2|mode=-1|exit=16:40 design t 1.87 (725 trades); family guard 2.97 over 36 settings -> fails the guard
+F4 opening gap, NQ: pick F4|NQ|q=0.25|mode=-1|exit=close|stop=0.25 design t 1.15 (1048 trades); family guard 2.67 over 48 settings -> fails the guard
+F4 opening gap, ES: pick F4|ES|q=0.5|mode=1|exit=close|stop=0 design t -0.66 (556 trades); family guard 2.82 over 48 settings -> fails the guard
+F4 opening gap, GC: pick F4|GC|q=0.5|mode=1|exit=close|stop=0.25 design t 0.66 (831 trades); family guard 2.68 over 48 settings -> fails the guard
+F4 opening gap, CL: pick F4|CL|q=0.1|mode=1|exit=close|stop=0 design t 1.38 (1721 trades); family guard 2.94 over 48 settings -> fails the guard
+F5 mean reversion, NQ: pick F5|NQ|tf=15|N=20|kz=3.0|hold=all design t -3.84 (953 trades); family guard 2.70 over 24 settings -> fails the guard
+F5 mean reversion, ES: pick F5|ES|tf=15|N=20|kz=3.0|hold=all design t -2.40 (592 trades); family guard 2.78 over 24 settings -> fails the guard
+F5 mean reversion, GC: pick F5|GC|tf=15|N=20|kz=3.0|hold=all design t -2.80 (785 trades); family guard 2.64 over 24 settings -> fails the guard
+F5 mean reversion, CL: pick F5|CL|tf=15|N=20|kz=3.0|hold=all design t -1.02 (648 trades); family guard 2.66 over 24 settings -> fails the guard
+F6 trend following, NQ: pick F6|NQ|tf=60|rule=ch50|stop=1 design t 0.64 (2143 trades); family guard 2.60 over 24 settings -> fails the guard
+F6 trend following, ES: pick F6|ES|tf=60|rule=ch50|stop=0 design t -1.80 (2012 trades); family guard 2.68 over 24 settings -> fails the guard
+F6 trend following, GC: pick F6|GC|tf=30|rule=ma|stop=0 design t -0.82 (2859 trades); family guard 2.46 over 24 settings -> fails the guard
+F6 trend following, CL: pick F6|CL|tf=60|rule=ma|stop=0 design t -0.02 (2458 trades); family guard 2.68 over 24 settings -> fails the guard
+F7 prior-day levels, NQ: pick F7|NQ|kind=breakout|cut=13:00|sd=0.25|tgt=0 design t 0.40 (944 trades); family guard 2.48 over 16 settings -> fails the guard
+F7 prior-day levels, ES: pick F7|ES|kind=breakout|cut=13:00|sd=0.25|tgt=0 design t -1.58 (776 trades); family guard 2.60 over 16 settings -> fails the guard
+F7 prior-day levels, GC: pick F7|GC|kind=breakout|cut=close|sd=0.25|tgt=0 design t -0.06 (814 trades); family guard 2.37 over 16 settings -> fails the guard
+F7 prior-day levels, CL: pick F7|CL|kind=breakout|cut=13:00|sd=0.25|tgt=0 design t -0.85 (838 trades); family guard 2.50 over 16 settings -> fails the guard
+F8 scheduled events, NQ: no setting with 150 design trades
+F8 scheduled events, ES: no setting with 150 design trades
+F8 scheduled events, GC: no setting with 150 design trades
+F8 scheduled events, CL: pick F8|CL|event=eia|w=5|mode=-1|exit=close design t 1.20 (408 trades); family guard 2.62 over 18 settings -> fails the guard
+F9 time of day / weekday, NQ: pick F9|NQ|win=wd1|side=1 design t 1.07 (408 trades); family guard 3.13 over 54 settings -> fails the guard
+F9 time of day / weekday, ES: pick F9|ES|win=wd0|side=-1 design t -0.70 (344 trades); family guard 3.02 over 54 settings -> fails the guard
+F9 time of day / weekday, GC: pick F9|GC|win=wd1|side=-1 design t 0.77 (414 trades); family guard 3.08 over 54 settings -> fails the guard
+F9 time of day / weekday, CL: pick F9|CL|win=wd4|side=1 design t 1.38 (397 trades); family guard 3.06 over 54 settings -> fails the guard
+F10 volatility breakout, NQ: pick F10|NQ|k=0.5|cut=13:00|stop=0.25 design t 2.28 (1277 trades); family guard 2.39 over 16 settings -> fails the guard
+F10 volatility breakout, ES: pick F10|ES|k=0.3|cut=close|stop=0.25 design t -0.26 (1777 trades); family guard 2.18 over 16 settings -> fails the guard
+F10 volatility breakout, GC: pick F10|GC|k=0.1|cut=13:00|stop=0.25 design t 0.25 (2039 trades); family guard 2.11 over 16 settings -> fails the guard
+F10 volatility breakout, CL: pick F10|CL|k=0.1|cut=close|stop=level design t 1.64 (1991 trades); family guard 2.24 over 16 settings -> fails the guard
+F11 across markets, NQ: pick F11|NQ|src=CL|sig=overnight|mode=-1 design t -0.93 (1959 trades); family guard 2.70 over 12 settings -> fails the guard
+F11 across markets, ES: pick F11|ES|src=NQ|sig=overnight|mode=1 design t -1.30 (1855 trades); family guard 2.66 over 12 settings -> fails the guard
+F11 across markets, GC: pick F11|GC|src=CL|sig=overnight|mode=1 design t -0.16 (1991 trades); family guard 2.68 over 12 settings -> fails the guard
+F11 across markets, CL: pick F11|CL|src=ES|sig=overnight|mode=-1 design t 0.32 (1858 trades); family guard 2.50 over 12 settings -> fails the guard
+survivors: 0

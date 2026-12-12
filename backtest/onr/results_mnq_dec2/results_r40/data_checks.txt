@@ -1,0 +1,9 @@
+repair (Nasdaq CFD, mismatch weeks 2019-26): 164 sessions compared with real futures; 38 moved +60 minutes, 11 dropped, the rest kept as labelled
+NQ: 4129 sessions 2010-11-15 to 2026-11-13, 3872 with a full day session, 3852 tradable (2010-12-07 on); median ADR 87.30 points ($175 a micro); every bar on its own minute
+ES: 4129 sessions 2010-11-15 to 2026-11-13, 3858 with a full day session, 3844 tradable (2010-12-08 on); median ADR 27.02 points ($135 a micro); every bar on its own minute
+GC: 4134 sessions 2010-11-15 to 2026-11-13, 4011 with a full day session, 3997 tradable (2010-12-03 on); median ADR 75.98 points ($152 a micro); every bar on its own minute
+CL: 4125 sessions 2010-11-15 to 2026-11-13, 4031 with a full day session, 4017 tradable (2010-12-06 on); median ADR 73.72 points ($147 a micro); every bar on its own minute
+check: NQ CFD vs NQ futures (1-minute file), 2017-19: 5-minute returns in the day session correlate 0.9969 over 48,854 bars
+check: NQ CFD vs your MNQ file, 2019-26: 5-minute returns in the day session correlate 0.9142 over 132,578 bars
+check: S&P CFD vs ES futures, 2019-26: 5-minute returns in the day session correlate 0.9966 over 137,513 bars
+check: the repaired Nasdaq CFD vs your MNQ file by year: 2020 0.9989, 2021 0.9988, 2022 0.9980, 2023 0.9986, 2024 0.9987, 2025 0.9918, 2026 0.9895
