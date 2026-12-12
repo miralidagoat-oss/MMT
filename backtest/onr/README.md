@@ -6,6 +6,9 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 44 (Dec 12 2026): seven published strategies, run as their papers state them under Lucid's rules, all fall
+  short of a 0.8 Sharpe after costs (best: the noise area +0.67 on 2019-26); your book's three legs together make +1.86
+  on 2019-26 (+0.39 / +0.12 before 2019). See *Round 44*.**
 - **Rounds 42-43 (Dec 12 2026): no change to the funded accounts beats the plan as it is (bigger, smaller,
   cushion sizing, minimum payouts, extra legs), and a today's-market hunt (2019-22 picks, 2023-26 test, 11 markets)
   found nothing that passes; closest: the Nasdaq 60-minute opening breakout (t 1.59 on 2023-26). See *Rounds 42-43*.**
@@ -963,6 +966,45 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## Round 44: published strategies as a low-correlation portfolio (Dec 12 2026; `PREREG_R44.md`, `r44_lit.py`, `r44_book_cfd.py` → `results_mnq_dec2/results_r44/`)
+
+You asked for three published strategies of about 0.8 Sharpe each with low correlation, adding up to about 2. Sharpe
+ratios do not add: three uncorrelated 0.8 strategies at equal risk make about 1.39 (0.8 x sqrt(3)); about 2 needs some six
+of them, or three at about 1.15. Seven strategies were run exactly as their papers state them, inside Lucid's rules (flat
+by 16:40, re-entered at 18:05 for anything held across days), on round 40's 1-minute data with Lucid's commissions and a
+tick of slippage a fill; Sharpe on each session's result in risk units:
+
+| Strategy (paper) | Sharpe 2011-18 | Sharpe 2019-26 |
+|---|---|---|
+| Noise area (Zarattini, Aziz & Barbon 2024), S&P + Nasdaq | -0.18 | +0.67 |
+| Overnight drift (Cooper, Cliff & Gulen 2008; Boyarchenko et al. 2023) | -0.12 | +0.61 |
+| Opening range breakout (Zarattini & Aziz 2023) | -0.45 | +0.49 |
+| Turn of the month (Lakonishok & Smidt 1988; McConnell & Xu 2008) | -0.08 | +0.45 |
+| Volatility-managed long (Moreira & Muir 2017), S&P | -0.25 | +0.17 |
+| Time-series momentum (Moskowitz, Ooi & Pedersen 2012), 11 markets | -0.87 | -0.68 |
+| Intraday momentum (Gao, Han, Li & Zhou 2018) | -2.58 | -1.37 |
+
+None reaches 0.8 in either period, so the pre-registered portfolio is empty. Daily re-entry costs hurt the multi-day
+strategies (momentum pays a round trip every session in every market; the currencies' are the largest), and the 30-minute
+intraday momentum trade is smaller than its costs. Correlations are low (all under 0.40 on 2011-18).
+
+**Your book, for comparison** (its three funded legs at 1 MNQ, same costs and units):
+
+| Book's legs | 2011-16 (Nasdaq CFD) | 2017-19 (NQ futures) | 2019-26 (your MNQ file) |
+|---|---|---|---|
+| Overnight trade | +0.29 | -1.21 | +0.52 |
+| 09:35 drive (pyramid) | +0.48 | +0.54 | +1.43 |
+| IB breakout | -0.17 | +0.45 | +1.32 |
+| All three | +0.39 | +0.12 | +1.86 |
+
+The legs are nearly uncorrelated (-0.05 to +0.18), so on 2019-26 your book is already about the "three low-correlation
+strategies adding to about 2" asked for, and better than every published strategy tested. Like the published day-trading
+strategies, its strength belongs to the 2020s market: before 2019 it was about +0.1 to +0.4.
+
+Checks: 22,753 trades of the six trade-by-trade strategies re-walked by the separately written exit rule; overnight
+drift, intraday momentum and the opening range breakout written again in plain Python equal the kernels on every S&P
+session.
 
 ## Rounds 42-43: the funded accounts, and a "today's market" hunt (Dec 12 2026; `PREREG_R42.md`, `PREREG_R43.md`, `r42_funded.py`, `r40_hunt.py run3` → `results_mnq_dec2/results_r42/`, `results_r43/`)
 

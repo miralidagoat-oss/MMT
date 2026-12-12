@@ -1,0 +1,3 @@
+Nasdaq CFD 2011-16 (1550 sessions): overnight trade +0.29; 09:35 drive (pyramid) +0.48; IB breakout -0.17; all three +0.39; correlations overnight-drive +0.03, overnight-IB -0.01, drive-IB +0.15
+NQ futures 2017-19 (635 sessions): overnight trade -1.21; 09:35 drive (pyramid) +0.54; IB breakout +0.45; all three +0.12; correlations overnight-drive +0.02, overnight-IB -0.07, drive-IB +0.17
+your MNQ file 2019-26 (1784 sessions): overnight trade +0.52; 09:35 drive (pyramid) +1.43; IB breakout +1.32; all three +1.86; correlations overnight-drive -0.04, overnight-IB -0.05, drive-IB +0.18

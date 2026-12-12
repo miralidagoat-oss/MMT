@@ -1,0 +1,12 @@
+strategy,sharpe_2011_18,sessions_2011_18,sharpe_2019_26,sessions_2019_26
+1 overnight drift,-0.118,1989,0.611,1964
+2 time-series momentum,-0.869,2072,-0.675,2041
+3 intraday momentum,-2.579,1989,-1.373,1964
+4 turn of the month,-0.075,1989,0.454,1964
+5 opening range breakout,-0.453,1989,0.489,1964
+6 noise area,-0.183,1989,0.672,1964
+7 volatility-managed long,-0.254,1875,0.171,1962
+book: overnight trade,0.0,0,0.518,1784
+book: 09:35 drive (pyramid),0.0,0,1.428,1784
+book: IB breakout,0.0,0,1.321,1784
+book: all three,0.0,0,1.855,1784

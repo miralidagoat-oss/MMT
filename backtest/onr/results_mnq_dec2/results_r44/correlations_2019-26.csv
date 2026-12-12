@@ -1,0 +1,8 @@
+,1 overnight drift,2 time-series momentum,3 intraday momentum,4 turn of the month,5 opening range breakout,6 noise area,7 volatility-managed long
+1 overnight drift,1.0,0.106,0.041,0.269,-0.016,0.011,0.43
+2 time-series momentum,0.106,1.0,0.0,0.106,-0.001,-0.035,0.201
+3 intraday momentum,0.041,0.0,1.0,0.072,-0.034,0.029,0.037
+4 turn of the month,0.269,0.106,0.072,1.0,-0.087,-0.049,0.382
+5 opening range breakout,-0.016,-0.001,-0.034,-0.087,1.0,0.432,-0.075
+6 noise area,0.011,-0.035,0.029,-0.049,0.432,1.0,-0.126
+7 volatility-managed long,0.43,0.201,0.037,0.382,-0.075,-0.126,1.0
