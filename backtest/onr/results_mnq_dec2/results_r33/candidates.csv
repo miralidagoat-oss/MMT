@@ -1,0 +1,13 @@
+period,candidate,started,passed,pass_pct,chain_passes,chain_sessions,throughput,sessions_to_pass
+A,as now,762,312,40.94,969,15050,6.439,7.0
+A,S1 failed-drive reversal,762,283,37.14,949,15170,6.256,6.0
+A,S2 drive with a noon exit,762,308,40.42,773,15230,5.076,8.0
+A,S3 15-minute drive,762,255,33.46,874,15190,5.754,6.0
+B,as now,1025,447,43.61,1360,20330,6.69,6.0
+B,S1 failed-drive reversal,1025,433,42.24,1500,20330,7.378,6.0
+B,S2 drive with a noon exit,1025,478,46.63,1229,20330,6.045,8.0
+B,S3 15-minute drive,1025,420,40.98,1340,20330,6.591,6.5
+NQ,as now,628,252,40.13,780,12470,6.255,7.0
+NQ,S1 failed-drive reversal,628,291,46.34,880,12470,7.057,7.0
+NQ,S2 drive with a noon exit,624,276,44.23,600,12430,4.827,8.0
+NQ,S3 15-minute drive,627,204,32.54,720,12390,5.811,6.0

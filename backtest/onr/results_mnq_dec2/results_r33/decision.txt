@@ -1,0 +1,9 @@
+check: as now through the class equals account.run_eval on every start
+as now, A: 40.94% / 6.439
+as now, B: 43.61% / 6.690
+as now, NQ: 40.13% / 6.255
+  S1 failed-drive reversal: A 37.14% / 6.256 (0.881); B 42.24% / 7.378 (1.068); NQ 46.34% / 7.057 (1.303)
+  S2 drive with a noon exit: A 40.42% / 5.076 (0.778); B 46.63% / 6.045 (0.966); NQ 44.23% / 4.827 (0.851)
+  S3 15-minute drive: A 33.46% / 5.754 (0.730); B 40.98% / 6.591 (0.926); NQ 32.54% / 5.811 (0.753)
+rule 1: 0 qualify
+no candidate qualifies on half A: the round ends

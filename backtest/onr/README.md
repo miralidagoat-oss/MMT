@@ -6,7 +6,7 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
-- **Rounds 24-32 (Dec 11 2026): the "do not stop" series; two ideas pass the evaluation race, and both make less in
+- **Rounds 24-33 (Dec 11-12 2026): the "do not stop" series; two ideas pass the evaluation race, and both make less in
   your plan; the indicator stays v2.7.6.** You asked to keep going until something works, on anything at all.
   - The ORB leg inside the evaluation passes far more often (Lucid 25K 78% / 65% / 56%), but 6-9 times more slowly.
   - Tight brackets with more contracts (120 settings) found nothing.
@@ -17,10 +17,10 @@ futures, including several Lucid accounts side by side.
     it saves: $219,838 against $238,845, broke 17.6% against 3.4%.
   - The S&P (MES) instead of NQ passes less often; holding the overnight trade to 16:00 nearly qualified and makes
     less in your plan; evaluations started after a loss pass more often, but waiting for those days costs more time
-    than it gains; a CPI news rule changes nothing.
+    than it gains; a CPI news rule changes nothing; three simple new day trades (round 33) do not qualify.
   - Your plan needs cheap passes, and your $50.30 Flex 25K evaluation as traded now is still the best found (about
-    270 candidates across rounds 21-32). A cheaper evaluation does help a little: at $45.50 instead of $50.30 the
-    typical 3 years is $243,476 and no start goes broke. See *Rounds 24-32* below.
+    275 candidates across rounds 21-33). A cheaper evaluation does help a little: at $45.50 instead of $50.30 the
+    typical 3 years is $243,476 and no start goes broke. See *Rounds 24-33* below.
 - **Round 23 (Dec 11 2026): 15 different strategies in the evaluation race; none beats the book's evaluation trade;
   the indicator stays v2.7.6.** You meant a different strategy. `PREREG_R23.md` fixed 15 before any run, each on the
   same race:
@@ -948,7 +948,7 @@ FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
 
-## Rounds 24-32: the "do not stop until something works" series (Dec 11 2026; `PREREG_R24.md` ... `PREREG_R32.md`, `r24_orb.py`, `r25_tight.py`, `r26_pro.py`, `r27_proplan.py`, `r28_addon.py`, `r29_mes.py`, `r30_hold.py`, `r31_timing.py`, `r32_cpi.py` → `results_mnq_dec2/results_r24/` ... `results_r32/`)
+## Rounds 24-33: the "do not stop until something works" series (Dec 11-12 2026; `PREREG_R24.md` ... `PREREG_R33.md`, `r24_orb.py`, `r25_tight.py`, `r26_pro.py`, `r27_proplan.py`, `r28_addon.py`, `r29_mes.py`, `r30_hold.py`, `r31_timing.py`, `r32_cpi.py`, `r33_simple.py` → `results_mnq_dec2/results_r24/` ... `results_r33/`)
 
 You asked to keep going until something works, on any market or anything at all. Each round was pre-registered and
 committed before any result, picked on Dec 2019 - Nov 2022 (half A), confirmed on Dec 2022 - Nov 2026 (half B) and the
@@ -1033,6 +1033,16 @@ trade into CPI, the drive on CPI sessions, or both, moves the pass rate by under
 period (no overnight trade into CPI: 41.9% / 44.5% / 40.1% against 40.9% / 43.6% / 40.1%, at about the same speed).
 Nothing qualified.
 
+**Round 33: three simple day trades not tested before** (each replacing only the evaluation's drive). The failed-drive
+reversal (a stop-and-reverse when the drive's stop is hit before noon) passed 37.1% / 42.2% / 46.3% at 6.26 / 7.38 /
+7.06 passes per 100 slot sessions: worse on 2019-22, faster on 2022-26, better on the untouched 2017-19. The drive with a
+noon exit passed 40.4% / 46.6% / 44.2% but more slowly (5.08 / 6.05 / 4.83). The 15-minute drive was worse everywhere.
+Nothing qualified on half A.
+
+A placebo for scale (`coinflip_eval.py`): the same evaluation with a coin-flip direction on every trade (same sessions,
+legs and bracket) passes 35.5% / 33.8% / 32.0% on average over 20 coin flips against your signals' 40.9% / 43.6% /
+40.1%; 3, 1 and 1 of the 20 did as well. The signals' edge is real, and much of the pass rate is the bracket and rules.
+
 **What a cheaper evaluation is worth** (`price_whatif.py` → `results_price_whatif/`; a what-if, not a strategy test).
 Every idea that passed the race lost in your plan on cost, so: your plan with the Lucid 25K Flex evaluation at lower
 prices, everything else as it is. At $45.50 (about Lucid's list price with the optional daily loss limit on, less your
@@ -1046,7 +1056,7 @@ plan "as now" reproduces `startbig.py`'s ladder in every column; round 30's 09:3
 the engine's on every session; confirmed ORB-type picks' half-B trades were
 recomputed on the raw bars and their results re-derived with each type's rules written out separately.
 
-**What it means.** About 270 candidates have now been run in the evaluation race (rounds 21-32). Two passed it (Pro
+**What it means.** About 275 candidates have now been run in the evaluation race (rounds 21-33). Two passed it (Pro
 with the whole target, Flex with the add-on), and both make less in your plan because they cost more. What your plan
 needs is cheap passes, and your current $50.30 LucidFlex 25K evaluation, traded as the indicator does, is still the best
 found. The indicator stays v2.7.6.
