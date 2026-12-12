@@ -958,6 +958,25 @@ FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
 
+## What to optimize: each lever by 10% in your plan (Dec 12 2026; `lever_whatif.py` → `results_mnq_dec2/results_levers/`)
+
+A what-if, not a strategy test: your plan (startbig.py's ladder, 205 starts, 36 months) with one thing changed by 10%.
+Where the money is, for the typical start: funded payouts $533,953 come in; evaluation fees $88,974 go out (Lucid 150K
+$49,742 and Topstep 150K $37,556 of it; the Lucid 25K Flex only $2,314); $379,734 before tax; $238,845 yours after tax.
+
+| Change | Typical 3 years | Per start (median) | More in (of 205) | Broke |
+|---|---|---|---|---|
+| As now | $238,845 | | | 3.4% |
+| The Lucid 25K evaluation 10% cheaper (same cost per pass as passing ~11% more often) | $240,619 | +$146 | 166 | 0.0% |
+| The 150K evaluations 10% cheaper | $256,155 | +$8,195 | 196 | 3.4% |
+| Every evaluation 10% cheaper | $268,964 | +$10,889 | 184 | 0.5% |
+| Every funded payout 10% bigger | $294,192 | +$40,551 | 196 | 2.9% |
+
+What it means: the funded accounts' payouts are by far the biggest lever (about 4 times all the evaluations together),
+then the 150K evaluations (98% of the evaluation fees); the 25K Flex evaluation that rounds 21-39 worked on matters for
+not going broke at the start, not for the money. A cheaper price stands in for a higher pass rate's cost effect only,
+so it understates the speed effect of passing more often.
+
 ## Rounds 24-39: the "do not stop until something works" series (Dec 11-12 2026; `PREREG_R24.md` ... `PREREG_R39.md`, `r24_orb.py`, `r25_tight.py`, `r26_pro.py`, `r27_proplan.py`, `r28_addon.py`, `r29_mes.py`, `r30_hold.py`, `r31_timing.py`, `r32_cpi.py`, `r33_simple.py`, `r34_entry.py`, `r35_volume.py`, `r36_r7legs.py`, `r37_cfd.py`, `r38_combo.py`, `r39_six.py` → `results_mnq_dec2/results_r24/` ... `results_r39/`)
 
 You asked to keep going until something works, on any market or anything at all. Each round was pre-registered and

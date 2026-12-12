@@ -1,0 +1,6 @@
+check: the plan as now equals startbig.py's ladder in every column
+funnel, as now (typical start, 36 months): funded payouts $533,953; evaluation fees $88,974 (Lucid 25K $2,314, Lucid 150K $49,742, Topstep 150K $37,556); before tax $379,734; yours after tax $238,845
+  Lucid 25K evaluation 10% cheaper: typical $240,619 (+146 a start, median; more in 166 of 205); year 1 $7,261; broke 0.0%
+  150K evaluations 10% cheaper: typical $256,155 (+8,195 a start, median; more in 196 of 205); year 1 $6,798; broke 3.4%
+  every evaluation 10% cheaper: typical $268,964 (+10,889 a start, median; more in 184 of 205); year 1 $7,459; broke 0.5%
+  every funded payout 10% bigger: typical $294,192 (+40,551 a start, median; more in 196 of 205); year 1 $8,111; broke 2.9%
