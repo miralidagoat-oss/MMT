@@ -1,0 +1,31 @@
+L25f: 776 design sessions, base day result mean $43, sd $353; grid $50, 181 profit bins, trail locks at $1,100; payouts 4
+  discount 0.995: value of a fresh account $1,203; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/2/0/30/88
+  discount 0.998: value of a fresh account $1,344; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/6/0/29/85
+  250 days, no discount: value of a fresh account $1,452; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/8/0/28/84
+check: the programme on a small grid equals a separately written plain-Python value iteration (largest difference 0.0e+00)
+L50f: 776 design sessions, base day result mean $95, sd $731; grid $100, 181 profit bins, trail locks at $2,100; payouts 4
+  discount 0.995: value of a fresh account $2,209; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/0/0/16/104
+  discount 0.998: value of a fresh account $2,421; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/0/0/15/105
+  250 days, no discount: value of a fresh account $2,579; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/0/0/14/106
+L150f: 776 design sessions, base day result mean $214, sd $1638; grid $225, 128 profit bins, trail locks at $4,600; payouts 4
+  discount 0.995: value of a fresh account $4,140; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/10/0/62/48
+  discount 0.998: value of a fresh account $4,535; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/10/0/58/52
+  250 days, no discount: value of a fresh account $4,827; sizes chosen near the start (k 0/0.5/1/1.5/2): 4/10/0/55/51
+T25: 776 design sessions, base day result mean $39, sd $336; grid $50, 661 profit bins, trail locks at $0; payouts unlimited
+  discount 0.995: value of a fresh account $3,449; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/33/0/53/34
+  discount 0.998: value of a fresh account $4,923; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/47/0/40/33
+  250 days, no discount: value of a fresh account $5,332; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/48/0/39/33
+T50n: 776 design sessions, base day result mean $91, sd $713; grid $100, 181 profit bins, trail locks at $2,000; payouts unlimited
+  discount 0.995: value of a fresh account $4,566; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/0/0/4/116
+  discount 0.998: value of a fresh account $7,044; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/0/0/2/118
+  250 days, no discount: value of a fresh account $6,333; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/0/0/5/115
+T150n: 776 design sessions, base day result mean $202, sd $1559; grid $225, 199 profit bins, trail locks at $4,500; payouts unlimited
+  discount 0.995: value of a fresh account $10,230; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/0/0/3/117
+  discount 0.998: value of a fresh account $15,225; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/0/0/1/119
+  250 days, no discount: value of a fresh account $14,034; sizes chosen near the start (k 0/0.5/1/1.5/2): 0/0/0/2/118
+check: the plan as now, and the policy account with k = 1 everywhere, equal startbig.py's ladder in every column
+as now: 3 years typical $238,845; broke 3.4%
+  discount 0.995: typical $13,303; more in 0 of 205, median -222,937 (halves -361,303 / -188,117); broke 0.0%; year 1 $4,986 -> fails
+  discount 0.998: typical $12,442; more in 0 of 205, median -224,283 (halves -360,060 / -180,629); broke 0.0%; year 1 $5,339 -> fails
+  250 days, no discount: typical $46,220; more in 0 of 205, median -198,136 (halves -296,201 / -155,914); broke 1.0%; year 1 $5,478 -> fails
+decision: no policy passes; the plan stays as it is

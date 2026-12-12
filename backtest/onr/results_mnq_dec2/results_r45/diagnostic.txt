@@ -1,0 +1,6 @@
+L25f as now: payouts to you $812 an account (median $0); blown 1%, abandoned 88%, all payouts taken 11%; sessions used 24
+L25f policy 0.998: payouts to you $782 an account (median $0); blown 0%, abandoned 57%, all payouts taken 13%; sessions used 424
+L50f as now: payouts to you $1,557 an account (median $588); blown 0%, abandoned 87%, all payouts taken 13%; sessions used 24
+L50f policy 0.998: payouts to you $2,062 an account (median $1,155); blown 0%, abandoned 49%, all payouts taken 14%; sessions used 637
+L150f as now: payouts to you $2,710 an account (median $516); blown 0%, abandoned 82%, all payouts taken 17%; sessions used 23
+L150f policy 0.998: payouts to you $2,725 an account (median $0); blown 0%, abandoned 40%, all payouts taken 12%; sessions used 685

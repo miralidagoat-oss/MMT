@@ -967,6 +967,19 @@ FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
 
+## Round 45: each funded day's size from the account's state (Dec 12 2026; `PREREG_R45.md`, `r45_dp.py`, `r45_diag.py` → `results_mnq_dec2/results_r45/`)
+
+A dynamic programme chose, for every funded account type in your plan and every state (profit, the trail's state,
+qualifying days in the payout cycle, payouts taken), a size from 0 / 0.5 / 1 / 1.5 / 2 times the book's, to maximize the
+expected payouts per account (discounted 0.995 or 0.998 a day, or undiscounted over 250 days), from the book's day results
+on Dec 2019 - Nov 2022. In your plan all three policies collapse: $13,303 / $12,442 / $46,220 typical over 3 years against
+$238,845, 0 of 205 starts better. Why (`r45_diag.py`, one account opened every 5 sessions): the policies park accounts
+near trouble (no trading that day), so a Lucid account lives 424-685 sessions instead of about 24 for about the same
+payouts ($782 against $812 at 25K; $2,062 against $1,557 at 50K); with 10 funded slots, parked accounts block new ones.
+The objective ignored the value of a slot-day and the cost of replacing an account; round 46 puts both in. Checks: the
+programme on a small grid equals a separately written plain-Python value iteration (difference 0); the plan as now and
+the policy account with k = 1 everywhere equal `startbig.py`'s ladder in every column.
+
 ## Round 44: published strategies as a low-correlation portfolio (Dec 12 2026; `PREREG_R44.md`, `r44_lit.py`, `r44_book_cfd.py` → `results_mnq_dec2/results_r44/`)
 
 You asked for three published strategies of about 0.8 Sharpe each with low correlation, adding up to about 2. Sharpe
