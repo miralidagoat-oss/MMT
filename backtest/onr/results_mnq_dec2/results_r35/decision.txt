@@ -1,0 +1,13 @@
+check (MNQ file): the volume measures of all 1803 sessions recomputed from the raw volume file agree; heavy days 0.512, heavy drives 0.529 of sessions with a measure
+check (NQ 2017-19): the volume measures of all 649 sessions recomputed from the raw volume file agree; heavy days 0.438, heavy drives 0.462 of sessions with a measure
+check: as now through the class equals account.run_eval on every start
+as now, A: 40.94% / 6.439
+as now, B: 43.61% / 6.690
+as now, NQ: 40.13% / 6.255
+  V1 overnight after heavy days only: A 39.37% / 6.027 (0.900); B 44.78% / 6.877 (1.056); NQ 44.90% / 6.760 (1.209)
+  V2 heavy drives only: A 39.24% / 4.705 (0.700); B 44.29% / 4.919 (0.747); NQ 42.77% / 3.401 (0.579)
+  V3 light drives only: A 43.04% / 3.309 (0.540); B 38.37% / 3.401 (0.447); NQ 37.46% / 3.102 (0.463)
+  V4 V1 and V3 together: A 41.60% / 3.177 (0.501); B 40.51% / 3.061 (0.425); NQ 47.33% / 4.042 (0.762)
+  V5 fade heavy drives: A 34.65% / 5.329 (0.700); B 28.14% / 5.220 (0.504); NQ 34.66% / 5.294 (0.731)
+rule 1: 0 qualify
+no candidate qualifies on half A: the round ends

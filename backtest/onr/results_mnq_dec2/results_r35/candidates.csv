@@ -1,0 +1,19 @@
+period,candidate,started,passed,pass_pct,chain_passes,chain_sessions,throughput,sessions_to_pass
+A,as now,762,312,40.94,969,15050,6.439,7.0
+A,V1 overnight after heavy days only,762,300,39.37,907,15050,6.027,7.0
+A,V2 heavy drives only,762,299,39.24,709,15070,4.705,9.0
+A,V3 light drives only,762,328,43.04,500,15110,3.309,12.0
+A,V4 V1 and V3 together,762,317,41.6,480,15110,3.177,13.0
+A,V5 fade heavy drives,762,264,34.65,802,15050,5.329,6.5
+B,as now,1025,447,43.61,1360,20330,6.69,6.0
+B,V1 overnight after heavy days only,1025,459,44.78,1398,20330,6.877,6.0
+B,V2 heavy drives only,1025,454,44.29,1000,20330,4.919,9.0
+B,V3 light drives only,1019,391,38.37,690,20290,3.401,12.0
+B,V4 V1 and V3 together,1017,412,40.51,621,20290,3.061,12.0
+B,V5 fade heavy drives,1020,287,28.14,1054,20190,5.22,6.0
+NQ,as now,628,252,40.13,780,12470,6.255,7.0
+NQ,V1 overnight after heavy days only,628,282,44.9,843,12470,6.76,6.0
+NQ,V2 heavy drives only,622,266,42.77,420,12350,3.401,11.0
+NQ,V3 light drives only,622,233,37.46,380,12250,3.102,12.0
+NQ,V4 V1 and V3 together,619,293,47.33,500,12370,4.042,12.0
+NQ,V5 fade heavy drives,629,218,34.66,657,12410,5.294,7.0
