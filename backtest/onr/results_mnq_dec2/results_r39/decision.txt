@@ -1,0 +1,31 @@
+check (MNQ file): late-day momentum: round 19's kernel equals its separately written py_run on all 1803 sessions
+check (MNQ file): 60-minute ORB: round 19's kernel equals its separately written py_run on all 1803 sessions
+check (MNQ file): overnight-level failed breakout: round 19's kernel equals its separately written py_run on all 1803 sessions
+entries (MNQ file, sessions with one): A09 1718, PDL 1415, late-day momentum 1284, 60-minute ORB 857, overnight-level failed breakout 1411, Williams breakout 1637
+check (NQ 2017-19): late-day momentum: round 19's kernel equals its separately written py_run on all 649 sessions
+check (NQ 2017-19): 60-minute ORB: round 19's kernel equals its separately written py_run on all 649 sessions
+check (NQ 2017-19): overnight-level failed breakout: round 19's kernel equals its separately written py_run on all 649 sessions
+entries (NQ 2017-19, sessions with one): A09 611, PDL 495, late-day momentum 426, 60-minute ORB 309, overnight-level failed breakout 514, Williams breakout 571
+check (CFD 2011-16): late-day momentum: round 19's kernel equals its separately written py_run on all 1584 sessions
+check (CFD 2011-16): 60-minute ORB: round 19's kernel equals its separately written py_run on all 1584 sessions
+check (CFD 2011-16): overnight-level failed breakout: round 19's kernel equals its separately written py_run on all 1584 sessions
+entries (CFD 2011-16, sessions with one): A09 1510, PDL 1230, late-day momentum 1059, 60-minute ORB 751, overnight-level failed breakout 1210, Williams breakout 1415
+check: as now through the class equals account.run_eval on every start of all four periods
+as now: A 40.94% / 6.439; B 43.61% / 6.690; NQ 40.13% / 6.255; CFD 39.68% / 4.969
+  A09, third choice: A 39.50% / 7.063 (1.058); B 50.73% / 8.136 (1.415); NQ 39.01% / 6.215 (0.966); CFD 38.63% / 6.758 (1.324)
+  A09, instead of the drive: A 51.18% / 7.841 (1.522); B 42.30% / 6.286 (0.911); NQ 36.36% / 4.737 (0.686); CFD 37.96% / 6.672 (1.285)
+  PDL, third choice: A 37.14% / 6.366 (0.897); B 44.78% / 7.575 (1.163); NQ 35.67% / 6.576 (0.934); CFD 36.32% / 6.023 (1.109)
+  PDL, instead of the drive: A 36.75% / 5.960 (0.831); B 31.71% / 5.214 (0.567); NQ 28.37% / 5.165 (0.584); CFD 32.48% / 4.826 (0.795)
+  late-day momentum, third choice: A 41.60% / 6.362 (1.004); B 44.59% / 6.591 (1.007); NQ 38.85% / 6.576 (1.018); CFD 37.71% / 5.167 (0.988)
+  late-day momentum, instead of the drive: A 59.19% / 3.455 (0.776); B 33.10% / 1.681 (0.191); NQ 17.07% / 1.374 (0.093); CFD 24.01% / 1.838 (0.224)
+  60-minute ORB, third choice: A 38.45% / 6.848 (0.999); B 46.73% / 7.182 (1.150); NQ 41.24% / 7.126 (1.171); CFD 35.99% / 5.499 (1.004)
+  60-minute ORB, instead of the drive: A 51.18% / 5.149 (1.000); B 44.99% / 3.566 (0.550); NQ 34.50% / 3.563 (0.490); CFD 32.54% / 3.145 (0.519)
+  overnight-level failed breakout, third choice: A 39.50% / 6.934 (1.039); B 42.44% / 6.950 (1.011); NQ 40.13% / 7.177 (1.147); CFD 39.09% / 6.563 (1.301)
+  overnight-level failed breakout, instead of the drive: A 41.86% / 5.899 (0.937); B 30.11% / 4.406 (0.455); NQ 26.85% / 4.576 (0.489); CFD 36.16% / 4.828 (0.886)
+  Williams breakout, third choice: A 35.96% / 6.930 (0.945); B 45.27% / 8.067 (1.252); NQ 41.08% / 6.316 (1.034); CFD 36.52% / 6.480 (1.200)
+  Williams breakout, instead of the drive: A 37.53% / 6.181 (0.880); B 38.44% / 6.503 (0.857); NQ 30.87% / 5.696 (0.700); CFD 33.82% / 5.815 (0.997)
+rule 1 (2019-22): 1 qualify: A09, instead of the drive
+rule 2, B: A09, instead of the drive 42.30% / 6.286, score 0.911 -> fails
+rule 2, NQ: A09, instead of the drive 36.36% / 4.737, score 0.686 -> fails
+rule 2, CFD: A09, instead of the drive 37.96% / 6.672, score 1.285 -> fails
+pick: A09, instead of the drive -> fails confirmation

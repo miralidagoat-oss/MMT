@@ -1,0 +1,53 @@
+period,candidate,started,passed,pass_pct,chain_passes,chain_sessions,throughput,sessions_to_pass
+A,as now,762,312,40.94,969,15050,6.439,7.0
+A,"A09, third choice",762,301,39.5,1063,15050,7.063,6.0
+A,"A09, instead of the drive",762,390,51.18,1202,15330,7.841,6.0
+A,"PDL, third choice",762,283,37.14,967,15190,6.366,6.0
+A,"PDL, instead of the drive",762,280,36.75,903,15150,5.96,6.0
+A,"late-day momentum, third choice",762,317,41.6,969,15230,6.362,7.0
+A,"late-day momentum, instead of the drive",762,451,59.19,520,15050,3.455,16.0
+A,"60-minute ORB, third choice",762,293,38.45,1043,15230,6.848,6.0
+A,"60-minute ORB, instead of the drive",762,390,51.18,778,15110,5.149,9.0
+A,"overnight-level failed breakout, third choice",762,301,39.5,1056,15230,6.934,6.0
+A,"overnight-level failed breakout, instead of the drive",762,319,41.86,902,15290,5.899,7.0
+A,"Williams breakout, third choice",762,274,35.96,1043,15050,6.93,5.0
+A,"Williams breakout, instead of the drive",762,286,37.53,934,15110,6.181,6.0
+B,as now,1025,447,43.61,1360,20330,6.69,6.0
+B,"A09, third choice",1025,520,50.73,1654,20330,8.136,6.0
+B,"A09, instead of the drive",1019,431,42.3,1278,20330,6.286,7.0
+B,"PDL, third choice",1025,459,44.78,1540,20330,7.575,6.0
+B,"PDL, instead of the drive",1025,325,31.71,1060,20330,5.214,7.0
+B,"late-day momentum, third choice",1025,457,44.59,1340,20330,6.591,6.0
+B,"late-day momentum, instead of the drive",1018,337,33.1,339,20170,1.681,22.0
+B,"60-minute ORB, third choice",1025,479,46.73,1460,20330,7.182,6.0
+B,"60-minute ORB, instead of the drive",1018,458,44.99,720,20190,3.566,12.0
+B,"overnight-level failed breakout, third choice",1025,435,42.44,1413,20330,6.95,6.0
+B,"overnight-level failed breakout, instead of the drive",1023,308,30.11,894,20290,4.406,7.0
+B,"Williams breakout, third choice",1025,464,45.27,1640,20330,8.067,6.0
+B,"Williams breakout, instead of the drive",1025,394,38.44,1322,20330,6.503,6.0
+NQ,as now,628,252,40.13,780,12470,6.255,7.0
+NQ,"A09, third choice",628,245,39.01,775,12470,6.215,5.0
+NQ,"A09, instead of the drive",627,228,36.36,585,12350,4.737,7.0
+NQ,"PDL, third choice",628,224,35.67,820,12470,6.576,5.0
+NQ,"PDL, instead of the drive",624,177,28.37,640,12390,5.165,6.0
+NQ,"late-day momentum, third choice",628,244,38.85,820,12470,6.576,6.0
+NQ,"late-day momentum, instead of the drive",615,105,17.07,168,12230,1.374,19.0
+NQ,"60-minute ORB, third choice",628,259,41.24,880,12350,7.126,6.0
+NQ,"60-minute ORB, instead of the drive",626,216,34.5,440,12350,3.563,10.0
+NQ,"overnight-level failed breakout, third choice",628,252,40.13,895,12470,7.177,5.0
+NQ,"overnight-level failed breakout, instead of the drive",622,167,26.85,566,12370,4.576,6.0
+NQ,"Williams breakout, third choice",628,258,41.08,780,12350,6.316,6.0
+NQ,"Williams breakout, instead of the drive",622,192,30.87,700,12290,5.696,6.0
+CFD,as now,1517,602,39.68,1499,30170,4.969,7.0
+CFD,"A09, third choice",1517,586,38.63,2039,30170,6.758,6.0
+CFD,"A09, instead of the drive",1512,574,37.96,2013,30170,6.672,6.0
+CFD,"PDL, third choice",1517,551,36.32,1817,30170,6.023,6.0
+CFD,"PDL, instead of the drive",1515,492,32.48,1456,30170,4.826,7.0
+CFD,"late-day momentum, third choice",1517,572,37.71,1559,30170,5.167,7.0
+CFD,"late-day momentum, instead of the drive",1491,358,24.01,542,29490,1.838,19.0
+CFD,"60-minute ORB, third choice",1517,546,35.99,1659,30170,5.499,6.0
+CFD,"60-minute ORB, instead of the drive",1509,491,32.54,947,30110,3.145,11.0
+CFD,"overnight-level failed breakout, third choice",1517,593,39.09,1980,30170,6.563,6.0
+CFD,"overnight-level failed breakout, instead of the drive",1507,545,36.16,1448,29990,4.828,7.0
+CFD,"Williams breakout, third choice",1517,554,36.52,1955,30170,6.48,6.0
+CFD,"Williams breakout, instead of the drive",1514,512,33.82,1752,30130,5.815,6.0
