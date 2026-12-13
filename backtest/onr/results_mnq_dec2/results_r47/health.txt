@@ -1,0 +1,101 @@
+check: round 44's Sharpes reproduced from the daily series (CFD 2011-16 +0.39, NQ 2017-19 +0.12, MNQ to Nov 13 2026 +1.86)
+check: the evaluations of the 14 new sessions equal the forward test's csv (results and sessions used)
+check: written again in plain Python, every statistic agrees with the numpy version (largest differences: window sums 1.2e-13, percentiles 0.0e+00, autocorrelations 1.4e-17, blocks 1.3e-15, hot/cold 6.1e-15, drawdowns 0.0e+00); hot and cold sessions are the same ones
+
+Q1: is the recent stretch outside the book's normal range? (ADR units at 1 MNQ; MNQ file 2019-12-20 to 2026-12-10, 14 new sessions from 2026-11-23)
+  last  14 sessions to 2026-12-10:   +1.45; percentile  62.3 on the MNQ file (1776 windows),  69.5 pooled (3935) -> normal; the MNQ windows' median +0.86, 5th percentile -2.25
+  last  20 sessions to 2026-12-10:   +2.13; percentile  63.8 on the MNQ file (1770 windows),  71.7 pooled (3917) -> normal; the MNQ windows' median +1.20, 5th percentile -2.54
+  last  60 sessions to 2026-12-10:  +10.74; percentile  97.3 on the MNQ file (1730 windows),  98.7 pooled (3797) -> normal; the MNQ windows' median +4.18, 5th percentile -3.21
+  last 120 sessions to 2026-12-10:  +16.66; percentile  95.9 on the MNQ file (1670 windows),  98.1 pooled (3617) -> normal; the MNQ windows' median +8.04, 5th percentile -5.22
+  last 250 sessions to 2026-12-10:  +21.44; percentile  80.6 on the MNQ file (1540 windows),  90.7 pooled (3227) -> normal; the MNQ windows' median +15.64, 5th percentile -2.56
+  before the new sessions, 60 sessions to 2026-11-20:  +10.97; percentile  97.8 on the MNQ file,  98.9 pooled
+  before the new sessions, 120 sessions to 2026-11-20:  +17.18; percentile  96.9 on the MNQ file,  98.5 pooled
+  drawdown on 2026-12-10: 0.49 below the high of 2026-11-23 (13 sessions ago; deepest so far 0.92). Completed drawdowns before: MNQ 128, 74 deeper, 23 longer, deepest 16.04, longest 291 sessions; pooled 157, 94 deeper, 34 longer, deepest 16.04, longest 784 sessions
+  evaluations: the current run of failed starts is 15 (starts 2026-11-16 to 2026-12-04)
+    CFD 2011-16: 1517 finished starts, 39.7% passed; longest run of fails 60; runs of 15+ fails: 21 (3.5 per 250 starts)
+    NQ 2017-19: 628 finished starts, 40.1% passed; longest run of fails 44; runs of 15+ fails: 7 (2.8 per 250 starts)
+    MNQ 2019-26: 1799 finished starts, 42.2% passed; longest run of fails 47; runs of 15+ fails: 21 (2.9 per 250 starts)
+  how long it takes to tell: MNQ mean +0.0652 a session, sd 0.5556 (Sharpe +1.86); telling no edge from this edge (one-sided 95%, power 80%) takes about 449 sessions (1.8 years); the new sessions are 14
+  decision Q1: within the book's normal range (unusual among 60/120/250: none; deeper than every completed MNQ drawdown: no)
+
+Q2: does the book do worse after a hot stretch?
+  CFD 2011-16: autocorrelation lags 1-10: -0.020 +0.020 +0.050 +0.014 -0.001 -0.024 -0.008 +0.021 -0.021 +0.016; Ljung-Box Q(10) 8.2, p 0.613
+  NQ 2017-19: autocorrelation lags 1-10: -0.044 +0.036 +0.086 +0.026 -0.022 +0.005 -0.003 +0.080 -0.004 -0.043; Ljung-Box Q(10) 12.9, p 0.229
+  MNQ 2019-26: autocorrelation lags 1-10: -0.038 +0.008 -0.002 +0.003 -0.004 -0.001 -0.014 -0.013 +0.011 -0.005; Ljung-Box Q(10) 3.7, p 0.960
+  serial dependence present (Ljung-Box p < 0.05 in at least 2 of 3 periods): no (0 of 3)
+  CFD 2011-16: consecutive 20-session blocks (76 pairs): correlation -0.186 (p 0.10)
+  NQ 2017-19: consecutive 20-session blocks (30 pairs): correlation +0.025 (p 0.90)
+  MNQ 2019-26: consecutive 20-session blocks (89 pairs): correlation +0.039 (p 0.72)
+  pooled: 195 pairs, correlation -0.003 (p 0.97)
+  trailing 20, next 20: pooled next-20 sum minus average after hot -0.319 (shuffle p 0.208), after cold -0.002 (p 0.990); CFD 2011-16 after hot -0.700 (n 307), after cold +0.266 (n 307); NQ 2017-19 after hot -0.253 (n 122), after cold +0.561 (n 118); MNQ 2019-26 after hot +0.000 (n 342), after cold -0.419 (n 357)
+  trailing 20, next 60: pooled next-60 sum minus average after hot -0.607 (shuffle p 0.229), after cold -0.394 (p 0.412); CFD 2011-16 after hot -0.834 (n 298), after cold +0.802 (n 304); NQ 2017-19 after hot +0.485 (n 121), after cold +0.229 (n 105); MNQ 2019-26 after hot -0.811 (n 317), after cold -1.596 (n 357)
+  trailing 60, next 20: pooled next-20 sum minus average after hot -0.245 (shuffle p 0.458), after cold +0.134 (p 0.672); CFD 2011-16 after hot -0.619 (n 298), after cold +0.792 (n 299); NQ 2017-19 after hot -0.029 (n 116), after cold -0.367 (n 108); MNQ 2019-26 after hot +0.018 (n 329), after cold -0.274 (n 349)
+  trailing 60, next 60: pooled next-60 sum minus average after hot -0.306 (shuffle p 0.695), after cold +0.123 (p 0.879); CFD 2011-16 after hot -1.426 (n 298), after cold +1.280 (n 294); NQ 2017-19 after hot +0.292 (n 116), after cold -0.504 (n 99); MNQ 2019-26 after hot +0.600 (n 292), after cold -0.673 (n 349)
+  for scale: the average next-20 sum is +0.51 and the average next-60 sum +1.51 (mean of the three periods)
+  evaluations, trailing 20: pooled 38.4% passed after hot (n 774) vs 41.7% otherwise (n 3130), difference -3.3 points, 95% interval -11.4 to +5.0; CFD 2011-16 37.8% after hot (n 296) vs 40.1% (n 1221); NQ 2017-19 44.3% after hot (n 122) vs 40.7% (n 486); MNQ 2019-26 36.8% after hot (n 356) vs 43.3% (n 1423)
+  evaluations, trailing 60: pooled 40.6% passed after hot (n 758) vs 41.0% otherwise (n 3037), difference -0.4 points, 95% interval -10.8 to +10.2; CFD 2011-16 35.9% after hot (n 298) vs 39.6% (n 1190); NQ 2017-19 52.6% after hot (n 116) vs 40.9% (n 452); MNQ 2019-26 40.7% after hot (n 344) vs 42.2% (n 1395)
+  decision Q2: no reliable link (pairs negative after hot with p < 0.05 in every period: 0; positive after hot: 0; negative after cold: 0; 3 of 4 needed)
+  rounds 45-46's sentence that the results 'come in streaks': NOT SUPPORTED; corrected in the README
+
+information: each calendar year (ADR units at 1 MNQ; Sharpe after costs; evaluation starts that finished)
+  CFD 2011-16 2011: 258 sessions, sum  +7.77, Sharpe +0.81; evaluations passed 44% of 227
+  CFD 2011-16 2012: 259 sessions, sum  +2.31, Sharpe +0.25; evaluations passed 26% of 259
+  CFD 2011-16 2013: 258 sessions, sum  -4.87, Sharpe -0.58; evaluations passed 33% of 258
+  CFD 2011-16 2014: 258 sessions, sum +12.53, Sharpe +1.33; evaluations passed 50% of 258
+  CFD 2011-16 2015: 259 sessions, sum  -1.07, Sharpe -0.13; evaluations passed 43% of 259
+  CFD 2011-16 2016: 258 sessions, sum  +4.01, Sharpe +0.45; evaluations passed 43% of 256
+  NQ 2017-19 2017: 250 sessions, sum  -1.55, Sharpe -0.22; evaluations passed 40% of 250
+  NQ 2017-19 2018: 258 sessions, sum  +2.69, Sharpe +0.31; evaluations passed 53% of 258
+  NQ 2017-19 2019: 127 sessions, sum  +1.40, Sharpe +0.28; evaluations passed 13% of 120
+  MNQ 2019-26 2019: 7 sessions, sum  +1.27, Sharpe +0.00; evaluations passed 100% of 7
+  MNQ 2019-26 2020: 259 sessions, sum +14.59, Sharpe +1.55; evaluations passed 44% of 259
+  MNQ 2019-26 2021: 259 sessions, sum +20.94, Sharpe +2.31; evaluations passed 36% of 259
+  MNQ 2019-26 2022: 258 sessions, sum +17.48, Sharpe +1.96; evaluations passed 41% of 258
+  MNQ 2019-26 2023: 258 sessions, sum  +4.51, Sharpe +0.49; evaluations passed 28% of 258
+  MNQ 2019-26 2024: 259 sessions, sum +22.62, Sharpe +2.64; evaluations passed 52% of 259
+  MNQ 2019-26 2025: 258 sessions, sum +15.79, Sharpe +1.90; evaluations passed 47% of 258
+  MNQ 2019-26 2026: 245 sessions, sum +20.92, Sharpe +2.26; evaluations passed 46% of 241
+information: your MNQ file month by month since Jan 2025 (sum in ADR units; evaluations started that month)
+  2025-01: 22 sessions, sum  +0.18; evaluations 17 passed of 22 finished
+  2025-02: 20 sessions, sum  +2.72; evaluations 10 passed of 20 finished
+  2025-03: 21 sessions, sum  +0.56; evaluations 9 passed of 21 finished
+  2025-04: 21 sessions, sum  +1.49; evaluations 2 passed of 21 finished
+  2025-05: 22 sessions, sum  +0.70; evaluations 9 passed of 22 finished
+  2025-06: 21 sessions, sum  -3.71; evaluations 4 passed of 21 finished
+  2025-07: 23 sessions, sum  +3.81; evaluations 19 passed of 23 finished
+  2025-08: 21 sessions, sum  +1.66; evaluations 6 passed of 21 finished
+  2025-09: 22 sessions, sum  +0.84; evaluations 15 passed of 22 finished
+  2025-10: 23 sessions, sum  +1.61; evaluations 10 passed of 23 finished
+  2025-11: 20 sessions, sum  +3.61; evaluations 7 passed of 20 finished
+  2025-12: 22 sessions, sum  +2.31; evaluations 13 passed of 22 finished
+  2026-01: 21 sessions, sum  -1.73; evaluations 9 passed of 21 finished
+  2026-02: 20 sessions, sum  +2.10; evaluations 8 passed of 20 finished
+  2026-03: 22 sessions, sum  -2.11; evaluations 6 passed of 22 finished
+  2026-04: 22 sessions, sum  -0.10; evaluations 5 passed of 22 finished
+  2026-05: 21 sessions, sum  +3.21; evaluations 12 passed of 21 finished
+  2026-06: 22 sessions, sum  +4.00; evaluations 13 passed of 22 finished
+  2026-07: 23 sessions, sum  +0.71; evaluations 8 passed of 23 finished
+  2026-08: 21 sessions, sum  +2.18; evaluations 14 passed of 21 finished
+  2026-09: 22 sessions, sum  +5.73; evaluations 20 passed of 22 finished
+  2026-10: 22 sessions, sum  +0.58; evaluations 10 passed of 22 finished
+  2026-11: 21 sessions, sum  +6.24; evaluations 5 passed of 21 finished
+  2026-12: 8 sessions, sum  +0.12; evaluations 0 passed of 4 finished, 4 open
+information (added after the results above; not pre-registered): the longest and deepest drawdown of each period in its real order against 2,000 random orders of the same sessions
+  CFD 2011-16: longest 784 sessions (percentile 71 of random orders; their median 618), deepest 13.82 (percentile 23; median 16.70)
+  NQ 2017-19: longest 427 sessions (percentile 63 of random orders; their median 370), deepest 11.99 (percentile 41; median 12.79)
+  MNQ 2019-26: longest 291 sessions (percentile 89 of random orders; their median 186), deepest 16.04 (percentile 99; median 8.45)
+information: the new sessions one by one (overnight, drive, IB, all three, ADR units)
+  2026-11-23: +1.87, +0.07, +0.00, +1.94
+  2026-11-24: +0.00, +0.00, -0.25, -0.25
+  2026-11-25: -0.50, -0.15, +0.00, -0.65
+  2026-11-26: +0.21, -0.10, -0.13, -0.02
+  2026-11-27: +0.44, -0.15, +0.00, +0.29
+  2026-11-30: +0.28, +0.00, -0.25, +0.03
+  2026-12-01: +0.00, -0.20, +0.00, -0.20
+  2026-12-02: +0.00, +0.00, +0.00, +0.00
+  2026-12-03: +0.00, +0.56, +0.14, +0.70
+  2026-12-04: +0.00, -0.24, +0.00, -0.24
+  2026-12-07: +0.00, -0.13, -0.12, -0.25
+  2026-12-08: +0.06, -0.05, +0.00, +0.01
+  2026-12-09: +0.00, -0.08, +0.00, -0.08
+  2026-12-10: +0.00, +0.17, +0.00, +0.17

@@ -6,9 +6,17 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
-- **Rounds 45-46 (Dec 12 2026): sizing each funded day by the account's state (dynamic programming, for payouts per
-  account and then for payouts per slot) makes your plan far worse ($13k-$46k against $238,845): the book's results come
-  in streaks, so nursing a struggling account holds a slot for little. The plan's sizing stays as it is.**
+- **Round 47 (Dec 13 2026): no sign the book is broken.**
+  - The trades made money over the 14 new sessions: +1.45 ADR units, better than 62% of such stretches.
+  - That came after a hot autumn: the 60 sessions to Nov 20 beat 97.8% of 60-session stretches.
+  - The 0-of-10 evaluations is a run of failed starts that happens about 3 times a year.
+  - A hot stretch says nothing reliable about the next one: there is no memory day to day or month to month.
+  - Fourteen sessions cannot tell either way; that takes about 1.8 years.
+- **Rounds 45-46 (Dec 12 2026): sizing each funded day by the account's state makes your plan far worse.**
+  - Method: dynamic programming, first for payouts per account, then for payouts per slot.
+  - Result: $13k-$46k against $238,845, so the plan's sizing stays as it is.
+  - Their first write-up said the book's results come in streaks. Round 47 found no reliable streaks, so that reason is
+    withdrawn and the cause is open.
 - **Round 44 (Dec 12 2026): seven published strategies, run as their papers state them under Lucid's rules, all fall
   short of a 0.8 Sharpe after costs (best: the noise area +0.67 on 2019-26); your book's three legs together make +1.86
   on 2019-26 (+0.39 / +0.12 before 2019). See *Round 44*.**
@@ -970,6 +978,69 @@ FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
 
+## Round 47: is the book broken, and does it do worse after a hot stretch? (Dec 13 2026; `PREREG_R47.md`, `r47_health.py` → `results_mnq_dec2/results_r47/`)
+
+The forward test's first 14 new sessions (Nov 23 to Dec 10 2026) passed 0 of 10 finished evaluations. This round asks two
+things:
+1. Does that mean the book is broken?
+2. Does the book do worse after a hot stretch?
+
+**What was tested:**
+- the book's three funded legs at 1 MNQ, in ADR units, with costs included;
+- three periods: the Nasdaq CFD 2011-16, NQ futures 2017-19, and your MNQ file Dec 2019 to Dec 10 2026;
+- your Lucid 25K evaluation, started on every session.
+
+**Is it broken? No sign of it.** Under the pre-registered rule, the recent results are within the book's normal range.
+- **The trades.** Over the 14 new sessions they made +1.45 ADR units, better than 62% of all 14-session stretches on the
+  MNQ file. The book is 0.49 below its Nov 23 high; 74 of 128 earlier drawdowns were deeper.
+- **The stretch before was hot.** The 60 sessions to Nov 20 beat 97.8% of 60-session stretches (September +5.73,
+  November +6.24).
+- **The evaluations.** 15 starts in a row have failed (Nov 16 to Dec 4).
+  - This happens about 3 times a year in every period: 2.8-3.5 runs of 15 or more per 250 starts.
+  - The longest runs were 47 (MNQ), 44 (NQ 2017-19) and 60 (CFD).
+  - Starts next to each other share most of their sessions, so one rough patch fails every evaluation open during it.
+  - In the new sessions a fresh evaluation's day ended +$499 five times and -$600 four times. That is about break-even,
+    and in a race to the target before the loss limit, break-even fails most starts, even though the trades as a whole
+    made money.
+  - November 2026 was one of the book's best months, yet only 5 of 21 evaluations started in it passed.
+- **How long it takes to tell.** Telling a book with no edge from this edge (one-sided 95%, power 80%) takes about 449
+  sessions, or 1.8 years. Fourteen sessions say almost nothing either way.
+
+**Does it do worse after a hot stretch? No reliable link** (pre-registered rule).
+- **Day to day:** autocorrelations at lags 1-10 are all within ±0.09. Ljung-Box p is 0.61 (CFD), 0.23 (NQ) and 0.96
+  (MNQ).
+- **Month to month** (consecutive 20-session blocks): correlations −0.19, +0.03 and +0.04; pooled −0.003 (195 pairs).
+- **After a hot stretch** (top 20% of the trailing 20 or 60 sessions):
+  - The next 20 or 60 sessions were a little weaker in the pooled figures, by 0.25 to 0.61 ADR units. A typical stretch
+    makes +0.51 over 20 sessions and +1.51 over 60.
+  - None of these is significant (shuffle p 0.21-0.70).
+  - They don't hold in every period: on your MNQ file, results after a hot stretch were the same or better in 3 of the 4
+    tests.
+- **Evaluations started after a hot stretch** passed 38.4% against 41.7% with a trailing 20 (95% interval of the
+  difference −11.4 to +5.0 points), and 40.6% against 41.0% with a trailing 60.
+
+**Correction to rounds 45-46.** Their write-up said the book's results come in streaks. Under this round's rule that is
+not supported, and their section is corrected.
+
+**Added after the results (information, not pre-registered).** The longest and deepest drawdowns in the real order were
+compared with 2,000 random orders of the same sessions.
+- Five of the six figures are ordinary (percentiles 23-89).
+- The exception is the MNQ file's deepest drawdown: 16.04 ADR units, from Sep 15 2023 to a low on Mar 26 2024, recovered
+  Oct 31 2024 (291 sessions). It is deeper than 99% of the random orders: one genuinely bad patch, not short streaks.
+- Before 2019 the same rules were much weaker: Sharpe +0.39 in 2011-16 and +0.12 in 2017-19, against +1.86 on your MNQ
+  file, with flat stretches of 784 and 427 sessions.
+
+**Checks:**
+- Round 44's Sharpes are reproduced from the daily series (+0.39, +0.12, +1.86).
+- The evaluations of the 14 new sessions equal the forward test's csv.
+- Every statistic, written again in plain Python, agrees with the numpy version (largest difference 1.2e-13).
+- One check failed on the first run and was fixed before any result was printed. The plain version compared a window
+  with its own copy summed in another order (a difference of 1e-13), which moved a percentile by 0.13 points. Both
+  versions now count sums within 1e-9 as equal.
+
+**One reading of the rule's wording.** "Evaluations started on hot sessions" was read as starts whose previous session is
+hot, so the stretch ends the day before the start and no start's own result is inside its stretch.
+
 ## Round 46: each funded day's size for the best payout rate per slot (Dec 12 2026; `PREREG_R46.md`, `r46_rate.py` → `results_mnq_dec2/results_r46/`)
 
 Round 45's objective with the slot's time and the replacement cost put in: maximize (payouts to you - the cost of a new
@@ -983,11 +1054,25 @@ Lucid 50K $38.30 to $7.05; Lucid 150K $63.04 to $11.64; Topstep 25K $22.55 to $1
 only Topstep 150K rose, $107.26 to $123.45), because the policies again keep accounts alive 3-5 times longer for about
 the same payouts. In your plan: $20,083 typical against $238,845, 0 of 205 better; it fails.
 
-**What rounds 45-46 show:** the programme treats every day as independent, but the book's results come in streaks (its
-dry spells): an account that starts to struggle tends to keep struggling, so nursing it at a smaller size holds a slot
-for little. The plan's rule as it is (full size; an account near its max loss is given up and replaced) suits streaky
-results better than any sizing by account state we tried. The checks passed (the programme with the day cost equals a
-separately written value iteration; the plan as now and the policy account at k = 1 equal `startbig.py`'s ladder).
+**What rounds 45-46 show:** sizing each funded day by the account's state, in the two ways tried here, made your plan
+far worse. The plan's sizing stays: full size, and an account near its max loss is given up and replaced.
+
+The checks passed:
+- the programme with the day cost equals a separately written value iteration;
+- the plan as now, and the policy account at k = 1, equal `startbig.py`'s ladder.
+
+**Correction (Dec 13 2026, round 47).** This paragraph first gave a reason: the book's results come in streaks, so
+nursing a struggling account holds a slot for little. Round 47 tested that directly and found no reliable streaks. There
+is no day-to-day or month-to-month memory, and a hot or cold stretch says nothing about the next. That explanation is
+withdrawn.
+
+Why the programme's policies did badly is not established. Two candidates, neither measured:
+- **Its model of the account.** For example, a day's result at a given size does not depend on how much room the account
+  has left.
+- **A flaw in round 46's rate measurement (`measure`).** Accounts still open at the end of the design years were cut off
+  there and counted as finished. This undercounts slow-paying accounts, and it fed each update's day cost.
+
+So whether some sizing by account state could beat the plan is open, not settled.
 
 ## Round 45: each funded day's size from the account's state (Dec 12 2026; `PREREG_R45.md`, `r45_dp.py`, `r45_diag.py` → `results_mnq_dec2/results_r45/`)
 
