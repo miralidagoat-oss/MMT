@@ -1041,6 +1041,23 @@ compared with 2,000 random orders of the same sessions.
 **One reading of the rule's wording.** "Evaluations started on hot sessions" was read as starts whose previous session is
 hot, so the stretch ends the day before the start and no start's own result is inside its stretch.
 
+**Follow-up (Dec 13 2026, information; `r47_wait.py` → `waiting.txt`): how long dips like the current one lasted
+before.**
+- **Evaluations.** In the 49 earlier runs that reached 15 failed starts in a row:
+  - a start passed after a median of 3 more failed ones;
+  - within the next 5 starts in 57% of runs, within 10 in 67%, within 20 in 84%;
+  - the longest went 45 more (CFD 2011-16; 32 on your MNQ file).
+  - At $50.30 a 25K evaluation, the extra cost is $150.90 for the median run, $1,378 for the 90th percentile and
+    $2,263.50 for the longest.
+  - These counts are for one start every session, as in the forward test. Evaluations run one at a time overlap less, so
+    a bad patch fails fewer of them.
+- **The trades.** Of the 34 earlier drawdowns still under their high 13 sessions on:
+  - the median reached a new high 18 sessions later;
+  - 53% within 20 more sessions, 79% within 60;
+  - the longest took 771 more (CFD 2011-14; 278 on your MNQ file, the 2023-24 one).
+- **These are typical waits, not a forecast.** The results have no memory (above), so the next session's odds are the same
+  whatever came before.
+
 ## Round 46: each funded day's size for the best payout rate per slot (Dec 12 2026; `PREREG_R46.md`, `r46_rate.py` → `results_mnq_dec2/results_r46/`)
 
 Round 45's objective with the slot's time and the replacement cost put in: maximize (payouts to you - the cost of a new
