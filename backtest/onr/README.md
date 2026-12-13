@@ -6,6 +6,10 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 48 (Dec 13 2026): using the trade profile fails again, and nothing changes.**
+  - A no-progress exit in the evaluation passes some evaluations more often, but it makes all of them slower, and no
+    version qualifies.
+  - ADR trailing stops cut the funded overnight trade's profit in most periods.
 - **Round 47 (Dec 13 2026): no sign the book is broken.**
   - The trades made money over the 14 new sessions: +1.45 ADR units, better than 62% of such stretches.
   - That came after a hot autumn: the 60 sessions to Nov 20 beat 97.8% of 60-session stretches.
@@ -977,6 +981,67 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## Round 48: a no-progress exit in the evaluation, and ADR trailing stops on the funded legs (Dec 13 2026; `PREREG_R48.md`, `r48_use.py` → `results_mnq_dec2/results_r48/`)
+
+You asked whether the trade profile can be used in our favour: losers rarely go your way first, and winners often dip
+first. Rounds 10, 12, 25 and 34 had already used it (break-even stops, MAE stops, tight brackets, pullback limits), and
+all four failed. This round tried the two uses left, on the research data to Nov 20 2026 only.
+
+**Part A: a no-progress exit in the evaluation. It fails: nothing qualifies on half A.** At a set time, a trade that is
+not yet x ADR in its favour exits at the next bar's open.
+
+| Candidate | Half A: pass rate / passes per 100 slot sessions (score) | Half B | NQ 2017-19 |
+|---|---|---|---|
+| As now | 41.47% / 6.23 | 44.78% / 6.69 | 40.13% / 6.26 |
+| Drive, out at 10:30 unless up | 41.99% / 4.86 (0.79) | 46.73% / 5.70 (0.89) | 34.71% / 4.80 (0.66) |
+| Drive, out at 10:30 unless 0.10 ADR up | 46.06% / 4.85 (0.86) | 45.85% / 5.21 (0.80) | 35.19% / 4.00 (0.56) |
+| Drive, out at 11:30 unless up | 44.88% / 5.01 (0.87) | 42.24% / 5.99 (0.84) | 39.81% / 5.51 (0.87) |
+| Drive, out at 11:30 unless 0.10 ADR up | 41.73% / 4.88 (0.79) | 43.32% / 5.79 (0.84) | 43.11% / 5.77 (0.99) |
+| Drive, out at 13:00 unless up | 40.29% / 5.92 (0.92) | 45.37% / 6.87 (1.04) | 41.56% / 6.15 (1.02) |
+| Drive, out at 13:00 unless 0.10 ADR up | 40.16% / 6.09 (0.95) | 44.88% / 6.80 (1.02) | 42.99% / 6.32 (1.08) |
+| Overnight, out at 00:00 unless up | 35.04% / 5.17 (0.70) | 45.17% / 6.14 (0.93) | 35.09% / 5.66 (0.79) |
+| Overnight, out at 00:00 unless 0.10 ADR up | 34.65% / 5.11 (0.69) | 44.78% / 5.96 (0.89) | 35.25% / 5.66 (0.80) |
+| Overnight, out at 04:00 unless up | 36.35% / 6.10 (0.86) | 44.29% / 6.57 (0.97) | 35.89% / 5.47 (0.78) |
+| Overnight, out at 04:00 unless 0.10 ADR up | 36.22% / 5.84 (0.82) | 43.61% / 6.27 (0.91) | 36.36% / 5.50 (0.80) |
+
+- **Some versions pass more often, but every version is slower.** The best pass rate was the drive out at 10:30 unless
+  0.10 ADR up: 46.1% against 41.5% on half A. An evaluation that cuts its losers early lives longer without passing more
+  often per session, so throughput falls: 4.85 against 6.23 for that version. No version reached a score of 1.05 on
+  half A.
+- **Cutting the overnight trade at midnight or 04:00 lowers the pass rate:** 35-36% against 41.5%.
+
+**Part B: ADR trailing stops on the funded legs. It fails.** Each figure is the change in net against the leg as built,
+in ADR units at 1 MNQ, shown as half A / half B / NQ 2017-19 / CFD 2011-16.
+
+| Candidate | Change in net |
+|---|---|
+| Overnight as built (net, not a change) | +7.48 / +7.18 / −10.09 / +6.17 |
+| Overnight, trail 0.25 once 0.25 up | −5.24 / −10.91 / +2.62 / −4.38 |
+| Overnight, trail 0.5 once 0.25 up | −1.70 / −5.67 / +2.77 / −2.48 |
+| Overnight, trail 0.25 once 0.5 up | +1.88 / −7.09 / +1.47 / −1.38 |
+| Overnight, trail 0.5 once 0.5 up | −0.23 / −4.51 / +1.25 / −1.07 |
+| Overnight, trail 0.25 once 0.75 up | −0.76 / −1.87 / +1.43 / −2.60 |
+| Overnight, trail 0.5 once 0.75 up | −1.44 / −2.43 / +0.56 / −2.20 |
+| IB as built (net, not a change) | +17.63 / +20.54 / +4.61 / −4.05 |
+| IB, no target, trail 0.25 once 0.25 up | −9.73 / −1.84 / −2.96 / +5.04 |
+| IB, no target, trail 0.25 once 0.5 up | −0.41 / +4.21 / +1.91 / +5.15 |
+| IB, no target, trail 0.5 once 0.5 up | −0.76 / +0.90 / +4.08 / +4.15 |
+
+- **Overnight.** The half-A pick (trail 0.25 ADR once 0.5 ADR up, +1.88) loses on half B (−7.09) and on the CFD years
+  (−1.38). The overnight moves need room, and a trail gets shaken out by ordinary swings.
+- **IB.** No version gains on half A, so none is picked. The closest was no target with a 0.25 ADR trail once 0.5 ADR
+  up: it lost 0.41 on half A and gained in the other three periods. Under the rule it fails, and with nine versions
+  tried, one doing well in three periods can be chance.
+
+**Checks:**
+- The evaluation as now, run through this round's class, equals `account.run_eval` on every start.
+- The no-progress exit, written again over the raw bars, equals the main one on 9,003 session-candidate pairs (MNQ)
+  and 3,113 (NQ 2017-19).
+- The trailing legs, written again over the raw bars, equal the main ones on 15,219 trade-candidate pairs. With the
+  trail off they equal the published legs on every session.
+
+As pre-registered, nothing goes to the plan and nothing changes.
 
 ## Round 47: is the book broken, and does it do worse after a hot stretch? (Dec 13 2026; `PREREG_R47.md`, `r47_health.py` → `results_mnq_dec2/results_r47/`)
 

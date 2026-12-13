@@ -1,0 +1,37 @@
+period,candidate,net,as_built,change,trades
+A,overnight: trail 0.25 ADR once 0.25 ADR up,2.2404,7.4787,-5.2383,273
+A,overnight: trail 0.5 ADR once 0.25 ADR up,5.7783,7.4787,-1.7003,273
+A,overnight: trail 0.25 ADR once 0.5 ADR up,9.3588,7.4787,1.8801,273
+A,overnight: trail 0.5 ADR once 0.5 ADR up,7.2533,7.4787,-0.2254,273
+A,overnight: trail 0.25 ADR once 0.75 ADR up,6.723,7.4787,-0.7557,273
+A,overnight: trail 0.5 ADR once 0.75 ADR up,6.0423,7.4787,-1.4363,273
+A,"IB: no target, trail 0.25 ADR once 0.25 ADR up",7.8985,17.6257,-9.7272,481
+A,"IB: no target, trail 0.25 ADR once 0.5 ADR up",17.2182,17.6257,-0.4074,481
+A,"IB: no target, trail 0.5 ADR once 0.5 ADR up",16.8675,17.6257,-0.7582,481
+B,overnight: trail 0.25 ADR once 0.25 ADR up,-3.723,7.1824,-10.9054,329
+B,overnight: trail 0.5 ADR once 0.25 ADR up,1.5074,7.1824,-5.6749,329
+B,overnight: trail 0.25 ADR once 0.5 ADR up,0.09,7.1824,-7.0924,329
+B,overnight: trail 0.5 ADR once 0.5 ADR up,2.6752,7.1824,-4.5072,329
+B,overnight: trail 0.25 ADR once 0.75 ADR up,5.3143,7.1824,-1.868,329
+B,overnight: trail 0.5 ADR once 0.75 ADR up,4.7483,7.1824,-2.4341,329
+B,"IB: no target, trail 0.25 ADR once 0.25 ADR up",18.6998,20.5364,-1.8366,646
+B,"IB: no target, trail 0.25 ADR once 0.5 ADR up",24.7421,20.5364,4.2058,646
+B,"IB: no target, trail 0.5 ADR once 0.5 ADR up",21.4316,20.5364,0.8952,646
+NQ,overnight: trail 0.25 ADR once 0.25 ADR up,-7.4678,-10.0916,2.6238,204
+NQ,overnight: trail 0.5 ADR once 0.25 ADR up,-7.3262,-10.0916,2.7654,204
+NQ,overnight: trail 0.25 ADR once 0.5 ADR up,-8.6202,-10.0916,1.4714,204
+NQ,overnight: trail 0.5 ADR once 0.5 ADR up,-8.8383,-10.0916,1.2533,204
+NQ,overnight: trail 0.25 ADR once 0.75 ADR up,-8.6597,-10.0916,1.4319,204
+NQ,overnight: trail 0.5 ADR once 0.75 ADR up,-9.5319,-10.0916,0.5597,204
+NQ,"IB: no target, trail 0.25 ADR once 0.25 ADR up",1.6487,4.6078,-2.9591,420
+NQ,"IB: no target, trail 0.25 ADR once 0.5 ADR up",6.5152,4.6078,1.9074,420
+NQ,"IB: no target, trail 0.5 ADR once 0.5 ADR up",8.6835,4.6078,4.0758,420
+CFD,overnight: trail 0.25 ADR once 0.25 ADR up,1.7823,6.1668,-4.3845,493
+CFD,overnight: trail 0.5 ADR once 0.25 ADR up,3.6899,6.1668,-2.4769,493
+CFD,overnight: trail 0.25 ADR once 0.5 ADR up,4.7869,6.1668,-1.3799,493
+CFD,overnight: trail 0.5 ADR once 0.5 ADR up,5.0993,6.1668,-1.0675,493
+CFD,overnight: trail 0.25 ADR once 0.75 ADR up,3.5685,6.1668,-2.5983,493
+CFD,overnight: trail 0.5 ADR once 0.75 ADR up,3.9712,6.1668,-2.1955,493
+CFD,"IB: no target, trail 0.25 ADR once 0.25 ADR up",0.9849,-4.054,5.0389,982
+CFD,"IB: no target, trail 0.25 ADR once 0.5 ADR up",1.0931,-4.054,5.1471,982
+CFD,"IB: no target, trail 0.5 ADR once 0.5 ADR up",0.0991,-4.054,4.1531,982
