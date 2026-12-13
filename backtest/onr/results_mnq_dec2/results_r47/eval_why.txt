@@ -1,0 +1,45 @@
+Round 47 follow-up (information): why the evaluations started from Nov 16 2026 failed
+your Lucid 25K evaluation as now: one trade a day (the overnight trade, else the 09:35 drive), stop at most $600 (less when the cushion is smaller), target at most $500 (the 40% best-day rule: $1,250 x 0.4)
+
+a fresh evaluation's day, all 1789 sessions Dec 2019 - Nov 20 2026: target 31%, small win 14%, small loss 15%, stop 20%, no trade 21%; of the days with a trade, target 39% and stop 25%
+a fresh evaluation's day, the 14 new sessions: target 36%, small win 14%, small loss 0%, stop 29%, no trade 21%; of the days with a trade, target 45% and stop 36%
+
+each evaluation started from Nov 16 2026, day by day: date leg result (P&L so far; cushion left above the trailing max loss)
+  start 2026-11-16: FAILED (cushion too small to trade); best P&L reached +531 of the $1,250 needed
+    11-16 drive +499 (+499; 1000); 11-17 overnight +32 (+531; 1000); 11-18 overnight -600 (-69; 400); 11-19 drive -395 (-464; 5); 11-20 not traded: cushion under $50
+  start 2026-11-17: FAILED (cushion too small to trade); best P&L reached +32 of the $1,250 needed
+    11-17 overnight +32 (+32; 1000); 11-18 overnight -600 (-568; 400); 11-19 drive -395 (-963; 5); 11-20 not traded: cushion under $50
+  start 2026-11-18: FAILED (cushion too small to trade); best P&L reached +0 of the $1,250 needed
+    11-18 overnight -600 (-600; 400); 11-19 drive -395 (-995; 5); 11-20 not traded: cushion under $50
+  start 2026-11-19: FAILED (cushion too small to trade); best P&L reached +0 of the $1,250 needed
+    11-19 drive -600 (-600; 400); 11-20 overnight -395 (-995; 5); 11-23 not traded: cushion under $50
+  start 2026-11-20: FAILED (cushion too small to trade); best P&L reached +296 of the $1,250 needed
+    11-20 overnight -600 (-600; 400); 11-23 overnight +499 (-101; 899); 11-24 - +0 (-101; 899); 11-25 overnight -600 (-702; 298); 11-26 - +0 (-702; 298); 11-27 overnight +499 (-203; 797); 11-30 overnight +499 (+296; 1000); 12-01 drive -600 (-304; 400); 12-02 - +0 (-304; 400); 12-03 drive +499 (+195; 899); 12-04 drive -600 (-406; 298); 12-07 drive -294 (-699; 5); 12-08 not traded: cushion under $50
+  start 2026-11-23: FAILED (cushion too small to trade); best P&L reached +897 of the $1,250 needed
+    11-23 overnight +499 (+499; 1000); 11-24 - +0 (+499; 1000); 11-25 overnight -600 (-101; 400); 11-26 - +0 (-101; 400); 11-27 overnight +499 (+398; 899); 11-30 overnight +499 (+897; 1000); 12-01 drive -600 (+296; 400); 12-02 - +0 (+296; 400); 12-03 drive +499 (+795; 899); 12-04 drive -600 (+195; 298); 12-07 drive -294 (-99; 5); 12-08 not traded: cushion under $50
+  start 2026-11-24: FAILED (cushion too small to trade); best P&L reached +398 of the $1,250 needed
+    11-24 - +0 (+0; 1000); 11-25 overnight -600 (-600; 400); 11-26 - +0 (-600; 400); 11-27 overnight +499 (-101; 899); 11-30 overnight +499 (+398; 1000); 12-01 drive -600 (-203; 400); 12-02 - +0 (-203; 400); 12-03 drive +499 (+296; 899); 12-04 drive -600 (-304; 298); 12-07 drive -294 (-598; 5); 12-08 not traded: cushion under $50
+  start 2026-11-25: FAILED (cushion too small to trade); best P&L reached +398 of the $1,250 needed
+    11-25 overnight -600 (-600; 400); 11-26 - +0 (-600; 400); 11-27 overnight +499 (-101; 899); 11-30 overnight +499 (+398; 1000); 12-01 drive -600 (-203; 400); 12-02 - +0 (-203; 400); 12-03 drive +499 (+296; 899); 12-04 drive -600 (-304; 298); 12-07 drive -294 (-598; 5); 12-08 not traded: cushion under $50
+  start 2026-11-26: FAILED (cushion too small to trade); best P&L reached +998 of the $1,250 needed
+    11-26 - +0 (+0; 1000); 11-27 overnight +499 (+499; 1000); 11-30 overnight +499 (+998; 1000); 12-01 drive -600 (+398; 400); 12-02 - +0 (+398; 400); 12-03 drive +499 (+897; 899); 12-04 drive -600 (+296; 298); 12-07 drive -294 (+3; 5); 12-08 not traded: cushion under $50
+  start 2026-11-27: FAILED (cushion too small to trade); best P&L reached +998 of the $1,250 needed
+    11-27 overnight +499 (+499; 1000); 11-30 overnight +499 (+998; 1000); 12-01 drive -600 (+398; 400); 12-02 - +0 (+398; 400); 12-03 drive +499 (+897; 899); 12-04 drive -600 (+296; 298); 12-07 drive -294 (+3; 5); 12-08 not traded: cushion under $50
+  start 2026-11-30: FAILED (cushion too small to trade); best P&L reached +499 of the $1,250 needed
+    11-30 overnight +499 (+499; 1000); 12-01 drive -600 (-101; 400); 12-02 - +0 (-101; 400); 12-03 drive +499 (+398; 899); 12-04 drive -600 (-203; 298); 12-07 drive -294 (-496; 5); 12-08 not traded: cushion under $50
+  start 2026-12-01: FAILED (cushion too small to trade); best P&L reached +0 of the $1,250 needed
+    12-01 drive -600 (-600; 400); 12-02 - +0 (-600; 400); 12-03 drive +499 (-101; 899); 12-04 drive -600 (-702; 298); 12-07 drive -294 (-995; 5); 12-08 not traded: cushion under $50
+  start 2026-12-02: FAILED (cushion too small to trade); best P&L reached +499 of the $1,250 needed
+    12-02 - +0 (+0; 1000); 12-03 drive +499 (+499; 1000); 12-04 drive -600 (-101; 400); 12-07 drive +65 (-37; 464); 12-08 overnight +77 (+40; 541); 12-09 drive -536 (-496; 5); 12-10 not traded: cushion under $50
+  start 2026-12-03: FAILED (cushion too small to trade); best P&L reached +499 of the $1,250 needed
+    12-03 drive +499 (+499; 1000); 12-04 drive -600 (-101; 400); 12-07 drive +65 (-37; 464); 12-08 overnight +77 (+40; 541); 12-09 drive -536 (-496; 5); 12-10 not traded: cushion under $50
+  start 2026-12-04: FAILED (cushion too small to trade); best P&L reached +0 of the $1,250 needed
+    12-04 drive -600 (-600; 400); 12-07 drive +65 (-536; 464); 12-08 overnight +77 (-459; 541); 12-09 drive -536 (-995; 5); 12-10 not traded: cushion under $50
+  start 2026-12-07: open; best P&L reached +142 of the $1,250 needed
+    12-07 drive +65 (+65; 1000); 12-08 overnight +77 (+142; 1000); 12-09 drive -600 (-459; 400); 12-10 drive +499 (+40; 899)
+  start 2026-12-08: open; best P&L reached +77 of the $1,250 needed
+    12-08 overnight +77 (+77; 1000); 12-09 drive -600 (-524; 400); 12-10 drive +499 (-25; 899)
+  start 2026-12-09: open; best P&L reached +0 of the $1,250 needed
+    12-09 drive -600 (-600; 400); 12-10 drive +499 (-101; 899)
+  start 2026-12-10: open; best P&L reached +499 of the $1,250 needed
+    12-10 drive +499 (+499; 1000)

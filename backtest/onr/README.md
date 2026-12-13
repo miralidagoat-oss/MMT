@@ -1058,6 +1058,25 @@ before.**
 - **These are typical waits, not a forecast.** The results have no memory (above), so the next session's odds are the same
   whatever came before.
 
+**Follow-up 2 (Dec 13 2026, information; `r47_why.py` → `eval_why.txt`): why the evaluations started from Nov 16
+failed.** They all failed the same way: two full losses came close together before three wins.
+
+**How the evaluation trades:**
+- One trade a day, inside a $1,000 trailing max loss.
+- The stop is at most $600. The target is at most $500, because the 40% best-day rule caps a day at $1,250 × 0.4.
+- After one full loss only $400 is left. The next stop must fit inside it, and a second loss leaves $5, too little to
+  trade.
+
+**What happened:**
+- **Nov 18-20:** three losing days in a row ended every evaluation open then.
+- **Nov 25 to Dec 9:** a loss came every 2 to 4 sessions (Nov 25, Dec 1, Dec 4, Dec 7, Dec 9), so no evaluation got
+  three wins first. Two reached +$998, $252 short.
+- **How unusual it was:** on the days it traded in the new sessions, a fresh evaluation hit the full stop 36% of the
+  time (4 of 11), against 25% before. At a 25% rate, that happens about 1 time in 3. It hit the target 45% of the time,
+  against 39% before.
+- **The tighter stop after a loss** shows on Dec 7. The same drive trade lost $294 in evaluations with $298 left, and
+  made $65 in those with more room.
+
 ## Round 46: each funded day's size for the best payout rate per slot (Dec 12 2026; `PREREG_R46.md`, `r46_rate.py` → `results_mnq_dec2/results_r46/`)
 
 Round 45's objective with the slot's time and the replacement cost put in: maximize (payouts to you - the cost of a new
