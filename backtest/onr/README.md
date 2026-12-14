@@ -6,6 +6,10 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 55 (Dec 14 2026): 126 rules driven by non-price information find nothing.**
+  - The sources: the options market, CFTC positioning, rates, credit and the dollar, Bitcoin's weekend, and scheduled
+    flows.
+  - Only 2 rules reach t ≥ 2 on 2011-18 (best +2.05), against the luck filter's 3.19.
 - **Round 54 (Dec 14 2026): the strategy factory finds nothing.**
   - 600 mechanisms (25 entries × 6 conditions × 4 exits) on 6 markets, 3,600 tests in all.
   - Only 11 reach t ≥ 2 on 2011-18, where luck alone gives about 82: costs push almost every simple mechanism below
@@ -1007,6 +1011,49 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## Round 55: rules driven by non-price information (Dec 14 2026; `PREREG_R55.md`, `r55_nonprice.py` → `results_mnq_dec2/results_r55/`)
+
+You asked for rules that are not price patterns. 126 rules take their signal from outside the traded market's bars,
+each in a day window and an 18:05-16:40 session window:
+
+| Family | Information | Rules |
+|---|---|---|
+| Options market | Cboe's VIX / VIX3M term structure (calm or inverted), VIX9D / VIX, VVIX spikes, SKEW extremes | 44 |
+| Positioning | CFTC: leveraged funds' net share of open interest (contrarian), asset managers' weekly flow (with it), managed money in gold and crude (contrarian) | 24 |
+| Rates, credit, dollar | Yahoo: the 10-year yield's daily move, HYG's move, the dollar index's move | 28 |
+| Bitcoin's weekend | Friday's to Sunday's close, the same side on Monday | 6 |
+| Scheduled flows | Options-expiration week and the week after, triple witching, roll week, VIX expiration day, quarter-end | 24 |
+
+Each rule was judged on 2011-18 against a luck filter computed from all 126: t ≥ 3.0 and above the random-sign
+maximum's 95th percentile, which came to 3.19. Only survivors would have been tested once on 2019-26. FRED could not be
+reached from here, so Yahoo's daily series stand in for the rates, credit and dollar data.
+
+**Result: no rule passes, and nothing is tested.** Only 2 of the 126 reach design t ≥ 2, and the best is +2.05.
+
+The closest rules, for information only:
+
+| Rule | Design t (2011-18) | Test t (2019-26) | 2019-22 / 2023-26 (ADR units) |
+|---|---|---|---|
+| Leveraged funds' Nasdaq position at a 3-year extreme, contrarian (session) | +2.05 | +0.52 | +10.7 / −0.1 |
+| Calm VIX term structure (VIX / VIX3M < 0.9), long the Nasdaq (session) | +2.01 | +0.02 | +10.6 / −10.0 |
+| Calm VIX term structure (< 0.8), long the Nasdaq (day) | +1.68 | +1.19 | +6.8 / −1.2 |
+| HYG down or up 1%, same side on the Nasdaq (day) | +1.56 | −0.11 | −0.2 / −0.5 |
+| Managed money in gold at an extreme, contrarian (day) | +1.46 | +0.90 | −2.3 / +18.7 |
+| Triple-witching week, long the S&P (day) | +1.11 | −0.97 | −5.9 / −4.2 |
+| Bitcoin's weekend, Nasdaq on Monday (best of six) | −0.01 | −0.05 | −0.2 / −0.2 |
+
+**What it shows.**
+- **This kind of information doesn't produce a stable edge.** It is public, slow (daily or weekly) and widely
+  watched. The edges are small, and none holds on both sides of 2019.
+- **Bitcoin's weekend says nothing about Monday's index session.**
+- **The scheduled-flow effects** (expiration weeks, roll, quarter-end) are not there after costs.
+
+**Checks:**
+- The CFTC reports are parsed with no gap over 21 days: 856 weeks for the S&P and Nasdaq, 884 for gold and crude.
+- The signals each session uses, looked up again with plain loops, agree on 503 random session-rule pairs: the Cboe
+  ratio, the COT rank, the yield and dollar moves, Bitcoin's weekend and the expiration week.
+- 3,801 trades of each family's best rule are walked again by round 40's exit rule.
 
 ## Round 54: the strategy factory, 600 mechanisms on 6 markets (Dec 14 2026; `PREREG_R54.md`, `r54_factory.py` → `results_mnq_dec2/results_r54/`)
 

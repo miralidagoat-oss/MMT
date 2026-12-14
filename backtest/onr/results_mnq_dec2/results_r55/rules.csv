@@ -1,0 +1,127 @@
+family,market,rule,design_t,test_t,sum_2019_22,sum_2023_26,design_sessions_traded
+positioning (CFTC),NQ,2a lev 10% contrarian NQ session,2.052,0.520,10.69,-0.11,326
+options market,NQ,1a VIX/VIX3M < 0.9 long NQ session,2.009,0.022,10.59,-10.01,1194
+options market,NQ,1a VIX/VIX3M < 0.8 long NQ session,1.840,0.863,8.59,-3.70,189
+positioning (CFTC),NQ,2a lev 10% contrarian NQ day,1.839,-0.529,-3.84,-5.02,326
+options market,NQ,1a VIX/VIX3M < 0.8 long NQ day,1.685,1.193,6.81,-1.23,188
+"rates, credit, dollar",NQ,3b HYG move 1.0% NQ day,1.563,-0.113,-0.24,-0.54,82
+positioning (CFTC),GC,2c mm 20% contrarian GC day,1.461,0.899,-2.31,18.66,922
+options market,NQ,1e SKEW < p10 long NQ session,1.211,1.595,10.57,9.32,231
+scheduled flows,ES,5c triple-witching week long ES day,1.108,-0.974,-5.87,-4.20,141
+"rates, credit, dollar",NQ,3b HYG move 1.0% NQ session,1.062,-0.886,-7.31,-0.43,83
+options market,NQ,1a VIX/VIX3M < 0.85 long NQ session,1.060,0.002,2.32,-2.28,636
+scheduled flows,ES,5c triple-witching week long ES session,0.999,0.161,-3.30,5.18,154
+options market,ES,1e SKEW < p10 long ES session,0.990,1.682,12.44,8.59,227
+scheduled flows,NQ,5a options-expiration week long NQ session,0.989,-0.047,4.59,-5.38,472
+scheduled flows,NQ,5c triple-witching week long NQ session,0.983,1.266,7.59,5.12,160
+scheduled flows,ES,5a options-expiration week long ES session,0.907,-0.637,-13.26,1.84,443
+scheduled flows,NQ,5c triple-witching week long NQ day,0.889,-0.364,2.10,-5.25,143
+options market,NQ,1c VIX9D/VIX > 1.0 long NQ session,0.850,2.393,14.90,32.54,586
+"rates, credit, dollar",GC,3a 10y yield move 8bp GC session,0.777,-1.612,-7.62,-20.33,163
+"rates, credit, dollar",ES,3b HYG move 1.0% ES day,0.771,0.214,2.85,-1.21,83
+options market,NQ,1c VIX9D/VIX > 1.1 long NQ session,0.604,1.594,7.70,10.43,122
+options market,ES,1c VIX9D/VIX > 1.0 long ES session,0.516,1.382,5.34,24.91,583
+"rates, credit, dollar",NQ,3b HYG move 0.5% NQ session,0.471,-1.324,-12.97,-7.54,347
+"rates, credit, dollar",NQ,3a 10y yield move 8bp NQ day,0.449,0.123,1.30,0.20,159
+scheduled flows,ES,5e VIX expiration day long ES session,0.435,-1.667,-2.72,-13.69,91
+scheduled flows,ES,5f quarter-end long ES session,0.410,1.225,1.79,4.70,64
+scheduled flows,NQ,5e VIX expiration day long NQ session,0.398,-1.141,1.77,-10.57,96
+scheduled flows,ES,5a options-expiration week long ES day,0.387,-1.061,-7.72,-8.58,431
+options market,ES,1b VIX/VIX3M > 1.0 long ES session,0.381,1.671,11.69,11.80,166
+scheduled flows,NQ,5f quarter-end long NQ session,0.341,1.096,2.04,2.99,64
+options market,NQ,1b VIX/VIX3M > 1.05 long NQ session,0.338,1.005,3.45,6.13,60
+"rates, credit, dollar",NQ,3a 10y yield move 8bp NQ session,0.322,1.025,10.26,4.49,159
+"rates, credit, dollar",CL,3c dollar move 0.7% CL session,0.320,-0.792,-2.52,-7.57,163
+options market,NQ,1b VIX/VIX3M > 1.0 long NQ session,0.314,2.609,18.10,13.24,166
+"rates, credit, dollar",ES,3b HYG move 1.0% ES session,0.262,-0.424,-4.66,0.19,83
+positioning (CFTC),NQ,2a lev 20% contrarian NQ session,0.254,0.171,22.72,-18.35,651
+options market,ES,1c VIX9D/VIX > 1.1 long ES session,0.148,0.547,-0.59,7.92,123
+options market,NQ,1d VVIX up 10% long NQ session,0.146,3.682,10.18,21.49,87
+scheduled flows,NQ,5f quarter-end long NQ day,0.126,-0.590,-0.77,-1.76,63
+"rates, credit, dollar",NQ,3b HYG move 0.5% NQ day,0.123,-0.194,-0.86,-1.62,342
+"rates, credit, dollar",ES,3b HYG move 0.5% ES session,0.093,-0.833,-9.00,-5.57,342
+"rates, credit, dollar",NQ,3a 10y yield move 5bp NQ session,0.091,0.682,22.98,-8.59,472
+scheduled flows,NQ,5a options-expiration week long NQ day,0.084,-1.049,0.29,-15.01,453
+scheduled flows,NQ,5e VIX expiration day long NQ day,0.064,-1.426,1.74,-11.75,96
+options market,NQ,1c VIX9D/VIX > 1.1 long NQ day,0.058,0.395,-2.17,5.70,122
+Bitcoin weekend,NQ,4 Bitcoin weekend 2% NQ day,-0.007,-0.050,-0.16,-0.21,96
+"rates, credit, dollar",ES,3a 10y yield move 8bp ES day,-0.008,0.144,1.77,0.14,154
+scheduled flows,ES,5e VIX expiration day long ES day,-0.033,-1.912,-2.99,-14.73,91
+Bitcoin weekend,NQ,4 Bitcoin weekend 4% NQ day,-0.042,-1.045,0.10,-5.39,50
+options market,NQ,1e SKEW < p10 long NQ day,-0.051,0.974,8.13,1.78,231
+positioning (CFTC),GC,2c mm 20% contrarian GC session,-0.056,-0.656,5.54,-22.49,919
+options market,ES,1a VIX/VIX3M < 0.8 long ES day,-0.064,0.577,3.71,-1.08,164
+options market,NQ,1c VIX9D/VIX > 1.0 long NQ day,-0.081,0.780,0.90,11.43,583
+options market,NQ,1d VVIX up 15% long NQ session,-0.090,1.595,2.74,4.49,37
+options market,ES,1a VIX/VIX3M < 0.8 long ES session,-0.102,-0.120,3.99,-4.64,165
+Bitcoin weekend,ES,4 Bitcoin weekend 4% ES day,-0.122,-1.232,-0.87,-5.46,49
+"rates, credit, dollar",ES,3b HYG move 0.5% ES day,-0.170,0.085,2.41,-1.20,337
+options market,NQ,1b VIX/VIX3M > 1.05 long NQ day,-0.207,0.810,4.03,2.12,59
+options market,ES,1b VIX/VIX3M > 1.05 long ES session,-0.229,0.304,-2.18,5.66,60
+options market,NQ,1a VIX/VIX3M < 0.9 long NQ day,-0.239,-0.018,11.03,-11.42,1184
+options market,NQ,1a VIX/VIX3M < 0.85 long NQ day,-0.260,0.024,0.26,0.10,631
+"rates, credit, dollar",ES,3a 10y yield move 8bp ES session,-0.269,1.083,14.97,2.71,154
+options market,ES,1d VVIX up 10% long ES session,-0.293,3.018,6.82,21.11,86
+positioning (CFTC),CL,2c mm 20% contrarian CL day,-0.315,-1.040,-9.49,-11.02,704
+options market,NQ,1d VVIX up 10% long NQ day,-0.320,2.645,4.97,13.66,84
+"rates, credit, dollar",GC,3c dollar move 0.7% GC session,-0.333,-0.752,-1.04,-9.96,234
+options market,ES,1d VVIX up 15% long ES session,-0.352,1.144,3.53,2.23,37
+"rates, credit, dollar",CL,3c dollar move 0.4% CL session,-0.377,-2.271,-14.12,-37.17,525
+options market,ES,1e SKEW < p10 long ES day,-0.380,0.868,9.52,-0.84,227
+positioning (CFTC),GC,2c mm 10% contrarian GC day,-0.382,0.422,-1.59,7.59,633
+scheduled flows,ES,5f quarter-end long ES day,-0.383,-0.175,-1.38,0.54,64
+options market,ES,1a VIX/VIX3M < 0.9 long ES session,-0.478,0.202,3.96,1.63,1089
+options market,ES,1c VIX9D/VIX > 1.0 long ES day,-0.491,-0.148,-5.89,3.33,583
+Bitcoin weekend,NQ,4 Bitcoin weekend 0% NQ day,-0.521,-0.817,-2.40,-7.81,199
+positioning (CFTC),CL,2c mm 10% contrarian CL day,-0.522,-0.570,-1.26,-6.40,398
+options market,ES,1c VIX9D/VIX > 1.1 long ES day,-0.526,-0.310,-6.65,3.47,124
+positioning (CFTC),NQ,2a lev 20% contrarian NQ day,-0.537,-0.560,1.09,-12.80,645
+"rates, credit, dollar",NQ,3a 10y yield move 5bp NQ day,-0.558,0.261,17.60,-13.10,472
+positioning (CFTC),ES,2a lev 10% contrarian ES day,-0.578,-0.576,-10.47,-0.30,425
+options market,ES,1b VIX/VIX3M > 1.05 long ES day,-0.625,0.394,1.86,1.56,60
+scheduled flows,ES,5b week after expiration short ES day,-0.631,-1.391,-15.70,-5.91,411
+"rates, credit, dollar",GC,3a 10y yield move 8bp GC day,-0.653,-1.557,-7.92,-10.14,164
+"rates, credit, dollar",ES,3a 10y yield move 5bp ES session,-0.663,0.658,27.43,-11.99,451
+options market,ES,1d VVIX up 10% long ES day,-0.669,2.251,2.45,14.58,84
+scheduled flows,ES,5d roll week long ES session,-0.701,-1.405,-14.59,-0.80,151
+"rates, credit, dollar",CL,3c dollar move 0.4% CL day,-0.717,-1.393,-1.61,-21.29,655
+positioning (CFTC),CL,2c mm 20% contrarian CL session,-0.754,-0.056,-4.83,3.30,702
+"rates, credit, dollar",GC,3a 10y yield move 5bp GC session,-0.757,-1.620,-12.07,-28.02,489
+"rates, credit, dollar",GC,3a 10y yield move 5bp GC day,-0.758,-2.206,-19.96,-16.21,491
+options market,NQ,1d VVIX up 15% long NQ day,-0.767,0.740,0.20,2.28,36
+"rates, credit, dollar",GC,3c dollar move 0.7% GC day,-0.827,-0.213,5.73,-7.84,235
+options market,ES,1d VVIX up 15% long ES day,-0.839,0.476,-0.60,2.55,37
+positioning (CFTC),ES,2a lev 10% contrarian ES session,-0.919,-0.336,-6.09,-1.08,424
+options market,NQ,1b VIX/VIX3M > 1.0 long NQ day,-0.930,1.769,12.46,5.44,163
+options market,ES,1b VIX/VIX3M > 1.0 long ES day,-0.964,1.112,8.74,3.42,165
+Bitcoin weekend,ES,4 Bitcoin weekend 2% ES day,-0.982,-0.770,-1.09,-4.55,93
+"rates, credit, dollar",CL,3c dollar move 0.7% CL day,-0.994,-1.426,-3.10,-9.17,226
+options market,ES,1e SKEW > p90 short ES session,-1.011,-2.475,-20.51,-20.85,259
+options market,ES,1a VIX/VIX3M < 0.85 long ES session,-1.044,-0.438,-4.28,-3.51,568
+options market,ES,1e SKEW > p90 short ES day,-1.107,-2.068,-15.61,-13.33,257
+scheduled flows,ES,5d roll week long ES day,-1.168,-2.569,-13.99,-7.70,151
+positioning (CFTC),CL,2c mm 10% contrarian CL session,-1.338,-0.698,0.36,-12.94,398
+options market,NQ,1e SKEW > p90 short NQ day,-1.355,-1.587,-18.01,-0.52,288
+scheduled flows,NQ,5d roll week long NQ session,-1.424,-0.123,-6.49,5.32,155
+Bitcoin weekend,ES,4 Bitcoin weekend 0% ES day,-1.487,-1.323,-4.23,-11.86,196
+"rates, credit, dollar",ES,3a 10y yield move 5bp ES day,-1.490,-0.043,17.29,-18.09,452
+scheduled flows,ES,5b week after expiration short ES session,-1.506,-1.558,-16.26,-12.53,407
+scheduled flows,NQ,5b week after expiration short NQ day,-1.549,-1.108,-14.56,-1.68,439
+"rates, credit, dollar",GC,3c dollar move 0.4% GC session,-1.627,-1.684,-28.82,-14.54,678
+positioning (CFTC),NQ,2b amchg 10% with the flow NQ day,-1.632,1.193,9.82,5.59,412
+positioning (CFTC),GC,2c mm 10% contrarian GC session,-1.633,-1.510,-6.22,-24.60,631
+positioning (CFTC),NQ,2b amchg 10% with the flow NQ session,-1.672,1.889,17.26,13.45,408
+scheduled flows,NQ,5d roll week long NQ day,-1.708,-0.845,-7.38,0.77,154
+options market,NQ,1e SKEW > p90 short NQ session,-1.783,-2.005,-26.65,-1.37,294
+options market,ES,1a VIX/VIX3M < 0.85 long ES day,-1.942,-0.566,-5.10,-3.50,568
+positioning (CFTC),ES,2b amchg 20% with the flow ES session,-1.988,0.584,6.80,6.81,776
+options market,ES,1a VIX/VIX3M < 0.9 long ES day,-2.025,-0.391,0.53,-9.71,1088
+"rates, credit, dollar",GC,3c dollar move 0.4% GC day,-2.034,-0.940,-10.96,-6.14,680
+positioning (CFTC),ES,2a lev 20% contrarian ES day,-2.038,-1.399,-22.97,-9.32,705
+positioning (CFTC),NQ,2b amchg 20% with the flow NQ day,-2.188,1.283,4.77,20.47,778
+positioning (CFTC),ES,2b amchg 10% with the flow ES session,-2.191,-0.008,-14.01,13.86,397
+positioning (CFTC),ES,2a lev 20% contrarian ES session,-2.226,-0.806,-15.56,-6.62,702
+positioning (CFTC),NQ,2b amchg 20% with the flow NQ session,-2.330,1.380,10.70,22.75,778
+positioning (CFTC),ES,2b amchg 20% with the flow ES day,-2.556,0.201,-7.71,11.57,776
+positioning (CFTC),ES,2b amchg 10% with the flow ES day,-3.145,-0.318,-16.30,11.96,397
+scheduled flows,NQ,5b week after expiration short NQ session,-3.181,-1.153,-11.31,-8.17,436

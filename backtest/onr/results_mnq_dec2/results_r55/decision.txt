@@ -1,0 +1,31 @@
+Round 55 (PREREG_R55.md)
+
+check: COT reports parsed, 13874A 856 weeks 2010-07-20-2026-12-08, 209742 856 weeks 2010-07-20-2026-12-08, 088691 884 weeks 2010-01-05-2026-12-08, 067651 884 weeks 2010-01-05-2026-12-08; no gap over 21 days
+check: daily series VIX 9336 (1990-01-02-2026-12-11), VIX3M 4335 (2009-09-18-2026-12-11), VIX9D 4009 (2011-01-04-2026-12-11), VVIX 5166 (2006-03-06-2026-12-11), SKEW 9289 (1990-01-02-2026-12-11), TNX 4512 (2009-01-02-2026-12-11), HYG 4514 (2009-01-02-2026-12-11), DXY 4515 (2009-01-02-2026-12-11), BTC 4472 (2014-09-17-2026-12-14); ^TNX read as yield in percent
+check: the signals looked up again with plain loops agree on 503 random session-rule pairs (Cboe ratio, COT rank, yield move, dollar move, Bitcoin weekend, expiration week)
+luck filter: t >= 3.0 and above the random-sign maximum's 95th percentile (3.19) -> 3.19; 126 rules; design t >= 2: 2, best +2.05
+
+Each family's three best design rules (design t; test t; 2019-22 / 2023-26 sums in ADR units) - information:
+  1. options market (44 rules):
+     1a VIX/VIX3M < 0.9 long NQ session: +2.01; +0.02; +10.6 / -10.0
+     1a VIX/VIX3M < 0.8 long NQ session: +1.84; +0.86; +8.6 / -3.7
+     1a VIX/VIX3M < 0.8 long NQ day: +1.68; +1.19; +6.8 / -1.2
+  2. positioning (CFTC) (24 rules):
+     2a lev 10% contrarian NQ session: +2.05; +0.52; +10.7 / -0.1
+     2a lev 10% contrarian NQ day: +1.84; -0.53; -3.8 / -5.0
+     2c mm 20% contrarian GC day: +1.46; +0.90; -2.3 / +18.7
+  3. rates, credit, dollar (28 rules):
+     3b HYG move 1.0% NQ day: +1.56; -0.11; -0.2 / -0.5
+     3b HYG move 1.0% NQ session: +1.06; -0.89; -7.3 / -0.4
+     3a 10y yield move 8bp GC session: +0.78; -1.61; -7.6 / -20.3
+  4. Bitcoin weekend (6 rules):
+     4 Bitcoin weekend 2% NQ day: -0.01; -0.05; -0.2 / -0.2
+     4 Bitcoin weekend 4% NQ day: -0.04; -1.05; +0.1 / -5.4
+     4 Bitcoin weekend 4% ES day: -0.12; -1.23; -0.9 / -5.5
+  5. scheduled flows (24 rules):
+     5c triple-witching week long ES day: +1.11; -0.97; -5.9 / -4.2
+     5c triple-witching week long ES session: +1.00; +0.16; -3.3 / +5.2
+     5a options-expiration week long NQ session: +0.99; -0.05; +4.6 / -5.4
+check: 3,801 trades of each family's best rule and every survivor walked again by round 40's exit rule
+
+decision: no rule passes the luck filter on 2011-18 -> nothing is tested; the round ends
