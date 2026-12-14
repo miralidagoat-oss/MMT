@@ -1,0 +1,24 @@
+Round 57, step 1 (PREREG_R57.md): no 09:35 drive when the S&P is 5% or more below its 60-session high
+
+A: 1,789 sessions from 2019-12-20; pullback sessions 20.1%
+NQ: 635 sessions from 2017-01-12; pullback sessions 19.7%
+CFD: 1,519 sessions from 2011-02-15; pullback sessions 15.1%
+check: the drawdowns computed again from the raw S&P bars agree on 150 random sessions
+check: on all 300 pullback sessions with a drive and no overnight trade, a fresh evaluation with the rule takes no trade and one without it trades
+check: as now reproduces round 37's race in all four periods (A, B, NQ, CFD)
+
+Arm E, the evaluation race (pass rate % / throughput = passes per 100 sessions of chained evaluations):
+  CFD (decides): as now 39.68% / 4.969; no drive in a pullback 37.05% / 4.637; score 0.871 -> fails
+  NQ (decides): as now 40.13% / 6.255; no drive in a pullback 41.88% / 5.293; score 0.883 -> fails
+  A (information: the idea came from it): as now 40.94% / 6.439; no drive in a pullback 46.19% / 5.443; score 0.954
+  B (information: the idea came from it): as now 43.61% / 6.690; no drive in a pullback 46.28% / 6.453; score 1.024
+  arm E: fails step 1
+
+Arm F, the funded drive with its pyramid per trade at 1 MNQ (ADR units; costs in): pullback / other
+  CFD: -0.0163 (149 trades) / +0.0241 (873) -> pullback below the others
+  NQ: +0.0014 (87 trades) / +0.0221 (358) -> pullback below the others
+  MNQ A (information): +0.0402 (179 trades) / +0.0470 (378) -> pullback below the others
+  MNQ B (information): +0.0181 (82 trades) / +0.0559 (675) -> pullback below the others
+  pooled CFD + NQ: pullback average -0.0098 (236 trades); Welch t (other minus pullback) +1.18 -> arm F fails step 1
+
+decision, step 1: neither arm passes; nothing goes to your plan and nothing changes

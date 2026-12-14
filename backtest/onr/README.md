@@ -6,6 +6,12 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 57 (Dec 14 2026): skipping the 09:35 drive in a pullback fails, so nothing changes.**
+  - A pullback here means the S&P is 5% or more below its 60-session high.
+  - Evaluations: on the years the idea hadn't seen, fewer passes per 100 sessions. Scores were 0.871 (2011-16) and 0.883
+    (2017-19), where 1.05 was needed.
+  - Funded accounts: the drive was weaker in pullbacks in all four periods, but not clearly (t +1.18, where 2.0 was
+    needed). On your MNQ file it still made money in them.
 - **The broken-meter (Dec 14 2026): 17% of the way to its stop line, so keep going.**
   - It watches the book's daily result and updates after every session. Its stop line is set so a working strategy
     trips it only once every 5 years.
@@ -1022,6 +1028,54 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## Round 57: no 09:35 drive in a pullback (Dec 14 2026; `PREREG_R57.md`, `r57_pullback.py` → `results_mnq_dec2/results_r57/`)
+
+**Why:** in round 47's follow-up 4, the evaluation's drive averaged about $0 a trade on your MNQ file when the S&P was
+5% or more below its 60-session high, against +$52 to +$61 in smaller dips. That idea came from the MNQ file, so only
+the years it hadn't seen decide: the Nasdaq-100 CFD 2011-16 and NQ futures 2017-19. The MNQ file is shown for
+information only.
+
+**The rule:** on a pullback session (the S&P's last close at least 5% below its highest of the last 60 sessions), the
+09:35 drive isn't traded. That is 15-20% of sessions. The overnight trade and everything else stay the same.
+
+**Arm E, the evaluations.** The race for your Lucid 25K Flex evaluation, as in rounds 36-37 (pass rate / passes per
+100 sessions of chained evaluations):
+
+| Period | As now | No drive in a pullback | Score (1.05 needed) |
+|---|---|---|---|
+| CFD 2011-16 (decides) | 39.68% / 4.969 | 37.05% / 4.637 | 0.871, fails |
+| NQ 2017-19 (decides) | 40.13% / 6.255 | 41.88% / 5.293 | 0.883, fails |
+| MNQ 2019-22 (information) | 40.94% / 6.439 | 46.19% / 5.443 | 0.954 |
+| MNQ 2022-26 (information) | 43.61% / 6.690 | 46.28% / 6.453 | 1.024 |
+
+**Arm F, the funded drive with its pyramid,** per trade at 1 MNQ (ADR units, costs in):
+
+| Period | In a pullback | Other sessions |
+|---|---|---|
+| CFD 2011-16 (decides) | −0.016 (149 trades) | +0.024 (873) |
+| NQ 2017-19 (decides) | +0.001 (87) | +0.022 (358) |
+| MNQ 2019-22 (information) | +0.040 (179) | +0.047 (378) |
+| MNQ 2022-26 (information) | +0.018 (82) | +0.056 (675) |
+
+The decision needed the pooled CFD + NQ figures: the pullback drives averaged −0.010 (236 trades), and the Welch t of
+the other drives minus the pullback drives was +1.18, where 2.0 was needed.
+
+**Result: neither arm passes, so nothing goes to your plan and nothing changes.**
+
+**What it shows:**
+- **In the evaluations, skipping the drive slows them down.** They pass a little more often in three of four periods,
+  but sitting out 15-20% of sessions costs more time than the better pass rate saves. Passes per 100 sessions fell by
+  3.5% to 15.5% in all four periods.
+- **In the funded accounts, the drive really is weaker in pullbacks, but not reliably enough to drop.** It was weaker
+  in all four periods, but on the untouched years the gap is within chance. On your MNQ file the drive still made money
+  in pullbacks, so skipping it would have given that up.
+
+**Checks:**
+- The drawdowns were computed again from the raw S&P bars on 150 random sessions.
+- On all 300 pullback sessions with a drive and no overnight trade, an evaluation with the rule took no trade and one
+  without it traded.
+- As now reproduces round 37's race in all four periods.
 
 ## The broken-meter (Dec 14 2026; `MONITOR.md`, `broken_monitor.py` → `results_mnq_dec2/results_monitor/`)
 
