@@ -113,6 +113,28 @@ def main(dd, dres, out):
                  f"{np.percentile(s, 75):+,.0f}); worst {s.min():+,.0f}; the next {N} after a window at {USER:+,.0f} or "
                  f"worse: average {np.mean(nxt):+,.0f}, up in {100 * np.mean(np.array(nxt) > 0):.0f}% "
                  f"(after any window: {np.mean(allx):+,.0f}, up in {100 * np.mean(np.array(allx) > 0):.0f}%)")
+    # the list on your 5-minute chart holds only 16 trades (TradingView's bar limit; you read "16 trades, won 7")
+    n16 = 16
+    k16 = np.flatnonzero(x0 != 0)[-n16:]
+    now16 = float(x0[k16].sum())
+    L.append("")
+    L.append(f"Your chart's list (Lucid Flex 25K, EVAL): the last {n16} trades, {np.datetime64(int(days[k16[0]]), 'D')} to "
+             f"{np.datetime64(int(days[k16[-1]]), 'D')}: won {int((x0[k16] > 0).sum())}, net {now16:+,.0f} with no slippage")
+    h = np.flatnonzero((x0 != 0) & (days <= end))
+    t = x0[h]
+    s16 = roll(t, n16)
+    assert all(abs(sum(t[j:j + n16]) - s16[j]) < 1e-6 for j in range(0, len(s16), 89))
+    for lab, v in ((f"your panel's {USER:+,.0f}", USER), (f"the rebuilt {now16:+,.0f}", now16)):
+        ends = np.flatnonzero(s16 <= v)
+        eps = 0 if not len(ends) else 1 + int(np.sum(np.diff(ends) > 1))
+        yrs = (int(days[h[-1]]) - int(days[h[0]])) / 365.25
+        L.append(f"  {lab} or worse over {n16} trades: {100 * np.mean(s16 <= v):.1f}% of the {len(s16):,} windows from Dec "
+                 f"2019 to {END}; {eps} separate stretches, {eps / yrs:.1f} a year")
+    nxt = [t[j + n16:j + n16 + N].sum() for j in np.flatnonzero(s16 <= now16) if j + n16 + N <= len(t)]
+    allx = [t[j + n16:j + n16 + N].sum() for j in range(len(s16)) if j + n16 + N <= len(t)]
+    L.append(f"  typical {n16} trades {np.median(s16):+,.0f}; worst {s16.min():+,.0f}; the next {N} trades after {n16} at "
+             f"{now16:+,.0f} or worse: average {np.mean(nxt):+,.0f}, up in {100 * np.mean(np.array(nxt) > 0):.0f}% (after any "
+             f"{n16}: {np.mean(allx):+,.0f}, up in {100 * np.mean(np.array(allx) > 0):.0f}%)")
     import friend_ladder8 as F8
     L.append("")
     L.append(f"The same rebuild for each firm and size the indicator offers in the EVAL phase (a fresh account's bracket on "

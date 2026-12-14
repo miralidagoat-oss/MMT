@@ -41,6 +41,11 @@ History, Dec 2019 - 2026-11-20 (your MNQ file), every run of 30 consecutive trad
   0.75 tick: the rebuilt -423 or worse in 21.8% of the 1,382 windows; 53 separate stretches, 7.7 a year
   0.75 tick: typical 30 trades +1,374 (middle half -116 to +2,526); worst -7,141; the next 30 after a window at -2,100 or worse: average +137, up in 55% (after any window: +1,077, up in 72%)
 
+Your chart's list (Lucid Flex 25K, EVAL): the last 16 trades, 2026-11-18 to 2026-12-14: won 7, net -2,219 with no slippage
+  your panel's -2,100 or worse over 16 trades: 6.0% of the 1,396 windows from Dec 2019 to 2026-11-20; 14 separate stretches, 2.0 a year
+  the rebuilt -2,219 or worse over 16 trades: 5.3% of the 1,396 windows from Dec 2019 to 2026-11-20; 15 separate stretches, 2.2 a year
+  typical 16 trades +685; worst -5,281; the next 30 trades after 16 at -2,219 or worse: average +235, up in 59% (after any 16: +1,118, up in 73%)
+
 The same rebuild for each firm and size the indicator offers in the EVAL phase (a fresh account's bracket on every trade, no slippage): the last 30 trades through 2026-12-14, and how often 30 trades were at least that far down from Dec 2019 to 2026-11-20
   Lucid Flex 25K: last 30 net -414 (won 17: average win +383, average loss -532); that or worse in 21.6% of the windows, 7.8 separate stretches a year; typical +1,403, worst -7,101
   Lucid Flex 50K: last 30 net -664 (won 16: average win +941, average loss -1,122); that or worse in 27.9% of the windows, 7.4 separate stretches a year; typical +2,296, worst -14,701

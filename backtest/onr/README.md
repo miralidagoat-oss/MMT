@@ -1611,8 +1611,8 @@ failed.** They all failed the same way: two full losses came close together befo
   made $65 in those with more room.
 
 **Follow-up 3 (Dec 14 2026, information; `last30.py` → `last30.txt`): the indicator's "last 30 trades" line.** You saw
-about −$2,100 on it. The line sums the last 30 evaluation trades at the firm and size set in the indicator's inputs. It
-was rebuilt here through Dec 14, using Yahoo's bars for Dec 11 and 14 (provisional; Yahoo has no 18:00 or 18:05 bar on
+about −$2,100 on it. The line sums the last 30 evaluation trades (fewer if the chart's history is shorter) at the firm
+and size set in the indicator's inputs. It was rebuilt here through Dec 14, using Yahoo's bars for Dec 11 and 14 (provisional; Yahoo has no 18:00 or 18:05 bar on
 Dec 13).
 
 | Indicator setting (EVAL) | Last 30 trades | Won | That bad or worse, 2019-26 | Typical 30 trades | Worst |
@@ -1623,8 +1623,18 @@ Dec 13).
 | Topstep 50K (the indicator's default) | +$1,626 | 16 | 45.2%, 9.1 a year | +$2,180 | −$16,048 |
 | Topstep 150K | −$5,385 | 13 | 23.0%, 6.7 a year | +$4,213 | −$34,811 |
 
-- **Your −$2,100 most likely comes from the Topstep 25K setting.** The same 30 days in the Lucid 25K Flex
-  evaluation come to −$414.
+- ~~Your −$2,100 most likely comes from the Topstep 25K setting.~~ **Corrected the same evening:** that was wrong.
+  Your list holds 16 trades, not 30, because the 5-minute chart's history starts around Nov 17 (TradingView's bar
+  limit). It reads "16 trades, won 7". The Lucid 25K Flex rebuild of the last 16 trades (Nov 18 to Dec 14) also gives
+  7 won and −$2,219, so your panel is on your Lucid evaluation.
+- **The 16 trades against history:** 16 trades at −$2,219 or worse came in 5.3% of the 16-trade windows from Dec
+  2019 to Nov 2026: 15 separate stretches, about 2 a year. Typical 16 trades: +$685. The worst: −$5,281.
+- **Wins:** 7 of 16, where the evaluation trade's win rate of 56.4% (1,411 trades) gives 9. Two losses ($600) turned
+  into wins ($499) would make the 16 trades about even (−$21).
+- **After 16 trades this bad,** the next 30 averaged +$235 and were up 59% of the time, against +$1,118 and 73% after
+  any 16.
+- **The 15-minute chart** isn't a check: the indicator is built for 1- to 5-minute charts and says "Use a 1-5 minute
+  chart" above that.
 - **Every setting is within its normal range.** In the Lucid 25K evaluation, 30 trades at −$2,100 or worse came 13
   separate times from Dec 2019 to Nov 2026, about 2 a year.
 - **After such a stretch,** the next 30 trades averaged +$193 and were up 60% of the time, against +$1,101 and 73%
