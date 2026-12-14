@@ -1122,6 +1122,15 @@ before.**
   - the longest took 771 more (CFD 2011-14; 278 on your MNQ file, the 2023-24 one).
 - **These are typical waits, not a forecast.** The results have no memory (above), so the next session's odds are the same
   whatever came before.
+- **How often per year** (`waiting.txt`, the year-by-year table). These are runs of failed starts, counted in the year
+  they began. On your MNQ file in 2020-25, a typical year has:
+  - about 6 runs of 10 or more (4-8);
+  - about 3 runs of 15 or more (1-5);
+  - about 1 run of 20 or more (0-3);
+  - a run of 30 or more about every other year (2020: 30, 2021: 41, 2023: 47).
+
+  2026 had four runs of 15 or more before the one that began Nov 16. The years 2011-19 looked the same or a little
+  worse.
 
 **Follow-up 2 (Dec 13 2026, information; `r47_why.py` → `eval_why.txt`): why the evaluations started from Nov 16
 failed.** They all failed the same way: two full losses came close together before three wins.

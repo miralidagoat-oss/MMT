@@ -12,3 +12,23 @@ The trades (book's three legs at 1 MNQ): drawdowns still under their high 13 ses
   NQ 2017-19: 4 drawdowns; more sessions to a new high: median 16, 75th 116, 90th 295, most 414
   MNQ 2019-26: 23 drawdowns; more sessions to a new high: median 18, 75th 47, 90th 64, most 278
   pooled: 34 drawdowns; median 18, 75th 50, 90th 126, most 771; a new high within 10 more sessions in 21%, within 20 in 53%, within 60 in 79%
+
+Evaluations, year by year: runs of failed starts in a row by the year they began (10+, 15+, 20+, 30+; the longest); the MNQ file's run going on at its end is shown apart
+  CFD 2011-16 2011: 227 starts; runs of 10+ 8, 15+ 3, 20+ 1, 30+ 1; longest 60
+  CFD 2011-16 2012: 259 starts; runs of 10+ 6, 15+ 3, 20+ 1, 30+ 1; longest 44
+  CFD 2011-16 2013: 258 starts; runs of 10+ 7, 15+ 4, 20+ 2, 30+ 0; longest 26
+  CFD 2011-16 2014: 258 starts; runs of 10+ 6, 15+ 2, 20+ 1, 30+ 1; longest 52
+  CFD 2011-16 2015: 259 starts; runs of 10+ 8, 15+ 4, 20+ 2, 30+ 1; longest 32
+  CFD 2011-16 2016: 256 starts; runs of 10+ 6, 15+ 5, 20+ 2, 30+ 1; longest 36
+  NQ 2017-19 2017: 250 starts; runs of 10+ 4, 15+ 3, 20+ 3, 30+ 2; longest 42
+  NQ 2017-19 2018: 258 starts; runs of 10+ 5, 15+ 3, 20+ 1, 30+ 0; longest 22
+  NQ 2017-19 2019: 120 starts; runs of 10+ 3, 15+ 1, 20+ 1, 30+ 1; longest 44
+  MNQ 2019-26: the run going on at the end began 2026-11-16 (15 failed starts so far)
+  MNQ 2019-26 2019: 7 starts; runs of 10+ 0, 15+ 0, 20+ 0, 30+ 0; longest 0
+  MNQ 2019-26 2020: 259 starts; runs of 10+ 7, 15+ 3, 20+ 1, 30+ 1; longest 30
+  MNQ 2019-26 2021: 259 starts; runs of 10+ 4, 15+ 3, 20+ 1, 30+ 1; longest 41
+  MNQ 2019-26 2022: 258 starts; runs of 10+ 8, 15+ 5, 20+ 1, 30+ 0; longest 24
+  MNQ 2019-26 2023: 258 starts; runs of 10+ 6, 15+ 4, 20+ 3, 30+ 1; longest 47
+  MNQ 2019-26 2024: 259 starts; runs of 10+ 6, 15+ 1, 20+ 0, 30+ 0; longest 18
+  MNQ 2019-26 2025: 258 starts; runs of 10+ 7, 15+ 1, 20+ 1, 30+ 0; longest 23
+  MNQ 2019-26 2026: 241 starts; runs of 10+ 5, 15+ 4, 20+ 0, 30+ 0; longest 18

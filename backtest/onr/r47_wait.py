@@ -72,6 +72,30 @@ def main(d):
     lines.append(f"  pooled: {len(rem)} drawdowns; median {q(rem, 50):.0f}, 75th {q(rem, 75):.0f}, 90th {q(rem, 90):.0f}, "
                  f"most {max(rem)}; a new high within 10 more sessions in {100 * within[10]:.0f}%, within 20 in "
                  f"{100 * within[20]:.0f}%, within 60 in {100 * within[60]:.0f}%")
+    lines.append("")
+    lines.append("Evaluations, year by year: runs of failed starts in a row by the year they began (10+, 15+, 20+, 30+; the "
+                 "longest); the MNQ file's run going on at its end is shown apart")
+    for nm in NAMES:
+        fin = [(r["start"], r["result"]) for r in ev if r["period"] == nm and r["result"] != "open"]
+        runs, cur, first = [], 0, None
+        for dd, r in fin:
+            if r == "fail":
+                first = dd if cur == 0 else first
+                cur += 1
+            else:
+                if cur:
+                    runs.append((first, cur))
+                cur = 0
+        if cur:
+            if nm == "MNQ 2019-26":
+                lines.append(f"  {nm}: the run going on at the end began {first} ({cur} failed starts so far)")
+            else:
+                runs.append((first, cur))
+        for y in sorted({dd[:4] for dd, _ in fin}):
+            rs = [n for f, n in runs if f[:4] == y]
+            lines.append(f"  {nm} {y}: {sum(1 for dd, _ in fin if dd[:4] == y)} starts; runs of 10+ {sum(n >= 10 for n in rs)}, "
+                         f"15+ {sum(n >= 15 for n in rs)}, 20+ {sum(n >= 20 for n in rs)}, 30+ {sum(n >= 30 for n in rs)}; "
+                         f"longest {max(rs) if rs else 0}")
     txt = "\n".join(lines) + "\n"
     open(os.path.join(d, "waiting.txt"), "w").write(txt)
     print(txt, end="")
