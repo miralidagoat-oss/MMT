@@ -1,0 +1,38 @@
+Round 50 (PREREG_R50.md)
+
+check (MNQ file): late-day momentum: round 19's kernel equals its separately written py_run on all 1803 sessions
+check (MNQ file): 60-minute ORB: round 19's kernel equals its separately written py_run on all 1803 sessions
+check (MNQ file): overnight-level failed breakout: round 19's kernel equals its separately written py_run on all 1803 sessions
+check (MNQ file): the earliest-entry choice written again agrees on all 1774 sessions with an entry; the noise area at x1.5 equals round 36's entries
+entries (MNQ file, sessions with one): noise 656, noise x1.0 1025, noise x1.25 835, noise x2.0 395, A09 1718, PDL 1415, late-day momentum 1284, 60-minute ORB 857, overnight-level failed breakout 1411, Williams breakout 1637
+check (NQ 2017-19): late-day momentum: round 19's kernel equals its separately written py_run on all 649 sessions
+check (NQ 2017-19): 60-minute ORB: round 19's kernel equals its separately written py_run on all 649 sessions
+check (NQ 2017-19): overnight-level failed breakout: round 19's kernel equals its separately written py_run on all 649 sessions
+check (NQ 2017-19): the earliest-entry choice written again agrees on all 630 sessions with an entry; the noise area at x1.5 equals round 36's entries
+entries (NQ 2017-19, sessions with one): noise 238, noise x1.0 344, noise x1.25 289, noise x2.0 159, A09 611, PDL 495, late-day momentum 426, 60-minute ORB 309, overnight-level failed breakout 514, Williams breakout 571
+check (CFD 2011-16): late-day momentum: round 19's kernel equals its separately written py_run on all 1584 sessions
+check (CFD 2011-16): 60-minute ORB: round 19's kernel equals its separately written py_run on all 1584 sessions
+check (CFD 2011-16): overnight-level failed breakout: round 19's kernel equals its separately written py_run on all 1584 sessions
+check (CFD 2011-16): the earliest-entry choice written again agrees on all 1550 sessions with an entry; the noise area at x1.5 equals round 36's entries
+entries (CFD 2011-16, sessions with one): noise 585, noise x1.0 915, noise x1.25 733, noise x2.0 376, A09 1510, PDL 1230, late-day momentum 1059, 60-minute ORB 751, overnight-level failed breakout 1210, Williams breakout 1415
+check: as now through the class equals account.run_eval on every start of all four periods; 32 started / passed counts of rounds 36, 37 and 39 reproduced exactly
+
+pass rate / passes per 100 slot sessions (score); dry stretches per 250 sessions (share inside them):
+  as now: A 40.9% / 6.44 (1.00); dry 4.27 (37%); B 43.6% / 6.69 (1.00); dry 4.63 (40%); NQ 40.1% / 6.26 (1.00); dry 4.72 (44%); CFD 39.7% / 4.97 (1.00); dry 5.27 (53%)
+  N1: A 41.9% / 7.23 (1.15); dry 3.94 (34%); B 50.2% / 7.08 (1.22); dry 4.14 (33%); NQ 38.1% / 5.83 (0.88); dry 3.54 (38%); CFD 38.7% / 5.57 (1.09); dry 4.94 (50%)
+  N1 + A09: A 41.1% / 7.06 (1.10); dry 4.27 (38%); B 49.7% / 8.33 (1.42); dry 3.89 (31%); NQ 37.4% / 6.70 (1.00); dry 3.54 (32%); CFD 38.4% / 6.76 (1.32); dry 4.28 (40%)
+  N1 + PDL: A 37.5% / 6.23 (0.89); dry 2.95 (33%); B 45.5% / 8.17 (1.27); dry 3.41 (27%); NQ 34.9% / 6.42 (0.89); dry 3.15 (33%); CFD 37.9% / 6.43 (1.24); dry 5.10 (45%)
+  N1 + late-day momentum: A 42.9% / 7.24 (1.18); dry 3.28 (30%); B 49.5% / 7.08 (1.20); dry 4.38 (34%); NQ 39.0% / 5.99 (0.93); dry 3.94 (37%); CFD 37.4% / 5.57 (1.06); dry 4.61 (48%)
+  N1 + 60-minute ORB: A 40.6% / 6.98 (1.07); dry 3.28 (35%); B 49.2% / 7.38 (1.24); dry 3.89 (32%); NQ 39.0% / 6.80 (1.06); dry 2.76 (26%); CFD 36.5% / 5.57 (1.03); dry 4.61 (48%)
+  N1 + overnight-level failed breakout: A 39.5% / 7.33 (1.10); dry 4.59 (37%); B 43.3% / 7.18 (1.07); dry 4.38 (38%); NQ 38.5% / 6.92 (1.06); dry 3.54 (39%); CFD 38.6% / 6.43 (1.26); dry 4.61 (43%)
+  N1 + Williams breakout: A 37.0% / 6.93 (0.97); dry 3.61 (35%); B 45.5% / 8.17 (1.27); dry 3.41 (29%); NQ 41.1% / 6.48 (1.06); dry 3.94 (33%); CFD 36.6% / 6.36 (1.18); dry 4.61 (44%)
+  N1 + all six: A 37.3% / 6.27 (0.89); dry 3.94 (37%); B 42.2% / 7.77 (1.13); dry 3.41 (33%); NQ 38.4% / 7.13 (1.09); dry 2.76 (26%); CFD 36.9% / 6.82 (1.28); dry 4.77 (43%)
+  N1, band x1: A 40.2% / 7.06 (1.08); dry 4.27 (36%); B 50.1% / 7.58 (1.30); dry 4.63 (35%); NQ 41.2% / 6.63 (1.09); dry 3.94 (35%); CFD 36.8% / 5.83 (1.09); dry 4.77 (48%)
+  N1, band x1.25: A 40.9% / 7.05 (1.10); dry 4.27 (36%); B 49.4% / 7.18 (1.21); dry 4.38 (33%); NQ 40.3% / 6.09 (0.98); dry 3.94 (40%); CFD 36.6% / 5.36 (1.00); dry 4.94 (50%)
+  N1, band x2: A 41.1% / 6.84 (1.07); dry 4.27 (36%); B 47.3% / 7.48 (1.21); dry 4.38 (33%); NQ 40.9% / 6.15 (1.00); dry 3.94 (41%); CFD 39.9% / 5.29 (1.07); dry 4.61 (50%)
+rule 1 (2019-22): 5 of the 10 new candidates qualify: N1 + late-day momentum, N1 + A09, N1, band x1.25, N1 + 60-minute ORB, N1, band x2
+rule 2, B: N1 + late-day momentum 49.46% / 7.083, score 1.201 -> holds
+rule 2, NQ: N1 + late-day momentum 39.01% / 5.992, score 0.931 -> fails
+rule 2, CFD: N1 + late-day momentum 37.44% / 5.568, score 1.057 -> fails
+pick: N1 + late-day momentum -> fails confirmation
+information: other half-A qualifiers that would also pass all three confirmations: none

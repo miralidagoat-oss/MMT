@@ -6,6 +6,10 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 50 (Dec 14 2026): more sleeves on N1's quiet sessions fail, and so does tuning its band.**
+  - They make evaluations faster everywhere, and 2022-26 looks good for every version.
+  - On 2017-19 and 2011-16 the extra trades lower the pass rate, so nothing passes all four periods.
+  - N1 stays a lead in the forward test.
 - **Round 49 (Dec 14 2026): no evaluation version shortens dry stretches without costing money, and your flip idea
   loses.**
   - As now, about 40% of sessions sit inside a dry stretch: 15 or more sessions with no evaluation passing, 4-5 a year.
@@ -986,6 +990,53 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## Round 50: N1 with more sleeves, and N1's band tuned (Dec 14 2026; `PREREG_R50.md`, `r50_sleeves.py` → `results_mnq_dec2/results_r50/`)
+
+You asked whether N1 can be made to work by giving the evaluation more sleeves, as the book has.
+
+**The setup.** On a quiet session (no overnight trade, no drive, not a half day), the evaluation takes the first sleeve
+to fire. The choice is among the noise area and one or all of round 39's six sleeves, each with its own entry and time
+exit and the evaluation's bracket. N1's own noise band was also tried at × 1.0, × 1.25 and × 2.0.
+
+Each cell gives pass rate / passes per 100 slot sessions (score against as now), then dry stretches per 250 sessions.
+
+| Version | Half A (2019-22) | Half B (2022-26) | NQ 2017-19 | CFD 2011-16 |
+|---|---|---|---|---|
+| As now | 40.9% / 6.44; 4.27 | 43.6% / 6.69; 4.63 | 40.1% / 6.26; 4.72 | 39.7% / 4.97; 5.27 |
+| N1 (round 36) | 41.9% / 7.23 (1.15); 3.94 | 50.2% / 7.08 (1.22); 4.14 | 38.1% / 5.83 (0.88); 3.54 | 38.7% / 5.57 (1.09); 4.94 |
+| N1 + A09 | 41.1% / 7.06 (1.10); 4.27 | 49.7% / 8.33 (1.42); 3.89 | 37.4% / 6.70 (1.00); 3.54 | 38.4% / 6.76 (1.32); 4.28 |
+| N1 + PDL | 37.5% / 6.23 (0.89); 2.95 | 45.5% / 8.17 (1.27); 3.41 | 34.9% / 6.42 (0.89); 3.15 | 37.9% / 6.43 (1.24); 5.10 |
+| N1 + late-day momentum | 42.9% / 7.24 (1.18); 3.28 | 49.5% / 7.08 (1.20); 4.38 | 39.0% / 5.99 (0.93); 3.94 | 37.4% / 5.57 (1.06); 4.61 |
+| N1 + 60-minute ORB | 40.6% / 6.98 (1.07); 3.28 | 49.2% / 7.38 (1.24); 3.89 | 39.0% / 6.80 (1.06); 2.76 | 36.5% / 5.57 (1.03); 4.61 |
+| N1 + overnight-level failed breakout | 39.5% / 7.33 (1.10); 4.59 | 43.3% / 7.18 (1.07); 4.38 | 38.5% / 6.92 (1.06); 3.54 | 38.6% / 6.43 (1.26); 4.61 |
+| N1 + Williams breakout | 37.0% / 6.93 (0.97); 3.61 | 45.5% / 8.17 (1.27); 3.41 | 41.1% / 6.48 (1.06); 3.94 | 36.6% / 6.36 (1.18); 4.61 |
+| N1 + all six | 37.3% / 6.27 (0.89); 3.94 | 42.2% / 7.77 (1.13); 3.41 | 38.4% / 7.13 (1.09); 2.76 | 36.9% / 6.82 (1.28); 4.77 |
+| N1, band × 1.0 | 40.2% / 7.06 (1.08); 4.27 | 50.1% / 7.58 (1.30); 4.63 | 41.2% / 6.63 (1.09); 3.94 | 36.8% / 5.83 (1.09); 4.77 |
+| N1, band × 1.25 | 40.9% / 7.05 (1.10); 4.27 | 49.4% / 7.18 (1.21); 4.38 | 40.3% / 6.09 (0.98); 3.94 | 36.6% / 5.36 (1.00); 4.94 |
+| N1, band × 2.0 | 41.1% / 6.84 (1.07); 4.27 | 47.3% / 7.48 (1.21); 4.38 | 40.9% / 6.15 (1.00); 3.94 | 39.9% / 5.29 (1.07); 4.61 |
+
+**Decision.** 5 of the 10 new versions qualify on half A.
+- The pick, N1 + late-day momentum (score 1.18), holds on half B (1.20).
+- It fails on NQ 2017-19 (39.0% against 40.1%, score 0.93) and on the CFD 2011-16 years (37.4% against 39.7%).
+- None of the other qualifiers would pass all three confirmations either.
+- Nothing changes.
+
+**The pattern, the same as rounds 36-39:**
+- **More sleeves make evaluations faster in every period.** Throughput rises by up to 30%.
+- **The extra trades are weaker on 2017-19 and 2011-16,** so the pass rate falls there by 1-3 points.
+- **2022-26 flatters every version,** with pass rates of 42-50% against 43.6%.
+- **Dry stretches:** the best mixes cut them by 10-40% in some periods, and none in all four.
+
+N1 stays as it is, as lead 3 of the forward test. New sessions are the fair judge.
+
+**Checks:**
+- As now, run through the class, equals `account.run_eval` on every start.
+- 32 started and passed counts from rounds 36, 37 and 39 are reproduced exactly.
+- The earliest-entry choice, written again, agrees on every session with an entry: 1,774 (MNQ), 630 (NQ) and 1,550
+  (CFD).
+- The noise area at × 1.5 equals round 36's entries.
+- Round 19's kernels equal their separately written versions.
 
 ## Round 49: dry stretches, and flipping to the inverse in a dry stretch (Dec 14 2026; `PREREG_R49.md`, `r49_dry.py` → `results_mnq_dec2/results_r49/`)
 
