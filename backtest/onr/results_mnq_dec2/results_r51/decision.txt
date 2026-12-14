@@ -1,0 +1,23 @@
+Round 51 (PREREG_R51.md)
+
+check: at the paper's setting the kernel equals round 44's s_noise on every session of all four markets; round 44's S&P + Nasdaq Sharpes reproduced (-0.18 on 2011-18, +0.67 on 2019-26)
+check: the average price since 09:30 and the 21-session sigma written again in plain Python agree on 40 sessions of every market
+
+Design 2011-18: each market's pick (best median Sharpe of the setting and its neighbours) and the paper's setting for comparison
+  NQ: pick L21 m1.5 every60 band (design Sharpe +0.89, robust +0.74); paper L14 m1 every30 band +0.27; best single setting L21 m1.5 every60 band +0.89; settings positive 64 of 72
+  ES: pick L21 m1.5 every60 trail (design Sharpe +0.16, robust +0.16); paper L14 m1 every30 band -0.61; best single setting L21 m1.5 every30 hold +0.26; settings positive 17 of 72
+  GC: pick L10 m1.5 every30 band (design Sharpe -0.12, robust -0.12); paper L14 m1 every30 band -0.46; best single setting L14 m1.5 every30 band -0.07; settings positive 0 of 72
+  CL: pick L21 m1.5 every30 hold (design Sharpe +0.79, robust +0.77); paper L14 m1 every30 band +0.33; best single setting L21 m1.5 every30 hold +0.79; settings positive 61 of 72
+check: 6,467 trades of the four picks walked again by round 40's exit rule and adding up to the kernel
+
+Test 2019 - Nov 2026, once, the picks only (Sharpe whole test; 2019-22; 2023-26):
+  NQ sleeve (L21 m1.5 every60 band): +0.68; +0.73; +0.62 -> passes (the paper's setting: +0.90; +0.87; +0.93)
+  ES sleeve (L21 m1.5 every60 trail): +0.15; +0.24; +0.06 -> fails (the paper's setting: +0.38; +0.69; +0.07)
+  GC sleeve (L10 m1.5 every30 band): +0.08; +0.03; +0.12 -> fails (the paper's setting: +0.14; -0.11; +0.42)
+  CL sleeve (L21 m1.5 every30 hold): -0.76; -0.38; -1.10 -> fails (the paper's setting: -1.01; -0.98; -1.04)
+  NQ sleeve: daily correlation with the ONR book on 2019-26 +0.19 (1609 sessions)
+  ES sleeve: daily correlation with the ONR book on 2019-26 +0.14 (1719 sessions)
+  GC sleeve: daily correlation with the ONR book on 2019-26 -0.01 (1664 sessions)
+  CL sleeve: daily correlation with the ONR book on 2019-26 -0.01 (1754 sessions)
+the noise book (NQ at equal risk): test +0.68; +0.73; +0.62; correlation with ONR +0.19 -> fails step 1
+information: all four picks at equal risk, test -0.02; +0.24; -0.24; design +0.75

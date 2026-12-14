@@ -6,6 +6,11 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 51 (Dec 14 2026): the noise area as its own book fails step 1.**
+  - On the Nasdaq it is a real and lasting edge: positive on 2011-18 and on 2019-26 (+0.68 tuned, +0.90 at the paper's
+    setting).
+  - It does not carry to the S&P, gold or crude, so the book is the Nasdaq sleeve alone, short of the 1.0 bar and of
+    ONR's +1.86.
 - **Round 50 (Dec 14 2026): more sleeves on N1's quiet sessions fail, and so does tuning its band.**
   - They make evaluations faster everywhere, and 2022-26 looks good for every version.
   - On 2017-19 and 2011-16 the extra trades lower the pass rate, so nothing passes all four periods.
@@ -990,6 +995,52 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## Round 51: the noise book as its own strategy, step 1 (Dec 14 2026; `PREREG_R51.md`, `r51_noisebook.py` → `results_mnq_dec2/results_r51/`)
+
+You asked for N1's noise area to be built as a complete strategy of its own, with sleeves, tuned and judged like the
+ONR book, because the noise band "has lasted decades".
+
+**The setup.**
+- **Sleeves:** one noise-area sleeve per market (Nasdaq, S&P, gold, crude), on round 40's 1-minute data, January 2011 –
+  November 2026.
+- **Settings:** 72 per market:
+  - lookback 10, 14 or 21 sessions;
+  - band × 0.75 to × 1.5;
+  - checks every 30 or 60 minutes;
+  - exit back inside the band, a trail at the band or the session's average price, or hold to 16:00.
+- **Pick:** on 2011-18, by the median Sharpe of a setting and its neighbours.
+- **Test:** 2019-26, once.
+
+Sharpe after Lucid's costs and a tick a fill, ADR units:
+
+| Market | Pick (2011-18) | Design 2011-18 | Test 2019-26 | 2019-22 | 2023-26 | Paper's setting, test | With ONR |
+|---|---|---|---|---|---|---|---|
+| Nasdaq | 21 sessions, × 1.5, hourly, band exit | +0.89 (64 of 72 settings positive) | **+0.68** | +0.73 | +0.62 | +0.90 | +0.19 |
+| S&P | 21, × 1.5, hourly, trail | +0.16 (17 of 72) | +0.15 | +0.24 | +0.06 | +0.38 | +0.14 |
+| Gold | 10, × 1.5, half-hourly, band | −0.12 (0 of 72) | +0.08 | +0.03 | +0.12 | +0.14 | −0.01 |
+| Crude | 21, × 1.5, half-hourly, hold | +0.79 (61 of 72) | −0.76 | −0.38 | −1.10 | −1.01 | −0.01 |
+
+**Decision.** Only the Nasdaq sleeve passes; it needed a test Sharpe ≥ 0.5 and both halves positive. The book is
+therefore the Nasdaq sleeve alone, at +0.68, against the 1.0 the rule asks for, so it fails step 1. Step 2 (its own
+evaluation, funded accounts and your plan) is not run. All four picks together make −0.02 on the test.
+
+**What it shows:**
+- **On the Nasdaq the noise band is a real and lasting edge.** It is positive in nearly every setting on 2011-18, and
+  positive in both halves of 2019-26.
+- **The edge is modest.** It is weaker than ONR's +1.86 on the same years, though steadier than ONR before 2019
+  (+0.1 to +0.4).
+- **Tuning did not help.** The paper's own setting beat the pick on 2019-26 (+0.90 against +0.68).
+- **It does not travel.** The S&P was weak, gold had no edge, and crude's 2011-18 edge reversed.
+- **As a separate prop business** it was tried on Dec 2 ("A second prop strategy beside ONR"): +$43 to +$279 per
+  evaluation bought.
+- **Its best use so far** is inside ONR's evaluation on quiet sessions (N1), which the forward test is following.
+
+**Checks:**
+- At the paper's setting the kernel equals round 44's `s_noise` on every session of all four markets, and round 44's
+  S&P + Nasdaq Sharpes are reproduced (−0.18 and +0.67).
+- 6,467 trades of the picks are walked again by round 40's exit rule and add up to the kernel.
+- σ and the average price, written again in plain Python, agree on 40 sessions of every market.
 
 ## Round 50: N1 with more sleeves, and N1's band tuned (Dec 14 2026; `PREREG_R50.md`, `r50_sleeves.py` → `results_mnq_dec2/results_r50/`)
 
