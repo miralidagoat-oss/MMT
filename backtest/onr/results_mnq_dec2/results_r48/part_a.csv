@@ -1,26 +1,26 @@
 period,candidate,started,passed,pass_pct,chain_passes,chain_sessions,throughput,sessions_to_pass
-A,as now,762,316,41.47,949,15230,6.231,7.0
-A,drive: out at 10:30 unless 0.00 ADR up,762,320,41.99,755,15550,4.855,8.0
-A,drive: out at 10:30 unless 0.10 ADR up,762,351,46.06,738,15230,4.846,9.0
-A,drive: out at 11:30 unless 0.00 ADR up,762,342,44.88,757,15110,5.01,9.0
-A,drive: out at 11:30 unless 0.10 ADR up,762,318,41.73,737,15110,4.878,9.0
-A,drive: out at 13:00 unless 0.00 ADR up,762,307,40.29,907,15330,5.917,7.0
-A,drive: out at 13:00 unless 0.10 ADR up,762,306,40.16,927,15230,6.087,7.0
-A,overnight: out at 00:00 unless 0.00 ADR up,762,267,35.04,788,15230,5.174,7.0
-A,overnight: out at 00:00 unless 0.10 ADR up,762,264,34.65,769,15050,5.11,7.0
-A,overnight: out at 04:00 unless 0.00 ADR up,762,277,36.35,929,15230,6.1,7.0
-A,overnight: out at 04:00 unless 0.10 ADR up,762,276,36.22,889,15230,5.837,7.0
-B,as now,1025,459,44.78,1360,20330,6.69,6.0
-B,drive: out at 10:30 unless 0.00 ADR up,1025,479,46.73,1159,20330,5.701,7.0
-B,drive: out at 10:30 unless 0.10 ADR up,1025,470,45.85,1059,20330,5.209,8.0
-B,drive: out at 11:30 unless 0.00 ADR up,1025,433,42.24,1217,20330,5.986,7.0
-B,drive: out at 11:30 unless 0.10 ADR up,1025,444,43.32,1177,20330,5.789,7.0
-B,drive: out at 13:00 unless 0.00 ADR up,1025,465,45.37,1396,20330,6.867,7.0
-B,drive: out at 13:00 unless 0.10 ADR up,1025,460,44.88,1382,20330,6.798,7.0
-B,overnight: out at 00:00 unless 0.00 ADR up,1025,463,45.17,1248,20330,6.139,7.0
-B,overnight: out at 00:00 unless 0.10 ADR up,1025,459,44.78,1212,20330,5.962,7.0
-B,overnight: out at 04:00 unless 0.00 ADR up,1025,454,44.29,1335,20330,6.567,7.0
-B,overnight: out at 04:00 unless 0.10 ADR up,1025,447,43.61,1275,20330,6.272,7.0
+A,as now,762,312,40.94,969,15050,6.439,7.0
+A,drive: out at 10:30 unless 0.00 ADR up,762,327,42.91,775,15550,4.984,8.0
+A,drive: out at 10:30 unless 0.10 ADR up,762,353,46.33,758,15110,5.017,9.0
+A,drive: out at 11:30 unless 0.00 ADR up,762,338,44.36,737,15210,4.845,9.0
+A,drive: out at 11:30 unless 0.10 ADR up,762,314,41.21,737,15210,4.845,8.0
+A,drive: out at 13:00 unless 0.00 ADR up,762,308,40.42,907,15070,6.019,7.0
+A,drive: out at 13:00 unless 0.10 ADR up,762,307,40.29,927,15070,6.151,7.0
+A,overnight: out at 00:00 unless 0.00 ADR up,762,256,33.6,788,15230,5.174,7.0
+A,overnight: out at 00:00 unless 0.10 ADR up,762,258,33.86,789,15230,5.181,7.0
+A,overnight: out at 04:00 unless 0.00 ADR up,762,274,35.96,929,15230,6.1,7.0
+A,overnight: out at 04:00 unless 0.10 ADR up,762,275,36.09,909,15230,5.968,7.0
+B,as now,1025,447,43.61,1360,20330,6.69,6.0
+B,drive: out at 10:30 unless 0.00 ADR up,1025,460,44.88,1139,20330,5.603,7.0
+B,drive: out at 10:30 unless 0.10 ADR up,1025,458,44.68,1019,20330,5.012,8.0
+B,drive: out at 11:30 unless 0.00 ADR up,1025,420,40.98,1177,20330,5.789,7.0
+B,drive: out at 11:30 unless 0.10 ADR up,1025,444,43.32,1097,20330,5.396,7.0
+B,drive: out at 13:00 unless 0.00 ADR up,1025,448,43.71,1316,20330,6.473,7.0
+B,drive: out at 13:00 unless 0.10 ADR up,1025,446,43.51,1322,20330,6.503,7.0
+B,overnight: out at 00:00 unless 0.00 ADR up,1025,450,43.9,1188,20330,5.844,7.0
+B,overnight: out at 00:00 unless 0.10 ADR up,1025,448,43.71,1179,20330,5.799,7.0
+B,overnight: out at 04:00 unless 0.00 ADR up,1025,446,43.51,1335,20330,6.567,7.0
+B,overnight: out at 04:00 unless 0.10 ADR up,1025,440,42.93,1255,20330,6.173,7.0
 NQ,as now,628,252,40.13,780,12470,6.255,7.0
 NQ,drive: out at 10:30 unless 0.00 ADR up,628,218,34.71,599,12470,4.804,7.0
 NQ,drive: out at 10:30 unless 0.10 ADR up,628,221,35.19,499,12470,4.002,9.0

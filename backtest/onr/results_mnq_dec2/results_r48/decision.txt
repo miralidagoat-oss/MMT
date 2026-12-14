@@ -1,41 +1,41 @@
 Round 48 (PREREG_R48.md)
 
-check (MNQ file): the evaluation trade's exit with a fresh bracket, written again over the raw bars, equals the main one on 9003 session-candidate pairs
+check (MNQ file): the evaluation trade's exit with a fresh bracket, written again over the raw bars, equals the main one on 8991 session-candidate pairs
 check (NQ 2017-19): the evaluation trade's exit with a fresh bracket, written again over the raw bars, equals the main one on 3113 session-candidate pairs
 check: the evaluation as now through this round's class equals account.run_eval on every start
 
 Part A, the no-progress exit (pass rate / passes per 100 slot sessions (score)):
-  as now, A: 41.47% / 6.231
-  as now, B: 44.78% / 6.690
+  as now, A: 40.94% / 6.439
+  as now, B: 43.61% / 6.690
   as now, NQ: 40.13% / 6.255
-  drive: out at 10:30 unless 0.00 ADR up: A 41.99% / 4.855 (0.789); B 46.73% / 5.701 (0.889); NQ 34.71% / 4.804 (0.664)
-  drive: out at 10:30 unless 0.10 ADR up: A 46.06% / 4.846 (0.864); B 45.85% / 5.209 (0.797); NQ 35.19% / 4.002 (0.561)
-  drive: out at 11:30 unless 0.00 ADR up: A 44.88% / 5.010 (0.870); B 42.24% / 5.986 (0.844); NQ 39.81% / 5.506 (0.873)
-  drive: out at 11:30 unless 0.10 ADR up: A 41.73% / 4.878 (0.788); B 43.32% / 5.789 (0.837); NQ 43.11% / 5.774 (0.992)
-  drive: out at 13:00 unless 0.00 ADR up: A 40.29% / 5.917 (0.922); B 45.37% / 6.867 (1.040); NQ 41.56% / 6.154 (1.019)
-  drive: out at 13:00 unless 0.10 ADR up: A 40.16% / 6.087 (0.946); B 44.88% / 6.798 (1.018); NQ 42.99% / 6.316 (1.082)
+  drive: out at 10:30 unless 0.00 ADR up: A 42.91% / 4.984 (0.811); B 44.88% / 5.603 (0.862); NQ 34.71% / 4.804 (0.664)
+  drive: out at 10:30 unless 0.10 ADR up: A 46.33% / 5.017 (0.882); B 44.68% / 5.012 (0.768); NQ 35.19% / 4.002 (0.561)
+  drive: out at 11:30 unless 0.00 ADR up: A 44.36% / 4.845 (0.815); B 40.98% / 5.789 (0.813); NQ 39.81% / 5.506 (0.873)
+  drive: out at 11:30 unless 0.10 ADR up: A 41.21% / 4.845 (0.757); B 43.32% / 5.396 (0.801); NQ 43.11% / 5.774 (0.992)
+  drive: out at 13:00 unless 0.00 ADR up: A 40.42% / 6.019 (0.923); B 43.71% / 6.473 (0.970); NQ 41.56% / 6.154 (1.019)
+  drive: out at 13:00 unless 0.10 ADR up: A 40.29% / 6.151 (0.940); B 43.51% / 6.503 (0.970); NQ 42.99% / 6.316 (1.082)
   drive, rule 1 (half A): 0 qualify
   drive: nothing qualifies on half A
-  overnight: out at 00:00 unless 0.00 ADR up: A 35.04% / 5.174 (0.702); B 45.17% / 6.139 (0.926); NQ 35.09% / 5.659 (0.791)
-  overnight: out at 00:00 unless 0.10 ADR up: A 34.65% / 5.110 (0.685); B 44.78% / 5.962 (0.891); NQ 35.25% / 5.659 (0.795)
-  overnight: out at 04:00 unless 0.00 ADR up: A 36.35% / 6.100 (0.858); B 44.29% / 6.567 (0.971); NQ 35.89% / 5.473 (0.782)
-  overnight: out at 04:00 unless 0.10 ADR up: A 36.22% / 5.837 (0.818); B 43.61% / 6.272 (0.913); NQ 36.36% / 5.497 (0.796)
+  overnight: out at 00:00 unless 0.00 ADR up: A 33.60% / 5.174 (0.659); B 43.90% / 5.844 (0.879); NQ 35.09% / 5.659 (0.791)
+  overnight: out at 00:00 unless 0.10 ADR up: A 33.86% / 5.181 (0.665); B 43.71% / 5.799 (0.869); NQ 35.25% / 5.659 (0.795)
+  overnight: out at 04:00 unless 0.00 ADR up: A 35.96% / 6.100 (0.832); B 43.51% / 6.567 (0.979); NQ 35.89% / 5.473 (0.782)
+  overnight: out at 04:00 unless 0.10 ADR up: A 36.09% / 5.968 (0.817); B 42.93% / 6.173 (0.908); NQ 36.36% / 5.497 (0.796)
   overnight, rule 1 (half A): 0 qualify
   overnight: nothing qualifies on half A
 
 Part B, ADR trailing stops on the funded legs (net in ADR units at 1 MNQ; change against the leg as built):
-check (MNQ half A): the trailing legs written again over the raw bars equal the main ones on 3042 trade-candidate pairs; with the trail off they equal the published legs on every session
-check (MNQ half B): the trailing legs written again over the raw bars equal the main ones on 3873 trade-candidate pairs; with the trail off they equal the published legs on every session
+check (MNQ half A): the trailing legs written again over the raw bars equal the main ones on 3000 trade-candidate pairs; with the trail off they equal the published legs on every session
+check (MNQ half B): the trailing legs written again over the raw bars equal the main ones on 3849 trade-candidate pairs; with the trail off they equal the published legs on every session
 check (NQ 2017-19): the trailing legs written again over the raw bars equal the main ones on 2463 trade-candidate pairs; with the trail off they equal the published legs on every session
 check (CFD 2011-16): the trailing legs written again over the raw bars equal the main ones on 5841 trade-candidate pairs; with the trail off they equal the published legs on every session
-  overnight as built: A +7.48, B +7.18, NQ -10.09, CFD +6.17
-  overnight: trail 0.25 ADR once 0.25 ADR up: A -5.24, B -10.91, NQ +2.62, CFD -4.38
-  overnight: trail 0.5 ADR once 0.25 ADR up: A -1.70, B -5.67, NQ +2.77, CFD -2.48
-  overnight: trail 0.25 ADR once 0.5 ADR up: A +1.88, B -7.09, NQ +1.47, CFD -1.38
-  overnight: trail 0.5 ADR once 0.5 ADR up: A -0.23, B -4.51, NQ +1.25, CFD -1.07
-  overnight: trail 0.25 ADR once 0.75 ADR up: A -0.76, B -1.87, NQ +1.43, CFD -2.60
-  overnight: trail 0.5 ADR once 0.75 ADR up: A -1.44, B -2.43, NQ +0.56, CFD -2.20
-  overnight pick: overnight: trail 0.25 ADR once 0.5 ADR up (half A +1.88) -> fails confirmation (B -7.09, NQ +1.47, CFD -1.38)
+  overnight as built: A +8.85, B +5.46, NQ -10.09, CFD +6.17
+  overnight: trail 0.25 ADR once 0.25 ADR up: A -6.79, B -11.17, NQ +2.62, CFD -4.38
+  overnight: trail 0.5 ADR once 0.25 ADR up: A -2.81, B -5.97, NQ +2.77, CFD -2.48
+  overnight: trail 0.25 ADR once 0.5 ADR up: A +0.88, B -7.32, NQ +1.47, CFD -1.38
+  overnight: trail 0.5 ADR once 0.5 ADR up: A -0.98, B -4.60, NQ +1.25, CFD -1.07
+  overnight: trail 0.25 ADR once 0.75 ADR up: A -1.75, B -1.95, NQ +1.43, CFD -2.60
+  overnight: trail 0.5 ADR once 0.75 ADR up: A -2.19, B -2.32, NQ +0.56, CFD -2.20
+  overnight pick: overnight: trail 0.25 ADR once 0.5 ADR up (half A +0.88) -> fails confirmation (B -7.32, NQ +1.47, CFD -1.38)
   IB as built: A +17.63, B +20.54, NQ +4.61, CFD -4.05
   IB: no target, trail 0.25 ADR once 0.25 ADR up: A -9.73, B -1.84, NQ -2.96, CFD +5.04
   IB: no target, trail 0.25 ADR once 0.5 ADR up: A -0.41, B +4.21, NQ +1.91, CFD +5.15

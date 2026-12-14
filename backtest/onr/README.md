@@ -993,42 +993,42 @@ not yet x ADR in its favour exits at the next bar's open.
 
 | Candidate | Half A: pass rate / passes per 100 slot sessions (score) | Half B | NQ 2017-19 |
 |---|---|---|---|
-| As now | 41.47% / 6.23 | 44.78% / 6.69 | 40.13% / 6.26 |
-| Drive, out at 10:30 unless up | 41.99% / 4.86 (0.79) | 46.73% / 5.70 (0.89) | 34.71% / 4.80 (0.66) |
-| Drive, out at 10:30 unless 0.10 ADR up | 46.06% / 4.85 (0.86) | 45.85% / 5.21 (0.80) | 35.19% / 4.00 (0.56) |
-| Drive, out at 11:30 unless up | 44.88% / 5.01 (0.87) | 42.24% / 5.99 (0.84) | 39.81% / 5.51 (0.87) |
-| Drive, out at 11:30 unless 0.10 ADR up | 41.73% / 4.88 (0.79) | 43.32% / 5.79 (0.84) | 43.11% / 5.77 (0.99) |
-| Drive, out at 13:00 unless up | 40.29% / 5.92 (0.92) | 45.37% / 6.87 (1.04) | 41.56% / 6.15 (1.02) |
-| Drive, out at 13:00 unless 0.10 ADR up | 40.16% / 6.09 (0.95) | 44.88% / 6.80 (1.02) | 42.99% / 6.32 (1.08) |
-| Overnight, out at 00:00 unless up | 35.04% / 5.17 (0.70) | 45.17% / 6.14 (0.93) | 35.09% / 5.66 (0.79) |
-| Overnight, out at 00:00 unless 0.10 ADR up | 34.65% / 5.11 (0.69) | 44.78% / 5.96 (0.89) | 35.25% / 5.66 (0.80) |
-| Overnight, out at 04:00 unless up | 36.35% / 6.10 (0.86) | 44.29% / 6.57 (0.97) | 35.89% / 5.47 (0.78) |
-| Overnight, out at 04:00 unless 0.10 ADR up | 36.22% / 5.84 (0.82) | 43.61% / 6.27 (0.91) | 36.36% / 5.50 (0.80) |
+| As now | 40.94% / 6.44 | 43.61% / 6.69 | 40.13% / 6.26 |
+| Drive, out at 10:30 unless up | 42.91% / 4.98 (0.81) | 44.88% / 5.60 (0.86) | 34.71% / 4.80 (0.66) |
+| Drive, out at 10:30 unless 0.10 ADR up | 46.33% / 5.02 (0.88) | 44.68% / 5.01 (0.77) | 35.19% / 4.00 (0.56) |
+| Drive, out at 11:30 unless up | 44.36% / 4.85 (0.82) | 40.98% / 5.79 (0.81) | 39.81% / 5.51 (0.87) |
+| Drive, out at 11:30 unless 0.10 ADR up | 41.21% / 4.85 (0.76) | 43.32% / 5.40 (0.80) | 43.11% / 5.77 (0.99) |
+| Drive, out at 13:00 unless up | 40.42% / 6.02 (0.92) | 43.71% / 6.47 (0.97) | 41.56% / 6.15 (1.02) |
+| Drive, out at 13:00 unless 0.10 ADR up | 40.29% / 6.15 (0.94) | 43.51% / 6.50 (0.97) | 42.99% / 6.32 (1.08) |
+| Overnight, out at 00:00 unless up | 33.60% / 5.17 (0.66) | 43.90% / 5.84 (0.88) | 35.09% / 5.66 (0.79) |
+| Overnight, out at 00:00 unless 0.10 ADR up | 33.86% / 5.18 (0.67) | 43.71% / 5.80 (0.87) | 35.25% / 5.66 (0.80) |
+| Overnight, out at 04:00 unless up | 35.96% / 6.10 (0.83) | 43.51% / 6.57 (0.98) | 35.89% / 5.47 (0.78) |
+| Overnight, out at 04:00 unless 0.10 ADR up | 36.09% / 5.97 (0.82) | 42.93% / 6.17 (0.91) | 36.36% / 5.50 (0.80) |
 
 - **Some versions pass more often, but every version is slower.** The best pass rate was the drive out at 10:30 unless
-  0.10 ADR up: 46.1% against 41.5% on half A. An evaluation that cuts its losers early lives longer without passing more
-  often per session, so throughput falls: 4.85 against 6.23 for that version. No version reached a score of 1.05 on
+  0.10 ADR up: 46.3% against 40.9% on half A. An evaluation that cuts its losers early lives longer without passing more
+  often per session, so throughput falls: 5.02 against 6.44 for that version. No version reached a score of 1.05 on
   half A.
-- **Cutting the overnight trade at midnight or 04:00 lowers the pass rate:** 35-36% against 41.5%.
+- **Cutting the overnight trade at midnight or 04:00 lowers the pass rate:** 34-36% against 40.9%.
 
 **Part B: ADR trailing stops on the funded legs. It fails.** Each figure is the change in net against the leg as built,
 in ADR units at 1 MNQ, shown as half A / half B / NQ 2017-19 / CFD 2011-16.
 
 | Candidate | Change in net |
 |---|---|
-| Overnight as built (net, not a change) | +7.48 / +7.18 / −10.09 / +6.17 |
-| Overnight, trail 0.25 once 0.25 up | −5.24 / −10.91 / +2.62 / −4.38 |
-| Overnight, trail 0.5 once 0.25 up | −1.70 / −5.67 / +2.77 / −2.48 |
-| Overnight, trail 0.25 once 0.5 up | +1.88 / −7.09 / +1.47 / −1.38 |
-| Overnight, trail 0.5 once 0.5 up | −0.23 / −4.51 / +1.25 / −1.07 |
-| Overnight, trail 0.25 once 0.75 up | −0.76 / −1.87 / +1.43 / −2.60 |
-| Overnight, trail 0.5 once 0.75 up | −1.44 / −2.43 / +0.56 / −2.20 |
+| Overnight as built (net, not a change) | +8.85 / +5.46 / −10.09 / +6.17 |
+| Overnight, trail 0.25 once 0.25 up | −6.79 / −11.17 / +2.62 / −4.38 |
+| Overnight, trail 0.5 once 0.25 up | −2.81 / −5.97 / +2.77 / −2.48 |
+| Overnight, trail 0.25 once 0.5 up | +0.88 / −7.32 / +1.47 / −1.38 |
+| Overnight, trail 0.5 once 0.5 up | −0.98 / −4.60 / +1.25 / −1.07 |
+| Overnight, trail 0.25 once 0.75 up | −1.75 / −1.95 / +1.43 / −2.60 |
+| Overnight, trail 0.5 once 0.75 up | −2.19 / −2.32 / +0.56 / −2.20 |
 | IB as built (net, not a change) | +17.63 / +20.54 / +4.61 / −4.05 |
 | IB, no target, trail 0.25 once 0.25 up | −9.73 / −1.84 / −2.96 / +5.04 |
 | IB, no target, trail 0.25 once 0.5 up | −0.41 / +4.21 / +1.91 / +5.15 |
 | IB, no target, trail 0.5 once 0.5 up | −0.76 / +0.90 / +4.08 / +4.15 |
 
-- **Overnight.** The half-A pick (trail 0.25 ADR once 0.5 ADR up, +1.88) loses on half B (−7.09) and on the CFD years
+- **Overnight.** The half-A pick (trail 0.25 ADR once 0.5 ADR up, +0.88) loses on half B (−7.32) and on the CFD years
   (−1.38). The overnight moves need room, and a trail gets shaken out by ordinary swings.
 - **IB.** No version gains on half A, so none is picked. The closest was no target with a 0.25 ADR trail once 0.5 ADR
   up: it lost 0.41 on half A and gained in the other three periods. Under the rule it fails, and with nine versions
@@ -1036,12 +1036,20 @@ in ADR units at 1 MNQ, shown as half A / half B / NQ 2017-19 / CFD 2011-16.
 
 **Checks:**
 - The evaluation as now, run through this round's class, equals `account.run_eval` on every start.
-- The no-progress exit, written again over the raw bars, equals the main one on 9,003 session-candidate pairs (MNQ)
+- The no-progress exit, written again over the raw bars, equals the main one on 8,991 session-candidate pairs (MNQ)
   and 3,113 (NQ 2017-19).
-- The trailing legs, written again over the raw bars, equal the main ones on 15,219 trade-candidate pairs. With the
+- The trailing legs, written again over the raw bars, equal the main ones on 15,153 trade-candidate pairs. With the
   trail off they equal the published legs on every session.
 
 As pre-registered, nothing goes to the plan and nothing changes.
+
+**Correction (Dec 14 2026).** This round first ran its MNQ half on `data_mnq`. That folder holds your MNQ file with the
+older S&P input, not the S&P 500 futures input the rounds use (`data_es`, "Your original MNQ file"). Rerun on
+`data_es`:
+- the evaluation as now matches rounds 26-37 (40.94% / 6.439 on half A);
+- every decision is unchanged;
+- the tables above now show the `data_es` figures. The IB figures did not change, because the IB doesn't use the S&P
+  input.
 
 ## Round 47: is the book broken, and does it do worse after a hot stretch? (Dec 13 2026; `PREREG_R47.md`, `r47_health.py` → `results_mnq_dec2/results_r47/`)
 

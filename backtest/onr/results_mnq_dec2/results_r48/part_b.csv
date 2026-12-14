@@ -1,19 +1,19 @@
 period,candidate,net,as_built,change,trades
-A,overnight: trail 0.25 ADR once 0.25 ADR up,2.2404,7.4787,-5.2383,273
-A,overnight: trail 0.5 ADR once 0.25 ADR up,5.7783,7.4787,-1.7003,273
-A,overnight: trail 0.25 ADR once 0.5 ADR up,9.3588,7.4787,1.8801,273
-A,overnight: trail 0.5 ADR once 0.5 ADR up,7.2533,7.4787,-0.2254,273
-A,overnight: trail 0.25 ADR once 0.75 ADR up,6.723,7.4787,-0.7557,273
-A,overnight: trail 0.5 ADR once 0.75 ADR up,6.0423,7.4787,-1.4363,273
+A,overnight: trail 0.25 ADR once 0.25 ADR up,2.0644,8.8544,-6.79,266
+A,overnight: trail 0.5 ADR once 0.25 ADR up,6.0395,8.8544,-2.8149,266
+A,overnight: trail 0.25 ADR once 0.5 ADR up,9.7385,8.8544,0.8841,266
+A,overnight: trail 0.5 ADR once 0.5 ADR up,7.8775,8.8544,-0.9769,266
+A,overnight: trail 0.25 ADR once 0.75 ADR up,7.1027,8.8544,-1.7517,266
+A,overnight: trail 0.5 ADR once 0.75 ADR up,6.6665,8.8544,-2.1879,266
 A,"IB: no target, trail 0.25 ADR once 0.25 ADR up",7.8985,17.6257,-9.7272,481
 A,"IB: no target, trail 0.25 ADR once 0.5 ADR up",17.2182,17.6257,-0.4074,481
 A,"IB: no target, trail 0.5 ADR once 0.5 ADR up",16.8675,17.6257,-0.7582,481
-B,overnight: trail 0.25 ADR once 0.25 ADR up,-3.723,7.1824,-10.9054,329
-B,overnight: trail 0.5 ADR once 0.25 ADR up,1.5074,7.1824,-5.6749,329
-B,overnight: trail 0.25 ADR once 0.5 ADR up,0.09,7.1824,-7.0924,329
-B,overnight: trail 0.5 ADR once 0.5 ADR up,2.6752,7.1824,-4.5072,329
-B,overnight: trail 0.25 ADR once 0.75 ADR up,5.3143,7.1824,-1.868,329
-B,overnight: trail 0.5 ADR once 0.75 ADR up,4.7483,7.1824,-2.4341,329
+B,overnight: trail 0.25 ADR once 0.25 ADR up,-5.7132,5.4596,-11.1728,325
+B,overnight: trail 0.5 ADR once 0.25 ADR up,-0.5106,5.4596,-5.9702,325
+B,overnight: trail 0.25 ADR once 0.5 ADR up,-1.8636,5.4596,-7.3232,325
+B,overnight: trail 0.5 ADR once 0.5 ADR up,0.859,5.4596,-4.6006,325
+B,overnight: trail 0.25 ADR once 0.75 ADR up,3.5094,5.4596,-1.9502,325
+B,overnight: trail 0.5 ADR once 0.75 ADR up,3.1395,5.4596,-2.3201,325
 B,"IB: no target, trail 0.25 ADR once 0.25 ADR up",18.6998,20.5364,-1.8366,646
 B,"IB: no target, trail 0.25 ADR once 0.5 ADR up",24.7421,20.5364,4.2058,646
 B,"IB: no target, trail 0.5 ADR once 0.5 ADR up",21.4316,20.5364,0.8952,646
