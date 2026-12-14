@@ -1,0 +1,30 @@
+Round 54 (PREREG_R54.md)
+
+check: the ranges, gap, 20-day average, 2-day RSI, NR4 and the volatility median written again in plain Python agree on 50 random sessions of every market
+3,600 mechanisms; design t >= 2.0: 11 (luck alone about 82); >= 3.0: 0 (about 5); best +2.87
+luck filter: t >= 3.0 and above the random-sign maximum's 95th percentile (4.05) -> 4.05
+
+The 20 best design mechanisms (design t; test t; 2019-22 / 2023-26 sums in ADR units) - information:
+  GC: Asian range breakout | down-trend | day end: +2.87; -0.13; -8.2 / +5.7
+  CL: close-location reversal | high volatility | day end, 0.25 stop, 0.5 target: +2.77; -0.81; -6.1 / -0.1
+  NQ: morning momentum | high volatility | day end, 0.25 ADR stop: +2.59; +1.38; +12.3 / +3.9
+  GC: Asian range breakout | any day | day end: +2.33; +1.39; +18.9 / +25.4
+  CL: prior-day reversal | high volatility | day end, 0.25 stop, 0.5 target: +2.30; -1.02; -8.5 / -1.7
+  GC: Asian range breakout | high volatility | day end: +2.28; -0.25; -22.5 / +16.9
+  CL: close-location reversal | high volatility | day end, 0.25 ADR stop: +2.19; +0.69; +2.3 / +5.1
+  CL: prior-day reversal | high volatility | day end, 0.25 ADR stop: +2.15; -0.09; -5.1 / +3.9
+  NQ: overnight range breakout | down-trend | day end: +2.12; +0.19; -5.5 / +8.9
+  CL: close-location reversal | down-trend | day end, 0.25 ADR stop: +2.11; +0.00; +5.8 / -5.7
+  GC: Asian range breakout | down-trend | day end, 0.25 ADR stop: +2.06; -0.85; -11.8 / +1.1
+  CL: close-location reversal | high volatility | the cut, 0.25 stop: +1.96; +0.40; -0.9 / +4.4
+  NQ: overnight range breakout | high volatility | day end: +1.93; +0.11; +1.7 / +0.5
+  CL: close-location reversal | any day | day end, 0.25 stop, 0.5 target: +1.86; -0.69; -5.5 / -2.4
+  CL: close-location reversal | down-trend | day end, 0.25 stop, 0.5 target: +1.84; -0.42; +1.1 / -4.3
+  NQ: morning momentum | high volatility | day end, 0.25 stop, 0.5 target: +1.77; +1.92; +11.6 / +7.7
+  CL: close-location reversal | high volatility | day end: +1.76; -1.02; -7.1 / -8.6
+  NQ: Asian range breakout | high volatility | day end: +1.71; +0.93; +14.5 / +5.7
+  ES: cross-market overnight | down-trend | day end: +1.70; -0.60; -18.7 / +6.4
+  CL: close-location reversal | any day | day end, 0.25 ADR stop: +1.65; +0.81; +6.4 / +6.2
+check: 57,342 trades of every survivor and 30 random mechanisms walked again by round 40's exit rule
+
+decision: no mechanism passes the luck filter on 2011-18 -> nothing is tested; the round ends

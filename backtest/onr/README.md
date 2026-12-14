@@ -6,6 +6,11 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 54 (Dec 14 2026): the strategy factory finds nothing.**
+  - 600 mechanisms (25 entries × 6 conditions × 4 exits) on 6 markets, 3,600 tests in all.
+  - Only 11 reach t ≥ 2 on 2011-18, where luck alone gives about 82: costs push almost every simple mechanism below
+    zero.
+  - The closest are the Nasdaq morning momentum ONR already trades, and a weak gold Asian-range breakout.
 - **Round 53 (Dec 14 2026): eight strategy families never coded here (305 settings) find nothing.**
   - The best design t was +2.50, against the luck filter's 3.54.
   - Closest out of sample: the pre-FOMC drift, flat on 2011-18 and t +2.11 on 2019-26.
@@ -1002,6 +1007,54 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## Round 54: the strategy factory, 600 mechanisms on 6 markets (Dec 14 2026; `PREREG_R54.md`, `r54_factory.py` → `results_mnq_dec2/results_r54/`)
+
+You pointed out that about 30 strategy families is narrow, and that most researchers try hundreds of mechanisms. This
+round builds them from building blocks:
+- **25 entries:**
+  - 5 breakouts: the first 30 and 60 minutes, the previous day, the overnight range and the Asian range;
+  - 3 first-touch fades;
+  - gap, overnight-move, morning, midday and previous-day continuation and reversal;
+  - the 20-day trend;
+  - the 2-day RSI;
+  - close location;
+  - opening outside the previous range, continuation and fade;
+  - a cross-market overnight signal.
+- **6 conditions:** any day, high or low volatility, up- or down-trend, after an NR4.
+- **4 exits:** the day end with no stop, the same with a 0.25 ADR stop, a stop and a 0.5 ADR target, or out at the cut.
+
+That makes 600 mechanisms on each of the Nasdaq, S&P, gold, crude, euro and pound: 3,600 tests, with Lucid's costs on
+round 40's 1-minute data. One luck filter covers all of them.
+
+**Result: nothing passes, and nothing is tested.**
+- **The filter needed 4.05,** the 95th percentile of the largest t when every session's result gets a random sign.
+- **The best design t was +2.87.**
+- **Only 11 of 3,600 mechanisms reached t ≥ 2,** and none reached 3. Luck alone would give about 82 and 5. Trading
+  costs push almost every simple mechanism below zero, so the whole spread of results sits under what chance would
+  give.
+
+The 20 best are in `decision.txt`, all mechanisms in `mechanisms.csv`. The ones that stayed positive after 2019
+(information only):
+
+| Mechanism | Design t (2011-18) | Test t (2019-26) | 2019-22 / 2023-26 (ADR units) |
+|---|---|---|---|
+| Nasdaq: morning momentum, high volatility, 0.25 ADR stop | +2.59 | +1.38 | +12.3 / +3.9 |
+| Nasdaq: morning momentum, high volatility, stop and target | +1.77 | +1.92 | +11.6 / +7.7 |
+| Gold: Asian-range breakout, any day, out at the day end | +2.33 | +1.39 | +18.9 / +25.4 |
+
+**What it shows.**
+- **Nasdaq morning momentum** is the one family that keeps coming back across rounds 7, 19, 40, 51 and here. ONR's
+  09:35 drive and the noise area already trade it.
+- **Gold's Asian-range breakout** is positive on both sides of 2019, but far from significant.
+- **The cost of trading is the main obstacle.** With realistic costs, a simple rule has to clear about 2-3 ticks a
+  trade before it can show an edge. Almost none of 3,600 do on these markets.
+
+**Checks:**
+- The ranges, the gap, the 20-day average, the 2-day RSI, NR4 and the volatility median, written again in plain
+  Python, agree on 50 random sessions of every market.
+- The vectorised t equals round 40's `tstat` on 50 random mechanisms.
+- 57,342 trades of 30 random mechanisms are walked again by round 40's exit rule.
 
 ## Round 53: eight strategy families never coded here (Dec 14 2026; `PREREG_R53.md`, `r53_new.py`, `fomc_dates_2011_2016.txt` → `results_mnq_dec2/results_r53/`)
 
