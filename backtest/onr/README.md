@@ -6,6 +6,11 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 49 (Dec 14 2026): no evaluation version shortens dry stretches without costing money, and your flip idea
+  loses.**
+  - As now, about 40% of sessions sit inside a dry stretch: 15 or more sessions with no evaluation passing, 4-5 a year.
+  - LucidPro cuts these by a third to two thirds, but it makes much less in your plan.
+  - Flipping to the inverse in a dry stretch made less money in every version.
 - **Round 48 (Dec 13 2026): using the trade profile fails again, and nothing changes.**
   - A no-progress exit in the evaluation passes some evaluations more often, but it makes all of them slower, and no
     version qualifies.
@@ -981,6 +986,73 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## Round 49: dry stretches, and flipping to the inverse in a dry stretch (Dec 14 2026; `PREREG_R49.md`, `r49_dry.py` → `results_mnq_dec2/results_r49/`)
+
+You asked for strategies without dry stretches like the current one. You also asked whether to flip to the inverse of
+the strategy when a rolling window of its P&L goes into a dry stretch, until the flip itself goes negative.
+
+**The data:** `data_es`, MNQ halves A and B to Nov 20 2026; NQ futures 2017-19; the Nasdaq CFD 2011-16.
+
+**The measure:** a new evaluation is started on every session. A dry stretch is a gap of 15 or more sessions between
+evaluations passing.
+
+**Part A: the evaluation versions already built.** Each cell gives dry stretches per 250 sessions, then the share of
+sessions inside one, the longest gap and the pass rate.
+
+| Version | Half A (2019-22) | Half B (2022-26) | NQ 2017-19 | CFD 2011-16 |
+|---|---|---|---|---|
+| As now | 4.27 (37%, 42, 40.9%) | 4.63 (40%, 49, 43.6%) | 4.72 (44%, 45, 40.1%) | 5.27 (53%, 64, 39.7%) |
+| 50% add-on | 4.27 (36%, 40, 42.9%) | 5.11 (40%, 35, 44.2%) | 4.72 (39%, 41, 41.4%) | 5.43 (52%, 49, 39.7%) |
+| N1 | 3.94 (34%, 41, 41.9%) | 4.14 (33%, 30, 50.2%) | 3.54 (38%, 45, 38.1%) | 4.94 (50%, 49, 38.7%) |
+| S1 | 4.59 (39%, 42, 37.1%) | 4.38 (38%, 49, 42.2%) | 3.94 (34%, 45, 46.3%) | 5.27 (51%, 64, 39.1%) |
+| T1 | 5.61 (52%, 47, 43.6%) | 5.11 (46%, 49, 49.1%) | 5.96 (58%, 46, 31.9%) | 5.63 (56%, 64, 38.9%) |
+| N1 + T1 | 5.28 (49%, 46, 44.0%) | 4.87 (40%, 30, 55.5%) | 6.36 (64%, 46, 29.4%) | 5.13 (53%, 49, 39.2%) |
+| LucidPro (P0) | 1.64 (11%, 21, 46.6%) | 2.68 (20%, 27, 45.5%) | 2.76 (23%, 25, 41.1%) | 3.62 (34%, 66, 41.9%) |
+
+- **As now, dry stretches are normal.** About 4-5 a year, and 37-53% of sessions sit inside one.
+- **LucidPro is the only version at or under 70% of as-now's in all four periods** (38-69%). It passes in about 3
+  sessions instead of 6-7, because its evaluation has no consistency rule. But in your plan it makes much less. Round 27
+  ran this same evaluation in the same plan: $184,972 against $238,845, more in only 36 of 205 starts, broke 7.8%
+  against 3.4%. Its funded accounts pay only from profit above the first $1,600, and it costs about 1.6 times as much.
+  So it fails plan rule 3, and nothing changes.
+- **N1 cuts dry stretches by 6-25%.** That is short of the 30% the rule asks for. It made more in your plan in round 36
+  (information), and it is being followed in the forward test.
+- **T1 has more dry stretches.** It starts fewer evaluations.
+
+**Part B1: the flip on the funded book.** Net in ADR units at 1 MNQ. The flipped trades' extra costs are ignored,
+which favours the idea.
+
+| Version | Half A | Half B | NQ 2017-19 | CFD 2011-16 |
+|---|---|---|---|---|
+| Plain book | +51.45 | +65.22 | +2.54 | +20.69 |
+| Flip, 10-session window, out when the flip loses | +11.89 | +5.61 | −18.90 | −1.64 |
+| Flip, 10-session window, out when the window is back at 0 | +7.74 | +16.65 | +5.07 | +20.07 |
+| Flip, 20-session window, out when the flip loses | +23.71 | +35.91 | −8.41 | −2.11 |
+| Flip, 20-session window, out when the window is back at 0 | +12.05 | +45.60 | −1.70 | −8.10 |
+| Flip, 60-session window, out when the flip loses | +45.94 | +53.39 | −8.04 | −8.95 |
+| Flip, 60-session window, out when the window is back at 0 | +48.86 | +50.77 | −12.13 | +7.55 |
+
+- No flip beats the plain book on half A, so nothing goes further.
+- This is what round 47 predicted. The results have no memory, so the sessions after a dry stretch keep the
+  strategy's usual edge, and trading the inverse gives that edge away.
+
+**Part B2: the flip in your evaluation.** The same 6 regimes were applied to the evaluation's trade direction.
+- Pass rates fell to 26-42%, against 40-44% as now.
+- No version cut dry stretches by 30% in all four periods. The 10- and 20-session flips had more dry stretches in
+  most periods.
+
+**Zero-correlation strategies.** These were searched in round 44 (published strategies) and rounds 40 and 43 (11
+markets, any timeframe). The book's own three legs are already close to zero correlation with each other (−0.05 to
++0.18). Nothing else held up across periods.
+
+**Checks:**
+- The earlier rounds' started and passed counts are reproduced exactly in all 20 cells (rounds 26, 28, 31, 33, 36 and
+  37).
+- The flipped evaluation with the flip off equals as now on every start of every folder.
+- The regime and the dry stretches, written again in plain Python, agree.
+- B1's totals, summed again session by session, agree.
+- Round 44's MNQ Sharpe of +1.86 is reproduced from the book's daily series.
 
 ## Round 48: a no-progress exit in the evaluation, and ADR trailing stops on the funded legs (Dec 13 2026; `PREREG_R48.md`, `r48_use.py` → `results_mnq_dec2/results_r48/`)
 

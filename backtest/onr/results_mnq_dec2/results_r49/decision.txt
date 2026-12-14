@@ -1,0 +1,33 @@
+Round 49 (PREREG_R49.md)
+
+check: the regime written again in plain Python gives the same flipped sessions for all 6 candidates in every folder (evaluation series); round 44's MNQ Sharpe +1.86 reproduced from the book's daily series
+check: the flipped evaluation with the flip off equals as now on every start of every folder; as now is account.run_eval itself
+check: the dry stretches written again (session by session) agree with the main measure everywhere
+check: the earlier rounds' started / passed counts reproduced exactly in all 20 cells (rounds 26, 28, 31, 33, 36, 37)
+
+Dry stretches (15+ sessions with no evaluation passing) per 250 sessions; share of sessions inside them; longest gap; pass rate. Periods: A (2019-22), B (2022-26), NQ 2017-19, CFD 2011-16
+  as now: A 4.27 (37%, 42, 40.9%); B 4.63 (40%, 49, 43.6%); NQ 4.72 (44%, 45, 40.1%); CFD 5.27 (53%, 64, 39.7%)
+  add-on: A 4.27 (36%, 40, 42.9%); B 5.11 (40%, 35, 44.2%); NQ 4.72 (39%, 41, 41.4%); CFD 5.43 (52%, 49, 39.7%)
+  N1: A 3.94 (34%, 41, 41.9%); B 4.14 (33%, 30, 50.2%); NQ 3.54 (38%, 45, 38.1%); CFD 4.94 (50%, 49, 38.7%)
+  S1: A 4.59 (39%, 42, 37.1%); B 4.38 (38%, 49, 42.2%); NQ 3.94 (34%, 45, 46.3%); CFD 5.27 (51%, 64, 39.1%)
+  T1: A 5.61 (52%, 47, 43.6%); B 5.11 (46%, 49, 49.1%); NQ 5.96 (58%, 46, 31.9%); CFD 5.63 (56%, 64, 38.9%)
+  N1 + T1: A 5.28 (49%, 46, 44.0%); B 4.87 (40%, 30, 55.5%); NQ 6.36 (64%, 46, 29.4%); CFD 5.13 (53%, 49, 39.2%)
+  Pro P0: A 1.64 (11%, 21, 46.6%); B 2.68 (20%, 27, 45.5%); NQ 2.76 (23%, 25, 41.1%); CFD 3.62 (34%, 66, 41.9%)
+  flip X10 E1: A 3.61 (40%, 63, 32.4%); B 5.11 (54%, 70, 32.1%); NQ 5.51 (57%, 60, 37.0%); CFD 6.09 (59%, 54, 32.6%)
+  flip X10 E2: A 5.25 (68%, 98, 26.2%); B 5.36 (62%, 88, 30.2%); NQ 5.91 (52%, 39, 36.2%); CFD 5.60 (62%, 67, 29.8%)
+  flip X20 E1: A 3.61 (44%, 63, 29.0%); B 5.84 (51%, 39, 40.4%); NQ 4.33 (50%, 72, 35.0%); CFD 5.76 (65%, 85, 31.7%)
+  flip X20 E2: A 3.94 (40%, 46, 33.9%); B 5.11 (55%, 53, 31.8%); NQ 4.72 (53%, 59, 35.3%); CFD 5.43 (65%, 59, 32.5%)
+  flip X60 E1: A 4.27 (38%, 42, 37.4%); B 4.38 (40%, 34, 42.3%); NQ 5.12 (45%, 45, 39.3%); CFD 5.76 (58%, 64, 38.1%)
+  flip X60 E2: A 4.27 (39%, 48, 39.1%); B 4.63 (47%, 56, 35.2%); NQ 4.33 (44%, 81, 41.2%); CFD 6.58 (68%, 63, 32.8%)
+decision, parts A and B2: 1 version(s) have at most 70% of as-now's dry stretches in all four periods: Pro P0 -> your plan (rule 3) comes next
+
+B1, the flip on the funded book (net in ADR units at 1 MNQ; the flipped trades' extra costs ignored):
+  plain book: A +51.45, B +65.22, NQ +2.54, CFD +20.69
+  flip X10 E1: A +11.89 (37% flipped), B +5.61 (29% flipped), NQ -18.90 (48% flipped), CFD -1.64 (82% flipped)
+  flip X10 E2: A +7.74 (35% flipped), B +16.65 (39% flipped), NQ +5.07 (52% flipped), CFD +20.07 (51% flipped)
+  flip X20 E1: A +23.71 (28% flipped), B +35.91 (41% flipped), NQ -8.41 (70% flipped), CFD -2.11 (74% flipped)
+  flip X20 E2: A +12.05 (30% flipped), B +45.60 (30% flipped), NQ -1.70 (49% flipped), CFD -8.10 (49% flipped)
+  flip X60 E1: A +45.94 (15% flipped), B +53.39 (4% flipped), NQ -8.04 (13% flipped), CFD -8.95 (25% flipped)
+  flip X60 E2: A +48.86 (14% flipped), B +50.77 (17% flipped), NQ -12.13 (24% flipped), CFD +7.55 (42% flipped)
+  decision B1: no flip beats the plain book on half A -> nothing changes
+check: B1's totals summed again session by session agree; its regime written again agrees
