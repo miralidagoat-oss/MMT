@@ -1,0 +1,306 @@
+setting,family,market,design_t,design_sessions
+pre-FOMC ES from 5,1,ES,0.047,1875
+pre-FOMC ES from 930,1,ES,-1.109,1875
+pre-FOMC ES from 1080,1,ES,-0.943,1875
+pre-holiday ES 5-1320,2,ES,0.14,1875
+pre-holiday ES 5-1360,2,ES,0.448,1875
+pre-holiday ES 930-1320,2,ES,0.811,1875
+pre-holiday ES 930-1360,2,ES,1.095,1875
+month-end ES K1 q0.0 930-1320,3,ES,1.701,1875
+month-end ES K1 q0.0 5-1360,3,ES,0.504,1875
+month-end ES K1 q0.02 930-1320,3,ES,0.864,1875
+month-end ES K1 q0.02 5-1360,3,ES,-0.103,1875
+month-end ES K2 q0.0 930-1320,3,ES,1.015,1875
+month-end ES K2 q0.0 5-1360,3,ES,0.925,1875
+month-end ES K2 q0.02 930-1320,3,ES,0.781,1875
+month-end ES K2 q0.02 5-1360,3,ES,1.458,1875
+month-end ES K3 q0.0 930-1320,3,ES,0.95,1875
+month-end ES K3 q0.0 5-1360,3,ES,1.157,1875
+month-end ES K3 q0.02 930-1320,3,ES,0.744,1875
+month-end ES K3 q0.02 5-1360,3,ES,1.745,1875
+vol spike ES up10 930-1320,7,ES,-0.056,1875
+vol spike ES up10 5-1360,7,ES,0.59,1875
+vol spike ES up20 930-1320,7,ES,-0.751,1875
+vol spike ES up20 5-1360,7,ES,-0.651,1875
+vol spike ES p90 930-1320,7,ES,-0.866,1875
+vol spike ES p90 5-1360,7,ES,0.254,1875
+pre-FOMC NQ from 5,1,NQ,0.15,1989
+pre-FOMC NQ from 930,1,NQ,-2.008,1989
+pre-FOMC NQ from 1080,1,NQ,-0.937,1989
+pre-holiday NQ 5-1320,2,NQ,0.717,1989
+pre-holiday NQ 5-1360,2,NQ,0.928,1989
+pre-holiday NQ 930-1320,2,NQ,1.25,1989
+pre-holiday NQ 930-1360,2,NQ,1.429,1989
+month-end NQ K1 q0.0 930-1320,3,NQ,1.25,1989
+month-end NQ K1 q0.0 5-1360,3,NQ,0.154,1989
+month-end NQ K1 q0.02 930-1320,3,NQ,2.505,1989
+month-end NQ K1 q0.02 5-1360,3,NQ,1.587,1989
+month-end NQ K2 q0.0 930-1320,3,NQ,0.376,1989
+month-end NQ K2 q0.0 5-1360,3,NQ,0.229,1989
+month-end NQ K2 q0.02 930-1320,3,NQ,1.609,1989
+month-end NQ K2 q0.02 5-1360,3,NQ,1.891,1989
+month-end NQ K3 q0.0 930-1320,3,NQ,0.748,1989
+month-end NQ K3 q0.0 5-1360,3,NQ,0.619,1989
+month-end NQ K3 q0.02 930-1320,3,NQ,1.766,1989
+month-end NQ K3 q0.02 5-1360,3,NQ,1.908,1989
+vol spike NQ up10 930-1320,7,NQ,0.792,1989
+vol spike NQ up10 5-1360,7,NQ,1.474,1989
+vol spike NQ up20 930-1320,7,NQ,0.266,1989
+vol spike NQ up20 5-1360,7,NQ,0.378,1989
+vol spike NQ p90 930-1320,7,NQ,-0.177,1989
+vol spike NQ p90 5-1360,7,NQ,1.034,1989
+London breakout NQ to 930 stop range tgt 0.0,4,NQ,-2.05,1989
+London breakout NQ to 930 stop range tgt 1.0,4,NQ,-2.501,1989
+London breakout NQ to 930 stop range tgt 2.0,4,NQ,-2.795,1989
+London breakout NQ to 930 stop 0.25 tgt 0.0,4,NQ,-2.769,1989
+London breakout NQ to 930 stop 0.25 tgt 1.0,4,NQ,-4.124,1989
+London breakout NQ to 930 stop 0.25 tgt 2.0,4,NQ,-3.385,1989
+London breakout NQ to 1050 stop range tgt 0.0,4,NQ,-1.424,1989
+London breakout NQ to 1050 stop range tgt 1.0,4,NQ,-1.95,1989
+London breakout NQ to 1050 stop range tgt 2.0,4,NQ,-2.349,1989
+London breakout NQ to 1050 stop 0.25 tgt 0.0,4,NQ,-1.993,1989
+London breakout NQ to 1050 stop 0.25 tgt 1.0,4,NQ,-3.88,1989
+London breakout NQ to 1050 stop 0.25 tgt 2.0,4,NQ,-2.915,1989
+London breakout ES to 930 stop range tgt 0.0,4,ES,-0.961,1875
+London breakout ES to 930 stop range tgt 1.0,4,ES,-0.049,1875
+London breakout ES to 930 stop range tgt 2.0,4,ES,-0.939,1875
+London breakout ES to 930 stop 0.25 tgt 0.0,4,ES,-1.679,1875
+London breakout ES to 930 stop 0.25 tgt 1.0,4,ES,-1.515,1875
+London breakout ES to 930 stop 0.25 tgt 2.0,4,ES,-0.18,1875
+London breakout ES to 1050 stop range tgt 0.0,4,ES,-0.262,1875
+London breakout ES to 1050 stop range tgt 1.0,4,ES,0.017,1875
+London breakout ES to 1050 stop range tgt 2.0,4,ES,-0.853,1875
+London breakout ES to 1050 stop 0.25 tgt 0.0,4,ES,-0.765,1875
+London breakout ES to 1050 stop 0.25 tgt 1.0,4,ES,-1.793,1875
+London breakout ES to 1050 stop 0.25 tgt 2.0,4,ES,-0.219,1875
+London breakout GC to 930 stop range tgt 0.0,4,GC,2.024,2062
+London breakout GC to 930 stop range tgt 1.0,4,GC,0.083,2062
+London breakout GC to 930 stop range tgt 2.0,4,GC,1.047,2062
+London breakout GC to 930 stop 0.25 tgt 0.0,4,GC,0.883,2062
+London breakout GC to 930 stop 0.25 tgt 1.0,4,GC,-1.833,2062
+London breakout GC to 930 stop 0.25 tgt 2.0,4,GC,-1.349,2062
+London breakout GC to 1050 stop range tgt 0.0,4,GC,1.8,2062
+London breakout GC to 1050 stop range tgt 1.0,4,GC,-0.068,2062
+London breakout GC to 1050 stop range tgt 2.0,4,GC,0.501,2062
+London breakout GC to 1050 stop 0.25 tgt 0.0,4,GC,0.783,2062
+London breakout GC to 1050 stop 0.25 tgt 1.0,4,GC,-2.056,2062
+London breakout GC to 1050 stop 0.25 tgt 2.0,4,GC,-1.612,2062
+London breakout CL to 930 stop range tgt 0.0,4,CL,-2.232,2000
+London breakout CL to 930 stop range tgt 1.0,4,CL,-2.581,2000
+London breakout CL to 930 stop range tgt 2.0,4,CL,-1.847,2000
+London breakout CL to 930 stop 0.25 tgt 0.0,4,CL,-1.341,2000
+London breakout CL to 930 stop 0.25 tgt 1.0,4,CL,-1.704,2000
+London breakout CL to 930 stop 0.25 tgt 2.0,4,CL,-0.965,2000
+London breakout CL to 1050 stop range tgt 0.0,4,CL,-0.207,2000
+London breakout CL to 1050 stop range tgt 1.0,4,CL,-2.187,2000
+London breakout CL to 1050 stop range tgt 2.0,4,CL,-1.402,2000
+London breakout CL to 1050 stop 0.25 tgt 0.0,4,CL,0.241,2000
+London breakout CL to 1050 stop 0.25 tgt 1.0,4,CL,-1.76,2000
+London breakout CL to 1050 stop 0.25 tgt 2.0,4,CL,-0.822,2000
+London breakout 6E to 930 stop range tgt 0.0,4,6E,1.059,2072
+London breakout 6E to 930 stop range tgt 1.0,4,6E,0.281,2072
+London breakout 6E to 930 stop range tgt 2.0,4,6E,0.649,2072
+London breakout 6E to 930 stop 0.25 tgt 0.0,4,6E,0.186,2072
+London breakout 6E to 930 stop 0.25 tgt 1.0,4,6E,-1.753,2072
+London breakout 6E to 930 stop 0.25 tgt 2.0,4,6E,-0.437,2072
+London breakout 6E to 1050 stop range tgt 0.0,4,6E,0.322,2072
+London breakout 6E to 1050 stop range tgt 1.0,4,6E,-0.236,2072
+London breakout 6E to 1050 stop range tgt 2.0,4,6E,-0.115,2072
+London breakout 6E to 1050 stop 0.25 tgt 0.0,4,6E,-0.134,2072
+London breakout 6E to 1050 stop 0.25 tgt 1.0,4,6E,-1.884,2072
+London breakout 6E to 1050 stop 0.25 tgt 2.0,4,6E,-0.734,2072
+London breakout 6B to 930 stop range tgt 0.0,4,6B,-1.827,2072
+London breakout 6B to 930 stop range tgt 1.0,4,6B,-3.343,2072
+London breakout 6B to 930 stop range tgt 2.0,4,6B,-2.272,2072
+London breakout 6B to 930 stop 0.25 tgt 0.0,4,6B,-2.346,2072
+London breakout 6B to 930 stop 0.25 tgt 1.0,4,6B,-5.15,2072
+London breakout 6B to 930 stop 0.25 tgt 2.0,4,6B,-3.844,2072
+London breakout 6B to 1050 stop range tgt 0.0,4,6B,-2.154,2072
+London breakout 6B to 1050 stop range tgt 1.0,4,6B,-3.701,2072
+London breakout 6B to 1050 stop range tgt 2.0,4,6B,-2.747,2072
+London breakout 6B to 1050 stop 0.25 tgt 0.0,4,6B,-2.189,2072
+London breakout 6B to 1050 stop 0.25 tgt 1.0,4,6B,-5.203,2072
+London breakout 6B to 1050 stop 0.25 tgt 2.0,4,6B,-3.988,2072
+NR7 ORB NQ 5m,5,NQ,-1.338,1989
+NR7 ORB NQ 15m,5,NQ,-1.679,1989
+NR7 ORB NQ 30m,5,NQ,-0.951,1989
+NR4 ORB NQ 5m,5,NQ,0.09,1989
+NR4 ORB NQ 15m,5,NQ,0.233,1989
+NR4 ORB NQ 30m,5,NQ,0.318,1989
+inside ORB NQ 5m,5,NQ,0.699,1989
+inside ORB NQ 15m,5,NQ,0.019,1989
+inside ORB NQ 30m,5,NQ,-0.821,1989
+periodicity NQ slot 930 N1,6,NQ,-4.601,1989
+periodicity NQ slot 930 N5,6,NQ,-4.133,1989
+periodicity NQ slot 930 N20,6,NQ,-4.985,1989
+periodicity NQ slot 960 N1,6,NQ,-6.074,1989
+periodicity NQ slot 960 N5,6,NQ,-5.77,1989
+periodicity NQ slot 960 N20,6,NQ,-5.507,1989
+periodicity NQ slot 990 N1,6,NQ,-6.818,1989
+periodicity NQ slot 990 N5,6,NQ,-7.517,1989
+periodicity NQ slot 990 N20,6,NQ,-7.715,1989
+periodicity NQ slot 1020 N1,6,NQ,-5.368,1989
+periodicity NQ slot 1020 N5,6,NQ,-6.099,1989
+periodicity NQ slot 1020 N20,6,NQ,-4.971,1989
+periodicity NQ slot 1050 N1,6,NQ,-6.416,1989
+periodicity NQ slot 1050 N5,6,NQ,-5.44,1989
+periodicity NQ slot 1050 N20,6,NQ,-6.741,1989
+periodicity NQ slot 1080 N1,6,NQ,-7.853,1989
+periodicity NQ slot 1080 N5,6,NQ,-6.375,1989
+periodicity NQ slot 1080 N20,6,NQ,-7.807,1989
+periodicity NQ slot 1110 N1,6,NQ,-7.354,1989
+periodicity NQ slot 1110 N5,6,NQ,-8.202,1989
+periodicity NQ slot 1110 N20,6,NQ,-6.494,1989
+periodicity NQ slot 1140 N1,6,NQ,-8.162,1989
+periodicity NQ slot 1140 N5,6,NQ,-7.815,1989
+periodicity NQ slot 1140 N20,6,NQ,-8.034,1989
+periodicity NQ slot 1170 N1,6,NQ,-8.241,1989
+periodicity NQ slot 1170 N5,6,NQ,-8.291,1989
+periodicity NQ slot 1170 N20,6,NQ,-8.989,1989
+periodicity NQ slot 1200 N1,6,NQ,-6.841,1989
+periodicity NQ slot 1200 N5,6,NQ,-7.334,1989
+periodicity NQ slot 1200 N20,6,NQ,-6.716,1989
+periodicity NQ slot 1230 N1,6,NQ,-7.368,1989
+periodicity NQ slot 1230 N5,6,NQ,-7.633,1989
+periodicity NQ slot 1230 N20,6,NQ,-6.095,1989
+periodicity NQ slot 1260 N1,6,NQ,-8.041,1989
+periodicity NQ slot 1260 N5,6,NQ,-8.333,1989
+periodicity NQ slot 1260 N20,6,NQ,-6.81,1989
+periodicity NQ slot 1290 N1,6,NQ,-5.868,1989
+periodicity NQ slot 1290 N5,6,NQ,-3.158,1989
+periodicity NQ slot 1290 N20,6,NQ,-4.39,1989
+NR7 ORB ES 5m,5,ES,-0.875,1875
+NR7 ORB ES 15m,5,ES,-1.148,1875
+NR7 ORB ES 30m,5,ES,-1.785,1875
+NR4 ORB ES 5m,5,ES,-0.582,1875
+NR4 ORB ES 15m,5,ES,-0.418,1875
+NR4 ORB ES 30m,5,ES,-1.454,1875
+inside ORB ES 5m,5,ES,-0.255,1875
+inside ORB ES 15m,5,ES,-1.381,1875
+inside ORB ES 30m,5,ES,-2.737,1875
+periodicity ES slot 930 N1,6,ES,-9.064,1875
+periodicity ES slot 930 N5,6,ES,-8.566,1875
+periodicity ES slot 930 N20,6,ES,-7.789,1875
+periodicity ES slot 960 N1,6,ES,-10.633,1875
+periodicity ES slot 960 N5,6,ES,-10.217,1875
+periodicity ES slot 960 N20,6,ES,-9.81,1875
+periodicity ES slot 990 N1,6,ES,-9.843,1875
+periodicity ES slot 990 N5,6,ES,-9.339,1875
+periodicity ES slot 990 N20,6,ES,-10.083,1875
+periodicity ES slot 1020 N1,6,ES,-9.666,1875
+periodicity ES slot 1020 N5,6,ES,-10.437,1875
+periodicity ES slot 1020 N20,6,ES,-8.04,1875
+periodicity ES slot 1050 N1,6,ES,-9.803,1875
+periodicity ES slot 1050 N5,6,ES,-10.524,1875
+periodicity ES slot 1050 N20,6,ES,-9.885,1875
+periodicity ES slot 1080 N1,6,ES,-12.237,1875
+periodicity ES slot 1080 N5,6,ES,-12.594,1875
+periodicity ES slot 1080 N20,6,ES,-13.877,1875
+periodicity ES slot 1110 N1,6,ES,-11.218,1875
+periodicity ES slot 1110 N5,6,ES,-11.702,1875
+periodicity ES slot 1110 N20,6,ES,-11.511,1875
+periodicity ES slot 1140 N1,6,ES,-12.503,1875
+periodicity ES slot 1140 N5,6,ES,-12.628,1875
+periodicity ES slot 1140 N20,6,ES,-11.805,1875
+periodicity ES slot 1170 N1,6,ES,-12.848,1875
+periodicity ES slot 1170 N5,6,ES,-13.002,1875
+periodicity ES slot 1170 N20,6,ES,-13.437,1875
+periodicity ES slot 1200 N1,6,ES,-11.321,1875
+periodicity ES slot 1200 N5,6,ES,-11.245,1875
+periodicity ES slot 1200 N20,6,ES,-11.104,1875
+periodicity ES slot 1230 N1,6,ES,-9.228,1875
+periodicity ES slot 1230 N5,6,ES,-10.703,1875
+periodicity ES slot 1230 N20,6,ES,-9.971,1875
+periodicity ES slot 1260 N1,6,ES,-10.78,1875
+periodicity ES slot 1260 N5,6,ES,-11.164,1875
+periodicity ES slot 1260 N20,6,ES,-11.107,1875
+periodicity ES slot 1290 N1,6,ES,-6.034,1875
+periodicity ES slot 1290 N5,6,ES,-5.881,1875
+periodicity ES slot 1290 N20,6,ES,-7.698,1875
+NR7 ORB GC 5m,5,GC,0.627,2062
+NR7 ORB GC 15m,5,GC,-0.439,2062
+NR7 ORB GC 30m,5,GC,0.15,2062
+NR4 ORB GC 5m,5,GC,0.829,2062
+NR4 ORB GC 15m,5,GC,-0.142,2062
+NR4 ORB GC 30m,5,GC,0.132,2062
+inside ORB GC 5m,5,GC,1.341,2062
+inside ORB GC 15m,5,GC,0.442,2062
+inside ORB GC 30m,5,GC,0.39,2062
+periodicity GC slot 860 N1,6,GC,-3.925,2062
+periodicity GC slot 860 N5,6,GC,-6.349,2062
+periodicity GC slot 860 N20,6,GC,-6.98,2062
+periodicity GC slot 890 N1,6,GC,-7.951,2062
+periodicity GC slot 890 N5,6,GC,-6.618,2062
+periodicity GC slot 890 N20,6,GC,-5.525,2062
+periodicity GC slot 920 N1,6,GC,-7.477,2062
+periodicity GC slot 920 N5,6,GC,-7.437,2062
+periodicity GC slot 920 N20,6,GC,-7.38,2062
+periodicity GC slot 950 N1,6,GC,-6.348,2062
+periodicity GC slot 950 N5,6,GC,-4.8,2062
+periodicity GC slot 950 N20,6,GC,-5.295,2062
+periodicity GC slot 980 N1,6,GC,-8.566,2062
+periodicity GC slot 980 N5,6,GC,-7.164,2062
+periodicity GC slot 980 N20,6,GC,-7.64,2062
+periodicity GC slot 1010 N1,6,GC,-5.628,2062
+periodicity GC slot 1010 N5,6,GC,-7.322,2062
+periodicity GC slot 1010 N20,6,GC,-7.352,2062
+periodicity GC slot 1040 N1,6,GC,-9.804,2062
+periodicity GC slot 1040 N5,6,GC,-9.289,2062
+periodicity GC slot 1040 N20,6,GC,-8.919,2062
+periodicity GC slot 1070 N1,6,GC,-9.031,2062
+periodicity GC slot 1070 N5,6,GC,-8.997,2062
+periodicity GC slot 1070 N20,6,GC,-7.773,2062
+periodicity GC slot 1100 N1,6,GC,-8.686,2062
+periodicity GC slot 1100 N5,6,GC,-8.459,2062
+periodicity GC slot 1100 N20,6,GC,-10.463,2062
+periodicity GC slot 1130 N1,6,GC,-9.516,2062
+periodicity GC slot 1130 N5,6,GC,-8.966,2062
+periodicity GC slot 1130 N20,6,GC,-8.465,2062
+NR7 ORB CL 5m,5,CL,-0.205,2000
+NR7 ORB CL 15m,5,CL,0.551,2000
+NR7 ORB CL 30m,5,CL,0.896,2000
+NR4 ORB CL 5m,5,CL,-0.6,2000
+NR4 ORB CL 15m,5,CL,-0.428,2000
+NR4 ORB CL 30m,5,CL,-0.221,2000
+inside ORB CL 5m,5,CL,-0.075,2000
+inside ORB CL 15m,5,CL,-0.316,2000
+inside ORB CL 30m,5,CL,-1.717,2000
+periodicity CL slot 900 N1,6,CL,-4.964,2000
+periodicity CL slot 900 N5,6,CL,-4.216,2000
+periodicity CL slot 900 N20,6,CL,-4.818,2000
+periodicity CL slot 930 N1,6,CL,-6.414,2000
+periodicity CL slot 930 N5,6,CL,-6.622,2000
+periodicity CL slot 930 N20,6,CL,-4.719,2000
+periodicity CL slot 960 N1,6,CL,-2.451,2000
+periodicity CL slot 960 N5,6,CL,-5.552,2000
+periodicity CL slot 960 N20,6,CL,-6.412,2000
+periodicity CL slot 990 N1,6,CL,-5.18,2000
+periodicity CL slot 990 N5,6,CL,-4.688,2000
+periodicity CL slot 990 N20,6,CL,-6.192,2000
+periodicity CL slot 1020 N1,6,CL,-3.73,2000
+periodicity CL slot 1020 N5,6,CL,-3.496,2000
+periodicity CL slot 1020 N20,6,CL,-4.57,2000
+periodicity CL slot 1050 N1,6,CL,-3.636,2000
+periodicity CL slot 1050 N5,6,CL,-4.49,2000
+periodicity CL slot 1050 N20,6,CL,-5.352,2000
+periodicity CL slot 1080 N1,6,CL,-6.404,2000
+periodicity CL slot 1080 N5,6,CL,-6.219,2000
+periodicity CL slot 1080 N20,6,CL,-7.787,2000
+periodicity CL slot 1110 N1,6,CL,-6.715,2000
+periodicity CL slot 1110 N5,6,CL,-5.738,2000
+periodicity CL slot 1110 N20,6,CL,-6.645,2000
+periodicity CL slot 1140 N1,6,CL,-6.609,2000
+periodicity CL slot 1140 N5,6,CL,-7.41,2000
+periodicity CL slot 1140 N20,6,CL,-6.218,2000
+periodicity CL slot 1170 N1,6,CL,-5.562,2000
+periodicity CL slot 1170 N5,6,CL,-4.922,2000
+periodicity CL slot 1170 N20,6,CL,-6.01,2000
+periodicity CL slot 1200 N1,6,CL,-5.534,2000
+periodicity CL slot 1200 N5,6,CL,-3.764,2000
+periodicity CL slot 1200 N20,6,CL,-1.851,2000
+spread NQ-ES every 15m z1.5,8,NQ+ES,-8.191,1875
+spread NQ-ES every 15m z2.0,8,NQ+ES,-5.707,1875
+spread NQ-ES every 15m z2.5,8,NQ+ES,-4.095,1875
+spread NQ-ES every 30m z1.5,8,NQ+ES,-8.148,1875
+spread NQ-ES every 30m z2.0,8,NQ+ES,-5.312,1875
+spread NQ-ES every 30m z2.5,8,NQ+ES,-3.715,1875

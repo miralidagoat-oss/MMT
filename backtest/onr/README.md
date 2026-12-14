@@ -6,6 +6,9 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 53 (Dec 14 2026): eight strategy families never coded here (305 settings) find nothing.**
+  - The best design t was +2.50, against the luck filter's 3.54.
+  - Closest out of sample: the pre-FOMC drift, flat on 2011-18 and t +2.11 on 2019-26.
 - **Round 52 (Dec 14 2026): a second book around the noise area, built from entire other strategies, fails.**
   - Of 2,540 strategy settings and six published strategies, only 8 had an edge on 2011-18.
   - The one sleeve the build added, a crude-oil opening-range breakout, lost money after 2019 and cut the book to
@@ -999,6 +1002,57 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## Round 53: eight strategy families never coded here (Dec 14 2026; `PREREG_R53.md`, `r53_new.py`, `fomc_dates_2011_2016.txt` → `results_mnq_dec2/results_r53/`)
+
+You asked for a strategy we haven't coded. Eight families from papers and classic trading books, none of them in
+rounds 1-52, 305 settings in all:
+1. pre-FOMC drift;
+2. pre-holiday drift;
+3. month-end rebalancing;
+4. the London-open breakout;
+5. narrow-range and inside-day breakouts;
+6. intraday periodicity;
+7. volatility-spike reversal (Cboe's VIX and VXN);
+8. Nasdaq-S&P spread reversion.
+
+They run on round 40's 1-minute data (Nasdaq, S&P, gold, crude, euro, pound) with Lucid's costs. Each setting is
+judged on 2011-18 by round 40's family-wise guard: t ≥ 3.0 and above the random-sign maximum's 95th percentile, which
+came to 3.54. Only survivors would have been tested once on 2019-26.
+
+**Result: the best design t of all 305 settings is +2.50, so nothing passes and nothing is tested.** Each family's best
+2011-18 setting, with its 2019-26 figures for information only:
+
+| Family | Best 2011-18 setting | Design t | Test t | 2019-22 / 2023-26 (ADR units) |
+|---|---|---|---|---|
+| Pre-FOMC drift (Lucca & Moench 2015) | Nasdaq, long from 18:05 the evening before to 13:55 | +0.15 | +2.11 | +4.8 / +4.4 |
+| Pre-holiday drift (Ariel 1990) | Nasdaq, 09:30 to 16:40 | +1.43 | +0.09 | +3.6 / −3.2 |
+| Month-end rebalancing (Harvey et al. 2025) | Nasdaq, last session, against a 2%+ month | +2.50 | +0.57 | −2.1 / +5.5 |
+| London-open breakout | Gold, 03:00-09:30 orders, stop at the range | +2.02 | +0.74 | +9.0 / +10.7 |
+| Narrow-range / inside-day breakout (Crabel 1990) | Gold, inside day, 5-minute range | +1.34 | −0.45 | +3.6 / −6.4 |
+| Intraday periodicity (Heston et al. 2010) | Crude, 12:00 half-hour, 20 sessions | −1.85 | −4.28 | −17.3 / −19.3 |
+| Volatility-spike reversal | Nasdaq, VXN up 10%+, 18:05 to 16:40 | +1.47 | +0.91 | +3.1 / +6.7 |
+| Nasdaq-S&P spread reversion (pairs trading) | Every 30 minutes, z 2.5 | −3.71 | −2.14 | −6.4 / −0.6 |
+
+**What it shows:**
+- **Pre-FOMC drift** did nothing on 2011-18 and made money on 2019-26, at only 8 trades a year. An edge that comes and
+  goes like that doesn't pass.
+- **The London breakout on gold and the volatility-spike reversal** were positive in both test halves, but too weak to
+  count.
+- **Intraday periodicity loses in every setting after costs.**
+- **On spread reversion,** the leader kept leading.
+
+**Data notes:**
+- **Pre-holiday sessions are often thin or gappy in the CFD file,** so only 4-10 a year are complete enough to trade.
+- **Round 40's news-event family never saw early FOMC and CPI dates.** Its date files start in 2019 (FOMC) and 2017
+  (CPI), so its FOMC and CPI windows had no 2011-18 events to be judged on. This round adds the 2011-16 FOMC dates,
+  taken from the Federal Reserve's history pages (`fomc_dates_2011_2016.txt`).
+
+**Checks:**
+- 9,125 trades of every family's best setting are walked again by round 40's exit rule.
+- The spread family, written again in plain Python, agrees on every session of all 6 settings.
+- NYSE holidays (8-10 a year) and FOMC sessions (7-9 a year) are counted for every full year.
+- Each session uses the last VIX or VXN close dated before its day.
 
 ## Round 52: a second book around the noise area, from entire other strategies (Dec 14 2026; `PREREG_R52.md`, `r52_book.py` → `results_mnq_dec2/results_r52/`)
 

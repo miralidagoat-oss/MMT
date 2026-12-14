@@ -1,0 +1,19 @@
+Round 53 (PREREG_R53.md)
+
+check: NYSE holidays 8-10 (8 when New Year's Day falls on a Saturday) and FOMC sessions 7-9 in every full year 2011-25; sessions before a holiday that are complete enough to trade on the CFD file (many are thin or gappy there): 2011 5, 2012 6, 2013 4, 2014 4, 2015 8, 2016 8, 2017 6, 2018 7, 2019 7, 2020 8, 2021 8, 2022 10, 2023 9, 2024 8, 2025 8, 2026 7
+check: Cboe VIX 9336 closes and VXN 4341 closes, both through 2026-12-11; each session uses the last close dated before its day
+check: the spread family written again in plain Python agrees on every session of all 6 settings
+family-wise guard: t >= 3.0 and above the random-sign maximum's 95th percentile (3.54) -> 3.54; 305 settings
+
+Each family's best design setting (design t; test t; 2019-22 and 2023-26 sums in ADR units):
+  1. pre-FOMC drift (6 settings): pre-FOMC NQ from 5: design t +0.15; test t +2.11; halves +4.8 / +4.4
+  2. pre-holiday drift (8 settings): pre-holiday NQ 930-1360: design t +1.43; test t +0.09; halves +3.6 / -3.2
+  3. month-end rebalancing (24 settings): month-end NQ K1 q0.02 930-1320: design t +2.50; test t +0.57; halves -2.1 / +5.5
+  4. London-open breakout (72 settings): London breakout GC to 930 stop range tgt 0.0: design t +2.02; test t +0.74; halves +9.0 / +10.7
+  5. narrow-range / inside-day breakout (36 settings): inside ORB GC 5m: design t +1.34; test t -0.45; halves +3.6 / -6.4
+  6. intraday periodicity (141 settings): periodicity CL slot 1200 N20: design t -1.85; test t -4.28; halves -17.3 / -19.3
+  7. volatility-spike reversal (12 settings): vol spike NQ up10 5-1360: design t +1.47; test t +0.91; halves +3.1 / +6.7
+  8. Nasdaq-S&P spread reversion (6 settings): spread NQ-ES every 30m z2.5: design t -3.71; test t -2.14; halves -6.4 / -0.6
+check: 9,125 trades of every family's best setting and every survivor walked again by round 40's exit rule
+
+decision: no setting passes the family-wise guard on 2011-18 -> nothing is tested; the round ends
