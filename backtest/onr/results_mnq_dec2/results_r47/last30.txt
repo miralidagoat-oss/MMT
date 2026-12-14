@@ -1,0 +1,49 @@
+check: the series on data_dec14 equals the research data's on every session to 2026-11-20
+
+Your last 30 evaluation trades (a fresh 25K Flex bracket each, 1 MNQ steps of the bracket's size), through 2026-12-14:
+  2026-10-27  09:35 drive   +499.00   (0.75 tick:  +499.00)
+  2026-10-29  09:35 drive   -260.00   (0.75 tick:  -260.75)
+  2026-10-30  09:35 drive   +499.00   (0.75 tick:  +499.00)
+  2026-11-02  overnight     +176.00   (0.75 tick:  +175.25)
+  2026-11-03  overnight     +163.00   (0.75 tick:  +162.25)
+  2026-11-04  overnight     -600.00   (0.75 tick:  -600.38)
+  2026-11-05  09:35 drive   +499.00   (0.75 tick:  +499.00)
+  2026-11-06  09:35 drive   -600.00   (0.75 tick:  -600.38)
+  2026-11-09  overnight     -600.00   (0.75 tick:  -600.38)
+  2026-11-10  09:35 drive   +499.00   (0.75 tick:  +499.00)
+  2026-11-12  09:35 drive   +499.00   (0.75 tick:  +499.00)
+  2026-11-13  09:35 drive   +499.00   (0.75 tick:  +499.00)
+  2026-11-16  09:35 drive   +499.00   (0.75 tick:  +499.00)
+  2026-11-17  overnight      +33.00   (0.75 tick:   +32.25)
+  2026-11-18  overnight     -600.00   (0.75 tick:  -600.38)
+  2026-11-19  09:35 drive   -600.00   (0.75 tick:  -600.38)
+  2026-11-20  overnight     -600.00   (0.75 tick:  -600.38)
+  2026-11-23  overnight     +499.00   (0.75 tick:  +499.00)
+  2026-11-25  overnight     -600.00   (0.75 tick:  -600.38)
+  2026-11-27  overnight     +499.00   (0.75 tick:  +499.00)
+  2026-11-30  overnight     +499.00   (0.75 tick:  +499.00)
+  2026-12-01  09:35 drive   -600.00   (0.75 tick:  -600.38)
+  2026-12-03  09:35 drive   +499.00   (0.75 tick:  +499.00)
+  2026-12-04  09:35 drive   -600.00   (0.75 tick:  -600.38)
+  2026-12-07  09:35 drive    +65.50   (0.75 tick:   +64.75)
+  2026-12-08  overnight      +77.50   (0.75 tick:   +76.75)
+  2026-12-09  09:35 drive   -600.00   (0.75 tick:  -600.38)
+  2026-12-10  09:35 drive   +499.00   (0.75 tick:  +499.00)
+  2026-12-11  overnight     -600.00   (0.75 tick:  -600.38)
+  2026-12-14  overnight      -57.00   (0.75 tick:   -57.75)
+  net -414 with no slippage, -423 at 0.75 tick; won 17 of 30
+
+History, Dec 2019 - 2026-11-20 (your MNQ file), every run of 30 consecutive trades:
+  no slippage: your indicator's -2,100 or worse in 7.7% of the 1,382 windows; 13 separate stretches, 1.9 a year
+  no slippage: the rebuilt -414 or worse in 21.6% of the 1,382 windows; 54 separate stretches, 7.8 a year
+  no slippage: typical 30 trades +1,403 (middle half -91 to +2,553); worst -7,101; the next 30 after a window at -2,100 or worse: average +193, up in 60% (after any window: +1,101, up in 73%)
+  0.75 tick: your indicator's -2,100 or worse in 8.1% of the 1,382 windows; 15 separate stretches, 2.2 a year
+  0.75 tick: the rebuilt -423 or worse in 21.8% of the 1,382 windows; 53 separate stretches, 7.7 a year
+  0.75 tick: typical 30 trades +1,374 (middle half -116 to +2,526); worst -7,141; the next 30 after a window at -2,100 or worse: average +137, up in 55% (after any window: +1,077, up in 72%)
+
+The same rebuild for each firm and size the indicator offers in the EVAL phase (a fresh account's bracket on every trade, no slippage): the last 30 trades through 2026-12-14, and how often 30 trades were at least that far down from Dec 2019 to 2026-11-20
+  Lucid Flex 25K: last 30 net -414 (won 17: average win +383, average loss -532); that or worse in 21.6% of the windows, 7.8 separate stretches a year; typical +1,403, worst -7,101
+  Lucid Flex 50K: last 30 net -664 (won 16: average win +941, average loss -1,122); that or worse in 27.9% of the windows, 7.4 separate stretches a year; typical +2,296, worst -14,701
+  Topstep 25K: last 30 net -2,196 (won 12: average win +530, average loss -475); that or worse in 13.0% of the windows, 3.9 separate stretches a year; typical +928, worst -6,552
+  Topstep 50K (the indicator's default): last 30 net +1,626 (won 16: average win +1,084, average loss -1,122); that or worse in 45.2% of the windows, 9.1 separate stretches a year; typical +2,180, worst -16,048
+  Topstep 150K: last 30 net -5,385 (won 13: average win +2,935, average loss -2,561); that or worse in 23.0% of the windows, 6.7 separate stretches a year; typical +4,213, worst -34,811

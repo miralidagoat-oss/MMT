@@ -1610,6 +1610,28 @@ failed.** They all failed the same way: two full losses came close together befo
 - **The tighter stop after a loss** shows on Dec 7. The same drive trade lost $294 in evaluations with $298 left, and
   made $65 in those with more room.
 
+**Follow-up 3 (Dec 14 2026, information; `last30.py` → `last30.txt`): the indicator's "last 30 trades" line.** You saw
+about −$2,100 on it. The line sums the last 30 evaluation trades at the firm and size set in the indicator's inputs. It
+was rebuilt here through Dec 14, using Yahoo's bars for Dec 11 and 14 (provisional; Yahoo has no 18:00 or 18:05 bar on
+Dec 13).
+
+| Indicator setting (EVAL) | Last 30 trades | Won | That bad or worse, 2019-26 | Typical 30 trades | Worst |
+|---|---|---|---|---|---|
+| Lucid Flex 25K (your evaluations) | −$414 | 17 | 21.6% of the time, 7.8 stretches a year | +$1,403 | −$7,101 |
+| Lucid Flex 50K | −$664 | 16 | 27.9%, 7.4 a year | +$2,296 | −$14,701 |
+| Topstep 25K | −$2,196 | 12 | 13.0%, 3.9 a year | +$928 | −$6,552 |
+| Topstep 50K (the indicator's default) | +$1,626 | 16 | 45.2%, 9.1 a year | +$2,180 | −$16,048 |
+| Topstep 150K | −$5,385 | 13 | 23.0%, 6.7 a year | +$4,213 | −$34,811 |
+
+- **Your −$2,100 most likely comes from the Topstep 25K setting.** The same 30 days in the Lucid 25K Flex
+  evaluation come to −$414.
+- **Every setting is within its normal range.** In the Lucid 25K evaluation, 30 trades at −$2,100 or worse came 13
+  separate times from Dec 2019 to Nov 2026, about 2 a year.
+- **After such a stretch,** the next 30 trades averaged +$193 and were up 60% of the time, against +$1,101 and 73%
+  after any 30 trades. With only 13 such stretches, that gap may well be chance.
+- **Checks:** the rebuilt series equals the research data's on every session to Nov 20, and the window sums and
+  percentiles were computed again with plain loops.
+
 ## Round 46: each funded day's size for the best payout rate per slot (Dec 12 2026; `PREREG_R46.md`, `r46_rate.py` → `results_mnq_dec2/results_r46/`)
 
 Round 45's objective with the slot's time and the replacement cost put in: maximize (payouts to you - the cost of a new
