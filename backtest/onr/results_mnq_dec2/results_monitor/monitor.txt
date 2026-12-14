@@ -1,0 +1,25 @@
+check: the book's daily results on data_dec14 equal the research data's on all 1,789 sessions from 2019-12-01 to 2026-11-20
+working = the backtest's average day +0.0652 ADR units (spread 0.5556, 1,789 sessions); broken = 0
+stop line 2.203: a working strategy trips it after 1,260 sessions on average (resampling error 26; 0.0% of paths never trip in 12,000); 14.0% trip within a year
+  if the edge is gone (every day lower by the average day): the line is reached in a median 177 sessions (95% range of that median 168-183); in 90% of cases within 405
+  if it has turned into a loser (every day lower by twice the average day): the line is reached in a median 87 sessions (95% range of that median 85-89); in 90% of cases within 154
+check: the meter computed again with plain arithmetic agrees on every new session
+
+New sessions from 2026-11-23 to 2026-12-14 (16): the book's result +0.65 ADR units in all (+0.041 a session against +0.065)
+  2026-11-23   +1.942   meter  0.000
+  2026-11-24   -0.251   meter  0.060
+  2026-11-25   -0.653   meter  0.205
+  2026-11-26   -0.021   meter  0.216
+  2026-11-27   +0.289   meter  0.162
+  2026-11-30   +0.028   meter  0.163
+  2026-12-01   -0.199   meter  0.212
+  2026-12-02   +0.000   meter  0.219
+  2026-12-03   +0.705   meter  0.077
+  2026-12-04   -0.239   meter  0.134
+  2026-12-07   -0.250   meter  0.194
+  2026-12-08   +0.012   meter  0.198
+  2026-12-09   -0.083   meter  0.223
+  2026-12-10   +0.171   meter  0.194
+  2026-12-11   -0.495   meter  0.305
+  2026-12-14   -0.299   meter  0.375
+meter now 0.375 against the stop line 2.203 (17% of the way) -> keep going

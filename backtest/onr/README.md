@@ -6,6 +6,12 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **The broken-meter (Dec 14 2026): 17% of the way to its stop line, so keep going.**
+  - It watches the book's daily result and updates after every session. Its stop line is set so a working strategy
+    trips it only once every 5 years.
+  - If the edge were gone, it would most likely trip within about 8 months (median 177 sessions). If the strategy had
+    turned into a loser, within about 4 months (median 87).
+  - Since Nov 20 the book made +0.65 ADR units in 16 sessions (+0.041 a session, against +0.065 in the backtest).
 - **Round 56 (Dec 14 2026): sorting ONR's trades by signal strength changes nothing.**
   - Only the overnight trade's edge grows with its signal. The strong third beats the weak third in all four periods
     (t +2.52); the drive and the IB don't.
@@ -1016,6 +1022,51 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## The broken-meter (Dec 14 2026; `MONITOR.md`, `broken_monitor.py` → `results_mnq_dec2/results_monitor/`)
+
+You didn't want to wait weeks, months or years to learn whether the strategy is broken. No test can know in days: the
+edge on a typical day is small next to the day's noise. What can be done is to use every session's evidence, the day
+it comes, against a stop line fixed in advance (`MONITOR.md`, committed before the meter was run).
+
+**What carries the most evidence per session** (Dec 2019 to Nov 20 2026). The figure is the average number needed to
+tell "as backtested" from "no edge" with 90% confidence either way:
+
+| Measure | Needed on average |
+|---|---|
+| The book's daily result (3 legs) | 255 sessions |
+| The evaluation trade | 541 trades |
+| The drive's signal strength × the rest of the day | 674 sessions |
+| The overnight score × the night's move | 1,504 sessions |
+
+**The meter:**
+- **What it watches:** the book's daily result (3 legs at 1 MNQ, costs in, ADR units).
+- **How it moves:** it goes up on days below half the backtest's average day and down on better days, and never
+  below 0 (Page's CUSUM).
+- **The stop line, 2.203:** it is set so that a working strategy trips it once every 5 years on average (14% chance
+  in any one year). This was measured by resampling the backtest's own days in 20-session blocks.
+- **If the line is reached:** stop buying evaluations, and recheck everything.
+
+**How fast it catches a break** (2,000 resampled paths each):
+
+| If... | Median sessions to the line | 90% within |
+|---|---|---|
+| the edge is gone (every day lower by the average day) | 177 (about 8 months) | 405 |
+| the strategy has turned into a loser (every day lower by twice the average day) | 87 (about 4 months) | 154 |
+
+**Now (Nov 23 to Dec 14, 16 sessions; Dec 11 and 14 from Yahoo, provisional):**
+- The book made +0.65 ADR units: +0.041 a session, against +0.065 in the backtest.
+- The meter is at 0.375, 17% of the way to the line, so keep going.
+- The evaluation's 16 trades lost $2,219 on the same sessions. Its fixed bracket ($500 target, $600 stop) has been
+  unlucky while the signals did close to their usual job.
+
+**Checks:**
+- The book's daily results on the updated file equal the research data's on all 1,789 sessions to Nov 20.
+- The meter was computed again with plain arithmetic.
+- The false-alarm time has a resampling error of 26 sessions, and the detection medians have 95% ranges of 168-183 and
+  85-89.
+
+**To update it**, rerun `broken_monitor.py` on the file with the newest sessions appended.
 
 ## Round 56: ONR's trades by signal strength (Dec 14 2026; `PREREG_R56.md`, `r56_strength.py`, `r56_plan.py` → `results_mnq_dec2/results_r56/`)
 
