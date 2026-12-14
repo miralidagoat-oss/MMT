@@ -1,0 +1,34 @@
+Your last 16 evaluation trades (a fresh Lucid 25K Flex bracket, no slippage):
+  2026-11-18  overnight   BUY   -600.0 stop   | S&P the day before -1.1%, -6.5% from its 60-session high
+  2026-11-19  09:35 drive BUY   -600.0 stop   | S&P the day before -0.3%, -6.8% from its 60-session high
+  2026-11-20  overnight   BUY   -600.0 stop   | S&P the day before -2.0%, -8.6% from its 60-session high
+  2026-11-23  overnight   BUY   +499.0 target | S&P the day before -3.5%, -11.8% from its 60-session high
+  2026-11-25  overnight   BUY   -600.0 stop   | S&P the day before -0.5%, -8.3% from its 60-session high
+  2026-11-27  overnight   BUY   +499.0 target | S&P the day before +0.5%, -8.1% from its 60-session high
+  2026-11-30  overnight   BUY   +499.0 target | S&P the day before +1.1%, -7.1% from its 60-session high
+  2026-12-01  09:35 drive SELL  -600.0 stop   | S&P the day before +0.5%, -6.7% from its 60-session high
+  2026-12-03  09:35 drive BUY   +499.0 target | S&P the day before -0.1%, -5.8% from its 60-session high
+  2026-12-04  09:35 drive BUY   -600.0 stop   | S&P the day before -0.0%, -5.8% from its 60-session high
+  2026-12-07  09:35 drive SELL   +65.5 time   | S&P the day before -1.5%, -7.2% from its 60-session high
+  2026-12-08  overnight   BUY    +77.5 time   | S&P the day before -1.0%, -8.1% from its 60-session high
+  2026-12-09  09:35 drive BUY   -600.0 stop   | S&P the day before +0.4%, -7.8% from its 60-session high
+  2026-12-10  09:35 drive BUY   +499.0 target | S&P the day before +0.0%, -7.7% from its 60-session high
+  2026-12-11  overnight   BUY   -600.0 stop   | S&P the day before -2.9%, -10.4% from its 60-session high
+  2026-12-14  overnight   BUY    -57.0 time   | S&P the day before +0.2%, -10.2% from its 60-session high
+full stop hit: 8 of 16, against 24.9% of 1,411 trades from Dec 2019 to 2026-11-20; 8 or more in 16 independent trades: 2.7%; in 2.1% of the past 16-trade stretches (the most: 10)
+  overnight: 9 of the 16 (9 buys), won 4, stopped 4, net -882; before: won 54.2%, stopped 15.8%, average +29.9 a trade
+  09:35 drive: 7 of the 16 (5 buys), won 3, stopped 4, net -1,336; before: won 57.4%, stopped 29.1%, average +41.0 a trade
+
+The trades by how far the S&P was below its 60-session high (Dec 2019 to 2026-11-20); now -10.2%:
+  overnight   at its high       :  118 trades (0 buys), average  -42.1 (error 30), won 40%, stopped 9%
+  overnight   0-2% below        :   72 trades (15 buys), average  +57.8 (error 43), won 58%, stopped 11%
+  overnight   2-5% below        :  119 trades (105 buys), average  +62.1 (error 37), won 61%, stopped 18%
+  overnight   5-10% below       :   91 trades (84 buys), average  +14.3 (error 46), won 56%, stopped 24%
+  overnight   10% or more below :   43 trades (43 buys), average +124.2 (error 66), won 65%, stopped 19%
+  09:35 drive at its high       :  118 trades (60 buys), average  +29.0 (error 45), won 56%, stopped 30%
+  09:35 drive 0-2% below        :  514 trades (263 buys), average  +51.7 (error 21), won 59%, stopped 29%
+  09:35 drive 2-5% below        :  176 trades (94 buys), average  +60.8 (error 36), won 59%, stopped 27%
+  09:35 drive 5-10% below       :   90 trades (45 buys), average   -7.9 (error 50), won 56%, stopped 31%
+  09:35 drive 10% or more below :   70 trades (32 buys), average   -4.0 (error 57), won 51%, stopped 29%
+
+NQ's average daily range (14 sessions) now 2.40% of its price: higher than 88% of the trade days from Dec 2019 to 2026-11-20

@@ -1686,6 +1686,23 @@ Dec 13).
   any 16.
 - **The 15-minute chart** isn't a check: the indicator is built for 1- to 5-minute charts and says "Use a 1-5 minute
   chart" above that.
+
+**Follow-up 4 (Dec 14 2026, information; `r47_why2.py` → `why_now.txt`): why those 16 trades lost.**
+- **Half hit the full stop:** 8 of 16, against 24.9% of the 1,411 trades before. 8 or more stops in 16 trades came in
+  2.1% of past 16-trade stretches; the most was 10.
+- **The overnight trade bought all 9 times,** because it buys after the S&P falls. Four times the fall carried on
+  overnight into the stop (Nov 18, Nov 20, Nov 25, Dec 11). It was stopped 15.8% of the time before.
+- **The 09:35 drive was stopped 4 of 7 times,** when the opening move reversed. It was stopped 29.1% of the time
+  before.
+- **The market:**
+  - The S&P was 10.2% below its highest close of the previous 60 sessions.
+  - NQ's average daily range is 2.40% of its price, higher than on 88% of days since Dec 2019.
+  - The S&P fell 3.5% on Nov 20 and 2.9% on Dec 10.
+- **In past pullbacks the trades made less** (average a trade, Dec 2019 to Nov 20 2026):
+  - 5-10% below the high: the overnight trade +$14 and the drive −$8. At 0-5% below, they made +$58 to +$62 and +$52
+    to +$61.
+  - 10% or more below: the overnight trade +$124 (43 trades) and the drive −$4.
+  - Each average has an error of ±$21 to ±$66, so these are hints, not findings.
 - **Every setting is within its normal range.** In the Lucid 25K evaluation, 30 trades at −$2,100 or worse came 13
   separate times from Dec 2019 to Nov 2026, about 2 a year.
 - **After such a stretch,** the next 30 trades averaged +$193 and were up 60% of the time, against +$1,101 and 73%
