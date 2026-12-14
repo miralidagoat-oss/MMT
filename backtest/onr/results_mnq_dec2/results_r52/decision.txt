@@ -1,0 +1,16 @@
+Round 52 (PREREG_R52.md)
+
+check: round 40's design t reproduced for all 2,540 settings; 8 have design t >= 2.0
+check: round 44's six published strategies reproduce its Sharpes; kept (design Sharpe > 0): none
+check: the core equals round 44's s_noise on every Nasdaq session and reproduces round 51's Sharpes (+0.27 on 2011-18, +0.90 on 2019-26); on the book's day axis (4018 days, other markets' extra sessions count 0) its test Sharpe is +0.86
+check: the greedy build written again in plain Python picks the same sleeves in the same order
+
+The build on 2011-18 (8 candidates):
+  + core: noise area, Nasdaq (14 sessions, x1, every 30 minutes, band exit): book design Sharpe +0.27
+  + r40: F1|CL|orlen=1|cut=+60|stop=0.25|tgt=0: book design Sharpe +0.78
+
+Test, once (2019 - Nov 13 2026; 2019-22; 2023-26):
+  core: noise area, Nasdaq (14 sessions, x1, every 30 minutes, band exit): +0.86; +0.86; +0.86
+  r40: F1|CL|orlen=1|cut=+60|stop=0.25|tgt=0: -0.28; -0.15; -0.41
+  the book (2 sleeves at equal risk): +0.29; +0.39; +0.19; the core alone +0.86; daily correlation with ONR +0.15 (1754 sessions)
+decision: fails step 1

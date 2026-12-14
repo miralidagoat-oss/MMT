@@ -6,6 +6,10 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 52 (Dec 14 2026): a second book around the noise area, built from entire other strategies, fails.**
+  - Of 2,540 strategy settings and six published strategies, only 8 had an edge on 2011-18.
+  - The one sleeve the build added, a crude-oil opening-range breakout, lost money after 2019 and cut the book to
+    +0.29, against +0.86 for the noise core alone.
 - **Round 51 (Dec 14 2026): the noise area as its own book fails step 1.**
   - On the Nasdaq it is a real and lasting edge: positive on 2011-18 and on 2019-26 (+0.68 tuned, +0.90 at the paper's
     setting).
@@ -995,6 +999,47 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## Round 52: a second book around the noise area, from entire other strategies (Dec 14 2026; `PREREG_R52.md`, `r52_book.py` → `results_mnq_dec2/results_r52/`)
+
+You clarified that sleeves meant entire other strategies, as ONR holds three different ones.
+
+**The setup.**
+- **The core:** the noise area on the Nasdaq at the paper's setting.
+- **The candidates:**
+  - every one of round 40's 2,540 strategy settings (11 families on the Nasdaq, S&P, gold and crude) with a design
+    t ≥ 2.0 on 2011-18;
+  - round 44's six other published strategies, if positive on 2011-18.
+- **The build, on 2011-18:** each step adds the candidate that raises the book's Sharpe most. It must raise it by at
+  least 0.05, its daily correlation with every sleeve already in must be at most 0.30, and it must not be the same
+  family and market as one already in. At most 6 sleeves.
+- **The test:** 2019-26, once.
+
+**What came in.**
+- Only 8 of the 2,540 settings had a design t ≥ 2.0. Pure chance would give about 60, so costs drag almost every
+  setting down.
+- None of the six published strategies was positive on 2011-18.
+
+**The build added one sleeve:** a 1-minute opening-range breakout on crude oil (out after an hour, a 0.25 ADR stop).
+
+| | Design 2011-18 | Test 2019-26 | 2019-22 | 2023-26 |
+|---|---|---|---|---|
+| Noise core alone | +0.27 | +0.86 | +0.86 | +0.86 |
+| Crude-oil ORB sleeve | | −0.28 | −0.15 | −0.41 |
+| The book (both, equal risk) | +0.78 | **+0.29** | +0.39 | +0.19 |
+
+**Decision.** The book makes +0.29, below 1.0 and below the core alone, so it fails step 1. Its daily correlation with
+ONR is +0.15.
+
+**What it shows.** Crude's intraday momentum, strong before 2019, turned against it afterwards, as in round 51. Among
+everything tested, only the noise area on the Nasdaq (and ONR's own legs) held up on both sides of 2019. A second book
+has nothing durable to be built from.
+
+**Checks:**
+- Round 40's design t is reproduced for all 2,540 settings.
+- Round 44's six published strategies reproduce its Sharpes.
+- The core equals round 44's `s_noise` on every Nasdaq session and reproduces round 51's +0.27 and +0.90.
+- The greedy build, written again in plain Python, picks the same sleeves in the same order.
 
 ## Round 51: the noise book as its own strategy, step 1 (Dec 14 2026; `PREREG_R51.md`, `r51_noisebook.py` → `results_mnq_dec2/results_r51/`)
 

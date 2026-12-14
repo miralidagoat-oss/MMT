@@ -1,0 +1,10 @@
+candidate,key,design_sharpe,test_sharpe,corr_with_core_design
+"core: noise area, Nasdaq (14 sessions, x1, every 30 minutes, band exit)",noise|NQ,0.274,0.864,1.000
+r40: F1|CL|orlen=1|cut=+60|stop=side|tgt=0,F1|CL,0.741,0.101,-0.020
+r40: F1|CL|orlen=1|cut=+60|stop=0.25|tgt=0,F1|CL,0.782,-0.276,-0.010
+r40: F1|CL|orlen=1|cut=+180|stop=side|tgt=0,F1|CL,0.741,0.101,-0.020
+r40: F1|CL|orlen=1|cut=+180|stop=0.25|tgt=0,F1|CL,0.782,-0.276,-0.010
+r40: F1|CL|orlen=1|cut=close-60|stop=side|tgt=0,F1|CL,0.741,0.101,-0.020
+r40: F1|CL|orlen=1|cut=close-60|stop=0.25|tgt=0,F1|CL,0.782,-0.276,-0.010
+r40: F8|NQ|event=cpi|w=1|mode=1|exit=60,F8|NQ,0.957,-0.221,0.009
+r40: F10|NQ|k=0.5|cut=13:00|stop=0.25,F10|NQ,0.808,1.111,0.638
