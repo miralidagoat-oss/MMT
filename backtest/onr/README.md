@@ -6,6 +6,11 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 56 (Dec 14 2026): sorting ONR's trades by signal strength changes nothing.**
+  - Only the overnight trade's edge grows with its signal. The strong third beats the weak third in all four periods
+    (t +2.52); the drive and the IB don't.
+  - In your plan, both uses lose money: skipping weak signals (median −$11,554 per start) and sizing by strength
+    (median −$24,104, broke 4.9% instead of 3.4%).
 - **Round 55 (Dec 14 2026): 126 rules driven by non-price information find nothing.**
   - The sources: the options market, CFTC positioning, rates, credit and the dollar, Bitcoin's weekend, and scheduled
     flows.
@@ -1011,6 +1016,79 @@ cd backtest/onr
 FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original MNQ file" -> Reproduce
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
+
+## Round 56: ONR's trades by signal strength (Dec 14 2026; `PREREG_R56.md`, `r56_strength.py`, `r56_plan.py` → `results_mnq_dec2/results_r56/`)
+
+You asked for better ONR trades. Earlier rounds already tried stops, exits, entry timing, filters and sizing by account
+state. This round asks something new: **does each leg's edge grow with the strength of its own signal?** If it does,
+weak signals could be skipped or strong ones sized up.
+
+The legs are round 44's, at 1 MNQ with Lucid's commission and a tick a fill. Results are in ADR units per trade.
+- **Overnight trade:** strength = |score| at 18:10.
+- **09:35 drive:** strength = |first 5 minutes' move| / ADR.
+- **IB breakout:** strength = narrowness (a smaller IB range / ADR counts as stronger).
+
+### Step 1: does strength matter?
+
+In each period the leg's trades are split into thirds by strength. A leg passes if the strong third beats the weak
+third in all four periods, and the pooled Welch t is at least 2.0.
+
+Each cell shows the weak third's mean → the strong third's mean:
+
+| Leg | CFD 2011-16 | NQ 2017-19 | MNQ 2019-22 | MNQ 2023-26 | Pooled t | Passes |
+|---|---|---|---|---|---|---|
+| Overnight trade | −0.002 → +0.035 | −0.127 → +0.060 | −0.022 → +0.098 | +0.024 → +0.039 | +2.52 | yes |
+| 09:35 drive | −0.002 → +0.021 | −0.027 → +0.100 | +0.095 → +0.036 | −0.005 → +0.063 | +1.64 | no |
+| IB breakout | +0.018 → −0.025 | +0.000 → +0.002 | +0.054 → −0.018 | +0.066 → +0.027 | −2.63 | no |
+
+- **Only the overnight trade passes.** A higher |score| means a better trade in every period.
+- **The drive fails** in 2019-22, where the weak third did best.
+- **For the IB, narrow ranges did worse,** the opposite of the narrow-range idea. That direction was not the one
+  tested, so it is information only.
+
+### Step 2: the overnight trade by strength in your plan
+
+The thirds' cut points were fixed from the trades of CFD 2011-16 and NQ 2017-19 (to June 2019): weak ≤ 0.856 < middle
+≤ 1.086 < strong. Two versions ran in every funded account of your plan (startbig's ladder, 205 starts, 36 months). The
+evaluations are unchanged.
+- **V1:** skip the weak third.
+- **V2:** 0.5× contracts on the weak third, 1× on the middle, 1.5× on the strong. Contracts are rounded, at least 1, at
+  most the account's maximum, and inside the day's risk room. A strong trade that doesn't fit at 1.5× takes the most
+  contracts that fit, never fewer than the plan's own size.
+
+| Version | Typical 3 years | More in | Median change | First / second half of starts | Broke | Year 1 | Plan rule 3 |
+|---|---|---|---|---|---|---|---|
+| As now | $238,845 | – | – | – | 3.4% | $7,011 | – |
+| V1: skip the weak third | $222,858 | 94 of 205 | −$11,554 | +$9,184 / −$26,117 | 3.4% | $7,273 | fails |
+| V2: size by strength | $235,471 | 65 of 205 | −$24,104 | −$51,131 / −$15,233 | 4.9% | $5,441 | fails |
+
+**Result: neither version passes, and the overnight trade stays as it is.**
+
+**Why the per-trade edge doesn't turn into money.** With the fixed cut points, the 2019-26 overnight trades split
+like this (mean per trade, number of trades):
+
+| Overnight trades | Weak | Middle | Strong |
+|---|---|---|---|
+| 2019-22 | −0.055 (66) | +0.023 (91) | +0.095 (109) |
+| 2023-26 | +0.013 (104) | +0.006 (117) | +0.032 (104) |
+
+- **The weak third made money in 2023-26.** Skipping it helps the early starts, but the plan makes most of its money
+  in the later years, when the business is biggest. This fits V1 gaining in the first half of the starts and losing
+  in the second.
+- **The strong third's edge in 2023-26 is small** (+0.032 ADR units a trade). Each extra contract still
+  risks a 0.5 ADR stop. In accounts with a drawdown limit, V2's bigger strong trades blow up more accounts: broke
+  rises from 3.4% to 4.9%.
+
+**Checks:**
+- Each leg's results equal round 44's published legs on all 11,922 leg-sessions of the four periods, and round 44's
+  per-leg Sharpes are reproduced.
+- The strength was computed again in plain Python from the raw bars on 600 random trades (50 per leg and period). The
+  overnight score was rebuilt from the S&P bars (the 14 features of the last full session), and the ADR from the
+  traded market's bars.
+- The pooled Welch t was computed again with plain sums from the saved trades (`trades.csv`).
+- The plan as now, and the new account class with its rule switched off, equal startbig's ladder in every column for
+  all 205 starts.
+- The versions' contract rule, written again separately, agrees on 661,920 cases.
 
 ## Round 55: rules driven by non-price information (Dec 14 2026; `PREREG_R55.md`, `r55_nonprice.py` → `results_mnq_dec2/results_r55/`)
 

@@ -1,0 +1,8 @@
+Round 56, step 2 (PREREG_R56.md): the overnight trade by its |score| third in every funded account of your plan
+cut points (step 1, CFD 2011-16 + NQ 2017-19): weak <= 0.8562 < middle <= 1.0864 < strong
+check: the versions' contract rule written again agrees on 661,920 cases (every overnight trade's |score| x every plan size x 8 room levels x 3 account maximums)
+check: the plan as now, and the new account class with its rule off, equal startbig.py's ladder in every column
+as now: 3 years typical $238,845; broke 3.4%; year 1 $7,011
+  V1 skip the weak third: typical $222,858; more in 94 of 205, median -11,554 (halves +9,184 / -26,117); broke 3.4%; year 1 $7,273; overnight trades taken 206,191 (contracts 957,328 vs the plan's 957,328) -> fails
+  V2 0.5x / 1x / 1.5x: typical $235,471; more in 65 of 205, median -24,104 (halves -51,131 / -15,233); broke 4.9%; year 1 $5,441; overnight trades taken 283,339 (contracts 1,316,218 vs the plan's 1,324,814) -> fails
+decision, step 2: neither version passes plan rule 3 -> the overnight trade stays as it is
