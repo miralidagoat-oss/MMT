@@ -1,0 +1,14 @@
+What if an evaluation whose first trade is a full loss is given up at once and replaced (information only)
+
+check: with the rule off, every evaluation equals account.run_eval in all four periods
+The race, your Lucid 25K Flex evaluation (pass rate / passes per 100 sessions in a slot / evaluations bought per pass):
+  MNQ 2019-22: as now 40.9% / 6.44 / 2.37; give up 35.7% / 6.70 / 2.64 ($119 -> $133 of Lucid 25K evaluations a pass)
+  MNQ 2022-26: as now 43.6% / 6.69 / 2.22; give up 38.5% / 7.37 / 2.50 ($112 -> $126 of Lucid 25K evaluations a pass)
+  NQ 2017-19: as now 40.1% / 6.26 / 2.17; give up 36.6% / 6.09 / 2.38 ($109 -> $120 of Lucid 25K evaluations a pass)
+  CFD 2011-16: as now 39.7% / 4.97 / 2.65; give up 35.5% / 5.70 / 2.96 ($133 -> $149 of Lucid 25K evaluations a pass)
+
+Your plan (startbig's ladder, 205 starts, 36 months), the rule in every evaluation:
+check: the plan as now equals startbig.py's ladder in every column (205 starts)
+  as now: 3 years typical $238,845; broke 3.4%; year 1 $7,011; your own money in $905 (typical); spent on evaluations $88,974 (typical); first payout month 2.2
+  give up a full-loss first trade: 3 years typical $148,254; broke 3.9%; year 1 $3,498; your own money in $1,107 (typical); spent on evaluations $98,053 (typical); first payout month 2.2
+  give up vs as now, start by start: more in 22 of 205; median -71,839 (first / second half of the starts -78,546 / -65,597)

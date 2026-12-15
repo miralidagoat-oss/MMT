@@ -1029,6 +1029,41 @@ FD=../../data_es   # NQFUT.npz, SPXUSD.npz and NQFUT_V.npz, as in "Your original
 ONR_OD_K=0.05 python3 -I car_loan.py $FD results_mnq_dec2/results_car_loan 0.75   # after startbig.py's runs
 ```
 
+## What-if: give up an evaluation whose first trade is a full loss (Dec 15 2026; `giveup_whatif.py` → `results_mnq_dec2/results_giveup/`)
+
+You asked, out of curiosity, what happens if an evaluation that opens with a full loss is replaced at once. An
+evaluation like that still passes about 1 time in 5. In this what-if it is counted as failed right after that trade, and
+the plan buys a replacement under its own rules (information only).
+
+**The race** (your Lucid 25K Flex evaluation; pass rate / passes per 100 sessions in one slot / evaluations bought per
+pass):
+
+| Period | As now | Give up and replace |
+|---|---|---|
+| MNQ 2019-22 | 40.9% / 6.44 / 2.37 | 35.7% / 6.70 / 2.64 |
+| MNQ 2022-26 | 43.6% / 6.69 / 2.22 | 38.5% / 7.37 / 2.50 |
+| NQ 2017-19 | 40.1% / 6.26 / 2.17 | 36.6% / 6.09 / 2.38 |
+| CFD 2011-16 | 39.7% / 4.97 / 2.65 | 35.5% / 5.70 / 2.96 |
+
+A slot passes a little faster in three of the four periods, but each pass costs about 11% more in evaluations ($14 more
+at $50.30 each).
+
+**Your plan** (startbig's ladder, 205 starts, the rule in every evaluation):
+
+| | As now | Give up and replace |
+|---|---|---|
+| Typical 3 years | $238,845 | $148,254 |
+| Year 1 | $7,011 | $3,498 |
+| Broke | 3.4% | 3.9% |
+| Spent on evaluations | $88,974 | $98,053 |
+
+Start by start, giving up made more money in only 22 of 205 starts, with a median of −$71,839. Money, not the number of
+accounts, limits what the plan can buy, so a given-up evaluation is often not replaced at once. Its 1-in-5 chance is
+simply lost, and at 150K that chance is expensive.
+
+**Checks:** with the rule off, every evaluation equals `account.run_eval`, and the plan as now equals startbig's ladder
+in every column.
+
 ## Round 57: no 09:35 drive in a pullback (Dec 14 2026; `PREREG_R57.md`, `r57_pullback.py` → `results_mnq_dec2/results_r57/`)
 
 **Why:** in round 47's follow-up 4, the evaluation's drive averaged about $0 a trade on your MNQ file when the S&P was
