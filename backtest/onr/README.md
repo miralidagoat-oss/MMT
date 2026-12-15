@@ -657,6 +657,37 @@ better).
 - After the keep mode was added, the default runs were made again: the same 1,845 rows, every cell identical (one
   column added, `keep`).
 
+### A C7, with every evaluation fee deducted, in starts that began like yours (Dec 15 2026; `car_c7.py` → `results_mnq_dec2/results_car_c7/`)
+
+A C7 with 60,000-70,000 miles was listed at about $37,600-43,000 on Dec 15 2026, so about $40,000-45,000 with tax
+and fees. The model has two changes:
+- **Tax:** every evaluation and Topstep monthly fee you pay builds a deduction. Your next payouts use it up before any
+  tax is set aside, like a loss carried forward. It approximates "deduct all evaluations"; your real tax depends on
+  where you live.
+- **Starts like yours:** your first 16 evaluation trades (Nov 18 to Dec 14 2026) lost $2,219 with 7 wins. A start
+  counts as like yours when its first 16 evaluation trades lost $2,000 or more: 19 of the 205. They come from about
+  five stretches (Nov 2020, Oct 2021, Apr 2022, Apr-Jul 2023), so they are fewer independent cases than 19.
+
+**When the $45,000 car is bought** (months after the start: typical / 9 in 10 by; the calendar counts from mid-November
+2026):
+
+| Starts | Cash kept after the car | As now | Fees deducted |
+|---|---|---|---|
+| All 205 | $5,400 | 17.6 / 28.0 | 16.4 (Mar 2028) / 24.5 (Dec 2028) |
+| All 205 | $40,000 | 20.5 / 30.6 | 19.3 (Jun 2028) / 28.6 (Apr 2029) |
+| Like yours (19) | $5,400 | 17.9 / 26.9 | 16.9 (Apr 2028) / 24.3 (Nov 2028) |
+| Like yours (19) | $40,000 | 25.0 / 29.3 | 19.6 (Jul 2028) / 28.7 (Apr 2029) |
+
+The $40,000 car comes 0.3-0.5 months sooner. With no car, deducting the fees lifts the typical 3 years from
+$238,845 to $294,988, because the plan reinvests the tax it no longer sets aside: the typical tax set aside falls from
+$144,168 to $126,818. In the starts like yours, the typical 3 years is $277,851 (lowest $148,848), but year 1 is
+only $1,374.
+
+**Checks:**
+- With the deduction off, 205 runs equal startbig.py's ladder and 615 equal this section's saved car runs, in every
+  shared column.
+- In all 2,050 runs the cash adds up before tax, and the tax set aside lies between its bounds.
+
 ### Reproduce
 
 ```bash
