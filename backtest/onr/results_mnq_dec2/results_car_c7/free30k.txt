@@ -1,0 +1,24 @@
+When the plan can buy a C7, with every evaluation fee deducted from your taxed payouts (information only)
+check: with the deduction off, 205 runs equal startbig.py's ladder (no car) and 0 equal startbig_car.py's saved runs, every shared column
+check: in all 1,230 runs the cash adds up before tax and the tax set aside is within its bounds
+starts like yours (first 16 evaluation trades down $2,000 or more): 19 of 205: 2020-11-04, 2020-11-18, 2021-10-08, 2021-10-15, 2021-10-22, 2021-10-29, 2022-04-19, 2023-04-20, 2023-04-27, 2023-05-04, 2023-05-11, 2023-05-18, 2023-05-25, 2023-06-01, 2023-06-29, 2023-07-06, 2023-07-13, 2023-07-20, 2023-09-21
+looser (down $1,000 or more): 36 of 205
+
+$30,000 taken out, $5,400 kept after it (month bought after your start: typical / 9 in 10 by / latest; calendar from mid-November 2026):
+  all 205 starts, as now (no deduction): bought in 205 of 205; 16.0 (Mar 2028) / 24.9 (Dec 2028) / 31.5
+  all 205 starts, fees deducted: bought in 205 of 205; 15.0 (Feb 2028) / 21.4 (Aug 2028) / 26.1
+  starts like yours (19), as now (no deduction): bought in 19 of 19; 16.3 (Mar 2028) / 22.4 (Sep 2028) / 29.9
+  starts like yours (19), fees deducted: bought in 19 of 19; 15.9 (Mar 2028) / 19.7 (Jul 2028) / 22.5
+  looser set (36), as now (no deduction): bought in 36 of 36; 15.2 (Feb 2028) / 22.5 (Oct 2028) / 29.9
+  looser set (36), fees deducted: bought in 36 of 36; 14.8 (Feb 2028) / 19.3 (Jun 2028) / 22.5
+
+$30,000 taken out, $40,000 kept after it (month bought after your start: typical / 9 in 10 by / latest; calendar from mid-November 2026):
+  all 205 starts, as now (no deduction): bought in 205 of 205; 19.2 (Jun 2028) / 29.9 (May 2029) / 35.0
+  all 205 starts, fees deducted: bought in 205 of 205; 17.9 (May 2028) / 27.5 (Mar 2029) / 32.9
+  starts like yours (19), as now (no deduction): bought in 19 of 19; 20.7 (Aug 2028) / 28.8 (Apr 2029) / 31.5
+  starts like yours (19), fees deducted: bought in 19 of 19; 18.8 (Jun 2028) / 27.7 (Mar 2029) / 30.8
+  looser set (36), as now (no deduction): bought in 36 of 36; 18.6 (Jun 2028) / 28.9 (Apr 2029) / 31.5
+  looser set (36), fees deducted: bought in 36 of 36; 17.7 (May 2028) / 23.9 (Nov 2028) / 30.8
+
+no car: 3 years typical $238,845 as now, $294,988 with the fees deducted (tax set aside typical $144,168 -> $126,818)
+  starts like yours, fees deducted, no car: 3 years typical $277,851 (lowest $148,848); year 1 typical $1,374

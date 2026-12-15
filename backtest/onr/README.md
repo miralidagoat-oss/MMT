@@ -688,6 +688,17 @@ only $1,374.
   shared column.
 - In all 2,050 runs the cash adds up before tax, and the tax set aside lies between its bounds.
 
+**$30,000 to use freely** (`car_c7.py ... 30000:5400,30000:40000 free30k` → `free30k.txt`): the first session the
+business can pay you $30,000 and still keep its cushion. Months after the start: typical / 9 in 10 by, fees deducted;
+the calendar counts from mid-November 2026.
+
+| Starts | Kept after it | Fees deducted | As now |
+|---|---|---|---|
+| All 205 | $5,400 | 15.0 (Feb 2028) / 21.4 (Aug 2028) | 16.0 / 24.9 |
+| All 205 | $40,000 | 17.9 (May 2028) / 27.5 (Mar 2029) | 19.2 / 29.9 |
+| Like yours (19) | $5,400 | 15.9 (Mar 2028) / 19.7 (Jul 2028) | 16.3 / 22.4 |
+| Like yours (19) | $40,000 | 18.8 (Jun 2028) / 27.7 (Mar 2029) | 20.7 / 28.8 |
+
 ### Reproduce
 
 ```bash

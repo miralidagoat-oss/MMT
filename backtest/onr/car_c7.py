@@ -3,7 +3,9 @@
 yours? (asked Dec 15 2026: "assume we optimize our taxes and deduct all evals. Check for starts which started exactly
 like mine"). Information only.
 
-usage: ONR_OD_K=0.05 python3 -I car_c7.py FUT_DATA_DIR OUT_DIR       (FUT_DATA_DIR: data_es)
+usage: ONR_OD_K=0.05 python3 -I car_c7.py FUT_DATA_DIR OUT_DIR [CARS TAG]   (FUT_DATA_DIR: data_es)
+       CARS e.g. 30000:5400,30000:40000 and TAG free30k: $30,000 taken out to use freely (asked Dec 15 2026: "how much
+       until I have 30 thousand laying around for free use")
 - Your plan: startbig.py's ladder (205 starts, 36 months, 0.75 tick), with startbig_car.py's purchase rule: the car is
   taken out of the business once, the first session its spare cash reaches the price + the cash kept after it.
 - A C7 with 60,000-70,000 miles listed at about $37,600-43,000 (Dec 15 2026): $40,000 and $45,000 with tax and fees,
@@ -92,7 +94,15 @@ def cal(month):
     return f"{['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mm]} {y}"
 
 
-def main(fd, out):
+def main(fd, out, cars=None, tag="c7"):
+    """cars: "PRICE:KEEP,PRICE:KEEP" for other amounts taken out (e.g. "30000:5400,30000:40000" for $30,000 of money to
+    use freely); tag names the output files"""
+    global CARS
+    if cars:
+        CARS = tuple((float(a), float(b)) for a, b in (x.split(":") for x in cars.split(",")))
+        for _p, _k in CARS:
+            for _d in (False, True):
+                F8.SCEN[f"c7 {_p:.0f} keep {_k:.0f} ded {int(_d)}"] = dict(tf=None, tax=0.30, wd=_p, keep=_k, ded=_d)
     os.makedirs(out, exist_ok=True)
     slip = 0.75
     SB.PO.X.init(fd, slip * 0.25)
@@ -154,7 +164,7 @@ def main(fd, out):
          f"looser (down $1,000 or more): {len(like1)} of {len(starts)}", ""]
     f = lambda R, c: np.array([float(r[c]) for r in R])  # noqa: E731
     for p, kp in CARS:
-        L.append(f"${p:,.0f} car, ${kp:,.0f} kept after it (month bought after your start: typical / 9 in 10 by / latest; "
+        L.append(f"${p:,.0f} taken out, ${kp:,.0f} kept after it (month bought after your start: typical / 9 in 10 by / latest; "
                  f"calendar from mid-November 2026):")
         for lab, keep_set in (("all 205 starts", None), (f"starts like yours ({len(like2)})", like2),
                               (f"looser set ({len(like1)})", like1)):
@@ -181,8 +191,8 @@ def main(fd, out):
         L.append(f"  starts like yours, fees deducted, no car: 3 years typical ${np.median(m2):,.0f} (lowest "
                  f"${m2.min():,.0f}); year 1 typical ${np.median(f(R2, 'made_12') - f(R2, 'own_12')):,.0f}")
     txt = "\n".join(L) + "\n"
-    open(os.path.join(out, "c7.txt"), "w").write(txt)
-    with gzip.open(os.path.join(out, "runs.csv.gz"), "wt", newline="") as fh:
+    open(os.path.join(out, f"{tag}.txt"), "w").write(txt)
+    with gzip.open(os.path.join(out, "runs.csv.gz" if tag == "c7" else f"runs_{tag}.csv.gz"), "wt", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
@@ -190,4 +200,4 @@ def main(fd, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:5])
