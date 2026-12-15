@@ -1757,6 +1757,19 @@ Dec 13).
     to +$61.
   - 10% or more below: the overnight trade +$124 (43 trades) and the drive −$4.
   - Each average has an error of ±$21 to ±$66, so these are hints, not findings.
+
+**Follow-up 5 (Dec 15 2026, information; `first_trade.py` → `results_mnq_dec2/results_first_trade/`): the pass rate by
+how the evaluation's first trade ended.** An evaluation was started on every session; only finished ones count. Each
+evaluation's result equals `account.run_eval`'s.
+
+| First trade | MNQ 2019-26 | NQ 2017-19 | CFD 2011-16 |
+|---|---|---|---|
+| Full loss (−$600 stop) | 20.7% (444) | 16.3% (135) | 16.4% (385) |
+| Partial loss (time exit) | 33.8% (317) | 33.1% (145) | 32.7% (318) |
+| Partial win, +$1 to +$199 | 43.8% (194) | 33.3% (78) | 33.8% (154) |
+| Partial win, +$200 to +$489 | 59.0% (117) | 52.9% (102) | 57.4% (564) |
+| Full win (+$499 target) | 56.8% (715) | 60.7% (168) | 61.5% (96) |
+| All evaluations | 42.5% (1,787) | 40.1% (628) | 39.7% (1,517) |
 - **Every setting is within its normal range.** In the Lucid 25K evaluation, 30 trades at −$2,100 or worse came 13
   separate times from Dec 2019 to Nov 2026, about 2 a year.
 - **After such a stretch,** the next 30 trades averaged +$193 and were up 60% of the time, against +$1,101 and 73%

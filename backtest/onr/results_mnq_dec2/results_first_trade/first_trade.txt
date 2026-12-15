@@ -1,0 +1,26 @@
+Your Lucid 25K Flex evaluation's pass rate by its first trade (an evaluation started on every session; finished evaluations only)
+
+MNQ Dec 2019 - Nov 2026: 1,787 finished evaluations, 42.5% passed
+  first trade full loss (-$600 stop)        :   444 (24.8%), passed  20.7%
+  first trade partial loss                  :   317 (17.7%), passed  33.8%
+  first trade partial win, +$1 to +$199     :   194 (10.9%), passed  43.8%
+  first trade partial win, +$200 to +$489   :   117 ( 6.5%), passed  59.0%
+  first trade full win (+$499 target)       :   715 (40.0%), passed  56.8%
+  first trade any partial win (+$1 to +$489): 311, passed 49.5%
+
+NQ 2017-19: 628 finished evaluations, 40.1% passed
+  first trade full loss (-$600 stop)        :   135 (21.5%), passed  16.3%
+  first trade partial loss                  :   145 (23.1%), passed  33.1%
+  first trade partial win, +$1 to +$199     :    78 (12.4%), passed  33.3%
+  first trade partial win, +$200 to +$489   :   102 (16.2%), passed  52.9%
+  first trade full win (+$499 target)       :   168 (26.8%), passed  60.7%
+  first trade any partial win (+$1 to +$489): 180, passed 44.4%
+
+CFD 2011-16: 1,517 finished evaluations, 39.7% passed
+  first trade full loss (-$600 stop)        :   385 (25.4%), passed  16.4%
+  first trade partial loss                  :   318 (21.0%), passed  32.7%
+  first trade partial win, +$1 to +$199     :   154 (10.2%), passed  33.8%
+  first trade partial win, +$200 to +$489   :   564 (37.2%), passed  57.4%
+  first trade full win (+$499 target)       :    96 ( 6.3%), passed  61.5%
+  first trade any partial win (+$1 to +$489): 718, passed 52.4%
+check: every evaluation's result and end equal account.run_eval's
