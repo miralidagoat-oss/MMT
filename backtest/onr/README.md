@@ -699,6 +699,26 @@ the calendar counts from mid-November 2026.
 | Like yours (19) | $5,400 | 15.9 (Mar 2028) / 19.7 (Jul 2028) | 16.3 / 22.4 |
 | Like yours (19) | $40,000 | 18.8 (Jun 2028) / 27.7 (Mar 2029) | 20.7 / 28.8 |
 
+### Financing a $40,000 car inside the plan (Dec 15 2026; `fin_car.py` → `results_mnq_dec2/results_fin_car/`)
+
+The car is financed at 6% (a top credit score), with evaluation fees deducted from your taxed payouts. The down payment
+and every monthly payment come out of the business's spare cash. The grid has 36 setups: $4,000 / $8,000 / $16,000
+down, 48 / 60 / 72 months, and $5,400 / $10,000 / $20,000 / $40,000 of cash left after the down payment. A setup is
+safe when no payment drove the cash below $0 in any of the 205 starts.
+
+**The safe setups that come earliest** (months: typical in the starts like yours):
+
+| Setup | Payment | Spare cash needed | Car typically | 3-year cost |
+|---|---|---|---|---|
+| $4,000 down, 60 months, $10,000 left | $696 | $14,000 | month 13.8 (Jan 2028) | $45,759 |
+| $16,000 down, 60 months, $5,400 left | $464 | $21,400 | month 14.7 (Feb 2028) | $43,839 |
+| $16,000 down, 48 months, $5,400 left | $564 | $21,400 | month 14.7 (Feb 2028) | $43,055 |
+
+- **The 3-year cost** is the typical business cash given up, counting the payments still owed after month 36. It is
+  about the car plus its interest, so the payments didn't slow the plan's growth in the typical start.
+- **Setups that fail:** $4,000 or $8,000 down with only $5,400 left ran short in 4 to 17 of the 205 starts. None of
+  the starts like yours ran short.
+
 ### Reproduce
 
 ```bash
