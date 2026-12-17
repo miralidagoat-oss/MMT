@@ -6,6 +6,9 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 58 (Dec 17 2026): the funded drive as a simple bracket instead of the pyramid fails badly; the pyramid stays.**
+  - In your plan (rebuilt data), the typical 3 years fell from $271,508 to $66,998, and broke rose from 1.9% to 15.0%.
+  - The pyramid's add and trailing stop are what catch the big trend days that pay for the drive.
 - **Round 57 (Dec 14 2026): skipping the 09:35 drive in a pullback fails, so nothing changes.**
   - A pullback here means the S&P is 5% or more below its 60-session high.
   - Evaluations: on the years the idea hadn't seen, fewer passes per 100 sessions. Scores were 0.871 (2011-16) and 0.883
@@ -1125,6 +1128,33 @@ simply lost, and at 150K that chance is expensive.
 
 **Checks:** with the rule off, every evaluation equals `account.run_eval`, and the plan as now equals startbig's ladder
 in every column.
+
+## Round 58: the funded drive as a simple bracket (Dec 17 2026; `PREREG_R58.md`, `r58_bracket.py` → `results_mnq_dec2/results_r58/`)
+
+You asked for a simpler funded account. The simple drive uses the same entry, contracts and 0.35 ADR first stop as the
+pyramid, but no add and no trailing: a fixed target, else out at 16:00. It ran on the data rebuilt on Dec 17 from your
+1-minute exports (`rebuild_1m.py`); the older CFD and 2017-19 folders didn't survive a move to a new machine.
+
+**Per trade at 1 MNQ** (ADR units: average / Sharpe):
+
+| | Pyramid | Target 0.5 | Target 0.7 | Target 1.0 |
+|---|---|---|---|---|
+| Nov 2018 - Nov 2022 (746 drives) | +0.053 / 1.82 | +0.007 / 0.27 | +0.018 / 0.63 | +0.028 / 0.92 |
+| Dec 2022 - Nov 2026 (758 drives) | +0.053 / 1.76 | +0.034 / 1.35 | +0.033 / 1.17 | +0.042 / 1.36 |
+
+**Your plan** (startbig's ladder, 207 starts, every funded account):
+
+| Drive | Typical 3 years | More in | Median change | Broke | Year 1 |
+|---|---|---|---|---|---|
+| Pyramid (as now) | $271,508 | – | – | 1.9% | $6,452 |
+| Target 0.5 | $107,680 | 13 of 207 | −$196,403 | 14.5% | $736 |
+| **Target 0.7 (decides)** | **$66,998** | **8 of 207** | **−$206,335** | **15.0%** | **−$247** |
+| Target 1.0 | $121,735 | 40 of 207 | −$157,021 | 9.2% | $1,572 |
+
+**Result: it fails; the pyramid stays.** The pyramid's second contract and trailing stop catch the rare big trend days.
+About 12 a year make more than the drive's whole profit, and a fixed target cuts them off.
+
+**Check:** every simple-drive exit, walked again bar by bar, agrees with `engine.bracket_exit` (4,545 trades).
 
 ## Round 57: no 09:35 drive in a pullback (Dec 14 2026; `PREREG_R57.md`, `r57_pullback.py` → `results_mnq_dec2/results_r57/`)
 

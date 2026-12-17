@@ -1,0 +1,12 @@
+Round 58: the funded drive as a simple bracket (stop 0.35 ADR, target T ADR, else 16:00) against the pyramid
+
+check: every simple-drive exit walked again bar by bar agrees with engine.bracket_exit (4,545 trades)
+Step 1, per trade at 1 MNQ (ADR units: average / Sharpe):
+  Nov 2018 - Nov 2022 (746 drives): pyramid +0.053 / +1.82; bracket 0.5 +0.007 / +0.27; bracket 0.7 +0.018 / +0.63; bracket 1.0 +0.028 / +0.92
+  Dec 2022 - Nov 2026 (758 drives): pyramid +0.053 / +1.76; bracket 0.5 +0.034 / +1.35; bracket 0.7 +0.033 / +1.17; bracket 1.0 +0.042 / +1.36
+
+Step 2, your plan on the rebuilt data (207 starts): pyramid typical 3 years $271,508, broke 1.9%, year 1 $6,452
+  bracket 0.5 (information): typical $107,680; more in 13 of 207, median -196,403 (halves -261,823 / -103,648); broke 14.5%; year 1 $736
+  bracket 0.7 (decides): typical $66,998; more in 8 of 207, median -206,335 (halves -236,201 / -169,618); broke 15.0%; year 1 $-247 -> fails
+  bracket 1.0 (information): typical $121,735; more in 40 of 207, median -157,021 (halves -186,979 / -127,683); broke 9.2%; year 1 $1,572
+decision: the pyramid stays; the cost of the simple version is above
