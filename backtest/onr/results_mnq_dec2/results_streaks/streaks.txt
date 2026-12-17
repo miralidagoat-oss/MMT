@@ -1,0 +1,11 @@
+Evaluation-trade streaks (fresh Lucid 25K Flex bracket each session, 0.75 tick)
+Dec 2019 - Nov 20 2026: 1425 trades, won 56.4%, average +37.8
+  longest winning streak 16 (from 2024-11-15); shuffled median 11, 95% range 9-17
+  longest losing streak 11 (from 2026-04-09); shuffled median 8, 95% range 6-12
+  most full stops in a row 4 (from 2020-11-23)
+  runs test: 724 runs against 702 by chance, z +1.20 (negative = streakier than chance)
+Nov 2018 - Nov 27 2026: 1624 trades, won 55.7%, average +31.1
+  longest winning streak 16 (from 2024-11-15); shuffled median 11, 95% range 9-17
+  longest losing streak 11 (from 2026-04-09); shuffled median 8, 95% range 6-12
+  most full stops in a row 4 (from 2020-11-23)
+  runs test: 833 runs against 803 by chance, z +1.53 (negative = streakier than chance)
