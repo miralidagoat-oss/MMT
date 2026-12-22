@@ -1,0 +1,11 @@
+The data rebuilt from the user's 1-minute NQ and ES exports (rebuild_1m.py, rolls_es.json) against the results saved from the original MNQ and S&P files
+(the rebuild prices the Nasdaq with NQ, the originals with MNQ; Dec 1 2019 - Nov 20 2026; ADR units at 1 micro)
+
+== data_cal sessions compared 1803 2019-12-20 2026-12-10
+  overnight: original +16.67 units, rebuilt +16.40; traded original 597, rebuilt 596, both 596, only original 1, only rebuilt 0; correlation of shared 0.9997; |difference| median 0.0017, max 0.173
+  drive    : original +63.91 units, rebuilt +64.55; traded original 1325, rebuilt 1321, both 1308, only original 17, only rebuilt 13; correlation of shared 0.9891; |difference| median 0.0020, max 1.488
+  IB       : original +37.55 units, rebuilt +42.37; traded original 1131, rebuilt 1135, both 1123, only original 8, only rebuilt 12; correlation of shared 0.9875; |difference| median 0.0000, max 0.751
+  all three: original +118.13 (Sharpe 1.87), rebuilt +123.33 (Sharpe 1.95); daily correlation 0.9881
+  |score| on the 591 original overnight trades: rebuilt minus original mean -0.0000, sd 0.0000, largest 0.000; within 0.005 on 100%
+
+S&P contract-change sizes recovered from the saved scores (rolls_es.json): mean |score| error after fitting 0.0000 on every roll; the December 2026 roll (63.75) checked against Yahoo's March contract: March minus December 64.25 on Dec 11, premium over the cash index +62.3

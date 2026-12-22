@@ -23,3 +23,11 @@ New sessions from 2026-11-23 to 2026-12-14 (16): the book's result +0.65 ADR uni
   2026-12-11   -0.495   meter  0.305
   2026-12-14   -0.299   meter  0.375
 meter now 0.375 against the stop line 2.203 (17% of the way) -> keep going
+
+Update through 2026-12-21 (meter_update.py on the rebuilt data; constants and stop line unchanged; the 16 saved sessions agree with the rebuilt data to 0.0035 units)
+  2026-12-15   +0.205   meter  0.339   provisional (Yahoo's bars)
+  2026-12-16   -0.753   meter  0.505   provisional (Yahoo's bars)
+  2026-12-17   +3.174   meter  0.000   provisional (Yahoo's bars)
+  2026-12-18   +0.499   meter  0.000   provisional (Yahoo's bars)
+  2026-12-21   +0.000   meter  0.007   provisional (Yahoo's bars)
+since 2026-11-23: 21 sessions, +3.78 ADR units (+0.180 a session against +0.065); meter now 0.007 against the stop line 2.203 -> keep going
