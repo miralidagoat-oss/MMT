@@ -1,0 +1,55 @@
+Round 61, the plan (205 starts, 36 months, today's contract sizes, Topstep's purchase limits of Dec 16 2026)
+S4's styles, chosen on slots started Dec 2019 - Aug 2022: L25f E2x3+F1x1, L50f E2x2+F1x1.5, L150f E2x3+F0, T25 E1x3+F1x1, T50n E2x3+F2x1, T150n E1x3+F0
+
+                                                  year 1   2 years   3 years   bad 10%  good 10%   broke   pay  150K | more money in, median difference a start (halves)
+the published plan without the new limits          4,384    78,888   285,831   163,548   387,273    2.9%   2.3  12.3
+S0 the plan as now                                 4,589    66,877   226,665   124,351   298,738    3.4%   2.3  13.1
+S1 gold alone everywhere                            -303     1,417     8,722    -2,181   103,792   31.7%   2.7  17.0 |   1 of 205, median  -192,684 (-212,415 / -183,776) fail
+S2 book and gold accounts in turn                  3,252    50,330   122,392    52,711   225,246    5.4%   2.1  14.0 |  38 of 205, median   -98,970 (-113,375 / -84,128) fail
+S3 gold inside every account                         175     5,209    12,316    -1,294   158,686   11.7%   2.7  17.0 |   3 of 205, median  -162,979 (-130,954 / -212,859) fail
+S4 best styles of the design part                   -203     4,674    81,685    -1,437   150,318   22.0%   2.5  17.2 |  14 of 205, median  -124,954 (-115,480 / -138,539) fail
+
+For information
+- half of gold's edge
+  S0                                               4,589    66,877   226,665   124,351   298,738    3.4%   2.3  13.1
+  S1 gold alone everywhere                        -1,469    -2,541    -2,412    -4,585    14,008   46.8%   3.7  19.0 |   0 of 205, median  -225,544 (-229,059 / -224,985) fail
+  S2 book and gold accounts in turn                1,718    14,628    72,326     2,168   164,800    7.8%   2.3  15.6 |   9 of 205, median  -146,606 (-159,670 / -135,434) fail
+  S3 gold inside every account                      -944       757     1,187    -2,119    45,483   27.8%   3.4  22.5 |   0 of 205, median  -210,360 (-200,871 / -222,859) fail
+  S4 best styles of the design part               -1,324    -2,616    -3,128    -4,660   103,763   48.8%   3.3  15.1 |   2 of 205, median  -184,327 (-163,542 / -225,326) fail
+- none of gold's edge
+  S0                                               4,589    66,877   226,665   124,351   298,738    3.4%   2.3  13.1
+  S1 gold alone everywhere                        -1,621    -3,234    -4,565    -5,219    -3,069   45.4%   4.7  13.8 |   0 of 205, median  -230,170 (-229,843 / -231,620) fail
+  S2 book and gold accounts in turn                  682     4,315    32,529    -1,231   119,618   16.6%   2.4  16.5 |   3 of 205, median  -181,839 (-171,037 / -194,627) fail
+  S3 gold inside every account                    -1,332    -2,131    -2,683    -4,361     7,877   36.1%   4.5  15.8 |   0 of 205, median  -227,176 (-227,583 / -226,002) fail
+  S4 best styles of the design part               -1,554    -3,096    -4,601    -5,038    -2,806   48.8%   3.6  13.4 |   0 of 205, median  -225,313 (-208,025 / -231,767) fail
+- 4 ticks a side in gold
+  S0                                               4,589    66,877   226,665   124,351   298,738    3.4%   2.3  13.1
+  S1 gold alone everywhere                          -804      -565    -1,063    -3,726    75,453   29.3%   2.8  16.5 |   1 of 205, median  -215,686 (-226,195 / -213,105) fail
+  S2 book and gold accounts in turn                3,022    39,804   106,885    39,539   204,211    4.9%   2.1  14.6 |  29 of 205, median  -124,501 (-133,714 / -119,299) fail
+  S3 gold inside every account                      -912     4,039    14,103    -1,951   121,498   17.1%   2.7  20.1 |   2 of 205, median  -180,845 (-137,104 / -217,206) fail
+  S4 best styles of the design part                 -534       144    41,173    -3,240   130,011   20.0%   2.6  15.8 |   7 of 205, median  -149,790 (-131,853 / -182,458) fail
+- history as it was
+  S0                                               7,165    88,335   192,375   125,500   249,714    2.0%   2.2  11.3
+  S1 gold alone everywhere                        -1,400    -1,647       190    -4,129    30,835   22.9%   5.6  20.0 |   0 of 205, median  -179,725 (-196,825 / -163,708) fail
+  S2 book and gold accounts in turn                3,729    56,664   117,654    42,432   172,132    2.4%   2.1  14.5 |  16 of 205, median   -81,700 (-97,030 / -69,163) fail
+  S3 gold inside every account                     3,468    52,180   102,132    22,373   179,692    6.8%   2.1  18.1 |  20 of 205, median   -85,895 (-89,383 / -78,775) fail
+  S4 best styles of the design part               -1,321    -1,048    16,073    -3,842   139,293    5.9%   5.1  22.3 |   4 of 205, median  -151,496 (-111,175 / -165,837) fail
+
+Why: money made by one Lucid 25K evaluation (pass rate x 90% of the funded account's payouts - $50.30), started on every session
+  E0 + F0      2019-22    +224, 2022-26    +255; an evaluation takes 7 / 7 sessions, a funded account lives 39 / 25
+  E0 + F1x1    2019-22    +277, 2022-26    +145; an evaluation takes 7 / 7 sessions, a funded account lives 23 / 21
+  E1x1 + F0    2019-22    +316, 2022-26    +275; an evaluation takes 15 / 18 sessions, a funded account lives 39 / 25
+  E1x1 + F1x1  2019-22    +387, 2022-26    +158; an evaluation takes 15 / 18 sessions, a funded account lives 23 / 21
+  E1x2 + F0    2019-22    +216, 2022-26    +248; an evaluation takes 6 / 7 sessions, a funded account lives 39 / 25
+  E1x2 + F1x1  2019-22    +268, 2022-26    +141; an evaluation takes 6 / 7 sessions, a funded account lives 23 / 21
+  E1x3 + F0    2019-22    +172, 2022-26    +235; an evaluation takes 5 / 5 sessions, a funded account lives 39 / 25
+  E1x3 + F1x1  2019-22    +215, 2022-26    +132; an evaluation takes 5 / 5 sessions, a funded account lives 23 / 21
+
+The top alone: $20,000 started at 150K (no climb)
+                                                  year 1   2 years   3 years   bad 10%  good 10%   broke   pay  150K | more money in, median difference a start (halves)
+S0 the plan as now, with the new limits           97,022   238,398   404,984   284,302   596,114    0.0%   1.4   nan
+S1 gold alone everywhere, with the new limits      5,903    30,604    69,191      -267   131,022   20.5%   1.6  32.8 |   0 of 205, median  -349,123 (-337,311 / -349,976) fail
+S2 book and gold accounts in turn, with the ne    69,161   154,191   241,616   162,525   343,308    0.0%   1.1   nan |  20 of 205, median  -180,902 (-136,755 / -194,490) fail
+S0 the plan as now, without them                 156,950   357,860   595,307   448,704   793,876    1.0%   1.4  14.6
+S1 gold alone everywhere, without them             6,531    28,475    86,114      -741   247,969   21.0%   1.5  31.8 |   0 of 205, median  -504,550 (-524,198 / -485,736) fail
+S2 book and gold accounts in turn, without the   107,676   262,499   379,674   250,152   658,415    0.0%   1.1   nan |  25 of 205, median  -210,357 (-120,727 / -260,526) fail

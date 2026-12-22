@@ -1,0 +1,39 @@
+Round 61 on 2,000 resampled histories (blocks of 20 real sessions; the halves are two sets of 1,000)
+
+the ladder
+                                                  year 1   2 years   3 years   bad 10%  good 10%   broke   pay  150K | more money in, median difference a start (halves)
+S0 the plan as now                                 4,926    67,371   183,919    22,309   382,769    4.8%   2.5  13.6
+S1 gold alone everywhere                           1,882    18,953    66,591      -346   217,402   14.2%   2.3  15.1 | 490 of 2000, median  -102,162 (-105,782 / -97,853) fail
+S2 book and gold accounts in turn                  4,818    67,771   174,401    54,357   325,129    2.8%   2.0  13.2 | 938 of 2000, median    -7,930 (-11,256 / -5,590) fail
+S3 gold inside every account                       1,981    29,277   109,971       981   288,191   12.8%   2.5  15.1 | 629 of 2000, median   -60,191 (-56,342 / -61,962) fail
+S4 best styles of the design part                  2,041    37,104   126,704     2,874   339,679   13.7%   2.2  15.0 | 803 of 2000, median   -33,878 (-34,445 / -33,603) fail
+
+the ladder, half of gold's edge
+                                                  year 1   2 years   3 years   bad 10%  good 10%   broke   pay  150K | more money in, median difference a start (halves)
+S0 the plan as now                                 4,926    67,371   183,919    22,309   382,769    4.8%   2.5  13.6
+S1 gold alone everywhere                            -888    -1,220      -789    -4,086    58,300   36.2%   3.1  18.5 | 125 of 2000, median  -169,837 (-168,865 / -170,703) fail
+S2 book and gold accounts in turn                  2,656    31,485   100,096     5,895   253,106    5.2%   2.2  14.6 | 465 of 2000, median   -67,356 (-70,866 / -65,271) fail
+
+the ladder, none of gold's edge
+                                                  year 1   2 years   3 years   bad 10%  good 10%   broke   pay  150K | more money in, median difference a start (halves)
+S0 the plan as now                                 4,926    67,371   183,919    22,309   382,769    4.8%   2.5  13.6
+S1 gold alone everywhere                          -1,503    -2,691    -3,848    -4,931       712   49.5%   4.4  21.0 |  16 of 2000, median  -184,558 (-184,716 / -183,898) fail
+S2 book and gold accounts in turn                  1,390     8,219    46,071      -296   193,869   11.7%   2.4  16.1 | 159 of 2000, median  -112,373 (-113,717 / -110,766) fail
+
+from $20,000 at 150K
+                                                  year 1   2 years   3 years   bad 10%  good 10%   broke   pay  150K | more money in, median difference a start (halves)
+S0 the plan as now                                91,231   224,774   374,971   147,836   712,975    0.7%   1.5  23.1
+S1 gold alone everywhere                          49,431   101,001   162,289    12,731   337,394    3.4%   1.4  25.7 | 344 of 2000, median  -211,188 (-221,839 / -207,292) fail
+S2 book and gold accounts in turn                 93,499   202,483   324,815   157,319   560,117    0.1%   1.1  24.0 | 682 of 2000, median   -56,075 (-58,404 / -53,361) fail
+
+from $20,000 at 150K, half of gold's edge
+                                                  year 1   2 years   3 years   bad 10%  good 10%   broke   pay  150K | more money in, median difference a start (halves)
+S0 the plan as now                                91,231   224,774   374,971   147,836   712,975    0.7%   1.5  23.1
+S1 gold alone everywhere                           6,273     5,875     6,709    -2,035   145,887   19.7%   1.7  26.6 |  68 of 2000, median  -334,370 (-344,799 / -323,186) fail
+S2 book and gold accounts in turn                 66,969   140,136   230,977    74,347   470,620    0.5%   1.2  23.1 | 266 of 2000, median  -139,097 (-141,606 / -135,448) fail
+
+from $20,000 at 150K, none of gold's edge
+                                                  year 1   2 years   3 years   bad 10%  good 10%   broke   pay  150K | more money in, median difference a start (halves)
+S0 the plan as now                                91,231   224,774   374,971   147,836   712,975    0.7%   1.5  23.1
+S1 gold alone everywhere                           1,220      -749    -1,879    -3,470     9,933   41.6%   2.1  27.2 |   7 of 2000, median  -372,410 (-380,539 / -359,863) fail
+S2 book and gold accounts in turn                 44,193    97,434   161,845    12,179   419,806    2.1%   1.3  27.1 |  90 of 2000, median  -200,933 (-200,459 / -201,100) fail

@@ -275,6 +275,7 @@ class Data:
             S = E.Sessions(E.load_npz(os.path.join(folder, "NQFUT.npz")), E.load_npz(os.path.join(folder, "SPXUSD.npz")), tf=5)
         self.S, self.slip, self.comm = S, slip, comm
         self.gold = None                         # gold_data(...) for round 61
+        self.rule = None                         # another Nasdaq rule's trades (r61_rules.py), for funded accounts with F_GOLD 3
         K = len(S.days)
         self.K = K
         self.day = np.array(S.days, np.int64)
@@ -340,7 +341,8 @@ class Data:
     def tup(self):
         e = self.e + np.c_[self.on, self.od] * self.haircut[:, None]
         return (self.adr, self.half, self.news, self.on, self.od, self.w, e, self.leg, self.has, self.o, self.c,
-                self.cmin, self.cmax, np.full(self.K, self.comm), self.gold if self.gold is not None else gold_none(self.K))
+                self.cmin, self.cmax, np.full(self.K, self.comm), self.gold if self.gold is not None else gold_none(self.K),
+                self.rule if self.rule is not None else np.zeros((self.K, 6, 4)))
 
 
 @njit(cache=True)
@@ -439,7 +441,7 @@ def book_day(D, r, n, room, legs, ng=0.0):
     """The funded book on session r at n contracts a leg inside the day's budget, in the order overnight, drive, ORB, IB.
     legs: 1 overnight + 2 drive + 4 IB + 8 ORB; ng: micro gold contracts, taken after the overnight trade if the full stop fits.
     Returns (traded, $)."""
-    adr, half, news, on, od, w, e, leg, has, o, c, cmin, cmax, cost, gold = D
+    adr, half, news, on, od, w, e, leg, has, o, c, cmin, cmax, cost, gold, rule = D
     used, day, tr = 0.0, 0.0, 0
     A = adr[r] * PV * n
     if legs & 1 and has[r, 0] and used + 0.5 * A <= room:
@@ -466,9 +468,46 @@ def book_day(D, r, n, room, legs, ng=0.0):
 
 
 @njit(cache=True)
+def rule_day(D, r, n, room, legs):
+    """The funded book plus another rule's trades (D[15]: entry minute after 18:00, stop in $, result in $ of one contract, used),
+    n contracts each, in time order inside the day's budget; the first-hour breakout's resting orders hold their risk from 10:30."""
+    adr, half, news, on, od, w, e, leg, has, o, c, cmin, cmax, cost, gold, rule = D
+    used, day, tr, q = 0.0, 0.0, 0, 0
+    A = adr[r] * PV * n
+    for part in range(5):                           # overnight, drive, ORB, IB; the rule's trades between them by their time
+        lim = (0, 935, 935, 990, 9999)[part]
+        while q < 6 and rule[r, q, 3] > 0 and (rule[r, q, 0] < lim or part == 4):
+            if used + n * rule[r, q, 1] <= room:
+                day += n * rule[r, q, 2]
+                used += n * rule[r, q, 1]
+                tr = 1
+            q += 1
+        if part == 0 and legs & 1 and has[r, 0] and used + 0.5 * A <= room:
+            day += n * leg[r, 0]
+            used += 0.5 * A
+            tr = 1
+        if half[r]:
+            continue
+        if part == 1 and legs & 2 and has[r, 1] and used + 0.35 * A <= room:
+            day += n * leg[r, 1]
+            used += 0.35 * A
+            tr = 1
+        if part == 2 and legs & 8 and has[r, 3] and used + 0.10 * A <= room:
+            day += n * leg[r, 3]
+            used += 0.10 * A
+            tr = 1
+        if part == 3 and legs & 4 and used + 0.25 * A <= room:
+            if has[r, 2]:
+                day += n * leg[r, 2]
+                tr = 1
+            used += 0.25 * A
+    return tr, day
+
+
+@njit(cache=True)
 def eval_step(D, T, st, r, age, slip, comm):
     """st = [pnl, peak, best]; returns 0 open, 1 passed, -1 failed (or abandoned), and whether it traded."""
-    adr, half, news, on, od, w, e, leg, has, o, c, cmin, cmax, cost, gold = D
+    adr, half, news, on, od, w, e, leg, has, o, c, cmin, cmax, cost, gold, rule = D
     if age >= T[E_DAYS]:
         return -1, 0
     m = T[E_MLL] / 1000.0
@@ -530,7 +569,10 @@ def fund_step(D, T, st, r, orb):
     elif not np.isnan(adr[r]):
         n = max(1.0, min(T[F_MAXN], math.floor(T[F_REF] / adr[r] + 0.5)))
         legs = int(T[F_LEGS]) | (8 if orb else 0)
-        tr, day = book_day(D, r, n, min(T[F_BUDGET], cushion - 10.0 * m), legs, ng)
+        if T[F_GOLD] == 3:
+            tr, day = rule_day(D, r, n, min(T[F_BUDGET], cushion - 10.0 * m), legs)
+        else:
+            tr, day = book_day(D, r, n, min(T[F_BUDGET], cushion - 10.0 * m), legs, ng)
     st[0] += day
     if st[0] <= fl:
         return -1, 0.0, tr
