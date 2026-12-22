@@ -26,8 +26,11 @@ PV, TK = 2.0, 0.25
 # ---- account-type table columns
 (E_TARGET, E_MLL, E_MAXN, E_CONS, E_PASS, E_LOCK, E_DLL, E_DAYS, E_BOOK, E_RISK, FLAT, MONTHLY, PERMONTH, KEEP,
  F_MLL, F_MAXN, F_QDAY, F_CAP, F_MIN, F_LOCK, F_LOCKPAY, F_MAXPAY, F_BUDGET, F_ABANDON, F_REF, F_SPLIT, F_LIFE,
- F_MODE, F_BUF, F_ORB, F_NEEDPROFIT, E_ROUNDS, F_LEGS, E_NEWS) = range(34)
-NCOL = 34
+ F_MODE, F_BUF, F_ORB, F_NEEDPROFIT, E_ROUNDS, F_LEGS, E_NEWS, E_GOLD, E_GN, F_GOLD, F_GN, FAM) = range(39)
+NCOL = 39
+# round 61, gold's night range breakout: E_GOLD 0 none, 1 gold alone, 2 gold when the overnight trade has no signal; F_GOLD 0 none,
+# 1 gold alone, 2 with the book in time order; E_GN / F_GN: micro gold contracts per $1,000 of maximum loss; FAM: the account
+# type a trading style belongs to (its monthly limit and the plan's "five open" conditions count every style of the type)
 
 
 def lucid(size, price, target, mll, evalmax, fundmax, qday, cap, keep, cons=0.4):
@@ -179,16 +182,99 @@ def _ib(o, h, l, c, a, e, b, hi, lo, only, A, slip, comm):
     return 0, 0.0
 
 
+GPV, GTK = 10.0, 0.10
+
+
+def gold_none(K):
+    z = np.zeros(K)
+    return (np.zeros(K, np.int64), z, z, z, np.zeros((K, 2), np.int64), np.zeros(1), np.zeros(1), np.zeros(1), np.zeros(1), z, z, 0.0)
+
+
+def gold_data(npz, days, now=None, ticks=2.0, comm=1.60, cut=0.0, m0=65, m1=245, me=900, mx=1015, k=0.01, by=1):
+    """Round 61's gold leg for the sessions `days` (day numbers), from 1-minute sessions (18:00 = minute 0, New York).
+
+    High and low of 01:05-04:05 London (m0, m1); a buy stop and a sell stop at them until 15:00 London (me), one trade a day; stop
+    k of the level; out at the open of 16:55 London (mx). now: prices are scaled so that every session trades at this level.
+    ticks: slippage a side; cut: this share of the average result a contract (percent of price) is taken off by a worse entry price.
+    Returns side, raw entry, stop distance, worst price of the entry minute, window, o, c, running low, running high, one
+    contract's result with the full stop, cost a contract, slippage."""
+    z = np.load(npz)
+    gd, O, H, L, C, end = (z[x] for x in ("days", "O", "H", "L", "C", "end"))
+    at = {int(d): i for i, d in enumerate(gd)}
+    K = len(days)
+    side, E, dist, worst = np.zeros(K, np.int64), np.zeros(K), np.zeros(K), np.zeros(K)
+    w = np.zeros((K, 2), np.int64)
+    oo, hh, ll, cc = [], [], [], []
+    n = 0
+    lvl = np.ones(K)
+    for q, d in enumerate(days):
+        i = at.get(int(d))
+        if i is None:
+            continue
+        sh = 0 if _uk_gap(int(d)) == 5 else 60               # New York minutes of the London times
+        a, b, c, e = (x - 65 + 125 + sh for x in (m0, m1, me, mx))
+        last = int(end[i])
+        if last <= b:
+            continue
+        o, h, l, cl = O[i], H[i], L[i], C[i]
+        hi, lo = h[a:b].max(), l[a:b].min()
+        t = min(c, last)
+        up, dn = np.flatnonzero(h[b:t] >= hi), np.flatnonzero(l[b:t] <= lo)
+        ju, jd = (b + up[0] if len(up) else 9999), (b + dn[0] if len(dn) else 9999)
+        if min(ju, jd) == 9999:
+            continue
+        j = min(ju, jd)
+        s = 1 if ju < jd else -1
+        if ju == jd:
+            s = -1 if abs(o[j] - lo) < abs(hi - o[j]) else 1
+        px = max(hi, o[j]) if s > 0 else min(lo, o[j])
+        f = 1.0 if now is None else now / px
+        stop = (hi if s > 0 else lo) * (1 - s * k)
+        side[q], E[q], dist[q], worst[q], lvl[q] = s, px * f, abs(px - stop) * f, (l[j] if s > 0 else h[j]) * f, f
+        x = np.arange(j + 1, min(e, last))
+        out = o[e] if last > e else cl[last - 1]              # the last "bar" is the exit price itself
+        for lst, v, last_px in ((oo, o, out), (hh, h, out), (ll, l, out), (cc, cl, out)):
+            lst.append(np.r_[v[x], last_px] * f)
+        w[q] = n, n + len(x) + 1
+        n += len(x) + 1
+    o, h, l, c = (np.concatenate(v) if v else np.zeros(1) for v in (oo, hh, ll, cc))
+    cmin, cmax = np.empty(len(o)), np.empty(len(o))
+    for q in range(K):
+        a, b = w[q]
+        if b > a:
+            cmin[a:b], cmax[a:b] = np.minimum.accumulate(l[a:b]), np.maximum.accumulate(h[a:b])
+    slip = ticks * GTK
+    leg = np.zeros(K)
+    for q in np.flatnonzero(side):
+        leg[q] = _gold_trade(side[q], E[q], dist[q], 1e18, worst[q], w[q, 0], w[q, 1], o, c, cmin, cmax, slip)
+    cost = np.full(K, comm)
+    if cut:                                                  # the same stop level and exits, bought dearer / sold cheaper
+        on = np.flatnonzero(side)
+        h = cut * np.mean([(leg[q] - comm) / (E[q] * GPV) for q in on]) * E
+        E, dist, leg = E + side * h, dist + h, leg - h * GPV
+    return side, E, dist, worst, w, o, c, cmin, cmax, cost, leg - cost * (side != 0), slip
+
+
+def _uk_gap(day):
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    t = dt.datetime.combine(dt.date(1970, 1, 1) + dt.timedelta(days=day), dt.time(1), tzinfo=ZoneInfo("America/New_York"))
+    return round((t.astimezone(ZoneInfo("Europe/London")).replace(tzinfo=None) - t.replace(tzinfo=None)).total_seconds() / 3600)
+
+
 class Data:
     """Every session's signals, windows and one-contract leg results."""
 
     def __init__(self, folder, slip, comm=1.0, S=None, scale=None, cut=0.0, per=0.0):
         """scale: per session, what its prices are multiplied by (history replayed at another index level).
-        cut x per x the average range is charged on every contract entered, on top of the commission (per = the book's
-        average result a contract in ranges): cut 0.3 leaves 70% of the edge, 1 leaves none."""
+        cut x per x the average range is taken off every contract entered (per = the book's average result a contract in ranges):
+        cut 0.3 leaves 70% of the edge, 1 leaves none. In a funded account it is a cost; in an evaluation it is a worse entry
+        price, so that a target still pays what it was set to pay (as a fee, above the $15 the target leaves for costs, it would
+        keep an evaluation from ever reaching its goal)."""
         if S is None:
             S = E.Sessions(E.load_npz(os.path.join(folder, "NQFUT.npz")), E.load_npz(os.path.join(folder, "SPXUSD.npz")), tf=5)
         self.S, self.slip, self.comm = S, slip, comm
+        self.gold = None                         # gold_data(...) for round 61
         K = len(S.days)
         self.K = K
         self.day = np.array(S.days, np.int64)
@@ -196,7 +282,8 @@ class Data:
         z = np.ones(K) if scale is None else np.asarray(scale, float)
         self.scale = z
         self.adr = np.array([S.S[d]["adr"] for d in S.days], float) * z
-        self.cost = comm + np.where(np.isnan(self.adr), 0.0, cut * per * self.adr * PV)
+        self.haircut = np.where(np.isnan(self.adr), 0.0, cut * per * self.adr)      # in points
+        self.cost = comm + self.haircut * PV
         self.half = np.array([bool(half_day(np.datetime64(int(d), "D").astype(object))) for d in S.days])
         self.news = np.array([E.news_night(d) for d in S.days])
         self.on = np.array([S.on_side(d) for d in S.days], np.int64)
@@ -251,8 +338,9 @@ class Data:
                     self.cmax[a:b] = np.maximum.accumulate(self.h[a:b])
 
     def tup(self):
-        return (self.adr, self.half, self.news, self.on, self.od, self.w, self.e, self.leg, self.has, self.o, self.c,
-                self.cmin, self.cmax, self.cost)
+        e = self.e + np.c_[self.on, self.od] * self.haircut[:, None]
+        return (self.adr, self.half, self.news, self.on, self.od, self.w, e, self.leg, self.has, self.o, self.c,
+                self.cmin, self.cmax, np.full(self.K, self.comm), self.gold if self.gold is not None else gold_none(self.K))
 
 
 @njit(cache=True)
@@ -279,6 +367,40 @@ def _first_ge(x, a, b, v):
         else:
             lo = m + 1
     return lo
+
+
+@njit(cache=True)
+def _gold_trade(s, E, sd, td, worst, a, b, o, c, cmin, cmax, slip):
+    """$ of one micro gold contract before commission: in at E with slippage, stop sd and target td from there (a target needs a
+    tick more), the rest at the last price of the window. In the entry minute only the stop counts."""
+    E0 = E + s * slip
+    if (E0 - worst) * s >= sd:
+        return (-sd - slip) * GPV
+    if s == 1:
+        js, jt = _first_le(cmin, a, b, E0 - sd), _first_ge(cmax, a, b, E0 + td + GTK)
+    else:
+        js, jt = _first_ge(cmax, a, b, E0 + sd), _first_le(cmin, a, b, E0 - td - GTK)
+    if js < b and js <= jt:
+        px = E0 - s * sd
+        if (s == 1 and o[js] <= px) or (s == -1 and o[js] >= px):
+            px = o[js]
+        return ((px - s * slip) - E0) * s * GPV
+    if jt < b:
+        return td * GPV
+    return ((c[b - 1] - s * slip) - E0) * s * GPV
+
+
+@njit(cache=True)
+def _gold_alone(gold, r, n, risk, tp):
+    """n contracts, the stop at the nearer of the rule's own and `risk` dollars, the target at tp dollars (1e18: none)"""
+    gs, ge, gd, gx, gw, go, gc, glo, ghi, gcost, gleg, gslip = gold
+    if gs[r] == 0:
+        return 0, 0.0
+    sd = min(gd[r], (risk - n * gcost[r]) / (n * GPV) - gslip)
+    if sd <= 0:
+        return 0, 0.0
+    x = _gold_trade(gs[r], ge[r], sd, tp / (n * GPV) if tp < 1e17 else 1e18, gx[r], gw[r, 0], gw[r, 1], go, gc, glo, ghi, gslip)
+    return 1, n * (x - gcost[r])
 
 
 @njit(cache=True)
@@ -313,15 +435,20 @@ def eval_bracket(T, adr, cushion, best, pnl, comm):
 
 
 @njit(cache=True)
-def book_day(D, r, n, room, legs):
+def book_day(D, r, n, room, legs, ng=0.0):
     """The funded book on session r at n contracts a leg inside the day's budget, in the order overnight, drive, ORB, IB.
-    legs: 1 overnight + 2 drive + 4 IB + 8 ORB. Returns (traded, $)."""
-    adr, half, news, on, od, w, e, leg, has, o, c, cmin, cmax, cost = D
+    legs: 1 overnight + 2 drive + 4 IB + 8 ORB; ng: micro gold contracts, taken after the overnight trade if the full stop fits.
+    Returns (traded, $)."""
+    adr, half, news, on, od, w, e, leg, has, o, c, cmin, cmax, cost, gold = D
     used, day, tr = 0.0, 0.0, 0
     A = adr[r] * PV * n
     if legs & 1 and has[r, 0] and used + 0.5 * A <= room:
         day += n * leg[r, 0]
         used += 0.5 * A
+        tr = 1
+    if ng > 0 and gold[0][r] != 0 and used + ng * gold[2][r] * GPV <= room:
+        day += ng * gold[10][r]
+        used += ng * gold[2][r] * GPV
         tr = 1
     if not half[r]:
         if legs & 2 and has[r, 1] and used + 0.35 * A <= room:
@@ -341,7 +468,7 @@ def book_day(D, r, n, room, legs):
 @njit(cache=True)
 def eval_step(D, T, st, r, age, slip, comm):
     """st = [pnl, peak, best]; returns 0 open, 1 passed, -1 failed (or abandoned), and whether it traded."""
-    adr, half, news, on, od, w, e, leg, has, o, c, cmin, cmax, cost = D
+    adr, half, news, on, od, w, e, leg, has, o, c, cmin, cmax, cost, gold = D
     if age >= T[E_DAYS]:
         return -1, 0
     m = T[E_MLL] / 1000.0
@@ -351,21 +478,26 @@ def eval_step(D, T, st, r, age, slip, comm):
     if cushion < (200.0 if book else 50.0) * m:
         return -1, 0
     day, tr = 0.0, 0
-    if not np.isnan(adr[r]):
+    if not np.isnan(adr[r]) or T[E_GOLD] == 1:
         if book:
             n = max(1.0, min(math.floor(T[E_MAXN] / 3.0), math.floor(T[E_BOOK] * 350.0 * m / adr[r] + 0.5)))
             tr, day = book_day(D, r, n, min(min(600.0 * m, T[E_DLL]), cushion - 10.0 * m), int(T[F_LEGS]))
         else:
             q = -1
-            if on[r] != 0 and not (T[E_NEWS] > 0 and news[r]):
+            if T[E_GOLD] != 1 and on[r] != 0 and not (T[E_NEWS] > 0 and news[r]):
                 q, s = 0, on[r]
-            elif od[r] != 0 and not half[r]:
+            elif T[E_GOLD] > 0 and gold[0][r] != 0:
+                sl = min(min(600.0 * m, cushion - 5.0 * m), T[E_DLL])
+                need = max(T[E_TARGET], st[2] / T[E_CONS])
+                tp = max(20.0 * m, min(T[E_TARGET] * T[E_CONS], max(need - st[0], 0.0) + 15.0 * m))
+                tr, day = _gold_alone(gold, r, min(T[E_MAXN], max(1.0, math.floor(T[E_GN] * m + 1e-9))), sl, tp)
+            elif T[E_GOLD] != 1 and od[r] != 0 and not half[r]:
                 q, s = 1, od[r]
             if q >= 0:
                 n, sd, td = eval_bracket(T, adr[r], cushion, st[2], st[0], comm)
                 E0 = e[r, q] + s * slip
                 px = bracket(o, c, cmin, cmax, w[r, 2 * q], w[r, 2 * q + 1], s, E0, sd, td, slip)
-                day = (px - E0) * s * n * PV - n * cost[r]      # sized with the commission, paid with the cut as well
+                day = (px - E0) * s * n * PV - n * cost[r]
                 tr = 1
     st[0] += day
     if tr:
@@ -392,10 +524,13 @@ def fund_step(D, T, st, r, orb):
     if cushion < T[F_ABANDON]:
         return -1, 0.0, 0
     day, tr = 0.0, 0
-    if not np.isnan(adr[r]):
+    ng = max(1.0, math.floor(T[F_GN] * m + 1e-9)) if T[F_GOLD] > 0 else 0.0
+    if T[F_GOLD] == 1:
+        tr, day = _gold_alone(D[14], r, ng, min(T[F_BUDGET], cushion - 10.0 * m), 1e18)
+    elif not np.isnan(adr[r]):
         n = max(1.0, min(T[F_MAXN], math.floor(T[F_REF] / adr[r] + 0.5)))
         legs = int(T[F_LEGS]) | (8 if orb else 0)
-        tr, day = book_day(D, r, n, min(T[F_BUDGET], cushion - 10.0 * m), legs)
+        tr, day = book_day(D, r, n, min(T[F_BUDGET], cushion - 10.0 * m), legs, ng)
     st[0] += day
     if st[0] <= fl:
         return -1, 0.0, tr
@@ -442,10 +577,10 @@ def _open_n(state, firm, f, na):
 
 
 @njit(cache=True)
-def _open_type(state, firm, typ, f, c, na):
+def _open_type(T, state, firm, typ, f, c, na):
     x = 0
     for i in range(na):
-        if state[i] > 0 and firm[i] == f and typ[i] == c:
+        if state[i] > 0 and firm[i] == f and T[typ[i], FAM] == T[c, FAM]:
             x += 1
     return x
 
@@ -458,9 +593,9 @@ def _need(T, state, firm, typ, f, c, na, lucid25, topstep25):
             pr += T[typ[i], MONTHLY]
     if T[c, KEEP] > 0:
         return pr + T[c, KEEP]
-    if c == lucid25:
+    if T[c, FAM] == T[lucid25, FAM]:
         return max(90.0, pr)
-    if c == topstep25:
+    if T[c, FAM] == T[topstep25, FAM]:
         return max(225.0, pr + 500.0)
     return max(150.0, pr)
 
@@ -469,7 +604,8 @@ def _need(T, state, firm, typ, f, c, na, lucid25, topstep25):
 def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months, out_spare, when):
     """The business from session k0 to k1.
 
-    LV[f, level] = account type of firm f at that level (-1: none); level 0 is its starting type. Firms: 0 Lucid, 1 Topstep,
+    LV[f, level] = (account type of firm f at that level, a second trading style of the same type or -1: purchases then go to
+    the style with fewer accounts open); level 0 is its starting type. Firms: 0 Lucid, 1 Topstep,
     2 a third firm (Tradeify), 3 Topstep's Challenges (their own five payout-round places).
     STEPS rows: (firm, from level, to level, firm g (or -1), g's level (-1: any), g's open accounts at its own type, cash, slot in
                  `when`, orb switch, firm h (or -1), h's lowest level): both firms' conditions must hold.
@@ -483,7 +619,7 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
     months: calendar-day offsets at which the running totals are stored. Returns (row, table, per-type counts)."""
     NF = LV.shape[0]
     tax, pace, latch_at, cash0 = PRM[0], int(PRM[1]), PRM[2], PRM[3]
-    lucid25, topstep25 = LV[0, 0], LV[1, 0]
+    lucid25, topstep25 = LV[0, 0, 0], LV[1, 0, 0]
     state = np.zeros(MAXA, np.int64)
     firm = np.zeros(MAXA, np.int64)
     typ = np.zeros(MAXA, np.int64)
@@ -545,7 +681,7 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
             c, pocket = -1, False
             room = tot[f] if not (own and f == 0) else min(tot[f], int(PRM[9]))
             if _open_n(state, firm, f, na) < room:
-                w = LV[f, level[f]]
+                w = LV[f, level[f], 0]
                 if f == 0 and (own or (early and not big)):
                     if k - last_lu >= pace:
                         if own:
@@ -557,16 +693,30 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
                         elif level[f] == 0 or not latch:
                             c, pocket = lucid25, True
                 elif not own:
-                    lim = bought_m[w, 1] if bought_m[w, 0] == mo else 0
+                    fw = int(T[w, FAM])
+                    lim = bought_m[fw, 1] if bought_m[fw, 0] == mo else 0
                     if level[f] == 0 and lim >= T[w, PERMONTH]:
                         c = -1
                     elif lim < T[w, PERMONTH] and spare >= _need(T, state, firm, typ, f, w, na, lucid25, topstep25):
                         c = w
                     elif level[f] > 0:
-                        b0 = LV[f, 0]
-                        lim0 = bought_m[b0, 1] if bought_m[b0, 0] == mo else 0
+                        b0 = LV[f, 0, 0]
+                        fw = int(T[b0, FAM])
+                        lim0 = bought_m[fw, 1] if bought_m[fw, 0] == mo else 0
                         if lim0 < T[b0, PERMONTH] and spare >= _need(T, state, firm, typ, f, b0, na, lucid25, topstep25):
                             c = b0
+            if c >= 0:                                  # the second style, when it has fewer accounts open than the first
+                for l in range(LV.shape[1]):
+                    alt = LV[f, l, 1]
+                    if LV[f, l, 0] == c and alt >= 0:
+                        x0 = x1 = 0
+                        for i in range(na):
+                            if state[i] > 0 and firm[i] == f:
+                                x0 += T[typ[i], E_GOLD] == T[c, E_GOLD]
+                                x1 += T[typ[i], E_GOLD] == T[alt, E_GOLD]
+                        if x1 < x0:
+                            c = alt
+                        break
             if c >= 0 and pocket and own_total + T[c, FLAT] + T[c, MONTHLY] > PRM[8]:
                 c = -1
             if c >= 0:
@@ -588,9 +738,10 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
                 cnt[c, 1] += pr
                 if f == 0:
                     last_lu = k
-                if bought_m[c, 0] != mo:
-                    bought_m[c, 0], bought_m[c, 1] = mo, 0
-                bought_m[c, 1] += 1
+                fw = int(T[c, FAM])
+                if bought_m[fw, 0] != mo:
+                    bought_m[fw, 0], bought_m[fw, 1] = mo, 0
+                bought_m[fw, 1] += 1
             # the funded accounts
             for i in range(na):
                 if state[i] == FUNDED and firm[i] == f:
@@ -668,7 +819,7 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
             if onf[f]:
                 continue
             if FP[f, 0] < 0:
-                j = level[0] == 0 and _open_type(state, firm, typ, 0, LV[0, 0], na) >= 5
+                j = level[0] == 0 and _open_type(T, state, firm, typ, 0, LV[0, 0, 0], na) >= 5
             else:
                 j = dd >= FP[f, 0]
             if j and spare >= FP[f, 1]:
@@ -686,7 +837,7 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
         for q in range(STEPS.shape[0]):
             g = int(STEPS[q, 3])
             ok[q] = g < 0 or gone[g] or (onf[g] and (STEPS[q, 4] < 0 or level[g] == int(STEPS[q, 4])) and
-                                         _open_type(state, firm, typ, g, LV[g, level[g]], na) >= STEPS[q, 5])
+                                         _open_type(T, state, firm, typ, g, LV[g, level[g], 0], na) >= STEPS[q, 5])
             g = int(STEPS[q, 9])
             ok[q] = ok[q] and (g < 0 or gone[g] or (onf[g] and level[g] >= int(STEPS[q, 10])))
         for q in range(STEPS.shape[0]):
@@ -706,9 +857,10 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
             for f in range(NF):
                 if not onf[f] or gone[f]:
                     continue
-                w = LV[f, level[f]]
-                for c in (w, LV[f, 0]):
-                    lim = bought_m[c, 1] if bought_m[c, 0] == mo else 0
+                w = LV[f, level[f], 0]
+                for c in (w, LV[f, 0, 0]):
+                    fw = int(T[c, FAM])
+                    lim = bought_m[fw, 1] if bought_m[fw, 0] == mo else 0
                     if lim < T[c, PERMONTH] and spare >= _need(T, state, firm, typ, f, c, na, lucid25, topstep25):
                         can = True
             if not can:
@@ -733,7 +885,21 @@ ALL = dict(TYPES, **NEW)
 def table(types=None):
     """(matrix, index by name) of every account type"""
     types = ALL if types is None else types
-    return np.array([types[n] for n in types]), {n: i for i, n in enumerate(types)}
+    T, ix = np.array([types[n] for n in types]), {n: i for i, n in enumerate(types)}
+    for n, i in ix.items():
+        T[i, FAM] = ix[n.split("/")[0]]                       # "L25f/gold" is a style of "L25f"
+    return T, ix
+
+
+def styled(types, name, eval_gold=0, eval_n=0.0, fund_gold=0, fund_n=0.0):
+    """adds the style `name` of every account type in `types` that has none: "L25f/gold", ..."""
+    out = dict(types)
+    for n, r in types.items():
+        if "/" not in n and r[F_MODE] != 9:
+            q = r.copy()
+            q[[E_GOLD, E_GN, F_GOLD, F_GN]] = eval_gold, eval_n, fund_gold, fund_n
+            out[f"{n}/{name}"] = q
+    return out
 
 
 WHEN = ("biz_2000", "", "reserve_evals", "", "lucid_50k", "topstep_50k", "lucid_150k", "topstep_150k",
@@ -753,6 +919,7 @@ def base_plan(ix):
     (firm 2) and the Challenges (firm 3) never join unless FP says so."""
     LV = np.array([[ix["L25f"], ix["L50f"], ix["L150f"]], [ix["T25"], ix["T50n"], ix["T150n"]], [ix["F25"], ix["F50"], ix["F150"]],
                    [ix["C90"], ix["C90"], ix["C90"]]])
+    LV = np.stack([LV, np.full(LV.shape, -1)], axis=2)
     S = np.array([(0, 0, 1, 1, 0, 5, 3000.0, 4, 0, -1, 0), (1, 0, 1, 0, 1, 5, 3000.0, 5, 0, -1, 0),
                   (0, 1, 2, 1, 1, 5, 5400.0, 6, 0, -1, 0), (1, 1, 2, 0, 2, 5, 5400.0, 7, 1, -1, 0),
                   (2, 0, 1, 2, 0, 5, 3000.0, 8, 0, 1, 1), (2, 1, 2, 2, 1, 5, 5400.0, 9, 0, 1, 2)], float)
