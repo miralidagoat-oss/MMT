@@ -1,0 +1,17 @@
+after the session of 2026-12-21: the average range of the last 14 full sessions is 536.36 points ($1,073 at 1 MNQ)
+contracts a leg on a funded 25K: max(1, round(350 / 536)) = 1
+risk a trade: overnight $536, drive $375, first hour (IB) $268
+in points: overnight stop 268; drive stop 188, second contract at +80, trail 134; IB stop 134, target 268; the drive needs a first 5 minutes of 27
+  overnight + drive: $912 -> does not fit a $600 day
+  overnight + first hour (IB): $805 -> does not fit a $600 day
+  drive + first hour (IB): $644 -> does not fit a $600 day
+  overnight + drive + first hour (IB): $1,180 -> does not fit a $600 day
+largest range at which they fit $600: overnight alone 600, drive alone 857, drive + IB 500, overnight + IB 400, overnight + drive 353, all three 273
+overnight signals (score of the S&P's session, at least 0.7187 in size to trade; the trade enters that evening):
+  2026-12-11: score +1.027 -> BUY; range 629, risk $629 -> does not fit a fresh funded 25K
+  2026-12-14: score +1.461 -> BUY; range 558, risk $558 -> fits a fresh funded 25K
+  2026-12-15: score +1.574 -> BUY; range 548, risk $548 -> fits a fresh funded 25K
+  2026-12-16: score +1.342 -> BUY; range 553, risk $553 -> fits a fresh funded 25K
+  2026-12-17: score -0.115 -> none
+  2026-12-18: score -0.606 -> none
+  2026-12-21: score -0.842 -> SELL; range 536, risk $536 -> fits a fresh funded 25K

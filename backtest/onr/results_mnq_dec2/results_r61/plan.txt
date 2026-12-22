@@ -45,7 +45,7 @@ Why: money made by one Lucid 25K evaluation (pass rate x 90% of the funded accou
   E1x3 + F0    2019-22    +172, 2022-26    +235; an evaluation takes 5 / 5 sessions, a funded account lives 39 / 25
   E1x3 + F1x1  2019-22    +215, 2022-26    +132; an evaluation takes 5 / 5 sessions, a funded account lives 23 / 21
 
-The top alone: $20,000 started at 150K (no climb)
+The top alone: $20,000 started at 150K (no climb); the figures include the $20,000
                                                   year 1   2 years   3 years   bad 10%  good 10%   broke   pay  150K | more money in, median difference a start (halves)
 S0 the plan as now, with the new limits           97,022   238,398   404,984   284,302   596,114    0.0%   1.4   nan
 S1 gold alone everywhere, with the new limits      5,903    30,604    69,191      -267   131,022   20.5%   1.6  32.8 |   0 of 205, median  -349,123 (-337,311 / -349,976) fail

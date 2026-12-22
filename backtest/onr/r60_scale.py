@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Round 60 (PREREG_R60.md): the best way to scale the money, simulated.
 
-usage: ONR_OD_K=0.05 python3 -I r60_scale.py value|plans|risk|ten DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]"""
+usage: ONR_OD_K=0.05 python3 -I r60_scale.py value|plans|risk|ten|info|road DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]"""
 import json
 import os
 import sys
@@ -124,6 +124,9 @@ def plan(opts=(), call=False, lucid_live=None, gone=None, tradeify=None, chal=No
         names[1][1:] = ["T50s", "T150s"]
     if "V3" in opts or "V15" in opts:
         names[1][2] = "T250f"
+    for w, n in (("W1", "T150d"), ("W2", "T150s"), ("W3", "T250f")):  # only the last step changes (information, part B)
+        if w in opts:
+            names[1][2] = n
     if "V14" in opts or "V15" in opts:                        # smaller payouts than allowed: the account keeps a bigger cushion
         T["T50d"][M.F_CAP], T["T150d"][M.F_CAP], T["T250f"][M.F_CAP] = 2000.0, 5000.0, 10000.0
     for v, pace in (("V4", 5), ("V5", 3), ("V6", 10)):
@@ -326,6 +329,349 @@ def plans(dd, gd, out, B):
     save(out, "plans.txt")
 
 
+# ------------------------------------------------------------------------------------------------ step 3: what can go wrong
+def edge_per(dd):
+    """the book's average result a contract entered (overnight, drive with its second contract, first hour), in average ranges"""
+    S = E.Sessions(E.load_npz(os.path.join(dd, "NQFUT.npz")), E.load_npz(os.path.join(dd, "SPXUSD.npz")), tf=5)
+    z = G.NQ_NOW / G.level(S)
+    a, b = (M.Data(None, G.SLIP, comm=c, S=S, scale=z) for c in (1.0, 2.0))
+    ok = (a.day >= G.dn("2019-12-02")) & ~np.isnan(a.adr)
+    use = np.c_[ok, ok & ~a.half, ok & ~a.half]
+    entries = ((a.leg - b.leg)[:, :3] * use).sum()
+    unit = (a.leg[:, :3] / (a.adr[:, None] * M.PV))
+    return float(np.where(use, unit, 0.0).sum() / entries), float(entries)
+
+
+def PLANS3(use):
+    """today's plan, the combined plan of step 2, and the combined plan with Topstep's daily loss limit at 50K and 150K (V1), which
+    step 2 did not choose (it missed the rule by a hair) and part B of the information made worth following: added afterwards"""
+    return (("today's plan", ()), ("the combined plan", use), ("the combined plan with Topstep's daily limit from 50K on (added afterwards)", use + ("V1",)))
+
+
+def risk(dd, gd, out, B):
+    ch = json.load(open(os.path.join(out, "chosen.json")))
+    per, ent = edge_per(dd)
+    for k, c in (("full", 0.0), ("c25", 0.25), ("c50", 0.5), ("c100", 1.0)):
+        _J[k] = G.load(dd, gd, cut=c, per=per)
+    D = _J["full"]
+    _J["all"] = hist(D, "all", B, 770, 604)
+    use = tuple(ch["use"])
+    say(f"What can go wrong: {B:,} histories of 36 months from all sessions Dec 2019 - Nov 2026, the start as in step 2")
+    say(f"the edge: {per:+.4f} average ranges a contract entered ({ent:,.0f} contracts); a cut takes that share of it off every contract")
+    bad = (("as tested", "full", {}), ("a quarter of the edge gone", "c25", {}), ("half of the edge gone", "c50", {}), ("no edge at all", "c100", {}),
+           ("Lucid closes all funded after each $100,000", "full", dict(lucid_live=100000.0)), ("Lucid gone for good after $50,000 there", "full", dict(gone=0)),
+           ("Topstep gone for good after $50,000 there", "full", dict(gone=1)), ("half the edge, Lucid gone at $50,000", "c50", dict(gone=0)),
+           ("half the edge, both close / leave", "c50", dict(lucid_live=100000.0, gone=1)))
+    jobs, tag = [], []
+    for c in (True, False):
+        for nm, o in PLANS3(use):
+            for t, d, kw in bad:
+                jobs.append((d, "all", plan(o, call=c, **kw), {}))
+                tag.append((c, nm, t))
+    R = dict(zip(tag, many(jobs)))
+    for c in (True, False):
+        for nm, _ in PLANS3(use):
+            say(f"\n{nm}, {'with' if c else 'without'} Topstep's call-up")
+            say(HEAD.split("|")[0] + "| loses money")
+            for t, _, _ in bad:
+                r = R[c, nm, t]
+                say(line(t, r) + f" | {100 * (r[:, 2] < 0).mean():4.1f}%")
+    save(out, "risk.txt")
+
+
+# ------------------------------------------------------------------------------------------------ step 4: ten years
+GOALS = np.array([1e5, 1e6, 1e7])
+KEEP_IN, CAP, TAX, INDEX = 20000.0, 500.0, 0.30, 0.07
+
+
+@njit(cache=True)
+def _outside(sp, own, u, rec, cal, n, how, per, share, out, hit):
+    """The money above KEEP_IN leaves the business at every month's end (and comes back when it falls below). how: 0 it lies there,
+    1 an index fund (7% a year), 2 the own futures account, one unit of the book per `per` dollars of its `share` of the money (the
+    rest in the index fund), at most CAP units. 30% tax on a year's net gain (losses carried forward). own[m] = pocket money spent
+    by the end of month m + 1. out[y] = wealth after y + 1 years; hit = the first day of each goal; returns the deepest fall of the
+    outside money from a high, flows left out."""
+    A, moved, gain, carry, month, year = 0.0, 0.0, 0.0, 0.0, 0, 0
+    unit, top, deep = 1.0, 1.0, 0.0
+    hit[:] = -1.0
+    for k in range(n):
+        g = 0.0
+        if how >= 1 and k > 0:
+            g = A * (1 - share) * ((1 + INDEX) ** ((cal[k] - cal[k - 1]) / 365.25) - 1)
+        if how == 2:
+            g = max(g + min(CAP, np.floor(A * share / per)) * u[rec[k]], -A)
+        if A > 0:
+            unit *= 1 + g / A
+        A += g
+        gain += g
+        top = max(top, unit)
+        deep = max(deep, 1 - unit / top)
+        days = cal[k] - cal[0]
+        end = k == n - 1
+        mine = own[min(int(days / 30.44), len(own) - 1)]
+        if int(days / 30.44) > month or end:
+            month = int(days / 30.44)
+            f = max(sp[k] - KEEP_IN, 0.0) - moved
+            f = max(f, -A)
+            A += f
+            moved += f
+        if (int(days / 365.25) > year or end) and year < len(out):
+            gain += carry
+            t = TAX * max(gain, 0.0)
+            carry, gain = min(gain, 0.0), 0.0
+            A -= t
+            out[year] = sp[k] - moved + A - mine
+            year += 1
+        w = sp[k] - moved + A - mine - TAX * max(gain + carry, 0.0)
+        for q in range(3):
+            if hit[q] < 0 and w >= GOALS[q]:
+                hit[q] = days
+    return deep
+
+
+WAYS = (("kept as cash", 0, 0.0, 0.0), ("in an index fund (7% a year)", 1, 0.0, 0.0), ("half index fund, half own account at $20,000", 2, 20000.0, 0.5),
+        ("own account, 1 MNQ a leg per $20,000", 2, 20000.0, 1.0), ("own account, 1 MNQ a leg per $10,000", 2, 10000.0, 1.0))
+MONTHS10 = np.arange(1, 121) * 30.44
+
+
+def _ten(a):
+    data, pl, lo, hi, cal, mon = a
+    D = _J[data]
+    X, LV, ST, FP, prm = pl
+    p = M.base_prm()
+    for q, v in prm.items():
+        p[q] = v
+    u = D.leg[:, 0] + (D.leg[:, 1] + D.leg[:, 2]) * ~D.half
+    n = int(np.searchsorted(cal, cal[0] + 3653))
+    assert n <= _J["ten"].shape[1]
+    res = np.empty((hi - lo, len(WAYS), 14))
+    sp = np.zeros(n)
+    for i, rec in enumerate(_J["ten"][lo:hi]):
+        when = np.full(16, -1.0)
+        _, tab, _ = M.run_plan(D.tup(), X, rec, cal, mon, 0, n, LV, ST, FP, p, D.slip, D.comm, MONTHS10, sp, when)
+        for w, (_, how, per, share) in enumerate(WAYS):
+            y, h = np.full(10, np.nan), np.zeros(3)
+            deep = _outside(sp, tab[:, 1], u, rec, cal, n, how, per, share, y, h)
+            res[i, w] = np.r_[y, h, deep]
+    return res
+
+
+def long_calendar(D, a, years):
+    """the sessions' calendar from day a on, repeated (a whole number of weeks later) until it covers `years`"""
+    d = D.day[D.day >= a]
+    step = int(np.ceil((d[-1] - d[0] + 1) / 7) * 7)
+    cal = np.concatenate([d + step * q for q in range(int(np.ceil(years * 366 / step)) + 1)])
+    mon = np.array([int(str(np.datetime64(int(x), "D"))[:7].replace("-", "")) for x in cal], np.int64)
+    return cal, mon
+
+
+def ten(dd, gd, out, B):
+    ch = json.load(open(os.path.join(out, "chosen.json")))
+    per, _ = edge_per(dd)
+    for k, c in (("full", 0.0), ("c25", 0.25), ("c50", 0.5), ("c100", 1.0)):
+        _J[k] = G.load(dd, gd, cut=c, per=per)
+    D = _J["full"]
+    cal, mon = long_calendar(D, G.dn("2019-12-02"), 11)
+    _J["ten"] = hist(D, "all", B, 2640, 605)
+    use = tuple(ch["use"])
+    say(f"Ten years: {B:,} histories from all sessions Dec 2019 - Nov 2026, today's firm rules for ten years, Topstep's call-up after every $40,000")
+    say(f"the business keeps ${KEEP_IN:,.0f}, the rest leaves it every month; {TAX:.0%} tax on every year's gain outside; at most {CAP:.0f} MNQ a leg; nothing is spent")
+    say("every figure: typical (worst tenth - best tenth), everything owned after tax and after the pocket money")
+    say("added after a first small run: the case with a quarter of the edge gone, and the half-and-half way")
+    cases = [("the full edge of 2019-26", "full", {}), ("a quarter of it gone", "c25", {}), ("half of it gone", "c50", {}), ("all of it gone", "c100", {}),
+             ("the full edge, Lucid gone for good after $50,000 there", "full", dict(gone=0)),
+             ("half the edge, Lucid closes all funded after each $100,000, Topstep gone after $50,000", "c50", dict(lucid_live=100000.0, gone=1))]
+    keep = {}
+    for nm, o in (PLANS3(use)[1], PLANS3(use)[2], PLANS3(use)[0]):
+        for t, d, kw in cases:
+            pl = plan(o, call=True, **kw)
+            with get_context("fork").Pool(4) as p:
+                R = np.concatenate(p.map(_ten, [(d, pl, a, min(a + 125, B), cal, mon) for a in range(0, B, 125)], chunksize=1))
+            say(f"\n{nm}: {t}")
+            say(f"{'':46s}{'3 years':>32s} {'5 years':>34s} {'10 years':>38s} | {'$100,000':>11s} {'$1 million':>14s} {'$10 million':>14s} | fall")
+            for w, (lab, _, _, _) in enumerate(WAYS):
+                r = R[:, w]
+                keep[f"{nm}|{t}|{lab}"] = r
+                f = lambda y: "{:,.0f} ({:,.0f} - {:,.0f})".format(np.median(r[:, y]), *np.percentile(r[:, y], (10, 90)))  # noqa: E731
+                g = lambda q: f"{100 * (r[:, 10 + q] >= 0).mean():.0f}%" + (f", {np.median(r[r[:, 10 + q] >= 0, 10 + q]) / 365.25:.1f} y"  # noqa: E731
+                                                                         if (r[:, 10 + q] >= 0).any() else "")
+                say(f"{lab:46s}{f(2):>32s} {f(4):>34s} {f(9):>38s} | {g(0):>11s} {g(1):>14s} {g(2):>14s} | {100 * np.median(r[:, 13]):.0f}%")
+            say("    the firms' accounts alone, typical by year: " + " ".join(f"{np.median(R[:, 0, y]):,.0f}" for y in range(10)))
+    save(out, "ten_years.txt")
+    np.savez_compressed(os.path.join(out, "ten_years.npz"), **{k.replace("/", "-"): v.astype(np.float32) for k, v in keep.items()})
+
+
+# ------------------------------------------------------------------------------------------------ the road map: when each step is reached
+MILES = (("the first payout", None), ("the business has $2,000 and your pocket stops", 0), ("Topstep 25K joins", 11), ("Lucid 50K", 4), ("Topstep 50K", 5),
+         ("Lucid 150K", 6), ("Topstep 150K", 7))
+
+
+def _road(a):
+    data, pl, lo, hi = a
+    D = _J[data]
+    X, LV, ST, FP, prm = pl
+    p = M.base_prm()
+    for q, v in prm.items():
+        p[q] = v
+    n = min(_J["all"].shape[1], int(np.searchsorted(D.day, D.day[0] + 36 * 30.44)))
+    out, sp = np.empty((hi - lo, len(MILES) + 36)), np.zeros(n)
+    for i, rec in enumerate(_J["all"][lo:hi]):
+        when = np.full(16, -1.0)
+        r, tab, _ = M.run_plan(D.tup(), X, rec, D.day, D.mon, 0, n, LV, ST, FP, p, D.slip, D.comm, M.MONTH_DAYS, sp, when)
+        t = np.array([r[8]] + [when[j] for _, j in MILES[1:]])
+        out[i] = np.r_[np.where(t >= 0, t / 30.44, np.inf), tab[:, 0] - tab[:, 1]]
+    return out
+
+
+def road(dd, gd, out, B):
+    """for the page and the README: the month every step of the plan is reached, and the money month by month (the histories of `risk`)"""
+    ch = json.load(open(os.path.join(out, "chosen.json")))
+    per, _ = edge_per(dd)
+    for k, c in (("full", 0.0), ("c25", 0.25), ("c50", 0.5)):
+        _J[k] = G.load(dd, gd, cut=c, per=per)
+    _J["all"] = hist(_J["full"], "all", B, 770, 604)
+    n = len(MILES)
+    say(f"When each step is reached: {B:,} histories of 36 months from all sessions, Topstep's call-up on; the month in the middle history (a tenth sooner - a tenth later)")
+    say("'later' = not within 36 months; in brackets the share of histories that get there within 36 months")
+    f = lambda x: "later" if np.isinf(x) else f"{x:.1f}"                                 # noqa: E731
+    rows = ["plan,edge,month,worst_tenth,typical,best_tenth"]
+    for nm, o in PLANS3(tuple(ch["use"])):
+        for lab, d in (("the full edge", "full"), ("a quarter of it gone", "c25"), ("half of it gone", "c50")):
+            pl = plan(o, call=True)
+            with get_context("fork").Pool(4) as p:
+                R = np.concatenate(p.map(_road, [(d, pl, a, min(a + 125, B)) for a in range(0, B, 125)], chunksize=1))
+            say(f"\n{nm}: {lab}")
+            for j, (t, _) in enumerate(MILES):
+                q = np.sort(R[:, j])
+                a, b, c = (q[int(z * (B - 1))] for z in (0.1, 0.5, 0.9))
+                say(f"  {t:48s} month {f(b):>5s} ({f(a)} - {f(c)}), {100 * np.isfinite(q).mean():3.0f}%")
+            m = R[:, n:]
+            y = np.c_[m[:, 11], m[:, 23] - m[:, 11], m[:, 35] - m[:, 23]] / 12
+            say("  money made a month, after tax and pocket money: " + "; ".join(
+                f"year {k + 1} {np.median(y[:, k]):,.0f} ({np.percentile(y[:, k], 10):,.0f} - {np.percentile(y[:, k], 90):,.0f})" for k in range(3)))
+            down = (np.diff(np.c_[np.zeros(B), m], axis=1) < 0)
+            say(f"  months that end lower than they began: {100 * down.mean():.0f}%; in a row, the longest such run of a history: typically "
+                f"{np.median([max((len(x) for x in ''.join('d' if v else '.' for v in r).split('.')), default=0) for r in down]):.0f}")
+            for k in range(36):
+                rows.append(f"{nm},{lab},{k + 1},{np.percentile(m[:, k], 10):.0f},{np.median(m[:, k]):.0f},{np.percentile(m[:, k], 90):.0f}")
+    save(out, "road.txt")
+    open(os.path.join(out, "road.csv"), "w").write("\n".join(rows) + "\n")
+
+
+# ------------------------------------------------------------------------------------------------ for information, after the rule's result
+def meter_trips(D, H, mu, sd, line):
+    """the first session of every history on which MONITOR.md's meter reaches its stop line (n: never)"""
+    u = D.leg[:, 0] + (D.leg[:, 1] + D.leg[:, 2]) * ~D.half
+    x = np.where(np.isnan(D.adr), 0.0, u / (np.where(np.isnan(D.adr), 1.0, D.adr) * M.PV))
+    t = np.full(len(H), H.shape[1], np.int64)
+    c = np.zeros(len(H))
+    for k in range(H.shape[1]):
+        c = np.maximum(0.0, c + (mu / sd ** 2) * (mu / 2.0 - x[H[:, k]]))
+        t = np.where((t == H.shape[1]) & (c >= line), k, t)
+    return t
+
+
+def _pocket(a):
+    data, H, pl, lo, hi, stop = a
+    D = _J[data]
+    X, LV, ST, FP, prm = pl
+    p = M.base_prm()
+    for q, v in prm.items():
+        p[q] = v
+    n = min(_J[H].shape[1], int(np.searchsorted(D.day, D.day[0] + 36 * 30.44)))
+    out = np.empty((hi - lo, 40))
+    sp = np.zeros(n)
+    for i, rec in enumerate(_J[H][lo:hi]):
+        when = np.full(16, -1.0)
+        k1 = n if stop is None else max(1, min(n, int(stop[lo + i]) + 1))
+        r, tab, cnt = M.run_plan(D.tup(), X, rec, D.day, D.mon, 0, k1, LV, ST, FP, p, D.slip, D.comm, M.MONTH_DAYS, sp, when)
+        t = tab[:, 0] - tab[:, 1] - p[3]
+        out[i] = np.r_[t[35], r[6] > 0, r[8] / 30.44 if r[8] >= 0 else np.nan, t[11], tab[:, 1]]
+    return out
+
+
+def pocket(data, H, pl, stop=None):
+    n = len(_J[H])
+    with get_context("fork").Pool(4) as p:
+        return np.concatenate(p.map(_pocket, [(data, H, pl, a, min(a + 125, n), stop) for a in range(0, n, 125)], chunksize=1))
+
+
+def pocket_line(nm, z):
+    own = z[:, 4:]
+    m = np.diff(np.c_[np.zeros(len(own)), own], axis=1).max(axis=1)
+    q = lambda v: f"{np.median(v):6,.0f} {np.percentile(v, 90):7,.0f}"              # noqa: E731
+    return (f"{nm:44s}{np.median(z[:, 3]):8,.0f} {np.median(z[:, 0]):9,.0f} {np.percentile(z[:, 0], 10):9,.0f} {np.percentile(z[:, 0], 90):9,.0f} "
+            f"{100 * z[:, 1].mean():5.1f}% {100 * (z[:, 0] < 0).mean():5.1f}% {np.nanmedian(z[:, 2]):5.1f} | {q(own[:, 5])} | {q(own[:, 35])} | {q(m)}")
+
+
+def info(dd, gd, out, B):
+    per, _ = edge_per(dd)
+    for k, c in (("full", 0.0), ("c25", 0.25), ("c50", 0.5), ("c100", 1.0)):
+        _J[k] = G.load(dd, gd, cut=c, per=per)
+    D = _J["full"]
+    for name in PARTS:
+        _J[name] = hist(D, name, B, 770, 603)
+    _J["all"] = hist(D, "all", B, 770, 604)
+    say(f"For information: looked at after step 2's result, not judged by its rule. {B:,} histories of 36 months, Topstep's call-up on unless said")
+    phead = (f"{'':44s}{'year 1':>8s} {'3 years':>9s} {'worst 10%':>9s} {'best 10%':>9s} {'broke':>6s} {'loses':>6s} {'pay':>5s} | {'pocket 6 mo':>14s} | "
+             f"{'pocket 36 mo':>14s} | {'most in a month':>14s}   (pocket: typical, 9 in 10 at most)")
+    say("\nA. How fast to buy the Lucid 25K evaluations")
+    say(phead)
+    for pace in (1, 2, 3, 4, 5, 7, 10):
+        pl = plan((), call=True)
+        pl[4][1] = pace
+        say(pocket_line("every session" if pace == 1 else f"every {pace} sessions{' (the plan so far)' if pace == 7 else ''}", pocket("full", "all", pl)))
+    say("\nthe same with half of the edge gone")
+    say(phead)
+    for pace in (1, 2, 3, 5, 7):
+        pl = plan((), call=True)
+        pl[4][1] = pace
+        say(pocket_line("every session" if pace == 1 else f"every {pace} sessions", pocket("c50", "all", pl)))
+    say("\nB. What to buy at Topstep from the 50K step on, with a Lucid 25K every 3 sessions (compared with row 1)")
+    X = (("Combines without the daily limit (as now)", ("V5",)), ("with it at 50K and 150K (V1)", ("V5", "V1")), ("V1, old payout sizes (V14)", ("V5", "V14")),
+         ("without it at 50K, with it at 150K", ("V5", "W1")), ("static 50K / 150K (V2)", ("V5", "V2")), ("without it at 50K, static 150K", ("V5", "W2")),
+         ("V1, then the 250K Freedom (V3)", ("V5", "V3")), ("without it at 50K, then the 250K Freedom", ("V5", "W3")))
+    jobs, tag = [], []
+    for c in (False, True):
+        for name in PARTS:
+            for nm, o in X:
+                jobs.append(("full", name, plan(o, call=c), {}))
+                tag.append((c, name, nm))
+    R = dict(zip(tag, many(jobs)))
+    for c in (False, True):
+        for name in PARTS:
+            say(f"\n{'With' if c else 'Without'} Topstep's call-up, {name}")
+            say(HEAD)
+            for nm, _ in X:
+                say(line(nm, R[c, name, nm], None if nm == X[0][0] else R[c, name, X[0][0]]))
+    say("\nC. Own money at the start (the figures are net of it)")
+    say(phead)
+    for nm, cash, lev in (("nothing (every 3 sessions from the pocket)", 0.0, 0), ("$1,000 in the business", 1000.0, 0), ("$3,000 in the business", 3000.0, 0),
+                          ("$5,000, both firms at 50K", 5000.0, 1), ("$10,000, both firms at 50K", 10000.0, 1), ("$20,000, both firms at 150K", 20000.0, 2)):
+        for lab, d in (("", "full"), (", half the edge", "c50")):
+            pl = plan(("V5",), call=True)
+            pl[4][3], pl[4][4] = cash, lev
+            say(pocket_line((nm.replace(" (every 3 sessions from the pocket)", "") if lab else nm) + lab, pocket(d, "all", pl)))
+    say("\nD. The stop rule: everything stops for good on the session the broken-meter reaches its line")
+    say("(in brackets: how many histories it stops within the 36 months, and on which session in the middle one)")
+    import csv as _csv
+    import re as _re
+    rows = list(_csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results_mnq_dec2", "results_monitor", "meter.csv"))))
+    txt = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results_mnq_dec2", "results_monitor", "monitor.txt")).read()
+    mu, sd = (float(v) for v in _re.search(r"average day ([+-][0-9.]+) ADR units \(spread ([0-9.]+)", txt).groups())
+    line_ = float(rows[-1]["stop_line"])
+    say(f"the meter as published: average day {mu:+.4f}, spread {sd:.4f}, line {line_:.3f}")
+    say(phead)
+    for lab, d in (("full edge", "full"), ("a quarter gone", "c25"), ("half gone", "c50"), ("all gone", "c100")):
+        t = meter_trips(_J[d], _J["all"], mu, sd, line_)
+        n = min(_J["all"].shape[1], int(np.searchsorted(D.day, D.day[0] + 36 * 30.44)))
+        pl = plan(("V5",), call=True)
+        a, b = pocket(d, "all", pl), pocket(d, "all", pl, stop=t)
+        say(pocket_line(f"{lab}: no stop", a))
+        say(pocket_line(f"{lab}: stopped ({100 * (t < n).mean():.0f}%, session {np.median(t[t < n]):.0f})", b))
+    save(out, "info.txt")
+
+
 if __name__ == "__main__":
     assert E.OD_K == 0.05
     what, dd, gd, out = sys.argv[1:5]
@@ -335,3 +681,11 @@ if __name__ == "__main__":
         value(G.load(dd, gd), out, B)
     elif what == "plans":
         plans(dd, gd, out, B)
+    elif what == "risk":
+        risk(dd, gd, out, B)
+    elif what == "ten":
+        ten(dd, gd, out, B)
+    elif what == "info":
+        info(dd, gd, out, B)
+    elif what == "road":
+        road(dd, gd, out, B)

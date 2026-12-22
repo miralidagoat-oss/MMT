@@ -1,0 +1,34 @@
+Round 59 by family: how many strategies made money after costs, each averaged over its markets, bar sizes and best exit;
+'beat' = t of 1.65 or more against holding the same side as long
+family                             strategies versions  2011-22  2023-26  both | beat 2011-22, 2023-26, both
+YouTube strategies                         69      483        0        1     0 |            0        0     0
+moving averages                            57    4,788        1       25     1 |            0        0     0
+clock                                      53      371        2        7     2 |            1        1     0
+daily mean reversion                       49      343       17       31    14 |            0        1     0
+first hour and gaps                        38      265        0        2     0 |            0        0     0
+oscillators                                36    3,024        0        9     0 |            0        0     0
+daily trend                                34      238        1       23     1 |            0        0     0
+books                                      31      209        4        5     0 |            0        0     0
+candlesticks                               29    2,407        0        3     0 |            0        0     0
+bands and channels                         28    2,277        0       12     0 |            0        0     0
+trend followers                            27    2,268        0       10     0 |            0        0     0
+pivots and levels                          25      175        3        2     1 |            1        0     0
+swings and structure                       23    1,919        0        4     0 |            0        0     0
+calendar                                   22      154        8        6     2 |            1        1     0
+ICT and sessions                           21      147        0        0     0 |            0        0     0
+sentiment and volatility                   21       47       15       16    15 |            2        1     0
+chart patterns                             17    1,089        2        4     0 |            0        0     0
+trend strength                             16    1,316        0        7     0 |            0        0     0
+volume                                     16    1,273        0        2     0 |            0        0     0
+papers                                     12       84        0        1     0 |            0        0     0
+recipes                                    12      939        1        2     0 |            0        0     0
+Market Profile                              8       56        1        1     0 |            0        0     0
+machine learning, walk-forward              8      112        0        0     0 |            0        0     0
+Ehlers                                      6      504        0        1     0 |            0        0     0
+Quantified Strategies                       6       42        0        0     0 |            0        0     0
+events                                      5       35        2        3     2 |            0        0     0
+other markets                               5       25        0        2     0 |            0        0     0
+grids and martingales                       4       28        0        0     0 |            0        0     0
+sister markets                              4       28        0        0     0 |            0        0     0
+machine learning                            1       84        0        1     0 |            0        0     0
+all                                       683   24,730       57      180    38 |            5        4     0

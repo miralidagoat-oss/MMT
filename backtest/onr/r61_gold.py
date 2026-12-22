@@ -320,7 +320,7 @@ def plan(dd, gd, out):
             v = [x[0] * 0.9 * x[4] - 50.30 for x in z]
             say(f"  {a + ' + ' + b:12s} 2019-22 {v[0]:+7,.0f}, 2022-26 {v[1]:+7,.0f}; an evaluation takes {z[0][1]:.0f} / {z[1][1]:.0f} sessions, a funded account lives {z[0][5]:.0f} / {z[1][5]:.0f}")
     say()
-    say("The top alone: $20,000 started at 150K (no climb)")
+    say("The top alone: $20,000 started at 150K (no climb); the figures include the $20,000")
     say(HEAD)
     top = {3: 20000.0, 4: 2.0}
     for lab, lim in (("with the new limits", True), ("without them", False)):
@@ -346,7 +346,7 @@ def shuffle(dd, gd, out, B=2000):
     ST_ = styles(choose(D)[0])
     say(f"Round 61 on {B:,} resampled histories (blocks of 20 real sessions; the halves are two sets of {B // 2:,})")
     H = histories(D, B, 770, 20, 61, lo=int(np.flatnonzero(~np.isnan(D.adr))[0]))
-    for lab, prm in (("the ladder", None), ("from $20,000 at 150K", {3: 20000.0, 4: 2.0})):
+    for lab, prm in (("the ladder", None), ("from $20,000 at 150K (the figures include the $20,000)", {3: 20000.0, 4: 2.0})):
         for gl, kw in (("", {}), (", half of gold's edge", dict(gcut=0.5)), (", none of gold's edge", dict(gcut=1.0))):
             X = load(dd, gd, **kw) if kw else D
             say()

@@ -1,0 +1,325 @@
+plan,edge,month,worst_tenth,typical,best_tenth
+today's plan,the full edge,1,-151,-151,479
+today's plan,the full edge,2,-352,92,1629
+today's plan,the full edge,3,-503,127,2829
+today's plan,the full edge,4,-654,496,4387
+today's plan,the full edge,5,-805,781,5882
+today's plan,the full edge,6,-569,1138,7969
+today's plan,the full edge,7,-601,1675,11155
+today's plan,the full edge,8,-709,2309,14076
+today's plan,the full edge,9,-806,3004,17439
+today's plan,the full edge,10,-1129,2937,20757
+today's plan,the full edge,11,-1149,4482,27448
+today's plan,the full edge,12,-1152,6009,35307
+today's plan,the full edge,13,-1097,8130,43037
+today's plan,the full edge,14,-1002,10614,49370
+today's plan,the full edge,15,-992,13706,56879
+today's plan,the full edge,16,-831,17321,68597
+today's plan,the full edge,17,-670,20522,76672
+today's plan,the full edge,18,-477,25777,86602
+today's plan,the full edge,19,5,31016,97347
+today's plan,the full edge,20,295,36366,104605
+today's plan,the full edge,21,418,42871,116950
+today's plan,the full edge,22,1477,47593,126715
+today's plan,the full edge,23,2448,54113,134625
+today's plan,the full edge,24,2946,60179,144065
+today's plan,the full edge,25,3518,65714,153907
+today's plan,the full edge,26,3526,72430,160183
+today's plan,the full edge,27,3848,78137,170895
+today's plan,the full edge,28,4616,85401,180839
+today's plan,the full edge,29,5216,90651,187458
+today's plan,the full edge,30,6938,99029,197218
+today's plan,the full edge,31,8168,103786,205729
+today's plan,the full edge,32,10587,109895,213985
+today's plan,the full edge,33,13946,115170,223043
+today's plan,the full edge,34,16449,120456,231924
+today's plan,the full edge,35,18962,125464,239264
+today's plan,the full edge,36,21328,130506,245736
+today's plan,a quarter of it gone,1,-151,-151,479
+today's plan,a quarter of it gone,2,-352,-13,1351
+today's plan,a quarter of it gone,3,-503,70,2043
+today's plan,a quarter of it gone,4,-654,142,2935
+today's plan,a quarter of it gone,5,-805,331,3738
+today's plan,a quarter of it gone,6,-956,471,5043
+today's plan,a quarter of it gone,7,-779,662,6484
+today's plan,a quarter of it gone,8,-858,948,9222
+today's plan,a quarter of it gone,9,-944,1196,10996
+today's plan,a quarter of it gone,10,-1333,1000,12037
+today's plan,a quarter of it gone,11,-1382,1522,15644
+today's plan,a quarter of it gone,12,-1473,2308,21176
+today's plan,a quarter of it gone,13,-1518,3037,26745
+today's plan,a quarter of it gone,14,-1592,3798,33208
+today's plan,a quarter of it gone,15,-1614,4331,37709
+today's plan,a quarter of it gone,16,-1686,4971,43940
+today's plan,a quarter of it gone,17,-1693,6265,49327
+today's plan,a quarter of it gone,18,-1682,7269,54428
+today's plan,a quarter of it gone,19,-1682,8758,61132
+today's plan,a quarter of it gone,20,-1741,11380,68880
+today's plan,a quarter of it gone,21,-1772,12500,75546
+today's plan,a quarter of it gone,22,-1758,15208,82137
+today's plan,a quarter of it gone,23,-1739,18995,88655
+today's plan,a quarter of it gone,24,-1783,21415,95189
+today's plan,a quarter of it gone,25,-1699,23567,104002
+today's plan,a quarter of it gone,26,-1612,26458,109490
+today's plan,a quarter of it gone,27,-1522,28800,114296
+today's plan,a quarter of it gone,28,-1417,32858,119076
+today's plan,a quarter of it gone,29,-1151,35806,128560
+today's plan,a quarter of it gone,30,-1081,39083,136149
+today's plan,a quarter of it gone,31,-749,42668,141295
+today's plan,a quarter of it gone,32,-534,46548,147004
+today's plan,a quarter of it gone,33,-639,50289,157234
+today's plan,a quarter of it gone,34,-170,55176,161924
+today's plan,a quarter of it gone,35,-140,57657,168197
+today's plan,a quarter of it gone,36,-59,61582,171179
+today's plan,half of it gone,1,-151,-151,479
+today's plan,half of it gone,2,-352,-352,930
+today's plan,half of it gone,3,-503,-77,1567
+today's plan,half of it gone,4,-654,-56,2129
+today's plan,half of it gone,5,-805,-26,2568
+today's plan,half of it gone,6,-956,55,3277
+today's plan,half of it gone,7,-1107,118,4279
+today's plan,half of it gone,8,-1257,283,5403
+today's plan,half of it gone,9,-1095,318,6140
+today's plan,half of it gone,10,-1374,-147,5972
+today's plan,half of it gone,11,-1488,41,7987
+today's plan,half of it gone,12,-1596,109,11198
+today's plan,half of it gone,13,-1699,112,13964
+today's plan,half of it gone,14,-1785,471,16776
+today's plan,half of it gone,15,-1861,353,20942
+today's plan,half of it gone,16,-1966,670,24066
+today's plan,half of it gone,17,-2046,955,29088
+today's plan,half of it gone,18,-2132,1110,33470
+today's plan,half of it gone,19,-2178,1626,36359
+today's plan,half of it gone,20,-2271,1984,40815
+today's plan,half of it gone,21,-2325,2079,44241
+today's plan,half of it gone,22,-2375,2623,49470
+today's plan,half of it gone,23,-2440,2815,52808
+today's plan,half of it gone,24,-2523,3197,56941
+today's plan,half of it gone,25,-2554,3277,58945
+today's plan,half of it gone,26,-2637,3574,64533
+today's plan,half of it gone,27,-2697,3595,67355
+today's plan,half of it gone,28,-2752,3981,73712
+today's plan,half of it gone,29,-2808,4197,79545
+today's plan,half of it gone,30,-2837,4378,82651
+today's plan,half of it gone,31,-2870,4810,85379
+today's plan,half of it gone,32,-2897,5038,88169
+today's plan,half of it gone,33,-2971,5357,91944
+today's plan,half of it gone,34,-2980,6270,97041
+today's plan,half of it gone,35,-3127,6521,102215
+today's plan,half of it gone,36,-3153,7119,103122
+the combined plan,the full edge,1,-352,-302,420
+the combined plan,the full edge,2,-704,-74,2272
+the combined plan,the full edge,3,-956,-47,4643
+the combined plan,the full edge,4,-1107,545,8139
+the combined plan,the full edge,5,-1195,1441,12082
+the combined plan,the full edge,6,-1420,2358,17557
+the combined plan,the full edge,7,-1653,3638,23815
+the combined plan,the full edge,8,-1759,5288,31422
+the combined plan,the full edge,9,-1551,7018,37382
+the combined plan,the full edge,10,-1503,8262,43102
+the combined plan,the full edge,11,-1135,12031,50262
+the combined plan,the full edge,12,-719,15315,59329
+the combined plan,the full edge,13,-401,18903,67544
+the combined plan,the full edge,14,-42,22835,77714
+the combined plan,the full edge,15,455,27744,87077
+the combined plan,the full edge,16,1147,32906,100567
+the combined plan,the full edge,17,1798,38163,108641
+the combined plan,the full edge,18,2423,44231,115872
+the combined plan,the full edge,19,2901,49751,125490
+the combined plan,the full edge,20,3538,57152,134503
+the combined plan,the full edge,21,3839,61523,145013
+the combined plan,the full edge,22,4329,68191,155019
+the combined plan,the full edge,23,5310,75300,163922
+the combined plan,the full edge,24,5772,80608,173227
+the combined plan,the full edge,25,7187,88246,179753
+the combined plan,the full edge,26,9237,93867,189531
+the combined plan,the full edge,27,10405,99505,198283
+the combined plan,the full edge,28,14433,107221,207882
+the combined plan,the full edge,29,17190,114633,214628
+the combined plan,the full edge,30,20393,120633,224477
+the combined plan,the full edge,31,27103,127471,231276
+the combined plan,the full edge,32,30483,132014,240375
+the combined plan,the full edge,33,36161,137802,249531
+the combined plan,the full edge,34,39199,142616,258206
+the combined plan,the full edge,35,40870,150192,265378
+the combined plan,the full edge,36,45128,155654,273556
+the combined plan,a quarter of it gone,1,-352,-302,328
+the combined plan,a quarter of it gone,2,-754,-163,1687
+the combined plan,a quarter of it gone,3,-1006,-285,3257
+the combined plan,a quarter of it gone,4,-1257,-188,5437
+the combined plan,a quarter of it gone,5,-1358,144,8079
+the combined plan,a quarter of it gone,6,-1552,722,11461
+the combined plan,a quarter of it gone,7,-1842,1246,15626
+the combined plan,a quarter of it gone,8,-2064,2019,20480
+the combined plan,a quarter of it gone,9,-2266,2695,24347
+the combined plan,a quarter of it gone,10,-2464,3168,29150
+the combined plan,a quarter of it gone,11,-2483,4055,35694
+the combined plan,a quarter of it gone,12,-2494,4849,42046
+the combined plan,a quarter of it gone,13,-2340,6310,47079
+the combined plan,a quarter of it gone,14,-2237,7242,53189
+the combined plan,a quarter of it gone,15,-2284,8475,58696
+the combined plan,a quarter of it gone,16,-2199,10144,65408
+the combined plan,a quarter of it gone,17,-1974,12813,71776
+the combined plan,a quarter of it gone,18,-1779,15460,78931
+the combined plan,a quarter of it gone,19,-1775,18674,85360
+the combined plan,a quarter of it gone,20,-1449,20745,92793
+the combined plan,a quarter of it gone,21,-1305,23720,98349
+the combined plan,a quarter of it gone,22,-1201,27191,106018
+the combined plan,a quarter of it gone,23,-941,31258,112772
+the combined plan,a quarter of it gone,24,-856,35069,121373
+the combined plan,a quarter of it gone,25,-554,38127,127800
+the combined plan,a quarter of it gone,26,-276,41159,133486
+the combined plan,a quarter of it gone,27,-126,45088,140780
+the combined plan,a quarter of it gone,28,311,50227,146313
+the combined plan,a quarter of it gone,29,474,53021,151037
+the combined plan,a quarter of it gone,30,941,55286,157183
+the combined plan,a quarter of it gone,31,1227,59803,160779
+the combined plan,a quarter of it gone,32,1515,62266,169443
+the combined plan,a quarter of it gone,33,1332,67817,180137
+the combined plan,a quarter of it gone,34,1909,70595,185195
+the combined plan,a quarter of it gone,35,2087,74712,191424
+the combined plan,a quarter of it gone,36,2012,78301,192929
+the combined plan,half of it gone,1,-352,-352,278
+the combined plan,half of it gone,2,-754,-328,1142
+the combined plan,half of it gone,3,-1056,-422,2211
+the combined plan,half of it gone,4,-1358,-574,3469
+the combined plan,half of it gone,5,-1559,-588,5291
+the combined plan,half of it gone,6,-1721,-506,7221
+the combined plan,half of it gone,7,-1945,-360,9622
+the combined plan,half of it gone,8,-2199,160,12902
+the combined plan,half of it gone,9,-2507,458,15391
+the combined plan,half of it gone,10,-2852,426,17089
+the combined plan,half of it gone,11,-2985,928,20824
+the combined plan,half of it gone,12,-3093,1428,25502
+the combined plan,half of it gone,13,-3183,1794,29303
+the combined plan,half of it gone,14,-3219,2040,33089
+the combined plan,half of it gone,15,-3331,2299,37279
+the combined plan,half of it gone,16,-3407,2492,41179
+the combined plan,half of it gone,17,-3481,2628,44961
+the combined plan,half of it gone,18,-3556,2828,51460
+the combined plan,half of it gone,19,-3563,3198,55304
+the combined plan,half of it gone,20,-3699,3677,59082
+the combined plan,half of it gone,21,-3703,3609,63312
+the combined plan,half of it gone,22,-3724,4222,67830
+the combined plan,half of it gone,23,-3711,4258,71115
+the combined plan,half of it gone,24,-3852,4643,76548
+the combined plan,half of it gone,25,-3753,5749,80667
+the combined plan,half of it gone,26,-3714,6157,84834
+the combined plan,half of it gone,27,-3796,7139,90199
+the combined plan,half of it gone,28,-3821,8587,91769
+the combined plan,half of it gone,29,-3816,8728,94924
+the combined plan,half of it gone,30,-3886,9058,100583
+the combined plan,half of it gone,31,-3721,11521,104368
+the combined plan,half of it gone,32,-3866,12424,106455
+the combined plan,half of it gone,33,-3779,13951,110448
+the combined plan,half of it gone,34,-3627,14936,115144
+the combined plan,half of it gone,35,-3745,15530,119045
+the combined plan,half of it gone,36,-3658,17161,122209
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,1,-352,-302,420
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,2,-704,-74,2272
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,3,-956,-47,4645
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,4,-1107,545,8031
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,5,-1195,1434,12127
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,6,-1420,2315,17854
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,7,-1653,3461,24582
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,8,-1759,5129,32669
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,9,-1551,6661,40117
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,10,-1503,8049,46627
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,11,-1133,11717,56441
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,12,-880,15427,70815
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,13,-415,19562,81911
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,14,-113,23622,94518
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,15,281,29037,103513
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,16,902,34453,119295
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,17,1431,40610,134453
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,18,1684,48668,146659
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,19,2415,58629,159488
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,20,2752,64976,171184
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,21,3169,73174,185811
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,22,3788,82936,196144
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,23,3829,89563,206227
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,24,4216,98636,221598
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,25,4487,105637,230320
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,26,4930,115299,240058
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,27,6969,123331,248689
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,28,9999,132779,264901
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,29,13457,140197,277667
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,30,17403,149686,290450
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,31,22800,159280,298628
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,32,27188,164631,311459
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,33,33402,173105,324811
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,34,38619,182876,335515
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,35,41121,192191,350756
+the combined plan with Topstep's daily limit from 50K on (added afterwards),the full edge,36,44189,200100,358185
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,1,-352,-302,328
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,2,-754,-163,1687
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,3,-1006,-285,3257
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,4,-1257,-188,5437
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,5,-1358,144,8082
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,6,-1552,722,11839
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,7,-1842,1204,16100
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,8,-2064,1917,22013
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,9,-2266,2599,26872
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,10,-2464,3004,31451
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,11,-2483,3849,38766
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,12,-2494,4701,46344
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,13,-2379,5619,51224
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,14,-2255,6570,61016
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,15,-2299,7392,69989
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,16,-2232,9176,78721
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,17,-1981,10798,89424
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,18,-1820,12877,97774
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,19,-1734,17625,107680
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,20,-1544,19928,117173
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,21,-1381,22560,126319
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,22,-1312,26984,134101
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,23,-1148,31553,142888
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,24,-1165,36491,149237
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,25,-735,40633,157814
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,26,-600,46160,168514
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,27,-427,50218,172570
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,28,138,56049,179531
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,29,167,61005,189145
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,30,597,65148,201454
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,31,820,69531,209521
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,32,989,73941,216861
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,33,927,81131,228007
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,34,1363,85685,236413
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,35,1204,89670,244266
+the combined plan with Topstep's daily limit from 50K on (added afterwards),a quarter of it gone,36,1245,92912,246914
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,1,-352,-352,278
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,2,-754,-328,1142
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,3,-1056,-422,2211
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,4,-1358,-574,3450
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,5,-1559,-588,5367
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,6,-1721,-506,7252
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,7,-1945,-360,9954
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,8,-2199,159,13066
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,9,-2507,392,16086
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,10,-2852,301,19684
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,11,-2985,888,23005
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,12,-3093,1353,28470
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,13,-3183,1606,31752
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,14,-3219,1857,35877
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,15,-3331,2027,41553
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,16,-3407,2270,47160
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,17,-3481,2336,54283
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,18,-3562,2509,60507
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,19,-3573,2859,66880
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,20,-3711,3175,70724
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,21,-3707,3200,76263
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,22,-3724,3764,82591
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,23,-3720,3778,88609
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,24,-3852,4361,94703
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,25,-3764,4808,99607
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,26,-3694,4811,102298
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,27,-3792,5737,109330
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,28,-3888,6269,115381
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,29,-3843,6940,123467
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,30,-3862,7977,126552
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,31,-3757,9555,135280
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,32,-3903,10302,138319
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,33,-3887,12791,144400
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,34,-3725,13472,151871
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,35,-3820,14855,158536
+the combined plan with Topstep's daily limit from 50K on (added afterwards),half of it gone,36,-3756,16254,158965

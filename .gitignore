@@ -4,3 +4,6 @@ __pycache__/
 # round 7: rebuilt by `research7.py screen`
 backtest/onr/results_r7/net_adr_1tick.npy
 backtest/onr/results_r7/all_configs.json
+
+# round 60: 2,000 simulated ten-year paths per plan, rebuilt by `r60_scale.py ten`
+backtest/onr/results_mnq_dec2/results_r60/ten_years.npz

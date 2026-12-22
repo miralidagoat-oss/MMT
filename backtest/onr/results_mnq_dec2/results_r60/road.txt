@@ -1,0 +1,101 @@
+When each step is reached: 2,000 histories of 36 months from all sessions, Topstep's call-up on; the month in the middle history (a tenth sooner - a tenth later)
+'later' = not within 36 months; in brackets the share of histories that get there within 36 months
+
+today's plan: the full edge
+  the first payout                                 month   1.4 (0.4 - 5.2), 100%
+  the business has $2,000 and your pocket stops    month   5.6 (2.0 - 13.4),  99%
+  Topstep 25K joins                                month   5.6 (1.7 - 9.1), 100%
+  Lucid 50K                                        month   8.5 (3.4 - 17.4),  99%
+  Topstep 50K                                      month   9.7 (9.0 - 20.1),  99%
+  Lucid 150K                                       month  12.7 (9.3 - 24.0),  98%
+  Topstep 150K                                     month  14.3 (10.0 - 25.9),  97%
+  money made a month, after tax and pocket money: year 1 501 (-96 - 2,942); year 2 4,008 (-49 - 10,179); year 3 5,421 (180 - 11,862)
+  months that end lower than they began: 42%; in a row, the longest such run of a history: typically 5
+
+today's plan: a quarter of it gone
+  the first payout                                 month   1.9 (0.4 - 6.9), 100%
+  the business has $2,000 and your pocket stops    month   7.0 (2.3 - 19.7),  98%
+  Topstep 25K joins                                month   7.2 (2.0 - 9.1), 100%
+  Lucid 50K                                        month  10.4 (4.2 - 26.1),  97%
+  Topstep 50K                                      month  12.5 (9.0 - 28.9),  95%
+  Lucid 150K                                       month  15.2 (9.9 - 33.4),  92%
+  Topstep 150K                                     month  16.9 (10.7 - 35.6),  90%
+  money made a month, after tax and pocket money: year 1 192 (-123 - 1,765); year 2 1,335 (-183 - 7,048); year 3 2,257 (-388 - 8,492)
+  months that end lower than they began: 52%; in a row, the longest such run of a history: typically 6
+
+today's plan: half of it gone
+  the first payout                                 month   2.3 (0.5 - 8.3), 100%
+  the business has $2,000 and your pocket stops    month   8.9 (2.8 - 29.0),  94%
+  Topstep 25K joins                                month   9.0 (2.3 - 9.2), 100%
+  Lucid 50K                                        month  13.2 (5.4 - later),  88%
+  Topstep 50K                                      month  15.7 (9.1 - later),  84%
+  Lucid 150K                                       month  20.5 (10.5 - later),  77%
+  Topstep 150K                                     month  22.6 (12.0 - later),  73%
+  money made a month, after tax and pocket money: year 1 9 (-133 - 933); year 2 131 (-280 - 3,971); year 3 195 (-667 - 5,073)
+  months that end lower than they began: 61%; in a row, the longest such run of a history: typically 7
+
+the combined plan: the full edge
+  the first payout                                 month   1.3 (0.4 - 4.4), 100%
+  the business has $2,000 and your pocket stops    month   4.0 (1.6 - 9.6), 100%
+  Topstep 25K joins                                month   1.5 (0.5 - 4.5), 100%
+  Lucid 50K                                        month   5.2 (2.2 - 12.1), 100%
+  Topstep 50K                                      month   7.3 (3.7 - 14.8), 100%
+  Lucid 150K                                       month   9.4 (5.2 - 18.1), 100%
+  Topstep 150K                                     month  10.9 (6.8 - 20.0),  99%
+  money made a month, after tax and pocket money: year 1 1,276 (-60 - 4,944); year 2 4,974 (78 - 11,282); year 3 5,743 (411 - 11,854)
+  months that end lower than they began: 40%; in a row, the longest such run of a history: typically 5
+
+the combined plan: a quarter of it gone
+  the first payout                                 month   1.5 (0.4 - 5.1), 100%
+  the business has $2,000 and your pocket stops    month   5.0 (1.9 - 12.6), 100%
+  Topstep 25K joins                                month   1.7 (0.5 - 5.3), 100%
+  Lucid 50K                                        month   6.6 (2.7 - 17.0),  99%
+  Topstep 50K                                      month   8.8 (4.2 - 20.3),  99%
+  Lucid 150K                                       month  11.2 (5.8 - 25.4),  97%
+  Topstep 150K                                     month  12.9 (7.7 - 27.3),  96%
+  money made a month, after tax and pocket money: year 1 404 (-208 - 3,504); year 2 1,906 (-283 - 7,912); year 3 2,707 (-480 - 8,828)
+  months that end lower than they began: 49%; in a row, the longest such run of a history: typically 5
+
+the combined plan: half of it gone
+  the first payout                                 month   1.9 (0.5 - 6.2), 100%
+  the business has $2,000 and your pocket stops    month   6.3 (2.1 - 18.1),  99%
+  Topstep 25K joins                                month   2.1 (0.5 - 6.3), 100%
+  Lucid 50K                                        month   9.0 (3.1 - 26.0),  96%
+  Topstep 50K                                      month  11.3 (4.9 - 30.0),  94%
+  Lucid 150K                                       month  14.6 (7.0 - later),  88%
+  Topstep 150K                                     month  16.8 (8.7 - later),  85%
+  money made a month, after tax and pocket money: year 1 119 (-258 - 2,125); year 2 283 (-473 - 5,025); year 3 369 (-846 - 5,789)
+  months that end lower than they began: 58%; in a row, the longest such run of a history: typically 7
+
+the combined plan with Topstep's daily limit from 50K on (added afterwards): the full edge
+  the first payout                                 month   1.3 (0.4 - 4.4), 100%
+  the business has $2,000 and your pocket stops    month   4.0 (1.6 - 9.6), 100%
+  Topstep 25K joins                                month   1.5 (0.5 - 4.5), 100%
+  Lucid 50K                                        month   5.2 (2.2 - 12.1), 100%
+  Topstep 50K                                      month   7.3 (3.7 - 14.8), 100%
+  Lucid 150K                                       month   9.0 (4.9 - 17.3), 100%
+  Topstep 150K                                     month  10.4 (6.5 - 19.3), 100%
+  money made a month, after tax and pocket money: year 1 1,286 (-73 - 5,901); year 2 6,166 (-22 - 14,829); year 3 7,467 (455 - 15,773)
+  months that end lower than they began: 41%; in a row, the longest such run of a history: typically 5
+
+the combined plan with Topstep's daily limit from 50K on (added afterwards): a quarter of it gone
+  the first payout                                 month   1.5 (0.4 - 5.1), 100%
+  the business has $2,000 and your pocket stops    month   5.0 (1.9 - 12.6), 100%
+  Topstep 25K joins                                month   1.7 (0.5 - 5.3), 100%
+  Lucid 50K                                        month   6.6 (2.7 - 17.0),  99%
+  Topstep 50K                                      month   8.8 (4.2 - 20.3),  99%
+  Lucid 150K                                       month  10.7 (5.4 - 24.5),  97%
+  Topstep 150K                                     month  12.5 (7.4 - 27.4),  97%
+  money made a month, after tax and pocket money: year 1 392 (-208 - 3,862); year 2 2,140 (-318 - 10,038); year 3 3,224 (-503 - 11,577)
+  months that end lower than they began: 50%; in a row, the longest such run of a history: typically 5
+
+the combined plan with Topstep's daily limit from 50K on (added afterwards): half of it gone
+  the first payout                                 month   1.9 (0.5 - 6.2), 100%
+  the business has $2,000 and your pocket stops    month   6.3 (2.1 - 18.1),  99%
+  Topstep 25K joins                                month   2.1 (0.5 - 6.3), 100%
+  Lucid 50K                                        month   9.0 (3.1 - 26.0),  96%
+  Topstep 50K                                      month  11.3 (4.9 - 30.0),  94%
+  Lucid 150K                                       month  14.1 (6.3 - later),  89%
+  Topstep 150K                                     month  16.4 (8.4 - later),  86%
+  money made a month, after tax and pocket money: year 1 113 (-258 - 2,372); year 2 257 (-494 - 6,524); year 3 316 (-900 - 7,496)
+  months that end lower than they began: 58%; in a row, the longest such run of a history: typically 6

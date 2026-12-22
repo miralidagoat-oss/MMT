@@ -6,8 +6,31 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Everything checked again (Dec 22 2026): the indicator, the backtest and the plan's code hold. Some of my answers did
+  not.**
+  - On a funded account the first-hour orders go on both sides only when there was no drive. After a drive, only on the
+    drive's side.
+  - At today's range (536 points a day) a funded Lucid 25K takes one trade a day, the first that shows up.
+  - The plan's worst case was too rosy: on 2,000 reshuffled histories the worst tenth makes $22,309 in 3 years, not about
+    $124,000. See *Everything checked again* and *Your trading day*.
+- **Round 60 (Dec 22 2026): how to scale. Buy a Lucid evaluation every 3 trading days instead of 7, and Topstep's 50K and
+  150K with its daily loss limit.**
+  - With call-ups counted, the typical 3 years rise from $130,506 to $155,654 and broke falls from 5.2% to 2.6%. The
+    dearest month costs your pocket about $350.
+  - With a quarter of the edge gone it makes $78,301, with half gone $17,161, with none it loses $4,046.
+  - The prop firms level off at about $75,000-100,000 a year. Getting really rich takes your own money compounding outside
+    them, and an edge that lasts.
+- **Topstep's new rules (Dec 22 2026): the website's $69,077 a year can't be bought as shown any more.**
+  - Since Dec 16 only 5 Combines a month can be bought without the daily loss limit, 20 with it.
+  - With the limit the same setup keeps most of its income ($67,760 against $82,706 on the rebuilt data); without it,
+    $35,415.
+- **Round 61 (Dec 22 2026): gold's night range breakout and six Nasdaq rules in your accounts. None improves the plan.**
+- **Round 59 (Dec 22 2026): 683 strategies from all over the web, 49,460 tests. Almost nothing works after costs.**
+  - 17% of the versions made money in 2011-22, 24% in 2023-26, 10% in both.
+  - The best survivor is gold's night range breakout: 13 of 16 years up, on spot and on futures.
 - **Round 58 (Dec 17 2026): the funded drive as a simple bracket instead of the pyramid fails badly; the pyramid stays.**
-  - In your plan (rebuilt data), the typical 3 years fell from $271,508 to $66,998, and broke rose from 1.9% to 15.0%.
+  - In your plan (corrected rebuilt data, Dec 22), the typical 3 years fell from $283,950 to $81,435, and broke rose from
+    2.0% to 12.7%.
   - The pyramid's add and trailing stop are what catch the big trend days that pay for the drive.
 - **Round 57 (Dec 14 2026): skipping the 09:35 drive in a pullback fails, so nothing changes.**
   - A pullback here means the S&P is 5% or more below its 60-session high.
@@ -15,12 +38,13 @@ futures, including several Lucid accounts side by side.
     (2017-19), where 1.05 was needed.
   - Funded accounts: the drive was weaker in pullbacks in all four periods, but not clearly (t +1.18, where 2.0 was
     needed). On your MNQ file it still made money in them.
-- **The broken-meter (Dec 14 2026): 17% of the way to its stop line, so keep going.**
+- **The broken-meter (updated Dec 21 2026): 0.3% of the way to its stop line, so keep going.**
   - It watches the book's daily result and updates after every session. Its stop line is set so a working strategy
     trips it only once every 5 years.
   - If the edge were gone, it would most likely trip within about 8 months (median 177 sessions). If the strategy had
     turned into a loser, within about 4 months (median 87).
-  - Since Nov 20 the book made +0.65 ADR units in 16 sessions (+0.041 a session, against +0.065 in the backtest).
+  - Since Nov 20 the book made +3.78 ADR units in 21 sessions (+0.180 a session, against +0.065 in the backtest). Dec 17
+    alone was +3.17 of that.
 - **Round 56 (Dec 14 2026): sorting ONR's trades by signal strength changes nothing.**
   - Only the overnight trade's edge grows with its signal. The strong third beats the weak third in all four periods
     (t +2.52); the drive and the IB don't.
@@ -249,7 +273,8 @@ futures, including several Lucid accounts side by side.
   `PREREG_R15.md`, were run at 0 and 1 tick:
   - Topstep's daily loss limit at checkout, which doubles the XFA payout cap: worth taking at 150K (the same trades,
     the cap $5,000 → $10,000: +$6,662 to +$16,847 a year and a better worst 12 months in every case), not at 50K (its
-    $1,000 limit cuts the day's trades: about $13,000 a year less since Dec 2019).
+    $1,000 limit cuts the day's trades: about $13,000 a year less since Dec 2019). **Out of date since Dec 16 2026: take it at
+    50K too, because without it only 5 Combines a month can be bought. See *Topstep's new rules*.**
   - Lucid's daily loss limit: not free by the count written before the test, because the evaluation's stop sits right
     at the limit and 1 tick of slippage ends $0.50 a contract past it. Every larger overshoot came from the limit-down
     nights of Mar 9 and 16 2020. Keep it on your accounts.
@@ -348,7 +373,7 @@ futures, including several Lucid accounts side by side.
   84 months: +$162,294 in all, with a worst month of −$5,827 (Nov 2023) and six months without a gain from Oct 2023
   to Mar 2024. Topstep's 5 XFAs + 5 Combines were up in 66 of 84 months, never had a 12-month stretch below
   +$13,301, and once went six months without a payout. The model does not include Topstep's call-up to a live
-  account. With the ORB leg the same 5 XFAs lived from Jan 2020 to the end with balances near $60,000, so the
+  account (round 60 now does). With the ORB leg the same 5 XFAs lived from Jan 2020 to the end with balances near $60,000, so the
   Topstep + ORB figures depend on that missing rule more than the three-leg figures do. See "Every month of the
   backtest" below.
 - **Your plan with the indicator's defaults, and indicator v2.7.6 (Dec 3 2026).** Run with the indicator's defaults
@@ -474,6 +499,407 @@ futures, including several Lucid accounts side by side.
 - **Dry spells cannot be removed completely.** About half of them were times the strategy itself lost money; the
   other half were times it made money but the eval kept failing. More accounts run as an eval pool fix much of the
   second kind (longest gap 12 → 8 months in 2011–18, 8 → 6.5 in 2019–26) but nothing fixes the first kind.
+
+## Everything checked again, and what was wrong (Dec 22 2026; `audit_quotes.py`, `funded_day.py`, `today_plan.py`, `meter_update.py`, `r60_check.py` → `results_mnq_dec2/results_audit/`)
+
+You asked for every mistake. The indicator, the backtest and the plan's code came through: no bug that changes a
+published result. Some things I told you in chat since Dec 14, some website text and two firm rules did not. Corrections
+first.
+
+**Do this differently** (all from my answers of Dec 17):
+
+| What I said | What is right |
+|---|---|
+| Place a buy and a sell stop at 7:30 AM every funded day (the first-hour breakout, "IB") | Both sides only when there was no 09:35 drive. On a drive day only the drive's side, and only if it still fits the day's $600 |
+| The funded account takes the drive on every drive day, and the first-hour trade too | On a fresh Lucid 25K at today's range (536 points a day) only **one** trade a day fits: the overnight trade if there is a signal, else the drive, else the first-hour orders |
+| The overnight trade is over the funded $600 budget "on most nights" right now | True for Nov 23 to Dec 14 (range 629-770 points), wrong on the day I said it (553 points, $553 of risk). The funded chart should show BUY on the evenings of Dec 14, 15 and 16 and SELL on Dec 21. If it doesn't, an input is off (see *Your trading day*) |
+| Rest the pyramid's second contract as a stop order | Fine, but cancel it if the first contract is stopped. Once it fills, the stop covers both contracts, and the 0.25 ADR trail runs from the first entry on, not from the add |
+
+**Numbers that were off:**
+
+| What I said | The recount |
+|---|---|
+| A funded account brings "$830 for about $120 in" | That was before the 90% split and on the first rebuild. It is $775, of which $698 is yours. 44% of funded 25Ks pay at least once, 56% never do, 11% pay all four times |
+| The plan's worst tenth after 3 years: about $124,000 (more in older sections) | Far too rosy. The 205 starts overlap, so they are really one seven-year path. On 2,000 histories reshuffled in blocks of 20 real sessions: typical 3 years $183,919, worst tenth **$22,309**, broke 4.8% |
+| Topstep's 5 funded accounts and 5 Combines make $69,077 a year (the website's front page) | Since Dec 16 it can't be bought like that any more: see *Topstep's new rules* |
+| Topstep's call-up to a live account can't be declined | Since Dec 17 you choose between Live, a final payout to a brokerage and a final payout in cash. All funded accounts there still close at once |
+| The broken-meter "has been drifting down" | I hadn't run it. It stood at 0.505 on Dec 16, fell to 0 on Dec 17 and is at 0.007 of 2.203 now |
+| A day like Dec 17's drive | One as big comes once a year (7 in 7 years), 80% as big 2.9 times a year, half as big 11.4 times a year. Those 11 days make 182% of the drive's profit; all other drives together lose |
+| Round 58: the plan falls from $271,508 to $66,998 with a simple bracket | $283,950 to $81,435 on the corrected data. Same verdict: the pyramid stays |
+| Dec 17's $1,500-2,000 is "most of the way" to a payout | The money is the easy part. A payout needs 5 separate days of $100 or more |
+
+Small ones: funded accounts that never pay live a median 9 sessions (I said 10); 63% end by losses before any payout (I
+said 62%); after 3 wins in a row the 4th wins 57% of the time (I said 58%); the financing test covered 36 months and no
+insurance; "the strategy started around mid-November" was my assumption, not a measurement.
+
+**Two flaws in code, neither in your plan:**
+- `friend_ladder8.py`'s Tradeify variant could skip its 50K step ($361,166 as coded, $357,088 as written).
+- The cautious forecast took its edge cut like a fee instead of a worse price. It hardly matters: with 15% of the edge
+  gone the 205 starts make $191,198 instead of $200,752, with 30% gone $89,599 instead of $91,374. The forecast stands.
+
+**What held up:**
+- **The rebuilt data.** 596 of 597 overnight trades are the same as in your original files, the S&P score agrees on
+  every one, and the three legs' daily results correlate 0.988 (+123.3 against +118.1 units over 7 years). The first
+  rebuild of Dec 17 had missed the S&P's contract changes before Dec 2022; that is fixed.
+- **The plan's code.** Written a second time from the bars (`r60_sim.py`): 142,960 brackets and 45,100 plan figures
+  compared, 0 differ.
+- **The evaluation trade.** 1,411 trades, 56.4% won, +$37.8 on average; longest winning streak 16, longest losing 11.
+  Streaks are no longer than chance makes them (runs test z +1.20).
+- **The rules at Lucid** were read again on its own help pages: they match the plan.
+
+**What stays inexact:** your original MNQ and S&P 5-minute files are gone (the machine was replaced), so everything new
+runs on the rebuild from your 1-minute NQ and ES files. Uploading the originals again would make it exact.
+
+## Your trading day, in Pacific time (Dec 22 2026; `today_plan.py` → `results_mnq_dec2/results_audit/today.txt`)
+
+Checked line by line against the indicator's code (`onr_book.pine` v2.7.6). ADR = the average range of the last 14 full
+sessions: 536 points after Dec 21, which is $1,073 on one MNQ.
+
+**An evaluation (Lucid 25K), at most one trade a day:**
+
+| Time (PT) | What |
+|---|---|
+| 3:10 PM, Sunday to Thursday | The overnight trade if the panel shows BUY or SELL: up to a $500 target, a $600 stop, out at 6:30 AM. Not on Wednesday evenings, and not on the evening before the first Friday of the month |
+| 6:35 AM, Monday to Friday | The drive, only if there was no overnight trade: the same bracket, out at 1:00 PM |
+
+**A funded account:**
+
+| Time (PT) | What | At today's range, 1 MNQ |
+|---|---|---|
+| 3:10 PM | The overnight trade if the panel shows one: stop 0.5 ADR, no target, out at 6:30 AM | stop 268 points = $536 |
+| 6:35 AM | The drive, if the first 5 minutes moved at least 0.05 ADR (27 points): stop 0.35 ADR, a second contract at +0.15 ADR with the stop then at the first entry, a trail 0.25 ADR behind the best price, out at 1:00 PM | stop 188 points = $375, add at +80, trail 134 |
+| 7:30-10:00 AM | The first hour's high and low (IB): a stop order one tick outside, stop 0.25 ADR, target 0.5 ADR, out at 1:00 PM. Both sides only if there was no drive, else the drive's side only | stop 134 points = $268, target 268 |
+
+- **The $600 rule decides which of them you take,** in that order: a trade is only taken if its stop still fits what is left
+  of the day's $600 (less when the cushion is smaller). Money isn't freed when a trade closes.
+- **At today's range only one a day fits.** Drive + first hour fit once the range is 500 points or less, overnight + first
+  hour at 400, overnight + drive at 353, all three at 272. Over the backtest a funded 25K took 1.33 trades a day, and 0.81
+  with a range of 500-600 points: about 4 a week.
+- Everything must be closed by 1:45 PM PT (Lucid's rule). On half days there is no drive and no first-hour trade.
+- **Lucid's $600 daily loss limit** (the cheaper choice at checkout) equals this budget, so it costs you nothing.
+- **Reminders for free:** phone alarms at 3:08 PM (Sunday to Thursday), 6:33 AM, 7:28 AM and 12:58 PM (Monday to Friday).
+
+**If the funded chart shows no overnight trade although the score is past 0.72,** check the inputs: Prop firm "Lucid Flex",
+Account size "25K", Phase "FUNDED", "FUNDED / LIVE: skip the overnight trade" off, and "P&L now", "Highest end-of-day P&L so
+far" and "P&L right after your last payout" at 0 on a fresh account.
+
+**Holidays:** Thursday Dec 24 is a half day (futures close at 10:15 AM PT): no drive, no first hour. Friday Dec 25 is
+closed; trading is back Sunday Dec 27 at 3 PM PT. No session on the evening of Dec 31 and none on Jan 1; back Sunday Jan 3.
+
+## Round 60: how to scale the money up (Dec 22 2026; `PREREG_R60.md`, `r60_sim.py`, `r60_scale.py` → `results_mnq_dec2/results_r60/`)
+
+You asked for the best way to scale. The whole business was simulated from where you really are: one funded Lucid 25K, no
+money in the business, today's contract size, today's firm rules, 0.75 tick on every fill, 30% of every payout set aside for
+tax. Every plan ran on the same 2,000 histories of 36 months, made from random blocks of 20 real sessions, twice (blocks of
+2019-22 to choose, blocks of 2022-26 to confirm), and on the 205 real starts. The sixteen changes were fixed in writing
+before any plan was run.
+
+**The plan that came out:**
+
+1. **Buy a Lucid evaluation every 3 trading days, not every 7,** for the first nine months. Your pocket pays until the
+   business has $2,000 after its first payout, with at most 5 Lucid accounts open until then. Only with money you can lose
+   completely.
+2. **Then let payouts pay for everything,** in the order you already have: Topstep 25K, Lucid 50K, Topstep 50K, Lucid 150K,
+   Topstep 150K.
+3. **Buy Topstep's 50K and 150K Combines with the daily loss limit.**
+4. **Keep $20,000 in the business and move the rest out every month.** The firms' accounts are capped; money you own isn't.
+5. **If the broken-meter trips, stop buying and recheck everything.** Don't quit for good because of it.
+
+**The sixteen changes** (typical difference in what you have after 3 years against today's plan; no call-ups):
+
+| Change | On 2019-22 | On 2022-26 | Goes broke, 2022-26 (now 4.2%) | |
+|---|---|---|---|---|
+| **A Lucid 25K every 3 sessions** | **+$24,291** | **+$19,379** | **2.6%** | **passes, and on the 205 real starts too** |
+| Every 5 sessions | +$4,958 | +$6,144 | 3.1% | passes |
+| Every 10 sessions | −$5,006 | −$6,464 | 6.3% | worse |
+| Topstep with the daily limit | +$74,073 | +$62,586 | 4.8% | misses by 0.1 points of "broke" |
+| The same, payouts kept at the old sizes | +$57,571 | +$46,173 | 4.9% | misses the same way |
+| Topstep's static 50K and 150K | −$3,849 | +$6,732 | 4.5% | mixed |
+| With the daily limit, then the 250K Freedom | +$18,720 | +$37,134 | 4.9% | misses the same way |
+| Old payout sizes, then the 250K Freedom | +$16,398 | +$34,084 | 4.9% | misses the same way |
+| Topstep's 25K as soon as there is $575 | $0 | $0 | 4.7% | no difference |
+| Twice / half the cash kept on hand | −$1,026 / $0 | $0 / $0 | 3.8% / 5.5% | no difference |
+| Your pocket stops at $1,000 | $0 | $0 | 4.5% | no difference |
+| From 25K straight to 150K | −$40 | −$286 | 4.2% | no difference |
+| Gold in every other big account | −$44,099 | −$18,652 | 4.3% | worse |
+| Topstep's Challenges on the side | −$53,287 | −$50,905 | 9.8% | much worse |
+| Tradeify from month 12 | +$63,186 | +$54,786 | 14.2% | no: broke three times as often, and its terms forbid one bot across firms |
+
+The daily limit missed the pass mark alone. On top of the faster pace it passes in all four settings (+$33,019 to +$93,177),
+and it is the only way to buy more than 5 Combines a month at Topstep. I looked at that combination after the test, so read it
+as strong information, not proof. It isn't needed before about month 7.
+
+**How fast to buy** (Topstep's call-up on; the last column with half of the edge gone):
+
+| A Lucid 25K every | From your pocket, dearest month | From your pocket in all: typical / 9 in 10 at most | Year 1 | 3 years | Worst tenth | Broke | 3 years at half the edge |
+|---|---|---|---|---|---|---|---|
+| session | $604 | $1,408 / $3,622 | $20,212 | $163,351 | $54,642 | 2.2% | $25,358 |
+| 2 sessions | $503 | $1,358 / $3,270 | $18,825 | $159,671 | $46,086 | 2.4% | $21,388 |
+| **3 sessions** | **$352** | **$1,257 / $2,968** | **$15,315** | **$155,654** | **$45,128** | **2.6%** | **$17,161** |
+| 4 sessions | $302 | $1,182 / $2,414 | $12,125 | $147,213 | $37,555 | 3.6% | – |
+| 5 sessions | $252 | $1,107 / $2,163 | $9,660 | $143,582 | $33,091 | 3.8% | $11,598 |
+| 7 sessions (so far) | $201 | $905 / $1,811 | $6,009 | $130,506 | $21,328 | 5.2% | $7,119 |
+| 10 sessions | $151 | $754 / $1,509 | $3,614 | $119,160 | $14,402 | 5.9% | – |
+
+Buying faster costs more a month, not much more in all, because the first payout comes sooner. At most 10 Lucid accounts may
+exist at once, 5 of them funded.
+
+**What to expect** (after tax and pocket money, Topstep's call-up on, nothing spent):
+
+| The edge | Plan | Year 1 | 2 years | 3 years | Worst tenth | Best tenth | Loses money in 3 years |
+|---|---|---|---|---|---|---|---|
+| As in 2019-26 | As now | $6,009 | $60,179 | $130,506 | $21,328 | $245,736 | 2.0% |
+| | **Every 3 sessions** | **$15,315** | **$80,608** | **$155,654** | **$45,128** | **$273,556** | **0.9%** |
+| | + Topstep's daily limit | $15,427 | $98,636 | $200,100 | $44,189 | $358,185 | 0.9% |
+| A quarter gone | Every 3 sessions | $4,849 | $35,069 | $78,301 | $2,012 | $192,929 | 6.6% |
+| | + Topstep's daily limit | $4,701 | $36,491 | $92,912 | $1,245 | $246,914 | 7.4% |
+| Half gone | Every 3 sessions | $1,428 | $4,643 | $17,161 | −$3,658 | $122,209 | 24.3% |
+| | + Topstep's daily limit | $1,353 | $4,361 | $16,254 | −$3,756 | $158,965 | 25.7% |
+| All gone | Every 3 sessions | −$2,053 | −$3,031 | −$4,046 | −$7,947 | $13,143 | 73.0% |
+
+Plan with the "quarter gone" rows. The book's Sharpe was +1.86 since 2019, but +0.39 in 2011-16 and +0.12 in 2017-19, and
+strategies usually weaken after they are found.
+
+**The road map** (every 3 sessions, + Topstep's daily limit; the typical month each step is reached, counted from today, and in
+brackets the month by which 9 in 10 histories are there):
+
+| Step | It starts when | Full edge | A quarter gone | Half gone |
+|---|---|---|---|---|
+| Lucid 25K ($50.30) every 3 trading days | now | – | – | – |
+| The first payout | a funded account has 5 days of $100 or more | 1.3 (4.4) | 1.5 (5.1) | 1.9 (6.2) |
+| Topstep 25K static ($75) | 5 Lucid accounts are open and the business can pay | 1.5 (4.5) | 1.7 (5.3) | 2.1 (6.3) |
+| Your pocket stops paying | the business has $2,000 | 4.0 (9.6) | 5.0 (12.6) | 6.3 (18.1) |
+| Lucid 50K | 5 Topstep accounts are open, $3,000 spare | 5.2 (12.1) | 6.6 (17.0) | 9.0 (26.0) |
+| Topstep 50K, with the daily limit | 5 Lucid accounts are open at 50K, $3,000 spare | 7.3 (14.8) | 8.8 (20.3) | 11.3 (30.0) |
+| Lucid 150K | 5 Topstep accounts are open at 50K, $5,400 spare | 9.0 (17.3) | 10.7 (24.5) | 14.1 (after 36) |
+| Topstep 150K, with the daily limit; the ORB leg on | 5 Lucid accounts are open at 150K, $5,400 spare | 10.4 (19.3) | 12.5 (27.4) | 16.4 (after 36) |
+| Money leaves the business every month | it holds more than $20,000 | – | – | – |
+| *Made a month, after tax: year 1 / 2 / 3* | | $1,286 / $6,166 / $7,467 | $392 / $2,140 / $3,224 | $113 / $257 / $316 |
+
+"Open" counts evaluations and funded accounts together. About 4 months in 10 end lower than they began, and the longest run
+of such months is typically 5.
+
+**What can go wrong besides the edge** (every 3 sessions, + Topstep's daily limit; typical 3 years, $200,100 without it):
+
+| | 3 years | Worst tenth |
+|---|---|---|
+| Lucid closes all funded accounts after each $100,000 paid | $179,749 | $38,482 |
+| Topstep ends it for good after $50,000 | $124,351 | $44,344 |
+| Lucid ends it for good after $50,000 | $115,978 | $28,742 |
+| Half the edge, and Lucid ends it at $50,000 | $15,804 | −$3,724 |
+
+- **The firms can say no, and this plan leans on them.** Topstep bans "excessive purchases of Trading Combines or Resets" and
+  "account stacking": "repeatedly hitting the Maximum Loss Limit in one account and switching to another to repeat high-risk
+  attempts". It gives no number and decides itself. Buying a new Combine whenever one fails can look like that. Lucid may move
+  you to a live account after "a significant amount" of payouts.
+- **All accounts trade the same signals.** They win and lose on the same days, so ten accounts are one bet, ten times as big.
+- Payouts already received are yours. That is why the money should leave the business every month.
+
+**Ten years** (every 3 sessions, call-ups on, 30% tax, nothing ever spent; typical, worst tenth in brackets):
+
+| What you do with the money that leaves the business | Full edge | A quarter gone | Half gone | All gone |
+|---|---|---|---|---|
+| Keep it as cash | $705,402 ($493,091) | $434,633 ($229,728) | $210,459 ($21,532) | −$11,081 |
+| Index fund at 7% a year | $875,948 ($595,596) | $529,080 ($275,245) | $251,628 ($25,575) | −$10,694 |
+| **Half index fund, half own futures account** | **$2,971,404 ($1,367,503)** | **$1,023,687 ($354,396)** | **$297,738 ($23,287)** | **−$11,402** |
+| All in the own account, 1 MNQ a leg per $20,000 | $12,344,780 ($3,476,414) | $2,047,793 ($439,005) | $327,320 ($18,294) | −$12,857 |
+| The same per $10,000 | $28,203,730 ($14,724,885) | $8,824,256 ($597,619) | $325,296 ($6,208) | −$14,119 |
+
+- **The prop firms alone don't make you filthy rich.** They level off at about $75,000 a year after tax, about $100,000
+  with Topstep's daily limit, because the number of accounts, their size and the call-ups are capped.
+- **Compounding your own money is what could.** Half and half reaches $1 million in 96% of the full-edge histories (typically
+  in year 7) and in 54% with a quarter of the edge gone, with a typical worst fall of 18-20% on the way.
+- **Don't read the millions as a forecast.** They need ten more years as good as the last seven, no spending, and fills that
+  don't get worse as the size grows. At 1 MNQ per $10,000 the typical worst fall is 57%.
+
+**Putting your own money in at the start** (net of it; every 3 sessions):
+
+| In the business on day one | Year 1 | 3 years | Worst tenth | 3 years at half the edge | Worst tenth at half the edge |
+|---|---|---|---|---|---|
+| Nothing | $15,315 | $155,654 | $45,128 | $17,161 | −$3,658 |
+| $1,000 | $17,965 | $160,807 | $48,312 | $18,411 | −$4,061 |
+| $3,000 | $20,862 | $164,466 | $49,519 | $22,601 | −$5,089 |
+| $5,000, both firms at 50K | $38,925 | $185,427 | $70,714 | $31,654 | −$5,946 |
+| $10,000, both at 50K | $43,094 | $195,379 | $76,357 | $40,197 | −$10,122 |
+| $20,000, both at 150K | $58,147 | $205,061 | $86,347 | $47,959 | −$18,903 |
+
+Your own money mostly buys speed in year 1, and it is what you lose if the edge is gone. Nothing here needs it.
+
+**Quitting for good when the broken-meter trips** costs more than it saves unless the edge is completely gone:
+
+| The edge | Never stop: 3 years | Stop for good: 3 years | Histories in which it trips |
+|---|---|---|---|
+| Full | $155,654 | $135,495 | 30% |
+| A quarter gone | $78,301 | $36,474 | 55% |
+| Half gone | $17,161 | $808 | 80% |
+| All gone | −$4,046 | −$1,301 | 99% |
+
+**Checks:** the simulator equals the published plan code on 142,960 brackets and 45,100 plan figures; 7,800 ten-year figures and
+60 meter stops recomputed in plain Python; 0 differ.
+
+## Topstep's new rules, and the website's front page (Dec 22 2026; `ts_limits.py` → `results_mnq_dec2/results_r60/ts_limits.txt`)
+
+Topstep changed several rules on Dec 16 and 17 2026 (its own help pages, read Dec 22):
+
+- **Purchases a calendar month:** 20 Combines bought with the daily loss limit, only 5 without it; 5 of each static size
+  and 5 of the 250K Freedom; 20 Challenges of each type; 2 resets per account a day.
+- **With the daily loss limit** ($1,000 / $2,000 / $3,000 at 50K / 100K / 150K, on the funded account too) a Combine costs
+  $10 / $20 / $30 less, and for now the payout caps are doubled.
+- **The call-up to a live account** is still Topstep's decision and still closes all your funded accounts there at once. But
+  since Dec 17 you choose: a live account, a final payout to a brokerage, or a final payout in cash and 14 days' wait. The
+  size of those final payouts isn't published. Topstep says traders average over $40,000 of payouts before it happens.
+- **New account types:** Static 25K / 50K / 100K / 150K ($75 / $149 / $199 / $279 once), 250K Freedom ($499), "Best"
+  ($79-$799, 80% to you, $50,000 for life) and Challenges ($49-$599).
+
+**The front page's number no longer works as shown.** $69,077 a year from five 50K funded accounts needs about 7 Combines a
+month, and in 48% of its months it bought more than the 5 now allowed. The same business under the new rules (last 5 years,
+mean of 12 start dates, on the rebuilt data; $ a year, worst full year in brackets):
+
+| | 50K | 100K | 150K |
+|---|---|---|---|
+| As published, no limit | $82,706 ($64,067) | $110,283 ($78,355) | $182,147 ($122,558) |
+| 5 Combines a month, as soon as possible | $35,415 ($11,528) | $22,681 (−$8,940) | $41,258 (−$9,240) |
+| 5 a month, spread out | $37,653 ($26,232) | $24,694 ($9,968) | $79,020 ($28,414) |
+| **With the daily loss limit, 20 a month** | **$67,760 ($52,218)** | **$112,407 ($80,435)** | **$185,529 ($125,858)** |
+| The same, with a call-up after every $40,000 | $51,165 ($30,174) | $70,547 ($36,861) | $86,063 ($35,108) |
+
+- **So buy Topstep's Combines with the daily loss limit.** At 100K and 150K it changes no trade, because the plan never risks
+  that much in a day. At 50K it cuts some trades and is still far better than 5 Combines a month. Round 15's "not at 50K"
+  is out of date.
+- **A call-up would cost a quarter of the income at 50K and more than half at 150K,** with nothing counted for the final
+  payout.
+- **Read these as "about".** The same setup makes $69,077 on your MNQ file and $82,706 on the nearly identical rebuild. That
+  20% is the noise of one seven-year path.
+
+**Checks:** without limits the pool equals `research4.sim_pool` event for event at all three sizes; never more purchases
+than allowed in a month; no funded account within 14 days of a call-up.
+
+## Round 61: gold and the Nasdaq rules in your accounts (Dec 22 2026; `PREREG_R61.md`, `r61_gold.py`, `r61_rules.py` → `results_mnq_dec2/results_r61/`)
+
+Round 59's survivors, put into real accounts at real costs. **Nothing changes in your plan.**
+
+**Gold's night range breakout** (René Balke): the high and low of 01:05-04:05 London time (5:05-8:05 PM PT); a buy stop at
+the high and a sell stop at the low until 15:00 London (7 AM PT), one trade a day, stop 1% of the price, out at 16:55 London
+(8:55 AM PT). It made money in 13 of 16 years on gold, on spot prices and on real futures.
+
+**In one account that is always full,** gold earns about as much as the book (net $ a session, 2019-22 / 2022-26):
+
+| Account | The book | Gold alone (best size) |
+|---|---|---|
+| Lucid 25K | +9.87 / +14.25 | +17.39 / +9.92 |
+| Lucid 50K | +25.36 / +27.36 | +38.68 / +29.26 |
+| Lucid 150K | +47.17 / +40.52 | +46.29 / +33.08 |
+| Topstep 150K | +135.68 / +91.58 | +124.35 / +54.42 |
+
+**In your whole plan it loses** (today's prices, Topstep's new limits, 36 months):
+
+| Plan | Typical 3 years, 205 real starts | Broke | Typical 3 years, 2,000 reshuffled histories | Worst tenth | Broke |
+|---|---|---|---|---|---|
+| **As now** | **$226,665** | **3.4%** | **$183,919** | **$22,309** | **4.8%** |
+| Every other account trades gold | $122,392 | 5.4% | $174,401 | $54,357 | 2.8% |
+| Gold inside every account | $12,316 | 11.7% | $109,971 | $981 | 12.8% |
+| Gold everywhere | $8,722 | 31.7% | $66,591 | −$346 | 14.2% |
+| The best style of each account | $81,685 | 22.0% | $126,704 | $2,874 | 13.7% |
+
+- **Gold in every other account is a cushion, not a booster.** On reshuffled histories the bad cases get better ($54,357
+  instead of $22,309 in the worst tenth) and the typical one a little worse. It made more in only 38 of 205 real starts and
+  938 of 2,000 histories, so it fails the rule.
+- **It needs all of its edge.** With half of it the mix makes $100,096, with none $46,071. Gold was picked from 683
+  strategies, so some of its past is luck.
+
+**Six Nasdaq rules** that passed round 59 (Kaufman's efficiency ratio, Choppiness, Keltner, point and figure, DeMark, the
+long overnight), as the evaluation or as a fourth funded trade: none helps the plan. The best, the efficiency ratio, adds
+$412 on the real starts and $0 on the reshuffled ones; Choppiness makes more in 141 of 205 starts but goes broke more often
+(4.4% instead of 3.4%).
+
+**Checks:** gold's 4,128 sessions walked again from the raw 1-minute file: 62 differ, by a median $1.92 an ounce, 54 of them
+in Feb-Jul 2023, where the free price file misses about 30% of its minutes. 6,000 brackets, 840 evaluations and 840 funded
+accounts against plain Python: 0 differ.
+
+## Round 59: every strategy type the web has to offer (Dec 22 2026; `PREREG_R59.md`, `r59_*.py` → `results_mnq_dec2/results_r59/`)
+
+You asked to look all over the internet and test everything there is. 683 named strategies were coded by their published
+rules and default settings, in 24,730 versions (bar sizes, day session or around the clock, exits) on seven markets:
+Nasdaq, S&P, gold, silver, euro, pound and yen, 2011 to 2026. Every version was also tested as its exact opposite: 49,460
+tests. The rules, the luck filter and the pass mark were committed first; the choice used 2011-22 only; 2023-26 was opened
+once.
+
+**The short answer: almost nothing on the web works after costs.**
+
+- **As published, 17% of the versions made money after costs in 2011-22, 24% in 2023-26, 10% in both.**
+- Averaged over its markets and bar sizes, 38 of 683 strategies made money in both periods. Only 5 clearly beat simply
+  holding the same side (t of 1.65 or more) in 2011-22, and none of those 5 did it again.
+- 481 of 49,460 tests reached t 2. Pure chance gives 1,136: costs push most strategies below zero.
+
+| Family | Strategies | Made money in both periods |
+|---|---|---|
+| YouTube strategies, by their written rules | 69 | 0 |
+| Moving averages | 57 | 1 |
+| Times of day | 53 | 2 |
+| Daily mean reversion (RSI 2, triple RSI, down days) | 49 | 14 |
+| First hour, opening range, gaps | 38 | 0 |
+| Oscillators | 36 | 0 |
+| Daily trend | 34 | 1 |
+| Books (Williams, Raschke, Crabel, Pruitt and others) | 31 | 0 |
+| Candlesticks | 29 | 0 |
+| Bands and channels | 28 | 0 |
+| Trend followers (Supertrend, Turtle and others) | 27 | 0 |
+| Pivots and levels | 25 | 1 |
+| Swings and market structure | 23 | 0 |
+| Calendar | 22 | 2 |
+| ICT and sessions | 21 | 0 |
+| VIX, dealer gamma, dark pools | 21 | 15 |
+| Chart patterns | 17 | 0 |
+| Trend strength | 16 | 0 |
+| Volume | 16 | 0 |
+| Recipes, papers, Market Profile, machine learning, Quantified Strategies, Ehlers, events, sister markets, grids | 71 | 2 |
+
+The VIX and daily mean-reversion rules made money mostly because they are long stocks in a rising market. Against simply
+being long, 2 of these 70 stood out in 2011-22 and 2 in 2023-26, never the same one twice.
+
+**What got through the one-time test (2023-26):**
+
+| Route | Tested | Passed | What it is |
+|---|---|---|---|
+| A: single tests above the luck line | 9 | 5 | The opposite of a grid (Nasdaq 2×, gold 2×), silver 18:00-19:00 |
+| P: one strategy over all markets | 3 | 2 | The opposite of a grid |
+| R: designed on 2019-22 only | 2 | 0 | – |
+| C: the 20 best | 20 | 9 | Gold's night range, Kaufman's efficiency ratio, Choppiness, Keltner, point and figure, DeMark, the long overnight, a grid opposite, silver |
+| B: 299 rules as one portfolio | 1 | 1 | t +2.59 |
+| W: every January the 20 best of the last 4 years | 1 | 1 | t +6.48 over 2015-26, but +2.92 without the grids and silver |
+
+**What survived a second look:**
+- **The grid opposites were mostly an assumption about fills.** With honest fills only the Nasdaq version with 0.2 ADR
+  steps still makes money (t 2.13): it follows the move away from the open, like the drive you already trade.
+- **Silver 18:00-19:00 isn't real:** it comes from the spot quote after the daily break. On silver futures it is gone (t 0.88).
+- **Gold's night range is real enough to test in accounts** (round 61): 0.996 correlation between spot and futures.
+- **The rest are long-the-Nasdaq trend rules.** They went into round 61 too.
+- **A portfolio of hundreds of rules does work** (t 2.5 after costs in 2023-26), but it needs some 290 rules on seven
+  markets at once, far beyond a prop account's contract limits.
+
+**The eight YouTube strategies that won Trader's Second Brain's own three-year test,** coded by its written rules (ADR a
+year after costs):
+
+| Strategy | 2011 - Nov 2023 | Dec 2023 - Nov 2026 (its test period) |
+|---|---|---|
+| Gold time range breakout | +13.2 (t 4.01) | +22.7 (t 3.21) |
+| 15-minute ORB, 2R | +2.2 (t 0.95) | +11.4 (t 2.44) |
+| 15-minute ORB, 1R, VWAP rising | −1.2 (t −0.61) | +10.7 (t 2.78) |
+| 15-minute ORB, 1-hour EMA, 1.5R | +1.4 (t 0.84) | +7.4 (t 2.12) |
+| CCI pullback, 2R | 0.0 (t 0.03) | +2.8 (t 1.67) |
+| 10/30 EMA pullback, Heikin-Ashi | −2.5 (t −1.27) | +2.2 (t 0.54) |
+| 9:30 gap scalp | +1.2 (t 1.29) | −1.6 (t −0.87) |
+| ICT Silver Bullet | +0.8 (t 0.57) | −4.0 (t −1.41) |
+
+Opening-range breakouts worked in the last three years and not in the thirteen before. Only gold holds in both.
+
+**Not testable here:** order book, footprint and tick methods (no such data), options, single stocks, round-number levels
+(the prices are back-adjusted), and anything held through the 17:00 ET break. 5 of the 688 strategies in the catalogue
+traded on fewer than 50 days in twelve years, too few to judge.
+
+**Checks:** the engine against a plain-Python walk (9 order types, 260 sessions each, 0 differ); look-ahead tested with
+35,900 comparisons (one mistake found and fixed before any result); the passed rules walked again bar by bar in separate
+code (at most 2 of 4,099 sessions differ).
 
 ## Starting bigger: how much to start with to make the big money from year 1 (Dec 10 2026; `startbig.py`, `startbig_check.py`, `startbig_trace.py` → `results_mnq_dec2/results_startbig/`)
 
@@ -1135,26 +1561,29 @@ You asked for a simpler funded account. The simple drive uses the same entry, co
 pyramid, but no add and no trailing: a fixed target, else out at 16:00. It ran on the data rebuilt on Dec 17 from your
 1-minute exports (`rebuild_1m.py`); the older CFD and 2017-19 folders didn't survive a move to a new machine.
 
+**Corrected Dec 22 2026:** the first rebuild had left the S&P's contract changes before Dec 2022 in. The tables are from the
+corrected data (`results_audit/r58_rerun_corrected_data.txt`); the verdict is the same.
+
 **Per trade at 1 MNQ** (ADR units: average / Sharpe):
 
 | | Pyramid | Target 0.5 | Target 0.7 | Target 1.0 |
 |---|---|---|---|---|
-| Nov 2018 - Nov 2022 (746 drives) | +0.053 / 1.82 | +0.007 / 0.27 | +0.018 / 0.63 | +0.028 / 0.92 |
+| Nov 2018 - Nov 2022 (552 drives) | +0.049 / 1.74 | +0.007 / 0.27 | +0.017 / 0.59 | +0.034 / 1.08 |
 | Dec 2022 - Nov 2026 (758 drives) | +0.053 / 1.76 | +0.034 / 1.35 | +0.033 / 1.17 | +0.042 / 1.36 |
 
-**Your plan** (startbig's ladder, 207 starts, every funded account):
+**Your plan** (startbig's ladder, 205 starts, every funded account):
 
 | Drive | Typical 3 years | More in | Median change | Broke | Year 1 |
 |---|---|---|---|---|---|
-| Pyramid (as now) | $271,508 | – | – | 1.9% | $6,452 |
-| Target 0.5 | $107,680 | 13 of 207 | −$196,403 | 14.5% | $736 |
-| **Target 0.7 (decides)** | **$66,998** | **8 of 207** | **−$206,335** | **15.0%** | **−$247** |
-| Target 1.0 | $121,735 | 40 of 207 | −$157,021 | 9.2% | $1,572 |
+| Pyramid (as now) | $283,950 | – | – | 2.0% | $6,551 |
+| Target 0.5 | $128,336 | 19 of 205 | −$176,985 | 18.0% | $1,033 |
+| **Target 0.7 (decides)** | **$81,435** | **8 of 205** | **−$209,578** | **12.7%** | **−$61** |
+| Target 1.0 | $126,658 | 38 of 205 | −$146,739 | 6.8% | $2,022 |
 
 **Result: it fails; the pyramid stays.** The pyramid's second contract and trailing stop catch the rare big trend days.
 About 12 a year make more than the drive's whole profit, and a fixed target cuts them off.
 
-**Check:** every simple-drive exit, walked again bar by bar, agrees with `engine.bracket_exit` (4,545 trades).
+**Check:** every simple-drive exit, walked again bar by bar, agrees with `engine.bracket_exit` (3,930 trades).
 
 ## Round 57: no 09:35 drive in a pullback (Dec 14 2026; `PREREG_R57.md`, `r57_pullback.py` → `results_mnq_dec2/results_r57/`)
 
@@ -1235,11 +1664,12 @@ tell "as backtested" from "no edge" with 90% confidence either way:
 | the edge is gone (every day lower by the average day) | 177 (about 8 months) | 405 |
 | the strategy has turned into a loser (every day lower by twice the average day) | 87 (about 4 months) | 154 |
 
-**Now (Nov 23 to Dec 14, 16 sessions; Dec 11 and 14 from Yahoo, provisional):**
-- The book made +0.65 ADR units: +0.041 a session, against +0.065 in the backtest.
-- The meter is at 0.375, 17% of the way to the line, so keep going.
-- The evaluation's 16 trades lost $2,219 on the same sessions. Its fixed bracket ($500 target, $600 stop) has been
-  unlucky while the signals did close to their usual job.
+**Now (Nov 23 to Dec 21, 21 sessions; Dec 11 to 21 from Yahoo's bars, provisional; `meter_update.py`):**
+- The book made +3.78 ADR units: +0.180 a session, against +0.065 in the backtest. +3.17 of it came on Dec 17.
+- The meter stood at 0.375 on Dec 14 and 0.505 on Dec 16, fell to 0 on Dec 17 and is at 0.007 now, 0.3% of the way to the
+  line, so keep going.
+- The evaluation's 16 trades to Dec 14 lost $2,219. The three since then made +$1,227 (Dec 15 to 17; no trade on Dec 18
+  and 21).
 
 **Checks:**
 - The book's daily results on the updated file equal the research data's on all 1,789 sessions to Nov 20.
@@ -2881,6 +3311,9 @@ fill. Halves: A before Dec 1 2022, B from Dec 1 2022.
 
 ### 1. Topstep's daily loss limit at checkout, with its doubled payout caps: yes at 150K, no at 50K
 
+*(Dec 22 2026: now yes at 50K too. Since Dec 16 only 5 Combines a month can be bought without the limit, 20 with it. See
+*Topstep's new rules*.)*
+
 Since Jun 2 2026 (sold as limited-time; whether it still runs is not known here), a Combine bought with Topstep's
 optional daily loss limit ($1,000 at 50K, $3,000 at 150K) earns an XFA whose payout cap is doubled (Standard path:
 $2,000 → $4,000 at 50K, $5,000 → $10,000 at 150K). Tested on `topstep_sim.py`'s pool (5 XFAs + 5 Combines, Standard
@@ -3867,7 +4300,8 @@ instead of +$2,347), and Lucid 25K.
 
 **How long XFAs live (`xfa_life.csv`)**
 
-The model does not include Topstep's call-up to a live account. These runs show how much that matters.
+The model does not include Topstep's call-up to a live account (`ts_limits.py` of Dec 22 does). These runs show how much that
+matters.
 
 - With the book's legs, the longest-lived XFA ran 20.4 months, with 28 payouts and a highest balance of $15,414.
 - With the ORB leg, the same 5 XFAs ran from Jan 2020 to the end of the data: 81.7 months, 79–80 payouts each, and
@@ -7564,7 +7998,7 @@ python3 scale_sizes.py ../../data_fut ../../data results_scale_sizes
 
 ### Topstep: every configuration (Nov 20 2026; `topstep_sim.py` → `results_topstep/`)
 
-**Topstep's rules** (help.topstep.com, read Nov 20 2026):
+**Topstep's rules** (help.topstep.com, read Nov 20 2026; what changed since then is under *Topstep's new rules*):
 
 | | 50K | 100K | 150K |
 |---|---|---|---|
@@ -7587,7 +8021,8 @@ At every size:
 - **Costs:** each Combine pays its monthly price at the start and every 30 days it is open; each XFA pays its activation fee.
 
 **Not modelled:**
-- **Topstep's call-up to a live account.** It is discretionary, closes every XFA and cannot be declined.
+- **Topstep's call-up to a live account.** It is discretionary and closes every XFA. (Dec 22 2026: since Dec 17 you can choose a
+  final payout instead of the live account, and `ts_limits.py` models a call-up after every $40,000.)
 - **Smaller items:** the optional Daily Loss Limit, the monthly reset credit, and the Scaling Plan tiers. The tier table could not be read, so funded legs are capped at 6 / 10 / 10 micros (three legs inside the 20 / 30 / 30 micros we believe the tiers start at).
 
 **How often that cap binds** (`topstep_cap.csv`). The indicator trades round(350 × max loss ÷ $1,000 ÷ ADR) MNQ a leg, so the cap binds when NQ's average daily range is below about 108 / 100 / 150 points. Over the last 5 years that happened on 0 / 0 / 6 sessions. It happened on most sessions of 2019 on futures (76 / 71 / 87 of 87) and of every CFD year before 2020 (nearly every session of 2011-2017). Lucid's plan, capped at 20 / 30 / 40, traded more on those sessions, so the windows reaching back there compare unlike sizes.
@@ -7612,7 +8047,7 @@ Every year since 2011 (CFD), Standard payouts, Standard fees:
 **What it means:**
 - **Standard payouts made more at every size, in every window.** On the Consistency path the 40% rule traps money in the accounts. Of XFAs started every 10 sessions over the last 5 years and traded alone (`topstep_accounts.csv`), the longest wait for a payout reached 311 sessions at 50K, and 8.7% were still open at the end holding $42,398 each that had not been paid out. At 100K and 150K the pool's worst 12 months netted $0.
 - **Topstep beats Lucid on paper.** The rules differ in its favour for this plan. XFAs keep paying until they fail, while Lucid's plan closes each account after its 4th payout to avoid going live. Winning days need only $150 at every size, the caps are higher at 100K and 150K, and Combines cost less.
-- **The figures are a best case.** Topstep's discretionary call-up to Live would close all 5 XFAs, and the backtest cannot model it.
+- **The figures are a best case.** Topstep's discretionary call-up to Live would close all 5 XFAs (modelled on Dec 22 2026 in `ts_limits.py`), and since Dec 16 2026 only 5 Combines a month can be bought without the daily loss limit.
 - **Size:** **50K** gives the most per dollar of drop. **150K** makes the most, with Lucid-150K-sized swings. **100K** has the weakest worst 12 months.
 - **Fee path:** the two net within $1,717 a year of each other in every configuration and window. Over the last 5 years the Standard fee path needed less cash up front at every size.
 

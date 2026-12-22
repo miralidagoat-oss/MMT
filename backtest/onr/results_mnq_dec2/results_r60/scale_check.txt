@@ -1,0 +1,4 @@
+plan ('V5',) {}: year 3 of ten years against the 36-month run: median gap $1,815 (36 months are cut at 770 sessions), medians $70,918 / $65,181
+plan today {'gone': 0}: year 3 of ten years against the 36-month run: median gap $0 (36 months are cut at 770 sessions), medians $34,135 / $33,625
+the money outside: 7,800 figures, largest relative difference 0.0e+00
+stop rule: 0 of 60 stop sessions differ
