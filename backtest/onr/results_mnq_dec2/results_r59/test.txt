@@ -1,0 +1,56 @@
+One-shot test, 2023-01-01 to Nov 2026. Pass: t of the excess >= 1.65, money made after costs in 2023-24 and in 2025-26, and Benjamini-Hochberg at 10% inside the route
+ROUTE A (single tests over the luck line): 9 tested, 9 beat the drift after costs, 5 reached t 1.65 (by luck 0.5), PASSED: 5
+   t  1.34  net   +26.7 ADR a year (+ 2023-24, - 2025-26)  fail  SI grid around the open: 0.1 ADR steps, 5 a side [day]  -- THE OPPOSITE
+   t  3.17  net   +62.8 ADR a year (+ 2023-24, + 2025-26)  PASS  GC grid around the open: 0.1 ADR steps, 5 a side [day]  -- THE OPPOSITE
+   t  2.34  net   +44.8 ADR a year (+ 2023-24, + 2025-26)  PASS  NQ grid around the open: 0.1 ADR steps, 5 a side [day]  -- THE OPPOSITE
+   t  0.99  net   +19.1 ADR a year (+ 2023-24, + 2025-26)  fail  ES grid around the open: 0.1 ADR steps, 5 a side [day]  -- THE OPPOSITE
+   t  2.40  net   +25.5 ADR a year (+ 2023-24, + 2025-26)  PASS  NQ grid around the open: 0.2 ADR steps, 3 a side [day]  -- THE OPPOSITE
+   t  3.55  net    +4.3 ADR a year (+ 2023-24, + 2025-26)  PASS  SI long 18:00-19:00 every day [day]
+   t  2.47  net   +27.6 ADR a year (+ 2023-24, + 2025-26)  PASS  GC grid around the open: 0.2 ADR steps, 3 a side [day]  -- THE OPPOSITE
+   t  1.40  net   +15.0 ADR a year (+ 2023-24, + 2025-26)  fail  ES grid around the open: 0.2 ADR steps, 3 a side [day]  -- THE OPPOSITE
+   t  1.28  net   +14.4 ADR a year (+ 2023-24, - 2025-26)  fail  SI grid around the open: 0.2 ADR steps, 3 a side [day]  -- THE OPPOSITE
+ROUTE R (designed on 2019-22): 2 tested, 2 beat the drift after costs, 0 reached t 1.65 (by luck 0.1), PASSED: 0
+   t  1.25  net    +1.7 ADR a year (+ 2023-24, + 2025-26)  fail  NQ Kalman filter slope [60m day bracket]
+   t  0.72  net    +1.8 ADR a year (- 2023-24, + 2025-26)  fail  NQ price crosses SMA 50 [60m day flip]
+ROUTE P (one strategy over all markets): 3 tested, 3 beat the drift after costs, 2 reached t 1.65 (by luck 0.2), PASSED: 2
+   t  2.70  net   +13.9 ADR a year (+ 2023-24, + 2025-26)  PASS  grid around the open: 0.1 ADR steps, 5 a side (as described) -- THE OPPOSITE
+   t  2.49  net   +12.7 ADR a year (+ 2023-24, + 2025-26)  PASS  grid around the open: 0.2 ADR steps, 3 a side (as described) -- THE OPPOSITE
+   t  0.79  net    +5.2 ADR a year (+ 2023-24, + 2025-26)  fail  VIX expected move x 0.5: fade the edge (as described) -- THE OPPOSITE
+ROUTE B (portfolio of 299 rules): 1 tested, 1 beat the drift after costs, 1 reached t 1.65 (by luck 0.1), PASSED: 1
+   t  2.59  net    +5.6 ADR a year (+ 2023-24, + 2025-26)  PASS  the portfolio
+   by year, in standard deviations a year (excess / after costs): 2023: +1.17 / +1.18, 2024: +1.53 / +1.57, 2025: +2.00 / +2.02, 2026: +0.50 / +0.54
+ROUTE C (the 20 best different strategies): 20 tested, 16 beat the drift after costs, 9 reached t 1.65 (by luck 1.0), PASSED: 9
+   t  1.34  net   +26.7 ADR a year (+ 2023-24, - 2025-26)  fail  SI grid around the open: 0.1 ADR steps, 5 a side [day]  -- THE OPPOSITE (design t 7.86)
+   t  2.40  net   +25.5 ADR a year (+ 2023-24, + 2025-26)  PASS  NQ grid around the open: 0.2 ADR steps, 3 a side [day]  -- THE OPPOSITE (design t 6.02)
+   t  3.55  net    +4.3 ADR a year (+ 2023-24, + 2025-26)  PASS  SI long 18:00-19:00 every day [day] (design t 5.89)
+   t  2.23  net    +3.9 ADR a year (+ 2023-24, + 2025-26)  PASS  NQ Kaufman efficiency ratio 10 over 0.6 [60m day bracket] (design t 4.53)
+   t  2.40  net   +14.8 ADR a year (+ 2023-24, + 2025-26)  PASS  GC gold time range 01:05-04:05 London, stop orders (Rene Balke) [5m] (design t 4.52)
+   t -0.22  net    -1.1 ADR a year (+ 2023-24, - 2025-26)  fail  NQ Twin Range Filter [15m day flip] (design t 4.34)
+   t  1.25  net    +1.7 ADR a year (+ 2023-24, + 2025-26)  fail  NQ Kalman filter slope [60m day bracket] (design t 4.24)
+   t  1.47  net    +3.8 ADR a year (+ 2023-24, + 2025-26)  fail  NQ gold pattern: long Asia 18:00-03:00 [day] (design t 4.18)
+   t  0.86  net    +1.5 ADR a year (+ 2023-24, + 2025-26)  fail  ES inside bar breakout [60m day flip] (design t 4.14)
+   t  3.16  net    +5.6 ADR a year (+ 2023-24, + 2025-26)  PASS  NQ Choppiness 14 falls under 38.2 [60m day bracket] (design t 4.02)
+   t  1.91  net    +4.1 ADR a year (+ 2023-24, + 2025-26)  PASS  NQ Keltner 20/2 breakout [60m day bracket] (design t 3.99)
+   t  1.56  net    +4.0 ADR a year (+ 2023-24, + 2025-26)  fail  NQ Donchian 20 breakout, 10 exit [60m day bracket] (design t 3.98)
+   t  1.37  net    +2.4 ADR a year (+ 2023-24, + 2025-26)  fail  NQ VIX expected move x 0.5: fade the edge [daily]  -- THE OPPOSITE (design t 3.92)
+   t -1.60  net    -2.2 ADR a year (- 2023-24, - 2025-26)  fail  SI long 06:00-07:00 every day [day]  -- THE OPPOSITE (design t 3.89)
+   t -0.58  net    -0.9 ADR a year (- 2023-24, + 2025-26)  fail  ES Volumatic VIDYA [60m day bracket] (design t 3.88)
+   t  1.75  net    +6.8 ADR a year (+ 2023-24, + 2025-26)  PASS  NQ long overnight 18:00 to 09:30 [day] (design t 3.82)
+   t  0.96  net    +2.7 ADR a year (+ 2023-24, + 2025-26)  fail  NQ first hour by rejection: break of that side only [day] (design t 3.79)
+   t -0.57  net    -1.6 ADR a year (- 2023-24, - 2025-26)  fail  GC previous full session swept, all hours, 2R [day] (design t 3.79)
+   t  2.26  net    +3.6 ADR a year (+ 2023-24, + 2025-26)  PASS  NQ point and figure (3-box) turn [60m day bracket] (design t 3.79)
+   t  2.54  net    +5.7 ADR a year (+ 2023-24, + 2025-26)  PASS  NQ DeMark pivots: break of the second level [day] (design t 3.73)
+ROUTE W (every January the 20 best of the last 4 years, 2015-2026): t 6.48 on the excess, 6.50 after costs; 2023-26: 2.41 / 2.38; PASS
+   by year (t after costs): 2015: +2.08, 2016: +2.69, 2017: +1.18, 2018: +4.68, 2019: +3.92, 2020: +3.04, 2021: +1.20, 2022: +1.96, 2023: +1.17, 2024: +0.57, 2025: +1.41, 2026: +2.18
+
+How the past carries over (all 49460 tests): correlation of design t and test t +0.949; as published only +0.951
+   design t -9 to -2:  19908 tests, average test t -2.21, 0.1% reached 1.65, 6% made money after costs
+   design t -2 to +0:  16478 tests, average test t -0.64, 1.2% reached 1.65, 28% made money after costs
+   design t +0 to +1:   4858 tests, average test t -0.13, 3.2% reached 1.65, 45% made money after costs
+   design t +1 to +2:   1764 tests, average test t +0.20, 7.2% reached 1.65, 57% made money after costs
+   design t +2 to +3:    393 tests, average test t +0.60, 15.3% reached 1.65, 71% made money after costs
+   design t +3 to +9:     88 tests, average test t +1.08, 33.0% reached 1.65, 83% made money after costs
+   as published: 24% made money after costs in the test years, 10% in both periods
+
+Every named strategy, as published, over all its markets and time frames: 683 strategies
+   beat the drift after costs with t >= 1.65 in 2011-22: 5; of those again in 2023-26: 0; made money after costs in both: 38 of 683

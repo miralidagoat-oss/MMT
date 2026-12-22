@@ -1,0 +1,86 @@
+Round 59, step 1 for the strategies that passed (Dec 22 2026, after the test)
+
+Round 59: the strategies that passed, walked again in plain Python that shares nothing with the round's engine
+results in average day ranges (ADR); 'same' = sessions whose result equals the round's to 0.001 ADR
+NQ Kaufman efficiency ratio 10 over 0.6: 4,098 sessions same, 1 not (largest difference 0.0453 ADR); trades 1,321 against 1,317
+NQ Choppiness 14 falls under 38.2: 4,098 sessions same, 1 not (largest difference 0.0248 ADR); trades 1,234 against 1,230
+NQ Keltner 20/2 breakout: 4,097 sessions same, 2 not (largest difference 0.0248 ADR); trades 1,764 against 1,759
+NQ point and figure (3-box) turn: 4,098 sessions same, 1 not (largest difference 0.0248 ADR); trades 957 against 951
+NQ DeMark pivots: break of the second level: 4,099 sessions same, 0 not (largest difference 0.0000 ADR); trades 1,475 against 1,469
+NQ long overnight 18:00 to 09:30: 4,099 sessions same, 0 not (largest difference 0.0000 ADR); trades 4,118 against 4,099
+GC Balke's gold range, from the raw file: 3,788 sessions same, 306 not (largest difference 0.9061 ADR); trades 4,313 against 4,054
+   the ones that differ: [('2011-03-14', 0.247), ('2011-03-15', 0.239), ('2011-03-16', 0.051), ('2011-03-17', 0.018), ('2011-03-18', 0.08), ('2011-03-21', 0.242), ('2011-03-22', 0.1), ('2011-03-24', 0.404), ('2011-03-25', 0.631), ('2011-10-31', 0.002), ('2011-11-01', 0.265), ('2011-11-02', 0.161)]
+
+the 'same clock' differences of the gold rule: the engine left at 11:55 New York all year; London is only 4 hours ahead for 3-4 weeks a year
+differ 306 of which in weeks with 4 hours between the clocks: 237  others: [('2012-05-30', -0.92, -0.916), ('2012-12-26', 0.0, 0.332), ('2013-12-26', 0.0, 0.475), ('2013-12-31', -1.11, -1.112), ('2014-01-02', -0.998, -0.996), ('2014-07-10', -1.35, -1.352), ('2015-07-01', 0.32, 0.234), ('2015-08-24', -1.147, -1.15), ('2016-11-09', -1.364, -1.359), ('2019-05-27', 0.0, -0.229)]
+engine 2011-2022: 3095 sessions, mean +0.0597 ADR, a year +15.0, Sharpe +1.26, t +4.40
+London clock 2011-2022: 3095 sessions, mean +0.0599 ADR, a year +15.1, Sharpe +1.26, t +4.41
+engine 2023-2026: 999 sessions, mean +0.0588 ADR, a year +14.8, Sharpe +1.21, t +2.41
+London clock 2023-2026: 999 sessions, mean +0.0598 ADR, a year +15.1, Sharpe +1.22, t +2.44
+cost in ADR 0.00910852066489214 price now 3874.055 ADR now 50.905714285714375
+
+Real futures (Yahoo GC=F, SI=F) against the spot file, same days
+5-minute bars, the exact rule: 25 shared sessions 2026-10-12 to 2026-11-13; same side on 24; futures +253 $/oz (mean +10.10, sd 45.4, Sharpe +3.53), spot +268 (mean +10.72, sd 45.1, Sharpe +3.77); correlation 0.996
+60-minute bars, range 01:00-04:00, out 17:00 London: 589 shared sessions 2024-07-31 to 2026-11-13; same side on 553; futures +2324 $/oz (mean +3.95, sd 37.6, Sharpe +1.66), spot +2403 (mean +4.08, sd 37.0, Sharpe +1.75); correlation 0.954
+futures alone, exact rule on 5-minute bars, all days: 52 sessions +465.5 $/oz; since Nov 16: +213.0 trades 47
+   2026-11-13 -1 +8.3   2026-11-16 -1 +3.8   2026-11-17 1 -38.8   2026-11-18 -1 +46.2   2026-11-19 0 +0.0   2026-11-20 -1 -35.2   2026-11-23 1 +35.1   2026-11-24 -1 +62.0   2026-11-25 -1 +51.6   2026-11-26 0 +0.0   2026-11-27 0 +0.0   2026-11-30 -1 +28.5   2026-12-01 1 -36.7   2026-12-02 1 +50.5   2026-12-03 1 +61.5   2026-12-04 -1 -37.1   2026-12-07 -1 -37.8   2026-12-08 -1 -4.4   2026-12-09 1 +9.8   2026-12-10 1 -38.3   2026-12-11 -1 -36.6   2026-12-14 -1 +39.2   2026-12-15 1 +1.1   2026-12-16 -1 +45.5   2026-12-17 1 -5.3   2026-12-18 -1 +22.6   2026-12-21 -1 +17.2   2026-12-22 -1 +8.6
+silver 18:00-19:00, 564 shared sessions: spot mean +6.69 basis points, t +2.89; futures mean +2.08 basis points, t +0.88
+first quote of the session, spot minus futures (basis points against the 18:59 difference): mean -4.55 basis points, t -3.13
+
+Opposite of the grid with honest fills, 2023-26
+NQ 0.1 x5: as scored: +57.3 a year before costs, 15.5 trades a day, after costs +44.8 (t +2.35); fair fills: +52.1 a year before costs, 15.9 trades a day, after costs +39.3 (t +2.00); cautious fills: -18.9 a year before costs, 18.6 trades a day, after costs -33.9 (t -1.68)
+NQ 0.2 x3: as scored: +29.3 a year before costs, 4.7 trades a day, after costs +25.5 (t +2.40); fair fills: +27.4 a year before costs, 4.8 trades a day, after costs +23.5 (t +2.13); cautious fills: +21.0 a year before costs, 5.0 trades a day, after costs +17.0 (t +1.55)
+ES 0.1 x5: as scored: +62.7 a year before costs, 14.9 trades a day, after costs +19.1 (t +0.97); fair fills: +30.5 a year before costs, 16.4 trades a day, after costs -17.5 (t -0.84); cautious fills: -43.0 a year before costs, 19.1 trades a day, after costs -99.0 (t -4.56)
+ES 0.2 x3: as scored: +28.5 a year before costs, 4.6 trades a day, after costs +15.0 (t +1.38); fair fills: +19.3 a year before costs, 4.9 trades a day, after costs +5.0 (t +0.43); cautious fills: +11.1 a year before costs, 5.0 trades a day, after costs -3.6 (t -0.32)
+GC 0.1 x5: as scored: +94.6 a year before costs, 13.9 trades a day, after costs +62.8 (t +3.17); fair fills: +52.7 a year before costs, 15.1 trades a day, after costs +18.0 (t +0.90); cautious fills: -36.8 a year before costs, 18.4 trades a day, after costs -79.0 (t -3.85)
+GC 0.2 x3: as scored: +38.0 a year before costs, 4.5 trades a day, after costs +27.6 (t +2.48); fair fills: +23.2 a year before costs, 4.7 trades a day, after costs +12.4 (t +1.11); cautious fills: +2.5 a year before costs, 5.1 trades a day, after costs -9.2 (t -0.82)
+SI 0.1 x5: as scored: +74.4 a year before costs, 14.4 trades a day, after costs +26.7 (t +1.33); fair fills: -8.5 a year before costs, 16.9 trades a day, after costs -64.7 (t -3.14); cautious fills: -108.4 a year before costs, 20.7 trades a day, after costs -177.0 (t -8.13)
+SI 0.2 x3: as scored: +29.6 a year before costs, 4.6 trades a day, after costs +14.4 (t +1.26); fair fills: -2.2 a year before costs, 5.0 trades a day, after costs -18.8 (t -1.65); cautious fills: -20.6 a year before costs, 5.3 trades a day, after costs -38.3 (t -3.30)
+
+Gold rule by year, costs, neighbours (after costs of $0.36 an ounce at 3,600)
+base: sessions 4094 trades 4051 won 51.2% stopped 13.0%
+2011  +13.8% of price, Sharpe +1.02, long  +3.6, short +10.2, trades 257, won 52%
+2012   -0.2% of price, Sharpe -0.02, long  -0.3, short  +0.1, trades 256, won 48%
+2013  +39.5% of price, Sharpe +2.92, long  +5.0, short +34.5, trades 253, won 58%
+2014   +8.9% of price, Sharpe +0.77, long  -0.5, short  +9.4, trades 254, won 45%
+2015  +19.5% of price, Sharpe +1.71, long  -1.9, short +21.4, trades 254, won 54%
+2016  +29.3% of price, Sharpe +2.58, long +17.4, short +11.9, trades 256, won 55%
+2017   +3.7% of price, Sharpe +0.50, long  +4.2, short  -0.5, trades 255, won 47%
+2018  +11.1% of price, Sharpe +1.36, long  +5.5, short  +5.6, trades 258, won 53%
+2019  -11.3% of price, Sharpe -1.34, long  +0.0, short -11.3, trades 254, won 47%
+2020  +17.9% of price, Sharpe +1.31, long +17.7, short  +0.2, trades 257, won 52%
+2021  +32.9% of price, Sharpe +2.96, long +11.8, short +21.1, trades 257, won 51%
+2022   +6.6% of price, Sharpe +0.55, long  +6.0, short  +0.6, trades 257, won 48%
+2023   -4.7% of price, Sharpe -0.43, long  -4.3, short  -0.4, trades 255, won 46%
+2024  +20.2% of price, Sharpe +1.87, long +15.7, short  +4.5, trades 258, won 56%
+2025  +14.8% of price, Sharpe +1.11, long +22.3, short  -7.5, trades 254, won 50%
+2026  +43.6% of price, Sharpe +2.89, long +22.7, short +20.9, trades 216, won 57%
+2011 2014 Sharpe +1.23; long only +0.22, short only +1.51
+2015 2018 Sharpe +1.63; long only +0.89, short only +1.43
+2019 2022 Sharpe +1.00; long only +1.17, short only +0.31
+2023 2026 Sharpe +1.44; long only +1.69, short only +0.45
+costs a round turn, $/oz at 3,600: 0: +1.49 / +1.64, 0.36: +1.26 / +1.44, 0.56: +1.14 / +1.34, 0.76: +1.01 / +1.23, 1.16: +0.76 / +1.02, 1.96: +0.26 / +0.59
+neighbours, Sharpe 2011-22 / 2023-26:
+   base: +1.26 / +1.44
+   range from 00:00: +1.16 / +1.34
+   range from 02:00: +1.16 / +1.08
+   range to 03:05: +0.86 / +1.27
+   range to 05:05: +1.16 / +1.42
+   range to 06:00: +0.90 / +1.25
+   range to 07:00: +0.86 / +1.28
+   range to 08:00: +0.88 / +1.00
+   range 00:00-08:00: +0.87 / +1.07
+   stop 0.5%: +0.91 / +1.32
+   stop 0.75%: +1.03 / +1.59
+   stop 1.5%: +1.16 / +1.70
+   stop 2%: +1.10 / +1.59
+   out 12:00: +0.68 / +0.19
+   out 15:00: +1.07 / +1.38
+   out 20:00: +1.14 / +1.44
+   out 21:30: +1.22 / +1.49
+   orders until 08:00: +1.09 / +1.26
+   orders until 12:00: +1.25 / +1.47
+   target 1%: +1.41 / +1.09
+   target 2%: +1.24 / +1.56
+entry, London time: 04h 39%, 05h 19%, 06h 17%, 07h 12%, 08h 6%, 09h 3%, 10h 1%, 11h 1%, 12h 1%, 13h 1%, 14h 1%
+2023-26 in dollars for one MGC at 3,612: mean a trade +27, sd 296, best +1835, worst -703; a session +26.7
