@@ -1,0 +1,108 @@
+The plan from today's position (one funded Lucid 25K open), 36 months, 2,000 histories a part; money after tax, after the pocket money, nothing taken out
+V9 uses the Challenge C90. ok = more money in half of the histories or more, median difference above zero, broke at most 0.5 points more
+
+Without Topstep's call-up, design
+                                              year 1  2 years  3 years worst 10%  best 10%  broke  150K pocket calls | better in, median difference
+today's plan (new limits)                      5,330   73,732  212,243    21,920   438,216   4.9%  13.3    956   0.0
+V1 Topstep with the daily limit                5,092   99,337  307,034    23,185   597,974   5.0%  12.9    956   0.0 |  81%,   +74,073 ok
+V2 Topstep static 50K / 150K                   5,113   77,103  203,628    23,706   386,475   5.0%  13.3    956   0.0 |  43%,    -3,849 -
+V3 V1, then the 250K Freedom                   5,003   82,718  238,405    21,556   519,399   4.8%  12.9    956   0.0 |  62%,   +18,720 ok
+V4 a Lucid 25K every 5 sessions                8,286   91,478  231,713    32,774   474,483   3.6%  11.5  1,107   0.0 |  58%,    +4,958 ok
+V5 every 3 sessions                           13,398  107,671  261,298    50,510   505,180   2.8%  10.2  1,308   0.0 |  69%,   +24,291 ok
+V6 every 10 sessions                           3,580   55,095  189,699     9,583   406,017   6.2%  14.8    805   0.0 |  41%,    -5,006 -
+V7 pocket stops at $1,000                      5,127   70,352  207,634    19,674   435,170   5.7%  13.7    654   0.0 |  42%,        +0 -
+V8 25K straight to 150K                        4,712   63,989  200,369    12,020   462,457   5.1%  10.6    956   0.0 |  48%,       -40 -
+V9 Topstep Challenges too                      1,984   13,100   95,090      -392   400,696   8.8%  18.0  1,056   0.0 |  26%,   -53,287 -
+V10 Tradeify from month 12                     5,330   70,959  270,312    -1,923   677,534  15.8%  13.2  1,107   0.0 |  65%,   +63,186 -
+V11 gold in every other big account            6,048   67,252  162,865    33,763   322,377   4.5%  14.1    956   0.0 |  31%,   -44,099 -
+V12 twice the cash kept                        5,987   56,836  183,070    17,083   405,288   4.6%  15.1    956   0.0 |  38%,    -1,026 -
+V13 half the cash kept                         5,295   77,080  217,672    21,831   451,475   5.8%  13.2  1,006   0.0 |  29%,        +0 -
+V14 V1 with the old payout sizes               5,087   92,410  296,264    23,035   543,824   4.9%  12.9    956   0.0 |  78%,   +57,571 ok
+V15 V14, then the 250K Freedom                 4,995   81,095  240,268    21,497   540,442   4.8%  12.9    956   0.0 |  62%,   +16,398 ok
+V16 Topstep 25K from $575                      6,783   81,593  217,199    24,611   448,939   5.0%  12.9  1,006   0.0 |  45%,        +0 -
+V11 with half of gold's edge                   5,197   42,906  109,071     9,784   246,103   5.1%  14.9    956   0.0 |  16%,   -89,622 -
+
+Without Topstep's call-up, confirmation
+                                              year 1  2 years  3 years worst 10%  best 10%  broke  150K pocket calls | better in, median difference
+today's plan (new limits)                      6,655   73,836  173,579    30,684   379,081   4.2%  12.9    855   0.0
+V1 Topstep with the daily limit                6,376   91,708  246,965    31,409   533,355   4.8%  12.2    855   0.0 |  80%,   +62,586 -
+V2 Topstep static 50K / 150K                   6,537   80,439  190,088    40,302   366,521   4.5%  13.1    855   0.0 |  58%,    +6,732 ok
+V3 V1, then the 250K Freedom                   6,116   86,103  224,484    33,427   495,571   4.9%  12.2    855   0.0 |  71%,   +37,134 -
+V4 a Lucid 25K every 5 sessions               11,427   88,924  194,590    40,949   404,785   3.1%  11.2  1,056   0.0 |  62%,    +6,144 ok
+V5 every 3 sessions                           16,887  102,458  212,093    57,602   430,262   2.6%   9.3  1,257   0.0 |  70%,   +19,379 ok
+V6 every 10 sessions                           3,862   55,850  152,572    17,613   347,807   6.3%  14.3    754   0.0 |  38%,    -6,464 -
+V7 pocket stops at $1,000                      6,293   70,456  171,807    28,893   373,660   4.5%  13.2    604   0.0 |  43%,        +0 -
+V8 25K straight to 150K                        5,197   65,306  169,160    24,669   385,284   4.2%  10.1    855   0.0 |  46%,      -286 -
+V9 Topstep Challenges too                      2,122   13,923   85,043      -355   371,320   9.8%  17.5  1,006   0.0 |  25%,   -50,905 -
+V10 Tradeify from month 12                     6,655   74,284  228,454    -1,194   587,299  14.2%  12.5  1,006   0.0 |  65%,   +54,786 -
+V11 gold in every other big account            7,467   72,083  158,569    45,214   296,654   4.3%  13.2    855   0.0 |  38%,   -18,652 -
+V12 twice the cash kept                        7,514   63,405  161,950    27,707   357,702   3.8%  14.2    855   0.0 |  42%,        +0 -
+V13 half the cash kept                         6,784   77,282  176,981    32,102   387,893   5.5%  12.5    905   0.0 |  29%,        +0 -
+V14 V1 with the old payout sizes               6,384   87,328  241,573    28,466   481,832   4.9%  12.2    855   0.0 |  77%,   +46,173 -
+V15 V14, then the 250K Freedom                 6,125   85,159  224,129    29,869   503,288   4.9%  12.2    855   0.0 |  70%,   +34,084 -
+V16 Topstep 25K from $575                      9,017   79,712  177,822    36,221   395,234   4.7%  12.3    905   0.0 |  48%,        +0 -
+V11 with half of gold's edge                   6,379   48,586  108,281    16,140   224,909   4.5%  13.7    855   0.0 |  17%,   -61,937 -
+
+With Topstep's call-up, design
+                                              year 1  2 years  3 years worst 10%  best 10%  broke  150K pocket calls | better in, median difference
+today's plan (new limits)                      5,330   61,091  142,793    17,698   256,988   4.9%  13.2    956   2.5
+V1 Topstep with the daily limit                5,092   70,845  181,221    16,301   339,159   5.0%  12.7    956   4.4 |  81%,   +37,917 ok
+V2 Topstep static 50K / 150K                   5,113   65,283  155,711    19,535   284,121   5.0%  13.2    956   3.1 |  67%,   +10,797 ok
+V3 V1, then the 250K Freedom                   5,003   63,377  158,192    13,304   298,402   4.8%  12.7    956   3.6 |  65%,   +13,028 ok
+V4 a Lucid 25K every 5 sessions                8,286   73,411  153,246    24,663   272,199   3.6%  11.3  1,107   2.7 |  59%,    +3,875 ok
+V5 every 3 sessions                           13,355   85,498  165,774    37,331   285,982   2.8%  10.2  1,308   3.0 |  70%,   +16,087 ok
+V6 every 10 sessions                           3,580   46,711  125,497     8,932   241,767   6.2%  14.6    805   2.2 |  39%,    -4,701 -
+V7 pocket stops at $1,000                      5,127   59,998  142,149    16,084   255,415   5.7%  13.4    654   2.5 |  44%,        +0 -
+V8 25K straight to 150K                        4,712   54,303  135,324    10,282   256,838   5.1%  10.6    956   2.4 |  44%,    -1,330 -
+V9 Topstep Challenges too                      1,979    8,092   63,187      -594   279,288   9.2%  17.6  1,056   1.8 |  29%,   -34,207 -
+V10 Tradeify from month 12                     5,330   60,104  205,436    -1,949   521,527  16.1%  13.0  1,157   2.2 |  67%,   +65,419 -
+V11 gold in every other big account            6,048   57,686  125,762    28,405   219,671   4.5%  13.8    956   2.3 |  39%,   -13,512 -
+V12 twice the cash kept                        5,987   48,981  128,671    15,018   247,188   4.6%  14.9    956   2.3 |  39%,      -612 -
+V13 half the cash kept                         5,295   63,520  147,403    16,305   263,175   5.9%  13.1  1,006   2.5 |  31%,        +0 -
+V14 V1 with the old payout sizes               5,087   68,564  174,001    13,922   317,851   4.8%  12.7    956   4.2 |  76%,   +26,387 ok
+V15 V14, then the 250K Freedom                 4,995   61,941  152,914    12,181   290,930   4.8%  12.7    956   3.5 |  61%,    +8,077 ok
+V16 Topstep 25K from $575                      6,783   65,825  145,650    19,519   260,830   5.0%  12.5  1,006   2.6 |  43%,        +0 -
+V11 with half of gold's edge                   5,197   38,029   83,571     6,715   170,769   5.1%  14.3    956   1.9 |  18%,   -51,937 -
+
+With Topstep's call-up, confirmation
+                                              year 1  2 years  3 years worst 10%  best 10%  broke  150K pocket calls | better in, median difference
+today's plan (new limits)                      6,655   61,198  129,705    22,982   247,175   4.2%  12.3    855   2.5
+V1 Topstep with the daily limit                6,376   67,190  155,997    17,965   309,937   4.9%  11.9    855   4.2 |  74%,   +24,507 -
+V2 Topstep static 50K / 150K                   6,537   66,774  146,646    31,597   270,707   4.4%  12.5    855   3.2 |  72%,   +14,278 ok
+V3 V1, then the 250K Freedom                   6,116   65,320  148,963    18,954   297,255   4.7%  11.9    855   3.7 |  68%,   +18,012 ok
+V4 a Lucid 25K every 5 sessions               11,427   70,619  138,708    30,207   257,058   3.1%  10.9  1,056   2.8 |  61%,    +4,126 ok
+V5 every 3 sessions                           16,812   81,345  149,548    42,313   269,399   2.6%   9.2  1,257   3.0 |  69%,   +14,358 ok
+V6 every 10 sessions                           3,862   47,610  114,513    12,694   230,283   6.3%  14.2    754   2.2 |  39%,    -5,297 -
+V7 pocket stops at $1,000                      6,293   59,251  126,840    21,761   243,869   4.5%  12.7    604   2.5 |  44%,        +0 -
+V8 25K straight to 150K                        5,197   54,433  124,813    19,115   245,212   4.2%  10.1    855   2.5 |  44%,      -686 -
+V9 Topstep Challenges too                      2,111    7,693   59,151      -494   282,087   9.6%  16.6  1,006   2.0 |  28%,   -33,725 -
+V10 Tradeify from month 12                     6,655   63,759  191,470    -1,277   479,653  14.8%  12.2  1,006   2.3 |  67%,   +59,344 -
+V11 gold in every other big account            7,467   61,507  127,311    36,399   219,982   4.3%  12.9    855   2.6 |  44%,    -5,872 -
+V12 twice the cash kept                        7,514   53,511  122,685    22,433   239,354   3.8%  13.9    855   2.4 |  43%,        +0 -
+V13 half the cash kept                         6,784   63,269  131,296    24,005   249,969   5.6%  12.2    905   2.6 |  29%,        +0 -
+V14 V1 with the old payout sizes               6,384   64,640  144,534    14,690   285,033   5.0%  11.9    855   3.9 |  66%,   +13,052 -
+V15 V14, then the 250K Freedom                 6,125   63,279  142,317    17,072   277,015   4.7%  11.9    855   3.6 |  63%,    +9,927 ok
+V16 Topstep 25K from $575                      9,017   64,438  132,343    26,201   254,460   4.7%  11.8    905   2.7 |  47%,        +0 -
+V11 with half of gold's edge                   6,379   41,583   85,306    11,145   168,150   4.4%  13.2    855   2.1 |  19%,   -42,825 -
+
+chosen on the design histories (both settings): V1, V3, V4, V5, V14, V15; confirmed: V4, V5
+the combined plan: today's plan with V5
+
+The combined plan against today's plan
+                                              year 1  2 years  3 years worst 10%  best 10%  broke  150K pocket calls | better in, median difference
+today's plan, none, design                     5,330   73,732  212,243    21,920   438,216   4.9%  13.3    956   0.0
+combined, none, design                        13,398  107,671  261,298    50,510   505,180   2.8%  10.2  1,308   0.0 |  69%,   +24,291 ok
+today's plan, none, confirmation               6,655   73,836  173,579    30,684   379,081   4.2%  12.9    855   0.0
+combined, none, confirmation                  16,887  102,458  212,093    57,602   430,262   2.6%   9.3  1,257   0.0 |  70%,   +19,379 ok
+today's plan, none, 205 real starts            5,387   79,158  232,753   150,034   306,541   3.4%  12.1    805   0.0
+combined, none, 205 real starts               11,851   98,286  257,287   172,866   411,502   2.4%   9.0  1,257   0.0 |  62%,   +15,669 ok
+    halves of the starts: +17,712 / +15,542
+today's plan, call-ups, design                 5,330   61,091  142,793    17,698   256,988   4.9%  13.2    956   2.5
+combined, call-ups, design                    13,355   85,498  165,774    37,331   285,982   2.8%  10.2  1,308   3.0 |  70%,   +16,087 ok
+today's plan, call-ups, confirmation           6,655   61,198  129,705    22,982   247,175   4.2%  12.3    855   2.5
+combined, call-ups, confirmation              16,812   81,345  149,548    42,313   269,399   2.6%   9.2  1,257   3.0 |  69%,   +14,358 ok
+today's plan, call-ups, 205 real starts        5,387   67,270  166,919   109,937   197,356   3.4%  12.1    805   2.6
+combined, call-ups, 205 real starts           11,851   81,248  181,582   145,294   219,811   2.4%   9.0  1,257   2.9 |  76%,   +17,319 ok
+    halves of the starts: +19,237 / +12,950
+
+the combined plan PASSES the test on the confirmation histories and the real starts
