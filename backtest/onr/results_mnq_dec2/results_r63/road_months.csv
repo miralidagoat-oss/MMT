@@ -1,0 +1,289 @@
+plan,edge,month,worst_tenth,typical,best_tenth,average,under_water_pct
+as now,the full edge,1,-151,-151,479,122,60.5
+as now,the full edge,2,-352,92,1629,390,42.6
+as now,the full edge,3,-503,127,2829,796,38.5
+as now,the full edge,4,-654,496,4387,1402,38.0
+as now,the full edge,5,-805,781,5882,2033,31.4
+as now,the full edge,6,-569,1138,7969,2837,27.1
+as now,the full edge,7,-602,1672,11155,3884,24.4
+as now,the full edge,8,-696,2287,14076,5117,22.1
+as now,the full edge,9,-761,2933,17439,6208,21.2
+as now,the full edge,10,-885,2808,20595,6824,24.6
+as now,the full edge,11,-893,4235,27293,9025,23.4
+as now,the full edge,12,-894,5548,35051,11981,23.4
+as now,the full edge,13,-896,7087,42528,15009,22.6
+as now,the full edge,14,-896,9048,49162,18057,22.1
+as now,the full edge,15,-897,11990,55986,21481,22.2
+as now,the full edge,16,-898,14699,68396,25490,22.3
+as now,the full edge,17,-898,17749,75870,29305,21.9
+as now,the full edge,18,-898,21946,86138,33560,21.9
+as now,the full edge,19,-899,27086,96314,38175,21.3
+as now,the full edge,20,-898,32880,103909,42523,21.6
+as now,the full edge,21,-899,37016,114849,47257,22.0
+as now,the full edge,22,-899,42116,126253,52009,21.6
+as now,the full edge,23,-899,46285,133232,56474,21.6
+as now,the full edge,24,-899,52577,141341,60939,21.7
+as now,the full edge,25,-899,58349,150800,65490,21.6
+as now,the full edge,26,-899,62984,158836,69868,21.5
+as now,the full edge,27,-900,67145,167668,74311,21.6
+as now,the full edge,28,-900,76871,176089,79586,21.8
+as now,the full edge,29,-900,80937,186282,84122,21.8
+as now,the full edge,30,-900,86435,196472,89149,21.8
+as now,the full edge,31,-900,90215,204787,94048,21.7
+as now,the full edge,32,-900,95133,212961,99005,21.8
+as now,the full edge,33,-900,101382,221491,104271,21.8
+as now,the full edge,34,-900,107320,230632,109255,21.8
+as now,the full edge,35,-900,112850,237679,114213,21.8
+as now,the full edge,36,-900,119977,246397,119533,21.8
+as now,a quarter of the edge gone,1,-151,-151,479,79,65.5
+as now,a quarter of the edge gone,2,-352,-13,1351,241,50.3
+as now,a quarter of the edge gone,3,-503,70,2043,496,46.1
+as now,a quarter of the edge gone,4,-654,142,2935,853,47.5
+as now,a quarter of the edge gone,5,-805,331,3738,1206,41.5
+as now,a quarter of the edge gone,6,-956,471,5043,1645,37.4
+as now,a quarter of the edge gone,7,-956,661,6484,2227,35.7
+as now,a quarter of the edge gone,8,-894,939,9222,2910,32.6
+as now,a quarter of the edge gone,9,-909,1159,10996,3440,34.1
+as now,a quarter of the edge gone,10,-914,914,12012,3523,40.4
+as now,a quarter of the edge gone,11,-915,1245,15548,4673,39.1
+as now,a quarter of the edge gone,12,-915,1629,21041,6277,39.1
+as now,a quarter of the edge gone,13,-915,2194,26654,7978,38.8
+as now,a quarter of the edge gone,14,-915,2609,32516,9632,38.5
+as now,a quarter of the edge gone,15,-915,3016,37403,11279,38.7
+as now,a quarter of the edge gone,16,-915,3511,42967,13405,38.8
+as now,a quarter of the edge gone,17,-915,3740,48842,15263,38.2
+as now,a quarter of the edge gone,18,-915,4326,53245,17143,38.6
+as now,a quarter of the edge gone,19,-915,4619,60049,19250,38.0
+as now,a quarter of the edge gone,20,-915,4851,67124,21457,38.1
+as now,a quarter of the edge gone,21,-915,5065,73812,23851,38.6
+as now,a quarter of the edge gone,22,-915,5737,80443,26196,38.8
+as now,a quarter of the edge gone,23,-915,6000,87276,28600,38.9
+as now,a quarter of the edge gone,24,-915,6263,94112,30769,38.8
+as now,a quarter of the edge gone,25,-915,7257,101817,33070,39.0
+as now,a quarter of the edge gone,26,-915,7685,107792,35501,39.0
+as now,a quarter of the edge gone,27,-915,8690,112843,37506,39.4
+as now,a quarter of the edge gone,28,-915,9834,116537,39973,39.4
+as now,a quarter of the edge gone,29,-915,10318,124104,42114,39.4
+as now,a quarter of the edge gone,30,-915,10944,132484,44491,39.8
+as now,a quarter of the edge gone,31,-915,11865,138372,46879,40.1
+as now,a quarter of the edge gone,32,-915,13383,143965,49155,40.1
+as now,a quarter of the edge gone,33,-915,17710,150620,52010,40.1
+as now,a quarter of the edge gone,34,-915,19071,156528,54409,40.1
+as now,a quarter of the edge gone,35,-915,20625,162378,56562,40.2
+as now,a quarter of the edge gone,36,-915,24526,168199,58926,40.5
+as now,half of the edge gone,1,-151,-151,479,47,69.7
+as now,half of the edge gone,2,-352,-352,930,120,56.5
+as now,half of the edge gone,3,-503,-77,1567,262,53.8
+as now,half of the edge gone,4,-654,-56,2129,456,56.9
+as now,half of the edge gone,5,-805,-26,2568,661,50.6
+as now,half of the edge gone,6,-956,55,3277,885,47.9
+as now,half of the edge gone,7,-956,116,4279,1221,47.1
+as now,half of the edge gone,8,-956,257,5403,1622,44.0
+as now,half of the edge gone,9,-956,264,6124,1880,44.5
+as now,half of the edge gone,10,-956,-272,5853,1751,54.4
+as now,half of the edge gone,11,-956,-377,7781,2327,54.4
+as now,half of the edge gone,12,-956,-471,10365,3034,55.3
+as now,half of the edge gone,13,-956,-563,13163,3767,56.4
+as now,half of the edge gone,14,-956,-689,15813,4532,56.1
+as now,half of the edge gone,15,-956,-829,19699,5273,57.5
+as now,half of the edge gone,16,-956,-868,22705,6203,57.2
+as now,half of the edge gone,17,-956,-870,26397,7016,57.9
+as now,half of the edge gone,18,-956,-871,31429,7886,57.9
+as now,half of the edge gone,19,-956,-872,32779,8641,58.1
+as now,half of the edge gone,20,-956,-873,36171,9401,58.9
+as now,half of the edge gone,21,-956,-874,38671,10202,59.7
+as now,half of the edge gone,22,-956,-875,45250,10999,60.7
+as now,half of the edge gone,23,-956,-876,48348,11731,60.9
+as now,half of the edge gone,24,-956,-877,50069,12430,61.3
+as now,half of the edge gone,25,-956,-877,53540,13151,61.2
+as now,half of the edge gone,26,-956,-878,57086,13864,61.9
+as now,half of the edge gone,27,-956,-878,59103,14485,62.2
+as now,half of the edge gone,28,-956,-879,67052,15383,62.5
+as now,half of the edge gone,29,-956,-879,71138,16236,62.8
+as now,half of the edge gone,30,-956,-879,74642,16962,63.1
+as now,half of the edge gone,31,-956,-879,76145,17826,63.3
+as now,half of the edge gone,32,-956,-879,78101,18638,63.5
+as now,half of the edge gone,33,-956,-879,81532,19703,63.5
+as now,half of the edge gone,34,-956,-879,83077,20441,64.3
+as now,half of the edge gone,35,-956,-879,88103,21050,64.5
+as now,half of the edge gone,36,-956,-880,91506,21846,64.7
+as now,no edge left,1,-151,-151,465,-9,76.5
+as now,no edge left,2,-352,-352,634,-47,67.2
+as now,no edge left,3,-503,-503,757,-34,65.6
+as now,no edge left,4,-654,-285,1028,-8,71.9
+as now,no edge left,5,-805,-314,1238,16,68.0
+as now,no edge left,6,-956,-408,1425,6,66.5
+as now,no edge left,7,-956,-477,1621,92,66.1
+as now,no edge left,8,-956,-555,1875,153,66.1
+as now,no edge left,9,-956,-602,2049,181,68.4
+as now,no edge left,10,-956,-879,1509,-68,78.1
+as now,no edge left,11,-956,-887,1917,37,78.7
+as now,no edge left,12,-956,-890,2258,141,81.0
+as now,no edge left,13,-956,-891,2566,261,81.5
+as now,no edge left,14,-956,-893,2477,382,83.0
+as now,no edge left,15,-956,-894,2090,473,84.3
+as now,no edge left,16,-956,-895,2166,561,86.1
+as now,no edge left,17,-956,-895,2114,650,85.9
+as now,no edge left,18,-956,-896,1974,609,86.6
+as now,no edge left,19,-956,-897,1623,555,87.4
+as now,no edge left,20,-956,-897,1444,564,88.1
+as now,no edge left,21,-956,-897,1148,536,88.1
+as now,no edge left,22,-956,-897,946,582,89.0
+as now,no edge left,23,-956,-898,401,574,89.5
+as now,no edge left,24,-956,-898,-226,511,90.2
+as now,no edge left,25,-956,-898,-448,528,90.8
+as now,no edge left,26,-956,-898,-688,544,90.8
+as now,no edge left,27,-956,-898,-751,487,91.0
+as now,no edge left,28,-956,-898,-866,472,91.6
+as now,no edge left,29,-956,-898,-866,454,91.5
+as now,no edge left,30,-956,-898,-867,429,92.2
+as now,no edge left,31,-956,-899,-867,384,92.1
+as now,no edge left,32,-956,-899,-868,391,92.2
+as now,no edge left,33,-956,-899,-868,407,92.8
+as now,no edge left,34,-956,-899,-868,382,92.8
+as now,no edge left,35,-956,-899,-869,357,93.7
+as now,no edge left,36,-956,-899,-869,364,93.8
+"as now, with Topstep's daily limit from the 50K step on",the full edge,1,-151,-151,479,122,60.5
+"as now, with Topstep's daily limit from the 50K step on",the full edge,2,-352,92,1629,390,42.6
+"as now, with Topstep's daily limit from the 50K step on",the full edge,3,-503,127,2829,796,38.5
+"as now, with Topstep's daily limit from the 50K step on",the full edge,4,-654,496,4387,1402,38.0
+"as now, with Topstep's daily limit from the 50K step on",the full edge,5,-805,781,5880,2033,31.4
+"as now, with Topstep's daily limit from the 50K step on",the full edge,6,-569,1138,7976,2842,27.1
+"as now, with Topstep's daily limit from the 50K step on",the full edge,7,-602,1672,11201,3899,24.4
+"as now, with Topstep's daily limit from the 50K step on",the full edge,8,-696,2287,14327,5129,22.1
+"as now, with Topstep's daily limit from the 50K step on",the full edge,9,-761,2918,17660,6241,21.2
+"as now, with Topstep's daily limit from the 50K step on",the full edge,10,-885,2675,20745,6732,24.6
+"as now, with Topstep's daily limit from the 50K step on",the full edge,11,-893,4140,28258,9173,23.4
+"as now, with Topstep's daily limit from the 50K step on",the full edge,12,-894,5177,37969,12547,23.5
+"as now, with Topstep's daily limit from the 50K step on",the full edge,13,-897,6817,46137,15961,22.7
+"as now, with Topstep's daily limit from the 50K step on",the full edge,14,-896,8838,54308,19475,22.4
+"as now, with Topstep's daily limit from the 50K step on",the full edge,15,-897,11248,65745,23543,22.2
+"as now, with Topstep's daily limit from the 50K step on",the full edge,16,-898,14372,79500,28570,22.1
+"as now, with Topstep's daily limit from the 50K step on",the full edge,17,-898,16652,92871,33316,21.7
+"as now, with Topstep's daily limit from the 50K step on",the full edge,18,-898,22631,105728,38683,21.6
+"as now, with Topstep's daily limit from the 50K step on",the full edge,19,-899,27323,118496,44537,21.2
+"as now, with Topstep's daily limit from the 50K step on",the full edge,20,-899,32197,129874,49941,21.5
+"as now, with Topstep's daily limit from the 50K step on",the full edge,21,-899,39111,145672,56132,21.8
+"as now, with Topstep's daily limit from the 50K step on",the full edge,22,-899,45715,158651,62360,21.9
+"as now, with Topstep's daily limit from the 50K step on",the full edge,23,-899,51147,172815,68209,21.7
+"as now, with Topstep's daily limit from the 50K step on",the full edge,24,-899,59731,182858,74223,21.9
+"as now, with Topstep's daily limit from the 50K step on",the full edge,25,-900,66705,191565,80109,21.9
+"as now, with Topstep's daily limit from the 50K step on",the full edge,26,-899,75478,205145,86235,21.7
+"as now, with Topstep's daily limit from the 50K step on",the full edge,27,-900,82353,218306,92286,22.1
+"as now, with Topstep's daily limit from the 50K step on",the full edge,28,-900,91096,228556,99251,22.1
+"as now, with Topstep's daily limit from the 50K step on",the full edge,29,-900,96992,241797,105244,22.1
+"as now, with Topstep's daily limit from the 50K step on",the full edge,30,-900,105854,251849,111822,21.9
+"as now, with Topstep's daily limit from the 50K step on",the full edge,31,-900,112695,260106,118279,21.9
+"as now, with Topstep's daily limit from the 50K step on",the full edge,32,-900,120007,271481,124980,21.9
+"as now, with Topstep's daily limit from the 50K step on",the full edge,33,-900,125278,284717,131789,22.0
+"as now, with Topstep's daily limit from the 50K step on",the full edge,34,-900,133076,299599,138440,21.9
+"as now, with Topstep's daily limit from the 50K step on",the full edge,35,-900,143006,312396,145062,21.9
+"as now, with Topstep's daily limit from the 50K step on",the full edge,36,-900,151310,321621,152343,21.9
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,1,-151,-151,479,79,65.5
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,2,-352,-13,1351,241,50.3
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,3,-503,70,2043,496,46.1
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,4,-654,142,2935,853,47.5
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,5,-805,331,3738,1206,41.5
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,6,-956,471,5043,1644,37.4
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,7,-956,661,6484,2222,35.7
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,8,-894,939,9202,2901,32.6
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,9,-909,1159,10787,3442,34.1
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,10,-914,914,11616,3440,40.4
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,11,-915,1235,15706,4704,39.1
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,12,-915,1612,21665,6465,39.1
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,13,-915,2086,28376,8391,39.1
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,14,-915,2480,33881,10258,38.8
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,15,-915,3009,40166,12250,39.1
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,16,-915,3339,45987,14729,39.0
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,17,-915,3352,53510,16910,38.4
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,18,-915,3835,63497,19328,38.8
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,19,-915,4097,73426,21884,38.4
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,20,-915,4412,80886,24398,38.6
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,21,-915,4426,92218,27317,39.1
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,22,-915,4665,100077,30291,39.1
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,23,-915,4652,107080,33281,39.2
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,24,-915,4744,115675,35926,39.4
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,25,-915,4854,125234,38617,39.6
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,26,-915,5176,134398,41675,39.8
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,27,-915,5274,142120,44504,40.1
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,28,-915,5572,153334,47766,40.2
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,29,-915,5878,158713,50409,40.2
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,30,-915,7206,168101,53668,40.6
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,31,-915,6892,176369,56635,40.7
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,32,-915,8260,183186,59776,40.9
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,33,-915,9382,193816,63308,40.8
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,34,-915,12444,197969,66294,41.1
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,35,-915,15875,209325,69054,41.3
+"as now, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,36,-915,17189,214555,72106,41.3
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,1,-151,-151,479,47,69.7
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,2,-352,-352,930,120,56.5
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,3,-503,-77,1567,262,53.8
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,4,-654,-56,2129,456,56.9
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,5,-805,-26,2568,660,50.6
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,6,-956,55,3277,885,47.9
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,7,-956,116,4279,1224,47.1
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,8,-956,257,5390,1624,44.0
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,9,-956,264,6092,1883,44.5
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,10,-956,-272,5431,1710,54.4
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,11,-956,-377,7588,2365,54.4
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,12,-956,-477,10312,3124,55.5
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,13,-956,-572,12956,3994,56.6
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,14,-956,-694,16723,4830,56.3
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,15,-956,-823,20167,5705,57.9
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,16,-956,-868,23386,6789,58.0
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,17,-956,-870,27782,7646,58.4
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,18,-956,-872,33522,8715,58.5
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,19,-956,-872,36372,9732,58.8
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,20,-956,-874,39020,10689,59.1
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,21,-956,-875,44790,11867,60.2
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,22,-956,-877,51608,12882,61.2
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,23,-956,-877,53603,13838,61.6
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,24,-956,-877,58134,14753,62.0
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,25,-956,-878,61461,15532,62.2
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,26,-956,-879,67464,16442,62.4
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,27,-956,-879,73644,17263,62.5
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,28,-956,-879,77200,18496,63.0
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,29,-956,-879,82378,19617,63.5
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,30,-956,-879,90633,20782,63.7
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,31,-956,-879,94113,21786,64.2
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,32,-956,-879,97559,22793,64.6
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,33,-956,-880,104405,24097,64.6
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,34,-956,-880,108077,24952,65.0
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,35,-956,-880,111692,25951,65.3
+"as now, with Topstep's daily limit from the 50K step on",half of the edge gone,36,-956,-880,112874,26960,65.6
+"as now, with Topstep's daily limit from the 50K step on",no edge left,1,-151,-151,465,-9,76.5
+"as now, with Topstep's daily limit from the 50K step on",no edge left,2,-352,-352,634,-47,67.2
+"as now, with Topstep's daily limit from the 50K step on",no edge left,3,-503,-503,757,-34,65.6
+"as now, with Topstep's daily limit from the 50K step on",no edge left,4,-654,-285,1028,-8,71.9
+"as now, with Topstep's daily limit from the 50K step on",no edge left,5,-805,-314,1238,16,68.0
+"as now, with Topstep's daily limit from the 50K step on",no edge left,6,-956,-408,1425,5,66.5
+"as now, with Topstep's daily limit from the 50K step on",no edge left,7,-956,-477,1621,91,66.1
+"as now, with Topstep's daily limit from the 50K step on",no edge left,8,-956,-555,1875,153,66.1
+"as now, with Topstep's daily limit from the 50K step on",no edge left,9,-956,-602,2043,180,68.4
+"as now, with Topstep's daily limit from the 50K step on",no edge left,10,-956,-879,1509,-95,78.1
+"as now, with Topstep's daily limit from the 50K step on",no edge left,11,-956,-887,1860,18,78.7
+"as now, with Topstep's daily limit from the 50K step on",no edge left,12,-956,-890,2197,124,81.0
+"as now, with Topstep's daily limit from the 50K step on",no edge left,13,-956,-891,2610,251,81.7
+"as now, with Topstep's daily limit from the 50K step on",no edge left,14,-956,-893,2327,408,83.3
+"as now, with Topstep's daily limit from the 50K step on",no edge left,15,-956,-894,1953,509,84.2
+"as now, with Topstep's daily limit from the 50K step on",no edge left,16,-956,-895,1951,598,85.9
+"as now, with Topstep's daily limit from the 50K step on",no edge left,17,-956,-895,2051,702,86.1
+"as now, with Topstep's daily limit from the 50K step on",no edge left,18,-956,-896,1761,688,86.7
+"as now, with Topstep's daily limit from the 50K step on",no edge left,19,-956,-897,1410,673,87.6
+"as now, with Topstep's daily limit from the 50K step on",no edge left,20,-956,-897,1448,724,88.3
+"as now, with Topstep's daily limit from the 50K step on",no edge left,21,-956,-897,1080,751,88.6
+"as now, with Topstep's daily limit from the 50K step on",no edge left,22,-956,-898,666,846,89.3
+"as now, with Topstep's daily limit from the 50K step on",no edge left,23,-956,-898,185,862,89.8
+"as now, with Topstep's daily limit from the 50K step on",no edge left,24,-956,-898,-410,826,90.3
+"as now, with Topstep's daily limit from the 50K step on",no edge left,25,-956,-898,-549,823,90.9
+"as now, with Topstep's daily limit from the 50K step on",no edge left,26,-956,-898,-688,797,91.0
+"as now, with Topstep's daily limit from the 50K step on",no edge left,27,-956,-899,-767,678,91.2
+"as now, with Topstep's daily limit from the 50K step on",no edge left,28,-956,-899,-866,654,91.6
+"as now, with Topstep's daily limit from the 50K step on",no edge left,29,-956,-899,-866,599,91.8
+"as now, with Topstep's daily limit from the 50K step on",no edge left,30,-956,-899,-867,669,92.2
+"as now, with Topstep's daily limit from the 50K step on",no edge left,31,-956,-899,-867,638,92.1
+"as now, with Topstep's daily limit from the 50K step on",no edge left,32,-956,-899,-868,657,92.5
+"as now, with Topstep's daily limit from the 50K step on",no edge left,33,-956,-899,-868,646,92.8
+"as now, with Topstep's daily limit from the 50K step on",no edge left,34,-956,-899,-868,637,93.1
+"as now, with Topstep's daily limit from the 50K step on",no edge left,35,-956,-899,-869,618,93.7
+"as now, with Topstep's daily limit from the 50K step on",no edge left,36,-956,-899,-869,649,93.8

@@ -1,0 +1,274 @@
+Round 63: 64 ways to use $1,000 of your own money from today's position, 36 months, 2,000 histories a part; after tax, own money subtracted
+better = the average not lower, the loss share at most 0.5 points higher, and an average 3% higher or a loss share 2 points lower
+
+Without Topstep's call-up, design, the full edge
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 1, 1 open at most, your own money first         202,804   180,915  33.2%      -904   482,974   5,138   956   71.4%   2.5%     1.9 | average  -0.3%, loss +10.4 -
+every 2, 1 open at most, your own money first         203,660   187,696  30.9%      -904   477,130   5,279   956   68.5%   2.5%     1.9 | average  +0.2%, loss  +8.0 -
+every 3, 1 open at most, your own money first         204,353   189,465  28.3%      -903   472,674   4,918   956   63.9%   2.5%     1.9 | average  +0.5%, loss  +5.5 -
+every 5, 1 open at most, your own money first         198,639   188,082  24.6%      -900   445,388   4,484   956   51.8%   2.5%     1.9 | average  -2.3%, loss  +1.7 -
+every 7, 1 open at most, your own money first         192,178   182,521  21.8%      -894   416,986   3,528   805   39.6%   2.2%     1.9 | average  -5.5%, loss  -1.1 -
+every 10, 1 open at most, your own money first        175,289   157,286  20.9%      -895   388,962   2,384   704   23.4%   2.8%     1.9 | average -13.8%, loss  -1.9 -
+every 14, 1 open at most, your own money first        165,657   144,141  19.7%      -893   372,953   1,732   604   20.3%   2.6%     2.1 | average -18.5%, loss  -3.1 -
+every 21, 1 open at most, your own money first        148,699   118,366  21.0%      -892   355,992     799   453   19.7%   2.8%     2.2 | average -26.9%, loss  -1.9 -
+every 1, 2 open at most, your own money first         212,609   196,744  33.4%      -908   493,741   7,740   956   72.9%   6.4%     1.4 | average  +4.6%, loss +10.5 -
+every 2, 2 open at most, your own money first         215,069   200,403  30.6%      -905   488,842   8,632   956   69.7%   6.1%     1.4 | average  +5.8%, loss  +7.7 -
+every 3, 2 open at most, your own money first         215,531   202,834  29.0%      -906   493,689   7,596   956   65.0%   6.5%     1.4 | average  +6.0%, loss  +6.1 -
+every 5, 2 open at most, your own money first         210,900   200,928  25.1%      -903   463,885   5,880   956   55.5%   5.4%     1.4 | average  +3.7%, loss  +2.3 -
+every 7, 2 open at most, your own money first         199,621   189,254  23.0%      -900   441,197   4,408   905   47.3%   4.7%     1.5 | average  -1.8%, loss  +0.2 -
+every 10, 2 open at most, your own money first        182,563   170,379  23.3%      -899   399,609   3,276   754   37.5%   3.4%     1.6 | average -10.2%, loss  +0.5 -
+every 14, 2 open at most, your own money first        170,328   155,815  21.3%      -895   374,502   2,226   704   23.6%   2.9%     1.8 | average -16.2%, loss  -1.6 -
+every 21, 2 open at most, your own money first        155,389   131,540  20.8%      -894   358,744   1,197   503   21.9%   3.0%     1.9 | average -23.6%, loss  -2.1 -
+every 1, 3 open at most, your own money first         211,451   188,583  35.1%      -956   506,815   7,129   956   71.2%  10.9%     1.2 | average  +4.0%, loss +12.3 -
+every 2, 3 open at most, your own money first         215,919   197,301  32.8%      -956   503,145   7,963   956   69.5%  10.5%     1.2 | average  +6.2%, loss +10.0 -
+every 3, 3 open at most, your own money first         219,943   209,489  30.0%      -912   501,469   8,312   956   66.6%   9.0%     1.2 | average  +8.2%, loss  +7.2 -
+every 5, 3 open at most, your own money first         209,827   201,438  26.3%      -907   466,184   6,630   956   58.1%   7.0%     1.4 | average  +3.2%, loss  +3.5 -
+every 7, 3 open at most, your own money first         203,402   192,984  22.6%      -902   445,808   4,542   905   50.0%   5.1%     1.4 | average  +0.0%, loss  -0.3 -
+every 10, 3 open at most, your own money first        185,419   173,381  23.3%      -899   406,492   3,575   805   41.8%   4.5%     1.6 | average  -8.8%, loss  +0.5 -
+every 14, 3 open at most, your own money first        172,249   156,755  21.3%      -896   384,456   2,243   704   24.1%   3.0%     1.7 | average -15.3%, loss  -1.5 -
+every 21, 3 open at most, your own money first        156,499   133,457  20.5%      -893   361,675   1,238   503   22.0%   3.1%     1.9 | average -23.0%, loss  -2.3 -
+every 1, 5 open at most, your own money first         206,289   167,934  38.6%      -956   517,619   5,900   956   69.2%  20.0%     1.0 | average  +1.5%, loss +15.8 -
+every 2, 5 open at most, your own money first         203,637   172,362  36.8%      -956   501,848   6,298   956   70.0%  16.9%     1.1 | average  +0.2%, loss +13.9 -
+every 3, 5 open at most, your own money first         209,884   185,737  33.1%      -956   499,964   7,986   956   67.9%  13.2%     1.2 | average  +3.2%, loss +10.2 -
+every 5, 5 open at most, your own money first         208,765   198,817  27.2%      -912   467,647   6,016   956   59.1%   9.0%     1.3 | average  +2.7%, loss  +4.4 -
+every 7, 5 open at most, your own money first [as now]  203,320   193,612  22.9%      -901   442,078   4,784   956   51.3%   5.6%     1.4
+every 10, 5 open at most, your own money first        186,381   175,826  23.2%      -899   409,572   3,572   805   43.0%   4.5%     1.6 | average  -8.3%, loss  +0.4 -
+every 14, 5 open at most, your own money first        172,208   157,858  21.4%      -897   382,618   2,266   704   24.1%   3.2%     1.7 | average -15.3%, loss  -1.4 -
+every 21, 5 open at most, your own money first        156,290   133,050  20.5%      -893   361,675   1,229   503   22.1%   3.0%     1.9 | average -23.1%, loss  -2.3 -
+every 1, 1 open at most, payouts first                204,830   187,348  29.3%      -901   470,968   5,290   604   36.2%   2.5%     1.9 | average  +0.7%, loss  +6.5 -
+every 2, 1 open at most, payouts first                208,122   191,232  25.2%      -898   473,637   5,308   553   30.9%   2.5%     1.9 | average  +2.4%, loss  +2.3 -
+every 3, 1 open at most, payouts first                208,632   194,178  21.5%      -896   461,059   5,034   453   25.9%   2.5%     1.9 | average  +2.6%, loss  -1.4 -
+every 5, 1 open at most, payouts first                198,106   185,617  17.7%      -890   431,674   4,235   352   19.7%   2.5%     1.9 | average  -2.6%, loss  -5.2 -
+every 7, 1 open at most, payouts first                189,070   177,558  15.4%      -884   408,139   3,108   252   16.0%   2.2%     1.9 | average  -7.0%, loss  -7.4 -
+every 10, 1 open at most, payouts first               170,921   144,563  14.8%      -881   384,050   2,123   252   14.6%   2.8%     1.9 | average -15.9%, loss  -8.1 -
+every 14, 1 open at most, payouts first               156,357   131,148  16.1%      -881   356,685   1,350   252   15.3%   2.6%     2.1 | average -23.1%, loss  -6.8 -
+every 21, 1 open at most, payouts first               144,766   109,837  18.6%      -879   351,562     536   252   14.4%   2.8%     2.2 | average -28.8%, loss  -4.3 -
+every 1, 2 open at most, payouts first                214,889   203,629  30.0%      -906   490,395   7,911   654   38.6%   6.4%     1.4 | average  +5.7%, loss  +7.2 -
+every 2, 2 open at most, payouts first                219,640   208,681  26.7%      -903   491,362   8,120   604   34.2%   6.1%     1.4 | average  +8.0%, loss  +3.9 -
+every 3, 2 open at most, payouts first                216,716   205,149  25.1%      -904   483,052   7,257   503   30.2%   6.5%     1.4 | average  +6.6%, loss  +2.2 -
+every 5, 2 open at most, payouts first                209,654   198,451  21.3%      -900   455,149   5,279   402   24.7%   5.4%     1.4 | average  +3.1%, loss  -1.5 better
+every 7, 2 open at most, payouts first                200,684   189,785  18.0%      -897   430,911   4,216   352   21.4%   4.7%     1.5 | average  -1.3%, loss  -4.9 -
+every 10, 2 open at most, payouts first               184,336   172,827  17.2%      -889   399,047   2,870   352   19.4%   3.4%     1.6 | average  -9.3%, loss  -5.6 -
+every 14, 2 open at most, payouts first               165,476   148,530  18.2%      -890   372,658   1,906   302   18.9%   2.9%     1.8 | average -18.6%, loss  -4.7 -
+every 21, 2 open at most, payouts first               150,634   123,681  18.0%      -887   350,568     929   302   17.2%   3.0%     1.9 | average -25.9%, loss  -4.9 -
+every 1, 3 open at most, payouts first                212,058   194,944  33.2%      -956   496,901   7,619   754   42.9%  10.9%     1.2 | average  +4.3%, loss +10.4 -
+every 2, 3 open at most, payouts first                218,522   199,702  30.6%      -956   504,362   7,834   704   39.8%  10.5%     1.2 | average  +7.5%, loss  +7.7 -
+every 3, 3 open at most, payouts first                218,858   208,044  27.6%      -912   489,359   8,250   654   35.4%   9.0%     1.2 | average  +7.6%, loss  +4.8 -
+every 5, 3 open at most, payouts first                209,990   200,412  22.9%      -905   462,994   5,939   503   28.9%   7.0%     1.4 | average  +3.3%, loss  +0.1 better
+every 7, 3 open at most, payouts first                201,443   189,399  19.1%      -897   434,380   4,231   402   23.2%   5.1%     1.4 | average  -0.9%, loss  -3.8 -
+every 10, 3 open at most, payouts first               186,953   176,105  17.8%      -893   405,174   3,224   352   20.6%   4.5%     1.6 | average  -8.0%, loss  -5.1 -
+every 14, 3 open at most, payouts first               167,920   150,427  18.0%      -891   373,550   2,042   302   19.6%   3.0%     1.7 | average -17.4%, loss  -4.9 -
+every 21, 3 open at most, payouts first               151,315   123,808  18.1%      -887   354,951     958   302   17.5%   3.1%     1.9 | average -25.6%, loss  -4.8 -
+every 1, 5 open at most, payouts first                205,879   167,953  38.0%      -956   518,996   5,921   956   50.4%  20.0%     1.0 | average  +1.3%, loss +15.1 -
+every 2, 5 open at most, payouts first                206,250   176,872  35.4%      -956   501,736   6,726   855   48.1%  16.9%     1.1 | average  +1.4%, loss +12.5 -
+every 3, 5 open at most, payouts first                210,142   192,344  31.4%      -956   497,024   7,781   754   43.6%  13.2%     1.2 | average  +3.4%, loss  +8.5 -
+every 5, 5 open at most, payouts first                209,603   197,444  24.1%      -910   467,797   5,401   553   31.6%   9.0%     1.3 | average  +3.1%, loss  +1.2 -
+every 7, 5 open at most, payouts first                203,391   194,849  19.6%      -896   434,380   4,662   453   25.1%   5.6%     1.4 | average  +0.0%, loss  -3.3 better
+every 10, 5 open at most, payouts first               187,391   175,514  18.0%      -893   406,296   3,200   352   21.3%   4.5%     1.6 | average  -7.8%, loss  -4.9 -
+every 14, 5 open at most, payouts first               167,892   151,732  17.9%      -890   373,550   2,083   302   19.4%   3.2%     1.7 | average -17.4%, loss  -5.0 -
+every 21, 5 open at most, payouts first               151,397   124,130  18.1%      -886   354,951     958   302   17.4%   3.0%     1.9 | average -25.5%, loss  -4.8 -
+
+Without Topstep's call-up, design, a quarter of the edge gone
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 1, 1 open at most, your own money first          97,124       768  49.7%      -908   305,812     261   956   77.7%   3.5%     2.2 | average  +6.9%, loss  +5.7 -
+every 2, 1 open at most, your own money first          95,313     3,896  48.1%      -907   298,778     381   956   78.0%   3.5%     2.2 | average  +4.9%, loss  +4.1 -
+every 3, 1 open at most, your own money first          97,033     9,765  45.6%      -906   299,570     740   956   75.1%   3.5%     2.2 | average  +6.8%, loss  +1.6 -
+every 5, 1 open at most, your own money first          91,079    10,865  44.0%      -906   278,021     825   956   65.8%   3.1%     2.2 | average  +0.2%, loss  +0.1 -
+every 7, 1 open at most, your own money first          84,969    15,066  41.5%      -906   252,231     676   956   58.7%   3.4%     2.3 | average  -6.5%, loss  -2.5 -
+every 10, 1 open at most, your own money first         80,531    15,063  41.0%      -905   243,432     322   855   43.2%   4.1%     2.3 | average -11.4%, loss  -3.0 -
+every 14, 1 open at most, your own money first         73,108    15,928  38.8%      -906   223,617     -24   704   37.8%   3.9%     2.5 | average -19.5%, loss  -5.2 -
+every 21, 1 open at most, your own money first         67,487    11,032  37.8%      -905   204,435    -131   654   33.9%   4.5%     2.8 | average -25.7%, loss  -6.2 -
+every 1, 2 open at most, your own money first          98,090      -868  51.8%      -920   318,128     224   956   82.6%  10.0%     1.6 | average  +8.0%, loss  +7.8 -
+every 2, 2 open at most, your own money first          99,457      -866  50.6%      -916   322,305     704   956   79.8%   9.8%     1.6 | average  +9.5%, loss  +6.6 -
+every 3, 2 open at most, your own money first          98,931     4,652  47.6%      -915   309,914   1,142   956   77.2%   9.2%     1.6 | average  +8.9%, loss  +3.6 -
+every 5, 2 open at most, your own money first          94,833    12,337  45.5%      -913   291,420   1,184   956   72.0%   8.1%     1.6 | average  +4.4%, loss  +1.5 -
+every 7, 2 open at most, your own money first          90,683    20,925  41.8%      -912   267,074   1,058   956   65.1%   8.1%     1.7 | average  -0.2%, loss  -2.2 -
+every 10, 2 open at most, your own money first         81,983    11,661  43.8%      -911   249,063     776   956   57.1%   6.9%     2.1 | average  -9.8%, loss  -0.3 -
+every 14, 2 open at most, your own money first         74,800    10,059  43.2%      -909   230,586     209   805   44.8%   5.7%     2.2 | average -17.7%, loss  -0.8 -
+every 21, 2 open at most, your own money first         67,973    10,476  40.4%      -909   213,828    -147   704   40.2%   5.8%     2.8 | average -25.2%, loss  -3.6 -
+every 1, 3 open at most, your own money first          98,331      -871  53.1%      -956   330,127    -328   956   81.3%  16.2%     1.4 | average  +8.2%, loss  +9.1 -
+every 2, 3 open at most, your own money first          98,647      -866  50.8%      -956   319,698     549   956   79.5%  13.9%     1.4 | average  +8.6%, loss  +6.8 -
+every 3, 3 open at most, your own money first          99,555     3,861  48.2%      -956   316,656   1,387   956   78.1%  12.6%     1.4 | average  +9.6%, loss  +4.2 -
+every 5, 3 open at most, your own money first          95,682     7,447  46.2%      -956   302,396   1,251   956   72.8%  11.1%     1.6 | average  +5.3%, loss  +2.2 -
+every 7, 3 open at most, your own money first          91,107    20,214  42.7%      -914   270,224   1,141   956   67.8%   9.0%     1.7 | average  +0.3%, loss  -1.3 -
+every 10, 3 open at most, your own money first         83,289    12,022  44.4%      -911   258,380     763   956   62.6%   6.8%     2.0 | average  -8.3%, loss  +0.4 -
+every 14, 3 open at most, your own money first         74,690    10,379  43.5%      -909   232,548     249   805   45.2%   6.2%     2.2 | average -17.8%, loss  -0.5 -
+every 21, 3 open at most, your own money first         68,367    10,096  40.3%      -910   214,247    -143   704   40.2%   5.9%     2.8 | average -24.8%, loss  -3.7 -
+every 1, 5 open at most, your own money first          96,593      -877  56.0%      -956   330,567    -868   956   79.8%  25.3%     1.1 | average  +6.3%, loss +12.0 -
+every 2, 5 open at most, your own money first          92,111      -875  54.9%      -956   313,891    -702   956   79.2%  22.6%     1.2 | average  +1.4%, loss +10.9 -
+every 3, 5 open at most, your own money first          96,061      -868  51.0%      -956   306,798     584   956   79.2%  17.6%     1.3 | average  +5.7%, loss  +7.0 -
+every 5, 5 open at most, your own money first          95,870     3,868  48.1%      -956   305,206   1,119   956   73.6%  13.2%     1.5 | average  +5.5%, loss  +4.1 -
+every 7, 5 open at most, your own money first [as now]   90,866    15,245  44.0%      -915   270,224   1,138   956   68.5%   9.2%     1.7
+every 10, 5 open at most, your own money first         83,589    12,151  43.9%      -912   258,344     800   956   63.8%   7.3%     2.0 | average  -8.0%, loss  -0.2 -
+every 14, 5 open at most, your own money first         75,047    10,953  43.3%      -909   232,796     297   805   45.1%   6.1%     2.2 | average -17.4%, loss  -0.7 -
+every 21, 5 open at most, your own money first         68,318     9,976  40.4%      -909   214,247    -144   704   40.3%   5.9%     2.8 | average -24.8%, loss  -3.6 -
+every 1, 1 open at most, payouts first                 97,768     8,031  45.4%      -907   301,889     415   956   51.1%   3.5%     2.2 | average  +7.6%, loss  +1.4 -
+every 2, 1 open at most, payouts first                 95,534    16,613  43.0%      -904   293,591     603   905   48.0%   3.5%     2.2 | average  +5.1%, loss  -1.1 better
+every 3, 1 open at most, payouts first                 96,885    23,737  40.0%      -904   291,115     814   805   42.8%   3.5%     2.2 | average  +6.6%, loss  -4.0 better
+every 5, 1 open at most, payouts first                 93,642    35,635  35.7%      -903   271,549     548   604   35.1%   3.1%     2.2 | average  +3.1%, loss  -8.3 better
+every 7, 1 open at most, payouts first                 85,570    27,412  33.8%      -903   245,988     318   553   32.6%   3.4%     2.3 | average  -5.8%, loss -10.2 -
+every 10, 1 open at most, payouts first                78,404    23,876  32.6%      -904   235,374     181   503   30.0%   4.1%     2.3 | average -13.7%, loss -11.3 -
+every 14, 1 open at most, payouts first                68,177    16,250  34.9%      -903   206,797      64   503   30.3%   3.9%     2.5 | average -25.0%, loss  -9.1 -
+every 21, 1 open at most, payouts first                61,948     7,530  37.1%      -903   197,993      16   553   27.1%   4.5%     2.8 | average -31.8%, loss  -6.9 -
+every 1, 2 open at most, payouts first                 99,946     3,507  48.4%      -920   318,384     894   956   56.0%  10.0%     1.6 | average +10.0%, loss  +4.4 -
+every 2, 2 open at most, payouts first                 98,614     7,651  45.8%      -916   307,524   1,160   956   53.0%   9.8%     1.6 | average  +8.5%, loss  +1.8 -
+every 3, 2 open at most, payouts first                 97,012    14,794  43.8%      -914   295,770   1,412   905   48.9%   9.2%     1.6 | average  +6.8%, loss  -0.3 better
+every 5, 2 open at most, payouts first                 95,166    25,283  40.2%      -912   279,168   1,084   754   44.0%   8.1%     1.6 | average  +4.7%, loss  -3.7 better
+every 7, 2 open at most, payouts first                 89,173    26,671  38.0%      -912   260,824     817   654   39.3%   8.1%     1.7 | average  -1.9%, loss  -6.0 -
+every 10, 2 open at most, payouts first                80,268    25,338  37.4%      -910   235,414     515   654   39.1%   6.9%     2.1 | average -11.7%, loss  -6.6 -
+every 14, 2 open at most, payouts first                71,167    13,757  39.5%      -908   217,711     150   654   39.4%   5.7%     2.2 | average -21.7%, loss  -4.5 -
+every 21, 2 open at most, payouts first                63,928     8,465  38.4%      -908   200,120     -10   654   34.2%   5.8%     2.8 | average -29.6%, loss  -5.6 -
+every 1, 3 open at most, payouts first                 98,287      -868  51.2%      -956   325,508      47   956   60.0%  16.2%     1.4 | average  +8.2%, loss  +7.2 -
+every 2, 3 open at most, payouts first                 99,779     3,983  48.4%      -956   319,727     977   956   56.8%  13.9%     1.4 | average  +9.8%, loss  +4.3 -
+every 3, 3 open at most, payouts first                 99,643     7,982  45.8%      -956   308,819   1,635   956   53.8%  12.6%     1.4 | average  +9.7%, loss  +1.8 -
+every 5, 3 open at most, payouts first                 96,028    20,814  42.4%      -956   289,644   1,202   855   46.8%  11.1%     1.6 | average  +5.7%, loss  -1.6 better
+every 7, 3 open at most, payouts first                 88,980    25,802  39.4%      -914   251,757     884   754   42.6%   9.0%     1.7 | average  -2.1%, loss  -4.6 -
+every 10, 3 open at most, payouts first                81,365    25,529  37.5%      -909   242,509     444   704   40.2%   6.8%     2.0 | average -10.5%, loss  -6.5 -
+every 14, 3 open at most, payouts first                73,028    14,147  39.0%      -908   223,708     158   654   39.1%   6.2%     2.2 | average -19.6%, loss  -5.0 -
+every 21, 3 open at most, payouts first                64,741     9,407  38.3%      -908   198,668      -5   604   34.2%   5.9%     2.8 | average -28.8%, loss  -5.7 -
+every 1, 5 open at most, payouts first                 95,525      -876  55.9%      -956   329,288    -867   956   65.0%  25.3%     1.1 | average  +5.1%, loss +11.9 -
+every 2, 5 open at most, payouts first                 92,109      -871  53.0%      -956   312,844    -298   956   62.8%  22.6%     1.2 | average  +1.4%, loss  +9.0 -
+every 3, 5 open at most, payouts first                 94,939     1,623  49.2%      -956   304,443     759   956   59.6%  17.6%     1.3 | average  +4.5%, loss  +5.2 -
+every 5, 5 open at most, payouts first                 95,433     9,995  45.0%      -956   295,288   1,260   956   50.6%  13.2%     1.5 | average  +5.0%, loss  +1.0 -
+every 7, 5 open at most, payouts first                 89,413    22,963  40.0%      -914   259,226     858   805   44.4%   9.2%     1.7 | average  -1.6%, loss  -4.0 -
+every 10, 5 open at most, payouts first                81,238    25,386  37.8%      -910   244,558     466   704   40.8%   7.3%     2.0 | average -10.6%, loss  -6.2 -
+every 14, 5 open at most, payouts first                73,367    14,460  39.1%      -908   224,462     171   654   39.1%   6.1%     2.2 | average -19.3%, loss  -4.8 -
+every 21, 5 open at most, payouts first                64,688     9,357  38.4%      -908   198,668      -7   604   34.3%   5.9%     2.8 | average -28.8%, loss  -5.6 -
+
+With Topstep's call-up, design, the full edge
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 1, 1 open at most, your own money first         121,768   118,532  33.2%      -904   269,040   5,138   956   71.4%   2.5%     1.9 | average  -3.8%, loss +10.2 -
+every 2, 1 open at most, your own money first         123,880   123,656  30.9%      -904   272,614   5,249   956   68.5%   2.5%     1.9 | average  -2.1%, loss  +7.9 -
+every 3, 1 open at most, your own money first         124,593   125,469  28.4%      -903   266,556   4,918   956   63.9%   2.5%     1.9 | average  -1.6%, loss  +5.4 -
+every 5, 1 open at most, your own money first         123,855   126,724  24.6%      -900   255,641   4,484   956   51.8%   2.5%     1.9 | average  -2.2%, loss  +1.6 -
+every 7, 1 open at most, your own money first         120,744   122,155  21.8%      -894   252,277   3,528   805   39.6%   2.2%     1.9 | average  -4.6%, loss  -1.2 -
+every 10, 1 open at most, your own money first        113,129   112,763  20.9%      -895   237,959   2,384   704   23.4%   2.8%     1.9 | average -10.6%, loss  -2.1 -
+every 14, 1 open at most, your own money first        107,498   102,383  19.7%      -893   229,264   1,732   604   20.3%   2.6%     2.1 | average -15.1%, loss  -3.2 -
+every 21, 1 open at most, your own money first         97,617    86,831  21.1%      -892   221,989     799   453   19.7%   2.8%     2.2 | average -22.9%, loss  -1.9 -
+every 1, 2 open at most, your own money first         126,415   127,328  33.5%      -908   281,774   7,740   956   73.0%   6.4%     1.4 | average  -0.1%, loss +10.5 -
+every 2, 2 open at most, your own money first         129,487   129,555  30.6%      -905   283,437   8,632   956   69.7%   6.1%     1.4 | average  +2.3%, loss  +7.6 -
+every 3, 2 open at most, your own money first         129,901   134,426  29.0%      -906   280,183   7,596   956   65.0%   6.5%     1.4 | average  +2.6%, loss  +6.1 -
+every 5, 2 open at most, your own money first         129,365   132,908  25.1%      -903   264,865   5,880   956   55.5%   5.4%     1.4 | average  +2.2%, loss  +2.2 -
+every 7, 2 open at most, your own money first         123,822   126,664  23.1%      -900   255,891   4,408   905   47.3%   4.7%     1.5 | average  -2.2%, loss  +0.1 -
+every 10, 2 open at most, your own money first        115,980   115,329  23.3%      -899   244,009   3,276   754   37.5%   3.4%     1.6 | average  -8.4%, loss  +0.4 -
+every 14, 2 open at most, your own money first        111,295   110,740  21.3%      -895   236,549   2,226   704   23.6%   2.9%     1.8 | average -12.1%, loss  -1.7 -
+every 21, 2 open at most, your own money first        102,525    95,571  20.8%      -894   225,588   1,197   503   21.9%   3.0%     1.9 | average -19.0%, loss  -2.2 -
+every 1, 3 open at most, your own money first         125,064   123,433  35.2%      -956   284,963   7,129   956   71.2%  10.9%     1.2 | average  -1.2%, loss +12.2 -
+every 2, 3 open at most, your own money first         128,120   127,842  32.8%      -956   285,512   7,957   956   69.5%  10.5%     1.2 | average  +1.2%, loss  +9.8 -
+every 3, 3 open at most, your own money first         130,731   134,372  30.2%      -912   280,068   8,227   956   66.6%   9.0%     1.2 | average  +3.3%, loss  +7.2 -
+every 5, 3 open at most, your own money first         128,945   134,688  26.3%      -907   268,480   6,630   956   58.1%   7.0%     1.4 | average  +1.9%, loss  +3.4 -
+every 7, 3 open at most, your own money first         126,351   131,826  22.6%      -902   259,532   4,542   905   50.0%   5.1%     1.4 | average  -0.2%, loss  -0.4 -
+every 10, 3 open at most, your own money first        116,886   115,498  23.4%      -899   243,969   3,575   805   41.8%   4.5%     1.6 | average  -7.7%, loss  +0.5 -
+every 14, 3 open at most, your own money first        111,632   111,069  21.3%      -896   237,341   2,243   704   24.1%   3.0%     1.7 | average -11.8%, loss  -1.6 -
+every 21, 3 open at most, your own money first        103,032    96,022  20.6%      -893   226,234   1,238   503   22.0%   3.1%     1.9 | average -18.6%, loss  -2.4 -
+every 1, 5 open at most, your own money first         120,811   113,389  38.6%      -956   283,812   5,894   956   69.2%  20.0%     1.0 | average  -4.6%, loss +15.7 -
+every 2, 5 open at most, your own money first         121,024   114,933  36.8%      -956   283,888   6,298   956   70.0%  16.9%     1.1 | average  -4.4%, loss +13.8 -
+every 3, 5 open at most, your own money first         125,363   126,712  33.1%      -956   279,555   7,986   956   67.9%  13.2%     1.2 | average  -1.0%, loss +10.2 -
+every 5, 5 open at most, your own money first         128,305   131,147  27.2%      -912   272,528   6,016   956   59.1%   9.0%     1.3 | average  +1.4%, loss  +4.3 -
+every 7, 5 open at most, your own money first [as now]  126,579   131,971  22.9%      -901   257,894   4,784   956   51.3%   5.6%     1.4
+every 10, 5 open at most, your own money first        117,309   116,289  23.3%      -899   244,063   3,572   805   43.0%   4.5%     1.6 | average  -7.3%, loss  +0.4 -
+every 14, 5 open at most, your own money first        111,686   111,448  21.4%      -897   237,154   2,266   704   24.1%   3.2%     1.7 | average -11.8%, loss  -1.5 -
+every 21, 5 open at most, your own money first        102,939    95,879  20.6%      -893   226,234   1,229   503   22.1%   3.0%     1.9 | average -18.7%, loss  -2.4 -
+every 1, 1 open at most, payouts first                124,065   125,927  29.4%      -901   269,267   5,290   604   36.2%   2.5%     1.9 | average  -2.0%, loss  +6.4 -
+every 2, 1 open at most, payouts first                126,429   126,327  25.2%      -898   268,747   5,306   553   30.9%   2.5%     1.9 | average  -0.1%, loss  +2.3 -
+every 3, 1 open at most, payouts first                128,650   131,049  21.5%      -896   262,637   5,034   453   25.9%   2.5%     1.9 | average  +1.6%, loss  -1.5 -
+every 5, 1 open at most, payouts first                125,029   125,932  17.7%      -890   250,694   4,235   352   19.7%   2.5%     1.9 | average  -1.2%, loss  -5.3 -
+every 7, 1 open at most, payouts first                121,507   121,129  15.4%      -884   245,813   3,108   252   16.0%   2.2%     1.9 | average  -4.0%, loss  -7.5 -
+every 10, 1 open at most, payouts first               111,953   106,145  14.8%      -881   231,829   2,123   252   14.6%   2.8%     1.9 | average -11.6%, loss  -8.2 -
+every 14, 1 open at most, payouts first               103,166    93,972  16.1%      -881   225,382   1,350   252   15.3%   2.6%     2.1 | average -18.5%, loss  -6.9 -
+every 21, 1 open at most, payouts first                95,348    83,651  18.6%      -879   215,932     536   252   14.4%   2.8%     2.2 | average -24.7%, loss  -4.4 -
+every 1, 2 open at most, payouts first                129,380   132,311  30.1%      -906   281,149   7,911   654   38.6%   6.4%     1.4 | average  +2.2%, loss  +7.1 -
+every 2, 2 open at most, payouts first                133,027   134,275  26.8%      -903   279,249   8,120   604   34.2%   6.1%     1.4 | average  +5.1%, loss  +3.9 -
+every 3, 2 open at most, payouts first                132,241   137,237  25.1%      -904   278,769   7,257   503   30.2%   6.5%     1.4 | average  +4.5%, loss  +2.2 -
+every 5, 2 open at most, payouts first                129,657   133,376  21.3%      -900   264,886   5,279   402   24.7%   5.4%     1.4 | average  +2.4%, loss  -1.6 -
+every 7, 2 open at most, payouts first                126,010   128,642  18.0%      -897   253,338   4,216   352   21.4%   4.7%     1.5 | average  -0.4%, loss  -5.0 -
+every 10, 2 open at most, payouts first               118,067   116,419  17.3%      -889   239,473   2,870   352   19.4%   3.4%     1.6 | average  -6.7%, loss  -5.7 -
+every 14, 2 open at most, payouts first               109,054   106,094  18.2%      -890   232,504   1,906   302   18.9%   2.9%     1.8 | average -13.8%, loss  -4.8 -
+every 21, 2 open at most, payouts first               100,337    92,692  18.0%      -887   222,263     929   302   17.2%   3.0%     1.9 | average -20.7%, loss  -5.0 -
+every 1, 3 open at most, payouts first                126,298   127,820  33.4%      -956   283,016   7,619   754   42.9%  10.9%     1.2 | average  -0.2%, loss +10.4 -
+every 2, 3 open at most, payouts first                130,016   133,397  30.6%      -956   281,697   7,834   704   39.8%  10.5%     1.2 | average  +2.7%, loss  +7.6 -
+every 3, 3 open at most, payouts first                132,040   136,092  27.6%      -912   278,476   8,242   654   35.4%   9.0%     1.2 | average  +4.3%, loss  +4.7 -
+every 5, 3 open at most, payouts first                129,768   133,518  22.9%      -905   267,229   5,939   503   28.9%   7.0%     1.4 | average  +2.5%, loss  +0.0 -
+every 7, 3 open at most, payouts first                126,931   130,761  19.1%      -897   256,707   4,231   402   23.2%   5.1%     1.4 | average  +0.3%, loss  -3.9 better
+every 10, 3 open at most, payouts first               119,008   117,068  17.8%      -893   239,445   3,224   352   20.6%   4.5%     1.6 | average  -6.0%, loss  -5.2 -
+every 14, 3 open at most, payouts first               110,224   106,410  18.0%      -891   233,552   2,042   302   19.6%   3.0%     1.7 | average -12.9%, loss  -5.0 -
+every 21, 3 open at most, payouts first               100,605    92,692  18.1%      -887   223,248     958   302   17.5%   3.1%     1.9 | average -20.5%, loss  -4.9 -
+every 1, 5 open at most, payouts first                121,647   113,984  38.0%      -956   284,924   5,910   956   50.4%  20.0%     1.0 | average  -3.9%, loss +15.0 -
+every 2, 5 open at most, payouts first                122,694   119,217  35.4%      -956   283,947   6,670   855   48.1%  16.9%     1.1 | average  -3.1%, loss +12.4 -
+every 3, 5 open at most, payouts first                126,461   128,417  31.4%      -956   279,330   7,781   754   43.6%  13.2%     1.2 | average  -0.1%, loss  +8.4 -
+every 5, 5 open at most, payouts first                129,303   132,080  24.1%      -910   270,270   5,401   553   31.6%   9.0%     1.3 | average  +2.2%, loss  +1.1 -
+every 7, 5 open at most, payouts first                127,678   131,850  19.6%      -896   256,549   4,662   453   25.1%   5.6%     1.4 | average  +0.9%, loss  -3.4 better
+every 10, 5 open at most, payouts first               118,927   117,244  18.1%      -893   239,927   3,200   352   21.3%   4.5%     1.6 | average  -6.0%, loss  -4.9 -
+every 14, 5 open at most, payouts first               110,393   106,531  17.9%      -890   233,231   2,083   302   19.4%   3.2%     1.7 | average -12.8%, loss  -5.1 -
+every 21, 5 open at most, payouts first               100,652    92,843  18.1%      -886   222,635     958   302   17.4%   3.0%     1.9 | average -20.5%, loss  -4.9 -
+
+With Topstep's call-up, design, a quarter of the edge gone
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 1, 1 open at most, your own money first          58,926       670  49.7%      -908   183,950     261   956   77.7%   3.5%     2.2 | average  +3.1%, loss  +5.6 -
+every 2, 1 open at most, your own money first          58,360     3,256  48.2%      -907   177,330     381   956   78.0%   3.5%     2.2 | average  +2.1%, loss  +4.1 -
+every 3, 1 open at most, your own money first          59,919     5,129  45.7%      -906   177,454     740   956   75.1%   3.5%     2.2 | average  +4.9%, loss  +1.7 -
+every 5, 1 open at most, your own money first          57,153     6,315  44.1%      -906   170,728     825   956   65.8%   3.1%     2.2 | average  +0.0%, loss  +0.1 -
+every 7, 1 open at most, your own money first          55,271    10,932  41.5%      -906   159,046     676   956   58.7%   3.4%     2.3 | average  -3.3%, loss  -2.6 -
+every 10, 1 open at most, your own money first         52,827    10,947  41.1%      -905   151,731     322   855   43.2%   4.1%     2.3 | average  -7.5%, loss  -2.9 -
+every 14, 1 open at most, your own money first         48,830    12,046  38.9%      -906   142,296     -24   704   37.8%   3.9%     2.5 | average -14.5%, loss  -5.1 -
+every 21, 1 open at most, your own money first         45,727     9,339  38.0%      -905   137,819    -131   654   33.9%   4.5%     2.8 | average -20.0%, loss  -6.1 -
+every 1, 2 open at most, your own money first          58,801      -868  51.8%      -920   187,517     224   956   82.6%  10.0%     1.6 | average  +2.9%, loss  +7.8 -
+every 2, 2 open at most, your own money first          59,159      -866  50.5%      -916   188,213     704   956   79.8%   9.8%     1.6 | average  +3.5%, loss  +6.5 -
+every 3, 2 open at most, your own money first          60,940     3,789  47.9%      -915   191,165   1,142   956   77.3%   9.2%     1.6 | average  +6.7%, loss  +3.8 -
+every 5, 2 open at most, your own money first          58,942     7,904  45.6%      -913   178,083   1,184   956   72.2%   8.1%     1.6 | average  +3.2%, loss  +1.6 -
+every 7, 2 open at most, your own money first          57,796    13,302  41.9%      -912   169,766   1,058   956   65.1%   8.1%     1.7 | average  +1.1%, loss  -2.2 better
+every 10, 2 open at most, your own money first         52,845     6,525  43.8%      -911   156,242     776   956   57.1%   6.9%     2.1 | average  -7.5%, loss  -0.3 -
+every 14, 2 open at most, your own money first         49,501     7,060  43.2%      -909   147,867     209   805   44.8%   5.7%     2.2 | average -13.4%, loss  -0.8 -
+every 21, 2 open at most, your own money first         45,939     8,518  40.5%      -909   140,631    -147   704   40.2%   5.8%     2.8 | average -19.6%, loss  -3.6 -
+every 1, 3 open at most, your own money first          57,396      -871  53.2%      -956   189,150    -328   956   81.4%  16.2%     1.4 | average  +0.4%, loss  +9.2 -
+every 2, 3 open at most, your own money first          59,043      -866  50.9%      -956   186,933     549   956   79.5%  13.9%     1.4 | average  +3.3%, loss  +6.9 -
+every 3, 3 open at most, your own money first          60,601     2,608  48.6%      -956   186,204   1,387   956   78.2%  12.6%     1.4 | average  +6.1%, loss  +4.6 -
+every 5, 3 open at most, your own money first          59,397     4,651  46.3%      -956   182,415   1,251   956   72.8%  11.1%     1.6 | average  +3.9%, loss  +2.3 -
+every 7, 3 open at most, your own money first          57,668    12,906  42.8%      -914   165,344   1,141   956   67.9%   9.0%     1.7 | average  +0.9%, loss  -1.3 -
+every 10, 3 open at most, your own money first         53,299     6,566  44.4%      -911   156,265     763   956   62.6%   6.8%     2.0 | average  -6.7%, loss  +0.4 -
+every 14, 3 open at most, your own money first         49,410     6,721  43.5%      -909   148,876     249   805   45.2%   6.2%     2.2 | average -13.5%, loss  -0.6 -
+every 21, 3 open at most, your own money first         46,027     8,806  40.4%      -910   140,531    -143   704   40.2%   5.9%     2.8 | average -19.4%, loss  -3.6 -
+every 1, 5 open at most, your own money first          56,204      -877  56.0%      -956   191,045    -868   956   79.9%  25.3%     1.1 | average  -1.6%, loss +12.0 -
+every 2, 5 open at most, your own money first          54,569      -875  55.0%      -956   181,367    -702   956   79.3%  22.6%     1.2 | average  -4.5%, loss +11.0 -
+every 3, 5 open at most, your own money first          58,221      -868  51.2%      -956   185,975     584   956   79.1%  17.6%     1.3 | average  +1.9%, loss  +7.2 -
+every 5, 5 open at most, your own money first          58,967     2,979  48.3%      -956   184,451   1,119   956   73.7%  13.2%     1.5 | average  +3.2%, loss  +4.2 -
+every 7, 5 open at most, your own money first [as now]   57,140     9,772  44.0%      -915   165,805   1,138   956   68.6%   9.2%     1.7
+every 10, 5 open at most, your own money first         53,436     7,669  43.9%      -912   155,885     800   956   63.8%   7.3%     2.0 | average  -6.5%, loss  -0.2 -
+every 14, 5 open at most, your own money first         49,582     7,103  43.3%      -909   149,183     297   805   45.1%   6.1%     2.2 | average -13.2%, loss  -0.8 -
+every 21, 5 open at most, your own money first         45,986     8,761  40.5%      -909   140,531    -144   704   40.3%   5.9%     2.8 | average -19.5%, loss  -3.6 -
+every 1, 1 open at most, payouts first                 59,525     6,223  45.4%      -907   180,213     415   956   51.2%   3.5%     2.2 | average  +4.2%, loss  +1.3 -
+every 2, 1 open at most, payouts first                 59,218     8,919  43.0%      -904   172,916     603   905   48.0%   3.5%     2.2 | average  +3.6%, loss  -1.1 better
+every 3, 1 open at most, payouts first                 60,329    17,210  40.0%      -904   173,369     814   805   42.8%   3.5%     2.2 | average  +5.6%, loss  -4.1 better
+every 5, 1 open at most, payouts first                 59,561    24,577  35.6%      -903   167,556     548   604   35.1%   3.1%     2.2 | average  +4.2%, loss  -8.4 better
+every 7, 1 open at most, payouts first                 55,828    21,564  33.9%      -903   155,792     318   553   32.6%   3.4%     2.3 | average  -2.3%, loss -10.2 -
+every 10, 1 open at most, payouts first                52,380    19,333  32.6%      -904   147,859     181   503   30.0%   4.1%     2.3 | average  -8.3%, loss -11.4 -
+every 14, 1 open at most, payouts first                46,740    13,445  35.0%      -903   139,349      64   503   30.3%   3.9%     2.5 | average -18.2%, loss  -9.1 -
+every 21, 1 open at most, payouts first                42,865     6,609  37.1%      -903   133,499      16   553   27.1%   4.5%     2.8 | average -25.0%, loss  -7.0 -
+every 1, 2 open at most, payouts first                 59,947     2,992  48.4%      -920   187,075     894   956   56.0%  10.0%     1.6 | average  +4.9%, loss  +4.4 -
+every 2, 2 open at most, payouts first                 60,477     5,453  45.8%      -916   181,786   1,160   956   53.0%   9.8%     1.6 | average  +5.8%, loss  +1.8 -
+every 3, 2 open at most, payouts first                 60,727     8,919  43.8%      -914   182,348   1,412   905   49.0%   9.2%     1.6 | average  +6.3%, loss  -0.3 better
+every 5, 2 open at most, payouts first                 60,237    18,137  40.4%      -912   173,199   1,084   754   44.0%   8.1%     1.6 | average  +5.4%, loss  -3.7 better
+every 7, 2 open at most, payouts first                 57,500    20,122  38.0%      -912   165,504     817   654   39.3%   8.1%     1.7 | average  +0.6%, loss  -6.1 better
+every 10, 2 open at most, payouts first                53,540    17,669  37.5%      -910   153,247     515   654   39.1%   6.9%     2.1 | average  -6.3%, loss  -6.6 -
+every 14, 2 open at most, payouts first                48,047    10,960  39.5%      -908   144,227     150   654   39.4%   5.7%     2.2 | average -15.9%, loss  -4.5 -
+every 21, 2 open at most, payouts first                43,673     7,681  38.4%      -908   136,575     -10   654   34.2%   5.8%     2.8 | average -23.6%, loss  -5.7 -
+every 1, 3 open at most, payouts first                 58,384      -868  51.2%      -956   188,006      47   956   60.0%  16.2%     1.4 | average  +2.2%, loss  +7.2 -
+every 2, 3 open at most, payouts first                 60,033     3,220  48.4%      -956   188,016     977   956   56.8%  13.9%     1.4 | average  +5.1%, loss  +4.3 -
+every 3, 3 open at most, payouts first                 61,163     5,492  46.1%      -956   182,719   1,635   956   53.9%  12.6%     1.4 | average  +7.0%, loss  +2.1 -
+every 5, 3 open at most, payouts first                 60,526    14,544  42.5%      -956   178,180   1,202   855   46.9%  11.1%     1.6 | average  +5.9%, loss  -1.6 better
+every 7, 3 open at most, payouts first                 57,523    18,832  39.5%      -914   161,381     884   754   42.6%   9.0%     1.7 | average  +0.7%, loss  -4.5 better
+every 10, 3 open at most, payouts first                53,483    17,757  37.6%      -909   154,943     444   704   40.2%   6.8%     2.0 | average  -6.4%, loss  -6.4 -
+every 14, 3 open at most, payouts first                49,082    11,644  39.0%      -908   148,580     158   654   39.1%   6.2%     2.2 | average -14.1%, loss  -5.0 -
+every 21, 3 open at most, payouts first                43,978     7,917  38.2%      -908   137,210      -5   604   34.2%   5.9%     2.8 | average -23.0%, loss  -5.8 -
+every 1, 5 open at most, payouts first                 55,479      -876  56.0%      -956   189,408    -867   956   65.0%  25.3%     1.1 | average  -2.9%, loss +11.9 -
+every 2, 5 open at most, payouts first                 54,961      -871  53.1%      -956   181,943    -298   956   62.8%  22.6%     1.2 | average  -3.8%, loss  +9.1 -
+every 3, 5 open at most, payouts first                 57,953     1,007  49.4%      -956   182,408     759   956   59.6%  17.6%     1.3 | average  +1.4%, loss  +5.3 -
+every 5, 5 open at most, payouts first                 59,674     6,817  45.1%      -956   180,856   1,260   956   50.8%  13.2%     1.5 | average  +4.4%, loss  +1.1 -
+every 7, 5 open at most, payouts first                 57,302    18,300  40.1%      -914   165,382     858   805   44.5%   9.2%     1.7 | average  +0.3%, loss  -4.0 better
+every 10, 5 open at most, payouts first                53,603    18,088  37.9%      -910   155,325     466   704   40.8%   7.3%     2.0 | average  -6.2%, loss  -6.2 -
+every 14, 5 open at most, payouts first                49,113    11,811  39.1%      -908   147,676     171   654   39.1%   6.1%     2.2 | average -14.0%, loss  -4.9 -
+every 21, 5 open at most, payouts first                43,930     7,842  38.3%      -908   137,210      -7   604   34.3%   5.9%     2.8 | average -23.1%, loss  -5.8 -
+
+better on the design histories in all four settings: 0 of 63; their average with call-ups, both edges (as now: 91,860)
+
+nothing is confirmed: every 7 sessions stays

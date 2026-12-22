@@ -1,0 +1,37 @@
+every,open_at_most,pays,where,edge,call_ups,average_usd,typical_usd,loses_pct,worst_tenth_usd,best_tenth_usd,year1_usd,own_usd,used_up_pct,never_paid_pct
+7,5,your own money first,histories of 2022-26,the full edge,no,175238,163468,19.1,-893,379128,6236,855,45.9,3.8
+7,5,payouts first,histories of 2022-26,the full edge,no,177041,164794,15.6,-888,369528,5524,402,19.6,3.8
+5,2,payouts first,histories of 2022-26,the full edge,no,188161,172544,15.8,-891,398028,7538,402,19.8,3.8
+5,3,payouts first,histories of 2022-26,the full edge,no,186168,171961,18.9,-899,394481,7836,453,24.3,5.5
+7,5,your own money first,histories of 2022-26,a quarter of the edge gone,no,92127,51929,33.4,-906,254970,2555,956,59.5,6.0
+7,5,payouts first,histories of 2022-26,a quarter of the edge gone,no,93846,58060,29.3,-905,254368,2391,553,32.7,6.0
+5,2,payouts first,histories of 2022-26,a quarter of the edge gone,no,97570,63257,29.8,-905,266090,3027,553,33.2,5.9
+5,3,payouts first,histories of 2022-26,a quarter of the edge gone,no,98224,59900,31.9,-910,264466,3383,654,36.4,7.8
+7,5,your own money first,histories of 2022-26,the full edge,yes,120012,121058,19.2,-893,247866,6236,855,45.9,3.8
+7,5,payouts first,histories of 2022-26,the full edge,yes,121758,122690,15.7,-888,243281,5524,402,19.6,3.8
+5,2,payouts first,histories of 2022-26,the full edge,yes,126943,127571,15.9,-891,252969,7538,402,19.8,3.8
+5,3,payouts first,histories of 2022-26,the full edge,yes,125215,126860,19.1,-899,253483,7836,453,24.4,5.5
+7,5,your own money first,histories of 2022-26,a quarter of the edge gone,yes,63334,39546,33.5,-906,171707,2555,956,59.5,6.0
+7,5,payouts first,histories of 2022-26,a quarter of the edge gone,yes,65099,46328,29.5,-905,170521,2391,553,32.8,6.0
+5,2,payouts first,histories of 2022-26,a quarter of the edge gone,yes,67476,47916,29.8,-905,174521,3027,553,33.2,5.9
+5,3,payouts first,histories of 2022-26,a quarter of the edge gone,yes,67490,44743,32.0,-910,176176,3383,654,36.4,7.8
+7,5,your own money first,histories of all sessions,the full edge,yes,119533,119977,21.8,-900,246397,5548,905,49.6,5.0
+7,5,payouts first,histories of all sessions,the full edge,yes,121199,119737,17.8,-894,245758,5204,402,22.6,5.0
+5,2,payouts first,histories of all sessions,the full edge,yes,125986,124882,17.6,-891,253520,6972,402,22.1,4.0
+5,3,payouts first,histories of all sessions,the full edge,yes,125507,126634,19.8,-898,252024,7123,453,26.2,6.2
+7,5,your own money first,histories of all sessions,a quarter of the edge gone,yes,58926,24526,40.5,-915,168199,1629,956,64.8,9.7
+7,5,payouts first,histories of all sessions,a quarter of the edge gone,yes,60206,30920,35.9,-916,169433,1578,704,39.8,9.7
+5,2,payouts first,histories of all sessions,a quarter of the edge gone,yes,60407,29006,37.2,-912,166196,1897,704,39.9,7.6
+5,3,payouts first,histories of all sessions,a quarter of the edge gone,yes,60055,22734,40.1,-956,169781,1730,805,45.1,10.7
+7,5,your own money first,histories of all sessions,half of the edge gone,yes,21846,-880,64.7,-956,91506,-471,956,80.1,14.0
+7,5,payouts first,histories of all sessions,half of the edge gone,yes,22708,-876,60.8,-956,93698,-216,956,63.2,14.0
+5,2,payouts first,histories of all sessions,half of the edge gone,yes,24586,-876,60.1,-956,97290,-236,956,62.3,12.0
+5,3,payouts first,histories of all sessions,half of the edge gone,yes,23462,-879,63.6,-956,97380,-430,956,66.2,15.6
+7,5,your own money first,histories of all sessions,no edge left,yes,364,-899,93.8,-956,-869,-890,956,97.0,27.9
+7,5,payouts first,histories of all sessions,no edge left,yes,655,-898,92.8,-956,-867,-870,956,92.2,27.9
+5,2,payouts first,histories of all sessions,no edge left,yes,641,-896,92.8,-956,-866,-879,956,92.0,24.1
+5,3,payouts first,histories of all sessions,no edge left,yes,379,-898,93.4,-956,-867,-886,956,92.9,29.0
+7,5,your own money first,the 205 real starts,the full edge,yes,122844,153560,22.4,-903,194697,4223,805,42.9,8.8
+7,5,payouts first,the 205 real starts,the full edge,yes,129984,154021,16.6,-901,194902,4009,453,26.8,8.8
+5,2,payouts first,the 205 real starts,the full edge,yes,121744,148175,23.9,-956,201514,4590,453,27.8,10.7
+5,3,payouts first,the 205 real starts,the full edge,yes,117790,149670,25.9,-956,200890,4099,503,31.2,12.7

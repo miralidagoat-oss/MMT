@@ -1,0 +1,65 @@
+Round 63, looked at after the test: the closest misses with $1,000 of your own money, 2,000 histories a part, 36 months
+payouts first: the business pays for the next evaluation whenever it has the price, your own money only when it hasn't
+
+histories of 2022-26, without Topstep's call-up, the full edge
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 7, 5 open at most, your own money first [as now]  175,238   163,468  19.1%      -893   379,128   6,236   855   45.9%   3.8%     1.3
+every 7, 5 open at most, payouts first                177,041   164,794  15.6%      -888   369,528   5,524   402   19.6%   3.8%     1.3 | average  +1.0%, loss  -3.6 better
+every 5, 2 open at most, payouts first                188,161   172,544  15.8%      -891   398,028   7,538   402   19.8%   3.8%     1.3 | average  +7.4%, loss  -3.2 better
+every 5, 3 open at most, payouts first                186,168   171,961  18.9%      -899   394,481   7,836   453   24.3%   5.5%     1.2 | average  +6.2%, loss  -0.2 better
+
+histories of 2022-26, without Topstep's call-up, a quarter of the edge gone
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 7, 5 open at most, your own money first [as now]   92,127    51,929  33.4%      -906   254,970   2,555   956   59.5%   6.0%     1.4
+every 7, 5 open at most, payouts first                 93,846    58,060  29.3%      -905   254,368   2,391   553   32.7%   6.0%     1.4 | average  +1.9%, loss  -4.1 better
+every 5, 2 open at most, payouts first                 97,570    63,257  29.8%      -905   266,090   3,027   553   33.2%   5.9%     1.4 | average  +5.9%, loss  -3.6 better
+every 5, 3 open at most, payouts first                 98,224    59,900  31.9%      -910   264,466   3,383   654   36.4%   7.8%     1.3 | average  +6.6%, loss  -1.5 better
+
+histories of 2022-26, with Topstep's call-up, the full edge
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 7, 5 open at most, your own money first [as now]  120,012   121,058  19.2%      -893   247,866   6,236   855   45.9%   3.8%     1.3
+every 7, 5 open at most, payouts first                121,758   122,690  15.7%      -888   243,281   5,524   402   19.6%   3.8%     1.3 | average  +1.5%, loss  -3.6 better
+every 5, 2 open at most, payouts first                126,943   127,571  15.9%      -891   252,969   7,538   402   19.8%   3.8%     1.3 | average  +5.8%, loss  -3.3 better
+every 5, 3 open at most, payouts first                125,215   126,860  19.1%      -899   253,483   7,836   453   24.4%   5.5%     1.2 | average  +4.3%, loss  -0.2 better
+
+histories of 2022-26, with Topstep's call-up, a quarter of the edge gone
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 7, 5 open at most, your own money first [as now]   63,334    39,546  33.5%      -906   171,707   2,555   956   59.5%   6.0%     1.4
+every 7, 5 open at most, payouts first                 65,099    46,328  29.5%      -905   170,521   2,391   553   32.8%   6.0%     1.4 | average  +2.8%, loss  -4.0 better
+every 5, 2 open at most, payouts first                 67,476    47,916  29.8%      -905   174,521   3,027   553   33.2%   5.9%     1.4 | average  +6.5%, loss  -3.7 better
+every 5, 3 open at most, payouts first                 67,490    44,743  32.0%      -910   176,176   3,383   654   36.4%   7.8%     1.3 | average  +6.6%, loss  -1.5 better
+
+histories of all sessions, with Topstep's call-up, the full edge
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 7, 5 open at most, your own money first [as now]  119,533   119,977  21.8%      -900   246,397   5,548   905   49.6%   5.0%     1.3
+every 7, 5 open at most, payouts first                121,199   119,737  17.8%      -894   245,758   5,204   402   22.6%   5.0%     1.3 | average  +1.4%, loss  -4.0 better
+every 5, 2 open at most, payouts first                125,986   124,882  17.6%      -891   253,520   6,972   402   22.1%   4.0%     1.2 | average  +5.4%, loss  -4.1 better
+every 5, 3 open at most, payouts first                125,507   126,634  19.8%      -898   252,024   7,123   453   26.2%   6.2%     1.2 | average  +5.0%, loss  -2.0 better
+
+histories of all sessions, with Topstep's call-up, a quarter of the edge gone
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 7, 5 open at most, your own money first [as now]   58,926    24,526  40.5%      -915   168,199   1,629   956   64.8%   9.7%     1.5
+every 7, 5 open at most, payouts first                 60,206    30,920  35.9%      -916   169,433   1,578   704   39.8%   9.7%     1.5 | average  +2.2%, loss  -4.6 better
+every 5, 2 open at most, payouts first                 60,407    29,006  37.2%      -912   166,196   1,897   704   39.9%   7.6%     1.5 | average  +2.5%, loss  -3.3 better
+every 5, 3 open at most, payouts first                 60,055    22,734  40.1%      -956   169,781   1,730   805   45.1%  10.7%     1.4 | average  +1.9%, loss  -0.5 -
+
+histories of all sessions, with Topstep's call-up, half of the edge gone
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 7, 5 open at most, your own money first [as now]   21,846      -880  64.7%      -956    91,506    -471   956   80.1%  14.0%     1.8
+every 7, 5 open at most, payouts first                 22,708      -876  60.8%      -956    93,698    -216   956   63.2%  14.0%     1.8 | average  +3.9%, loss  -3.9 better
+every 5, 2 open at most, payouts first                 24,586      -876  60.1%      -956    97,290    -236   956   62.3%  12.0%     1.7 | average +12.5%, loss  -4.6 better
+every 5, 3 open at most, payouts first                 23,462      -879  63.6%      -956    97,380    -430   956   66.2%  15.6%     1.6 | average  +7.4%, loss  -1.1 better
+
+histories of all sessions, with Topstep's call-up, no edge left
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 7, 5 open at most, your own money first [as now]      364      -899  93.8%      -956      -869    -890   956   97.0%  27.9%     2.1
+every 7, 5 open at most, payouts first                    655      -898  92.8%      -956      -867    -870   956   92.2%  27.9%     2.1 | average +79.8%, loss  -1.0 better
+every 5, 2 open at most, payouts first                    641      -896  92.8%      -956      -866    -879   956   92.0%  24.1%     2.1 | average +76.0%, loss  -1.0 better
+every 5, 3 open at most, payouts first                    379      -898  93.4%      -956      -867    -886   956   92.9%  29.0%     1.8 | average  +4.0%, loss  -0.4 better
+
+the 205 real starts, with Topstep's call-up, the full edge
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 7, 5 open at most, your own money first [as now]  122,844   153,560  22.4%      -903   194,697   4,223   805   42.9%   8.8%     1.2
+every 7, 5 open at most, payouts first                129,984   154,021  16.6%      -901   194,902   4,009   453   26.8%   8.8%     1.2 | average  +5.8%, loss  -5.9 better
+every 5, 2 open at most, payouts first                121,744   148,175  23.9%      -956   201,514   4,590   453   27.8%  10.7%     1.1 | average  -0.9%, loss  +1.5 -
+every 5, 3 open at most, payouts first                117,790   149,670  25.9%      -956   200,890   4,099   503   31.2%  12.7%     1.1 | average  -4.1%, loss  +3.4 -

@@ -659,7 +659,8 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
          pace phase (273 = 9 months), 7 broke below this price, 8 pocket money at most (1e18: no limit), 9 pocket accounts
          open at most in the pocket phase, 10 not used, 11 the firm of the accounts open at the start (0; 1 when firm 0 is
          the other one) and 12 their account type + 1 (0: that firm's starting type) (both for round 62), 13 sessions
-         between firm 0's purchases that the business pays (0: as PRM 1).
+         between firm 0's purchases that the business pays (0: as PRM 1), 14 when PRM 8 stops the pocket: 1 = the business buys
+         instead if there was a payout and it has the price (the repair of Dec 22 2026, round 63), 0 = nothing is bought.
     months: calendar-day offsets at which the running totals are stored. Returns (row, table, per-type counts)."""
     NF = LV.shape[0]
     tax, pace, latch_at, cash0 = PRM[0], int(PRM[1]), PRM[2], PRM[3]
@@ -741,6 +742,8 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
                             c = lucid25
                         elif level[f] == 0 or not latch:
                             c, pocket = lucid25, True
+                        if PRM[14] > 0 and pocket and not own and own_total + T[c, FLAT] + T[c, MONTHLY] > PRM[8]:
+                            pocket = spare < _need(T, state, firm, typ, f, c, na, lucid25, topstep25)
                         if k - last_lu < (pace if pocket else pace_biz):
                             c = -1
                 elif not own:
@@ -973,7 +976,7 @@ NEVER = 1e9
 
 
 def base_prm():
-    p = np.zeros(14)
+    p = np.zeros(15)
     p[0], p[1], p[2], p[6], p[7], p[8], p[9] = 0.30, 7, 2000.0, 272.5, 50.30, 1e18, 5
     return p
 

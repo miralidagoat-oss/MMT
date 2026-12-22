@@ -1,0 +1,33 @@
+every,open_at_most,pays,edge,average_usd,typical_usd,loses_pct,worst_tenth_usd,best_tenth_usd,year1_usd,own_usd,used_up_pct,never_paid_pct,first_payout_month
+1,5,your own money first,the full edge,112886,99033,38.4,-956,270781,7492,956,69.2,18.1,1.0
+2,5,your own money first,the full edge,117318,110078,34.2,-956,270308,9744,956,66.7,14.8,1.0
+3,5,your own money first,the full edge,120173,117177,31.2,-956,266903,9906,956,65.0,12.2,1.1
+5,5,your own money first,the full edge,122820,123163,25.1,-907,264264,7970,956,59.4,7.2,1.2
+7,5,your own money first,the full edge,119533,119977,21.8,-900,246397,5548,905,49.6,5.0,1.3
+10,5,your own money first,the full edge,112142,112411,20.9,-894,234780,3586,754,41.0,2.5,1.4
+14,5,your own money first,the full edge,106668,105105,18.4,-892,220031,2549,704,20.8,2.8,1.5
+21,5,your own money first,the full edge,101602,97465,16.8,-887,216293,1579,503,17.6,1.4,1.7
+1,5,your own money first,a quarter of the edge gone,53678,-876,55.1,-956,177459,-870,956,79.3,25.2,1.0
+2,5,your own money first,a quarter of the edge gone,56444,-869,51.4,-956,176854,19,956,78.1,20.4,1.1
+3,5,your own money first,a quarter of the edge gone,57004,2561,48.9,-956,174823,1328,956,77.0,17.4,1.2
+5,5,your own money first,a quarter of the edge gone,58166,7889,45.2,-956,170084,1831,956,73.6,12.4,1.3
+7,5,your own money first,a quarter of the edge gone,58926,24526,40.5,-915,168199,1629,956,64.8,9.7,1.5
+10,5,your own money first,a quarter of the edge gone,52458,13826,41.7,-909,154859,1035,956,60.0,6.5,1.7
+14,5,your own money first,a quarter of the edge gone,52167,20341,37.1,-906,149080,703,704,40.1,5.2,2.1
+21,5,your own money first,a quarter of the edge gone,49638,19539,35.4,-903,143994,-32,654,34.8,2.9,2.7
+1,5,your own money first,half of the edge gone,20321,-896,73.4,-956,94290,-890,956,87.4,31.8,1.1
+2,5,your own money first,half of the edge gone,21721,-891,71.2,-956,96274,-884,956,87.0,27.2,1.2
+3,5,your own money first,half of the edge gone,21308,-889,71.1,-956,98622,-879,956,87.2,24.1,1.2
+5,5,your own money first,half of the edge gone,22021,-884,67.7,-956,93969,-871,956,85.0,18.1,1.5
+7,5,your own money first,half of the edge gone,21846,-880,64.7,-956,91506,-471,956,80.1,14.0,1.8
+10,5,your own money first,half of the edge gone,20643,-879,63.9,-956,84271,-297,956,77.8,10.2,2.1
+14,5,your own money first,half of the edge gone,20099,-875,61.3,-914,82045,-350,956,62.2,8.3,2.6
+21,5,your own money first,half of the edge gone,19222,-871,60.4,-913,77305,-422,956,56.0,7.5,3.1
+1,5,your own money first,no edge left,226,-911,95.8,-956,-871,-909,956,97.5,45.7,1.1
+2,5,your own money first,no edge left,98,-908,96.2,-956,-871,-906,956,98.2,42.8,1.2
+3,5,your own money first,no edge left,-21,-906,95.8,-956,-873,-904,956,98.0,37.9,1.4
+5,5,your own money first,no edge left,231,-901,94.9,-956,-869,-897,956,97.5,31.2,1.7
+7,5,your own money first,no edge left,364,-899,93.8,-956,-869,-890,956,97.0,27.9,2.1
+10,5,your own money first,no edge left,564,-894,93.3,-956,-867,-879,956,95.8,22.4,2.6
+14,5,your own money first,no edge left,568,-894,92.5,-956,-866,-716,956,91.3,20.3,3.5
+21,5,your own money first,no edge left,684,-891,92.3,-956,-666,-517,956,88.9,18.1,4.7

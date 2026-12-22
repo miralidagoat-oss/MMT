@@ -1,0 +1,257 @@
+every,open_at_most,pays,part,edge,call_ups,average_usd,typical_usd,loses_pct,year1_usd,own_usd,used_up_pct,never_paid_pct,first_payout_month,better
+1,1,your own money first,design,the full edge,no,202804,180915,33.2,5138,956,71.4,2.5,1.9,no
+2,1,your own money first,design,the full edge,no,203660,187696,30.9,5279,956,68.5,2.5,1.9,no
+3,1,your own money first,design,the full edge,no,204353,189465,28.3,4918,956,63.9,2.5,1.9,no
+5,1,your own money first,design,the full edge,no,198639,188082,24.6,4484,956,51.8,2.5,1.9,no
+7,1,your own money first,design,the full edge,no,192178,182521,21.8,3528,805,39.6,2.2,1.9,no
+10,1,your own money first,design,the full edge,no,175289,157286,20.9,2384,704,23.4,2.8,1.9,no
+14,1,your own money first,design,the full edge,no,165657,144141,19.7,1732,604,20.3,2.6,2.1,no
+21,1,your own money first,design,the full edge,no,148699,118366,21.0,799,453,19.7,2.8,2.2,no
+1,2,your own money first,design,the full edge,no,212609,196744,33.4,7740,956,72.9,6.4,1.4,no
+2,2,your own money first,design,the full edge,no,215069,200403,30.6,8632,956,69.7,6.1,1.4,no
+3,2,your own money first,design,the full edge,no,215531,202834,29.0,7596,956,65.0,6.5,1.4,no
+5,2,your own money first,design,the full edge,no,210900,200928,25.1,5880,956,55.5,5.4,1.4,no
+7,2,your own money first,design,the full edge,no,199621,189254,23.0,4408,905,47.3,4.7,1.5,no
+10,2,your own money first,design,the full edge,no,182563,170379,23.3,3276,754,37.5,3.4,1.6,no
+14,2,your own money first,design,the full edge,no,170328,155815,21.3,2226,704,23.6,2.9,1.8,no
+21,2,your own money first,design,the full edge,no,155389,131540,20.8,1197,503,21.9,3.0,1.9,no
+1,3,your own money first,design,the full edge,no,211451,188583,35.1,7129,956,71.2,10.9,1.2,no
+2,3,your own money first,design,the full edge,no,215919,197301,32.8,7963,956,69.5,10.5,1.2,no
+3,3,your own money first,design,the full edge,no,219943,209489,30.0,8312,956,66.6,9.0,1.2,no
+5,3,your own money first,design,the full edge,no,209827,201438,26.3,6630,956,58.1,7.0,1.4,no
+7,3,your own money first,design,the full edge,no,203402,192984,22.6,4542,905,50.0,5.1,1.4,no
+10,3,your own money first,design,the full edge,no,185419,173381,23.3,3575,805,41.8,4.5,1.6,no
+14,3,your own money first,design,the full edge,no,172249,156755,21.3,2243,704,24.1,3.0,1.7,no
+21,3,your own money first,design,the full edge,no,156499,133457,20.5,1238,503,22.0,3.1,1.9,no
+1,5,your own money first,design,the full edge,no,206289,167934,38.6,5900,956,69.2,20.0,1.0,no
+2,5,your own money first,design,the full edge,no,203637,172362,36.8,6298,956,70.0,16.9,1.1,no
+3,5,your own money first,design,the full edge,no,209884,185737,33.1,7986,956,67.9,13.2,1.2,no
+5,5,your own money first,design,the full edge,no,208765,198817,27.2,6016,956,59.1,9.0,1.3,no
+7,5,your own money first,design,the full edge,no,203320,193612,22.9,4784,956,51.3,5.6,1.4,
+10,5,your own money first,design,the full edge,no,186381,175826,23.2,3572,805,43.0,4.5,1.6,no
+14,5,your own money first,design,the full edge,no,172208,157858,21.4,2266,704,24.1,3.2,1.7,no
+21,5,your own money first,design,the full edge,no,156290,133050,20.5,1229,503,22.1,3.0,1.9,no
+1,1,payouts first,design,the full edge,no,204830,187348,29.3,5290,604,36.2,2.5,1.9,no
+2,1,payouts first,design,the full edge,no,208122,191232,25.2,5308,553,30.9,2.5,1.9,no
+3,1,payouts first,design,the full edge,no,208632,194178,21.5,5034,453,25.9,2.5,1.9,no
+5,1,payouts first,design,the full edge,no,198106,185617,17.7,4235,352,19.7,2.5,1.9,no
+7,1,payouts first,design,the full edge,no,189070,177558,15.4,3108,252,16.0,2.2,1.9,no
+10,1,payouts first,design,the full edge,no,170921,144563,14.8,2123,252,14.6,2.8,1.9,no
+14,1,payouts first,design,the full edge,no,156357,131148,16.1,1350,252,15.3,2.6,2.1,no
+21,1,payouts first,design,the full edge,no,144766,109837,18.6,536,252,14.4,2.8,2.2,no
+1,2,payouts first,design,the full edge,no,214889,203629,30.0,7911,654,38.6,6.4,1.4,no
+2,2,payouts first,design,the full edge,no,219640,208681,26.7,8120,604,34.2,6.1,1.4,no
+3,2,payouts first,design,the full edge,no,216716,205149,25.1,7257,503,30.2,6.5,1.4,no
+5,2,payouts first,design,the full edge,no,209654,198451,21.3,5279,402,24.7,5.4,1.4,yes
+7,2,payouts first,design,the full edge,no,200684,189785,18.0,4216,352,21.4,4.7,1.5,no
+10,2,payouts first,design,the full edge,no,184336,172827,17.2,2870,352,19.4,3.4,1.6,no
+14,2,payouts first,design,the full edge,no,165476,148530,18.2,1906,302,18.9,2.9,1.8,no
+21,2,payouts first,design,the full edge,no,150634,123681,18.0,929,302,17.2,3.0,1.9,no
+1,3,payouts first,design,the full edge,no,212058,194944,33.2,7619,754,42.9,10.9,1.2,no
+2,3,payouts first,design,the full edge,no,218522,199702,30.6,7834,704,39.8,10.5,1.2,no
+3,3,payouts first,design,the full edge,no,218858,208044,27.6,8250,654,35.4,9.0,1.2,no
+5,3,payouts first,design,the full edge,no,209990,200412,22.9,5939,503,28.9,7.0,1.4,yes
+7,3,payouts first,design,the full edge,no,201443,189399,19.1,4231,402,23.2,5.1,1.4,no
+10,3,payouts first,design,the full edge,no,186953,176105,17.8,3224,352,20.6,4.5,1.6,no
+14,3,payouts first,design,the full edge,no,167920,150427,18.0,2042,302,19.6,3.0,1.7,no
+21,3,payouts first,design,the full edge,no,151315,123808,18.1,958,302,17.5,3.1,1.9,no
+1,5,payouts first,design,the full edge,no,205879,167953,38.0,5921,956,50.4,20.0,1.0,no
+2,5,payouts first,design,the full edge,no,206250,176872,35.4,6726,855,48.1,16.9,1.1,no
+3,5,payouts first,design,the full edge,no,210142,192344,31.4,7781,754,43.6,13.2,1.2,no
+5,5,payouts first,design,the full edge,no,209603,197444,24.1,5401,553,31.6,9.0,1.3,no
+7,5,payouts first,design,the full edge,no,203391,194849,19.6,4662,453,25.1,5.6,1.4,yes
+10,5,payouts first,design,the full edge,no,187391,175514,18.0,3200,352,21.3,4.5,1.6,no
+14,5,payouts first,design,the full edge,no,167892,151732,17.9,2083,302,19.4,3.2,1.7,no
+21,5,payouts first,design,the full edge,no,151397,124130,18.1,958,302,17.4,3.0,1.9,no
+1,1,your own money first,design,a quarter of the edge gone,no,97124,768,49.7,261,956,77.7,3.5,2.2,no
+2,1,your own money first,design,a quarter of the edge gone,no,95313,3896,48.1,381,956,78.0,3.5,2.2,no
+3,1,your own money first,design,a quarter of the edge gone,no,97033,9765,45.6,740,956,75.1,3.5,2.2,no
+5,1,your own money first,design,a quarter of the edge gone,no,91079,10865,44.0,825,956,65.8,3.1,2.2,no
+7,1,your own money first,design,a quarter of the edge gone,no,84969,15066,41.5,676,956,58.7,3.4,2.3,no
+10,1,your own money first,design,a quarter of the edge gone,no,80531,15063,41.0,322,855,43.2,4.1,2.3,no
+14,1,your own money first,design,a quarter of the edge gone,no,73108,15928,38.8,-24,704,37.8,3.9,2.5,no
+21,1,your own money first,design,a quarter of the edge gone,no,67487,11032,37.8,-131,654,33.9,4.5,2.8,no
+1,2,your own money first,design,a quarter of the edge gone,no,98090,-868,51.8,224,956,82.6,10.0,1.6,no
+2,2,your own money first,design,a quarter of the edge gone,no,99457,-866,50.6,704,956,79.8,9.8,1.6,no
+3,2,your own money first,design,a quarter of the edge gone,no,98931,4652,47.6,1142,956,77.2,9.2,1.6,no
+5,2,your own money first,design,a quarter of the edge gone,no,94833,12337,45.5,1184,956,72.0,8.1,1.6,no
+7,2,your own money first,design,a quarter of the edge gone,no,90683,20925,41.8,1058,956,65.1,8.1,1.7,no
+10,2,your own money first,design,a quarter of the edge gone,no,81983,11661,43.8,776,956,57.1,6.9,2.1,no
+14,2,your own money first,design,a quarter of the edge gone,no,74800,10059,43.2,209,805,44.8,5.7,2.2,no
+21,2,your own money first,design,a quarter of the edge gone,no,67973,10476,40.4,-147,704,40.2,5.8,2.8,no
+1,3,your own money first,design,a quarter of the edge gone,no,98331,-871,53.1,-328,956,81.3,16.2,1.4,no
+2,3,your own money first,design,a quarter of the edge gone,no,98647,-866,50.8,549,956,79.5,13.9,1.4,no
+3,3,your own money first,design,a quarter of the edge gone,no,99555,3861,48.2,1387,956,78.1,12.6,1.4,no
+5,3,your own money first,design,a quarter of the edge gone,no,95682,7447,46.2,1251,956,72.8,11.1,1.6,no
+7,3,your own money first,design,a quarter of the edge gone,no,91107,20214,42.7,1141,956,67.8,9.0,1.7,no
+10,3,your own money first,design,a quarter of the edge gone,no,83289,12022,44.4,763,956,62.6,6.8,2.0,no
+14,3,your own money first,design,a quarter of the edge gone,no,74690,10379,43.5,249,805,45.2,6.2,2.2,no
+21,3,your own money first,design,a quarter of the edge gone,no,68367,10096,40.3,-143,704,40.2,5.9,2.8,no
+1,5,your own money first,design,a quarter of the edge gone,no,96593,-877,56.0,-868,956,79.8,25.3,1.1,no
+2,5,your own money first,design,a quarter of the edge gone,no,92111,-875,54.9,-702,956,79.2,22.6,1.2,no
+3,5,your own money first,design,a quarter of the edge gone,no,96061,-868,51.0,584,956,79.2,17.6,1.3,no
+5,5,your own money first,design,a quarter of the edge gone,no,95870,3868,48.1,1119,956,73.6,13.2,1.5,no
+7,5,your own money first,design,a quarter of the edge gone,no,90866,15245,44.0,1138,956,68.5,9.2,1.7,
+10,5,your own money first,design,a quarter of the edge gone,no,83589,12151,43.9,800,956,63.8,7.3,2.0,no
+14,5,your own money first,design,a quarter of the edge gone,no,75047,10953,43.3,297,805,45.1,6.1,2.2,no
+21,5,your own money first,design,a quarter of the edge gone,no,68318,9976,40.4,-144,704,40.3,5.9,2.8,no
+1,1,payouts first,design,a quarter of the edge gone,no,97768,8031,45.4,415,956,51.1,3.5,2.2,no
+2,1,payouts first,design,a quarter of the edge gone,no,95534,16613,43.0,603,905,48.0,3.5,2.2,yes
+3,1,payouts first,design,a quarter of the edge gone,no,96885,23737,40.0,814,805,42.8,3.5,2.2,yes
+5,1,payouts first,design,a quarter of the edge gone,no,93642,35635,35.7,548,604,35.1,3.1,2.2,yes
+7,1,payouts first,design,a quarter of the edge gone,no,85570,27412,33.8,318,553,32.6,3.4,2.3,no
+10,1,payouts first,design,a quarter of the edge gone,no,78404,23876,32.6,181,503,30.0,4.1,2.3,no
+14,1,payouts first,design,a quarter of the edge gone,no,68177,16250,34.9,64,503,30.3,3.9,2.5,no
+21,1,payouts first,design,a quarter of the edge gone,no,61948,7530,37.1,16,553,27.1,4.5,2.8,no
+1,2,payouts first,design,a quarter of the edge gone,no,99946,3507,48.4,894,956,56.0,10.0,1.6,no
+2,2,payouts first,design,a quarter of the edge gone,no,98614,7651,45.8,1160,956,53.0,9.8,1.6,no
+3,2,payouts first,design,a quarter of the edge gone,no,97012,14794,43.8,1412,905,48.9,9.2,1.6,yes
+5,2,payouts first,design,a quarter of the edge gone,no,95166,25283,40.2,1084,754,44.0,8.1,1.6,yes
+7,2,payouts first,design,a quarter of the edge gone,no,89173,26671,38.0,817,654,39.3,8.1,1.7,no
+10,2,payouts first,design,a quarter of the edge gone,no,80268,25338,37.4,515,654,39.1,6.9,2.1,no
+14,2,payouts first,design,a quarter of the edge gone,no,71167,13757,39.5,150,654,39.4,5.7,2.2,no
+21,2,payouts first,design,a quarter of the edge gone,no,63928,8465,38.4,-10,654,34.2,5.8,2.8,no
+1,3,payouts first,design,a quarter of the edge gone,no,98287,-868,51.2,47,956,60.0,16.2,1.4,no
+2,3,payouts first,design,a quarter of the edge gone,no,99779,3983,48.4,977,956,56.8,13.9,1.4,no
+3,3,payouts first,design,a quarter of the edge gone,no,99643,7982,45.8,1635,956,53.8,12.6,1.4,no
+5,3,payouts first,design,a quarter of the edge gone,no,96028,20814,42.4,1202,855,46.8,11.1,1.6,yes
+7,3,payouts first,design,a quarter of the edge gone,no,88980,25802,39.4,884,754,42.6,9.0,1.7,no
+10,3,payouts first,design,a quarter of the edge gone,no,81365,25529,37.5,444,704,40.2,6.8,2.0,no
+14,3,payouts first,design,a quarter of the edge gone,no,73028,14147,39.0,158,654,39.1,6.2,2.2,no
+21,3,payouts first,design,a quarter of the edge gone,no,64741,9407,38.3,-5,604,34.2,5.9,2.8,no
+1,5,payouts first,design,a quarter of the edge gone,no,95525,-876,55.9,-867,956,65.0,25.3,1.1,no
+2,5,payouts first,design,a quarter of the edge gone,no,92109,-871,53.0,-298,956,62.8,22.6,1.2,no
+3,5,payouts first,design,a quarter of the edge gone,no,94939,1623,49.2,759,956,59.6,17.6,1.3,no
+5,5,payouts first,design,a quarter of the edge gone,no,95433,9995,45.0,1260,956,50.6,13.2,1.5,no
+7,5,payouts first,design,a quarter of the edge gone,no,89413,22963,40.0,858,805,44.4,9.2,1.7,no
+10,5,payouts first,design,a quarter of the edge gone,no,81238,25386,37.8,466,704,40.8,7.3,2.0,no
+14,5,payouts first,design,a quarter of the edge gone,no,73367,14460,39.1,171,654,39.1,6.1,2.2,no
+21,5,payouts first,design,a quarter of the edge gone,no,64688,9357,38.4,-7,604,34.3,5.9,2.8,no
+1,1,your own money first,design,the full edge,yes,121768,118532,33.2,5138,956,71.4,2.5,1.9,no
+2,1,your own money first,design,the full edge,yes,123880,123656,30.9,5249,956,68.5,2.5,1.9,no
+3,1,your own money first,design,the full edge,yes,124593,125469,28.4,4918,956,63.9,2.5,1.9,no
+5,1,your own money first,design,the full edge,yes,123855,126724,24.6,4484,956,51.8,2.5,1.9,no
+7,1,your own money first,design,the full edge,yes,120744,122155,21.8,3528,805,39.6,2.2,1.9,no
+10,1,your own money first,design,the full edge,yes,113129,112763,20.9,2384,704,23.4,2.8,1.9,no
+14,1,your own money first,design,the full edge,yes,107498,102383,19.7,1732,604,20.3,2.6,2.1,no
+21,1,your own money first,design,the full edge,yes,97617,86831,21.1,799,453,19.7,2.8,2.2,no
+1,2,your own money first,design,the full edge,yes,126415,127328,33.5,7740,956,73.0,6.4,1.4,no
+2,2,your own money first,design,the full edge,yes,129487,129555,30.6,8632,956,69.7,6.1,1.4,no
+3,2,your own money first,design,the full edge,yes,129901,134426,29.0,7596,956,65.0,6.5,1.4,no
+5,2,your own money first,design,the full edge,yes,129365,132908,25.1,5880,956,55.5,5.4,1.4,no
+7,2,your own money first,design,the full edge,yes,123822,126664,23.1,4408,905,47.3,4.7,1.5,no
+10,2,your own money first,design,the full edge,yes,115980,115329,23.3,3276,754,37.5,3.4,1.6,no
+14,2,your own money first,design,the full edge,yes,111295,110740,21.3,2226,704,23.6,2.9,1.8,no
+21,2,your own money first,design,the full edge,yes,102525,95571,20.8,1197,503,21.9,3.0,1.9,no
+1,3,your own money first,design,the full edge,yes,125064,123433,35.2,7129,956,71.2,10.9,1.2,no
+2,3,your own money first,design,the full edge,yes,128120,127842,32.8,7957,956,69.5,10.5,1.2,no
+3,3,your own money first,design,the full edge,yes,130731,134372,30.2,8227,956,66.6,9.0,1.2,no
+5,3,your own money first,design,the full edge,yes,128945,134688,26.3,6630,956,58.1,7.0,1.4,no
+7,3,your own money first,design,the full edge,yes,126351,131826,22.6,4542,905,50.0,5.1,1.4,no
+10,3,your own money first,design,the full edge,yes,116886,115498,23.4,3575,805,41.8,4.5,1.6,no
+14,3,your own money first,design,the full edge,yes,111632,111069,21.3,2243,704,24.1,3.0,1.7,no
+21,3,your own money first,design,the full edge,yes,103032,96022,20.6,1238,503,22.0,3.1,1.9,no
+1,5,your own money first,design,the full edge,yes,120811,113389,38.6,5894,956,69.2,20.0,1.0,no
+2,5,your own money first,design,the full edge,yes,121024,114933,36.8,6298,956,70.0,16.9,1.1,no
+3,5,your own money first,design,the full edge,yes,125363,126712,33.1,7986,956,67.9,13.2,1.2,no
+5,5,your own money first,design,the full edge,yes,128305,131147,27.2,6016,956,59.1,9.0,1.3,no
+7,5,your own money first,design,the full edge,yes,126579,131971,22.9,4784,956,51.3,5.6,1.4,
+10,5,your own money first,design,the full edge,yes,117309,116289,23.3,3572,805,43.0,4.5,1.6,no
+14,5,your own money first,design,the full edge,yes,111686,111448,21.4,2266,704,24.1,3.2,1.7,no
+21,5,your own money first,design,the full edge,yes,102939,95879,20.6,1229,503,22.1,3.0,1.9,no
+1,1,payouts first,design,the full edge,yes,124065,125927,29.4,5290,604,36.2,2.5,1.9,no
+2,1,payouts first,design,the full edge,yes,126429,126327,25.2,5306,553,30.9,2.5,1.9,no
+3,1,payouts first,design,the full edge,yes,128650,131049,21.5,5034,453,25.9,2.5,1.9,no
+5,1,payouts first,design,the full edge,yes,125029,125932,17.7,4235,352,19.7,2.5,1.9,no
+7,1,payouts first,design,the full edge,yes,121507,121129,15.4,3108,252,16.0,2.2,1.9,no
+10,1,payouts first,design,the full edge,yes,111953,106145,14.8,2123,252,14.6,2.8,1.9,no
+14,1,payouts first,design,the full edge,yes,103166,93972,16.1,1350,252,15.3,2.6,2.1,no
+21,1,payouts first,design,the full edge,yes,95348,83651,18.6,536,252,14.4,2.8,2.2,no
+1,2,payouts first,design,the full edge,yes,129380,132311,30.1,7911,654,38.6,6.4,1.4,no
+2,2,payouts first,design,the full edge,yes,133027,134275,26.8,8120,604,34.2,6.1,1.4,no
+3,2,payouts first,design,the full edge,yes,132241,137237,25.1,7257,503,30.2,6.5,1.4,no
+5,2,payouts first,design,the full edge,yes,129657,133376,21.3,5279,402,24.7,5.4,1.4,no
+7,2,payouts first,design,the full edge,yes,126010,128642,18.0,4216,352,21.4,4.7,1.5,no
+10,2,payouts first,design,the full edge,yes,118067,116419,17.3,2870,352,19.4,3.4,1.6,no
+14,2,payouts first,design,the full edge,yes,109054,106094,18.2,1906,302,18.9,2.9,1.8,no
+21,2,payouts first,design,the full edge,yes,100337,92692,18.0,929,302,17.2,3.0,1.9,no
+1,3,payouts first,design,the full edge,yes,126298,127820,33.4,7619,754,42.9,10.9,1.2,no
+2,3,payouts first,design,the full edge,yes,130016,133397,30.6,7834,704,39.8,10.5,1.2,no
+3,3,payouts first,design,the full edge,yes,132040,136092,27.6,8242,654,35.4,9.0,1.2,no
+5,3,payouts first,design,the full edge,yes,129768,133518,22.9,5939,503,28.9,7.0,1.4,no
+7,3,payouts first,design,the full edge,yes,126931,130761,19.1,4231,402,23.2,5.1,1.4,yes
+10,3,payouts first,design,the full edge,yes,119008,117068,17.8,3224,352,20.6,4.5,1.6,no
+14,3,payouts first,design,the full edge,yes,110224,106410,18.0,2042,302,19.6,3.0,1.7,no
+21,3,payouts first,design,the full edge,yes,100605,92692,18.1,958,302,17.5,3.1,1.9,no
+1,5,payouts first,design,the full edge,yes,121647,113984,38.0,5910,956,50.4,20.0,1.0,no
+2,5,payouts first,design,the full edge,yes,122694,119217,35.4,6670,855,48.1,16.9,1.1,no
+3,5,payouts first,design,the full edge,yes,126461,128417,31.4,7781,754,43.6,13.2,1.2,no
+5,5,payouts first,design,the full edge,yes,129303,132080,24.1,5401,553,31.6,9.0,1.3,no
+7,5,payouts first,design,the full edge,yes,127678,131850,19.6,4662,453,25.1,5.6,1.4,yes
+10,5,payouts first,design,the full edge,yes,118927,117244,18.1,3200,352,21.3,4.5,1.6,no
+14,5,payouts first,design,the full edge,yes,110393,106531,17.9,2083,302,19.4,3.2,1.7,no
+21,5,payouts first,design,the full edge,yes,100652,92843,18.1,958,302,17.4,3.0,1.9,no
+1,1,your own money first,design,a quarter of the edge gone,yes,58926,670,49.7,261,956,77.7,3.5,2.2,no
+2,1,your own money first,design,a quarter of the edge gone,yes,58360,3256,48.2,381,956,78.0,3.5,2.2,no
+3,1,your own money first,design,a quarter of the edge gone,yes,59919,5129,45.7,740,956,75.1,3.5,2.2,no
+5,1,your own money first,design,a quarter of the edge gone,yes,57153,6315,44.1,825,956,65.8,3.1,2.2,no
+7,1,your own money first,design,a quarter of the edge gone,yes,55271,10932,41.5,676,956,58.7,3.4,2.3,no
+10,1,your own money first,design,a quarter of the edge gone,yes,52827,10947,41.1,322,855,43.2,4.1,2.3,no
+14,1,your own money first,design,a quarter of the edge gone,yes,48830,12046,38.9,-24,704,37.8,3.9,2.5,no
+21,1,your own money first,design,a quarter of the edge gone,yes,45727,9339,38.0,-131,654,33.9,4.5,2.8,no
+1,2,your own money first,design,a quarter of the edge gone,yes,58801,-868,51.8,224,956,82.6,10.0,1.6,no
+2,2,your own money first,design,a quarter of the edge gone,yes,59159,-866,50.5,704,956,79.8,9.8,1.6,no
+3,2,your own money first,design,a quarter of the edge gone,yes,60940,3789,47.9,1142,956,77.3,9.2,1.6,no
+5,2,your own money first,design,a quarter of the edge gone,yes,58942,7904,45.6,1184,956,72.2,8.1,1.6,no
+7,2,your own money first,design,a quarter of the edge gone,yes,57796,13302,41.9,1058,956,65.1,8.1,1.7,yes
+10,2,your own money first,design,a quarter of the edge gone,yes,52845,6525,43.8,776,956,57.1,6.9,2.1,no
+14,2,your own money first,design,a quarter of the edge gone,yes,49501,7060,43.2,209,805,44.8,5.7,2.2,no
+21,2,your own money first,design,a quarter of the edge gone,yes,45939,8518,40.5,-147,704,40.2,5.8,2.8,no
+1,3,your own money first,design,a quarter of the edge gone,yes,57396,-871,53.2,-328,956,81.4,16.2,1.4,no
+2,3,your own money first,design,a quarter of the edge gone,yes,59043,-866,50.9,549,956,79.5,13.9,1.4,no
+3,3,your own money first,design,a quarter of the edge gone,yes,60601,2608,48.6,1387,956,78.2,12.6,1.4,no
+5,3,your own money first,design,a quarter of the edge gone,yes,59397,4651,46.3,1251,956,72.8,11.1,1.6,no
+7,3,your own money first,design,a quarter of the edge gone,yes,57668,12906,42.8,1141,956,67.9,9.0,1.7,no
+10,3,your own money first,design,a quarter of the edge gone,yes,53299,6566,44.4,763,956,62.6,6.8,2.0,no
+14,3,your own money first,design,a quarter of the edge gone,yes,49410,6721,43.5,249,805,45.2,6.2,2.2,no
+21,3,your own money first,design,a quarter of the edge gone,yes,46027,8806,40.4,-143,704,40.2,5.9,2.8,no
+1,5,your own money first,design,a quarter of the edge gone,yes,56204,-877,56.0,-868,956,79.9,25.3,1.1,no
+2,5,your own money first,design,a quarter of the edge gone,yes,54569,-875,55.0,-702,956,79.3,22.6,1.2,no
+3,5,your own money first,design,a quarter of the edge gone,yes,58221,-868,51.2,584,956,79.1,17.6,1.3,no
+5,5,your own money first,design,a quarter of the edge gone,yes,58967,2979,48.3,1119,956,73.7,13.2,1.5,no
+7,5,your own money first,design,a quarter of the edge gone,yes,57140,9772,44.0,1138,956,68.6,9.2,1.7,
+10,5,your own money first,design,a quarter of the edge gone,yes,53436,7669,43.9,800,956,63.8,7.3,2.0,no
+14,5,your own money first,design,a quarter of the edge gone,yes,49582,7103,43.3,297,805,45.1,6.1,2.2,no
+21,5,your own money first,design,a quarter of the edge gone,yes,45986,8761,40.5,-144,704,40.3,5.9,2.8,no
+1,1,payouts first,design,a quarter of the edge gone,yes,59525,6223,45.4,415,956,51.2,3.5,2.2,no
+2,1,payouts first,design,a quarter of the edge gone,yes,59218,8919,43.0,603,905,48.0,3.5,2.2,yes
+3,1,payouts first,design,a quarter of the edge gone,yes,60329,17210,40.0,814,805,42.8,3.5,2.2,yes
+5,1,payouts first,design,a quarter of the edge gone,yes,59561,24577,35.6,548,604,35.1,3.1,2.2,yes
+7,1,payouts first,design,a quarter of the edge gone,yes,55828,21564,33.9,318,553,32.6,3.4,2.3,no
+10,1,payouts first,design,a quarter of the edge gone,yes,52380,19333,32.6,181,503,30.0,4.1,2.3,no
+14,1,payouts first,design,a quarter of the edge gone,yes,46740,13445,35.0,64,503,30.3,3.9,2.5,no
+21,1,payouts first,design,a quarter of the edge gone,yes,42865,6609,37.1,16,553,27.1,4.5,2.8,no
+1,2,payouts first,design,a quarter of the edge gone,yes,59947,2992,48.4,894,956,56.0,10.0,1.6,no
+2,2,payouts first,design,a quarter of the edge gone,yes,60477,5453,45.8,1160,956,53.0,9.8,1.6,no
+3,2,payouts first,design,a quarter of the edge gone,yes,60727,8919,43.8,1412,905,49.0,9.2,1.6,yes
+5,2,payouts first,design,a quarter of the edge gone,yes,60237,18137,40.4,1084,754,44.0,8.1,1.6,yes
+7,2,payouts first,design,a quarter of the edge gone,yes,57500,20122,38.0,817,654,39.3,8.1,1.7,yes
+10,2,payouts first,design,a quarter of the edge gone,yes,53540,17669,37.5,515,654,39.1,6.9,2.1,no
+14,2,payouts first,design,a quarter of the edge gone,yes,48047,10960,39.5,150,654,39.4,5.7,2.2,no
+21,2,payouts first,design,a quarter of the edge gone,yes,43673,7681,38.4,-10,654,34.2,5.8,2.8,no
+1,3,payouts first,design,a quarter of the edge gone,yes,58384,-868,51.2,47,956,60.0,16.2,1.4,no
+2,3,payouts first,design,a quarter of the edge gone,yes,60033,3220,48.4,977,956,56.8,13.9,1.4,no
+3,3,payouts first,design,a quarter of the edge gone,yes,61163,5492,46.1,1635,956,53.9,12.6,1.4,no
+5,3,payouts first,design,a quarter of the edge gone,yes,60526,14544,42.5,1202,855,46.9,11.1,1.6,yes
+7,3,payouts first,design,a quarter of the edge gone,yes,57523,18832,39.5,884,754,42.6,9.0,1.7,yes
+10,3,payouts first,design,a quarter of the edge gone,yes,53483,17757,37.6,444,704,40.2,6.8,2.0,no
+14,3,payouts first,design,a quarter of the edge gone,yes,49082,11644,39.0,158,654,39.1,6.2,2.2,no
+21,3,payouts first,design,a quarter of the edge gone,yes,43978,7917,38.2,-5,604,34.2,5.9,2.8,no
+1,5,payouts first,design,a quarter of the edge gone,yes,55479,-876,56.0,-867,956,65.0,25.3,1.1,no
+2,5,payouts first,design,a quarter of the edge gone,yes,54961,-871,53.1,-298,956,62.8,22.6,1.2,no
+3,5,payouts first,design,a quarter of the edge gone,yes,57953,1007,49.4,759,956,59.6,17.6,1.3,no
+5,5,payouts first,design,a quarter of the edge gone,yes,59674,6817,45.1,1260,956,50.8,13.2,1.5,no
+7,5,payouts first,design,a quarter of the edge gone,yes,57302,18300,40.1,858,805,44.5,9.2,1.7,yes
+10,5,payouts first,design,a quarter of the edge gone,yes,53603,18088,37.9,466,704,40.8,7.3,2.0,no
+14,5,payouts first,design,a quarter of the edge gone,yes,49113,11811,39.1,171,654,39.1,6.1,2.2,no
+21,5,payouts first,design,a quarter of the edge gone,yes,43930,7842,38.3,-7,604,34.3,5.9,2.8,no

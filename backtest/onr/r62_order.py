@@ -58,7 +58,7 @@ def plan(q, call=True, limit=LIMIT, pace=None, gone=None):
     if join == "pay":
         t = X[LV[1, 0, 0]]
         FP[1, 0], FP[1, 1] = 0, t[M.FLAT] + t[M.MONTHLY] + 500.0
-    return X, LV, ST, FP, {1: pace or FIRST[first][1], 5: 1.0, 8: limit, 11: 0 if lucid else 1, 12: ix["L25f"] + 1}
+    return X, LV, ST, FP, {1: pace or FIRST[first][1], 5: 1.0, 8: limit, 11: 0 if lucid else 1, 12: ix["L25f"] + 1, 14: 1.0}
 
 
 HEAD = (f"{'':78s}{'year 1':>8s} {'3 years':>8s} {'worst 10%':>9s} {'best 10%':>9s} {'loses':>6s} {'pays':>5s} {'own':>6s} {'9 in 10':>7s} | better in, median difference")

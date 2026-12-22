@@ -1,0 +1,46 @@
+Round 63, for information: $1,000 of your own money, 2,000 histories of 36 months from all sessions, Topstep's call-up on
+own: your own money used in the middle history; used up: no further evaluation from it possible; no pay: no payout in 36 months; 1st pay: month of the first payout
+
+the full edge
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 1, 5 open at most, your own money first         112,886    99,033  38.4%      -956   270,781   7,492   956   69.2%  18.1%     1.0 | average  -5.6%, loss +16.7 -
+every 2, 5 open at most, your own money first         117,318   110,078  34.2%      -956   270,308   9,744   956   66.7%  14.8%     1.0 | average  -1.9%, loss +12.4 -
+every 3, 5 open at most, your own money first         120,173   117,177  31.2%      -956   266,903   9,906   956   65.0%  12.2%     1.1 | average  +0.5%, loss  +9.4 -
+every 5, 5 open at most, your own money first         122,820   123,163  25.1%      -907   264,264   7,970   956   59.4%   7.2%     1.2 | average  +2.7%, loss  +3.4 -
+every 7, 5 open at most, your own money first [as now]  119,533   119,977  21.8%      -900   246,397   5,548   905   49.6%   5.0%     1.3
+every 10, 5 open at most, your own money first        112,142   112,411  20.9%      -894   234,780   3,586   754   41.0%   2.5%     1.4 | average  -6.2%, loss  -0.9 -
+every 14, 5 open at most, your own money first        106,668   105,105  18.4%      -892   220,031   2,549   704   20.8%   2.8%     1.5 | average -10.8%, loss  -3.3 -
+every 21, 5 open at most, your own money first        101,602    97,465  16.8%      -887   216,293   1,579   503   17.6%   1.4%     1.7 | average -15.0%, loss  -5.0 -
+
+a quarter of the edge gone
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 1, 5 open at most, your own money first          53,678      -876  55.1%      -956   177,459    -870   956   79.3%  25.2%     1.0 | average  -8.9%, loss +14.6 -
+every 2, 5 open at most, your own money first          56,444      -869  51.4%      -956   176,854      19   956   78.1%  20.4%     1.1 | average  -4.2%, loss +10.9 -
+every 3, 5 open at most, your own money first          57,004     2,561  48.9%      -956   174,823   1,328   956   77.0%  17.4%     1.2 | average  -3.3%, loss  +8.4 -
+every 5, 5 open at most, your own money first          58,166     7,889  45.2%      -956   170,084   1,831   956   73.6%  12.4%     1.3 | average  -1.3%, loss  +4.7 -
+every 7, 5 open at most, your own money first [as now]   58,926    24,526  40.5%      -915   168,199   1,629   956   64.8%   9.7%     1.5
+every 10, 5 open at most, your own money first         52,458    13,826  41.7%      -909   154,859   1,035   956   60.0%   6.5%     1.7 | average -11.0%, loss  +1.2 -
+every 14, 5 open at most, your own money first         52,167    20,341  37.1%      -906   149,080     703   704   40.1%   5.2%     2.1 | average -11.5%, loss  -3.4 -
+every 21, 5 open at most, your own money first         49,638    19,539  35.4%      -903   143,994     -32   654   34.8%   2.9%     2.7 | average -15.8%, loss  -5.1 -
+
+half of the edge gone
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 1, 5 open at most, your own money first          20,321      -896  73.4%      -956    94,290    -890   956   87.4%  31.8%     1.1 | average  -7.0%, loss  +8.7 -
+every 2, 5 open at most, your own money first          21,721      -891  71.2%      -956    96,274    -884   956   87.0%  27.2%     1.2 | average  -0.6%, loss  +6.5 -
+every 3, 5 open at most, your own money first          21,308      -889  71.1%      -956    98,622    -879   956   87.2%  24.1%     1.2 | average  -2.5%, loss  +6.4 -
+every 5, 5 open at most, your own money first          22,021      -884  67.7%      -956    93,969    -871   956   85.0%  18.1%     1.5 | average  +0.8%, loss  +3.0 -
+every 7, 5 open at most, your own money first [as now]   21,846      -880  64.7%      -956    91,506    -471   956   80.1%  14.0%     1.8
+every 10, 5 open at most, your own money first         20,643      -879  63.9%      -956    84,271    -297   956   77.8%  10.2%     2.1 | average  -5.5%, loss  -0.8 -
+every 14, 5 open at most, your own money first         20,099      -875  61.3%      -914    82,045    -350   956   62.2%   8.3%     2.6 | average  -8.0%, loss  -3.4 -
+every 21, 5 open at most, your own money first         19,222      -871  60.4%      -913    77,305    -422   956   56.0%   7.5%     3.1 | average -12.0%, loss  -4.3 -
+
+no edge left
+                                                      average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+every 1, 5 open at most, your own money first             226      -911  95.8%      -956      -871    -909   956   97.5%  45.7%     1.1 | average -38.0%, loss  +2.0 -
+every 2, 5 open at most, your own money first              98      -908  96.2%      -956      -871    -906   956   98.2%  42.8%     1.2 | average -73.2%, loss  +2.4 -
+every 3, 5 open at most, your own money first             -21      -906  95.8%      -956      -873    -904   956   98.0%  37.9%     1.4 | average -105.7%, loss  +2.0 -
+every 5, 5 open at most, your own money first             231      -901  94.9%      -956      -869    -897   956   97.5%  31.2%     1.7 | average -36.5%, loss  +1.1 -
+every 7, 5 open at most, your own money first [as now]      364      -899  93.8%      -956      -869    -890   956   97.0%  27.9%     2.1
+every 10, 5 open at most, your own money first            564      -894  93.3%      -956      -867    -879   956   95.8%  22.4%     2.6 | average +55.0%, loss  -0.5 better
+every 14, 5 open at most, your own money first            568      -894  92.5%      -956      -866    -716   956   91.3%  20.3%     3.5 | average +56.0%, loss  -1.2 better
+every 21, 5 open at most, your own money first            684      -891  92.3%      -956      -666    -517   956   88.9%  18.1%     4.7 | average +87.9%, loss  -1.4 better
