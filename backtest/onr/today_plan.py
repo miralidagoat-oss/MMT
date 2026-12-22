@@ -5,6 +5,7 @@ fresh Lucid 25K funded account's $600 day, and the overnight signal. Checks the 
 usage: ONR_OD_K=0.05 python3 -I today_plan.py DATA_DIR OUT_DIR   (DATA_DIR as rebuild_1m.py / append_yahoo.py write it)
 """
 import itertools
+import math
 import os
 import sys
 
@@ -36,8 +37,9 @@ def main():
         for c in itertools.combinations(risk, n):
             s = sum(risk[x] for x in c)
             lines.append(f"  {' + '.join(c)}: ${s:,.0f} -> {'fits' if s <= 600 else 'does not fit'} a $600 day")
-    lines.append("largest range at which they fit $600: overnight alone {:.0f}, drive alone {:.0f}, drive + IB {:.0f}, overnight + IB {:.0f}, overnight + drive {:.0f}, all three {:.0f}".format(
-        *(600 / (PV * f) for f in (0.5, 0.35, 0.60, 0.75, 0.85, 1.10))))
+    lines.append("largest range (whole points, 1 contract a leg) at which they fit $600: overnight alone {:.0f}, drive alone {:.0f}, drive + IB {:.0f}, overnight + IB {:.0f}, overnight + drive {:.0f}, all three {:.0f}".format(
+        *(math.floor(600 / (PV * f)) for f in (0.5, 0.35, 0.60, 0.75, 0.85, 1.10))))
+    lines.append(f"under {350 / 1.5:.1f} points a leg is 2 contracts or more, and the sums rise with them")
     lines.append("overnight signals (score of the S&P's session, at least 0.7187 in size to trade; the trade enters that evening):")
     for d in sk[-7:]:
         sc = S.score_raw[d]

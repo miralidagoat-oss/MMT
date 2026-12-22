@@ -20,19 +20,19 @@ S0 the plan as now                                 4,926    67,371   183,919    
 S1 gold alone everywhere                          -1,503    -2,691    -3,848    -4,931       712   49.5%   4.4  21.0 |  16 of 2000, median  -184,558 (-184,716 / -183,898) fail
 S2 book and gold accounts in turn                  1,390     8,219    46,071      -296   193,869   11.7%   2.4  16.1 | 159 of 2000, median  -112,373 (-113,717 / -110,766) fail
 
-from $20,000 at 150K
+from $20,000 at 150K (the figures include the $20,000)
                                                   year 1   2 years   3 years   bad 10%  good 10%   broke   pay  150K | more money in, median difference a start (halves)
 S0 the plan as now                                91,231   224,774   374,971   147,836   712,975    0.7%   1.5  23.1
 S1 gold alone everywhere                          49,431   101,001   162,289    12,731   337,394    3.4%   1.4  25.7 | 344 of 2000, median  -211,188 (-221,839 / -207,292) fail
 S2 book and gold accounts in turn                 93,499   202,483   324,815   157,319   560,117    0.1%   1.1  24.0 | 682 of 2000, median   -56,075 (-58,404 / -53,361) fail
 
-from $20,000 at 150K, half of gold's edge
+from $20,000 at 150K (the figures include the $20,000), half of gold's edge
                                                   year 1   2 years   3 years   bad 10%  good 10%   broke   pay  150K | more money in, median difference a start (halves)
 S0 the plan as now                                91,231   224,774   374,971   147,836   712,975    0.7%   1.5  23.1
 S1 gold alone everywhere                           6,273     5,875     6,709    -2,035   145,887   19.7%   1.7  26.6 |  68 of 2000, median  -334,370 (-344,799 / -323,186) fail
 S2 book and gold accounts in turn                 66,969   140,136   230,977    74,347   470,620    0.5%   1.2  23.1 | 266 of 2000, median  -139,097 (-141,606 / -135,448) fail
 
-from $20,000 at 150K, none of gold's edge
+from $20,000 at 150K (the figures include the $20,000), none of gold's edge
                                                   year 1   2 years   3 years   bad 10%  good 10%   broke   pay  150K | more money in, median difference a start (halves)
 S0 the plan as now                                91,231   224,774   374,971   147,836   712,975    0.7%   1.5  23.1
 S1 gold alone everywhere                           1,220      -749    -1,879    -3,470     9,933   41.6%   2.1  27.2 |   7 of 2000, median  -372,410 (-380,539 / -359,863) fail

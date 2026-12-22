@@ -573,8 +573,9 @@ sessions: 536 points after Dec 21, which is $1,073 on one MNQ.
 - **The $600 rule decides which of them you take,** in that order: a trade is only taken if its stop still fits what is left
   of the day's $600 (less when the cushion is smaller). Money isn't freed when a trade closes.
 - **At today's range only one a day fits.** Drive + first hour fit once the range is 500 points or less, overnight + first
-  hour at 400, overnight + drive at 353, all three at 272. Over the backtest a funded 25K took 1.33 trades a day, and 0.81
-  with a range of 500-600 points: about 4 a week.
+  hour at 400, overnight + drive at 352, all three at 272. (That is with one contract a trade; under 233 points it is two or
+  more, and the sums rise with them.) Over the backtest a funded 25K took 1.33 trades a day, and 0.81 with a range of
+  500-600 points: about 4 a week.
 - Everything must be closed by 1:45 PM PT (Lucid's rule). On half days there is no drive and no first-hour trade.
 - **Lucid's $600 daily loss limit** (the cheaper choice at checkout) equals this budget, so it costs you nothing.
 - **Reminders for free:** phone alarms at 3:08 PM (Sunday to Thursday), 6:33 AM, 7:28 AM and 12:58 PM (Monday to Friday).
