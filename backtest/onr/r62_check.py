@@ -189,7 +189,7 @@ def main(dd, gd, out, n):
     jobs = [(j, q, None) for j, q in enumerate(O.PLANS)] + [(100, O.REF, (7, 3))]
     for j, q, mixed in jobs:
         for part, seed in (("design", 603), ("confirmation", 603)):
-            H = R.hist(D, part, 2000, 770, seed)
+            H = R.hist(D, part, 2000, R.N36, seed)
             pickn = np.random.default_rng(6200 + j).choice(2000, n * (5 if mixed else 1), replace=False)
             for call, limit in ((True, 3000.0), (False, 1000.0), (True, 1e18)):
                 pl = O.plan(q, call=call, limit=limit)
@@ -199,7 +199,8 @@ def main(dd, gd, out, n):
                     p[a] = v
                 if mixed:
                     p[1], p[13] = mixed
-                m = min(H.shape[1], int(np.searchsorted(D.day, D.day[0] + 36 * 30.44)))
+                m = int(np.searchsorted(D.day, D.day[0] + 36 * 30.44))
+                assert m == H.shape[1]
                 for i in pickn:
                     sp, when = np.zeros(m), np.full(16, -1.0)
                     r, tab, cnt = M.run_plan(D.tup(), X, H[i], D.day, D.mon, 0, m, LV, ST, FP, p, D.slip, D.comm, M.MONTH_DAYS, sp, when)

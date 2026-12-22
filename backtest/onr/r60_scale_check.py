@@ -99,16 +99,16 @@ def main(dd, gd, B=60):
                 worst = max(worst, np.nanmax(np.abs(a - b) / np.maximum(1.0, np.abs(b))))
                 count += 13
         # three years of the ten against the 36-month run of the same history
-        r = R.run(D, pl, H[:, :770], cal=cal, mon=mon)
+        r = R.run(D, pl, H[:, :R.N36], cal=cal, mon=mon)
         s3 = np.array([z[i, 0, 2] for i in range(B)])
         gap = np.abs(s3 - r[:, 2])
         print(f"plan {opts or 'today'} {kw}: year 3 of ten years against the 36-month run: median gap ${np.median(gap):,.0f} "
-              f"(36 months are cut at 770 sessions), medians ${np.median(s3):,.0f} / ${np.median(r[:, 2]):,.0f}")
+              f"(one takes the last session of month 36, the other the first one after 3 years), medians ${np.median(s3):,.0f} / ${np.median(r[:, 2]):,.0f}")
     print(f"the money outside: {count:,} figures, largest relative difference {worst:.1e}")
     mu, sd, line = 0.0652, 0.5556, 2.203
-    t = R.meter_trips(D, H[:, :770], mu, sd, line)
+    t = R.meter_trips(D, H[:, :R.N36], mu, sd, line)
     x = [0.0 if np.isnan(D.adr[k]) else u[k] / (2 * float(D.adr[k])) for k in range(D.K)]
-    t2 = [trips([x[k] for k in h[:770]], mu, sd, line) for h in H]
+    t2 = [trips([x[k] for k in h[:R.N36]], mu, sd, line) for h in H]
     print(f"stop rule: {sum(int(a != b) for a, b in zip(t, t2))} of {len(t2)} stop sessions differ")
     assert worst < 1e-9 and list(t) == t2
 

@@ -27,6 +27,8 @@ m_line,2.203,raw,results_monitor/meter.csv: its stop line
 m_sum,+3.78,raw,"results_monitor/meter.csv: the book's result since Nov 23, average daily ranges"
 m_n,21,count,results_monitor/meter.csv: sessions since Nov 23
 m_dec17,+3.17,raw,results_monitor/meter.csv: Dec 17 alone
+e_pass_now,43.6,pct,"results_site_v40/eval_sizes.csv: of 1025 Lucid 25K evaluations started Dec 2022 to Nov 2026, the share that passed"
+e_pass_before,41.2,pct,"results_site_v40/eval_sizes.csv: of 762 Lucid 25K evaluations started Dec 2019 to Nov 2022, the share that passed"
 c_same_on,596,count,results_audit/data.txt: overnight trades of the original files that the rebuilt data has too
 c_all_on,597,count,"results_audit/data.txt: overnight trades of the original files, Dec 2019 - Dec 10 2026"
 c_corr,0.988,raw,"results_audit/data.txt: correlation of the three trades' daily results, original against rebuilt"
@@ -37,7 +39,9 @@ s_sharpe_17,+0.12,raw,"results_r47/health.txt: the same rules on NQ futures, 201
 s_broke_confirm,4.2,pct,"round 60 (results_r60/plans.txt): today's plan, share of the 2022-26 histories that go broke, no call-ups"
 s_real_fast,257287,usd,"round 60 (results_r60/plans.txt): 205 real starts, a Lucid evaluation every 3 sessions, typical 3 years, no call-ups"
 s_real_now,232753,usd,"round 60 (results_r60/plans.txt): 205 real starts, today's plan, typical 3 years, no call-ups"
-f_loses_conf,8.2,pct,"results_r62/order.csv: 2022-26 histories with call-ups, Topstep 50K after the first payout, share that ends with a loss"
+s_seed_lo,156989,usd,"results_r60/seeds.txt: typical 3 years of a Lucid 25K every 3 sessions (call-ups on) on twelve other sets of 2,000 random histories, the lowest"
+s_seed_hi,163442,usd,"results_r60/seeds.txt: typical 3 years of a Lucid 25K every 3 sessions (call-ups on) on twelve other sets of 2,000 random histories, the highest"
+f_loses_conf,8.3,pct,"results_r62/order.csv: 2022-26 histories with call-ups, Topstep 50K after the first payout, share that ends with a loss"
 f_loses_conf_ref,5.5,pct,results_r62/order.csv: the same for the plan's order
 w_tests,49460,count,round 59 (results_r59/design.txt): every version and its exact opposite
 w_design_pct,17,pct,"round 59 (results_r59/design.txt): versions as published that made money after costs, 2011-22"
@@ -51,7 +55,11 @@ w_silver_t,0.88,raw,round 59 (results_r59/survivors.txt): silver 18:00-19:00 on 
 g_years_up,13,count,"round 59 (results_r59/survivors.txt): years 2011-2026 in which gold's night range made money after costs, of 16"
 g_er_real,412,usd,"round 61 (results_r61/rules.txt): the efficiency ratio as a fourth funded trade: median difference over 3 years, 205 real starts"
 g_er_resampled,0,usd,"round 61 (results_r61/rules.txt): the same on 1,000 reshuffled histories"
-p_shuffled_y3,183919,usd,"round 61 (results_r61/shuffled.txt): today's plan on 2,000 reshuffled histories, typical 3 years, no call-ups"
-p_shuffled_p10,22309,usd,"round 61 (results_r61/shuffled.txt): the same, worst tenth"
+g_ch_real,9021,usd,"round 61 (results_r61/rules.txt): Choppiness as a fourth funded trade: median difference over 3 years, 205 real starts"
+g_ch_resampled,9478,usd,"round 61 (results_r61/rules.txt): the same on 1,000 reshuffled histories"
+g_ch_broke,4.4,pct,"round 61 (results_r61/rules.txt): the same, share of the 205 real starts that goes broke"
+g_now_broke,3.4,pct,"round 61 (results_r61/plan.txt): today's plan, share of the 205 real starts that goes broke"
+p_shuffled_y3,186987,usd,"round 61 (results_r61/shuffled.txt): today's plan on 2,000 reshuffled histories, typical 3 years, no call-ups"
+p_shuffled_p10,23248,usd,"round 61 (results_r61/shuffled.txt): the same, worst tenth"
 p_shuffled_broke,4.8,pct,"round 61 (results_r61/shuffled.txt): the same, share that goes broke"
 n_rounds,62,count,"rounds of research since the first review (README, Verdict)"

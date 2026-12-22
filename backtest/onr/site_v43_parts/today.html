@@ -41,8 +41,8 @@
 </div>
 <div class="onr-tile">
 <span class="onr-tile-label">Lucid 25K evaluations that pass</span>
-<span class="onr-tile-value">{{eval_sizes:passed_pct:Lucid 25K%7CB|pctf}}</span>
-<span class="onr-tile-sub">Dec 2022 to Nov 2026; {{eval_sizes:passed_pct:Lucid 25K%7CA|pctf}} in the three years before</span>
+<span class="onr-tile-value">{{e_pass_now|pctf}}</span>
+<span class="onr-tile-sub">Dec 2022 to Nov 2026; {{e_pass_before|pctf}} in the three years before</span>
 </div>
 <div class="onr-tile">
 <span class="onr-tile-label">Broken-meter</span>
@@ -69,6 +69,7 @@
 </div>
 <ul class="onr-list">
 <li><b>The $600 rule:</b> a trade is only taken if its stop still fits what is left of the day's $600. Money doesn't come back when a trade closes. With a cushion under $610 the day's money is the cushion minus $10, and under $200 the account doesn't trade.</li>
+<li><b>Missed the overnight trade? Don't chase it.</b> The drive then still fits your $600. The panel can't know that you missed it, so it counts the trade as taken.</li>
 <li><b>Lucid closes everything at 1:45 PM.</b> On half days there is no drive and no first-hour trade.</li>
 <li><b>Lucid's daily loss limit</b> at the cheaper price is the same $600, so it costs you nothing.</li>
 <li><b>A payout needs 5 separate days of $100 or more</b> and at least $1,000 of profit for the $500 minimum. The days take longer than the money.</li>
@@ -110,8 +111,8 @@
 </div>
 <p>Contracts a trade: <b data-draw="fit" data-fit="n">—</b>. Money for the day: <b data-draw="fit" data-fit="room">—</b>.</p>
 <div class="onr-tablewrap">
-<table class="onr-table" aria-labelledby="fit-h">
-<thead><tr><th class="onr-left">Trade</th><th>Stop, points</th><th>Risk</th><th class="onr-left">Signal and a drive</th><th class="onr-left">Signal, no drive</th><th class="onr-left">Drive, no signal</th><th class="onr-left">Neither</th></tr></thead>
+<table class="onr-table onr-fit" aria-labelledby="fit-h">
+<thead><tr><th class="onr-left">Trade, its stop and risk</th><th class="onr-left">Signal and a drive</th><th class="onr-left">Signal, no drive</th><th class="onr-left">Drive, no signal</th><th class="onr-left">Neither</th></tr></thead>
 <tbody data-draw="fit-rows"></tbody>
 </table>
 </div>
@@ -121,7 +122,7 @@
 <div class="onr-block" id="today-signals">
 <h3 id="today-signals-h">The last seven overnight signals</h3>
 <!--T:today_signals-->
-<p class="onr-muted">A trade needs a score of 0.7187 or more: plus is BUY, minus is SELL. If your funded chart showed no trade on Dec 14, 15, 16 or 21, one of the inputs below is off.</p>
+<p class="onr-muted">A trade needs a score of 0.7187 or more: plus is BUY, minus is SELL. "It made" is the funded account's trade at 1 MNQ after commission, stopped out or closed at 6:30 AM; the last one is from Yahoo's prices. On Dec 15 the funded stop was hit, while your evaluation's wider one just held and its target came later. If your funded chart showed no trade on Dec 14, 15, 16 or 21, one of the inputs below is off.</p>
 </div>
 <div class="onr-grid2" id="today-checks">
 <div class="onr-panel" id="today-inputs">

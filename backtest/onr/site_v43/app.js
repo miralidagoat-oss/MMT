@@ -568,19 +568,7 @@ signed(+r.deepest_drop_usd), signed(+r.worst_12_months_usd), numf(r.longest_gap_
 numf(r.evals_per_year, ',.1f'), signed(+r.most_cash_out_usd), pct1(r.eval_pass_pct), pct1(r.funded_with_payout_pct),
 numf(r.payouts, ',.1~f'), signed(+r.average_payout_usd)];
 };
-var TS_SUM_COLS = ['Setup', 'Net a year', 'Worst full year', 'Losing full years', 'Deepest drop', 'Worst 12 months', 'Longest wait (months)',
-'Months with a payout', 'Evals a year', 'Most cash out of pocket', 'Eval pass rate', 'Funded with a payout', 'Payouts', 'Average payout'];
-function tsHead(tb, cols, left) {
-var tr = tb.closest('table').tHead.rows[0];
-tr.replaceChildren.apply(tr, cols.map(function (c, i) {
-var th = document.createElement('th');
-th.textContent = c;
-if (i === left) th.className = 'onr-left';
-return th;
-}));
-}
 dash.draw('ts-rows', function (tb) {
-tsHead(tb, TS_SUM_COLS, 0);
 var d = dash.data('topstep'), l = dash.data('lucid_sizes');
 if (d.status !== 'ok' || l.status !== 'ok') { tb.replaceChildren(); return; }
 var w = tb.getAttribute('data-window'), ncol = tsCols(tb), out = [];
@@ -597,11 +585,10 @@ if (r) out.push(tsRow('lucid:' + r.id, '', tsCells(r, lucidName(s, t))));
 });
 tb.replaceChildren.apply(tb, out);
 });
-function tsYears(tb, rows) {  // the window's years (sorted) from its rows, written into the table's header
-var years = [], label = {};
-rows.forEach(function (r) { if (!(r.year in label)) { years.push(r.year); label[r.year] = r.year_label; } });
+function tsYears(rows) {  // the window's years, sorted: the columns of the table's header
+var years = [];
+rows.forEach(function (r) { if (years.indexOf(r.year) < 0) years.push(r.year); });
 years.sort();
-tsHead(tb, ['Setup'].concat(years.map(function (y) { return label[y]; })), 0);
 return years;
 }
 function tsYearRow(key, name, rows, years) {
@@ -619,7 +606,7 @@ var d = dash.data('topstep_years'), l = dash.data('lucid_sizes_years');
 if (d.status !== 'ok' || l.status !== 'ok') { tb.replaceChildren(); return; }
 var w = tb.getAttribute('data-window');
 var mine = d.data.filter(function (r) { return r.window_id === w; });
-var years = tsYears(tb, mine);
+var years = tsYears(mine);
 var row = function (key, name, rows) { return tsYearRow(key, name, rows, years); };
 var out = [];
 TS_SIZES.forEach(function (s) {
@@ -853,10 +840,16 @@ var days = [day(true, true), day(true, false), day(false, true), day(false, fals
 rowsInto(tb, legs.map(function (g, i) { return { g: g, i: i }; }), {
 key: function (r) { return r.g.name; },
 values: function (r) {
-return [{ text: r.g.name, cls: 'onr-left' }, { text: d3.format(',.0f')(r.g.pts) }, { text: money(Math.round(r.g.risk)) }].concat(days.map(function (c) {
+return [{ text: r.g.name, cls: 'onr-left' }].concat(days.map(function (c) {
 return { text: c[r.i], cls: 'onr-left' + (/^(no room|–)$/.test(c[r.i]) ? ' onr-dim' : '') };
 }));
 }
+});
+legs.forEach(function (g, i) {   // under each trade's name its stop and risk
+var s = document.createElement('span');
+s.className = 'onr-range';
+s.textContent = d3.format(',.0f')(g.pts) + ' points, ' + money(Math.round(g.risk));
+tb.rows[i].cells[0].appendChild(s);
 });
 });
 document.querySelectorAll('#fit-account, #fit-range, #fit-cushion').forEach(function (el) {
@@ -936,6 +929,13 @@ if (on && focusTab) t.focus();
 });
 return ok;
 }
+function fold(d) {   // what is folded away is drawn when it is opened: its hundreds of rows would slow the tab down
+Array.prototype.forEach.call(d.children, function (c) { if (c.tagName !== 'SUMMARY') c.hidden = !d.open; });
+}
+document.querySelectorAll('details.onr-details').forEach(function (d) {
+fold(d);
+d.addEventListener('toggle', function () { fold(d); });
+});
 function go(id) {
 var el = id ? document.getElementById(id) : null;
 if (!el) return false;
@@ -944,7 +944,7 @@ if (!page) return false;
 show(page.id);
 dash.setLink(id);
 var d = el.closest('details');
-if (d && d !== el) d.open = true;
+if (d && d !== el) { d.open = true; fold(d); }
 if (el !== page) requestAnimationFrame(function () { el.scrollIntoView({ block: 'start' }); });
 return true;
 }

@@ -1,17 +1,17 @@
 id,change,design_usd,confirm_usd,broke_confirm_pct,verdict
-V5,A Lucid 25K every 3 trading days,24291,19379,2.6,"passes, and on the real starts too"
-V4,Every 5 trading days,4958,6144,3.1,passes
-V6,Every 10 trading days,-5006,-6464,6.3,worse
-V1,Topstep with the daily loss limit,74073,62586,4.8,misses by 0.1 points of broke
-V14,"The same, with the old payout sizes",57571,46173,4.9,misses the same way
-V2,Topstep's static 50K and 150K,-3849,6732,4.5,mixed
-V3,"With the daily limit, then the 250K Freedom",18720,37134,4.9,misses the same way
-V15,"Old payout sizes, then the 250K Freedom",16398,34084,4.9,misses the same way
+V5,A Lucid 25K every 3 trading days,24523,19445,2.6,"passes, and on the real starts too"
+V4,Every 5 trading days,5571,6393,3.1,passes
+V6,Every 10 trading days,-5061,-6517,6.3,worse
+V1,Topstep with the daily loss limit,77235,62807,4.9,misses by 0.1 points of broke
+V14,"The same, with the old payout sizes",59586,46551,5.0,misses the same way
+V2,Topstep's static 50K and 150K,-4617,6613,4.5,mixed
+V3,"With the daily limit, then the 250K Freedom",18945,37225,4.9,misses the same way
+V15,"Old payout sizes, then the 250K Freedom",17665,34394,4.9,misses the same way
 V16,Topstep's 25K as soon as there is $575,0,0,4.7,no difference
-V12,Twice the cash kept on hand,-1026,0,3.8,no difference
+V12,Twice the cash kept on hand,-1073,0,3.8,no difference
 V13,Half the cash kept on hand,0,0,5.5,"no difference, broke more often"
 V7,"Your pocket stops at $1,000",0,0,4.5,no difference
-V8,From 25K straight to 150K,-40,-286,4.2,no difference
-V11,Gold in every other big account,-44099,-18652,4.3,worse
-V9,Topstep's Challenges on the side,-53287,-50905,9.8,much worse
-V10,Tradeify from month 12,63186,54786,14.2,"no: broke three times as often, and its terms forbid one bot across firms"
+V8,From 25K straight to 150K,-47,-232,4.2,no difference
+V11,Gold in every other big account,-45651,-19464,4.4,worse
+V9,Topstep's Challenges on the side,-52796,-52078,9.9,much worse
+V10,Tradeify from month 12,64697,57069,14.3,"no: broke three times as often, and its terms forbid one bot across firms"

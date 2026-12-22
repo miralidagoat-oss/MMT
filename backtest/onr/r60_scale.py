@@ -17,6 +17,7 @@ import r61_gold as G  # noqa: E402
 
 PARTS = {"design": ("2019-12-02", "2022-11-30"), "confirmation": ("2022-12-01", "2026-11-20")}
 BLOCK = 20
+N36 = G.N36                                                 # 777 sessions: 36 months of the calendar from Dec 2 2019 on
 CALL = 40000.0                                              # Topstep: "over $40K in lifetime payouts before being called up"
 L = []
 
@@ -178,7 +179,8 @@ def run(D, pl, H, months=36, cal=None, mon=None, spare=None):
     for a, v in prm.items():
         p[a] = v
     out = np.empty((len(H), 14))
-    n = min(H.shape[1], int(np.searchsorted(cal, cal[0] + months * 30.44)))
+    n = int(np.searchsorted(cal, cal[0] + months * 30.44))
+    assert n <= H.shape[1], "the histories end before the months do"
     sp = np.zeros(n)
     q = min(months, 36)
     for i, rec in enumerate(H):
@@ -268,7 +270,7 @@ def plans(dd, gd, out, B):
     val = json.load(open(os.path.join(out, "value.json")))
     chal = max(("C15", "C30", "C60", "C90"), key=lambda n: val[f"{n}|design"]["per_dollar"])
     for name in PARTS:
-        _J[name] = hist(D, name, B, 770, 603)
+        _J[name] = hist(D, name, B, N36, 603)
     ks = G.starts(D)
     say(f"The plan from today's position (one funded Lucid 25K open), 36 months, {B:,} histories a part; money after tax, after the pocket money, nothing taken out")
     say(f"V9 uses the Challenge {chal}. ok = more money in half of the histories or more, median difference above zero, broke at most 0.5 points more")
@@ -354,7 +356,7 @@ def risk(dd, gd, out, B):
     for k, c in (("full", 0.0), ("c25", 0.25), ("c50", 0.5), ("c100", 1.0)):
         _J[k] = G.load(dd, gd, cut=c, per=per)
     D = _J["full"]
-    _J["all"] = hist(D, "all", B, 770, 604)
+    _J["all"] = hist(D, "all", B, N36, 604)
     use = tuple(ch["use"])
     say(f"What can go wrong: {B:,} histories of 36 months from all sessions Dec 2019 - Nov 2026, the start as in step 2")
     say(f"the edge: {per:+.4f} average ranges a contract entered ({ent:,.0f} contracts); a cut takes that share of it off every contract")
@@ -513,7 +515,8 @@ def _road(a):
     p = M.base_prm()
     for q, v in prm.items():
         p[q] = v
-    n = min(_J["all"].shape[1], int(np.searchsorted(D.day, D.day[0] + 36 * 30.44)))
+    n = int(np.searchsorted(D.day, D.day[0] + 36 * 30.44))
+    assert n == _J["all"].shape[1]
     out, sp = np.empty((hi - lo, len(MILES) + 36)), np.zeros(n)
     for i, rec in enumerate(_J["all"][lo:hi]):
         when = np.full(16, -1.0)
@@ -529,7 +532,7 @@ def road(dd, gd, out, B):
     per, _ = edge_per(dd)
     for k, c in (("full", 0.0), ("c25", 0.25), ("c50", 0.5)):
         _J[k] = G.load(dd, gd, cut=c, per=per)
-    _J["all"] = hist(_J["full"], "all", B, 770, 604)
+    _J["all"] = hist(_J["full"], "all", B, N36, 604)
     n = len(MILES)
     say(f"When each step is reached: {B:,} histories of 36 months from all sessions, Topstep's call-up on; the month in the middle history (a tenth sooner - a tenth later)")
     say("'later' = not within 36 months; in brackets the share of histories that get there within 36 months")
@@ -578,7 +581,8 @@ def _pocket(a):
     p = M.base_prm()
     for q, v in prm.items():
         p[q] = v
-    n = min(_J[H].shape[1], int(np.searchsorted(D.day, D.day[0] + 36 * 30.44)))
+    n = int(np.searchsorted(D.day, D.day[0] + 36 * 30.44))
+    assert n == _J[H].shape[1]
     out = np.empty((hi - lo, 40))
     sp = np.zeros(n)
     for i, rec in enumerate(_J[H][lo:hi]):
@@ -610,8 +614,8 @@ def info(dd, gd, out, B):
         _J[k] = G.load(dd, gd, cut=c, per=per)
     D = _J["full"]
     for name in PARTS:
-        _J[name] = hist(D, name, B, 770, 603)
-    _J["all"] = hist(D, "all", B, 770, 604)
+        _J[name] = hist(D, name, B, N36, 603)
+    _J["all"] = hist(D, "all", B, N36, 604)
     say(f"For information: looked at after step 2's result, not judged by its rule. {B:,} histories of 36 months, Topstep's call-up on unless said")
     phead = (f"{'':44s}{'year 1':>8s} {'3 years':>9s} {'worst 10%':>9s} {'best 10%':>9s} {'broke':>6s} {'loses':>6s} {'pay':>5s} | {'pocket 6 mo':>14s} | "
              f"{'pocket 36 mo':>14s} | {'most in a month':>14s}   (pocket: typical, 9 in 10 at most)")
@@ -664,7 +668,8 @@ def info(dd, gd, out, B):
     say(phead)
     for lab, d in (("full edge", "full"), ("a quarter gone", "c25"), ("half gone", "c50"), ("all gone", "c100")):
         t = meter_trips(_J[d], _J["all"], mu, sd, line_)
-        n = min(_J["all"].shape[1], int(np.searchsorted(D.day, D.day[0] + 36 * 30.44)))
+        n = int(np.searchsorted(D.day, D.day[0] + 36 * 30.44))
+        assert n == _J["all"].shape[1]
         pl = plan(("V5",), call=True)
         a, b = pocket(d, "all", pl), pocket(d, "all", pl, stop=t)
         say(pocket_line(f"{lab}: no stop", a))

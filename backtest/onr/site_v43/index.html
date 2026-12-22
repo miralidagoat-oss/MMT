@@ -61,8 +61,8 @@
 </div>
 <div class="onr-tile">
 <span class="onr-tile-label">Lucid 25K evaluations that pass</span>
-<span class="onr-tile-value"><span data-draw="kpi" data-source="eval_sizes" data-field="passed_pct" data-where="id=Lucid 25K|B" data-unit="pctf">—</span></span>
-<span class="onr-tile-sub">Dec 2022 to Nov 2026; <span data-draw="kpi" data-source="eval_sizes" data-field="passed_pct" data-where="id=Lucid 25K|A" data-unit="pctf">—</span> in the three years before</span>
+<span class="onr-tile-value"><span data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=e_pass_now" data-unit="pctf">—</span></span>
+<span class="onr-tile-sub">Dec 2022 to Nov 2026; <span data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=e_pass_before" data-unit="pctf">—</span> in the three years before</span>
 </div>
 <div class="onr-tile">
 <span class="onr-tile-label">Broken-meter</span>
@@ -89,6 +89,7 @@
 </div>
 <ul class="onr-list">
 <li><b>The $600 rule:</b> a trade is only taken if its stop still fits what is left of the day's $600. Money doesn't come back when a trade closes. With a cushion under $610 the day's money is the cushion minus $10, and under $200 the account doesn't trade.</li>
+<li><b>Missed the overnight trade? Don't chase it.</b> The drive then still fits your $600. The panel can't know that you missed it, so it counts the trade as taken.</li>
 <li><b>Lucid closes everything at 1:45 PM.</b> On half days there is no drive and no first-hour trade.</li>
 <li><b>Lucid's daily loss limit</b> at the cheaper price is the same $600, so it costs you nothing.</li>
 <li><b>A payout needs 5 separate days of $100 or more</b> and at least $1,000 of profit for the $500 minimum. The days take longer than the money.</li>
@@ -130,8 +131,8 @@
 </div>
 <p>Contracts a trade: <b data-draw="fit" data-fit="n">—</b>. Money for the day: <b data-draw="fit" data-fit="room">—</b>.</p>
 <div class="onr-tablewrap">
-<table class="onr-table" aria-labelledby="fit-h">
-<thead><tr><th class="onr-left">Trade</th><th>Stop, points</th><th>Risk</th><th class="onr-left">Signal and a drive</th><th class="onr-left">Signal, no drive</th><th class="onr-left">Drive, no signal</th><th class="onr-left">Neither</th></tr></thead>
+<table class="onr-table onr-fit" aria-labelledby="fit-h">
+<thead><tr><th class="onr-left">Trade, its stop and risk</th><th class="onr-left">Signal and a drive</th><th class="onr-left">Signal, no drive</th><th class="onr-left">Drive, no signal</th><th class="onr-left">Neither</th></tr></thead>
 <tbody data-draw="fit-rows"></tbody>
 </table>
 </div>
@@ -142,11 +143,11 @@
 <h3 id="today-signals-h">The last seven overnight signals</h3>
 <div class="onr-tablewrap">
 <table class="onr-table onr-sticky1" data-source="today_signals" data-row-key="id" aria-labelledby="today-signals-h">
-<thead><tr><th data-field="evening" data-fmt="text" data-cls="onr-left" class="onr-left">Evening</th><th data-field="score" data-fmt="text">Score</th><th data-field="signal" data-fmt="text" data-cls="onr-left" class="onr-left">Signal</th><th data-field="range_points" data-fmt="num">Daily range, points</th><th data-field="risk_usd" data-fmt="usd">Risk, 1 MNQ</th><th data-field="funded" data-fmt="text" data-cls="onr-left" class="onr-left">Your funded 25K</th></tr></thead>
+<thead><tr><th data-field="evening" data-fmt="text" data-cls="onr-left" class="onr-left">Evening</th><th data-field="score" data-fmt="text">Score</th><th data-field="signal" data-fmt="text" data-cls="onr-left" class="onr-left">Signal</th><th data-field="risk_usd" data-fmt="usd">Risk, 1 MNQ</th><th data-field="made_usd" data-fmt="usd">It made</th><th data-field="funded" data-fmt="text" data-cls="onr-left" class="onr-left">Your funded 25K</th></tr></thead>
 <tbody data-draw="rtab"></tbody>
 </table>
 </div>
-<p class="onr-muted">A trade needs a score of 0.7187 or more: plus is BUY, minus is SELL. If your funded chart showed no trade on Dec 14, 15, 16 or 21, one of the inputs below is off.</p>
+<p class="onr-muted">A trade needs a score of 0.7187 or more: plus is BUY, minus is SELL. "It made" is the funded account's trade at 1 MNQ after commission, stopped out or closed at 6:30 AM; the last one is from Yahoo's prices. On Dec 15 the funded stop was hit, while your evaluation's wider one just held and its target came later. If your funded chart showed no trade on Dec 14, 15, 16 or 21, one of the inputs below is off.</p>
 </div>
 <div class="onr-grid2" id="today-checks">
 <div class="onr-panel" id="today-inputs">
@@ -254,7 +255,7 @@
 <tbody data-draw="rtab" data-group="edge"></tbody>
 </table>
 </div>
-<p class="onr-muted">After tax and after your pocket money. "Every 3 days" is the faster pace with Topstep as before; the last row of each group also buys Topstep's 50K and 150K with the daily limit. That row was looked at after the test, so it is strong information, not proof.</p>
+<p class="onr-muted">After tax and after your pocket money. "Every 3 days" is the faster pace with Topstep as before; the last row of each group also buys Topstep's 50K and 150K with the daily limit. That row was looked at after the test, so it is strong information, not proof. All of these figures move a little with the random histories: on twelve more sets of <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=s_histories" data-unit="count">—</b>, every 3 days made <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=s_seed_lo" data-unit="usd">—</b> to <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=s_seed_hi" data-unit="usd">—</b> in 3 years.</p>
 </div>
 <figure class="onr-fig" id="scale-months">
 <h3 id="scale-months-h">Money made after each month</h3>
@@ -270,7 +271,7 @@
 <tbody data-draw="rtab"></tbody>
 </table>
 </div>
-<p class="onr-muted">Months from now, typically, and in brackets the month by which 9 in 10 histories are there. "Open" counts evaluations and funded accounts together. The numbers are for every 3 days with Topstep's daily limit.</p>
+<p class="onr-muted">Months from now, typically, and in brackets the month by which 9 in 10 histories are there. "Open" counts evaluations and funded accounts together. The numbers are for every 3 days with Topstep's daily limit. Each typical year is the middle of its own list, so the three don't add up to the typical 3 years.</p>
 </div>
 <div class="onr-panel" id="scale-indicator">
 <h3>Before Topstep 50K: one input is missing in the indicator</h3>
@@ -327,7 +328,7 @@
 <tbody data-draw="rtab" data-group="edge"></tbody>
 </table>
 </div>
-<p class="onr-muted">Every 3 days, call-ups on, 30% tax on every year's gain, nothing ever spent, $20,000 kept in the business. <b>Don't read the millions as a forecast:</b> they need ten more years as good as the last seven, and fills that don't get worse as the size grows. "Typical worst fall" is the deepest drop on the way of the money outside the firms, not counting what you put in or take out.</p>
+<p class="onr-muted">Every 3 days, call-ups on, 30% tax on every year's gain, nothing ever spent, $20,000 kept in the business. <b>Don't read the millions as a forecast:</b> they need ten more years as good as the last seven, and fills that don't get worse as the size grows. "Typical worst fall" is the deepest drop on the way of the money outside the firms, not counting what you put in or take out. The histories here are another set than above, so the 3 years differ a little.</p>
 </div>
 <div class="onr-block" id="scale-start">
 <h3 id="scale-start-h">Putting your own money in at the start</h3>
@@ -566,7 +567,7 @@
 <div class="onr-pagehead">
 <h2>Topstep: every configuration</h2>
 <p>Without the v2.7 ORB leg (<a href="#plan-orb">with it</a>). Topstep's evaluation is the Trading Combine and its funded account the Express Funded Account (XFA). The backtest ran 5 XFAs with 5 Combines behind them, buying one new Combine a session (since Dec 16 2026 only possible with the daily loss limit), at each of Topstep's standard sizes (50K, 100K and 150K), on both payout paths (Standard and Consistency) and both fee paths (Standard and No Activation Fee): 12 configurations, over the last 5 years of your MNQ file, with Lucid at the same sizes beside them. Every year since Dec 20 2019 of your plan's setup is on <a href="#years">Every year</a>.</p>
-<p class="onr-muted">These backtests use Topstep's rules as read on its help centre on Nov 20 2026 (<a href="#ts-rules-h">the rules as used</a>); what changed since is just below. The prices are your real MNQ futures file (5-minute bars, Dec 2019 to Nov 20 2026), as on every page. Every figure is after $1.00 commission per MNQ round turn ($0.50 in + $0.50 out), Topstep's 10% share of each payout, each Combine's monthly price (paid when it starts and again every 30 days it stays open; a reset costs the same) and, on the Standard fee path, the $149 activation of each XFA. Figures are the mean of 12 start dates, and each year is their median. XFAs are not closed after a set number of payouts, because Topstep has no payout limit.</p>
+<p class="onr-muted">These backtests use Topstep's rules as read on its help centre on Nov 20 2026 (<a href="#ts-rules-h">the rules as used</a>); what changed since is just below. The prices are your real MNQ futures file (5-minute bars, Dec 2019 to Nov 20 2026), except where the text says rebuilt data. Every figure is after $1.00 commission per MNQ round turn ($0.50 in + $0.50 out), Topstep's 10% share of each payout, each Combine's monthly price (paid when it starts and again every 30 days it stays open; a reset costs the same) and, on the Standard fee path, the $149 activation of each XFA. Figures are the mean of 12 start dates, and each year is their median. XFAs are not closed after a set number of payouts, because Topstep has no payout limit.</p>
 </div>
 <div class="onr-block" id="topstep-now">
 <h3 id="topstep-now-h">What changed in December 2026</h3>
@@ -650,7 +651,7 @@
 <h3 id="ts-5y-h">Every configuration, last 5 years (Nov 15 2021 to Nov 20 2026)</h3>
 <div class="onr-tablewrap">
 <table class="onr-table onr-sticky1" data-source="topstep" data-row-key="id" aria-labelledby="ts-5y-h">
-<thead><tr></tr></thead>
+<thead><tr><th class="onr-left">Setup</th><th>Net a year</th><th>Worst full year</th><th>Losing full years</th><th>Deepest drop</th><th>Worst 12 months</th><th>Longest wait (months)</th><th>Months with a payout</th><th>Evals a year</th><th>Most cash out of pocket</th><th>Eval pass rate</th><th>Funded with a payout</th><th>Payouts</th><th>Average payout</th></tr></thead>
 <tbody data-draw="ts-rows" data-window="5y"></tbody>
 </table>
 </div>
@@ -658,7 +659,7 @@
 <h3 id="ts-5y-years-h">Each year, last 5 years</h3>
 <div class="onr-tablewrap">
 <table class="onr-table onr-sticky1" data-source="topstep_years" aria-labelledby="ts-5y-years-h">
-<thead><tr><th class="onr-left">Setup</th></tr></thead>
+<thead><tr><th class="onr-left">Setup</th><th>2021 (from Nov 15)</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026 (to Nov 20)</th></tr></thead>
 <tbody data-draw="ts-years-rows" data-window="5y"></tbody>
 </table>
 </div>
@@ -887,8 +888,8 @@
 <figure class="onr-fig" id="fig-heatmap">
 <h3>One Topstep 50K XFA by month, every year</h3>
 <div class="onr-legend" aria-hidden="true">
-<span class="onr-key"><i class="onr-box-key" data-series-swatch="0"></i>Profit after commission, darker is bigger</span>
-<span class="onr-key"><i class="onr-box-key onr-bad-bg"></i>Loss, darker is bigger</span>
+<span class="onr-key"><i class="onr-box-key" data-series-swatch="0"></i>Profit after commission, stronger is bigger</span>
+<span class="onr-key"><i class="onr-box-key onr-bad-bg"></i>Loss, stronger is bigger</span>
 </div>
 <div class="onr-chart" id="chart-heatmap" data-draw="chart-heatmap" data-source="ts_months_all"></div>
 </figure>
@@ -948,7 +949,7 @@
 <h3>How the plan trades</h3>
 <ul class="onr-list">
 <li><b>Combine (the indicator's Phase set to EVAL):</b> one trade a day. At 18:10 ET it takes the overnight trade when the S&amp;P stretch score signals, except on the evening before Thursday's jobless claims or the first-Friday jobs report; otherwise it takes the 09:35 opening drive. Each trade has a bracket that risks up to $1,200 including commission, for a target of up to $1,500, half the $3,000 target, inside Topstep's 55% best-day rule: at today's range, 2 MNQ with the stop about 300 points away and the target about 375.</li>
-<li><b>XFA (Phase set to FUNDED):</b> up to three trades a day inside a $1,200 risk budget. These are the 18:10 overnight trade (stop at half the daily range, out at 09:30), the 09:35 opening-drive pyramid (when the first 5 minutes moved at least 0.05 of the daily range; it adds once, then trails its stop) and the 10:30 IB breakout on the drive's side. Contracts follow NQ's daily range: 1 MNQ above 467 points, 2 MNQ from 280 to 467, 3 MNQ from 200 to 280, and never more than 6 a leg at Topstep 50K. From your plan's Topstep 150K step the ORB leg adds a 4th trade in Topstep 50K and 150K XFAs (<a href="#plan-orb">the ORB leg</a>); the figures on these pages are without it unless they say so.</li>
+<li><b>XFA (Phase set to FUNDED):</b> up to three trades a day inside a $1,200 risk budget. These are the 18:10 overnight trade (stop at half the daily range, out at 09:30), the 09:35 opening-drive pyramid (when the first 5 minutes moved at least 0.05 of the daily range; it adds once, then trails its stop) and the 10:30 IB breakout (on the drive's side, or on both sides if there was no drive). Contracts follow NQ's daily range: 1 MNQ above 467 points, 2 MNQ from 280 to 467, 3 MNQ from 200 to 280, and never more than 6 a leg at Topstep 50K. From your plan's Topstep 150K step the ORB leg adds a 4th trade in Topstep 50K and 150K XFAs (<a href="#plan-orb">the ORB leg</a>); the figures on these pages are without it unless they say so.</li>
 <li><b>Payouts:</b> once an XFA is $1,000 up and has had 5 winning days of $150 or more since its last payout, ask for half the profit, up to $2,000. Leave an XFA whose cushion above the max loss falls below $400. Topstep has no payout limit, so XFAs are never closed after a set number of payouts (at Lucid the plan closes each funded account after its 4th, because a 5th moves you live).</li>
 </ul>
 </div>
@@ -966,14 +967,14 @@
 </div>
 <div class="onr-block">
 <h3 id="fut-h">The data: your MNQ and S&amp;P 500 futures files</h3>
-<p>Your file of real MNQ futures 5-minute bars, Dec 1 2019 to Nov 20 2026, is the only price data behind these results. It was used as recorded: nothing was filled, repaired or adjusted.</p>
+<p>Your file of real MNQ futures 5-minute bars, Dec 1 2019 to Nov 20 2026, is the only price data behind the pages from Your plan to this one, unless a block says otherwise. It was used as recorded: nothing was filled, repaired or adjusted. Today, Scaling and the tests dated Dec 17 or later run on the same years rebuilt from your 1-minute files (<a href="#research-check">how close the two are</a>).</p>
 <ul class="onr-list">
 <li>Checked before use: times in order and on the 5-minute grid, every price on MNQ's 0.25 tick, every bar's high and low around its open and close, and no bar in the daily 17:00 to 18:00 ET halt. Its 1,803 sessions first have the 14 full sessions the daily range needs on Dec 20 2019, where every backtest starts.</li>
 <li>It is the front contract as it traded, so the price jumps at each quarterly roll. Each roll falls on a session's 18:00 ET open, when the plan holds nothing, and the trades and ranges are measured inside a session, so no roll changes a trade.</li>
 <li>The overnight trade's signal comes from the S&amp;P 500's day session, as in the indicator (which reads CME_MINI:ES1!, back-adjusted, since v2.7.3). Since Nov 28 2026 it is your S&amp;P 500 futures file: ES's front contract in 5-minute bars, Nov 27 2019 18:00 to Nov 27 2026 ET (494,885 bars, 1,810 sessions), checked as your MNQ file is. Its clock matched your MNQ file in every one of the 364 weeks (the 5-minute moves correlate at a median 0.915 at the recorded time). It is back-adjusted at each of its 28 quarterly rolls (from -11.48 to +73.78 points), so the scores' 60-session lookback sees no jump; before Nov 27 2019, for the first scores' lookback only, the S&amp;P 500 CFD is joined on at the futures' level. No trade is on the S&amp;P.</li>
 </ul>
 <div class="onr-tablewrap">
-<table class="onr-table" data-source="fut_data" data-row-key="id" aria-label="Your MNQ file and the S&amp;P input">
+<table class="onr-table onr-longnote" data-source="fut_data" data-row-key="id" aria-label="Your MNQ file and the S&amp;P input">
 <thead><tr><th data-field="source" class="onr-left">Prices</th><th data-field="from">From</th><th data-field="to">To</th><th data-field="count">Count</th><th data-field="note" class="onr-left">Note</th></tr></thead>
 <tbody data-draw="fut-data-rows"></tbody>
 </table>
@@ -992,7 +993,7 @@
 </div>
 <div class="onr-block" id="rs-bands">
 <h3 id="rs-bands-h">Live alarm bands for each setting, one funded 50K account</h3>
-<p>The panel picks the set that matches your settings: the ORB leg on or off, the overnight trade kept or skipped. The book's set is the one on the Details page.</p>
+<p>The panel picks the set that matches your settings: the ORB leg on or off, the overnight trade kept or skipped. The first set is the table above.</p>
 <div class="onr-tablewrap">
 <table class="onr-table" data-source="alarm_settings" data-row-key="id" aria-labelledby="rs-bands-h">
 <thead><tr><th data-field="trading_days" data-fmt="num" class="onr-left">Trading days</th><th data-field="median_usd" data-fmt="usd">Typical (median)</th><th data-field="p5_yellow_usd" data-fmt="usd">Yellow below</th><th data-field="p1_red_usd" data-fmt="usd">Red below</th></tr></thead>
@@ -1181,7 +1182,7 @@
 <li><b>The opposite of a grid</b> was mostly an assumption about fills. With the most careful fills only the Nasdaq version with wider steps still makes money (a t of <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=w_grid_careful" data-unit="raw">—</b>; <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=w_grid_fair" data-unit="raw">—</b> with middling ones). It follows the move away from the open, like the drive you already trade.</li>
 <li><b>Silver from 18:00 to 19:00 isn't real.</b> It comes from the spot price's first quote after the daily break. On silver futures it is gone (a t of <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=w_silver_t" data-unit="raw">—</b>).</li>
 <li><b>Gold's night range</b> was real enough to test in your accounts: <a href="#research-gold">below</a>.</li>
-<li><b>The rest follow the Nasdaq's trend during the day,</b> long and short alike, plus one that simply buys it every evening. They went into your accounts too, and none helped the plan.</li>
+<li><b>The rest follow the Nasdaq's trend during the day,</b> long and short alike, plus one that simply buys it every evening. They went into your accounts too, and none was worth adding.</li>
 <li><b>Hundreds of rules at once do work</b> (the portfolio), but that takes some 290 rules on seven markets, far beyond a prop account's contract limits.</li>
 </ul>
 <h4 id="research-web-youtube-h">The eight YouTube strategies that won another site's own test</h4>
@@ -1214,11 +1215,11 @@
 <tbody data-draw="rtab" data-strong="S0"></tbody>
 </table>
 </div>
-<p>Gold in every other account is a cushion at best: on the reshuffled histories the bad cases get better and the typical one a little worse, and on the real starts both get worse. And it needs all of its edge, which came from picking the best of 683. Of the six Nasdaq rules (Kaufman's efficiency ratio, Choppiness, Keltner, point and figure, DeMark, the long overnight) none helps: the best adds <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=g_er_real" data-unit="usd">—</b> over 3 years on the real starts and <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=g_er_resampled" data-unit="usd">—</b> on the reshuffled ones.</p>
+<p>Gold in every other account is a cushion at best: on the reshuffled histories the bad cases get better and the typical one a little worse, and on the real starts both get worse. And it needs all of its edge, which came from picking the best of 683. Of the six Nasdaq rules (Kaufman's efficiency ratio, Choppiness, Keltner, point and figure, DeMark, the long overnight) none is worth adding. The efficiency ratio passed the rule by a hair: <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=g_er_real" data-unit="usd">—</b> more over 3 years on the real starts, <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=g_er_resampled" data-unit="usd">—</b> on 1,000 reshuffled histories. Choppiness made more (<b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=g_ch_real" data-unit="usd">—</b> and <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=g_ch_resampled" data-unit="usd">—</b>) but failed, because the plan went broke more often on the real starts: <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=g_ch_broke" data-unit="pct">—</b> against <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=g_now_broke" data-unit="pct">—</b>. It is the first one to look at again if you ever want a fourth funded trade.</p>
 </div>
 <div class="onr-block" id="research-rounds">
 <h3 id="research-rounds-h">Every round so far, in one table</h3>
-<p>Since the first review in November, <span data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=n_rounds" data-unit="count">—</span> rounds. What changed your trading came from three of them: contracts sized by the daily range and no opposite trades after a drive (1), payouts as big as the firm allows (2), and the 5-minute ORB leg for Topstep's 50K and 150K (7). The faster buying (60) is the one open recommendation, and only if you can lose $3,000 or more. Everything else made less, or only looked good on the years it was found on.</p>
+<p>Since the first review in November, <span data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=n_rounds" data-unit="count">—</span> rounds. What changed your trading came from three of them: contracts sized by the daily range and no opposite trades after a drive (1), payouts as big as the firm allows (2), and the 5-minute ORB leg for Topstep's 50K and 150K (7). Round 60 left two things for you to decide: faster buying, if you can lose $3,000 or more, and Topstep's daily loss limit from its 50K on. Everything else made less, or only looked good on the years it was found on.</p>
 <div class="onr-tablewrap onr-scroll">
 <table class="onr-table onr-sticky1" data-source="rounds" data-row-key="id" aria-labelledby="research-rounds-h">
 <thead><tr><th data-field="round" data-fmt="text" data-cls="onr-left" class="onr-left">Round</th><th data-field="date" data-fmt="text" data-cls="onr-left" class="onr-left">Date</th><th data-field="what" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">What was tested</th><th data-field="result" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">What came out</th></tr></thead>

@@ -9,10 +9,10 @@ in points: overnight stop 268; drive stop 188, second contract at +80, trail 134
 largest range (whole points, 1 contract a leg) at which they fit $600: overnight alone 600, drive alone 857, drive + IB 500, overnight + IB 400, overnight + drive 352, all three 272
 under 233.3 points a leg is 2 contracts or more, and the sums rise with them
 overnight signals (score of the S&P's session, at least 0.7187 in size to trade; the trade enters that evening, a Friday's on Sunday):
-  2026-12-11: score +1.027 -> BUY; range 629, risk $629 -> does not fit a fresh funded 25K
-  2026-12-14: score +1.461 -> BUY; range 558, risk $558 -> fits a fresh funded 25K
-  2026-12-15: score +1.574 -> BUY; range 548, risk $548 -> fits a fresh funded 25K
-  2026-12-16: score +1.342 -> BUY; range 553, risk $553 -> fits a fresh funded 25K
+  2026-12-11: score +1.027 -> BUY; range 629, risk $629 -> does not fit a fresh funded 25K; made -57.00 at 1 MNQ (out at 09:30)
+  2026-12-14: score +1.461 -> BUY; range 558, risk $558 -> fits a fresh funded 25K; made +229.50 at 1 MNQ (out at 09:30)
+  2026-12-15: score +1.574 -> BUY; range 548, risk $548 -> fits a fresh funded 25K; made -548.93 at 1 MNQ (stopped)
+  2026-12-16: score +1.342 -> BUY; range 553, risk $553 -> fits a fresh funded 25K; made +741.50 at 1 MNQ (out at 09:30)
   2026-12-17: score -0.115 -> none
   2026-12-18: score -0.606 -> none
-  2026-12-21: score -0.842 -> SELL; range 536, risk $536 -> fits a fresh funded 25K
+  2026-12-21: score -0.842 -> SELL; range 536, risk $536 -> fits a fresh funded 25K; made +823.50 at 1 MNQ (out at 09:30, Yahoo)

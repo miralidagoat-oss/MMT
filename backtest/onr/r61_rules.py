@@ -153,7 +153,7 @@ def main(dd, gd, walk, out):
     say("\nThe plan with each of them in the funded accounts it helped (205 starts, 36 months, Topstep's limits of Dec 16 2026)")
     say(G.HEAD)
     ks = G.starts(D)
-    H = G.histories(D, 1000, 770, 20, 61, lo=int(np.flatnonzero(~np.isnan(D.adr))[0]))
+    H = G.histories(D, 1000, G.N36, 20, 61, lo=int(np.flatnonzero(~np.isnan(D.adr))[0]))
     e0, f0 = G.PAIRS_E[0], G.PAIRS_F[0]
     B, Bh = G.run(D, G.types_for((None, None)), ks), G.boot(D, G.types_for((None, None)), H)
     say(G.line("the plan as now", B))

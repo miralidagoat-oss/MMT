@@ -222,6 +222,9 @@ def run(D, way, ks, months=36, prm=None, edit=None):
     return np.array(out, float)
 
 
+N36 = 777   # sessions in 36 months of the calendar from Dec 2 2019 on (until the last check 770 were drawn, 7 too few)
+
+
 def histories(D, B, n, block, seed, lo=0, hi=None):
     """B histories of n sessions: random blocks of real sessions in a row (the Nasdaq and gold of a session stay together)"""
     rng = np.random.default_rng(seed)
@@ -243,7 +246,8 @@ def boot(D, way, H, months=36, prm=None, edit=None):
         p = M.base_prm()
         for a, v in (prm or {}).items():
             p[a] = v
-        k1 = min(n, int(np.searchsorted(D.day, D.day[0] + months * 30.44)))
+        k1 = int(np.searchsorted(D.day, D.day[0] + months * 30.44))
+        assert k1 <= n, "the histories end before the months do"
         sp, when = np.zeros(k1), np.full(16, -1.0)
         r, tab, cnt = M.run_plan(D.tup(), X, rec, D.day, D.mon, 0, k1, LV, ST, FP, p, D.slip, D.comm, M.MONTH_DAYS, sp, when)
         out.append((tab[11, 0] - tab[11, 1], tab[23, 0] - tab[23, 1], tab[35, 0] - tab[35, 1], r[6] > 0, r[8] / 30.44 if r[8] >= 0 else np.nan,
@@ -345,7 +349,7 @@ def shuffle(dd, gd, out, B=2000):
     D = load(dd, gd)
     ST_ = styles(choose(D)[0])
     say(f"Round 61 on {B:,} resampled histories (blocks of 20 real sessions; the halves are two sets of {B // 2:,})")
-    H = histories(D, B, 770, 20, 61, lo=int(np.flatnonzero(~np.isnan(D.adr))[0]))
+    H = histories(D, B, N36, 20, 61, lo=int(np.flatnonzero(~np.isnan(D.adr))[0]))
     for lab, prm in (("the ladder", None), ("from $20,000 at 150K (the figures include the $20,000)", {3: 20000.0, 4: 2.0})):
         for gl, kw in (("", {}), (", half of gold's edge", dict(gcut=0.5)), (", none of gold's edge", dict(gcut=1.0))):
             X = load(dd, gd, **kw) if kw else D

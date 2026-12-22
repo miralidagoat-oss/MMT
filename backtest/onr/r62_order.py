@@ -96,7 +96,7 @@ def real(D, pl, ks):
 def judge(dd, gd, out, B):
     D = R._J["full"] = G.load(dd, gd)
     for p in R.PARTS:
-        R._J[p] = R.hist(D, p, B, 770, 603)
+        R._J[p] = R.hist(D, p, B, R.N36, 603)
     say(f"Round 62, step 1: {len(PLANS)} orders from today's position, 36 months, {B:,} histories a part, own money at most ${LIMIT:,.0f}; after tax and after your own money")
     say("ok = more money than the reference in half of the histories or more, median difference above zero, loses at most 0.5 points more often")
     ok, med, rows = {}, {}, []
@@ -157,7 +157,7 @@ def info(dd, gd, out, B):
     edges = (("full", 0.0, "the full edge"), ("c25", 0.25, "a quarter of the edge gone"), ("c50", 0.5, "half of the edge gone"), ("c100", 1.0, "no edge left"))
     for k, c, _ in edges:
         R._J[k] = G.load(dd, gd, cut=c, per=per)
-    R._J["all"] = R.hist(R._J["full"], "all", B, 770, 604)
+    R._J["all"] = R.hist(R._J["full"], "all", B, R.N36, 604)
     say(f"Round 62, for information: {B:,} histories of 36 months from all sessions, Topstep's call-up on; the reference and the best order of every kind (picked on the design histories)")
     keep = []
     for k, _, words in edges:

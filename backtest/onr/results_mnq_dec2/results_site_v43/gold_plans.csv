@@ -1,6 +1,6 @@
 id,plan,real_usd,real_broke_pct,shuffled_usd,shuffled_worst_usd,shuffled_broke_pct
-S0,As now,226665,3.4,183919,22309,4.8
-S2,Every other account trades gold,122392,5.4,174401,54357,2.8
-S3,Gold inside every account,12316,11.7,109971,981,12.8
-S1,Gold everywhere,8722,31.7,66591,-346,14.2
-S4,The best mix for each account,81685,22.0,126704,2874,13.7
+S0,As now,226665,3.4,186987,23248,4.8
+S2,Every other account trades gold,122392,5.4,177553,56147,2.8
+S3,Gold inside every account,12316,11.7,112595,1368,13.0
+S1,Gold everywhere,8722,31.7,67066,-385,14.2
+S4,The best mix for each account,81685,22.0,129166,3133,13.7

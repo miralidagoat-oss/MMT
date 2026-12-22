@@ -52,10 +52,16 @@ var days = [day(true, true), day(true, false), day(false, true), day(false, fals
 rowsInto(tb, legs.map(function (g, i) { return { g: g, i: i }; }), {
 key: function (r) { return r.g.name; },
 values: function (r) {
-return [{ text: r.g.name, cls: 'onr-left' }, { text: d3.format(',.0f')(r.g.pts) }, { text: money(Math.round(r.g.risk)) }].concat(days.map(function (c) {
+return [{ text: r.g.name, cls: 'onr-left' }].concat(days.map(function (c) {
 return { text: c[r.i], cls: 'onr-left' + (/^(no room|–)$/.test(c[r.i]) ? ' onr-dim' : '') };
 }));
 }
+});
+legs.forEach(function (g, i) {   // under each trade's name its stop and risk
+var s = document.createElement('span');
+s.className = 'onr-range';
+s.textContent = d3.format(',.0f')(g.pts) + ' points, ' + money(Math.round(g.risk));
+tb.rows[i].cells[0].appendChild(s);
 });
 });
 document.querySelectorAll('#fit-account, #fit-range, #fit-cushion').forEach(function (el) {

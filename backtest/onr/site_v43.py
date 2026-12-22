@@ -16,6 +16,7 @@ results_monitor) and nothing is typed in twice. Checks (asserted before anything
   - the numbers in the hand-written texts (corrections, the table of rounds) all stand in the README;
   - v42's page and data rebuild unchanged (site_v42.py), and every old sentence replaced stood there exactly once.
 """
+import ast
 import csv
 import json
 import os
@@ -196,6 +197,22 @@ WRONG = [("as-tested", "as tested", "Nothing goes wrong"),
          ("half-lucid-gone", "half the edge, Lucid gone at $50,000", "Half of the edge gone, and Lucid ends it at $50,000")]
 
 
+def seeds(nums, ex):
+    """seeds.txt: the same three plans on twelve other sets of random histories, for the note on the luck of the draw"""
+    e = {x["id"]: x for x in ex}
+    b = {x.split("\n")[0].strip(): x for x in re.split(r"\n\s*\n", text("results_r60", "seeds.txt"))}
+    out = {}
+    for i, name in (("now", "today's plan"), ("fast", "the combined plan"), ("limit", "the combined plan with Topstep's daily limit from 50K on (added afterwards)")):
+        m = re.search(r"^  set 604:\s+([\d,]+)\s+([\d,]+)\s+([\d.]+)%", b[name], flags=re.M)   # the 3-year tables' own set: the same figures
+        assert (int(num(m[1])), int(num(m[2])), float(m[3])) == tuple(e[f"{i}-full"][k] for k in ("three_years_usd", "worst_tenth_usd", "loses_pct")), name
+        out[i] = [int(num(v)) for v in re.search(r"the twelve other sets: typical from ([\d,]+) to ([\d,]+), average ([\d,]+), standard deviation ([\d,]+)", b[name]).groups()]
+    lo, hi = out["fast"][:2]
+    need(f"On twelve other sets of 2,000 random histories the typical 3 years of \"every 3\" came out between {usd(lo)} and {usd(hi)}")
+    assert "the order of the three plans (today's < combined < combined with the daily limit) is the same in 14 of 14 sets" in text("results_r60", "seeds.txt")
+    note = "results_r60/seeds.txt: typical 3 years of a Lucid 25K every 3 sessions (call-ups on) on twelve other sets of 2,000 random histories, the {}"
+    nums += [dict(id="s_seed_lo", value=lo, unit="usd", note=note.format("lowest")), dict(id="s_seed_hi", value=hi, unit="usd", note=note.format("highest"))]
+
+
 def scale_wrong(rk):
     out = []
     for i, name, words in WRONG:
@@ -362,7 +379,7 @@ def scale_road():
     out.append(dict(id="out", step="Money leaves the business every month", starts_when="It holds more than $20,000", full="–", quarter="–", half="–", full_month=""))
     made = {k: " / ".join(usd(v) for v in e[k]["made"]) for k in e}
     for y in range(3):
-        out.append(dict(id=f"made{y + 1}", step=f"Made a month in year {y + 1}, after tax", starts_when="", **{k: usd(e[k]["made"][y]) for k in e}, full_month=""))
+        out.append(dict(id=f"made{y + 1}", step=f"Made a month in year {y + 1}, after tax", starts_when="The year's total, divided by 12", **{k: usd(e[k]["made"][y]) for k in e}, full_month=""))
     need(f"| *Made a month, after tax: year 1 / 2 / 3* | | {made['full']} | {made['quarter']} | {made['half']} |")
     return out
 
@@ -651,7 +668,12 @@ def gold(nums):
     er = re.findall(r"^Kaufman efficiency ratio 10 ov .*?\| (\d+) of (\d+), median\s+([+-][\d,]+) ", rules, flags=re.M)
     assert [int(e[1]) for e in er] == [205, 1000]
     real, resh = int(num(er[0][2])), int(num(er[1][2]))
-    need(f"adds {usd(real)} on the real starts and {usd(resh)} on the reshuffled ones")
+    need(f"it adds {usd(real)} in the middle on the 205 real starts and {usd(resh)} on 1,000 reshuffled histories")
+    ch = re.findall(r"^Choppiness 14 falls under .*? ([\d.]+)%\s+[\d.]+\s+[\d.]+ \| (\d+) of (\d+), median\s+([+-][\d,]+) \(.*?\) (PASS|fail)$", rules, flags=re.M)
+    assert [(int(c[2]), c[4]) for c in ch] == [(205, "fail"), (1000, "PASS")]
+    ch_real, ch_resh = int(num(ch[0][3])), int(num(ch[1][3]))
+    need(f"{usd(ch_real)} in the middle and more in {ch[0][1]} of 205 real starts, {usd(ch_resh)} and {ch[1][1]} of 1,000 on the reshuffled histories")
+    need(f"goes broke in {ch[0][0]}% of the real starts instead of {a['S0']['broke']}%")
     yrs = re.findall(r"^(20\d\d)\s+([+-][\d.]+)% of price", text("results_r59", "survivors.txt"), flags=re.M)
     up = sum(float(v) > 0 for _, v in yrs)
     assert len(yrs) == 16 and yrs[0][0] == "2011" and yrs[-1][0] == "2026"
@@ -661,6 +683,10 @@ def gold(nums):
         dict(id="g_years_up", value=up, unit="count", note="round 59 (results_r59/survivors.txt): years 2011-2026 in which gold's night range made money after costs, of 16"),
         dict(id="g_er_real", value=real, unit="usd", note=note.format("rules.txt", "the efficiency ratio as a fourth funded trade: median difference over 3 years, 205 real starts")),
         dict(id="g_er_resampled", value=resh, unit="usd", note=note.format("rules.txt", "the same on 1,000 reshuffled histories")),
+        dict(id="g_ch_real", value=ch_real, unit="usd", note=note.format("rules.txt", "Choppiness as a fourth funded trade: median difference over 3 years, 205 real starts")),
+        dict(id="g_ch_resampled", value=ch_resh, unit="usd", note=note.format("rules.txt", "the same on 1,000 reshuffled histories")),
+        dict(id="g_ch_broke", value=float(ch[0][0]), unit="pct", note=note.format("rules.txt", "the same, share of the 205 real starts that goes broke")),
+        dict(id="g_now_broke", value=a["S0"]["broke"], unit="pct", note=note.format("plan.txt", "today's plan, share of the 205 real starts that goes broke")),
         dict(id="p_shuffled_y3", value=b["S0"]["y3"], unit="usd", note=note.format("shuffled.txt", "today's plan on 2,000 reshuffled histories, typical 3 years, no call-ups")),
         dict(id="p_shuffled_p10", value=b["S0"]["p10"], unit="usd", note=note.format("shuffled.txt", "the same, worst tenth")),
         dict(id="p_shuffled_broke", value=b["S0"]["broke"], unit="pct", note=note.format("shuffled.txt", "the same, share that goes broke")),
@@ -693,14 +719,15 @@ def today(nums):
     assert big["drive + IB"] == 500
     need("Drive + first hour fit once the range is 500 points or less, overnight + first hour at 400, overnight + drive at 352, all three at 272")
     en, es, et = ACC.eval_bracket(adr, 1000.0, 0.0, 0.0, 0.4, 1.0, comm_aware=True, comm=1.0, size=25)
-    sig = re.findall(r"^  (2026-12-\d\d): score ([+-][\d.]+) -> (BUY|SELL|none)(?:; range (\d+), risk \$(\d+) -> (fits|does not fit))?", t, flags=re.M)
+    sig = re.findall(r"^  (2026-12-\d\d): score ([+-][\d.]+) -> (BUY|SELL|none)(?:; range \d+, risk \$(\d+) -> (fits|does not fit) a fresh funded 25K; "
+                     r"made ([+-][\d,.]+) at 1 MNQ \((?:stopped|out at 09:30)(?:, Yahoo)?\))?$", t, flags=re.M)
     assert len(sig) == 7
     S = []
-    for day, score, side, rng, rk, fit in sig:
+    for day, score, side, rk, fit, won in sig:
         d = dt.date.fromisoformat(day)
         assert (abs(float(score)) >= 0.7187) == (side != "none")
         e = d + dt.timedelta(days=2) if d.weekday() == 4 else d
-        S.append(dict(id=day, evening=f"{WEEK[e.weekday()]} {e:%b} {e.day}", score=score.replace("-", MINUS), signal=side if side != "none" else "none", range_points=rng, risk_usd=rk,
+        S.append(dict(id=day, evening=f"{WEEK[e.weekday()]} {e:%b} {e.day}", score=score.replace("-", MINUS), signal=side, risk_usd=rk, made_usd=rh(num(won)) if won else "",
                       funded={"fits": "fits, trade it", "does not fit": "too big for $600", "": "no trade"}[fit]))
     f = text("results_audit", "funded_day.txt")
     all_day = float(re.search(r"^  all: [\d,]+ account-days; ([\d.]+) trades a day", f, flags=re.M)[1])
@@ -755,6 +782,11 @@ def today(nums):
 
 
 def others(nums):
+    ev = {x["id"]: x for x in rows("results_site_v40", "eval_sizes.csv")}
+    a, b = ev["Lucid 25K|A"], ev["Lucid 25K|B"]
+    assert (a["period"], b["period"]) == ("Dec 2019 to Nov 2022", "Dec 2022 to Nov 2026")
+    nums += [dict(id=i, value=float(x["passed_pct"]), unit="pct", note=f"results_site_v40/eval_sizes.csv: of {x['evaluations']} Lucid 25K evaluations started {x['period']}, the share that passed")
+             for i, x in (("e_pass_now", b), ("e_pass_before", a))]
     m = re.search(r"overnight: .*traded original (\d+), rebuilt (\d+), both (\d+)", text("results_audit", "data.txt"))
     assert m[2] == m[3]
     c = re.search(r"all three: .*daily correlation ([\d.]+)", text("results_audit", "data.txt"))[1]
@@ -781,10 +813,11 @@ CORRECTIONS = [
     (DO, "The overnight trade is over the $600 budget on most nights", "True until Dec 13, when the range was 629 to 770 points. On the day I said it the risk was $553. Your funded chart should show BUY on Dec 14, 15 and 16 and SELL on Dec 21"),
     (DO, "Leave the drive's second contract in as a stop order", "Fine, but cancel it if the first contract is stopped out. Once it fills, the stop covers both, and the trailing stop counts from the first entry"),
     (OFF, "A funded account brings $830", "$775 on average, and $698 of it is yours. 44% pay at least once, 56% never, 11% all four times"),
-    (OFF, "The plan's worst tenth makes about $124,000 in 3 years", "Far too rosy: the 205 start dates overlap. On 2,000 reshuffled histories the worst tenth makes $22,309 and a typical one $183,919"),
+    (OFF, "The plan's worst tenth makes about $124,000 in 3 years", "Far too rosy: the 205 start dates overlap. On 2,000 reshuffled histories the worst tenth makes $23,248 and a typical one $186,987"),
     (OFF, "The broken-meter has been drifting down", "I hadn't run it. It stood at 0.505 on Dec 16, fell to 0 on Dec 17 and is at 0.007 of 2.203 now"),
     (OFF, "The plan falls from $271,508 to $66,998 without the pyramid", "$283,950 to $81,435 on the corrected data. Same answer: the pyramid stays"),
     (OFF, "Dec 17's drive is most of the way to a payout", "The money is the easy part. A payout needs 5 separate days of $100 or more"),
+    (OFF, "The 3-year figures on the first Scaling page (the morning of Dec 22)", "They stopped 7 trading days before the 36 months were over, so they were mostly 1 to 3% too low, at most 8%. Rerun in full, every answer is the same"),
     (OFF, "A few small ones", "Funded accounts that never pay live 9 sessions (I said 10). Of the accounts that end by losses, 63% do so before any payout (62%). After 3 wins in a row the 4th wins 57% of the time (58%)"),
     (RULES_, "Five Topstep 50K accounts make $69,077 a year (this website's old front page)", "It can't be bought like that any more: only 5 Combines a month without the daily loss limit, 20 with it"),
     (RULES_, "Topstep's call-up to a live account can't be declined", "Since Dec 17 you choose between a live account, a final payout to a brokerage and a final payout in cash. All funded accounts there still close at once"),
@@ -792,7 +825,7 @@ CORRECTIONS = [
 
 ROUNDS = [
     ("62", "Dec 22", "What your own money should buy first, and which firm comes second: 20 orders", "None passes. The Lucid 25K stays first and the plan's order stays"),
-    ("61", "Dec 22", "Gold's night range breakout and six Nasdaq rules, inside your accounts", "All four gold plans make less, and none of the six rules helps"),
+    ("61", "Dec 22", "Gold's night range breakout and six Nasdaq rules, inside your accounts", "All four gold plans make less, and none of the six rules is worth adding"),
     ("60", "Dec 22", "Sixteen ways to scale the money", "A Lucid evaluation every 3 trading days passes everything, but only with about $5,000 you can lose. Topstep's daily limit is strong on top of it"),
     ("59", "Dec 22", "683 strategies from all over the web, 49,460 tests", "Almost nothing works after costs. The best find is gold's night range"),
     ("58", "Dec 17", "The funded drive as a simple bracket instead of the pyramid", "Much worse: $81,435 instead of $283,950 in 3 years. The pyramid stays"),
@@ -873,8 +906,8 @@ def topstep_rules():
 L, N, K, V = "onr-left", "onr-left onr-name", "onr-left onr-kind", "onr-left onr-verdict"
 TABLES = {  # name: (dataset, heading id, columns (field, format, words, class), options)
     "corrections": ("corrections", "research-check-h", [("said", "text", "What I said", N), ("right", "text", "What is right", V)], dict(group="kind")),
-    "today_signals": ("today_signals", "today-signals-h", [("evening", "text", "Evening", L), ("score", "text", "Score", ""), ("signal", "text", "Signal", L), ("range_points", "num", "Daily range, points", ""),
-                      ("risk_usd", "usd", "Risk, 1 MNQ", ""), ("funded", "text", "Your funded 25K", L)], {}),
+    "today_signals": ("today_signals", "today-signals-h", [("evening", "text", "Evening", L), ("score", "text", "Score", ""), ("signal", "text", "Signal", L), ("risk_usd", "usd", "Risk, 1 MNQ", ""),
+                      ("made_usd", "usd", "It made", ""), ("funded", "text", "Your funded 25K", L)], {}),
     "scale_pace": ("scale_pace", "scale-pace-h", [("pace", "text", "Trading days between purchases", N), ("dearest_month_usd", "usd", "Your pocket, dearest month", ""), ("pocket_usd", "usd", "Your pocket in all", ""),
                    ("pocket_90_usd", "usd", "In 9 of 10 at most", ""), ("year1_usd", "usd", "Year 1", ""), ("three_years_usd", "usd", "3 years", ""), ("worst_tenth_usd", "usd", "1 in 10 below", ""),
                    ("broke_pct", "pct", "Goes broke", ""), ("half_three_years_usd", "usd", "3 years, half the edge gone", "")], dict(strong="3")),
@@ -964,11 +997,23 @@ EDITS = [
     ("<li><b>Smaller items:</b> the optional Daily Loss Limit, the monthly reset credit and limited-time offers such as doubled payout caps.</li>",
      "<li><b>The daily loss limit chosen at checkout,</b> which you now need to buy more than 5 Combines a month (" + NOW + ").</li>\n"
      "<li><b>Smaller items:</b> the monthly reset credit and limited-time offers such as doubled payout caps.</li>"),
+    ("The prices are your real MNQ futures file (5-minute bars, Dec 2019 to Nov 20 2026), as on every page.",
+     "The prices are your real MNQ futures file (5-minute bars, Dec 2019 to Nov 20 2026), except where the text says rebuilt data."),
     # Lucid
     ("for your Topstep plan (<a href=\"#overview\">Overview</a>).", "for your Topstep plan (<a href=\"#overview\">the 5-year test</a>)."),
     ("the plan never takes one (the IB breakout only goes the opening drive's way).</li>",
      "the plan never takes one: after an opening drive the IB breakout only goes the drive's way, and without one nothing else is open when it trades.</li>"),
+    # every year: in the dark theme the big months are the bright ones
+    ("Profit after commission, darker is bigger</span>", "Profit after commission, stronger is bigger</span>"),
+    ("Loss, darker is bigger</span>", "Loss, stronger is bigger</span>"),
     # details
+    ("<p>Your file of real MNQ futures 5-minute bars, Dec 1 2019 to Nov 20 2026, is the only price data behind these results. It was used as recorded: nothing was filled, repaired or adjusted.</p>",
+     "<p>Your file of real MNQ futures 5-minute bars, Dec 1 2019 to Nov 20 2026, is the only price data behind the pages from Your plan to this one, unless a block says otherwise. It was used as recorded: nothing was "
+     "filled, repaired or adjusted. Today, Scaling and the tests dated Dec 17 or later run on the same years rebuilt from your 1-minute files (<a href=\"#research-check\">how close the two are</a>).</p>"),
+    ("it adds once, then trails its stop) and the 10:30 IB breakout on the drive's side. Contracts follow",
+     "it adds once, then trails its stop) and the 10:30 IB breakout (on the drive's side, or on both sides if there was no drive). Contracts follow"),
+    ('<table class="onr-table" data-source="fut_data" data-row-key="id"', '<table class="onr-table onr-longnote" data-source="fut_data" data-row-key="id"'),
+    ("the overnight trade kept or skipped. The book's set is the one on the Details page.</p>", "the overnight trade kept or skipped. The first set is the table above.</p>"),
     ("so they differ a little from the Overview, which averages 12 start dates:", "so they differ a little from <a href=\"#overview\">the 5-year test</a>, which averages 12 start dates:"),
     ("whose table could not be read. Topstep's call-up to a live account is not modelled.</li>",
      "whose table could not be read. Topstep's call-up to a live account is not modelled here. Topstep changed several rules on Dec 16 and 17 2026 (" + NOW + ").</li>"),
@@ -1019,8 +1064,20 @@ def expand(html, data):
 UNITS = {"usd", "usdc", "pct", "pctf", "days", "months", "sessions", "count", "ratio", "raw", "date"}
 
 
+SUM_COLS = ["Setup", "Net a year", "Worst full year", "Losing full years", "Deepest drop", "Worst 12 months", "Longest wait (months)", "Months with a payout",
+            "Evals a year", "Most cash out of pocket", "Eval pass rate", "Funded with a payout", "Payouts", "Average payout"]
+
+
+def heads(html, data):
+    """The header rows of the two 5-year Topstep tables stand in the page (v42's script wrote them from outside its drawings, a fault to the site's check)."""
+    row = lambda words: "<thead><tr>" + "".join(f'<th{" class=" + chr(34) + "onr-left" + chr(34) if i == 0 else ""}>{w}</th>' for i, w in enumerate(words)) + "</tr></thead>\n"  # noqa: E731
+    years = {r["year"]: r["year_label"] for r in data["topstep_years"] if r["window_id"] == "5y"}
+    html = swap(html, '<thead><tr></tr></thead>\n<tbody data-draw="ts-rows"', row(SUM_COLS) + '<tbody data-draw="ts-rows"')
+    return swap(html, '<thead><tr><th class="onr-left">Setup</th></tr></thead>\n<tbody data-draw="ts-years-rows"', row(["Setup"] + [years[y] for y in sorted(years)]) + '<tbody data-draw="ts-years-rows"')
+
+
 def index(data):
-    html = open(os.path.join(OLD, "index.html"), encoding="utf-8").read()
+    html = heads(open(os.path.join(OLD, "index.html"), encoding="utf-8").read(), data)
     part = {f[:-5]: open(os.path.join(PARTS, f), encoding="utf-8").read().strip() for f in sorted(os.listdir(PARTS)) if f.endswith(".html")}
     assert set(part) == {"today", "scaling", "topstep_now", "research_top"}
     for old, new in EDITS:
@@ -1071,6 +1128,22 @@ def script():
     js = swap(js, "if (strong && r[key] === strong) tr.className = 'onr-strong';", "if (strong && strong.split(' ').indexOf(String(r[key])) > -1) tr.className = 'onr-strong';")
     js = swap(js, "tb.replaceChildren.apply(tb, out);\n});\n})();", "tb.replaceChildren.apply(tb, out);\n});\n" + JS_NEW + "\n})();")
     js = swap(js, "if (!go(start)) show('overview');", "if (!go(start)) show('today');")
+    m = re.search(r"var TS_SUM_COLS = (\[.*?\]);\nfunction tsHead\(.*?\n}\n", js, flags=re.S)   # the header rows are in the page now
+    assert ast.literal_eval(m[1]) == SUM_COLS
+    js = swap(js, m[0], "")
+    js = swap(js, "tsHead(tb, TS_SUM_COLS, 0);\n", "")
+    js = swap(js, "tsHead(tb, ['Setup'].concat(years.map(function (y) { return label[y]; })), 0);\n", "")
+    js = swap(js, "function tsYears(tb, rows) {  // the window's years (sorted) from its rows, written into the table's header\nvar years = [], label = {};\n"
+              "rows.forEach(function (r) { if (!(r.year in label)) { years.push(r.year); label[r.year] = r.year_label; } });\nyears.sort();\n",
+              "function tsYears(rows) {  // the window's years, sorted: the columns of the table's header\nvar years = [];\n"
+              "rows.forEach(function (r) { if (years.indexOf(r.year) < 0) years.push(r.year); });\nyears.sort();\n")
+    js = swap(js, "var years = tsYears(tb, mine);", "var years = tsYears(mine);")
+    assert "tsHead" not in js and "tsYears(tb" not in js
+    # what is folded away is drawn when it is opened: hundreds of rows would slow the tab down
+    js = swap(js, "function go(id) {\n", "function fold(d) {   // what is folded away is drawn when it is opened: its hundreds of rows would slow the tab down\n"
+              "Array.prototype.forEach.call(d.children, function (c) { if (c.tagName !== 'SUMMARY') c.hidden = !d.open; });\n}\n"
+              "document.querySelectorAll('details.onr-details').forEach(function (d) {\nfold(d);\nd.addEventListener('toggle', function () { fold(d); });\n});\nfunction go(id) {\n")
+    js = swap(js, "if (d && d !== el) d.open = true;\n", "if (d && d !== el) { d.open = true; fold(d); }\n")
     return js
 
 
@@ -1094,6 +1167,7 @@ def main(out, out_page):
     D["scale_changes"] = scale_changes(nums)
     rk, inf = risk(), info()
     D["scale_expect"], D["scale_wrong"] = scale_expect(rk), scale_wrong(rk)
+    seeds(nums, D["scale_expect"])
     D["scale_pace"], D["scale_start"], D["scale_stop"] = scale_pace(inf), scale_start(inf), scale_stop(inf)
     D["scale_road"], D["scale_months"] = scale_road(), scale_months(D["scale_expect"])
     D["scale_ten"], D["scale_firms"] = scale_ten()

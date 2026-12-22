@@ -30,7 +30,7 @@ def mixed(B):
     """every 7 sessions from the pocket, every 3 from the business, against every 7 (today's plan) by round 60's rule, and against every 3"""
     D = R._J["full"]
     for name in R.PARTS:
-        R._J[name] = R.hist(D, name, B, 770, 603)
+        R._J[name] = R.hist(D, name, B, R.N36, 603)
 
     def pl(pace, biz, call):
         x = R.plan((), call=call)
@@ -63,7 +63,7 @@ def main(dd, gd, out, B):
     per, _ = R.edge_per(dd)
     for k, c, _ in EDGES:
         R._J[k] = G.load(dd, gd, cut=c, per=per)
-    R._J["all"] = R.hist(R._J["full"], "all", B, 770, 604)
+    R._J["all"] = R.hist(R._J["full"], "all", B, R.N36, 604)
     R.say(f"A hard limit on your own money: {B:,} histories of 36 months from today's position, Topstep's call-up on; information, looked at after the round")
     R.say("never paid: no payout at all in 36 months; at the limit: no further purchase from the pocket would have been allowed")
     rows, same = [], 0

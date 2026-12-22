@@ -11,15 +11,15 @@ futures, including several Lucid accounts side by side.
   - On a funded account the first-hour orders go on both sides only when there was no drive. After a drive, only on the
     drive's side.
   - At today's range (536 points a day) a funded Lucid 25K takes one trade a day, the first that shows up.
-  - The plan's worst case was too rosy: on 2,000 reshuffled histories the worst tenth makes $22,309 in 3 years, not about
+  - The plan's worst case was too rosy: on 2,000 reshuffled histories the worst tenth makes $23,248 in 3 years, not about
     $124,000. See *Everything checked again* and *Your trading day*.
 - **Round 60 (Dec 22 2026): how to scale. Buy evaluations as fast as the money you can lose allows, and Topstep's 50K and
   150K with its daily loss limit.**
   - With $5,000 you can lose, buy a Lucid evaluation every 3 trading days instead of 7. With $3,000 every 5. With $2,000 or
     less stay at every 7.
-  - With a pocket that always pays again, every 3 instead of every 7 lifts the typical 3 years from $130,506 to $155,654. With a
-    hard limit of $1,000 (every 7) they are $112,627, and 24% of the histories end with a loss.
-  - Every 3 days with a quarter of the edge gone makes $78,301, with half gone $17,161, with none it loses $4,046.
+  - With a pocket that always pays again, every 3 instead of every 7 lifts the typical 3 years from $132,570 to $158,906. With a
+    hard limit of $1,000 (every 7) they are $114,855, and 24% of the histories end with a loss.
+  - Every 3 days with a quarter of the edge gone makes $79,583, with half gone $18,519, with none it loses $4,049.
   - The prop firms level off at about $75,000-100,000 a year. Getting really rich takes your own money compounding outside
     them, and an edge that lasts.
 - **Topstep's new rules (Dec 22 2026): the website's $69,077 a year can't be bought as shown any more.**
@@ -27,7 +27,7 @@ futures, including several Lucid accounts side by side.
   - With the limit the same setup keeps most of its income ($67,760 against $82,706 on the rebuilt data); without it,
     $35,415.
 - **Round 62 (Dec 22 2026): what your own money should buy first. Twenty orders, none passes: the Lucid 25K stays first.**
-- **Round 61 (Dec 22 2026): gold's night range breakout and six Nasdaq rules in your accounts. None improves the plan.**
+- **Round 61 (Dec 22 2026): gold's night range breakout and six Nasdaq rules in your accounts. None is worth adding.**
 - **Round 59 (Dec 22 2026): 683 strategies from all over the web, 49,460 tests. Almost nothing works after costs.**
   - 17% of the versions made money in 2011-22, 24% in 2023-26, 10% in both.
   - The best survivor is gold's night range breakout: 13 of 16 years up on spot prices, and the same result on real
@@ -524,11 +524,12 @@ first.
 | What I said | The recount |
 |---|---|
 | A funded account brings "$830 for about $120 in" | That was before the 90% split and on the first rebuild. It is $775, of which $698 is yours. 44% of funded 25Ks pay at least once, 56% never do, 11% pay all four times |
-| The plan's worst tenth after 3 years: about $124,000 (more in older sections) | Far too rosy. The 205 starts overlap, so they are really one seven-year path. On 2,000 histories reshuffled in blocks of 20 real sessions: typical 3 years $183,919, worst tenth **$22,309**, broke 4.8% |
+| The plan's worst tenth after 3 years: about $124,000 (more in older sections) | Far too rosy. The 205 starts overlap, so they are really one seven-year path. On 2,000 histories reshuffled in blocks of 20 real sessions: typical 3 years $186,987, worst tenth **$23,248**, broke 4.8% |
 | Topstep's 5 funded accounts and 5 Combines make $69,077 a year (the website's front page) | Since Dec 16 it can't be bought like that any more: see *Topstep's new rules* |
 | Topstep's call-up to a live account can't be declined | Since Dec 17 you choose between Live, a final payout to a brokerage and a final payout in cash. All funded accounts there still close at once |
 | The broken-meter "has been drifting down" | I hadn't run it. It stood at 0.505 on Dec 16, fell to 0 on Dec 17 and is at 0.007 of 2.203 now |
 | A day like Dec 17's drive | One as big comes once a year (7 in 7 years), 80% as big 2.9 times a year, half as big 11.4 times a year. Those 11 days make 182% of the drive's profit; all other drives together lose |
+| The 3-year figures of rounds 60 to 62 as first written (the morning of Dec 22, also on the first Scaling page) | Each random history stopped 7 trading days before its 36 months were over (770 days instead of 777), so they were mostly 1 to 3% too low, at most 8%. Rerun in full: every verdict is the same. Year 1, year 2, the ten years and the 205 real starts weren't touched |
 | Round 58: the plan falls from $271,508 to $66,998 with a simple bracket | $283,950 to $81,435 on the corrected data. Same verdict: the pyramid stays |
 | Dec 17's $1,500-2,000 is "most of the way" to a payout | The money is the easy part. A payout needs 5 separate days of $100 or more |
 
@@ -599,7 +600,8 @@ You asked for the best way to scale. The whole business was simulated from where
 money in the business, today's contract size, today's firm rules, 0.75 tick on every fill, 30% of every payout set aside for
 tax. Every plan ran on the same 2,000 histories of 36 months, made from random blocks of 20 real sessions, twice (blocks of
 2019-22 to choose, blocks of 2022-26 to confirm), and on the 205 real starts. The sixteen changes were fixed in writing
-before any plan was run.
+before any plan was run. (The tables below are the rerun of later that day: the first run's histories stopped 7 trading days before the 36
+months were over, which made its 3-year figures mostly 1 to 3% too low. No verdict changed.)
 
 **The plan that came out:**
 
@@ -617,31 +619,31 @@ on; "loss" is the share of histories that end the 3 years with less than you put
 
 | The edge | Your limit | Every 3: 3 years | Loss | Every 5: 3 years | Loss | Every 7 (as now): 3 years | Loss |
 |---|---|---|---|---|---|---|---|
-| As in 2019-26 | $500 | −$365 | 50.9% | $12,066 | 48.3% | $38,824 | 45.6% |
-|  | $1,000 | $108,856 | 32.1% | $110,057 | 28.3% | $112,627 | 24.0% |
-|  | $2,000 | $145,563 | 13.5% | $139,913 | 10.8% | $130,090 | 7.0% |
-|  | $3,000 | $153,942 | 6.3% | $142,689 | 3.3% | $130,506 | 2.4% |
-|  | $5,000 | $155,246 | 1.5% | $143,582 | 1.4% | $130,506 | 2.0% |
-|  | No limit | $155,654 | 0.9% | $143,582 | 1.4% | $130,506 | 2.0% |
-| A quarter gone | $500 | −$391 | 67.4% | −$385 | 66.1% | −$380 | 63.6% |
-|  | $1,000 | $10 | 50.0% | $3,956 | 47.7% | $16,066 | 42.3% |
-|  | $2,000 | $55,704 | 28.9% | $57,919 | 25.6% | $57,043 | 20.9% |
-|  | $3,000 | $71,590 | 17.0% | $68,676 | 13.9% | $61,355 | 11.8% |
-|  | $5,000 | $77,700 | 7.4% | $69,492 | 8.3% | $61,582 | 10.1% |
-|  | No limit | $78,301 | 6.6% | $69,492 | 8.2% | $61,582 | 10.1% |
-| Half gone | $500 | −$401 | 81.8% | −$396 | 79.8% | −$393 | 78.5% |
-|  | $1,000 | −$890 | 71.0% | −$885 | 68.8% | −$879 | 65.3% |
-|  | $2,000 | −$1,874 | 54.4% | −$491 | 50.7% | $2,161 | 46.1% |
-|  | $3,000 | $3,638 | 41.0% | $5,320 | 37.6% | $6,218 | 33.4% |
-|  | $5,000 | $15,495 | 27.2% | $11,598 | 28.3% | $7,119 | 30.8% |
-|  | No limit | $17,161 | 24.3% | $11,598 | 27.9% | $7,119 | 30.8% |
+| As in 2019-26 | $500 | −$365 | 50.9% | $13,546 | 48.3% | $38,815 | 45.5% |
+|  | $1,000 | $111,690 | 32.1% | $111,378 | 28.3% | $114,855 | 23.9% |
+|  | $2,000 | $147,907 | 13.6% | $141,395 | 10.8% | $132,043 | 7.0% |
+|  | $3,000 | $157,087 | 6.4% | $144,581 | 3.4% | $132,570 | 2.5% |
+|  | $5,000 | $158,749 | 1.5% | $144,975 | 1.4% | $132,570 | 2.0% |
+|  | No limit | $158,906 | 1.0% | $144,975 | 1.3% | $132,570 | 2.0% |
+| A quarter gone | $500 | −$391 | 67.5% | −$385 | 66.1% | −$380 | 63.6% |
+|  | $1,000 | $123 | 50.0% | $4,090 | 47.7% | $16,849 | 42.4% |
+|  | $2,000 | $56,437 | 29.0% | $59,326 | 25.7% | $57,919 | 21.1% |
+|  | $3,000 | $73,301 | 17.2% | $70,857 | 14.0% | $62,669 | 11.7% |
+|  | $5,000 | $79,262 | 7.6% | $71,325 | 8.2% | $62,972 | 10.0% |
+|  | No limit | $79,583 | 6.7% | $71,325 | 8.1% | $62,972 | 10.0% |
+| Half gone | $500 | −$401 | 81.8% | −$396 | 80.0% | −$393 | 78.4% |
+|  | $1,000 | −$890 | 71.0% | −$885 | 68.8% | −$880 | 65.5% |
+|  | $2,000 | −$1,874 | 54.4% | −$485 | 50.5% | $2,233 | 46.0% |
+|  | $3,000 | $3,666 | 41.0% | $5,732 | 37.3% | $6,178 | 33.1% |
+|  | $5,000 | $16,346 | 27.2% | $11,836 | 28.0% | $7,178 | 30.2% |
+|  | No limit | $18,519 | 24.2% | $11,861 | 27.6% | $7,178 | 30.2% |
 
 - **A small limit is a real risk.** With $1,000 and the full edge, about 1 history in 4 ends with a loss at every 7 sessions, and
   1 in 3 at every 3. Faster buying brings the first payout sooner, but the money is often gone before it comes.
 - **$5,000: every 3 beats every 7 on both counts. $3,000: every 5 is the middle way. $2,000 or less: every 7.**
-- With no edge left the money is lost at every pace: 73% to 97% of the histories end with a loss, whatever the limit.
+- With no edge left the money is lost at every pace: 73% to 98% of the histories end with a loss, whatever the limit.
 - **Every other table of this section assumes a pocket that always pays again** while nothing is open. At every 3 sessions that took
-  at most $2,968 in 9 of 10 histories, $10,412 in the worst.
+  at most $2,968 in 9 of 10 histories, $10,513 in the worst.
 - Buying every 7 from your own money and every 3 once payouts pay was tested too: no difference (the median history makes $0 more).
 - The first version of this section (earlier on Dec 22) recommended every 3 to everyone, without saying that it needs a deep pocket.
 
@@ -649,23 +651,23 @@ on; "loss" is the share of histories that end the 3 years with less than you put
 
 | Change | On 2019-22 | On 2022-26 | Goes broke, 2022-26 (now 4.2%) | |
 |---|---|---|---|---|
-| **A Lucid 25K every 3 sessions** | **+$24,291** | **+$19,379** | **2.6%** | **passes, and on the 205 real starts too** |
-| Every 5 sessions | +$4,958 | +$6,144 | 3.1% | passes |
-| Every 10 sessions | −$5,006 | −$6,464 | 6.3% | worse |
-| Topstep with the daily limit | +$74,073 | +$62,586 | 4.8% | misses by 0.1 points of "broke" |
-| The same, payouts kept at the old sizes | +$57,571 | +$46,173 | 4.9% | misses the same way |
-| Topstep's static 50K and 150K | −$3,849 | +$6,732 | 4.5% | mixed |
-| With the daily limit, then the 250K Freedom | +$18,720 | +$37,134 | 4.9% | misses the same way |
-| Old payout sizes, then the 250K Freedom | +$16,398 | +$34,084 | 4.9% | misses the same way |
+| **A Lucid 25K every 3 sessions** | **+$24,523** | **+$19,445** | **2.6%** | **passes, and on the 205 real starts too** |
+| Every 5 sessions | +$5,571 | +$6,393 | 3.1% | passes |
+| Every 10 sessions | −$5,061 | −$6,517 | 6.3% | worse |
+| Topstep with the daily limit | +$77,235 | +$62,807 | 4.9% | misses by 0.1 points of "broke" |
+| The same, payouts kept at the old sizes | +$59,586 | +$46,551 | 5.0% | misses the same way |
+| Topstep's static 50K and 150K | −$4,617 | +$6,613 | 4.5% | mixed |
+| With the daily limit, then the 250K Freedom | +$18,945 | +$37,225 | 4.9% | misses the same way |
+| Old payout sizes, then the 250K Freedom | +$17,665 | +$34,394 | 4.9% | misses the same way |
 | Topstep's 25K as soon as there is $575 | $0 | $0 | 4.7% | no difference |
-| Twice / half the cash kept on hand | −$1,026 / $0 | $0 / $0 | 3.8% / 5.5% | no difference |
+| Twice / half the cash kept on hand | −$1,073 / $0 | $0 / $0 | 3.8% / 5.5% | no difference |
 | Your pocket stops at $1,000 | $0 | $0 | 4.5% | no difference |
-| From 25K straight to 150K | −$40 | −$286 | 4.2% | no difference |
-| Gold in every other big account | −$44,099 | −$18,652 | 4.3% | worse |
-| Topstep's Challenges on the side | −$53,287 | −$50,905 | 9.8% | much worse |
-| Tradeify from month 12 | +$63,186 | +$54,786 | 14.2% | no: broke three times as often, and its terms forbid one bot across firms |
+| From 25K straight to 150K | −$47 | −$232 | 4.2% | no difference |
+| Gold in every other big account | −$45,651 | −$19,464 | 4.4% | worse |
+| Topstep's Challenges on the side | −$52,796 | −$52,078 | 9.9% | much worse |
+| Tradeify from month 12 | +$64,697 | +$57,069 | 14.3% | no: broke three times as often, and its terms forbid one bot across firms |
 
-The daily limit missed the pass mark alone. On top of the faster pace it passes in all four settings (+$33,019 to +$93,177),
+The daily limit missed the pass mark alone. On top of the faster pace it passes in all four settings (+$33,251 to +$94,293),
 and it is the only way to buy more than 5 Combines a month at Topstep. I looked at that combination after the test, so read it
 as strong information, not proof. It isn't needed before about month 7.
 
@@ -677,13 +679,13 @@ and $3,000), and Topstep's 25K static has its own setting. The input is added on
 
 | A Lucid 25K every | From your pocket, dearest month | From your pocket in all: typical / 9 in 10 at most | Year 1 | 3 years | Worst tenth | Broke | 3 years at half the edge |
 |---|---|---|---|---|---|---|---|
-| session | $604 | $1,408 / $3,622 | $20,212 | $163,351 | $54,642 | 2.2% | $25,358 |
-| 2 sessions | $503 | $1,358 / $3,270 | $18,825 | $159,671 | $46,086 | 2.4% | $21,388 |
-| **3 sessions** | **$352** | **$1,257 / $2,968** | **$15,315** | **$155,654** | **$45,128** | **2.6%** | **$17,161** |
-| 4 sessions | $302 | $1,182 / $2,414 | $12,125 | $147,213 | $37,555 | 3.6% | – |
-| 5 sessions | $252 | $1,107 / $2,163 | $9,660 | $143,582 | $33,091 | 3.8% | $11,598 |
-| 7 sessions (so far) | $201 | $905 / $1,811 | $6,009 | $130,506 | $21,328 | 5.2% | $7,119 |
-| 10 sessions | $151 | $754 / $1,509 | $3,614 | $119,160 | $14,402 | 5.9% | – |
+| session | $604 | $1,408 / $3,622 | $20,212 | $165,221 | $54,346 | 2.2% | $26,479 |
+| 2 sessions | $503 | $1,358 / $3,270 | $18,825 | $161,623 | $48,911 | 2.4% | $23,299 |
+| **3 sessions** | **$352** | **$1,257 / $2,968** | **$15,315** | **$158,906** | **$46,385** | **2.6%** | **$18,519** |
+| 4 sessions | $302 | $1,182 / $2,414 | $12,125 | $148,475 | $40,560 | 3.6% | – |
+| 5 sessions | $252 | $1,107 / $2,168 | $9,660 | $144,975 | $35,028 | 3.8% | $11,861 |
+| 7 sessions (so far) | $201 | $905 / $1,811 | $6,009 | $132,570 | $22,308 | 5.2% | $7,178 |
+| 10 sessions | $151 | $754 / $1,509 | $3,614 | $121,339 | $14,939 | 5.9% | – |
 
 Every 3 sessions instead of every 7 costs your pocket about $350 more in all in a typical history ($1,257 instead of $905),
 and about $1,150 more in a bad one ($2,968 instead of $1,811). The first payout comes sooner, so the extra stays small. At
@@ -693,14 +695,18 @@ most 10 Lucid accounts may exist at once, 5 of them funded.
 
 | The edge | Plan | Year 1 | 2 years | 3 years | Worst tenth | Best tenth | Loses money in 3 years |
 |---|---|---|---|---|---|---|---|
-| As in 2019-26 | As now | $6,009 | $60,179 | $130,506 | $21,328 | $245,736 | 2.0% |
-| | **Every 3 sessions** | **$15,315** | **$80,608** | **$155,654** | **$45,128** | **$273,556** | **0.9%** |
-| | + Topstep's daily limit | $15,427 | $98,636 | $200,100 | $44,189 | $358,185 | 0.9% |
-| A quarter gone | Every 3 sessions | $4,849 | $35,069 | $78,301 | $2,012 | $192,929 | 6.6% |
-| | + Topstep's daily limit | $4,701 | $36,491 | $92,912 | $1,245 | $246,914 | 7.4% |
-| Half gone | Every 3 sessions | $1,428 | $4,643 | $17,161 | −$3,658 | $122,209 | 24.3% |
-| | + Topstep's daily limit | $1,353 | $4,361 | $16,254 | −$3,756 | $158,965 | 25.7% |
-| All gone | Every 3 sessions | −$2,053 | −$3,031 | −$4,046 | −$7,947 | $13,143 | 73.0% |
+| As in 2019-26 | As now | $6,009 | $60,179 | $132,570 | $22,308 | $248,559 | 2.0% |
+| | **Every 3 sessions** | **$15,315** | **$80,608** | **$158,906** | **$46,385** | **$275,358** | **1.0%** |
+| | + Topstep's daily limit | $15,427 | $98,636 | $202,121 | $46,089 | $359,285 | 1.0% |
+| A quarter gone | Every 3 sessions | $4,849 | $35,069 | $79,583 | $2,329 | $194,763 | 6.7% |
+| | + Topstep's daily limit | $4,701 | $36,491 | $96,088 | $1,316 | $248,407 | 7.5% |
+| Half gone | Every 3 sessions | $1,428 | $4,643 | $18,519 | −$3,660 | $122,645 | 24.2% |
+| | + Topstep's daily limit | $1,353 | $4,361 | $16,857 | −$3,677 | $161,303 | 25.7% |
+| All gone | Every 3 sessions | −$2,053 | −$3,031 | −$4,049 | −$8,012 | $13,782 | 72.8% |
+
+**These figures move a little with the random histories** (`r60_seeds.py`). On twelve other sets of 2,000 random histories the typical 3 years of
+"every 3" came out between $156,989 and $163,442. The order of the plans was the same in all of them. The ten-year table below
+uses its own set, so its 3 years differ from this table's ($162,940 against $158,906).
 
 Plan with the "quarter gone" rows. The book's Sharpe was +1.86 since 2019, but +0.39 in 2011-16 and +0.12 in 2017-19, and
 strategies usually weaken after they are found.
@@ -719,19 +725,20 @@ brackets the month by which 9 in 10 histories are there):
 | Lucid 150K | 5 Topstep accounts are open at 50K, $5,400 spare | 9.0 (17.3) | 10.7 (24.5) | 14.1 (after 36) |
 | Topstep 150K, with the daily limit; the ORB leg on | 5 Lucid accounts are open at 150K, $5,400 spare | 10.4 (19.3) | 12.5 (27.4) | 16.4 (after 36) |
 | Money leaves the business every month | it holds more than $20,000 | – | – | – |
-| *Made a month, after tax: year 1 / 2 / 3* | | $1,286 / $6,166 / $7,467 | $392 / $2,140 / $3,224 | $113 / $257 / $316 |
+| *Made a month, after tax: year 1 / 2 / 3* | | $1,286 / $6,166 / $7,694 | $392 / $2,140 / $3,417 | $113 / $257 / $345 |
 
-"Open" counts evaluations and funded accounts together. About 4 months in 10 end lower than they began, and the longest run
+"Open" counts evaluations and funded accounts together. Each typical year is the middle of its own list, so the three don't add
+up to the typical 3 years. About 4 months in 10 end lower than they began, and the longest run
 of such months is typically 5.
 
-**What can go wrong besides the edge** (every 3 sessions, + Topstep's daily limit; typical 3 years, $200,100 without it):
+**What can go wrong besides the edge** (every 3 sessions, + Topstep's daily limit; typical 3 years, $202,121 without it):
 
 | | 3 years | Worst tenth |
 |---|---|---|
-| Lucid closes all funded accounts after each $100,000 paid | $179,749 | $38,482 |
-| Topstep ends it for good after $50,000 | $124,351 | $44,344 |
-| Lucid ends it for good after $50,000 | $115,978 | $28,742 |
-| Half the edge, and Lucid ends it at $50,000 | $15,804 | −$3,724 |
+| Lucid closes all funded accounts after each $100,000 paid | $180,952 | $40,079 |
+| Topstep ends it for good after $50,000 | $125,953 | $44,387 |
+| Lucid ends it for good after $50,000 | $117,246 | $31,115 |
+| Half the edge, and Lucid ends it at $50,000 | $16,167 | −$3,587 |
 
 - **The firms can say no, and this plan leans on them.** Topstep bans "excessive purchases of Trading Combines or Resets" and
   "account stacking": "repeatedly hitting the Maximum Loss Limit in one account and switching to another to repeat high-risk
@@ -764,12 +771,12 @@ of such months is typically 5.
 
 | In the business on day one | Year 1 | 3 years | Worst tenth | 3 years at half the edge | Worst tenth at half the edge |
 |---|---|---|---|---|---|
-| Nothing | $15,315 | $155,654 | $45,128 | $17,161 | −$3,658 |
-| $1,000 | $17,965 | $160,807 | $48,312 | $18,411 | −$4,061 |
-| $3,000 | $20,862 | $164,466 | $49,519 | $22,601 | −$5,089 |
-| $5,000, both firms at 50K | $38,925 | $185,427 | $70,714 | $31,654 | −$5,946 |
-| $10,000, both at 50K | $43,094 | $195,379 | $76,357 | $40,197 | −$10,122 |
-| $20,000, both at 150K | $58,147 | $205,061 | $86,347 | $47,959 | −$18,903 |
+| Nothing | $15,315 | $158,906 | $46,385 | $18,519 | −$3,660 |
+| $1,000 | $17,965 | $163,671 | $49,168 | $19,297 | −$4,077 |
+| $3,000 | $20,862 | $165,624 | $52,536 | $22,961 | −$5,052 |
+| $5,000, both firms at 50K | $38,925 | $187,198 | $72,677 | $33,043 | −$5,874 |
+| $10,000, both at 50K | $43,094 | $197,334 | $77,484 | $40,489 | −$10,175 |
+| $20,000, both at 150K | $58,147 | $206,899 | $87,456 | $47,988 | −$18,629 |
 
 Your own money mostly buys speed in year 1, and it is what you lose if the edge is gone. Nothing here needs it.
 
@@ -777,10 +784,10 @@ Your own money mostly buys speed in year 1, and it is what you lose if the edge 
 
 | The edge | Never stop: 3 years | Stop for good: 3 years | Histories in which it trips |
 |---|---|---|---|
-| Full | $155,654 | $135,495 | 30% |
-| A quarter gone | $78,301 | $36,474 | 55% |
-| Half gone | $17,161 | $808 | 80% |
-| All gone | −$4,046 | −$1,301 | 99% |
+| Full | $158,906 | $137,592 | 30% |
+| A quarter gone | $79,583 | $36,332 | 55% |
+| Half gone | $18,519 | $798 | 80% |
+| All gone | −$4,049 | −$1,301 | 99% |
 
 **Checks:** the simulator equals the published plan code on 142,960 brackets and 45,100 plan figures; 7,800 ten-year figures and
 60 meter stops recomputed in plain Python; 0 differ. The limit on your own money: never passed, and a history that stays under it
@@ -793,27 +800,27 @@ be tested: six first purchases for your own money (each about $15-18 a session),
 Twenty orders, with a hard limit of $3,000 on your own money. The rule was fixed first: more money in at least half of the histories, a median
 difference above zero, and a loss at most 0.5 points more often, on 2019-22 and then on 2022-26 and on the 205 real starts.
 
-**None passes. The Lucid 25K stays the first purchase, and the plan's order stays as it is.** Six orders qualified on 2019-22. The best of
+**None passes. The Lucid 25K stays the first purchase, and the plan's order stays as it is.** Five orders qualified on 2019-22. The best of
 them buys Topstep's 50K with the daily limit right after the first payout, instead of Topstep's 25K static when five Lucid accounts are open.
-On 2022-26 it made more ($7,457 in the middle), but it ended with a loss in 8.2% against 5.5% of the histories.
+On 2022-26 it made more ($7,408 in the middle), but it ended with a loss in 8.3% against 5.5% of the histories.
 On the real starts it was $17,967 better, and 2.0% against 0.5% ended with a loss.
 
 For information (all sessions, call-ups on, Topstep's daily limit from the 50K step on; from the third row on the best of each kind):
 
 | Your own money buys | Year 1 | 3 years | Ends with a loss | 3 years, a quarter of the edge gone | Ends with a loss |
 |---|---|---|---|---|---|
-| Lucid 25K every 3 sessions, Topstep 25K static at five open (the plan) | $15,427 | $195,711 | 6.4% | $86,320 | 17.7% |
-| Lucid 25K every 3, Topstep 50K with the daily limit after the first payout | $24,758 | $216,992 | 7.3% | $108,968 | 21.9% |
-| Lucid 50K every 5 | $27,887 | $217,196 | 15.2% | $105,171 | 31.2% |
-| Topstep 25K static every 5 | $17,177 | $189,941 | 9.9% | $78,950 | 25.1% |
-| Topstep 50K without the daily limit every 6 | $22,870 | $202,837 | 10.7% | $91,144 | 23.3% |
-| Topstep 50K with the daily limit every 5 | $26,493 | $215,096 | 10.8% | $107,714 | 25.9% |
-| Topstep 150K without the daily limit every 14 | $15,263 | $162,270 | 29.2% | −$2,428 | 53.2% |
+| Lucid 25K every 3 sessions, Topstep 25K static at five open (the plan) | $15,427 | $199,845 | 6.5% | $87,274 | 17.8% |
+| Lucid 25K every 3, Topstep 50K with the daily limit after the first payout | $24,758 | $219,524 | 7.2% | $111,484 | 22.2% |
+| Lucid 50K every 5 | $27,887 | $219,801 | 15.2% | $107,106 | 31.2% |
+| Topstep 25K static every 5 | $17,177 | $191,855 | 10.0% | $79,579 | 25.0% |
+| Topstep 50K without the daily limit every 6 | $22,870 | $204,953 | 10.6% | $92,590 | 23.3% |
+| Topstep 50K with the daily limit every 5 | $26,493 | $216,212 | 10.7% | $108,003 | 25.9% |
+| Topstep 150K without the daily limit every 14 | $15,263 | $163,519 | 29.2% | −$2,428 | 53.3% |
 
 - **A 50K account first (Lucid's or Topstep's) makes more in the typical history, and loses your money about twice as often.** Every
   failure eats more of the limit. Topstep's 25K or 150K first is worse on both counts.
-- **With a pocket that always pays again the second row is the better plan:** $218,511 against $200,100 in a typical 3 years, with a loss in
-  1.1% against 0.9%. So the second firm's first account is worth another look when the first payout is there. That is
+- **With a pocket that always pays again the second row is the better plan:** $221,615 against $202,121 in a typical 3 years, with a loss in
+  1.0% of the histories either way. So the second firm's first account is worth another look when the first payout is there. That is
   information looked at after the test, not proof.
 
 **Checks:** a second version of the business in plain Python against the simulator: 20 orders x 2 parts x 3 settings x 12 histories, and the mixed
@@ -879,22 +886,28 @@ the high and a sell stop at the low until 15:00 London (7 AM PT), one trade a da
 
 | Plan | Typical 3 years, 205 real starts | Broke | Typical 3 years, 2,000 reshuffled histories | Worst tenth | Broke |
 |---|---|---|---|---|---|
-| **As now** | **$226,665** | **3.4%** | **$183,919** | **$22,309** | **4.8%** |
-| Every other account trades gold | $122,392 | 5.4% | $174,401 | $54,357 | 2.8% |
-| Gold inside every account | $12,316 | 11.7% | $109,971 | $981 | 12.8% |
-| Gold everywhere | $8,722 | 31.7% | $66,591 | −$346 | 14.2% |
-| The best style of each account | $81,685 | 22.0% | $126,704 | $2,874 | 13.7% |
+| **As now** | **$226,665** | **3.4%** | **$186,987** | **$23,248** | **4.8%** |
+| Every other account trades gold | $122,392 | 5.4% | $177,553 | $56,147 | 2.8% |
+| Gold inside every account | $12,316 | 11.7% | $112,595 | $1,368 | 13.0% |
+| Gold everywhere | $8,722 | 31.7% | $67,066 | −$385 | 14.2% |
+| The best style of each account | $81,685 | 22.0% | $129,166 | $3,133 | 13.7% |
 
-- **Gold in every other account is a cushion, not a booster.** On reshuffled histories the bad cases get better ($54,357
-  instead of $22,309 in the worst tenth) and the typical one a little worse. It made more in only 38 of 205 real starts and
-  938 of 2,000 histories, so it fails the rule.
-- **It needs all of its edge.** With half of it the mix makes $100,096, with none $46,071. Gold was picked from 683
+- **Gold in every other account is a cushion, not a booster.** On reshuffled histories the bad cases get better ($56,147
+  instead of $23,248 in the worst tenth) and the typical one a little worse. It made more in only 38 of 205 real starts and
+  933 of 2,000 histories, so it fails the rule.
+- **It needs all of its edge.** With half of it the mix makes $102,390, with none $47,819. Gold was picked from 683
   strategies, so some of its past is luck.
 
 **Six Nasdaq rules** that passed round 59 (Kaufman's efficiency ratio, Choppiness, Keltner, point and figure, DeMark, the
-long overnight), as the evaluation or as a fourth funded trade: none helps the plan. The best, the efficiency ratio, adds
-$412 on the real starts and $0 on the reshuffled ones; Choppiness makes more in 141 of 205 starts but goes broke more often
-(4.4% instead of 3.4%).
+long overnight), as the evaluation or as a fourth funded trade: **none is worth adding.**
+
+- **The efficiency ratio** passes the rule, but by a hair: it adds $412 in the middle on the 205 real starts and $0 on
+  1,000 reshuffled histories.
+- **Choppiness** makes more: $9,021 in the middle and more in 141 of 205 real starts, $9,478 and 618 of 1,000 on the
+  reshuffled histories. But it fails the rule, because the plan goes broke in 4.4% of the real starts instead of 3.4%. It is the first one
+  to look at again if you ever want a fourth funded trade.
+- **Keltner and DeMark** make a little more on the reshuffled histories and fail on the real starts. In no account did the other two
+  make more than the book in both periods.
 
 **Checks:** gold's 4,128 sessions walked again from the raw 1-minute file: 62 differ, by a median $1.92 an ounce, 54 of them
 in Feb-Jul 2023, where the free price file misses about 30% of its minutes. 6,000 brackets, 840 evaluations and 840 funded
@@ -2991,6 +3004,47 @@ ONR_OD_K=0.05 python3 -I r21_evals.py plan MNQ_DIR results_mnq_dec2/results_r21 
 ONR_OD_K=0.05 python3 -I r21_evals.py plan MNQ_DIR results_mnq_dec2/results_r21 now,0.10,0.53,1.0 0.75
 ONR_OD_K=0.05 python3 -I r21_evals.py rawcheck MNQ_DIR results_mnq_dec2/results_r21 now,0.10,1.0,1.0 0.75
 ONR_OD_K=0.05 python3 -I r21_check.py MNQ_DIR NQ1719_DIR results_mnq_dec2/results_r21
+```
+
+## Website v43: your trading day, how to scale, and every correction (Dec 22 2026; `site_v43.py` → `results_mnq_dec2/results_site_v43/`, `site_v43/`)
+
+You asked for the website to be updated completely. It has nine tabs now, in this order:
+
+- **Today** (new, opens first): what to do and when in Pacific time, for an evaluation and for a funded account; what I told you wrong
+  on Dec 17; a calculator that says which trades fit on any day, for any account size and cushion; the last seven overnight
+  signals and what each made; the inputs to check on the funded chart; free phone alarms; the holidays.
+- **Scaling** (new): pick the most of your own money you can lose and see what each buying pace makes with it; the plan in five
+  steps; what to expect with the full edge and with a quarter, half or all of it gone; the road map by month; what can go
+  wrong; ten years; what your own money should buy first.
+- **Your plan, 5-year test, Topstep, Lucid, Every year, Details:** the pages of v42, corrected. The old front page is the
+  "5-year test" now and says why it can't be bought like that any more. Topstep opens with its rules of December 2026 and
+  what each does to the income.
+- **Research:** first everything that was wrong, then the web hunt with all 683 strategies one by one, gold, and one table of
+  all 62 rounds. The tests of Dec 3 to Dec 9 follow in full.
+
+`site_v43.py` writes 24 data files (23 new ones and Topstep's changed rules) from the result files of rounds 59 to 62 and of the audit. It stops if a figure isn't in this
+README as typed, and checks that v42's data and page still rebuild unchanged.
+
+**Faults of the old pages that are fixed too:**
+- Details and Topstep called your 5-minute file the only price data on every page. Today, Scaling and the tests since Dec 17
+  run on the rebuild from your 1-minute files, and the pages say so now.
+- Details said the first-hour trade goes on the drive's side, without the days that have no drive (both sides then).
+- On a phone the table of data files on Details had rows a screen tall, and lists had no bullets or numbers.
+- Two Topstep tables wrote their header rows from outside their drawings, against the page's own rules.
+- The color legend of the month table said "darker is bigger", which is the wrong way round in the dark theme.
+
+**Checked before it went live:**
+- Every tab at 1200, 760 and 400 pixels, light and dark: no script error, no empty table, no sideways scrolling, no broken link.
+- The calculator against `account.py`: 6,237 settings, 0 differ. The table of limits on your own money against its file: 378 cells,
+  0 differ.
+- The published page and its data read back: identical to the build. All 75 data files are there.
+
+The first version (the morning of Dec 22) still had the 3-year figures that stopped 7 trading days early; they were replaced the
+same day (see "Everything checked again").
+
+```bash
+cd backtest/onr
+ONR_OD_K=0.05 python3 -I site_v43.py results_mnq_dec2/results_site_v43 site_v43
 ```
 
 ## Website v42: every test since the plan, and every page checked current (Dec 10 2026; `site_v42.py` → `results_mnq_dec2/results_site_v42/`, `site_v42/`)

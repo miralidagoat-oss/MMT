@@ -8,6 +8,6 @@ t50,"Topstep 50K, with the daily limit","5 Lucid accounts are open at 50K, $3,00
 l150,Lucid 150K,"5 Topstep accounts are open at 50K, $5,400 spare",9.0 (17.3),10.7 (24.5),14.1 (after 36),9
 t150,"Topstep 150K, with the daily limit; the ORB leg on","5 Lucid accounts are open at 150K, $5,400 spare",10.4 (19.3),12.5 (27.4),16.4 (after 36),10
 out,Money leaves the business every month,"It holds more than $20,000",–,–,–,
-made1,"Made a month in year 1, after tax",,"$1,286",$392,$113,
-made2,"Made a month in year 2, after tax",,"$6,166","$2,140",$257,
-made3,"Made a month in year 3, after tax",,"$7,467","$3,224",$316,
+made1,"Made a month in year 1, after tax","The year's total, divided by 12","$1,286",$392,$113,
+made2,"Made a month in year 2, after tax","The year's total, divided by 12","$6,166","$2,140",$257,
+made3,"Made a month in year 3, after tax","The year's total, divided by 12","$7,694","$3,417",$345,

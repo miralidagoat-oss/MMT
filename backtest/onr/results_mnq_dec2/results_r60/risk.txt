@@ -3,72 +3,72 @@ the edge: +0.0357 average ranges a contract entered (3,703 contracts); a cut tak
 
 today's plan, with Topstep's call-up
                                               year 1  2 years  3 years worst 10%  best 10%  broke  150K pocket calls | loses money
-as tested                                      6,009   60,179  130,506    21,328   245,736   5.2%  12.5    905   2.5 |  2.0%
-a quarter of the edge gone                     2,308   21,415   61,582       -59   171,179  11.2%  14.8  1,308   1.5 | 10.1%
-half of the edge gone                            109    3,197    7,119    -3,153   103,122  21.1%  16.7  1,660   0.8 | 30.8%
-no edge at all                                -1,332   -2,178   -2,932    -4,550     7,205  35.9%  19.4  3,420   0.1 | 76.4%
-Lucid closes all funded after each $100,000    6,009   55,241  116,324    18,653   219,110   5.2%  12.5    905   3.9 |  2.0%
-Lucid gone for good after $50,000 there        6,009   38,799   49,374    14,619   102,493   5.2%  12.3    905   2.7 |  2.0%
-Topstep gone for good after $50,000 there      6,009   59,047  108,111    24,076   186,167   5.2%  12.7    905   0.9 |  1.9%
-half the edge, Lucid gone at $50,000             109    3,232   11,707    -3,153    50,615  21.1%  16.4  1,660   1.1 | 28.9%
-half the edge, both close / leave                109    3,213    8,712    -3,153    79,760  21.1%  16.7  1,660   0.8 | 30.3%
+as tested                                      6,009   60,179  132,570    22,308   248,559   5.2%  12.5    905   2.5 |  2.0%
+a quarter of the edge gone                     2,308   21,415   62,972        50   174,397  11.3%  14.8  1,308   1.6 | 10.0%
+half of the edge gone                            109    3,197    7,178    -3,137   104,568  21.1%  16.7  1,660   0.8 | 30.2%
+no edge at all                                -1,332   -2,178   -2,936    -4,567     7,638  36.1%  19.5  3,471   0.1 | 76.5%
+Lucid closes all funded after each $100,000    6,009   55,241  117,989    20,207   221,463   5.2%  12.5    905   4.0 |  2.0%
+Lucid gone for good after $50,000 there        6,009   38,799   49,574    14,959   102,657   5.2%  12.3    905   2.8 |  2.0%
+Topstep gone for good after $50,000 there      6,009   59,047  109,311    25,531   187,579   5.2%  12.7    905   0.9 |  1.9%
+half the edge, Lucid gone at $50,000             109    3,232   11,910    -3,137    50,782  21.1%  16.4  1,660   1.1 | 28.6%
+half the edge, both close / leave                109    3,213    9,067    -3,137    80,779  21.1%  16.7  1,660   0.9 | 29.9%
 
 the combined plan, with Topstep's call-up
                                               year 1  2 years  3 years worst 10%  best 10%  broke  150K pocket calls | loses money
-as tested                                     15,315   80,608  155,654    45,128   273,556   2.6%   9.4  1,257   2.9 |  0.9%
-a quarter of the edge gone                     4,849   35,069   78,301     2,012   192,929   7.2%  11.1  1,760   1.9 |  6.6%
-half of the edge gone                          1,428    4,643   17,161    -3,658   122,209  16.9%  13.3  2,666   1.1 | 24.3%
-no edge at all                                -2,053   -3,031   -4,046    -7,947    13,143  34.1%  17.3  5,382   0.2 | 73.0%
-Lucid closes all funded after each $100,000   15,315   71,817  134,350    37,485   244,368   2.6%   9.4  1,257   4.7 |  1.0%
-Lucid gone for good after $50,000 there       15,315   44,880   54,811    19,045   109,309   2.5%   9.2  1,257   3.0 |  0.9%
-Topstep gone for good after $50,000 there     15,324   74,571  123,255    45,757   205,049   2.6%   9.5  1,257   1.0 |  0.9%
-half the edge, Lucid gone at $50,000           1,428    5,912   18,528    -3,591    54,746  16.2%  13.2  2,616   1.4 | 20.6%
-half the edge, both close / leave              1,428    4,873   18,678    -3,658    87,362  16.8%  13.4  2,666   1.1 | 23.6%
+as tested                                     15,315   80,608  158,906    46,385   275,358   2.6%   9.4  1,257   3.0 |  1.0%
+a quarter of the edge gone                     4,849   35,069   79,583     2,329   194,763   7.2%  11.1  1,760   2.0 |  6.7%
+half of the edge gone                          1,428    4,643   18,519    -3,660   122,645  16.9%  13.4  2,666   1.1 | 24.2%
+no edge at all                                -2,053   -3,031   -4,049    -8,012    13,782  34.2%  17.5  5,432   0.2 | 72.8%
+Lucid closes all funded after each $100,000   15,315   71,817  137,105    39,082   246,810   2.6%   9.4  1,257   4.8 |  1.0%
+Lucid gone for good after $50,000 there       15,315   44,880   54,905    19,109   109,236   2.5%   9.2  1,257   3.0 |  0.9%
+Topstep gone for good after $50,000 there     15,324   74,571  124,822    46,313   205,987   2.6%   9.5  1,257   1.0 |  0.9%
+half the edge, Lucid gone at $50,000           1,428    5,912   19,107    -3,603    54,993  16.2%  13.2  2,616   1.5 | 20.6%
+half the edge, both close / leave              1,428    4,873   19,935    -3,635    88,597  16.8%  13.4  2,666   1.2 | 23.4%
 
 the combined plan with Topstep's daily limit from 50K on (added afterwards), with Topstep's call-up
                                               year 1  2 years  3 years worst 10%  best 10%  broke  150K pocket calls | loses money
-as tested                                     15,427   98,636  200,100    44,189   358,185   2.2%   9.0  1,257   5.1 |  0.9%
-a quarter of the edge gone                     4,701   36,491   92,912     1,245   246,914   7.2%  10.6  1,760   3.3 |  7.4%
-half of the edge gone                          1,353    4,361   16,254    -3,756   158,965  17.2%  12.9  2,666   1.9 | 25.7%
-no edge at all                                -2,055   -3,085   -4,140    -7,957    12,658  36.9%  17.0  5,432   0.3 | 75.1%
-Lucid closes all funded after each $100,000   15,427   90,534  179,749    38,482   324,031   2.2%   9.0  1,257   6.9 |  0.9%
-Lucid gone for good after $50,000 there       15,501   65,926  115,978    28,742   209,357   2.2%   8.8  1,257   6.1 |  0.8%
-Topstep gone for good after $50,000 there     16,028   76,154  124,351    44,344   207,437   2.2%   9.1  1,257   1.0 |  0.9%
-half the edge, Lucid gone at $50,000           1,353    4,854   15,804    -3,724   102,891  16.6%  12.7  2,666   2.6 | 21.5%
-half the edge, both close / leave              1,353    5,273   21,237    -3,756    90,116  16.7%  12.9  2,666   1.2 | 23.2%
+as tested                                     15,427   98,636  202,121    46,089   359,285   2.2%   9.0  1,257   5.1 |  1.0%
+a quarter of the edge gone                     4,701   36,491   96,088     1,316   248,407   7.2%  10.6  1,760   3.3 |  7.5%
+half of the edge gone                          1,353    4,361   16,857    -3,677   161,303  17.3%  12.9  2,666   1.9 | 25.7%
+no edge at all                                -2,055   -3,085   -4,120    -8,020    11,931  37.0%  17.0  5,432   0.3 | 75.5%
+Lucid closes all funded after each $100,000   15,427   90,534  180,952    40,079   326,625   2.2%   9.0  1,257   7.0 |  1.0%
+Lucid gone for good after $50,000 there       15,501   65,926  117,246    31,115   213,018   2.2%   8.8  1,257   6.1 |  0.8%
+Topstep gone for good after $50,000 there     16,028   76,154  125,953    44,387   209,246   2.2%   9.1  1,257   1.0 |  0.9%
+half the edge, Lucid gone at $50,000           1,353    4,854   16,167    -3,587   103,885  16.7%  12.9  2,666   2.6 | 21.5%
+half the edge, both close / leave              1,353    5,273   21,572    -3,657    90,095  16.8%  12.9  2,666   1.2 | 23.0%
 
 today's plan, without Topstep's call-up
                                               year 1  2 years  3 years worst 10%  best 10%  broke  150K pocket calls | loses money
-as tested                                      6,009   71,952  183,908    27,554   404,707   5.2%  12.9    905   0.0 |  1.9%
-a quarter of the edge gone                     2,308   22,536   79,858        68   270,393  11.2%  14.9  1,308   0.0 | 10.0%
-half of the edge gone                            109    3,202    8,753    -3,153   146,315  21.1%  16.7  1,660   0.0 | 30.6%
-no edge at all                                -1,332   -2,178   -2,932    -4,550     8,831  35.8%  19.5  3,420   0.0 | 76.4%
-Lucid closes all funded after each $100,000    6,009   67,465  167,807    26,556   374,168   5.2%  12.9    905   1.5 |  1.9%
-Lucid gone for good after $50,000 there        6,009   48,702   88,343    17,051   267,839   5.2%  12.3    905   0.9 |  1.9%
-Topstep gone for good after $50,000 there      6,009   59,047  108,111    24,076   186,167   5.2%  12.7    905   0.9 |  1.9%
-half the edge, Lucid gone at $50,000             109    3,232   12,612    -3,153    87,471  21.1%  16.4  1,660   0.6 | 28.9%
-half the edge, both close / leave                109    3,213    8,712    -3,153    79,760  21.1%  16.7  1,660   0.8 | 30.3%
+as tested                                      6,009   71,952  189,074    31,043   414,625   5.2%  12.9    905   0.0 |  1.9%
+a quarter of the edge gone                     2,308   22,536   80,896       240   273,536  11.2%  14.9  1,308   0.0 |  9.8%
+half of the edge gone                            109    3,202    9,333    -3,137   148,390  21.1%  16.8  1,660   0.0 | 30.0%
+no edge at all                                -1,332   -2,178   -2,936    -4,567     8,549  36.0%  19.6  3,471   0.0 | 76.4%
+Lucid closes all funded after each $100,000    6,009   67,465  171,189    28,363   380,294   5.2%  12.9    905   1.5 |  1.9%
+Lucid gone for good after $50,000 there        6,009   48,702   90,725    17,319   273,242   5.2%  12.3    905   1.0 |  1.9%
+Topstep gone for good after $50,000 there      6,009   59,047  109,311    25,531   187,579   5.2%  12.7    905   0.9 |  1.9%
+half the edge, Lucid gone at $50,000             109    3,232   13,206    -3,137    88,206  21.1%  16.4  1,660   0.6 | 28.6%
+half the edge, both close / leave                109    3,213    9,067    -3,137    80,779  21.1%  16.7  1,660   0.9 | 29.9%
 
 the combined plan, without Topstep's call-up
                                               year 1  2 years  3 years worst 10%  best 10%  broke  150K pocket calls | loses money
-as tested                                     15,330  104,792  226,194    57,663   463,812   2.6%   9.7  1,257   0.0 |  0.9%
-a quarter of the edge gone                     4,849   41,636  106,295     2,383   312,350   7.1%  11.2  1,760   0.0 |  6.6%
-half of the edge gone                          1,428    4,814   23,961    -3,658   188,159  16.9%  13.4  2,666   0.0 | 23.8%
-no edge at all                                -2,053   -3,031   -4,046    -7,947    16,162  34.0%  17.3  5,382   0.0 | 72.5%
-Lucid closes all funded after each $100,000   15,330   96,059  204,539    50,899   433,380   2.6%   9.7  1,257   1.8 |  0.9%
-Lucid gone for good after $50,000 there       15,330   65,440  107,430    24,024   319,582   2.5%   9.3  1,257   1.0 |  0.9%
-Topstep gone for good after $50,000 there     15,324   74,571  123,255    45,757   205,049   2.6%   9.5  1,257   1.0 |  0.9%
-half the edge, Lucid gone at $50,000           1,428    6,162   21,853    -3,591   113,040  16.2%  13.2  2,616   0.7 | 20.5%
-half the edge, both close / leave              1,428    4,873   18,678    -3,658    87,362  16.8%  13.4  2,666   1.1 | 23.6%
+as tested                                     15,330  104,792  229,057    60,763   468,362   2.6%   9.7  1,257   0.0 |  0.9%
+a quarter of the edge gone                     4,849   41,636  109,066     2,503   313,781   7.1%  11.2  1,760   0.0 |  6.6%
+half of the edge gone                          1,428    4,814   25,811    -3,635   190,389  16.9%  13.4  2,666   0.0 | 23.6%
+no edge at all                                -2,053   -3,031   -4,049    -8,012    16,801  34.2%  17.5  5,432   0.0 | 72.3%
+Lucid closes all funded after each $100,000   15,330   96,059  207,980    52,593   437,598   2.6%   9.7  1,257   1.8 |  0.9%
+Lucid gone for good after $50,000 there       15,330   65,440  109,389    24,271   324,066   2.5%   9.3  1,257   1.0 |  0.9%
+Topstep gone for good after $50,000 there     15,324   74,571  124,822    46,313   205,987   2.6%   9.5  1,257   1.0 |  0.9%
+half the edge, Lucid gone at $50,000           1,428    6,162   21,974    -3,590   114,693  16.2%  13.2  2,616   0.7 | 20.5%
+half the edge, both close / leave              1,428    4,873   19,935    -3,635    88,597  16.8%  13.4  2,666   1.2 | 23.4%
 
 the combined plan with Topstep's daily limit from 50K on (added afterwards), without Topstep's call-up
                                               year 1  2 years  3 years worst 10%  best 10%  broke  150K pocket calls | loses money
-as tested                                     15,987  150,276  334,428    82,850   625,838   2.2%   9.2  1,257   0.0 |  1.0%
-a quarter of the edge gone                     4,690   50,020  162,073     1,989   433,988   7.2%  10.6  1,760   0.0 |  6.9%
-half of the edge gone                          1,353    4,890   31,491    -3,756   274,886  17.0%  12.9  2,666   0.0 | 24.6%
-no edge at all                                -2,055   -3,085   -4,144    -7,957    20,924  36.5%  17.0  5,432   0.0 | 74.5%
-Lucid closes all funded after each $100,000   15,987  139,994  311,903    73,534   593,630   2.2%   9.2  1,257   1.8 |  1.0%
-Lucid gone for good after $50,000 there       16,032  114,838  250,994    57,407   483,236   2.1%   8.9  1,257   1.0 |  0.7%
-Topstep gone for good after $50,000 there     16,028   76,154  124,351    44,344   207,437   2.2%   9.1  1,257   1.0 |  0.9%
-half the edge, Lucid gone at $50,000           1,353    5,662   32,788    -3,724   210,261  16.4%  12.8  2,666   0.7 | 21.1%
-half the edge, both close / leave              1,353    5,273   21,237    -3,756    90,116  16.7%  12.9  2,666   1.2 | 23.2%
+as tested                                     15,987  150,276  338,524    85,193   632,966   2.2%   9.2  1,257   0.0 |  0.9%
+a quarter of the edge gone                     4,690   50,020  164,384     2,230   440,594   7.2%  10.6  1,760   0.0 |  7.1%
+half of the edge gone                          1,353    4,890   32,925    -3,657   279,401  17.1%  12.9  2,666   0.0 | 24.4%
+no edge at all                                -2,055   -3,085   -4,120    -8,020    20,589  36.6%  17.0  5,432   0.0 | 74.6%
+Lucid closes all funded after each $100,000   15,987  139,994  318,463    76,797   600,167   2.2%   9.2  1,257   1.8 |  0.9%
+Lucid gone for good after $50,000 there       16,032  114,838  256,082    59,852   485,512   2.1%   8.9  1,257   1.0 |  0.7%
+Topstep gone for good after $50,000 there     16,028   76,154  125,953    44,387   209,246   2.2%   9.1  1,257   1.0 |  0.9%
+half the edge, Lucid gone at $50,000           1,353    5,662   34,045    -3,587   215,094  16.6%  12.9  2,666   0.7 | 21.1%
+half the edge, both close / leave              1,353    5,273   21,572    -3,657    90,095  16.8%  12.9  2,666   1.2 | 23.0%
