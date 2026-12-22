@@ -1,0 +1,100 @@
+Round 63, for information: what $1,000 of your own money should buy first when payouts pay first; 2,000 histories of 36 months from all sessions, Topstep's call-up on
+every first account at two speeds: about as much a session as a Lucid 25K every 7 sessions, and round 62's (a Lucid 25K every 3); from the 50K step on Topstep's daily limit
+
+the full edge, your speed
+                                                                                year 1  3 years worst 10%  best 10%  loses  pays    own 9 in 10 | better in, median difference
+Lucid 25K every 7; Topstep 25K static at five open                               5,064  149,047      -895   319,017  17.6%   1.3    402     956
+Lucid 25K every 7; Topstep 25K static after the first payout                     6,184  154,642      -895   328,822  18.4%   1.3    453     956 |  46%,        +0 -
+Lucid 25K every 7; Topstep 50K, no daily limit at five open                      5,366  157,865      -895   327,190  18.4%   1.3    453     956 |  51%,       +14 -
+Lucid 25K every 7; Topstep 50K, no daily limit after the first payout            6,816  165,218      -896   335,473  18.9%   1.3    453     956 |  56%,    +1,868 -
+Lucid 25K every 7; Topstep 50K, daily limit at five open                         7,273  172,669      -898   340,510  19.8%   1.3    453     956 |  61%,    +8,983 -
+Lucid 25K every 7; Topstep 50K, daily limit after the first payout              10,991  179,995      -899   349,982  20.2%   1.3    453     956 |  66%,   +16,540 -
+Lucid 50K every 12; Topstep 25K static at five open                              3,747  130,801      -560   306,806  31.8%   1.3    706     970 |  47%,       -77 -
+Lucid 50K every 12; Topstep 25K static after the first payout                    4,973  125,725      -560   323,931  36.0%   1.3    794     970 |  53%,      +417 -
+Lucid 50K every 12; Topstep 50K, no daily limit at five open                     3,676  131,292      -560   312,523  35.4%   1.3    706     970 |  48%,       -60 -
+Lucid 50K every 12; Topstep 50K, no daily limit after the first payout           5,036  119,802      -560   331,339  39.8%   1.3    882     970 |  55%,      +448 -
+Lucid 50K every 12; Topstep 50K, daily limit at five open                        2,792  133,921      -560   315,862  37.1%   1.3    794     970 |  50%,      +237 -
+Lucid 50K every 12; Topstep 50K, daily limit after the first payout              9,583  139,367      -560   346,007  40.0%   1.3    882     970 |  61%,    +1,434 -
+Topstep 25K static every 10; Lucid 25K at five open                              4,411  124,133      -553   309,017  29.6%   1.5    750     975 |  46%,      -794 -
+Topstep 25K static every 10; Lucid 25K after the first payout                    5,973  125,957      -553   320,247  35.0%   1.5    900     975 |  52%,      +315 -
+Topstep 50K, no daily limit every 13; Lucid 25K at five open                     4,431  118,858      -603   309,121  32.3%   1.2    665     950 |  47%,    -1,110 -
+Topstep 50K, no daily limit every 13; Lucid 25K after the first payout           7,836  125,994      -603   324,218  36.5%   1.2    760     950 |  56%,      +453 -
+Topstep 50K, daily limit every 12; Lucid 25K at five open                        5,257  148,675      -517   316,197  29.4%   1.2    595     935 |  53%,      +364 -
+Topstep 50K, daily limit every 12; Lucid 25K after the first payout             10,184  148,126      -516   330,800  33.8%   1.2    765     935 |  60%,      +552 -
+Topstep 150K, no daily limit every 32; Lucid 25K at five open                     -286     -346      -916   247,361  65.0%   0.8    916     916 |  25%,   -65,269 -
+Topstep 150K, no daily limit every 32; Lucid 25K after the first payout           -387     -392      -916   294,626  61.6%   0.8    916     916 |  36%,   -21,356 -
+
+a quarter of the edge gone, your speed
+                                                                                year 1  3 years worst 10%  best 10%  loses  pays    own 9 in 10 | better in, median difference
+Lucid 25K every 7; Topstep 25K static at five open                               1,497   27,722      -916   211,946  36.4%   1.5    704     956
+Lucid 25K every 7; Topstep 25K static after the first payout                     1,616   26,753      -915   219,297  37.1%   1.5    754     956 |  39%,        +0 -
+Lucid 25K every 7; Topstep 50K, no daily limit at five open                      1,777   30,505      -915   225,867  38.2%   1.5    754     956 |  45%,        +0 -
+Lucid 25K every 7; Topstep 50K, no daily limit after the first payout            2,261   33,324      -915   230,997  38.0%   1.5    754     956 |  51%,        +4 -
+Lucid 25K every 7; Topstep 50K, daily limit at five open                           932   45,553      -915   233,073  40.8%   1.5    805     956 |  50%,        +0 -
+Lucid 25K every 7; Topstep 50K, daily limit after the first payout               1,498   45,242      -915   244,797  41.1%   1.5    805     956 |  53%,       +10 -
+Lucid 50K every 12; Topstep 25K static at five open                                905    1,793      -970   204,761  49.5%   1.4    970     970 |  55%,      +411 -
+Lucid 50K every 12; Topstep 25K static after the first payout                      208     -402      -970   213,897  54.0%   1.4    970     970 |  57%,      +431 -
+Lucid 50K every 12; Topstep 50K, no daily limit at five open                       840     -387      -970   207,367  52.1%   1.4    970     970 |  55%,      +418 -
+Lucid 50K every 12; Topstep 50K, no daily limit after the first payout              99     -396      -970   218,782  56.2%   1.4    970     970 |  58%,      +439 -
+Lucid 50K every 12; Topstep 50K, daily limit at five open                          261     -395      -970   210,404  54.4%   1.4    970     970 |  56%,      +425 -
+Lucid 50K every 12; Topstep 50K, daily limit after the first payout               -274     -400      -970   236,927  57.8%   1.4    970     970 |  60%,      +454 -
+Topstep 25K static every 10; Lucid 25K at five open                                451     -397      -975   203,347  50.7%   1.7    975     975 |  50%,       -19 -
+Topstep 25K static every 10; Lucid 25K after the first payout                       68     -432      -975   205,481  54.5%   1.7    975     975 |  52%,      +297 -
+Topstep 50K, no daily limit every 13; Lucid 25K at five open                     1,564    1,887      -950   207,147  47.6%   1.4    950     950 |  57%,      +379 -
+Topstep 50K, no daily limit every 13; Lucid 25K after the first payout             925     -406      -950   218,756  53.0%   1.4    950     950 |  60%,      +440 -
+Topstep 50K, daily limit every 12; Lucid 25K at five open                          654     -355      -935   207,726  50.8%   1.4    935     935 |  58%,      +454 -
+Topstep 50K, daily limit every 12; Lucid 25K after the first payout                385     -392      -935   221,638  55.0%   1.4    935     935 |  60%,      +459 -
+Topstep 150K, no daily limit every 32; Lucid 25K at five open                     -378     -403      -916    96,718  79.2%   0.7    916     916 |  33%,    -5,692 -
+Topstep 150K, no daily limit every 32; Lucid 25K after the first payout           -407     -410      -916   169,613  76.9%   0.7    916     916 |  39%,      -459 -
+
+the full edge, round 62's speed
+                                                                                year 1  3 years worst 10%  best 10%  loses  pays    own 9 in 10 | better in, median difference
+Lucid 25K every 3; Topstep 25K static at five open                               8,219  148,681      -956   345,099  29.6%   1.1    704     956
+Lucid 25K every 3; Topstep 25K static after the first payout                     8,351  150,622      -956   345,226  29.5%   1.1    704     956 |  18%,        +0 -
+Lucid 25K every 3; Topstep 50K, no daily limit at five open                      9,174  154,453      -956   354,029  30.6%   1.1    704     956 |  47%,        +0 -
+Lucid 25K every 3; Topstep 50K, no daily limit after the first payout            9,098  154,323      -956   354,281  30.8%   1.1    704     956 |  47%,        +0 -
+Lucid 25K every 3; Topstep 50K, daily limit at five open                        13,946  170,049      -956   369,747  32.8%   1.1    754     956 |  53%,       +22 -
+Lucid 25K every 3; Topstep 50K, daily limit after the first payout              13,516  170,595      -956   369,906  33.1%   1.1    754     956 |  53%,       +19 -
+Lucid 50K every 5; Topstep 25K static at five open                               4,499  107,347      -970   336,335  43.4%   1.0    970     970 |  50%,      +237 -
+Lucid 50K every 5; Topstep 25K static after the first payout                     3,926   82,546      -970   339,780  46.4%   1.0    970     970 |  50%,      +237 -
+Lucid 50K every 5; Topstep 50K, no daily limit at five open                      4,418   97,971      -970   341,265  44.9%   1.0    970     970 |  51%,      +318 -
+Lucid 50K every 5; Topstep 50K, no daily limit after the first payout            2,898   46,304      -970   346,956  49.1%   1.0    970     970 |  52%,      +356 -
+Lucid 50K every 5; Topstep 50K, daily limit at five open                         4,875  100,275      -970   351,681  46.3%   1.0    970     970 |  54%,      +412 -
+Lucid 50K every 5; Topstep 50K, daily limit after the first payout               2,805   17,532      -970   353,458  49.6%   1.0    970     970 |  54%,      +415 -
+Topstep 25K static every 5; Lucid 25K at five open                               4,838   95,298      -975   333,375  42.0%   1.3    975     975 |  46%,       -19 -
+Topstep 25K static every 5; Lucid 25K after the first payout                     4,993   94,029      -975   331,214  43.0%   1.3    975     975 |  47%,       -19 -
+Topstep 50K, no daily limit every 6; Lucid 25K at five open                      6,510  121,777      -950   326,874  39.0%   1.0    950     950 |  53%,        +6 -
+Topstep 50K, no daily limit every 6; Lucid 25K after the first payout            5,354   94,481      -950   333,632  45.0%   1.0    950     950 |  56%,        +6 -
+Topstep 50K, daily limit every 5; Lucid 25K at five open                         9,359  141,553      -935   347,272  40.8%   1.0    935     935 |  61%,      +464 -
+Topstep 50K, daily limit every 5; Lucid 25K after the first payout               7,776  119,534      -935   350,639  43.8%   1.0    935     935 |  61%,      +465 -
+Topstep 150K, no daily limit every 14; Lucid 25K at five open                     -318     -371      -916   253,003  66.1%   0.8    916     916 |  33%,   -41,559 -
+Topstep 150K, no daily limit every 14; Lucid 25K after the first payout           -393     -397      -916   292,991  64.1%   0.8    916     916 |  39%,   -12,297 -
+
+a quarter of the edge gone, round 62's speed
+                                                                                year 1  3 years worst 10%  best 10%  loses  pays    own 9 in 10 | better in, median difference
+Lucid 25K every 3; Topstep 25K static at five open                               1,674    3,965      -956   224,465  47.5%   1.2    956     956
+Lucid 25K every 3; Topstep 25K static after the first payout                     1,662    4,029      -956   224,458  47.3%   1.2    956     956 |  16%,        +0 -
+Lucid 25K every 3; Topstep 50K, no daily limit at five open                      1,753    2,352      -956   238,153  48.9%   1.2    956     956 |  40%,        +0 -
+Lucid 25K every 3; Topstep 50K, no daily limit after the first payout            1,768    2,389      -956   238,179  48.9%   1.2    956     956 |  41%,        +0 -
+Lucid 25K every 3; Topstep 50K, daily limit at five open                           318     -868      -956   247,844  52.1%   1.2    956     956 |  45%,        +0 -
+Lucid 25K every 3; Topstep 50K, daily limit after the first payout                 480     -868      -956   249,996  51.7%   1.2    956     956 |  45%,        +0 -
+Lucid 50K every 5; Topstep 25K static at five open                                -396     -413      -970   223,570  59.0%   1.1    970     970 |  54%,      +367 -
+Lucid 50K every 5; Topstep 25K static after the first payout                      -410     -417      -970   218,474  61.8%   1.1    970     970 |  54%,      +385 -
+Lucid 50K every 5; Topstep 50K, no daily limit at five open                       -397     -415      -970   233,040  60.7%   1.1    970     970 |  55%,      +400 -
+Lucid 50K every 5; Topstep 50K, no daily limit after the first payout             -404     -415      -970   225,497  63.2%   1.1    970     970 |  55%,      +398 -
+Lucid 50K every 5; Topstep 50K, daily limit at five open                          -404     -416      -970   235,310  62.9%   1.1    970     970 |  55%,      +409 -
+Lucid 50K every 5; Topstep 50K, daily limit after the first payout                -411     -421      -970   228,621  65.3%   1.1    970     970 |  56%,      +411 -
+Topstep 25K static every 5; Lucid 25K at five open                                -432     -437      -975   210,554  59.2%   1.4    975     975 |  49%,       -19 -
+Topstep 25K static every 5; Lucid 25K after the first payout                      -440     -444      -975   210,345  60.9%   1.4    975     975 |  49%,       -19 -
+Topstep 50K, no daily limit every 6; Lucid 25K at five open                        550     -383      -950   215,446  54.2%   1.1    950     950 |  63%,      +330 -
+Topstep 50K, no daily limit every 6; Lucid 25K after the first payout             -409     -415      -950   213,687  59.9%   1.1    950     950 |  63%,      +357 -
+Topstep 50K, daily limit every 5; Lucid 25K at five open                          -376     -392      -935   231,228  59.7%   1.1    935     935 |  65%,      +445 -
+Topstep 50K, daily limit every 5; Lucid 25K after the first payout                -400     -405      -935   226,733  62.3%   1.1    935     935 |  65%,      +423 -
+Topstep 150K, no daily limit every 14; Lucid 25K at five open                     -400     -408      -916   112,600  79.9%   0.7    916     916 |  42%,       -37 -
+Topstep 150K, no daily limit every 14; Lucid 25K after the first payout           -412     -413      -916   162,906  79.0%   0.7    916     916 |  45%,       -20 -
+
+round 62's rule (more money in half of the histories or more, median difference above zero, loses at most 0.5 points more often), full edge and a quarter gone:
+  your speed: 0 of 19 orders
+  round 62's speed: 0 of 19 orders
+
+round 63's own test once more, against every 7 sessions, 5 open at most, payouts first (its saved table, the design histories): better in all four settings: 0 of 63; the closest are better in 2: every 3, 1 open, payouts first; every 5, 1 open, payouts first; every 5, 2 open, payouts first

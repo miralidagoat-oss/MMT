@@ -1,0 +1,4 @@
+Round 63, payouts first, against the plain Python version (money, own money, payouts and fees after every month, first payout, evaluations bought, the day of every step, your own money up to the first payout):
+  road map: 144 histories of 36 months, 21,876 figures, 59 end with a loss, 0 differ
+  other limits: 216 histories of 36 months, 32,821 figures, 49 end with a loss, 0 differ
+  first purchase: 240 histories of 36 months, 35,307 figures, 106 end with a loss, 0 differ

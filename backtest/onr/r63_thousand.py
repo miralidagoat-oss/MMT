@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Round 63 (PREREG_R63.md): the best way to use $1,000 of your own money.
 
-usage: ONR_OD_K=0.05 python3 -I r63_thousand.py judge|info|near|road DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]
-       ONR_OD_K=0.05 python3 -I r63_thousand.py ten DATA_DIR R59_DATA_DIR OUT_DIR ES_RAW_NPZ [HISTORIES]"""
+usage: ONR_OD_K=0.05 python3 -I r63_thousand.py judge|info|near|road|first DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]
+       ONR_OD_K=0.05 python3 -I r63_thousand.py ten DATA_DIR R59_DATA_DIR OUT_DIR ES_RAW_NPZ [HISTORIES]
+
+Since Dec 22 2026 the plan is "payouts first": the user chose it after the round (it had missed the rule by a little). `road`, `ten` and `first`
+give its figures too; the table of other limits is r60_cap.py's `first`."""
 import csv
 import json
 import os
@@ -14,6 +17,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engine as E  # noqa: E402
 import r60_scale as R  # noqa: E402
+import r60_sim as M  # noqa: E402
 import r61_gold as G  # noqa: E402
 
 say, save = R.say, R.save
@@ -72,15 +76,20 @@ def load(dd, gd, edges):
     return R._J["full"]
 
 
-def many(jobs):
-    """[(edge, histories, way, call-ups)] -> what R.pocket gives for each, all in one pool"""
-    todo = [(j, (k, h, plan(q, c), a, min(a + 250, len(R._J[h])), None)) for j, (k, h, q, c) in enumerate(jobs) for a in range(0, len(R._J[h]), 250)]
+def together(work, jobs):
+    """[(edge, histories, plan)] -> what work gives for each, all in one pool"""
+    todo = [(j, (k, h, x, a, min(a + 250, len(R._J[h])), None)) for j, (k, h, x) in enumerate(jobs) for a in range(0, len(R._J[h]), 250)]
     with get_context("fork").Pool(4) as p:
-        res = p.map(R._pocket, [t for _, t in todo], chunksize=1)
+        res = p.map(work, [t for _, t in todo], chunksize=1)
     out = [[] for _ in jobs]
     for (j, _), r in zip(todo, res):
         out[j].append(r)
-    out = [np.concatenate(r) for r in out]
+    return [np.concatenate(r) for r in out]
+
+
+def many(jobs):
+    """[(edge, histories, way, call-ups)] -> what R.pocket gives for each"""
+    out = together(R._pocket, [(k, h, plan(q, c)) for k, h, q, c in jobs])
     assert all((z[:, 39] <= LIMIT + 1e-9).all() for z in out)
     return out
 
@@ -217,27 +226,55 @@ def near(dd, gd, out, B):
         w.writerows(keep)
 
 
-ROADS = (("as now", ()), ("as now, with Topstep's daily limit from the 50K step on", ("V1",)))
+DAILY = ", with Topstep's daily limit from the 50K step on"
+ROADS = tuple((WORDS[w] + t, o, w) for w in PAYS for t, o in (("", ()), (DAILY, ("V1",))))
+
+
+def _late(a):
+    """your own money in all and up to the first payout (a history without a payout: twice the same)"""
+    data, _, pl, lo, hi, _ = a
+    D, (X, LV, ST, FP, prm) = R._J[data], pl
+    p = M.base_prm()
+    for q, v in prm.items():
+        p[q] = v
+    n = R._J["all"].shape[1]
+    out, sp = np.empty((hi - lo, 2)), np.zeros(n)
+    for i, rec in enumerate(R._J["all"][lo:hi]):
+        go = lambda k: M.run_plan(D.tup(), X, rec, D.day, D.mon, 0, k, LV, ST, FP, p, D.slip, D.comm, M.MONTH_DAYS, sp, np.full(16, -1.0))[0]      # noqa: E731,B023
+        r = go(n)
+        out[i] = r[1], r[1] if r[8] < 0 else go(int(np.searchsorted(D.day, D.day[0] + r[8])) + 1)[1]
+    return out
+
+
+def _steps(a):
+    return R._road((a[0],) + a[2:5])
 
 
 def road(dd, gd, out, B):
-    """not judged: the month in which every step of the plan is reached with $1,000 at the pace as now, and the money month by month"""
+    """not judged: the month in which every step of the plan is reached with $1,000 at the pace as now, and the money month by month, for both orders of who pays"""
     D = load(dd, gd, EDGES)
     R._J["all"] = R.hist(D, "all", B, R.N36, 604)
     say(f"Round 63, for information: when each step is reached with ${LIMIT:,.0f} of your own money, a Lucid 25K every 7 sessions; {B:,} histories of 36 months from all")
     say("sessions, Topstep's call-up on; the share of histories that get there within 36 months, and the middle month of those that do (a tenth of them sooner - a tenth later)")
-    steps, months = [], []
-    for nm, o in ROADS:
+    steps, months, late, jobs = [], [], [], []
+    for _, o, w in ROADS:
+        x = R.plan(o, call=True)
+        x[4].update({8: LIMIT, 14: 1.0})
+        if w == "payouts":
+            x[4][2] = 0.0
+        assert x[4].get(1, 7) == 7 and x[4].get(9, 5) == 5
+        jobs += [(k, "all", x) for k, _, _ in EDGES]
+    both = iter(zip(together(_steps, jobs), together(_late, jobs)))
+    for nm, _, w in ROADS:
         for k, _, words in EDGES:
-            x = R.plan(o, call=True)
-            x[4].update({8: LIMIT, 14: 1.0})
-            assert x[4].get(1, 7) == 7 and x[4].get(9, 5) == 5
-            with get_context("fork").Pool(4) as p:
-                z = np.concatenate(p.map(R._road, [(k, x, a, min(a + 125, B)) for a in range(0, B, 125)], chunksize=1))
+            z, own = next(both)
             say(f"\n{nm}: {words}")
             for j, (t, _) in enumerate(R.MILES):
                 q = z[:, j]
                 got = q[np.isfinite(q)]
+                if w == "payouts" and j == 1:                                           # the business pays from the first payout on: no step of its own
+                    assert np.array_equal(q, z[:, 0])
+                    continue
                 a, b, c = np.percentile(got, [10, 50, 90])
                 say(f"  {t:48s}{100 * len(got) / B:5.1f}%   month {b:5.1f} ({a:.1f} - {c:.1f})")
                 steps.append(dict(plan=nm, edge=words, step=t, reached_pct=round(100 * len(got) / B, 1), month=round(b, 1), month_early=round(a, 1), month_late=round(c, 1)))
@@ -247,16 +284,79 @@ def road(dd, gd, out, B):
                 f"year {i + 1} typically {np.median(y[:, i]):,.0f}, on average {y[:, i].mean():,.0f}" for i in range(3)))
             say(f"  after 36 months: typical {np.median(m[:, 35]):,.0f}, average {m[:, 35].mean():,.0f}, a tenth below {np.percentile(m[:, 35], 10):,.0f}, "
                 f"a tenth above {np.percentile(m[:, 35], 90):,.0f}, ends with a loss {100 * (m[:, 35] < 0).mean():.1f}%")
+            paid = np.isfinite(z[:, 0])
+            more = own[paid, 0] - own[paid, 1]
+            q = dict(plan=nm, edge=words, before_usd=round(float(np.median(own[paid, 1]))), again_pct=round(100 * float((more > 0).mean()), 1),
+                     again_usd=round(float(np.median(more[more > 0]))), all_usd=round(float(np.median(own[:, 0]))), all_90_usd=round(float(np.percentile(own[:, 0], 90))))
+            late.append(q)
+            say(f"  your own money: {q['before_usd']:,d} up to the first payout (of the histories with one), after it again in {q['again_pct']:.1f}% of them, then {q['again_usd']:,d}; "
+                f"in all {q['all_usd']:,d}, in 9 of 10 histories at most {q['all_90_usd']:,d}")
             for i in range(36):
                 months.append(dict(plan=nm, edge=words, month=i + 1, worst_tenth=round(np.percentile(m[:, i], 10)), typical=round(float(np.median(m[:, i]))),
                                    best_tenth=round(np.percentile(m[:, i], 90)), average=round(float(m[:, i].mean())), under_water_pct=round(100 * float((m[:, i] < 0).mean()), 1)))
     save(out, "road.txt")
-    for f, r in (("road_steps.csv", steps), ("road_months.csv", months)):
-        with open(os.path.join(out, f), "w", newline="") as fh:
-            w = csv.DictWriter(fh, list(r[0]), lineterminator="\n")
-            w.writeheader()
-            w.writerows(r)
+    for f, r in (("road_steps.csv", steps), ("road_months.csv", months), ("road_own.csv", late)):
+        write(out, f, r)
 
+
+def write(out, f, r):
+    with open(os.path.join(out, f), "w", newline="") as fh:
+        w = csv.DictWriter(fh, list(r[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(r)
+
+
+def first(dd, gd, out, B):
+    """not judged: what your $1,000 should buy first when payouts pay first (round 62's twenty orders), and round 63's test again with the new plan as the reference"""
+    import r62_order as O
+    load(dd, gd, EDGES[:2])
+    R._J["all"] = R.hist(R._J["full"], "all", B, R.N36, 604)
+    price = lambda q: float(M.ALL[O.FIRST[q[0]][0]][[M.FLAT, M.MONTHLY]].sum())                 # noqa: E731
+    slow = {q: max(1, round(price(q) / (PRICE / 7))) for q in O.PLANS}                           # about what a Lucid 25K every 7 sessions costs
+    say(f"Round 63, for information: what ${LIMIT:,.0f} of your own money should buy first when payouts pay first; {B:,} histories of 36 months from all sessions, Topstep's call-up on")
+    say("every first account at two speeds: about as much a session as a Lucid 25K every 7 sessions, and round 62's (a Lucid 25K every 3); from the 50K step on Topstep's daily limit")
+    keep, best, orders = [], {}, (O.REF,) + tuple(q for q in O.PLANS if q != O.REF)
+
+    def ready(q, tempo):
+        x = O.plan(q, limit=LIMIT, pace=slow[q] if tempo == "your" else None)
+        x[4][2] = 0.0
+        return x
+    cells = [(tempo, k, words, q) for tempo in ("your", "round 62's") for k, _, words in EDGES[:2] for q in orders]
+    Z = dict(zip([(t, k, q) for t, k, _, q in cells], together(R._pocket, [(k, "all", ready(q, t)) for t, k, _, q in cells])))
+    for tempo in ("your", "round 62's"):
+        for k, _, words in EDGES[:2]:
+            say(f"\n{words}, {tempo} speed")
+            say(O.HEAD)
+            z0 = None
+            for q in orders:
+                x, z = ready(q, tempo), Z[tempo, k, q]
+                assert (z[:, 39] <= LIMIT + 1e-9).all()
+                z0 = z if z0 is None else z0
+                nm = f"{O.FIRST[q[0]][2]} every {x[4][1]}; {O.FIRST[q[1]][2]} {O.JOIN[q[2]]}"
+                say(O.row(nm, z, None if q == O.REF else z0))
+                c = O.cols(z)
+                best[tempo, k, q] = O.good(z, z0)
+                keep.append(dict(id="-".join(q), first=O.FIRST[q[0]][2], every=x[4][1], then=f"{O.FIRST[q[1]][2]} {O.JOIN[q[2]]}", speed=tempo, edge=words, year1_usd=round(c["year1"]),
+                                 three_years_usd=round(c["three"]), average_usd=round(float(z[:, 0].mean())), loses_pct=round(100 * c["loses"], 1), never_paid_pct=round(100 * c["never"], 1),
+                                 better_pct=round(100 * float((z[:, 0] > z0[:, 0]).mean()), 1), median_diff_usd=round(float(np.median(z[:, 0] - z0[:, 0]))),
+                                 ok="" if q == O.REF else "yes" if best[tempo, k, q] else "no"))
+    say("\nround 62's rule (more money in half of the histories or more, median difference above zero, loses at most 0.5 points more often), full edge and a quarter gone:")
+    for tempo in ("your", "round 62's"):
+        good = [q for q in O.PLANS if q != O.REF and best[tempo, "full", q] and best[tempo, "c25", q]]
+        say(f"  {tempo} speed: {len(good)} of {len(O.PLANS) - 1} orders" + "".join(f"\n    {O.name(q)}" for q in good))
+    t = {}
+    with open(os.path.join(out, "thousand.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            t.setdefault((int(r["every"]), int(r["open_at_most"]), r["pays"]), {})[r["edge"], r["call_ups"]] = float(r["average_usd"]), float(r["loses_pct"])
+    ref, won = t[7, 5, WORDS["payouts"]], {}
+    for q, r in t.items():
+        won[q] = sum(a >= a0 and x <= x0 + 0.5 + 1e-9 and (a >= a0 + 0.03 * abs(a0) or x <= x0 - 2 + 1e-9) for (a, x), (a0, x0) in ((r[s], ref[s]) for s in ref))
+    assert len(t) == len(PLANS) and all(len(r) == 4 for r in t.values()) and won[7, 5, WORDS["payouts"]] == 0
+    top = max(won.values())
+    say(f"\nround 63's own test once more, against every 7 sessions, 5 open at most, payouts first (its saved table, the design histories): better in all four settings: "
+        f"{sum(v == 4 for v in won.values())} of {len(PLANS) - 1}; the closest are better in {top}: " + "; ".join(f"every {q[0]}, {q[1]} open, {q[2]}" for q, v in won.items() if v == top))
+    save(out, "first.txt")
+    write(out, "first.csv", keep)
 
 
 def ten(dd, gd, out, es, B):
@@ -306,4 +406,4 @@ if __name__ == "__main__":
     if what == "ten":
         ten(dd, gd, out, sys.argv[5], int(sys.argv[6]) if len(sys.argv) > 6 else 2000)
         sys.exit()
-    {"judge": judge, "info": info, "near": near, "road": road}[what](dd, gd, out, int(sys.argv[5]) if len(sys.argv) > 5 else 2000)
+    {"judge": judge, "info": info, "near": near, "road": road, "first": first}[what](dd, gd, out, int(sys.argv[5]) if len(sys.argv) > 5 else 2000)

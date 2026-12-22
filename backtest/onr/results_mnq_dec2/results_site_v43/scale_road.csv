@@ -1,13 +1,12 @@
 id,step,starts_when,full,quarter,half,full_month
 start,Lucid 25K ($50.30) every 7 trading days,Now,–,–,–,
-payout,The first payout,A funded account has 5 days of $100 or more,"95%, month 1.3","90%, month 1.5","86%, month 1.8",1
-pocket,The business pays for everything,"It has $2,000","85%, month 4.7","72%, month 5.2","59%, month 5.7",5
-t25,Topstep 25K static ($75),5 Lucid accounts are open and the business can pay,"93%, month 4.9","87%, month 5.9","80%, month 7.2",5
-l50,Lucid 50K,"5 Topstep accounts are open, $3,000 spare","82%, month 7.4","67%, month 8.4","50%, month 9.1",7
-t50,Topstep 50K,"5 Lucid accounts are open at 50K, $3,000 spare","81%, month 9.1","66%, month 9.6","47%, month 10.7",9
-l150,Lucid 150K,"5 Topstep accounts are open at 50K, $5,400 spare","79%, month 11.8","63%, month 13.1","42%, month 13.2",12
-t150,"Topstep 150K, and the ORB leg on","5 Lucid accounts are open at 150K, $5,400 spare","79%, month 13.2","63%, month 14.3","41%, month 14.8",13
+payout,The first payout: from here on payouts pay first,A funded account has 5 days of $100 or more,"95%, month 1.3","90%, month 1.5","86%, month 1.8",1
+t25,Topstep 25K static ($75),5 Lucid accounts are open and the business can pay,"93%, month 4.9","86%, month 5.9","79%, month 7.2",5
+l50,Lucid 50K,"5 Topstep accounts are open, $3,000 spare","84%, month 8.1","70%, month 9.1","52%, month 9.9",8
+t50,Topstep 50K,"5 Lucid accounts are open at 50K, $3,000 spare","84%, month 9.3","69%, month 10.6","50%, month 11.6",9
+l150,Lucid 150K,"5 Topstep accounts are open at 50K, $5,400 spare","83%, month 12.2","67%, month 13.6","45%, month 14.0",12
+t150,"Topstep 150K, and the ORB leg on","5 Lucid accounts are open at 150K, $5,400 spare","83%, month 13.7","66%, month 15.0","44%, month 15.5",14
 out,Money leaves the business every month,"It holds more than $20,000",–,–,–,
-made1,"Made a month in year 1, after tax","The year's total, divided by 12",$462,$136,−$39,
-made2,"Made a month in year 2, after tax","The year's total, divided by 12","$3,238",$192,$0,
-made3,"Made a month in year 3, after tax","The year's total, divided by 12","$4,230",$12,$0,
+made1,"Made a month in year 1, after tax","The year's total, divided by 12",$434,$132,−$18,
+made2,"Made a month in year 2, after tax","The year's total, divided by 12","$3,174",$333,$0,
+made3,"Made a month in year 3, after tax","The year's total, divided by 12","$4,553",$361,$0,

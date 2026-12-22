@@ -1,0 +1,17 @@
+plan,edge,before_usd,again_pct,again_usd,all_usd,all_90_usd
+your own money first,the full edge,201,96.9,402,905,956
+your own money first,a quarter of the edge gone,252,95.4,503,956,956
+your own money first,half of the edge gone,302,94.2,553,956,956
+your own money first,no edge left,352,92.5,604,956,956
+"your own money first, with Topstep's daily limit from the 50K step on",the full edge,201,96.9,402,905,956
+"your own money first, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,252,95.4,503,956,956
+"your own money first, with Topstep's daily limit from the 50K step on",half of the edge gone,302,94.2,553,956,956
+"your own money first, with Topstep's daily limit from the 50K step on",no edge left,352,92.5,604,956,956
+payouts first,the full edge,201,33.1,402,402,956
+payouts first,a quarter of the edge gone,252,49.6,503,704,956
+payouts first,half of the edge gone,302,66.6,553,956,956
+payouts first,no edge left,352,86.8,604,956,956
+"payouts first, with Topstep's daily limit from the 50K step on",the full edge,201,33.1,402,402,956
+"payouts first, with Topstep's daily limit from the 50K step on",a quarter of the edge gone,252,50.0,503,704,956
+"payouts first, with Topstep's daily limit from the 50K step on",half of the edge gone,302,67.9,553,956,956
+"payouts first, with Topstep's daily limit from the 50K step on",no edge left,352,86.8,604,956,956

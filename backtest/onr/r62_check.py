@@ -36,12 +36,14 @@ class Firm:
         return sum(a.kind.split("/")[0] == kind.split("/")[0] for a in self.accounts)
 
 
-def business(D, q, rec, call, limit, months=36, mixed=None, topstep_ladder=None, enough_at=2000.0, open_at_most=5, waits=False):
+def business(D, q, rec, call, limit, months=36, mixed=None, topstep_ladder=None, enough_at=2000.0, open_at_most=5, waits=False, log=None):
     """the plan's rules, one session after another; returns (money, own money, payouts, evaluation fees) by month, the month of the
     first payout and the number of evaluations bought; mixed: (sessions between purchases of your own money, of the business).
     Round 63: topstep_ladder: other account types there; enough_at: your own money pays until the business has this much after its first
     payout; open_at_most: accounts of the first firm until the first payout; waits: the flaw that round 63 repaired (your own money is at
-    its limit, payouts are there, and nothing is bought)"""
+    its limit, payouts are there, and nothing is bought); log: a dict that gets the day on which each step comes (the second firm joins, a firm's
+    50K and 150K) and your own money in all up to the first payout"""
+    log = {} if log is None else log
     first, second, join = q
     T = {n: r.copy() for n, r in M.ALL.items()}
     T["T50n"][M.PERMONTH] = T["T150n"][M.PERMONTH] = 5
@@ -155,6 +157,8 @@ def business(D, q, rec, call, limit, months=36, mixed=None, topstep_ladder=None,
                 firm.accounts = [a for a in firm.accounts if a.stage != "funded"]
         if first_day is not None and money >= enough_at:
             enough = True
+        if first_day is not None:
+            log.setdefault("own", mine)
         for m in range(months):
             if age <= (m + 1) * 30.44:
                 table[m] = money, mine, gross, fees
@@ -165,6 +169,7 @@ def business(D, q, rec, call, limit, months=36, mixed=None, topstep_ladder=None,
             if (join == "five" and five) or (join == "pay" and money >= price(Z.ladder[0]) + 500.0):
                 Z.buys = Z.trades = True
                 Z.places = 10 if ten_places else 5
+                log.setdefault("joins", age)
         if Z.buys and len(Z.accounts) >= 5 and not ten_places:
             ten_places = True
             A.places = Z.places = 10
@@ -173,6 +178,7 @@ def business(D, q, rec, call, limit, months=36, mixed=None, topstep_ladder=None,
         for go, firm, frm, cash in zip(can, (A, Z, A, Z), (0, 0, 1, 1), (3000.0, 3000.0, 5400.0, 5400.0)):
             if go and firm.buys and firm.step == frm and money >= cash:
                 firm.step = frm + 1
+                log.setdefault(firm.ladder[firm.step], age)
                 if firm is topstep and firm.step == 2:
                     orb = True
                     for a in firm.accounts:
