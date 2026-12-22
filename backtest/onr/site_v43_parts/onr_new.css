@@ -7,6 +7,17 @@
 .onr-area-key { display: inline-block; width: 16px; height: 10px; border-radius: 2px; opacity: 0.2; }
 .onr-details .onr-tablewrap, .onr-details .onr-muted { margin-top: var(--cds-gap-sm); }
 .onr-panel .onr-sticky1 tr:not(.onr-group) > :first-child { background: var(--color-panel); }
+@container (max-width: 900px) {
+.onr-table th { white-space: normal; vertical-align: bottom; }
+.onr-table td.onr-name { min-width: 12em; }
+}
+@container (max-width: 520px) {
+.onr-table td.onr-name { min-width: 9em; }
+.onr-table td.onr-verdict { min-width: 14em; }
+.onr-fit { font-size: 13px; }
+.onr-table.onr-fit td.onr-name { min-width: 6em; }
+.onr-table th, .onr-table td { padding-left: var(--cds-pad-xs); padding-right: var(--cds-pad-xs); }
+}
 @container (max-width: 600px) {
 .onr-stack thead { display: none; }
 .onr-stack tr { display: grid; gap: var(--cds-gap-xs); padding: var(--cds-pad-sm) 0; border-bottom: 1px solid var(--color-border-line); }

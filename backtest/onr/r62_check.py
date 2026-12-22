@@ -3,6 +3,8 @@
 section), with accounts as objects, against r60_sim.run_plan. Only one account's day (eval_step, fund_step: checked in r60_check.py) is
 shared.
 
+Also checked: the mixed pace of r60_cap.py (a Lucid 25K every 7 sessions from your own money, every 3 from the business).
+
 usage: ONR_OD_K=0.05 python3 -I r62_check.py DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES A PLAN]"""
 import os
 import sys
@@ -33,13 +35,14 @@ class Firm:
         return sum(a.kind.split("/")[0] == kind.split("/")[0] for a in self.accounts)
 
 
-def business(D, q, rec, call, limit, months=36):
+def business(D, q, rec, call, limit, months=36, mixed=None):
     """the plan's rules, one session after another; returns (money, own money, payouts, evaluation fees) by month, the month of the
-    first payout and the number of evaluations bought"""
+    first payout and the number of evaluations bought; mixed: (sessions between purchases of your own money, of the business)"""
     first, second, join = q
     T = {n: r.copy() for n, r in M.ALL.items()}
     T["T50n"][M.PERMONTH] = T["T150n"][M.PERMONTH] = 5
     pocket_buys, pace = O.FIRST[first][0], O.FIRST[first][1]
+    pace, pace_business = mixed or (pace, pace)
     lucid_first = first.startswith("L")
     lucid = [pocket_buys if lucid_first else "L25f", "L50f", "L150f"]
     top = [O.FIRST[second][0] if lucid_first else pocket_buys, "T50d", "T150d"]
@@ -83,15 +86,16 @@ def business(D, q, rec, call, limit, months=36):
             buy, who = None, None
             if firm.buys and len(firm.accounts) < firm.places:
                 if firm is A and (pocket_phase or early):
-                    if k - last_buy >= pace:
-                        if pocket_phase:
-                            buy, who = base, "me"
-                        elif enough and money >= wanted(firm, now, firm.step == 0):
-                            buy, who = now, "business"
-                        elif enough and firm.step > 0 and money >= wanted(firm, base, True):
-                            buy, who = base, "business"
-                        elif firm.step == 0 or not enough:
-                            buy, who = base, "me"
+                    if pocket_phase:
+                        buy, who = base, "me"
+                    elif enough and money >= wanted(firm, now, firm.step == 0):
+                        buy, who = now, "business"
+                    elif enough and firm.step > 0 and money >= wanted(firm, base, True):
+                        buy, who = base, "business"
+                    elif firm.step == 0 or not enough:
+                        buy, who = base, "me"
+                    if buy and k - last_buy < (pace if who == "me" else pace_business):
+                        buy = None
                 elif not pocket_phase:
                     if left(now) > 0 and money >= wanted(firm, now, firm.step == 0):
                         buy, who = now, "business"
@@ -182,32 +186,35 @@ def main(dd, gd, out, n):
     D = R._J["full"] = G.load(dd, gd)
     cells = bad = 0
     lines = []
-    for j, q in enumerate(O.PLANS):
+    jobs = [(j, q, None) for j, q in enumerate(O.PLANS)] + [(100, O.REF, (7, 3))]
+    for j, q, mixed in jobs:
         for part, seed in (("design", 603), ("confirmation", 603)):
             H = R.hist(D, part, 2000, 770, seed)
-            pickn = np.random.default_rng(6200 + j).choice(2000, n, replace=False)
+            pickn = np.random.default_rng(6200 + j).choice(2000, n * (5 if mixed else 1), replace=False)
             for call, limit in ((True, 3000.0), (False, 1000.0), (True, 1e18)):
                 pl = O.plan(q, call=call, limit=limit)
                 X, LV, ST, FP, prm = pl
                 p = M.base_prm()
                 for a, v in prm.items():
                     p[a] = v
+                if mixed:
+                    p[1], p[13] = mixed
                 m = min(H.shape[1], int(np.searchsorted(D.day, D.day[0] + 36 * 30.44)))
                 for i in pickn:
                     sp, when = np.zeros(m), np.full(16, -1.0)
                     r, tab, cnt = M.run_plan(D.tup(), X, H[i], D.day, D.mon, 0, m, LV, ST, FP, p, D.slip, D.comm, M.MONTH_DAYS, sp, when)
-                    t, fd, cn = business(D, q, H[i], call, limit)
+                    t, fd, cn = business(D, q, H[i], call, limit, mixed=mixed)
                     same = np.allclose(tab[:, :4], t, atol=0.01, equal_nan=True) and (r[8] < 0 if fd is None else r[8] == fd) and cnt[:, 0].sum() == cn
                     cells += 36 * 4 + 2
                     if not same:
                         bad += 1
                         if bad <= 10:
                             w = np.argwhere(~np.isclose(tab[:, :4], t, atol=0.01, equal_nan=True))
-                            lines.append(f"DIFF {q} {part} call {call} limit {limit:g} history {i}: first at month {w[0][0] + 1 if len(w) else '-'}, "
+                            lines.append(f"DIFF {q} {mixed or ''} {part} call {call} limit {limit:g} history {i}: first at month {w[0][0] + 1 if len(w) else '-'}, "
                                          f"{tab[35, :4]} against {t[35]}, first payout {r[8]} / {fd}, bought {cnt[:, 0].sum()} / {cn}")
                             print(lines[-1], flush=True)
-    s = (f"Round 62's check: {len(O.PLANS)} orders x 2 parts x 3 settings x {n} histories, {cells:,} figures (money, own money, payouts and fees after every "
-         f"month, first payout, evaluations bought) against a second version in plain Python: {bad} histories differ")
+    s = (f"Round 62's check: {len(O.PLANS)} orders x 2 parts x 3 settings x {n} histories, and the mixed pace of r60_cap.py on {5 * n} each; {cells:,} figures "
+         f"(money, own money, payouts and fees after every month, first payout, evaluations bought) against a second version in plain Python: {bad} histories differ")
     print(s, flush=True)
     open(os.path.join(out, "order_check.txt"), "w").write("\n".join(lines + [s]) + "\n")
     assert bad == 0

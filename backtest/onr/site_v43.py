@@ -17,6 +17,7 @@ results_monitor) and nothing is typed in twice. Checks (asserted before anything
   - v42's page and data rebuild unchanged (site_v42.py), and every old sentence replaced stood there exactly once.
 """
 import csv
+import json
 import os
 import re
 import sys
@@ -241,6 +242,52 @@ def scale_pace(inf):
     return out
 
 
+def scale_limit():
+    """pocket_cap.csv: what each buying pace makes when your own money has a hard limit"""
+    out = []
+    for x in rows("results_r60", "pocket_cap.csv"):
+        if x["every"] in ("3", "5", "7") and not x["id"].startswith("c100"):
+            out.append(dict(id=x["id"], edge=x["edge"], every_days=int(x["every"]), limit_usd=int(x["limit_usd"]) if x["limit_usd"] else "no limit",
+                            **{k: int(x[k]) for k in ("year1_usd", "three_years_usd", "worst_tenth_usd", "best_tenth_usd", "own_usd", "own_90_usd", "own_most_usd")},
+                            **{k: float(x[k]) for k in ("loses_pct", "never_paid_pct", "at_limit_pct")}))
+    assert len(out) == 3 * 3 * 7
+    t = {r["id"]: r for r in out}
+    for lim, w in ((500, "$500"), (1000, "$1,000"), (2000, "$2,000"), (3000, "$3,000"), (5000, "$5,000"), ("none", "No limit")):
+        for e, head in (("full", "As in 2019-26"), ("c25", "A quarter gone"), ("c50", "Half gone")):
+            c = " | ".join(f"{usd(t[f'{e}-{p}-{lim}']['three_years_usd'])} | {t[f'{e}-{p}-{lim}']['loses_pct']:.1f}%" for p in (3, 5, 7))
+            need(f"| {w} | {c} |")
+    need(f"at most {usd(t['full-3-none']['own_90_usd'])} in 9 of 10 histories, {usd(t['full-3-none']['own_most_usd'])} in the worst")
+    return out
+
+
+FIRST = [("L25-T25-five", "Lucid 25K every 3 trading days, then Topstep's 25K (the plan)", "Lucid 25K every 3 sessions, Topstep 25K static at five open (the plan)"),
+         ("L25-T50d-pay", "Lucid 25K every 3, Topstep 50K with the daily limit after the first payout", "Lucid 25K every 3, Topstep 50K with the daily limit after the first payout"),
+         ("L50-T50d-pay", "Lucid 50K every 5", "Lucid 50K every 5"), ("T25-L25-pay", "Topstep 25K static every 5", "Topstep 25K static every 5"),
+         ("T50n-L25-pay", "Topstep 50K without the daily limit every 6", "Topstep 50K without the daily limit every 6"),
+         ("T50d-L25-pay", "Topstep 50K with the daily limit every 5", "Topstep 50K with the daily limit every 5"),
+         ("T150n-L25-pay", "Topstep 150K without the daily limit every 14", "Topstep 150K without the daily limit every 14")]
+
+
+def scale_first(nums):
+    """round 62: order_info.csv at a limit of $3,000 on your own money"""
+    t = {x["id"]: x for x in rows("results_r62", "order_info.csv")}
+    out = []
+    for i, words, readme in FIRST:
+        a, q = t[f"{i}-full-3000"], t[f"{i}-c25-3000"]
+        out.append(dict(id=i, buys=words, year1_usd=int(a["year1_usd"]), three_years_usd=int(a["three_years_usd"]), loses_pct=float(a["loses_pct"]),
+                        quarter_three_years_usd=int(q["three_years_usd"]), quarter_loses_pct=float(q["loses_pct"])))
+        r = out[-1]
+        need(f"| {readme} | {usd(r['year1_usd'])} | {usd(r['three_years_usd'])} | {r['loses_pct']:.1f}% | {usd(r['quarter_three_years_usd'])} | {r['quarter_loses_pct']:.1f}% |")
+    judged = text("results_r62", "order.txt")
+    assert judged.rstrip().endswith("the order of the plan stays as it is") and '"passed": false' in text("results_r62", "chosen.json")
+    j = {x["id"]: x for x in rows("results_r62", "order.csv") if x["call_ups"] == "yes" and x["part"] == "confirmation"}
+    ref, best = float(j["L25-T25-five"]["loses_pct"]), float(j["L25-T50d-pay"]["loses_pct"])
+    need(f"{best:.1f}% against {ref:.1f}%")
+    nums += [dict(id="f_loses_conf", value=best, unit="pct", note="results_r62/order.csv: 2022-26 histories with call-ups, Topstep 50K after the first payout, share that ends with a loss"),
+             dict(id="f_loses_conf_ref", value=ref, unit="pct", note="results_r62/order.csv: the same for the plan's order")]
+    return out
+
+
 START = [("nothing (every 3 sessions from the pocket)", "Nothing", "nothing, half the edge", "Nothing"),
          ("$1,000 in the business", "$1,000", None, "$1,000"), ("$3,000 in the business", "$3,000", None, "$3,000"),
          ("$5,000, both firms at 50K", "$5,000, both firms at 50K", None, "$5,000, both firms at 50K"),
@@ -314,7 +361,8 @@ def scale_road():
         need(f"| {when[0].lower() + when[1:] if when[0].isalpha() else when} | {cell('full', name)} | {cell('quarter', name)} | {cell('half', name)} |")
     out.append(dict(id="out", step="Money leaves the business every month", starts_when="It holds more than $20,000", full="–", quarter="–", half="–", full_month=""))
     made = {k: " / ".join(usd(v) for v in e[k]["made"]) for k in e}
-    out.append(dict(id="made", step="Made a month, after tax: year 1 / 2 / 3", starts_when="", full=made["full"], quarter=made["quarter"], half=made["half"], full_month=""))
+    for y in range(3):
+        out.append(dict(id=f"made{y + 1}", step=f"Made a month in year {y + 1}, after tax", starts_when="", **{k: usd(e[k]["made"][y]) for k in e}, full_month=""))
     need(f"| *Made a month, after tax: year 1 / 2 / 3* | | {made['full']} | {made['quarter']} | {made['half']} |")
     return out
 
@@ -338,7 +386,7 @@ def scale_months(ex):
 
 
 WAYS = [("cash", "kept as cash", "Keep it as cash", "Keep it as cash"),
-        ("index", "in an index fund (7% a year)", "Index fund at 7% a year", "Index fund at 7% a year"),
+        ("index", "in an index fund (7% a year)", "Index fund, 7% a year on average", "Index fund, 7% a year on average"),
         ("half", "half index fund, half own account at $20,000", "Half index fund, half own futures account", "**Half index fund, half own futures account**"),
         ("own20", "own account, 1 MNQ a leg per $20,000", "All in the own account, 1 MNQ a trade per $20,000", "All in the own account, 1 MNQ a leg per $20,000"),
         ("own10", "own account, 1 MNQ a leg per $10,000", "The same, 1 MNQ per $10,000", "The same per $10,000")]
@@ -346,6 +394,7 @@ WAYS = [("cash", "kept as cash", "Keep it as cash", "Keep it as cash"),
 
 def scale_ten():
     sec = sections(text("results_r60", "ten_years.txt"), first=0)
+    moves = json.loads(text("results_r60", "index_moves.json"))
     out, firms, cells = [], {}, {w[0]: [] for w in WAYS}
     for k, words, title in (("full", "The full edge", "the full edge of 2019-26"), ("quarter", "A quarter of the edge gone", "a quarter of it gone"),
                             ("half", "Half of the edge gone", "half of it gone"), ("none", "No edge left", "all of it gone")):
@@ -353,22 +402,26 @@ def scale_ten():
         firms[k] = [int(num(x)) for x in only([x for x in ls if "alone, typical by year" in x], k).split(":")[1].split()]
         assert len(firms[k]) == 10
         for wid, name, way, _ in WAYS:
+            m = only([x for x in moves if x["edge"] == title and x["way"] == name], (title, name))
             x = only([x for x in ls if x.startswith(name)], name)
             left, mid, fall = x[len(name):].split("|")
             f = [tuple(int(num(v)) for v in g) for g in re.findall(r"(-?[\d,]+) \((-?[\d,]+) - (-?[\d,]+)\)", left)]
-            assert len(f) == 3, x
-            g = re.findall(r"(\d+)%(?:, ([\d.]+) y)?", mid)
-            assert len(g) == 3, x
-            out.append(dict(id=f"{k}-{wid}", edge=words, way=way, three_years_usd=f[0][0], five_years_usd=f[1][0], ten_years_usd=f[2][0], ten_worst_tenth_usd=f[2][1],
-                            million_pct=int(g[1][0]), million_years=float(g[1][1]) if g[1][1] else "", fall_pct=int(num(fall))))
+            if wid in ("cash", "own20", "own10"):   # no index fund in it: the two files say the same
+                million = int(re.findall(r"(\d+)%(?:, ([\d.]+) y)?", mid)[1][0])
+                assert (m["three_usd"], m["five_usd"], m["ten_usd"], m["ten_worst_tenth_usd"], m["million_pct"], m["fall_pct"]) == \
+                    (f[0][0], f[1][0], f[2][0], f[2][1], million, int(num(fall))), (title, name)
+            out.append(dict(id=f"{k}-{wid}", edge=words, way=way, three_years_usd=m["three_usd"], five_years_usd=m["five_usd"], ten_years_usd=m["ten_usd"],
+                            ten_worst_tenth_usd=m["ten_worst_tenth_usd"], million_pct=m["million_pct"], fall_pct=m["fall_pct"], fall_worst_tenth_pct=m["fall_worst_tenth_pct"]))
             b = "**" if wid == "half" else ""
-            cells[wid].append(f"{b}{usd(f[2][0])} ({usd(f[2][1])}){b}" if k != "none" else f"{b}{usd(f[2][0])}{b}")
+            cells[wid].append(f"{b}{usd(m['ten_usd'])} ({usd(m['ten_worst_tenth_usd'])}){b}" if k != "none" else f"{b}{usd(m['ten_usd'])}{b}")
         assert out[-5]["ten_years_usd"] == firms[k][-1] and out[-5]["three_years_usd"] == firms[k][2]   # cash = the firms' accounts alone
     for wid, _, _, readme in WAYS:
         need(f"| {readme} | " + " | ".join(cells[wid]) + " |")
     t = {x["id"]: x for x in out}
-    need(f"Half and half reaches $1 million in {t['full-half']['million_pct']}% of the full-edge histories (typically in year 7) and in "
-         f"{t['quarter-half']['million_pct']}% with a quarter of the edge gone, with a typical worst fall of {t['full-half']['fall_pct']}-{t['quarter-half']['fall_pct']}% on the way")
+    need(f"Half and half reaches $1 million in {t['full-half']['million_pct']}% of the full-edge histories and in "
+         f"{t['quarter-half']['million_pct']}% with a quarter of the edge gone")
+    need("the money outside the firms typically falls " + f"{t['full-half']['fall_pct']}% from its high at some point with half and half, {t['full-index']['fall_pct']}% in the index fund alone, "
+         f"{t['full-own20']['fall_pct']}% at 1 MNQ per $20,000 and {t['full-own10']['fall_pct']}% at 1 MNQ per $10,000")
     fr = [dict(year=y + 1, full_usd=firms["full"][y], quarter_usd=firms["quarter"][y], half_usd=firms["half"][y], none_usd=firms["none"][y]) for y in range(10)]
     return out, fr
 
@@ -738,8 +791,9 @@ CORRECTIONS = [
 ]
 
 ROUNDS = [
+    ("62", "Dec 22", "What your own money should buy first, and which firm comes second: 20 orders", "None passes. The Lucid 25K stays first and the plan's order stays"),
     ("61", "Dec 22", "Gold's night range breakout and six Nasdaq rules, inside your accounts", "All four gold plans make less, and none of the six rules helps"),
-    ("60", "Dec 22", "Sixteen ways to scale the money", "A Lucid evaluation every 3 trading days passes everything. Topstep's daily limit is strong on top of it"),
+    ("60", "Dec 22", "Sixteen ways to scale the money", "A Lucid evaluation every 3 trading days passes everything, but only with about $5,000 you can lose. Topstep's daily limit is strong on top of it"),
     ("59", "Dec 22", "683 strategies from all over the web, 49,460 tests", "Almost nothing works after costs. The best find is gold's night range"),
     ("58", "Dec 17", "The funded drive as a simple bracket instead of the pyramid", "Much worse: $81,435 instead of $283,950 in 3 years. The pyramid stays"),
     ("57", "Dec 14", "No drive while the S&P is 5% or more below its high", "Fails on the years it hadn't seen"),
@@ -802,7 +856,7 @@ def hand_written():
     for x in R:
         a = [int(v) for v in x["round"].split("-")]
         seen += list(range(a[0], a[-1] + 1))
-    assert sorted(seen) == list(range(1, 62)), "every round once"
+    assert sorted(seen) == list(range(1, 63)), "every round once"
     return C, R
 
 
@@ -821,21 +875,23 @@ TABLES = {  # name: (dataset, heading id, columns (field, format, words, class),
     "corrections": ("corrections", "research-check-h", [("said", "text", "What I said", N), ("right", "text", "What is right", V)], dict(group="kind")),
     "today_signals": ("today_signals", "today-signals-h", [("evening", "text", "Evening", L), ("score", "text", "Score", ""), ("signal", "text", "Signal", L), ("range_points", "num", "Daily range, points", ""),
                       ("risk_usd", "usd", "Risk, 1 MNQ", ""), ("funded", "text", "Your funded 25K", L)], {}),
-    "scale_pace": ("scale_pace", "scale-pace-h", [("pace", "text", "Trading days between purchases", L), ("dearest_month_usd", "usd", "Your pocket, dearest month", ""), ("pocket_usd", "usd", "Your pocket in all", ""),
+    "scale_pace": ("scale_pace", "scale-pace-h", [("pace", "text", "Trading days between purchases", N), ("dearest_month_usd", "usd", "Your pocket, dearest month", ""), ("pocket_usd", "usd", "Your pocket in all", ""),
                    ("pocket_90_usd", "usd", "In 9 of 10 at most", ""), ("year1_usd", "usd", "Year 1", ""), ("three_years_usd", "usd", "3 years", ""), ("worst_tenth_usd", "usd", "1 in 10 below", ""),
                    ("broke_pct", "pct", "Goes broke", ""), ("half_three_years_usd", "usd", "3 years, half the edge gone", "")], dict(strong="3")),
     "scale_expect": ("scale_expect", "scale-expect-h", [("plan", "text", "Plan", N), ("year1_usd", "usd", "Year 1", ""), ("two_years_usd", "usd", "2 years", ""), ("three_years_usd", "usd", "3 years", ""),
                      ("worst_tenth_usd", "usd", "1 in 10 below", ""), ("best_tenth_usd", "usd", "1 in 10 above", ""), ("broke_pct", "pct", "Goes broke", ""), ("loses_pct", "pct", "Loses money", "")], dict(group="edge")),
-    "scale_road": ("scale_road", "scale-road-h", [("step", "text", "Step", N), ("starts_when", "text", "It starts when", N), ("full", "text", "Full edge", ""), ("quarter", "text", "A quarter gone", ""), ("half", "text", "Half gone", "")], {}),
+    "scale_road": ("scale_road", "scale-road-h", [("step", "text", "Step", N), ("full", "text", "Full edge", ""), ("quarter", "text", "A quarter gone", ""), ("half", "text", "Half gone", ""), ("starts_when", "text", "It starts when", N)], {}),
     "scale_changes": ("scale_changes", "scale-changes-h", [("change", "text", "Change", N), ("design_usd", "usd", "2019 to 2022", ""), ("confirm_usd", "usd", "2022 to 2026", ""),
                       ("broke_confirm_pct", "pct", "Goes broke, 2022 to 2026", ""), ("verdict", "text", "Verdict", N)], dict(strong="V5")),
     "scale_wrong": ("scale_wrong", "scale-wrong-h", [("what", "text", "What happens", N), ("three_years_usd", "usd", "3 years", ""), ("worst_tenth_usd", "usd", "1 in 10 below", ""), ("best_tenth_usd", "usd", "1 in 10 above", ""),
                     ("loses_pct", "pct", "Loses money", "")], {}),
     "scale_ten": ("scale_ten", "scale-ten-ways-h", [("way", "text", "The money that leaves the business", N), ("three_years_usd", "usd", "3 years", ""), ("five_years_usd", "usd", "5 years", ""), ("ten_years_usd", "usd", "10 years", ""),
-                  ("ten_worst_tenth_usd", "usd", "10 years, 1 in 10 below", ""), ("million_pct", "pct0", "Reaches $1 million", ""), ("fall_pct", "pct", "Typical worst fall", "")], dict(group="edge")),
+                  ("ten_worst_tenth_usd", "usd", "10 years, 1 in 10 below", ""), ("million_pct", "pct0", "Reaches $1 million", ""), ("fall_pct", "pct0", "Typical worst fall", "")], dict(group="edge")),
+    "scale_first": ("scale_first", "scale-first-h", [("buys", "text", "Your own money buys", N), ("year1_usd", "usd", "Year 1", ""), ("three_years_usd", "usd", "3 years", ""), ("loses_pct", "pct", "Ends with a loss", ""),
+                    ("quarter_three_years_usd", "usd", "3 years, a quarter of the edge gone", ""), ("quarter_loses_pct", "pct", "Ends with a loss then", "")], dict(strong="L25-T25-five")),
     "scale_start": ("scale_start", "scale-start-h", [("start", "text", "In the business on day one", N), ("year1_usd", "usd", "Year 1", ""), ("three_years_usd", "usd", "3 years", ""), ("worst_tenth_usd", "usd", "1 in 10 below", ""),
                     ("half_three_years_usd", "usd", "3 years, half the edge gone", ""), ("half_worst_tenth_usd", "usd", "1 in 10 below, half the edge gone", "")], {}),
-    "scale_stop": ("scale_stop", "scale-stop-h", [("edge", "text", "The edge", L), ("never_usd", "usd", "3 years, never stopping", ""), ("stopped_usd", "usd", "3 years, stopping for good", ""), ("trips_pct", "pct0", "It trips in", ""),
+    "scale_stop": ("scale_stop", "scale-stop-h", [("edge", "text", "The edge", N), ("never_usd", "usd", "3 years, never stopping", ""), ("stopped_usd", "usd", "3 years, stopping for good", ""), ("trips_pct", "pct0", "It trips in", ""),
                    ("trips_session", "num", "Typically at session", "")], {}),
     "ts_limits": ("ts_limits", "topstep-now-h", [("rule", "text", "Rule", N), ("net_per_year_usd", "usd", "Net to you a year", ""), ("worst_full_year_usd", "usd", "Worst full year", ""), ("deepest_drop_usd", "usd", "Deepest drop", ""),
                   ("longest_gap_months", "dec1", "Longest wait, months", ""), ("months_with_payout_pct", "pct", "Months with a payout", ""), ("combines_per_year", "num", "Combines a year", ""),
@@ -889,7 +945,7 @@ EDITS = [
      '<div class="onr-panel" id="plan-now">\n<h3>Read this first</h3>\n<ul class="onr-list">\n'
      '<li><b>The weak tenth above is too rosy.</b> The 205 start dates overlap, so they are really one seven-year path. On [[s_histories|count]] reshuffled histories, at today\'s prices and with Topstep\'s new purchase limits, '
      'a typical 3 years made [[p_shuffled_y3|usd]], the worst tenth [[p_shuffled_p10|usd]], and [[p_shuffled_broke|pctf]] went broke.</li>\n'
-     '<li><b>A faster start did better:</b> a Lucid evaluation every 3 trading days instead of every 7. That test, what to expect from where you are now, and ten years ahead are on <a href="#scaling">Scaling</a>. The steps below stay as they are until you decide.</li>\n'
+     '<li><b>A faster start did better if you can lose about $5,000:</b> a Lucid evaluation every 3 trading days instead of every 7. With $2,000 or less the pace you have is the better one. That test, what to expect from where you are now, and ten years ahead are on <a href="#scaling">Scaling</a>. The steps below stay as they are until you decide.</li>\n'
      '<li><b>Topstep\'s 50K and 150K Combines:</b> buy them with the daily loss limit since Dec 16 2026 (' + NOW + ').</li>\n</ul>\n</div>\n'
      '<div class="onr-panel" id="plan-steps">\n<h3 id="plan-steps-h">The steps</h3>'),
     ("so it is left out.</li>", "so it is left out. Its terms also forbid running one bot at several firms.</li>"),
@@ -1041,6 +1097,7 @@ def main(out, out_page):
     D["scale_pace"], D["scale_start"], D["scale_stop"] = scale_pace(inf), scale_start(inf), scale_stop(inf)
     D["scale_road"], D["scale_months"] = scale_road(), scale_months(D["scale_expect"])
     D["scale_ten"], D["scale_firms"] = scale_ten()
+    D["scale_limit"], D["scale_first"] = scale_limit(), scale_first(nums)
     D["ts_limits"] = ts_limits()
     D["web_families"], D["web_strategies"] = web_hunt(nums)
     D["web_routes"], D["web_test"] = web_test()
@@ -1055,6 +1112,10 @@ def main(out, out_page):
     p = {x["id"]: x for x in D["scale_pace"]}
     for a, b in (("now-full", "7"), ("fast-full", "3")):
         assert (e[a]["year1_usd"], e[a]["three_years_usd"], e[a]["worst_tenth_usd"], e[a]["broke_pct"]) == (p[b]["year1_usd"], p[b]["three_years_usd"], p[b]["worst_tenth_usd"], p[b]["broke_pct"])
+    u = {x["id"]: x for x in D["scale_limit"]}   # no limit: the same plans
+    for a, b in (("full-7-none", "now-full"), ("full-3-none", "fast-full"), ("c25-3-none", "fast-quarter"), ("c25-7-none", "now-quarter"), ("c50-3-none", "fast-half"), ("c50-7-none", "now-half")):
+        assert all(u[a][k] == e[b][k] for k in ("year1_usd", "three_years_usd", "worst_tenth_usd", "loses_pct")), (a, b)
+    assert u["full-5-none"]["three_years_usd"] == p["5"]["three_years_usd"]
     assert e["fast-half"]["three_years_usd"] == p["3"]["half_three_years_usd"] == D["scale_start"][0]["half_three_years_usd"]
     assert [x["never_usd"] for x in D["scale_stop"]] == [e[f"fast-{k}"]["three_years_usd"] for k in ("full", "quarter", "half", "none")]
     old = {}

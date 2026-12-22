@@ -31,6 +31,16 @@ $3,000       6,009   130,506    21,179   245,736   2.4% |                905    
 $5,000       6,009   130,506    21,328   245,736   2.0% |                905    1,811    4,980 |       0.0%          0.1%
 no limit     6,009   130,506    21,328   245,736   2.0% |                905    1,811    5,030 |       0.0%          0.0%
 
+the full edge, a Lucid 25K every 7 sessions from your own money, every 3 from the business
+            year 1   3 years worst 10%  best 10%  loses | own money: typical  9 in 10     most | never paid  at the limit
+$500         1,053    35,137      -453   230,247  46.4% |                453      453      453 |      18.9%         83.9%
+$1,000       5,974   118,082      -902   254,785  24.4% |                905      956      956 |       5.0%         50.0%
+$1,500       7,454   130,821    -1,382   259,382  13.1% |                905    1,459    1,459 |       0.9%         15.3%
+$2,000       7,454   132,703     7,385   259,382   7.1% |                905    1,811    1,962 |       0.1%          8.5%
+$3,000       7,454   133,405    23,372   259,382   2.4% |                905    1,811    2,968 |       0.0%          1.8%
+$5,000       7,454   133,405    24,596   259,382   2.0% |                905    1,811    4,980 |       0.0%          0.1%
+no limit     7,454   133,405    24,596   259,382   2.0% |                905    1,811    5,030 |       0.0%          0.0%
+
 a quarter of the edge gone, a Lucid 25K every 3 sessions
             year 1   3 years worst 10%  best 10%  loses | own money: typical  9 in 10     most | never paid  at the limit
 $500          -386      -391      -453   141,087  67.4% |                453      453      453 |      35.1%         94.8%
@@ -60,6 +70,16 @@ $2,000       2,308    57,043    -1,893   170,354  20.9% |              1,308    
 $3,000       2,308    61,355      -821   171,134  11.8% |              1,308    2,666    2,968 |       0.1%          7.0%
 $5,000       2,308    61,582       -59   171,179  10.1% |              1,308    2,666    4,980 |       0.0%          0.1%
 no limit     2,308    61,582       -59   171,179  10.1% |              1,308    2,666    5,131 |       0.0%          0.0%
+
+a quarter of the edge gone, a Lucid 25K every 7 sessions from your own money, every 3 from the business
+            year 1   3 years worst 10%  best 10%  loses | own money: typical  9 in 10     most | never paid  at the limit
+$500          -376      -381      -453   139,857  64.9% |                453      453      453 |      25.9%         90.8%
+$1,000       1,369    10,275      -916   170,650  43.8% |                956      956      956 |       9.7%         66.1%
+$1,500       2,519    48,515    -1,405   175,353  30.1% |              1,308    1,459    1,459 |       2.8%         31.9%
+$2,000       2,532    57,104    -1,896   175,560  21.5% |              1,308    1,962    1,962 |       0.7%         21.6%
+$3,000       2,532    61,649      -732   175,889  12.0% |              1,308    2,716    2,968 |       0.1%          7.0%
+$5,000       2,532    61,822       -98   175,889  10.3% |              1,308    2,716    4,980 |       0.0%          0.1%
+no limit     2,532    61,822       -98   175,889  10.3% |              1,308    2,716    5,131 |       0.0%          0.0%
 
 half of the edge gone, a Lucid 25K every 3 sessions
             year 1   3 years worst 10%  best 10%  loses | own money: typical  9 in 10     most | never paid  at the limit
@@ -91,6 +111,16 @@ $3,000         109     6,218    -2,899   103,122  33.4% |              1,660    
 $5,000         109     7,119    -3,153   103,122  30.8% |              1,660    3,521    4,980 |       0.0%          0.4%
 no limit       109     7,119    -3,153   103,122  30.8% |              1,660    3,521    5,181 |       0.0%          0.0%
 
+half of the edge gone, a Lucid 25K every 7 sessions from your own money, every 3 from the business
+            year 1   3 years worst 10%  best 10%  loses | own money: typical  9 in 10     most | never paid  at the limit
+$500          -388      -393      -453    60,133  79.1% |                453      453      453 |      33.6%         95.5%
+$1,000        -693      -881      -956    91,092  66.6% |                956      956      956 |      14.0%         81.0%
+$1,500        -191    -1,372    -1,414   101,419  56.0% |              1,459    1,459    1,459 |       5.3%         55.5%
+$2,000        -158     2,068    -1,910   104,567  46.3% |              1,660    1,962    1,962 |       1.8%         42.9%
+$3,000        -158     6,469    -2,900   105,096  33.2% |              1,660    2,968    2,968 |       0.3%         19.7%
+$5,000        -158     7,786    -3,212   105,096  30.4% |              1,660    3,571    4,980 |       0.0%          0.4%
+no limit      -158     7,786    -3,212   105,096  30.4% |              1,660    3,571    5,181 |       0.0%          0.0%
+
 no edge left, a Lucid 25K every 3 sessions
             year 1   3 years worst 10%  best 10%  loses | own money: typical  9 in 10     most | never paid  at the limit
 $500          -453      -453      -453      -374  97.4% |                453      453      453 |      55.7%         99.6%
@@ -121,4 +151,38 @@ $3,000      -1,332    -2,890    -2,921     4,796  80.9% |              2,968    
 $5,000      -1,332    -2,936    -4,550     7,205  76.4% |              3,420    4,678    4,980 |       0.2%          4.0%
 no limit    -1,332    -2,932    -4,550     7,205  76.4% |              3,420    4,678    5,533 |       0.1%          0.0%
 
-checks: your own money never past the limit; 90,903 histories that stay under their limit anyway end exactly as without one
+no edge left, a Lucid 25K every 7 sessions from your own money, every 3 from the business
+            year 1   3 years worst 10%  best 10%  loses | own money: typical  9 in 10     most | never paid  at the limit
+$500          -410      -411      -453      -371  96.8% |                453      453      453 |      48.0%         99.7%
+$1,000        -890      -899      -956      -868  94.0% |                956      956      956 |      27.9%         97.0%
+$1,500      -1,355    -1,396    -1,459    -1,124  91.6% |              1,459    1,459    1,459 |      15.0%         89.8%
+$2,000      -1,334    -1,895    -1,921     2,292  87.5% |              1,962    1,962    1,962 |       8.1%         84.0%
+$3,000      -1,334    -2,890    -2,921     4,358  81.3% |              2,968    2,968    2,968 |       2.1%         64.1%
+$5,000      -1,334    -2,976    -4,561     6,553  76.8% |              3,471    4,678    4,980 |       0.2%          4.0%
+no limit    -1,334    -2,970    -4,561     6,553  76.8% |              3,471    4,678    5,533 |       0.1%          0.0%
+
+Every 7 sessions from your own money and every 3 from the business: round 60's test against today's plan (every 7), and against every 3
+                                              year 1  2 years  3 years worst 10%  best 10%  broke  150K pocket calls | better in, median difference
+every 7, none, design                          5,330   73,732  212,243    21,920   438,216   4.9%  13.3    956   0.0
+7 then 3, none, design                         6,095   77,413  221,909    23,447   470,133   5.6%  12.5  1,006   0.0 |  42%,        +0 -
+  against every 3                              6,095   77,413  221,909    23,447   470,133   5.6%  12.5  1,006   0.0 |  37%,   -12,947 -
+every 7, none, confirmation                    6,655   73,836  173,579    30,684   379,081   4.2%  12.9    855   0.0
+7 then 3, none, confirmation                   7,485   76,550  181,458    36,070   392,411   4.5%  12.0    855   0.0 |  45%,        +0 -
+  against every 3                              7,485   76,550  181,458    36,070   392,411   4.5%  12.0    855   0.0 |  33%,   -10,438 -
+every 7, none, 205 real starts                 5,387   79,158  232,753   150,034   306,541   3.4%  12.1    805   0.0
+7 then 3, none, 205 real starts                7,511   87,072  239,626   138,280   346,790   2.0%  11.5    805   0.0 |  38%,        +0 -
+  against every 3                              7,511   87,072  239,626   138,280   346,790   2.0%  11.5    805   0.0 |  36%,   -11,444 -
+    halves of the starts: +0 / +0
+every 7, call-ups, design                      5,330   61,091  142,793    17,698   256,988   4.9%  13.2    956   2.5
+7 then 3, call-ups, design                     6,095   64,505  146,688    18,335   265,649   5.7%  12.4  1,006   2.6 |  41%,        +0 -
+  against every 3                              6,095   64,505  146,688    18,335   265,649   5.7%  12.4  1,006   2.6 |  35%,   -10,615 -
+every 7, call-ups, confirmation                6,655   61,198  129,705    22,982   247,175   4.2%  12.3    855   2.5
+7 then 3, call-ups, confirmation               7,485   63,005  131,771    28,241   255,692   4.5%  11.6    880   2.6 |  44%,        +0 -
+  against every 3                              7,485   63,005  131,771    28,241   255,692   4.5%  11.6    880   2.6 |  34%,    -8,544 -
+every 7, call-ups, 205 real starts             5,387   67,270  166,919   109,937   197,356   3.4%  12.1    805   2.6
+7 then 3, call-ups, 205 real starts            7,511   73,145  172,454   120,134   204,657   2.0%  11.5    805   2.7 |  45%,        +0 -
+  against every 3                              7,511   73,145  172,454   120,134   204,657   2.0%  11.5    805   2.7 |  31%,   -12,930 -
+    halves of the starts: +0 / +0
+every 7, then 3 FAILS it
+
+checks: your own money never past the limit; 124,696 histories that stay under their limit anyway end exactly as without one

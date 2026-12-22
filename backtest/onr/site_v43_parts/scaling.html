@@ -1,55 +1,48 @@
 <section class="onr-page" id="scaling" role="tabpanel" aria-labelledby="tab-scaling" tabindex="-1" hidden>
 <div class="onr-pagehead">
 <h2>How to scale the money up</h2>
-<p>Buy evaluations faster at the start, let payouts pay for bigger accounts, and move the profit out of the firms every month. That made [[scale_expect:three_years_usd:fast-full|usd]] in a typical 3 years, against [[scale_expect:three_years_usd:now-full|usd]] at the pace you buy now. The prop firms alone don't make you filthy rich: they level off at about $75,000 to $100,000 a year. Going far beyond that takes your own money growing outside them, and an edge that lasts.</p>
+<p>Buy evaluations as fast as the money you can lose allows, let payouts pay for bigger accounts, and move the profit out of the firms every month. With the edge of 2019 to 2026 a typical 3 years made [[scale_limit:three_years_usd:full-7-1000|usd]] with $1,000 you can lose, and [[scale_limit:three_years_usd:full-3-none|usd]] with a pocket that can always pay again. With a quarter of the edge gone it was [[scale_limit:three_years_usd:c25-7-1000|usd]] and [[scale_limit:three_years_usd:c25-3-none|usd]].</p>
+<p>The prop firms alone don't make you filthy rich: they level off at about $75,000 to $100,000 a year. Going far beyond that takes your own money growing outside them, and an edge that lasts.</p>
 <p class="onr-muted">Simulated from where you are: one funded Lucid 25K and no money in the business. Each plan ran on the same [[s_histories|count]] histories of 36 months, built from random blocks of 20 real sessions (Dec 2019 to Nov 2026), with today's contract sizes and firm rules, 0.75 tick lost on every fill, 30% of every payout set aside for tax, and a call-up by Topstep after every $40,000 of payouts. Nothing is spent on the way. "Typical" is the middle history. These are odds, not promises.</p>
+</div>
+<div class="onr-panel" id="scale-limit">
+<h3 id="scale-limit-h">First decide how much you can lose</h3>
+<p>Evaluations often fail several times in a row. So fix a hard limit for your own money before you buy the next one, and stop when it's gone. What payouts pay for doesn't count.</p>
+<div class="onr-pickrow">
+<label class="onr-field" for="limit-pick"><span>The most of your own money you can lose</span>
+<select class="dash-select" id="limit-pick">
+<option value="500">$500</option>
+<option value="1000" selected>$1,000</option>
+<option value="1500">$1,500</option>
+<option value="2000">$2,000</option>
+<option value="3000">$3,000</option>
+<option value="5000">$5,000</option>
+<option value="none">No limit</option>
+</select></label>
+</div>
+<div class="onr-tablewrap">
+<table class="onr-table onr-sticky1 onr-fit" aria-labelledby="scale-limit-h">
+<thead><tr><th class="onr-left">A Lucid 25K evaluation</th><th>Every 3 trading days</th><th>Every 5</th><th>Every 7, as now</th></tr></thead>
+<tbody data-draw="limit-rows" data-source="scale_limit"></tbody>
+</table>
+</div>
+<p><b>$5,000: buy every 3 trading days. $3,000: every 5. $2,000 or less: stay at every 7.</b> Faster buying brings the first payout sooner, but with a small limit the money is often gone before it comes.</p>
+<p class="onr-muted">"Ends with a loss" means less money than you put in after 3 years. The rest of this page assumes a pocket that always pays again while nothing is open. At every 3 days that took at most [[scale_pace:pocket_90_usd:3|usd]] in 9 of 10 histories, and [[scale_limit:own_most_usd:full-3-none|usd]] in the worst of [[s_histories|count]].</p>
 </div>
 <div class="onr-panel" id="scale-plan">
 <h3>The plan, in five steps</h3>
 <ol class="onr-list">
-<li><b>Buy a Lucid 25K evaluation ($50.30) every 3 trading days, not every 7,</b> for the first nine months. Your pocket pays until the business has $2,000 after its first payout, with at most 5 Lucid accounts open until then. The dearest month typically costs you [[scale_pace:dearest_month_usd:3|usd]], and all of it together [[scale_pace:pocket_usd:3|usd]] (in 9 of 10 histories at most [[scale_pace:pocket_90_usd:3|usd]]). Only with money you can lose completely.</li>
+<li><b>Your own money buys Lucid 25K evaluations ($50.30),</b> at the pace your limit allows. It pays until the business has $2,000 after its first payout, with at most 5 Lucid accounts open until then. Nothing else is a better first purchase (<a href="#scale-first-h">tested</a>).</li>
 <li><b>Then let payouts pay for everything,</b> in the order you already have: Topstep 25K, Lucid 50K, Topstep 50K, Lucid 150K, Topstep 150K.</li>
-<li><b>Buy Topstep's 50K and 150K Combines with the daily loss limit.</b> Without it only 5 a month are allowed now (<a href="#topstep-now">what changed</a>). With it the typical 3 years rise to [[scale_expect:three_years_usd:limit-full|usd]], a result I looked at after the test.</li>
+<li><b>Buy Topstep's 50K and 150K Combines with the daily loss limit.</b> Without it only 5 a month are allowed now (<a href="#topstep-now">what changed</a>). With it a typical 3 years rise from [[scale_expect:three_years_usd:fast-full|usd]] to [[scale_expect:three_years_usd:limit-full|usd]], a result I looked at after the test.</li>
 <li><b>Keep $20,000 in the business and move the rest out every month.</b> The firms' accounts are capped and can be closed. Money you own isn't.</li>
 <li><b>If the broken-meter trips, stop buying and recheck everything.</b> Don't quit for good because of it (<a href="#scale-stop-h">why</a>).</li>
 </ol>
 <p><b>You decide.</b> This is a recommendation. The indicator and <a href="#plan">your plan</a> stay as they are until you say so.</p>
 </div>
-<div class="onr-tiles" id="scale-figures" aria-label="The faster plan in six numbers, with today's pace beside them">
-<div class="onr-tile">
-<span class="onr-tile-label">Made in 3 years, typically</span>
-<span class="onr-tile-value">{{scale_expect:three_years_usd:fast-full|usd}}</span>
-<span class="onr-tile-sub">{{scale_expect:three_years_usd:now-full|usd}} at today's pace</span>
-</div>
-<div class="onr-tile">
-<span class="onr-tile-label">Made in year 1, typically</span>
-<span class="onr-tile-value">{{scale_expect:year1_usd:fast-full|usd}}</span>
-<span class="onr-tile-sub">{{scale_expect:year1_usd:now-full|usd}} at today's pace</span>
-</div>
-<div class="onr-tile">
-<span class="onr-tile-label">1 in 10 makes less than, in 3 years</span>
-<span class="onr-tile-value">{{scale_expect:worst_tenth_usd:fast-full|usd}}</span>
-<span class="onr-tile-sub">{{scale_expect:worst_tenth_usd:now-full|usd}} at today's pace</span>
-</div>
-<div class="onr-tile">
-<span class="onr-tile-label">Goes broke once</span>
-<span class="onr-tile-value">{{scale_expect:broke_pct:fast-full|pctf}}</span>
-<span class="onr-tile-sub">{{scale_expect:broke_pct:now-full|pctf}} at today's pace</span>
-</div>
-<div class="onr-tile">
-<span class="onr-tile-label">Dearest month for your pocket</span>
-<span class="onr-tile-value">{{scale_pace:dearest_month_usd:3|usd}}</span>
-<span class="onr-tile-sub">{{scale_pace:dearest_month_usd:7|usd}} at today's pace</span>
-</div>
-<div class="onr-tile">
-<span class="onr-tile-label">3 years if a quarter of the edge is gone</span>
-<span class="onr-tile-value">{{scale_expect:three_years_usd:fast-quarter|usd}}</span>
-<span class="onr-tile-sub">{{scale_expect:three_years_usd:now-quarter|usd}} at today's pace</span>
-</div>
-</div>
 <div class="onr-block" id="scale-pace">
 <h3 id="scale-pace-h">How fast to buy</h3>
-<p>Every 3 trading days instead of every 7 costs your pocket [[scale_pace:pocket_usd:3|usd]] in all instead of [[scale_pace:pocket_usd:7|usd]] in a typical history, and [[scale_pace:pocket_90_usd:3|usd]] instead of [[scale_pace:pocket_90_usd:7|usd]] in a bad one. The extra stays small because the first payout comes sooner. Buying even faster adds little over 3 years.</p>
+<p>If your pocket can always pay again, faster is better. Every 3 trading days instead of every 7 costs it [[scale_pace:pocket_usd:3|usd]] in all instead of [[scale_pace:pocket_usd:7|usd]] in a typical history, and [[scale_pace:pocket_90_usd:3|usd]] instead of [[scale_pace:pocket_90_usd:7|usd]] in a bad one. The extra stays small because the first payout comes sooner. Buying even faster adds little over 3 years.</p>
 <div class="onr-grid2">
 <figure class="onr-fig">
 <h4>Made in year 1, by trading days between purchases</h4>
@@ -60,7 +53,7 @@
 <div class="onr-chart" id="chart-pace-3y" data-draw="chart-pace" data-field="three_years_usd" data-source="scale_pace"></div>
 </figure>
 </div>
-<div class="onr-legend"><span class="onr-key"><i class="onr-box-key" data-series-swatch="0"></i>Recommended: every 3 trading days</span><span class="onr-key"><i class="onr-box-key onr-muted-bg"></i>The other paces; 7 is yours so far</span></div>
+<div class="onr-legend"><span class="onr-key"><i class="onr-box-key" data-series-swatch="0"></i>Every 3 trading days, for a limit of $5,000 or more</span><span class="onr-key"><i class="onr-box-key onr-muted-bg"></i>The other paces; 7 is yours so far</span></div>
 <!--T:scale_pace-->
 <p class="onr-muted">Typical 3 years, after tax and after your pocket money. A dash means that pace wasn't run with half of the edge. Lucid allows at most 10 accounts at once, 5 of them funded.</p>
 </div>
@@ -85,6 +78,12 @@
 <h3>Before Topstep 50K: one input is missing in the indicator</h3>
 <p>With the daily loss limit a Topstep 50K may lose $1,000 a day, but the indicator plans with $1,200 there. So before that step (about month [[scale_road:full_month:t50|count]]) it needs one new input. At 100K and 150K the day's risk is already inside the limit, and Topstep's 25K has its own setting. I don't add it unless you say so.</p>
 </div>
+<div class="onr-block" id="scale-first">
+<h3 id="scale-first-h">What your own money should buy first</h3>
+<p>Bigger accounts bring more per $1 of fees, so buying one of those first was tested too: 20 orders of the first purchase and the second firm, with a limit of $3,000 on your own money. <b>None passed, so the Lucid 25K stays first.</b> The closest one buys Topstep's 50K right after the first payout instead of Topstep's 25K. It made more, but it lost your money more often.</p>
+<!--T:scale_first-->
+<p class="onr-muted">Typical 3 years with call-ups and Topstep's daily limit from the 50K step on; from the third row on, the best of each kind. A plan had to make more and lose your money at most 0.5 points more often, first on 2019 to 2022, then on 2022 to 2026 and on the 205 real starts. The closest one lost it in [[f_loses_conf|pctf]] of the later histories against [[f_loses_conf_ref|pctf]]. With a pocket that can always pay again it would be the better order, so look at it again after your first payout.</p>
+</div>
 <div class="onr-block" id="scale-changes">
 <h3 id="scale-changes-h">The sixteen changes that were tested</h3>
 <p>Fixed in writing before any run. Each had to make more in at least half of the histories, more in the middle, and go broke at most 0.5 points more often, first on 2019 to 2022 and then on 2022 to 2026.</p>
@@ -107,10 +106,10 @@
 <div class="onr-legend"><span class="onr-key"><i class="onr-line-key" data-series-swatch="0"></i>Full edge</span><span class="onr-key"><i class="onr-line-key" data-series-swatch="1"></i>A quarter gone</span><span class="onr-key"><i class="onr-line-key" data-series-swatch="2"></i>Half gone</span><span class="onr-key"><i class="onr-line-key" data-series-swatch="3"></i>All gone</span></div>
 <div class="onr-chart onr-tall" id="chart-scale-firms" data-draw="chart-scale-firms" data-source="scale_firms"></div>
 </figure>
-<p>The money that leaves the business can lie as cash, go into an index fund (7% a year assumed), or trade the same signals in your own futures account, which no firm caps or closes. Half and half reached $1 million within ten years in [[scale_ten:million_pct:full-half|pct]] of the full-edge histories, and in [[scale_ten:million_pct:quarter-half|pct]] with a quarter of the edge gone.</p>
+<p>The money that leaves the business can lie as cash, go into an index fund (7% a year on average, with the S&amp;P's real swings), or trade the same signals in your own futures account, which no firm caps or closes. Half and half reached $1 million within ten years in [[scale_ten:million_pct:full-half|pct]] of the full-edge histories, and in [[scale_ten:million_pct:quarter-half|pct]] with a quarter of the edge gone.</p>
 <h4 id="scale-ten-ways-h">What you own after ten years, by what you do with the money</h4>
 <!--T:scale_ten-->
-<p class="onr-muted">Every 3 days, call-ups on, 30% tax on every year's gain, nothing ever spent, $20,000 kept in the business. <b>Don't read the millions as a forecast:</b> they need ten more years as good as the last seven, and fills that don't get worse as the size grows. "Typical worst fall" is the deepest drop of everything you own on the way.</p>
+<p class="onr-muted">Every 3 days, call-ups on, 30% tax on every year's gain, nothing ever spent, $20,000 kept in the business. <b>Don't read the millions as a forecast:</b> they need ten more years as good as the last seven, and fills that don't get worse as the size grows. "Typical worst fall" is the deepest drop on the way of the money outside the firms, not counting what you put in or take out.</p>
 </div>
 <div class="onr-block" id="scale-start">
 <h3 id="scale-start-h">Putting your own money in at the start</h3>

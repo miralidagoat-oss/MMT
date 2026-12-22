@@ -1,1 +1,1 @@
-Round 62's check: 20 orders x 2 parts x 3 settings x 12 histories, 210,240 figures (money, own money, payouts and fees after every month, first payout, evaluations bought) against a second version in plain Python: 0 histories differ
+Round 62's check: 20 orders x 2 parts x 3 settings x 12 histories, and the mixed pace of r60_cap.py on 60 each; 262,800 figures (money, own money, payouts and fees after every month, first payout, evaluations bought) against a second version in plain Python: 0 histories differ

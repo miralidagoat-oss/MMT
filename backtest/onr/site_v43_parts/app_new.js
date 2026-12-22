@@ -61,6 +61,24 @@ return { text: c[r.i], cls: 'onr-left' + (/^(no room|–)$/.test(c[r.i]) ? ' onr
 document.querySelectorAll('#fit-account, #fit-range, #fit-cushion').forEach(function (el) {
 ['input', 'change'].forEach(function (ev) { el.addEventListener(ev, function () { dash.draw('fit'); dash.draw('fit-rows'); }); });
 });
+// v43: the Scaling page: what each buying pace makes with the chosen limit on your own money
+dash.draw('limit-rows', function (tb) {
+var d = dash.data('scale_limit');
+if (d.status !== 'ok') { tb.replaceChildren(); return; }
+var pick = document.getElementById('limit-pick'), lim = pick ? pick.value : '1000', by = {};
+d.data.forEach(function (r) { by[r.id] = r; });
+var pc = function (v) { return { text: d3.format('.1f')(+v) + '%' }; }, us = function (v) { return signed(+v); };
+rowsInto(tb, [
+['Year 1, typically', 'full', 'year1_usd', us], ['3 years, typically', 'full', 'three_years_usd', us], ['1 in 10 makes less than', 'full', 'worst_tenth_usd', us],
+['Ends with a loss', 'full', 'loses_pct', pc], ['Never gets a payout', 'full', 'never_paid_pct', pc],
+['3 years, a quarter of the edge gone', 'c25', 'three_years_usd', us], ['Ends with a loss then', 'c25', 'loses_pct', pc],
+['3 years, half of the edge gone', 'c50', 'three_years_usd', us], ['Ends with a loss, half gone', 'c50', 'loses_pct', pc]], {
+key: function (r) { return r[1] + '-' + r[2]; },
+cls: function (r) { return r[2] === 'three_years_usd' && r[1] === 'full' ? 'onr-strong' : ''; },
+values: function (r) { return [{ text: r[0], cls: 'onr-left onr-name' }].concat(['3', '5', '7'].map(function (p) { return r[3](by[r[1] + '-' + p + '-' + lim][r[2]]); })); }
+});
+});
+document.querySelectorAll('#limit-pick').forEach(function (el) { el.addEventListener('change', function () { dash.draw('limit-rows'); }); });
 // v43: the Scaling page's charts
 dash.draw('chart-pace', function (el) {
 var d = dash.data('scale_pace');
