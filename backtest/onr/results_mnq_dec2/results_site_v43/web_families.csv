@@ -1,0 +1,32 @@
+id,kind,strategies,versions,made_money_2011_22,made_money_2023_26,made_money_both,beat_drift_2011_22,beat_drift_2023_26
+YouTube strategies,"YouTube strategies, by their written rules",69,483,0,1,0,0,0
+moving averages,Moving averages,57,4788,1,25,1,0,0
+clock,Times of day,53,371,2,7,2,1,1
+daily mean reversion,"Daily mean reversion (RSI 2, triple RSI, down days)",49,343,17,31,14,0,1
+first hour and gaps,"First hour, opening range, gaps",38,265,0,2,0,0,0
+oscillators,Oscillators,36,3024,0,9,0,0,0
+daily trend,Daily trend,34,238,1,23,1,0,0
+books,"Books (Williams, Raschke, Crabel, Pruitt and others)",31,209,4,5,0,0,0
+candlesticks,Candlesticks,29,2407,0,3,0,0,0
+bands and channels,Bands and channels,28,2277,0,12,0,0,0
+trend followers,"Trend followers (Supertrend, Turtle and others)",27,2268,0,10,0,0,0
+pivots and levels,Pivots and levels,25,175,3,2,1,1,0
+swings and structure,Swings and market structure,23,1919,0,4,0,0,0
+calendar,Calendar,22,154,8,6,2,1,1
+ICT and sessions,ICT and sessions,21,147,0,0,0,0,0
+sentiment and volatility,"VIX, dealer gamma, dark pools",21,47,15,16,15,2,1
+chart patterns,Chart patterns,17,1089,2,4,0,0,0
+trend strength,Trend strength,16,1316,0,7,0,0,0
+volume,Volume,16,1273,0,2,0,0,0
+papers,Academic papers,12,84,0,1,0,0,0
+recipes,Popular recipes (two or three indicators together),12,939,1,2,0,0,0
+Market Profile,Market Profile,8,56,1,1,0,0,0
+"machine learning, walk-forward","Machine learning, retrained as it went",8,112,0,0,0,0,0
+Ehlers,Ehlers' filters,6,504,0,1,0,0,0
+Quantified Strategies,Quantified Strategies (the website),6,42,0,0,0,0,0
+events,Fed and jobs days,5,35,2,3,2,0,0
+other markets,Signals from other markets,5,25,0,2,0,0,0
+grids and martingales,Grids and martingales,4,28,0,0,0,0,0
+sister markets,Two related markets (SMT and others),4,28,0,0,0,0,0
+machine learning,Lorentzian classification,1,84,0,1,0,0,0
+all,All of them,683,24730,57,180,38,5,4

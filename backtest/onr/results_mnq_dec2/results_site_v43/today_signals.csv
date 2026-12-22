@@ -1,0 +1,8 @@
+id,evening,score,signal,range_points,risk_usd,funded
+2026-12-11,Sun Dec 13,+1.027,BUY,629,629,too big for $600
+2026-12-14,Mon Dec 14,+1.461,BUY,558,558,"fits, trade it"
+2026-12-15,Tue Dec 15,+1.574,BUY,548,548,"fits, trade it"
+2026-12-16,Wed Dec 16,+1.342,BUY,553,553,"fits, trade it"
+2026-12-17,Thu Dec 17,−0.115,none,,,no trade
+2026-12-18,Sun Dec 20,−0.606,none,,,no trade
+2026-12-21,Mon Dec 21,−0.842,SELL,536,536,"fits, trade it"

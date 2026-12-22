@@ -1,0 +1,36 @@
+id,route,rule,market,t_test,a_year,first_half,second_half,verdict
+A1,Single tests that beat the luck line,"Opposite of a grid, small steps",Silver,1.34,+26.7,up,down,failed
+A2,Single tests that beat the luck line,"Opposite of a grid, small steps",Gold,3.17,+62.8,up,up,passed
+A3,Single tests that beat the luck line,"Opposite of a grid, small steps",Nasdaq,2.34,+44.8,up,up,passed
+A4,Single tests that beat the luck line,"Opposite of a grid, small steps",S&P,0.99,+19.1,up,up,failed
+A5,Single tests that beat the luck line,"Opposite of a grid, wide steps",Nasdaq,2.4,+25.5,up,up,passed
+A6,Single tests that beat the luck line,Long 18:00 to 19:00 every day,Silver,3.55,+4.3,up,up,passed
+A7,Single tests that beat the luck line,"Opposite of a grid, wide steps",Gold,2.47,+27.6,up,up,passed
+A8,Single tests that beat the luck line,"Opposite of a grid, wide steps",S&P,1.4,+15.0,up,up,failed
+A9,Single tests that beat the luck line,"Opposite of a grid, wide steps",Silver,1.28,+14.4,up,down,failed
+P10,One strategy over all its markets,"Opposite of a grid, small steps",All of its markets,2.7,+13.9,up,up,passed
+P11,One strategy over all its markets,"Opposite of a grid, wide steps",All of its markets,2.49,+12.7,up,up,passed
+P12,One strategy over all its markets,Opposite of fading half the VIX move,All of its markets,0.79,+5.2,up,up,failed
+R13,Picked on 2019 to 2022 only,Kalman filter slope,Nasdaq,1.25,+1.7,up,up,failed
+R14,Picked on 2019 to 2022 only,Price crosses its 50 average,Nasdaq,0.72,+1.8,down,up,failed
+C15,"The 20 best, one version of each","Opposite of a grid, small steps",Silver,1.34,+26.7,up,down,failed
+C16,"The 20 best, one version of each","Opposite of a grid, wide steps",Nasdaq,2.4,+25.5,up,up,passed
+C17,"The 20 best, one version of each",Long 18:00 to 19:00 every day,Silver,3.55,+4.3,up,up,passed
+C18,"The 20 best, one version of each",Kaufman's efficiency ratio over 0.6,Nasdaq,2.23,+3.9,up,up,passed
+C19,"The 20 best, one version of each",Gold's night range (René Balke),Gold,2.4,+14.8,up,up,passed
+C20,"The 20 best, one version of each",Twin Range Filter,Nasdaq,-0.22,−1.1,up,down,failed
+C21,"The 20 best, one version of each",Kalman filter slope,Nasdaq,1.25,+1.7,up,up,failed
+C22,"The 20 best, one version of each","Long the Asian hours, 18:00 to 3:00",Nasdaq,1.47,+3.8,up,up,failed
+C23,"The 20 best, one version of each",Inside bar breakout,S&P,0.86,+1.5,up,up,failed
+C24,"The 20 best, one version of each",Choppiness falls under 38.2,Nasdaq,3.16,+5.6,up,up,passed
+C25,"The 20 best, one version of each",Keltner breakout,Nasdaq,1.91,+4.1,up,up,passed
+C26,"The 20 best, one version of each",Donchian 20 breakout,Nasdaq,1.56,+4.0,up,up,failed
+C27,"The 20 best, one version of each",Opposite of fading half the VIX move,Nasdaq,1.37,+2.4,up,up,failed
+C28,"The 20 best, one version of each",Opposite of long 6:00 to 7:00,Silver,-1.6,−2.2,down,down,failed
+C29,"The 20 best, one version of each",Volumatic VIDYA,S&P,-0.58,−0.9,down,up,failed
+C30,"The 20 best, one version of each","Long overnight, 18:00 to 9:30",Nasdaq,1.75,+6.8,up,up,passed
+C31,"The 20 best, one version of each","First hour, only the side that was rejected",Nasdaq,0.96,+2.7,up,up,failed
+C32,"The 20 best, one version of each","Yesterday's range swept, 2R",Gold,-0.57,−1.6,down,down,failed
+C33,"The 20 best, one version of each",Point and figure turn,Nasdaq,2.26,+3.6,up,up,passed
+C34,"The 20 best, one version of each","DeMark pivots, second level",Nasdaq,2.54,+5.7,up,up,passed
+B35,299 rules at once as one portfolio,299 rules together,Seven markets,2.59,+5.6,up,up,passed

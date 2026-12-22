@@ -1,0 +1,57 @@
+id,value,unit,note
+t_adr_exact,536.36,count,"results_audit/today.txt, after the session of Dec 21 2026: average range of the last 14 full sessions, points (the calculator's default)"
+t_adr_r,536,count,"results_audit/today.txt, after the session of Dec 21 2026: the same, rounded"
+t_adr_usd,1073,usd,"results_audit/today.txt, after the session of Dec 21 2026: one average daily range at 1 MNQ"
+t_on_pts,268,count,"results_audit/today.txt, after the session of Dec 21 2026: overnight stop, points"
+t_on_usd,536,usd,"results_audit/today.txt, after the session of Dec 21 2026: overnight risk at 1 MNQ"
+t_first5,27,count,"results_audit/today.txt, after the session of Dec 21 2026: points the first 5 minutes must move for a drive"
+t_dr_pts,188,count,"results_audit/today.txt, after the session of Dec 21 2026: drive stop, points"
+t_dr_usd,375,usd,"results_audit/today.txt, after the session of Dec 21 2026: drive risk at 1 MNQ"
+t_add,80,count,"results_audit/today.txt, after the session of Dec 21 2026: points in profit at which the second contract is added"
+t_trail,134,count,"results_audit/today.txt, after the session of Dec 21 2026: trailing stop, points"
+t_ib_pts,134,count,"results_audit/today.txt, after the session of Dec 21 2026: first-hour stop, points"
+t_ib_usd,268,usd,"results_audit/today.txt, after the session of Dec 21 2026: first-hour risk at 1 MNQ"
+t_ib_tgt,268,count,"results_audit/today.txt, after the session of Dec 21 2026: first-hour target, points"
+t_ev_n,1,count,account.eval_bracket at that range: contracts of a fresh Lucid 25K evaluation (40% rule)
+t_ev_stop,299.5,count,"account.eval_bracket: its stop, points"
+t_ev_tgt,250.0,count,"account.eval_bracket: its target, points"
+f_trades_now,0.81,ratio,results_audit/funded_day.txt: trades a day of a funded Lucid 25K at a daily range of 500-600 points
+f_trades_all,1.33,ratio,results_audit/funded_day.txt: the same over the whole backtest
+f_paid,44.2,pct,results_audit/funded_day.txt: funded Lucid 25Ks with at least one payout
+f_never,55.8,pct,results_audit/funded_day.txt: without any
+f_four,10.5,pct,results_audit/funded_day.txt: with all four
+f_net,698,usd,results_audit/funded_day.txt: your 90% of the average funded account's payouts
+f_life,15,count,"results_audit/funded_day.txt: median life, sessions"
+m_now,0.007,raw,results_monitor/meter.csv: the broken-meter after Dec 21 2026
+m_line,2.203,raw,results_monitor/meter.csv: its stop line
+m_sum,+3.78,raw,"results_monitor/meter.csv: the book's result since Nov 23, average daily ranges"
+m_n,21,count,results_monitor/meter.csv: sessions since Nov 23
+m_dec17,+3.17,raw,results_monitor/meter.csv: Dec 17 alone
+c_same_on,596,count,results_audit/data.txt: overnight trades of the original files that the rebuilt data has too
+c_all_on,597,count,"results_audit/data.txt: overnight trades of the original files, Dec 2019 - Dec 10 2026"
+c_corr,0.988,raw,"results_audit/data.txt: correlation of the three trades' daily results, original against rebuilt"
+s_histories,2000,count,results_r60/risk.txt: histories a plan
+s_sharpe_now,+1.86,raw,"results_r47/health.txt: Sharpe of the three trades, Dec 2019 - Nov 2026"
+s_sharpe_11,+0.39,raw,"results_r47/health.txt: the same rules on the Nasdaq CFD, 2011-16"
+s_sharpe_17,+0.12,raw,"results_r47/health.txt: the same rules on NQ futures, 2017-19"
+s_broke_confirm,4.2,pct,"round 60 (results_r60/plans.txt): today's plan, share of the 2022-26 histories that go broke, no call-ups"
+s_real_fast,257287,usd,"round 60 (results_r60/plans.txt): 205 real starts, a Lucid evaluation every 3 sessions, typical 3 years, no call-ups"
+s_real_now,232753,usd,"round 60 (results_r60/plans.txt): 205 real starts, today's plan, typical 3 years, no call-ups"
+f_loses_conf,8.2,pct,"results_r62/order.csv: 2022-26 histories with call-ups, Topstep 50K after the first payout, share that ends with a loss"
+f_loses_conf_ref,5.5,pct,results_r62/order.csv: the same for the plan's order
+w_tests,49460,count,round 59 (results_r59/design.txt): every version and its exact opposite
+w_design_pct,17,pct,"round 59 (results_r59/design.txt): versions as published that made money after costs, 2011-22"
+w_test_pct,24,pct,"round 59 (results_r59/test.txt): the same, 2023-26"
+w_both_pct,10,pct,"round 59 (results_r59/test.txt): the same, in both periods"
+w_t2,481,count,"round 59 (results_r59/design.txt): tests with a t of 2 or more, 2011-22"
+w_t2_luck,1136,count,"round 59 (results_r59/design.txt): the same with random signs, average"
+w_grid_careful,1.55,raw,"round 59 (results_r59/survivors.txt): the opposite of the grid with 0.2 ADR steps on the Nasdaq, t after costs with the most careful fills, 2023-26"
+w_grid_fair,2.13,raw,round 59 (results_r59/survivors.txt): the same with middling fills
+w_silver_t,0.88,raw,round 59 (results_r59/survivors.txt): silver 18:00-19:00 on futures
+g_years_up,13,count,"round 59 (results_r59/survivors.txt): years 2011-2026 in which gold's night range made money after costs, of 16"
+g_er_real,412,usd,"round 61 (results_r61/rules.txt): the efficiency ratio as a fourth funded trade: median difference over 3 years, 205 real starts"
+g_er_resampled,0,usd,"round 61 (results_r61/rules.txt): the same on 1,000 reshuffled histories"
+p_shuffled_y3,183919,usd,"round 61 (results_r61/shuffled.txt): today's plan on 2,000 reshuffled histories, typical 3 years, no call-ups"
+p_shuffled_p10,22309,usd,"round 61 (results_r61/shuffled.txt): the same, worst tenth"
+p_shuffled_broke,4.8,pct,"round 61 (results_r61/shuffled.txt): the same, share that goes broke"
+n_rounds,62,count,"rounds of research since the first review (README, Verdict)"

@@ -1,0 +1,9 @@
+id,strategy,before,before_t,before_pf,during,during_t,during_pf
+y1,Gold's night range breakout (René Balke),+13.2,4.01,1.2,+22.7,3.21,1.35
+y2,"15-minute opening range, 2R (Jdub Trades)",+2.2,0.95,1.04,+11.4,2.44,1.25
+y3,"15-minute opening range, 1R, VWAP rising (Bull Barbie)",−1.2,-0.61,0.97,+10.7,2.78,1.29
+y4,"15-minute opening range, 1-hour average, 1.5R (The Moving Average)",+1.4,0.84,1.04,+7.4,2.12,1.24
+y5,"CCI pullback, 2R (Trader DNA)",0.0,0.03,1.0,+2.8,1.67,1.3
+y6,"10/30 EMA pullback, Heikin-Ashi, 2R (Trader DNA)",−2.5,-1.27,0.94,+2.2,0.54,1.06
+y7,"9:30 gap scalp, 4R (Craig Percoco)",+1.2,1.29,1.07,−1.6,-0.87,0.91
+y8,"ICT Silver Bullet, 2R (JadeCap)",+0.8,0.57,1.03,−4.0,-1.41,0.87

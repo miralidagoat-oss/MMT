@@ -1,0 +1,13 @@
+id,edge,plan,year1_usd,two_years_usd,three_years_usd,worst_tenth_usd,best_tenth_usd,broke_pct,loses_pct
+now-full,The full edge of 2019 to 2026,Every 7 trading days (as now),6009,60179,130506,21328,245736,5.2,2.0
+fast-full,The full edge of 2019 to 2026,Every 3 trading days,15315,80608,155654,45128,273556,2.6,0.9
+limit-full,The full edge of 2019 to 2026,"Every 3, with Topstep's daily limit",15427,98636,200100,44189,358185,2.2,0.9
+now-quarter,A quarter of the edge gone,Every 7 trading days (as now),2308,21415,61582,-59,171179,11.2,10.1
+fast-quarter,A quarter of the edge gone,Every 3 trading days,4849,35069,78301,2012,192929,7.2,6.6
+limit-quarter,A quarter of the edge gone,"Every 3, with Topstep's daily limit",4701,36491,92912,1245,246914,7.2,7.4
+now-half,Half of the edge gone,Every 7 trading days (as now),109,3197,7119,-3153,103122,21.1,30.8
+fast-half,Half of the edge gone,Every 3 trading days,1428,4643,17161,-3658,122209,16.9,24.3
+limit-half,Half of the edge gone,"Every 3, with Topstep's daily limit",1353,4361,16254,-3756,158965,17.2,25.7
+now-none,No edge left,Every 7 trading days (as now),-1332,-2178,-2932,-4550,7205,35.9,76.4
+fast-none,No edge left,Every 3 trading days,-2053,-3031,-4046,-7947,13143,34.1,73.0
+limit-none,No edge left,"Every 3, with Topstep's daily limit",-2055,-3085,-4140,-7957,12658,36.9,75.1

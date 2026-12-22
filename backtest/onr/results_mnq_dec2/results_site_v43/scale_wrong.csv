@@ -1,0 +1,6 @@
+id,what,three_years_usd,worst_tenth_usd,best_tenth_usd,loses_pct
+as-tested,Nothing goes wrong,200100,44189,358185,0.9
+lucid-closes,"Lucid closes all funded accounts after each $100,000 it paid",179749,38482,324031,0.9
+topstep-gone,"Topstep ends it for good after $50,000",124351,44344,207437,0.9
+lucid-gone,"Lucid ends it for good after $50,000",115978,28742,209357,0.8
+half-lucid-gone,"Half of the edge gone, and Lucid ends it at $50,000",15804,-3724,102891,21.5
