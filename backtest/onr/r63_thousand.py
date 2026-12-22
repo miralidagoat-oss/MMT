@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Round 63 (PREREG_R63.md): the best way to use $1,000 of your own money.
 
-usage: ONR_OD_K=0.05 python3 -I r63_thousand.py judge|info|near|road DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]"""
+usage: ONR_OD_K=0.05 python3 -I r63_thousand.py judge|info|near|road DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]
+       ONR_OD_K=0.05 python3 -I r63_thousand.py ten DATA_DIR R59_DATA_DIR OUT_DIR ES_RAW_NPZ [HISTORIES]"""
 import csv
 import json
 import os
@@ -257,8 +258,52 @@ def road(dd, gd, out, B):
             w.writerows(r)
 
 
+
+def ten(dd, gd, out, es, B):
+    """not judged: ten years with $1,000 at the pace as now, by what is done with the money that leaves the business (r60_index.py's histories, taxes and fund)"""
+    import r60_index as I
+    cal, mon, *_ = I.setup(dd, gd, es, B)
+    say(f"Round 63, for information: ten years with ${LIMIT:,.0f} of your own money, a Lucid 25K every 7 sessions; {B:,} histories from all sessions, Topstep's call-up on, ")
+    say(f"the business keeps ${R.KEEP_IN:,.0f}, the rest leaves it every month; everything owned after tax and after your own money: typical (worst tenth - best tenth)")
+    old = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results_mnq_dec2", "results_r60", "index_moves.json")))
+    rows, firms, wrong = [], [], 0
+    for nm, x in (("every 3 sessions and no limit, round 60's plan again, as a check", R.plan(("V5",), call=True)), ("your own money first", plan((7, 5, "own"), True)), ("payouts first", plan((7, 5, "payouts"), True))):
+        for k, _, words in EDGES if x[4].get(8) == LIMIT else EDGES[:1]:
+            with get_context("fork").Pool(4) as p:
+                got = p.map(I.job, [(k, x, a, min(a + 125, B), cal, mon) for a in range(0, B, 125)], chunksize=1)
+            z = np.concatenate([g[0] for g in got])[:, 1]               # the index fund with the S&P 500's own moves
+            wrong += sum(g[1] for g in got)
+            say(f"\n{nm}: {words}\n{'':46s}{'3 years':>10s} {'5 years':>10s} {'10 years':>40s} | $1 million | a loss after 10 years | fall")
+            for w, (lab, _, _, _) in enumerate(R.WAYS):
+                r = z[:, w]
+                q = dict(plan=nm, edge=words, way=lab, three_usd=round(float(np.median(r[:, 2]))), five_usd=round(float(np.median(r[:, 4]))), ten_usd=round(float(np.median(r[:, 9]))),
+                         ten_worst_tenth_usd=round(float(np.percentile(r[:, 9], 10))), ten_best_tenth_usd=round(float(np.percentile(r[:, 9], 90))),
+                         million_pct=round(100 * float((r[:, 11] >= 0).mean())), loses_pct=round(100 * float((r[:, 9] < 0).mean()), 1), fall_pct=round(100 * float(np.median(r[:, 13]))))
+                say(f"{lab:46s}{q['three_usd']:10,d} {q['five_usd']:10,d} {'{ten_usd:,d} ({ten_worst_tenth_usd:,d} - {ten_best_tenth_usd:,d})'.format(**q):>40s} | "
+                    f"{q['million_pct']:9d}% | {q['loses_pct']:20.1f}% | {q['fall_pct']:3d}%")
+                if x[4].get(8) == LIMIT:
+                    rows.append(q)
+                elif B == 2000:
+                    o = [v for v in old if v["edge"] == I.EDGES[0][2] and v["way"] == lab]
+                    assert len(o) == 1 and all(o[0][v] == q[v] for v in q if v in o[0] and v not in ("edge", "way")), (lab, o, q)
+            y = np.median(z[:, 0, :10], axis=0)
+            say("    the firms' accounts alone, typical by year: " + " ".join(f"{v:,.0f}" for v in y))
+            firms += [dict(plan=nm, edge=words, year=i + 1, typical_usd=round(float(v))) for i, v in enumerate(y) if x[4].get(8) == LIMIT]
+    assert wrong == 0
+    say(f"\nchecks: the plan without a limit gives index_moves.json's figures again; plain Python agrees on every end and fall it recounts ({wrong} differ)")
+    save(out, "ten.txt")
+    for f, r in (("ten.csv", rows), ("ten_firms.csv", firms)):
+        with open(os.path.join(out, f), "w", newline="") as fh:
+            w = csv.DictWriter(fh, list(r[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(r)
+
+
 if __name__ == "__main__":
     assert E.OD_K == 0.05
     what, dd, gd, out = sys.argv[1:5]
     os.makedirs(out, exist_ok=True)
+    if what == "ten":
+        ten(dd, gd, out, sys.argv[5], int(sys.argv[6]) if len(sys.argv) > 6 else 2000)
+        sys.exit()
     {"judge": judge, "info": info, "near": near, "road": road}[what](dd, gd, out, int(sys.argv[5]) if len(sys.argv) > 5 else 2000)

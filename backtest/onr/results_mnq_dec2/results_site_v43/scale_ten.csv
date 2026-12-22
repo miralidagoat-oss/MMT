@@ -1,21 +1,17 @@
-id,edge,way,three_years_usd,five_years_usd,ten_years_usd,ten_worst_tenth_usd,million_pct,fall_pct,fall_worst_tenth_pct
-full-cash,The full edge,Keep it as cash,162940,311546,705402,493091,4,0,0
-full-index,The full edge,"Index fund, 7% a year on average",168284,341400,866776,524189,40,37,55
-full-half,The full edge,"Half index fund, half own futures account",192629,505098,2946561,1385587,96,28,35
-full-own20,The full edge,"All in the own account, 1 MNQ a trade per $20,000",225228,805315,12344780,3476414,99,35,45
-full-own10,The full edge,"The same, 1 MNQ per $10,000",319927,2355840,28203730,14724885,100,57,71
-quarter-cash,A quarter of the edge gone,Keep it as cash,86086,182124,434633,229728,0,0,0
-quarter-index,A quarter of the edge gone,"Index fund, 7% a year on average",88572,192987,519866,253562,7,36,54
-quarter-half,A quarter of the edge gone,"Half index fund, half own futures account",89173,230585,1023820,347904,55,29,38
-quarter-own20,A quarter of the edge gone,"All in the own account, 1 MNQ a trade per $20,000",92072,281125,2047793,439005,78,40,54
-quarter-own10,A quarter of the edge gone,"The same, 1 MNQ per $10,000",96229,385901,8824256,597619,89,67,83
-half-cash,Half of the edge gone,Keep it as cash,23184,76910,210459,21532,0,0,0
-half-index,Half of the edge gone,"Index fund, 7% a year on average",23513,81218,244889,26393,1,34,52
-half-half,Half of the edge gone,"Half index fund, half own futures account",23300,79970,300894,24153,6,28,41
-half-own20,Half of the edge gone,"All in the own account, 1 MNQ a trade per $20,000",22439,76767,327320,18294,19,44,61
-half-own10,Half of the edge gone,"The same, 1 MNQ per $10,000",20895,62305,325296,6208,37,75,90
-none-cash,No edge left,Keep it as cash,-3899,-6233,-11081,-19844,0,0,0
-none-index,No edge left,"Index fund, 7% a year on average",-3899,-6253,-11040,-19987,0,12,40
-none-half,No edge left,"Half index fund, half own futures account",-3884,-6253,-11381,-20112,0,7,29
-none-own20,No edge left,"All in the own account, 1 MNQ a trade per $20,000",-3933,-6562,-12857,-21832,0,0,45
-none-own10,No edge left,"The same, 1 MNQ per $10,000",-4148,-7004,-14119,-24531,0,0,77
+id,edge,way,ten_years_usd,ten_worst_tenth_usd,ten_best_tenth_usd,million_pct,loses_pct,fall_pct
+full-cash,The full edge,Keep it as cash,638203,-899,887183,3,21.1,0
+full-index,The full edge,"Index fund, 7% a year on average",758810,-899,1232167,30,21.1,33
+full-half,The full edge,"Half index fund, half own futures account",2321302,-899,5425407,76,21.1,26
+full-own20,The full edge,"All in the own account, 1 MNQ a trade per $20,000",8676556,-899,23014026,78,21.1,34
+full-own10,The full edge,"The same, 1 MNQ per $10,000",24381754,-899,38712611,79,21.1,52
+quarter-cash,A quarter of the edge gone,Keep it as cash,294447,-912,608381,0,40.2,0
+quarter-index,A quarter of the edge gone,"Index fund, 7% a year on average",328382,-913,795279,4,40.0,28
+quarter-half,A quarter of the edge gone,"Half index fund, half own futures account",532006,-913,1963204,36,40.1,20
+quarter-own20,A quarter of the edge gone,"All in the own account, 1 MNQ a trade per $20,000",789641,-912,5760644,49,40.2,34
+quarter-own10,A quarter of the edge gone,"The same, 1 MNQ per $10,000",1551570,-913,20445626,55,40.2,54
+half-cash,Half of the edge gone,Keep it as cash,-881,-956,329287,0,66.4,0
+half-index,Half of the edge gone,"Index fund, 7% a year on average",-879,-956,410674,0,64.8,0
+half-half,Half of the edge gone,"Half index fund, half own futures account",-880,-956,573365,3,65.3,0
+half-own20,Half of the edge gone,"All in the own account, 1 MNQ a trade per $20,000",-881,-956,758731,10,66.3,0
+half-own10,Half of the edge gone,"The same, 1 MNQ per $10,000",-882,-956,1275888,16,67.0,0
+none-half,No edge left,"Half index fund, half own futures account",-899,-956,-871,0,98.0,0

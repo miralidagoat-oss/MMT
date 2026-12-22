@@ -125,7 +125,8 @@ def job(a):
     return res, bad
 
 
-def main(dd, gd, es, out, B):
+def setup(dd, gd, es, B):
+    """the histories, their calendar and the index fund's move in every session"""
     per, _ = R.edge_per(dd)
     for k, c, _ in EDGES:
         R._J[k] = G.load(dd, gd, cut=c, per=per)
@@ -155,8 +156,13 @@ def main(dd, gd, es, out, B):
     _X["move"] = np.exp(move + shift) - 1
     avg = np.exp(np.log(1 + _X["move"][R._J["ten"][:, 1:n]]).sum(axis=1).mean() / (3652 / 365.25)) - 1
     vol = np.log(1 + _X["move"][use]).std() * np.sqrt((n - 1) / 10)
+    return cal, mon, raw, lost, len(use), avg, vol
+
+
+def main(dd, gd, es, out, B):
+    cal, mon, raw, lost, used, avg, vol = setup(dd, gd, es, B)
     R.say(f"Ten years with an index fund that moves like the S&P 500: {B:,} histories, a Lucid 25K every 3 sessions, call-ups on; information, looked at after the round")
-    R.say(f"S&P 500 futures made {100 * (np.exp(raw) - 1):.1f}% a year in these sessions, rolls taken out ({lost} of {len(use):,} sessions have no S&P price and count as no move); "
+    R.say(f"S&P 500 futures made {100 * (np.exp(raw) - 1):.1f}% a year in these sessions, rolls taken out ({lost} of {used:,} sessions have no S&P price and count as no move); "
           f"shifted to 7% it makes {100 * avg:.2f}% a year here and swings {100 * vol:.0f}% a year")
     assert abs(avg - 0.07) < 1e-6, avg
     old = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results_mnq_dec2", "results_r60", "ten_years.npz"))

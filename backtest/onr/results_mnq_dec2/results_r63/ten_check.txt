@@ -1,0 +1,1 @@
+Round 63's ten years: 3 sizes of the edge x 2 ways to pay x 20 histories of 120 months; 57,840 figures (money, own money, payouts and fees after every month, first payout, evaluations bought), 55 histories end with a loss: 0 histories differ from the plain Python version

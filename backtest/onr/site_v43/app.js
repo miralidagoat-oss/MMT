@@ -890,7 +890,7 @@ var at = function (month) { return new Date(Date.UTC(2000, month, 1)); };
 var of = function (t) { return (t.getUTCFullYear() - 2000) * 12 + t.getUTCMonth(); };
 var line = function (k, i) { return { rows: d.data.map(function (r) { return { x: at(+r.month), y: +r[k] }; }), color: dash.colors[i] || dash.colors[0] }; };
 lineChart(el, {
-label: 'Money typically made after each of 36 months with an evaluation every 3 trading days and Topstep\'s daily limit: the full edge with the range of 8 in 10 histories, a quarter of the edge gone, half of it gone',
+label: 'Money typically made after each of 36 months with $1,000 of your own money and an evaluation every 7 trading days: the full edge with the range of 8 in 10 histories, a quarter of the edge gone, half of it gone',
 series: [line('full_usd', 0), line('quarter_usd', 1), line('half_usd', 2)],
 areas: [{ rows: d.data.map(function (r) { return { x: at(+r.month), lo: +r.full_low_usd, hi: +r.full_high_usd }; }), color: dash.colors[0] }],
 xticks: d3.range(0, 37, (el.clientWidth || 600) < 520 ? 12 : 6).map(at), fx: function (t) { return of(t) ? 'Month ' + of(t) : 'Now'; },
@@ -904,12 +904,94 @@ dash.draw('chart-scale-firms', function (el) {
 var d = dash.data('scale_firms');
 if (d.status !== 'ok') return notReady(el, d);
 var at = function (year) { return new Date(Date.UTC(2000 + year, 0, 1)); };
-var keys = [['full_usd', 'full edge'], ['quarter_usd', 'a quarter gone'], ['half_usd', 'half gone'], ['none_usd', 'all gone']];
+var keys = [['full_usd', 'full edge'], ['quarter_usd', 'a quarter gone'], ['half_usd', 'half gone'], ['none_usd', 'all gone']];   // the last two lie on each other: one line, both in the tip
 lineChart(el, {
-label: 'What the firms\' accounts typically bring in all after 1 to 10 years: the full edge, a quarter of it gone, half of it gone, all of it gone',
-series: keys.map(function (k, i) { return { rows: d.data.map(function (r) { return { x: at(+r.year), y: +r[k[0]] }; }), color: dash.colors[i] || dash.colors[0] }; }),
+label: 'What the firms\' accounts typically bring in all after 1 to 10 years with $1,000 of your own money: the full edge, a quarter of it gone, half of it gone or more',
+series: keys.slice(0, 3).map(function (k, i) { return { rows: d.data.map(function (r) { return { x: at(+r.year), y: +r[k[0]] }; }), color: dash.colors[i] || dash.colors[0] }; }),
 xticks: ((el.clientWidth || 600) < 520 ? [1, 4, 7, 10] : d3.range(1, 11)).map(at), fx: function (t) { return 'Year ' + (t.getUTCFullYear() - 2000); },
 tip: function (i) { var r = d.data[i]; return 'After year ' + r.year + ': ' + keys.map(function (k) { return k[1] + ' ' + money(+r[k[0]]); }).join(' · '); }
+});
+});
+// v43: the Pictures page: every page as pictures, small ones first; a click shows one large
+var bigShot = '';
+var shotsNow = function () {   // the chosen view's pictures, in the order of the pages
+var d = dash.data('pictures'), pick = document.querySelector('#shots-view'), view = pick ? pick.value : 'computer';
+return d.status === 'ok' ? d.data.filter(function (r) { return r.view === view && /^\/_blob\/[0-9a-f]{32}$/.test(r.picture) && /^\/_blob\/[0-9a-f]{32}$/.test(r.small); }) : [];
+};
+var shotAt = function (rows) { return Math.max(0, rows.findIndex(function (r) { return r.id === bigShot; })); };
+var shotWords = function (r) { return r.name + ', picture ' + r.part + ' of ' + r.parts; };
+var shotImg = function (src, r, scale) {
+var i = document.createElement('img');
+i.loading = src === r.small ? 'eager' : 'lazy';   // the large one waits until it is opened
+i.decoding = 'async';
+i.alt = shotWords(r);
+i.width = Math.round(+r.width_px * scale);
+i.height = Math.round(+r.height_px * scale);
+i.src = src;
+return i;
+};
+dash.draw('shots', function (el) {
+var d = dash.data('pictures'), rows = shotsNow();
+if (d.status !== 'ok') return notReady(el, d);
+var made = rows.map(function (r) { return r.picture; }).join(' ');
+if (el.firstElementChild && el.getAttribute('data-made') === made) return;   // only the width changed
+el.setAttribute('data-made', made);
+el.replaceChildren.apply(el, Array.from(d3.group(rows, function (r) { return r.page; }), function (g) {
+var box = document.createElement('div'), h = document.createElement('h3'), a = document.createElement('a'), row = document.createElement('div');
+box.className = 'onr-block';
+a.href = '#' + encodeURIComponent(g[0]);
+a.textContent = g[1][0].name;
+h.appendChild(a);
+row.className = 'onr-shots' + (g[1][0].view === 'phone' ? ' onr-shots-phone' : '');
+g[1].forEach(function (r) {
+var b = document.createElement('button');
+b.type = 'button';
+b.className = 'onr-shot';
+b.setAttribute('data-id', r.id);
+b.appendChild(shotImg(r.small, r, 0.2));
+row.appendChild(b);
+});
+box.append(h, row);
+return box;
+}));
+});
+dash.draw('shot-name', function (el) {
+var rows = shotsNow(), r = rows[shotAt(rows)];
+el.textContent = r ? shotWords(r) : '—';
+});
+dash.draw('shot-big', function (el) {
+var rows = shotsNow(), r = rows[shotAt(rows)];
+if (!r) { el.replaceChildren(); return; }
+if (el.firstElementChild && el.getAttribute('data-made') === r.picture) return;
+el.setAttribute('data-made', r.picture);
+el.replaceChildren(shotImg(r.picture, r, 0.5));   // two picture dots for each dot of the page
+el.scrollTop = 0;
+});
+var bigNow = function (id) { bigShot = id; dash.draw('shot-big'); dash.draw('shot-name'); };
+var bigStep = function (by) { var rows = shotsNow(), n = rows.length; if (n) bigNow(rows[(shotAt(rows) + by + n) % n].id); };
+document.querySelectorAll('#shots-view').forEach(function (el) { el.addEventListener('change', function () { bigShot = ''; dash.draw('shots'); dash.draw('shot-big'); dash.draw('shot-name'); }); });
+document.querySelectorAll('#shot-big').forEach(function (box) {
+var real = box.querySelector('#shot-real');
+document.querySelectorAll('#shots').forEach(function (el) {
+el.addEventListener('click', function (ev) {
+var b = ev.target.closest('.onr-shot');
+if (!b) return;
+bigNow(b.getAttribute('data-id'));
+if (!box.open) box.showModal();
+});
+});
+box.addEventListener('click', function (ev) {
+var b = ev.target.closest('button');
+if (ev.target === box || (b && b.id === 'shot-close')) return box.close();
+if (b && b.id === 'shot-prev') bigStep(-1);
+if (b && b.id === 'shot-next') bigStep(1);
+if (b && b === real) { var on = box.classList.toggle('onr-real'); real.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+});
+box.addEventListener('keydown', function (ev) {
+if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+if (box.classList.contains('onr-real') && ev.target.id === 'shot-box') return;   // there the arrows move the picture
+ev.preventDefault();
+bigStep(ev.key === 'ArrowRight' ? 1 : -1);
 });
 });
 })();

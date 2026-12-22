@@ -15,6 +15,7 @@
 <button type="button" role="tab" class="onr-tab" id="tab-years" aria-controls="years" aria-selected="false" tabindex="-1">Every year</button>
 <button type="button" role="tab" class="onr-tab" id="tab-details" aria-controls="details" aria-selected="false" tabindex="-1">Details</button>
 <button type="button" role="tab" class="onr-tab" id="tab-research" aria-controls="research" aria-selected="false" tabindex="-1">Research</button>
+<button type="button" role="tab" class="onr-tab" id="tab-pictures" aria-controls="pictures" aria-selected="false" tabindex="-1">Pictures</button>
 </nav>
 </header>
 
@@ -185,13 +186,63 @@
 <section class="onr-page" id="scaling" role="tabpanel" aria-labelledby="tab-scaling" tabindex="-1" hidden>
 <div class="onr-pagehead">
 <h2>How to scale the money up</h2>
-<p>Buy evaluations as fast as the money you can lose allows, let payouts pay for bigger accounts, and move the profit out of the firms every month. With the edge of 2019 to 2026 a typical 3 years made <b data-draw="kpi" data-source="scale_limit" data-field="three_years_usd" data-where="id=full-7-1000" data-unit="usd">—</b> with $1,000 you can lose, and <b data-draw="kpi" data-source="scale_limit" data-field="three_years_usd" data-where="id=full-3-none" data-unit="usd">—</b> with a pocket that can always pay again. With a quarter of the edge gone it was <b data-draw="kpi" data-source="scale_limit" data-field="three_years_usd" data-where="id=c25-7-1000" data-unit="usd">—</b> and <b data-draw="kpi" data-source="scale_limit" data-field="three_years_usd" data-where="id=c25-3-none" data-unit="usd">—</b>.</p>
+<p>Never put in more than your $1,000, let payouts pay for bigger accounts, and move the profit out of the firms every month. With the edge of 2019 to 2026 a typical 3 years made <b data-draw="kpi" data-source="scale_mine" data-field="three_years_usd" data-where="id=full" data-unit="usd">—</b> that way, and <b data-draw="kpi" data-source="scale_mine" data-field="loses_pct" data-where="id=full" data-unit="pctf">—</b> of the histories ended with a loss. With a quarter of the edge gone it was <b data-draw="kpi" data-source="scale_mine" data-field="three_years_usd" data-where="id=c25" data-unit="usd">—</b> and <b data-draw="kpi" data-source="scale_mine" data-field="loses_pct" data-where="id=c25" data-unit="pctf">—</b>.</p>
 <p>The prop firms alone don't make you filthy rich: they level off at about $75,000 to $100,000 a year. Going far beyond that takes your own money growing outside them, and an edge that lasts.</p>
 <p class="onr-muted">Simulated from where you are: one funded Lucid 25K and no money in the business. Each plan ran on the same <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=s_histories" data-unit="count">—</b> histories of 36 months, built from random blocks of 20 real sessions (Dec 2019 to Nov 2026), with today's contract sizes and firm rules, 0.75 tick lost on every fill, 30% of every payout set aside for tax, and a call-up by Topstep after every $40,000 of payouts. Nothing is spent on the way. "Typical" is the middle history. These are odds, not promises.</p>
 </div>
+<div class="onr-panel" id="scale-mine">
+<h3 id="scale-mine-h">Your $1,000: one evaluation every 7 trading days</h3>
+<ol class="onr-list">
+<li><b>Buy one Lucid 25K evaluation ($50.30) every 7 trading days,</b> counted from your last one. Half days count. Bought on Dec 22, the next ones are due on Jan 4, Jan 13, Jan 22 and Feb 2.</li>
+<li><b>Have at most 5 Lucid accounts open</b> until the first payout, evaluations and funded ones together.</li>
+<li><b>$1,000 is 19 evaluations, counted from Dec 22 2026.</b> Write each one down. Without any payout you buy the last one about June 21 2027. After that, stop: no 20th from your own money.</li>
+<li><b>What payouts bring is not part of the $1,000.</b> It pays for the next accounts.</li>
+<li><b>If the broken-meter trips, stop buying at once,</b> even with money left.</li>
+</ol>
+<div class="onr-tablewrap">
+<table class="onr-table onr-sticky1" data-source="scale_mine" data-row-key="id" aria-labelledby="scale-mine-h">
+<thead><tr><th data-field="edge" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">The edge</th><th data-field="three_years_usd" data-fmt="usd">3 years, typically</th><th data-field="worst_tenth_usd" data-fmt="usd">1 in 10 below</th><th data-field="best_tenth_usd" data-fmt="usd">1 in 10 above</th><th data-field="never_paid_pct" data-fmt="pct">Never gets a payout</th><th data-field="loses_pct" data-fmt="pct">Ends with a loss</th><th data-field="payouts_first_loses_pct" data-fmt="pct">Ends with a loss, payouts first</th></tr></thead>
+<tbody data-draw="rtab" data-strong="full"></tbody>
+</table>
+</div>
+<p><b>Plan with the second row, not the first.</b> Strategies usually weaken after they are found (<a href="#scale-expect-h">why</a>).</p>
+<p class="onr-muted">What is left after 3 years, after tax and after taking off your own money. "Ends with a loss" means less money than you put in. <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=m_ways" data-unit="count">—</b> ways to use the $1,000 were tested, from a purchase every trading day to one every 21. By the rule fixed before the test none beats this one: faster loses more often, slower makes less.</p>
+<p><b>After the first payout I'd let payouts pay first,</b> and use your own money only when they are used up. That ended with a loss less often in every test (last column) and used <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=m_own_pay" data-unit="usd">—</b> of your own money instead of <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=m_own" data-unit="usd">—</b> in a typical history. It missed the rule by a little: in one of four settings it made <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=m_miss" data-unit="pctf">—</b> less on average. I looked at the later years after the test, so this is strong information, not proof. You decide.</p>
+</div>
+<div class="onr-panel" id="scale-plan">
+<h3>The plan, in five steps</h3>
+<ol class="onr-list">
+<li><b>Your own money buys Lucid 25K evaluations,</b> as above, until the business has $2,000 after its first payout. Nothing else is a better first purchase (<a href="#scale-first-h">tested</a>).</li>
+<li><b>Then let payouts pay for everything,</b> in the order you already have: Topstep 25K, Lucid 50K, Topstep 50K, Lucid 150K, Topstep 150K.</li>
+<li><b>Buy Topstep's 50K and 150K Combines with the daily loss limit.</b> Without it only 5 a month are allowed now (<a href="#topstep-now">what changed</a>). With it a typical 3 years rise from <b data-draw="kpi" data-source="scale_mine" data-field="three_years_usd" data-where="id=full" data-unit="usd">—</b> to <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=m_daily" data-unit="usd">—</b>, a result I looked at after the test. With a quarter of the edge gone the average rises too, but the typical history falls. So look at it again when you get there.</li>
+<li><b>Keep $20,000 in the business and move the rest out every month.</b> The firms' accounts are capped and can be closed. Money you own isn't.</li>
+<li><b>If the broken-meter trips, stop buying and recheck everything.</b> Don't quit for good because of it (<a href="#scale-stop-h">why</a>).</li>
+</ol>
+<p><b>You decide.</b> This is a recommendation. The indicator and <a href="#plan">your plan</a> stay as they are until you say so.</p>
+</div>
+<div class="onr-block" id="scale-road">
+<h3 id="scale-road-h">The road map: when each step comes</h3>
+<div class="onr-tablewrap">
+<table class="onr-table onr-sticky1" data-source="scale_road" data-row-key="id" aria-labelledby="scale-road-h">
+<thead><tr><th data-field="step" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">Step</th><th data-field="full" data-fmt="text">Full edge</th><th data-field="quarter" data-fmt="text">A quarter gone</th><th data-field="half" data-fmt="text">Half gone</th><th data-field="starts_when" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">It starts when</th></tr></thead>
+<tbody data-draw="rtab"></tbody>
+</table>
+</div>
+<p class="onr-muted">With your $1,000: how many of 100 histories get there within 3 years, and the month from now in which they typically do. "Open" counts evaluations and funded accounts together. A typical year is the middle of its own list, so the three don't add up to the typical 3 years. Where it's about zero, half of the histories or more are out by then. With Topstep's daily limit the last two steps come about half a month sooner.</p>
+</div>
+<figure class="onr-fig" id="scale-months">
+<h3 id="scale-months-h">Money made after each month</h3>
+<div class="onr-legend"><span class="onr-key"><i class="onr-line-key" data-series-swatch="0"></i>Full edge</span><span class="onr-key"><i class="onr-area-key" data-series-swatch="0"></i>Full edge, 8 in 10 histories</span><span class="onr-key"><i class="onr-line-key" data-series-swatch="1"></i>A quarter gone</span><span class="onr-key"><i class="onr-line-key" data-series-swatch="2"></i>Half gone</span></div>
+<div class="onr-chart onr-tall" id="chart-scale-months" data-draw="chart-scale-months" data-source="scale_months"></div>
+<p class="onr-note">Your $1,000, an evaluation every 7 trading days. The first year is slow even when it works: the money comes from the big accounts, and those come later. With the full edge <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=m_under6" data-unit="pct">—</b> of the histories are below what you put in after 6 months, and <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=m_under12" data-unit="pct">—</b> after 12.</p>
+</figure>
+<div class="onr-panel" id="scale-indicator">
+<h3>Before Topstep 50K: one input is missing in the indicator</h3>
+<p>With the daily loss limit a Topstep 50K may lose $1,000 a day, but the indicator plans with $1,200 there. So before that step (about month <b data-draw="kpi" data-source="scale_road" data-field="full_month" data-where="id=t50" data-unit="count">—</b>) it needs one new input. At 100K and 150K the day's risk is already inside the limit, and Topstep's 25K has its own setting. I don't add it unless you say so.</p>
+</div>
 <div class="onr-panel" id="scale-limit">
-<h3 id="scale-limit-h">First decide how much you can lose</h3>
-<p>Evaluations often fail several times in a row. So fix a hard limit for your own money before you buy the next one, and stop when it's gone. What payouts pay for doesn't count.</p>
+<h3 id="scale-limit-h">What another limit would change</h3>
+<p>The more you can lose, the faster you can buy. Never raise the limit because the last few evaluations failed.</p>
 <div class="onr-pickrow">
 <label class="onr-field" for="limit-pick"><span>The most of your own money you can lose</span>
 <select class="dash-select" id="limit-pick">
@@ -211,18 +262,11 @@
 </table>
 </div>
 <p><b>$5,000: buy every 3 trading days. $3,000: every 5. $2,000 or less: stay at every 7.</b> Faster buying brings the first payout sooner, but with a small limit the money is often gone before it comes.</p>
-<p class="onr-muted">"Ends with a loss" means less money than you put in after 3 years. The rest of this page assumes a pocket that always pays again while nothing is open. At every 3 days that took at most <b data-draw="kpi" data-source="scale_pace" data-field="pocket_90_usd" data-where="id=3" data-unit="usd">—</b> in 9 of 10 histories, and <b data-draw="kpi" data-source="scale_limit" data-field="own_most_usd" data-where="id=full-3-none" data-unit="usd">—</b> in the worst of <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=s_histories" data-unit="count">—</b>.</p>
+<p class="onr-muted">After 3 years, on the same histories as above.</p>
 </div>
-<div class="onr-panel" id="scale-plan">
-<h3>The plan, in five steps</h3>
-<ol class="onr-list">
-<li><b>Your own money buys Lucid 25K evaluations ($50.30),</b> at the pace your limit allows. It pays until the business has $2,000 after its first payout, with at most 5 Lucid accounts open until then. Nothing else is a better first purchase (<a href="#scale-first-h">tested</a>).</li>
-<li><b>Then let payouts pay for everything,</b> in the order you already have: Topstep 25K, Lucid 50K, Topstep 50K, Lucid 150K, Topstep 150K.</li>
-<li><b>Buy Topstep's 50K and 150K Combines with the daily loss limit.</b> Without it only 5 a month are allowed now (<a href="#topstep-now">what changed</a>). With it a typical 3 years rise from <b data-draw="kpi" data-source="scale_expect" data-field="three_years_usd" data-where="id=fast-full" data-unit="usd">—</b> to <b data-draw="kpi" data-source="scale_expect" data-field="three_years_usd" data-where="id=limit-full" data-unit="usd">—</b>, a result I looked at after the test.</li>
-<li><b>Keep $20,000 in the business and move the rest out every month.</b> The firms' accounts are capped and can be closed. Money you own isn't.</li>
-<li><b>If the broken-meter trips, stop buying and recheck everything.</b> Don't quit for good because of it (<a href="#scale-stop-h">why</a>).</li>
-</ol>
-<p><b>You decide.</b> This is a recommendation. The indicator and <a href="#plan">your plan</a> stay as they are until you say so.</p>
+<div class="onr-pagehead" id="scale-study">
+<h2>The study behind it</h2>
+<p class="onr-muted">From here on the tests assume a pocket that always pays again while nothing is open, unless they say otherwise. At every 3 days that took at most <b data-draw="kpi" data-source="scale_pace" data-field="pocket_90_usd" data-where="id=3" data-unit="usd">—</b> in 9 of 10 histories, and <b data-draw="kpi" data-source="scale_limit" data-field="own_most_usd" data-where="id=full-3-none" data-unit="usd">—</b> in the worst of <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=s_histories" data-unit="count">—</b>.</p>
 </div>
 <div class="onr-block" id="scale-pace">
 <h3 id="scale-pace-h">How fast to buy</h3>
@@ -237,7 +281,7 @@
 <div class="onr-chart" id="chart-pace-3y" data-draw="chart-pace" data-field="three_years_usd" data-source="scale_pace"></div>
 </figure>
 </div>
-<div class="onr-legend"><span class="onr-key"><i class="onr-box-key" data-series-swatch="0"></i>Every 3 trading days, for a limit of $5,000 or more</span><span class="onr-key"><i class="onr-box-key onr-muted-bg"></i>The other paces; 7 is yours so far</span></div>
+<div class="onr-legend"><span class="onr-key"><i class="onr-box-key" data-series-swatch="0"></i>Every 3 trading days, for a limit of $5,000 or more</span><span class="onr-key"><i class="onr-box-key onr-muted-bg"></i>The other paces; 7 is yours</span></div>
 <div class="onr-tablewrap">
 <table class="onr-table onr-sticky1" data-source="scale_pace" data-row-key="id" aria-labelledby="scale-pace-h">
 <thead><tr><th data-field="pace" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">Trading days between purchases</th><th data-field="dearest_month_usd" data-fmt="usd">Your pocket, dearest month</th><th data-field="pocket_usd" data-fmt="usd">Your pocket in all</th><th data-field="pocket_90_usd" data-fmt="usd">In 9 of 10 at most</th><th data-field="year1_usd" data-fmt="usd">Year 1</th><th data-field="three_years_usd" data-fmt="usd">3 years</th><th data-field="worst_tenth_usd" data-fmt="usd">1 in 10 below</th><th data-field="broke_pct" data-fmt="pct">Goes broke</th><th data-field="half_three_years_usd" data-fmt="usd">3 years, half the edge gone</th></tr></thead>
@@ -257,29 +301,9 @@
 </div>
 <p class="onr-muted">After tax and after your pocket money. "Every 3 days" is the faster pace with Topstep as before; the last row of each group also buys Topstep's 50K and 150K with the daily limit. That row was looked at after the test, so it is strong information, not proof. All of these figures move a little with the random histories: on twelve more sets of <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=s_histories" data-unit="count">—</b>, every 3 days made <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=s_seed_lo" data-unit="usd">—</b> to <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=s_seed_hi" data-unit="usd">—</b> in 3 years.</p>
 </div>
-<figure class="onr-fig" id="scale-months">
-<h3 id="scale-months-h">Money made after each month</h3>
-<div class="onr-legend"><span class="onr-key"><i class="onr-line-key" data-series-swatch="0"></i>Full edge</span><span class="onr-key"><i class="onr-area-key" data-series-swatch="0"></i>Full edge, 8 in 10 histories</span><span class="onr-key"><i class="onr-line-key" data-series-swatch="1"></i>A quarter gone</span><span class="onr-key"><i class="onr-line-key" data-series-swatch="2"></i>Half gone</span></div>
-<div class="onr-chart onr-tall" id="chart-scale-months" data-draw="chart-scale-months" data-source="scale_months"></div>
-<p class="onr-note">Every 3 days with Topstep's daily limit, the typical history of each edge. The first year is slow in all of them: the money comes from the big accounts, and those come later. About 4 months in 10 end lower than they began.</p>
-</figure>
-<div class="onr-block" id="scale-road">
-<h3 id="scale-road-h">The road map: when each step comes</h3>
-<div class="onr-tablewrap">
-<table class="onr-table onr-sticky1" data-source="scale_road" data-row-key="id" aria-labelledby="scale-road-h">
-<thead><tr><th data-field="step" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">Step</th><th data-field="full" data-fmt="text">Full edge</th><th data-field="quarter" data-fmt="text">A quarter gone</th><th data-field="half" data-fmt="text">Half gone</th><th data-field="starts_when" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">It starts when</th></tr></thead>
-<tbody data-draw="rtab"></tbody>
-</table>
-</div>
-<p class="onr-muted">Months from now, typically, and in brackets the month by which 9 in 10 histories are there. "Open" counts evaluations and funded accounts together. The numbers are for every 3 days with Topstep's daily limit. Each typical year is the middle of its own list, so the three don't add up to the typical 3 years.</p>
-</div>
-<div class="onr-panel" id="scale-indicator">
-<h3>Before Topstep 50K: one input is missing in the indicator</h3>
-<p>With the daily loss limit a Topstep 50K may lose $1,000 a day, but the indicator plans with $1,200 there. So before that step (about month <b data-draw="kpi" data-source="scale_road" data-field="full_month" data-where="id=t50" data-unit="count">—</b>) it needs one new input. At 100K and 150K the day's risk is already inside the limit, and Topstep's 25K has its own setting. I don't add it unless you say so.</p>
-</div>
 <div class="onr-block" id="scale-first">
 <h3 id="scale-first-h">What your own money should buy first</h3>
-<p>Bigger accounts bring more per $1 of fees, so buying one of those first was tested too: 20 orders of the first purchase and the second firm, with a limit of $3,000 on your own money. <b>None passed, so the Lucid 25K stays first.</b> The closest one buys Topstep's 50K right after the first payout instead of Topstep's 25K. It made more, but it lost your money more often.</p>
+<p>Bigger accounts bring more per $1 of fees, so buying one of those first was tested too: 20 orders of the first purchase and the second firm, with a limit of $3,000 on your own money. <b>None passed, so the Lucid 25K stays first.</b> The closest one buys Topstep's 50K right after the first payout instead of Topstep's 25K. It made more, but it lost your money more often. <b>With your $1,000 the gap is wider:</b> starting with a bigger account or at Topstep ended with a loss in <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=f_loses_other_lo" data-unit="pctf">—</b> to <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=f_loses_other_hi" data-unit="pctf">—</b> of the histories, the Lucid 25K in <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=f_loses_l25" data-unit="pctf">—</b>.</p>
 <div class="onr-tablewrap">
 <table class="onr-table onr-sticky1" data-source="scale_first" data-row-key="id" aria-labelledby="scale-first-h">
 <thead><tr><th data-field="buys" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">Your own money buys</th><th data-field="year1_usd" data-fmt="usd">Year 1</th><th data-field="three_years_usd" data-fmt="usd">3 years</th><th data-field="loses_pct" data-fmt="pct">Ends with a loss</th><th data-field="quarter_three_years_usd" data-fmt="usd">3 years, a quarter of the edge gone</th><th data-field="quarter_loses_pct" data-fmt="pct">Ends with a loss then</th></tr></thead>
@@ -307,6 +331,7 @@
 <tbody data-draw="rtab"></tbody>
 </table>
 </div>
+<p class="onr-muted">Every 3 trading days with Topstep's daily limit, from a pocket that can always pay again.</p>
 <ul class="onr-list">
 <li><b>The firms can say no, and this plan leans on them.</b> Topstep bans "excessive purchases of Trading Combines or Resets" and "account stacking", which it describes as repeatedly hitting the maximum loss in one account and switching to another. It gives no number and decides itself. Buying a new Combine whenever one fails can look like that. Lucid may move you to a live account after "a significant amount" of payouts.</li>
 <li><b>All accounts trade the same signals.</b> They win and lose on the same days, so ten accounts are one bet, ten times as big.</li>
@@ -317,18 +342,19 @@
 <h3 id="scale-ten-h">Ten years: the firms alone level off, your own money doesn't</h3>
 <figure class="onr-fig">
 <h4>What the firms' accounts bring in all, typically</h4>
-<div class="onr-legend"><span class="onr-key"><i class="onr-line-key" data-series-swatch="0"></i>Full edge</span><span class="onr-key"><i class="onr-line-key" data-series-swatch="1"></i>A quarter gone</span><span class="onr-key"><i class="onr-line-key" data-series-swatch="2"></i>Half gone</span><span class="onr-key"><i class="onr-line-key" data-series-swatch="3"></i>All gone</span></div>
+<div class="onr-legend"><span class="onr-key"><i class="onr-line-key" data-series-swatch="0"></i>Full edge</span><span class="onr-key"><i class="onr-line-key" data-series-swatch="1"></i>A quarter gone</span><span class="onr-key"><i class="onr-line-key" data-series-swatch="2"></i>Half gone or more</span></div>
 <div class="onr-chart onr-tall" id="chart-scale-firms" data-draw="chart-scale-firms" data-source="scale_firms"></div>
 </figure>
-<p>The money that leaves the business can lie as cash, go into an index fund (7% a year on average, with the S&amp;P's real swings), or trade the same signals in your own futures account, which no firm caps or closes. Half and half reached $1 million within ten years in <b data-draw="kpi" data-source="scale_ten" data-field="million_pct" data-where="id=full-half" data-unit="pct">—</b> of the full-edge histories, and in <b data-draw="kpi" data-source="scale_ten" data-field="million_pct" data-where="id=quarter-half" data-unit="pct">—</b> with a quarter of the edge gone.</p>
+<p>The money that leaves the business can lie as cash, go into an index fund (7% a year on average, with the S&amp;P's real swings), or trade the same signals in your own futures account, which no firm caps or closes.</p>
+<p><b>With your $1,000, half and half reached $1 million within ten years in <b data-draw="kpi" data-source="scale_ten" data-field="million_pct" data-where="id=full-half" data-unit="pct">—</b> of the full-edge histories, and in <b data-draw="kpi" data-source="scale_ten" data-field="million_pct" data-where="id=quarter-half" data-unit="pct">—</b> with a quarter of the edge gone.</b> Most of the others ran out of your money early. With payouts paying first it was <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=t_first_full" data-unit="pct">—</b> and <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=t_first_quarter" data-unit="pct">—</b>. A pocket that can always pay again, buying every 3 trading days, got there in <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=t_always_full" data-unit="pct">—</b> and <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=t_always_quarter" data-unit="pct">—</b>.</p>
 <h4 id="scale-ten-ways-h">What you own after ten years, by what you do with the money</h4>
 <div class="onr-tablewrap">
 <table class="onr-table onr-sticky1" data-source="scale_ten" data-row-key="id" aria-labelledby="scale-ten-ways-h">
-<thead><tr><th data-field="way" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">The money that leaves the business</th><th data-field="three_years_usd" data-fmt="usd">3 years</th><th data-field="five_years_usd" data-fmt="usd">5 years</th><th data-field="ten_years_usd" data-fmt="usd">10 years</th><th data-field="ten_worst_tenth_usd" data-fmt="usd">10 years, 1 in 10 below</th><th data-field="million_pct" data-fmt="pct0">Reaches $1 million</th><th data-field="fall_pct" data-fmt="pct0">Typical worst fall</th></tr></thead>
+<thead><tr><th data-field="way" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">The money that leaves the business</th><th data-field="ten_years_usd" data-fmt="usd">10 years</th><th data-field="million_pct" data-fmt="pct0">Reaches $1 million</th><th data-field="loses_pct" data-fmt="pct">Ends with a loss</th><th data-field="ten_worst_tenth_usd" data-fmt="usd">1 in 10 below</th><th data-field="ten_best_tenth_usd" data-fmt="usd">1 in 10 above</th></tr></thead>
 <tbody data-draw="rtab" data-group="edge"></tbody>
 </table>
 </div>
-<p class="onr-muted">Every 3 days, call-ups on, 30% tax on every year's gain, nothing ever spent, $20,000 kept in the business. <b>Don't read the millions as a forecast:</b> they need ten more years as good as the last seven, and fills that don't get worse as the size grows. "Typical worst fall" is the deepest drop on the way of the money outside the firms, not counting what you put in or take out. The histories here are another set than above, so the 3 years differ a little.</p>
+<p class="onr-muted">Your $1,000, every 7 trading days, call-ups on, 30% tax on every year's gain, nothing ever spent, $20,000 kept in the business. <b>Don't read the millions as a forecast:</b> they need ten more years as good as the last seven, and fills that don't get worse as the size grows. On the way expect deep falls: with the full edge the money outside the firms typically dropped <b data-draw="kpi" data-source="scale_ten" data-field="fall_pct" data-where="id=full-half" data-unit="pct">—</b> from its high at some point with half and half, and <b data-draw="kpi" data-source="scale_ten" data-field="fall_pct" data-where="id=full-own10" data-unit="pct">—</b> in the last way. With no edge left every way loses the money, so one row is shown.</p>
 </div>
 <div class="onr-block" id="scale-start">
 <h3 id="scale-start-h">Putting your own money in at the start</h3>
@@ -363,7 +389,7 @@
 <h3>Read this first</h3>
 <ul class="onr-list">
 <li><b>The weak tenth above is too rosy.</b> The 205 start dates overlap, so they are really one seven-year path. On <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=s_histories" data-unit="count">—</b> reshuffled histories, at today's prices and with Topstep's new purchase limits, a typical 3 years made <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=p_shuffled_y3" data-unit="usd">—</b>, the worst tenth <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=p_shuffled_p10" data-unit="usd">—</b>, and <b data-draw="kpi" data-source="dec22_numbers" data-field="value" data-where="id=p_shuffled_broke" data-unit="pctf">—</b> went broke.</li>
-<li><b>A faster start did better if you can lose about $5,000:</b> a Lucid evaluation every 3 trading days instead of every 7. With $2,000 or less the pace you have is the better one. That test, what to expect from where you are now, and ten years ahead are on <a href="#scaling">Scaling</a>. The steps below stay as they are until you decide.</li>
+<li><b>With your $1,000 the pace stays:</b> one Lucid evaluation every 7 trading days, 19 in all. A faster start only did better with about $5,000 to lose. Your $1,000 step by step, what to expect from where you are now, and ten years ahead are on <a href="#scaling">Scaling</a>. The steps below stay as they are until you decide.</li>
 <li><b>Topstep's 50K and 150K Combines:</b> buy them with the daily loss limit since Dec 16 2026 (<a href="#topstep-now">what changed</a>).</li>
 </ul>
 </div>
@@ -1135,7 +1161,7 @@
 </div>
 <div class="onr-block" id="research-check">
 <h3 id="research-check-h">Dec 22: everything checked again</h3>
-<p>The indicator, the backtest and the plan's code came through: no bug that changes a published result. Some of what I told you in chat, some text on this website and two of Topstep's rules did not.</p>
+<p>The indicator, the backtest and the plan's code came through: no bug that changes a published result. The new money simulator behind Scaling had two, both fixed the same day. Some of what I told you in chat, some text on this website and two of Topstep's rules were wrong too.</p>
 <div class="onr-tablewrap">
 <table class="onr-table onr-sticky1" data-source="corrections" data-row-key="id" aria-labelledby="research-check-h">
 <thead><tr><th data-field="said" data-fmt="text" data-cls="onr-left onr-name" class="onr-left">What I said</th><th data-field="right" data-fmt="text" data-cls="onr-left onr-verdict" class="onr-left">What is right</th></tr></thead>
@@ -1340,6 +1366,34 @@
 </div>
 <p class="onr-muted">How the first days go is not something you choose, so it changes no rule; it says how much a bad start lowers the odds, and why a new evaluation after a bad start is part of the plan.</p>
 </div>
+</section>
+
+<section class="onr-page" id="pictures" role="tabpanel" aria-labelledby="tab-pictures" tabindex="-1" hidden>
+<div class="onr-pagehead">
+<h2>Every page as pictures</h2>
+<p>Taken on Dec 22 2026, from the top of each page to the bottom. Click one to see it large. The numbers on the pictures stay as they were that day. The pages themselves are what gets updated, and each heading below opens its page.</p>
+</div>
+<div class="onr-pickrow">
+<label class="onr-field" for="shots-view"><span>As seen on</span>
+<select class="dash-select" id="shots-view">
+<option value="computer" selected>A computer</option>
+<option value="dark">A computer, dark</option>
+<option value="phone">A phone</option>
+</select></label>
+</div>
+<div class="onr-block" id="shots" data-draw="shots" data-source="pictures"></div>
+<dialog class="onr-big" id="shot-big" aria-labelledby="shot-big-h">
+<div class="onr-bigbar">
+<h3 id="shot-big-h" data-draw="shot-name" data-source="pictures">—</h3>
+<div class="onr-bigkeys">
+<button type="button" class="onr-tab" id="shot-prev">Previous</button>
+<button type="button" class="onr-tab" id="shot-next">Next</button>
+<button type="button" class="onr-tab" id="shot-real" aria-pressed="false">Real size</button>
+<button type="button" class="onr-tab" id="shot-close">Close</button>
+</div>
+</div>
+<div class="onr-bigbox" id="shot-box" data-draw="shot-big" data-source="pictures" tabindex="0"></div>
+</dialog>
 </section>
 
 </div>

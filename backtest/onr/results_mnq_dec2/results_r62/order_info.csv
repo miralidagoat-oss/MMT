@@ -1,25 +1,25 @@
 id,order,edge,limit_usd,year1_usd,three_years_usd,worst_tenth_usd,best_tenth_usd,loses_pct,first_payout_month,never_paid_pct,own_usd,own_90_usd,better_pct,median_diff_usd
-L25-T25-five-full-1000,Lucid 25K every 3; Topstep 25K static at five open,the full edge,1000,5474,142560,-956,337946,32.2,1.1,12.2,956,956,0.0,0
-L25-T50d-pay-full-1000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",the full edge,1000,10076,165839,-956,360462,35.0,1.1,12.2,956,956,54.9,25
-L50-T50d-pay-full-1000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",the full edge,1000,2129,-387,-970,353683,50.5,1.0,14.1,970,970,54.2,418
-T25-L25-pay-full-1000,Topstep 25K static every 5; Lucid 25K after the first payout,the full edge,1000,5215,100034,-975,331285,42.4,1.3,11.3,975,975,47.9,-19
-T50n-L25-pay-full-1000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",the full edge,1000,5473,90187,-950,331392,44.9,1.0,14.4,950,950,55.8,6
-T50d-L25-pay-full-1000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",the full edge,1000,6583,115317,-935,345061,44.4,1.0,14.4,935,935,61.1,467
-T150n-L25-pay-full-1000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",the full edge,1000,-392,-396,-916,293737,64.1,0.8,32.1,916,916,40.2,-8542
-L25-T25-five-full-2000,Lucid 25K every 3; Topstep 25K static at five open,the full edge,2000,13847,185897,-1891,356969,13.4,1.2,2.4,1257,1962,0.0,0
-L25-T50d-pay-full-2000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",the full edge,2000,23423,209601,-1897,381317,16.4,1.2,2.4,1308,1962,63.4,10674
-L50-T50d-pay-full-2000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",the full edge,2000,23960,193740,-1424,377622,28.6,1.2,3.2,1588,1940,61.9,4292
-T25-L25-pay-full-2000,Topstep 25K static every 5; Lucid 25K after the first payout,the full edge,2000,15375,174454,-1433,351199,22.1,1.5,2.4,1500,1950,46.9,-985
-T50n-L25-pay-full-2000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",the full edge,2000,20461,187971,-1480,351444,20.5,1.2,2.5,1425,1995,52.4,407
-T50d-L25-pay-full-2000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",the full edge,2000,24469,202621,-1440,372977,20.8,1.2,2.9,1360,1955,62.2,6206
-T150n-L25-pay-full-2000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",the full edge,2000,8158,103399,-1832,318827,44.0,1.1,16.2,1832,1832,37.0,-22319
-L25-T25-five-full-3000,Lucid 25K every 3; Topstep 25K static at five open,the full edge,3000,15427,199845,17050,359619,6.5,1.3,0.2,1257,2968,0.0,0
-L25-T50d-pay-full-3000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",the full edge,3000,24758,219524,32652,383285,7.2,1.3,0.2,1308,2968,67.2,16341
-L50-T50d-pay-full-3000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",the full edge,3000,27887,219801,-2445,384058,15.2,1.2,0.8,1588,2999,65.1,17640
+L25-T25-five-full-1000,Lucid 25K every 3; Topstep 25K static at five open,the full edge,1000,8760,147707,-956,345257,31.5,1.1,12.2,956,956,0.0,0
+L25-T50d-pay-full-1000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",the full edge,1000,15364,165839,-956,371533,35.1,1.1,12.2,956,956,53.8,20
+L50-T50d-pay-full-1000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",the full edge,1000,821,-388,-970,353683,51.1,1.0,14.1,970,970,54.4,413
+T25-L25-pay-full-1000,Topstep 25K static every 5; Lucid 25K after the first payout,the full edge,1000,5004,92005,-975,329926,43.2,1.3,11.3,975,975,47.3,-19
+T50n-L25-pay-full-1000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",the full edge,1000,5314,83883,-950,332802,45.5,1.0,14.4,950,950,55.9,6
+T50d-L25-pay-full-1000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",the full edge,1000,5915,110729,-935,346057,44.8,1.0,14.4,935,935,60.9,462
+T150n-L25-pay-full-1000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",the full edge,1000,-393,-397,-916,293978,64.4,0.8,32.1,916,916,39.5,-10154
+L25-T25-five-full-2000,Lucid 25K every 3; Topstep 25K static at five open,the full edge,2000,14961,186148,-1891,357783,14.0,1.2,2.4,1257,1962,0.0,0
+L25-T50d-pay-full-2000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",the full edge,2000,23899,210077,-1896,381541,16.6,1.2,2.4,1308,1962,62.4,10029
+L50-T50d-pay-full-2000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",the full edge,2000,23960,192664,-1424,377622,29.3,1.2,3.2,1588,1940,62.3,3914
+T25-L25-pay-full-2000,Topstep 25K static every 5; Lucid 25K after the first payout,the full edge,2000,15779,173534,-1435,351199,22.4,1.5,2.4,1500,1950,46.9,-1087
+T50n-L25-pay-full-2000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",the full edge,2000,20999,188107,-1479,350790,20.6,1.2,2.5,1425,1995,52.6,412
+T50d-L25-pay-full-2000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",the full edge,2000,24330,202203,-1441,372431,21.1,1.2,2.9,1360,1955,62.7,6160
+T150n-L25-pay-full-2000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",the full edge,2000,7963,97389,-1832,320390,44.4,1.1,16.2,1832,1832,37.0,-22319
+L25-T25-five-full-3000,Lucid 25K every 3; Topstep 25K static at five open,the full edge,3000,15427,199556,17050,359285,6.5,1.3,0.2,1257,2968,0.0,0
+L25-T50d-pay-full-3000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",the full edge,3000,24758,219746,32486,383285,7.3,1.3,0.2,1308,2968,67.1,16042
+L50-T50d-pay-full-3000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",the full edge,3000,27832,219807,-2448,384058,15.4,1.2,0.8,1588,2999,65.0,17575
 T25-L25-pay-full-3000,Topstep 25K static every 5; Lucid 25K after the first payout,the full edge,3000,17177,191855,293,352613,10.0,1.5,0.4,1500,3000,45.7,-2148
-T50n-L25-pay-full-3000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",the full edge,3000,22870,204953,-2396,355407,10.6,1.2,0.7,1425,2945,52.7,488
-T50d-L25-pay-full-3000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",the full edge,3000,26493,216212,-2429,375708,10.7,1.2,0.8,1360,2975,64.6,13237
-T150n-L25-pay-full-3000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",the full edge,3000,15263,163519,-2476,330858,29.2,1.3,6.9,2061,2977,36.2,-18388
+T50n-L25-pay-full-3000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",the full edge,3000,22870,204953,-2396,355407,10.6,1.2,0.7,1425,2945,52.8,493
+T50d-L25-pay-full-3000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",the full edge,3000,26487,215992,-2429,376026,10.7,1.2,0.8,1360,2975,64.7,13055
+T150n-L25-pay-full-3000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",the full edge,3000,15263,162384,-2476,330858,29.3,1.3,6.9,2061,2977,36.4,-18455
 L25-T25-five-full-none,Lucid 25K every 3; Topstep 25K static at five open,the full edge,,15427,202121,46089,359285,1.0,1.3,0.0,1257,2968,0.0,0
 L25-T50d-pay-full-none,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",the full edge,,24758,221615,66873,383285,1.0,1.3,0.0,1308,2973,68.3,18284
 L50-T50d-pay-full-none,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",the full edge,,28355,228396,81208,385572,1.4,1.2,0.0,1588,4057,69.3,23460
@@ -27,27 +27,27 @@ T25-L25-pay-full-none,Topstep 25K static every 5; Lucid 25K after the first payo
 T50n-L25-pay-full-none,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",the full edge,,22941,211038,61232,357271,1.4,1.2,0.0,1425,3135,53.7,3767
 T50d-L25-pay-full-none,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",the full edge,,26860,222610,80736,376531,1.0,1.2,0.0,1360,3315,66.5,17422
 T150n-L25-pay-full-none,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",the full edge,,15786,188710,15632,335876,6.1,1.4,0.0,2061,5954,38.9,-13696
-L25-T25-five-c25-1000,Lucid 25K every 3; Topstep 25K static at five open,a quarter of the edge gone,1000,244,-867,-956,218619,50.8,1.2,17.4,956,956,0.0,0
-L25-T50d-pay-c25-1000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",a quarter of the edge gone,1000,-490,-875,-956,245486,55.8,1.2,17.4,956,956,44.8,0
-L50-T50d-pay-c25-1000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",a quarter of the edge gone,1000,-412,-420,-970,223228,65.8,1.1,18.4,970,970,56.6,428
-T25-L25-pay-c25-1000,Topstep 25K static every 5; Lucid 25K after the first payout,a quarter of the edge gone,1000,-438,-443,-975,212356,60.3,1.4,17.9,975,975,51.6,265
-T50n-L25-pay-c25-1000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",a quarter of the edge gone,1000,-409,-414,-950,213809,60.0,1.1,18.3,950,950,64.6,406
-T50d-L25-pay-c25-1000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",a quarter of the edge gone,1000,-398,-404,-935,227831,62.3,1.1,19.7,935,935,66.5,450
-T150n-L25-pay-c25-1000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",a quarter of the edge gone,1000,-411,-413,-916,162831,79.3,0.7,39.4,916,916,47.3,-12
-L25-T25-five-c25-2000,Lucid 25K every 3; Topstep 25K static at five open,a quarter of the edge gone,2000,3798,66560,-1909,243426,29.0,1.4,3.8,1760,1962,0.0,0
-L25-T50d-pay-c25-2000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",a quarter of the edge gone,2000,5173,81274,-1910,268294,35.2,1.4,3.8,1911,1962,56.8,21
-L50-T50d-pay-c25-2000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",a quarter of the edge gone,2000,4921,54628,-1439,268642,44.7,1.4,5.4,1940,1940,64.8,515
-T25-L25-pay-c25-2000,Topstep 25K static every 5; Lucid 25K after the first payout,a quarter of the edge gone,2000,3761,31625,-1449,241060,39.6,1.7,5.5,1950,1950,52.3,166
-T50n-L25-pay-c25-2000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",a quarter of the edge gone,2000,6621,62283,-1492,245908,36.0,1.4,4.8,1805,1995,57.5,423
-T50d-L25-pay-c25-2000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",a quarter of the edge gone,2000,6331,74504,-1453,261394,38.2,1.4,4.7,1870,1955,64.6,486
-T150n-L25-pay-c25-2000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",a quarter of the edge gone,2000,-1284,-1303,-1832,210750,64.0,1.2,22.3,1832,1832,45.0,-4431
-L25-T25-five-c25-3000,Lucid 25K every 3; Topstep 25K static at five open,a quarter of the edge gone,3000,4680,87274,-2897,247822,17.8,1.5,0.5,1760,2968,0.0,0
-L25-T50d-pay-c25-3000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",a quarter of the edge gone,3000,8706,111484,-2904,272327,22.2,1.5,0.5,1911,2968,60.8,4449
-L50-T50d-pay-c25-3000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",a quarter of the edge gone,3000,11072,107106,-2477,275880,31.2,1.4,1.4,2205,2999,64.4,5750
-T25-L25-pay-c25-3000,Topstep 25K static every 5; Lucid 25K after the first payout,a quarter of the edge gone,3000,5038,79579,-2485,245741,25.0,1.9,1.1,2025,3000,49.0,-90
-T50n-L25-pay-c25-3000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",a quarter of the edge gone,3000,9368,92590,-2425,253678,23.3,1.4,1.2,1805,2945,57.2,495
-T50d-L25-pay-c25-3000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",a quarter of the edge gone,3000,10561,108003,-2461,271568,25.9,1.4,1.6,1870,2975,63.3,3051
-T150n-L25-pay-c25-3000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",a quarter of the edge gone,3000,2131,-2428,-2977,226050,53.3,1.5,10.8,2977,2977,34.9,-8673
+L25-T25-five-c25-1000,Lucid 25K every 3; Topstep 25K static at five open,a quarter of the edge gone,1000,1321,634,-956,228875,49.7,1.2,17.4,956,956,0.0,0
+L25-T50d-pay-c25-1000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",a quarter of the edge gone,1000,-242,-875,-956,250576,54.7,1.2,17.4,956,956,44.9,0
+L50-T50d-pay-c25-1000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",a quarter of the edge gone,1000,-413,-421,-970,228348,66.0,1.1,18.4,970,970,56.6,423
+T25-L25-pay-c25-1000,Topstep 25K static every 5; Lucid 25K after the first payout,a quarter of the edge gone,1000,-441,-445,-975,208090,61.8,1.4,17.9,975,975,49.8,-19
+T50n-L25-pay-c25-1000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",a quarter of the edge gone,1000,-410,-416,-950,212901,60.7,1.1,18.3,950,950,64.7,418
+T50d-L25-pay-c25-1000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",a quarter of the edge gone,1000,-399,-406,-935,227835,62.8,1.1,19.7,935,935,65.8,442
+T150n-L25-pay-c25-1000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",a quarter of the edge gone,1000,-412,-413,-916,161919,79.5,0.7,39.4,916,916,46.5,-16
+L25-T25-five-c25-2000,Lucid 25K every 3; Topstep 25K static at five open,a quarter of the edge gone,2000,4171,63849,-1908,243606,29.8,1.4,3.8,1760,1962,0.0,0
+L25-T50d-pay-c25-2000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",a quarter of the edge gone,2000,6272,82145,-1912,268478,34.9,1.4,3.8,1911,1962,56.1,23
+L50-T50d-pay-c25-2000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",a quarter of the edge gone,2000,4747,51883,-1439,268642,45.3,1.4,5.4,1940,1940,65.0,513
+T25-L25-pay-c25-2000,Topstep 25K static every 5; Lucid 25K after the first payout,a quarter of the edge gone,2000,3658,31147,-1449,240865,39.8,1.7,5.5,1950,1950,52.1,126
+T50n-L25-pay-c25-2000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",a quarter of the edge gone,2000,6664,62283,-1491,244202,35.8,1.4,4.8,1805,1995,57.8,422
+T50d-L25-pay-c25-2000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",a quarter of the edge gone,2000,6514,72889,-1453,261211,38.4,1.4,4.7,1870,1955,65.8,485
+T150n-L25-pay-c25-2000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",a quarter of the edge gone,2000,-1286,-1303,-1832,211682,64.0,1.2,22.3,1832,1832,45.6,-3846
+L25-T25-five-c25-3000,Lucid 25K every 3; Topstep 25K static at five open,a quarter of the edge gone,3000,4690,87405,-2897,246934,17.8,1.5,0.5,1760,2968,0.0,0
+L25-T50d-pay-c25-3000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",a quarter of the edge gone,3000,8722,111635,-2904,272327,22.1,1.5,0.5,1911,2968,60.8,4530
+L50-T50d-pay-c25-3000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",a quarter of the edge gone,3000,11088,107531,-2476,276058,31.2,1.4,1.4,2205,2999,64.4,5166
+T25-L25-pay-c25-3000,Topstep 25K static every 5; Lucid 25K after the first payout,a quarter of the edge gone,3000,5038,79579,-2485,245741,25.0,1.9,1.1,2025,3000,49.0,-92
+T50n-L25-pay-c25-3000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",a quarter of the edge gone,3000,9336,93022,-2425,253297,23.2,1.4,1.2,1805,2945,57.3,498
+T50d-L25-pay-c25-3000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",a quarter of the edge gone,3000,10609,108103,-2461,272166,25.9,1.4,1.6,1870,2975,63.3,3059
+T150n-L25-pay-c25-3000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",a quarter of the edge gone,3000,2146,-2428,-2977,226284,53.2,1.5,10.8,2977,2977,35.0,-8673
 L25-T25-five-c25-none,Lucid 25K every 3; Topstep 25K static at five open,a quarter of the edge gone,,4701,96088,1316,248407,7.5,1.5,0.0,1760,3722,0.0,0
 L25-T50d-pay-c25-none,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",a quarter of the edge gone,,8735,118295,2429,272889,8.1,1.5,0.0,1911,4074,65.0,11799
 L50-T50d-pay-c25-none,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",a quarter of the edge gone,,12044,132889,7962,280964,7.1,1.4,0.0,2205,5645,70.0,22936
@@ -55,27 +55,27 @@ T25-L25-pay-c25-none,Topstep 25K static every 5; Lucid 25K after the first payou
 T50n-L25-pay-c25-none,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",a quarter of the edge gone,,9628,110117,2121,255357,7.2,1.5,0.0,1805,4370,57.0,4043
 T50d-L25-pay-c25-none,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",a quarter of the edge gone,,11080,125277,5026,273174,6.7,1.4,0.0,1870,4930,66.1,14436
 T150n-L25-pay-c25-none,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",a quarter of the edge gone,,2929,75852,-6326,239072,24.0,2.0,0.0,3206,8702,35.7,-9275
-L25-T25-five-c50-1000,Lucid 25K every 3; Topstep 25K static at five open,half of the edge gone,1000,-879,-889,-956,118288,71.5,1.2,24.1,956,956,0.0,0
-L25-T50d-pay-c50-1000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",half of the edge gone,1000,-879,-888,-956,135970,74.1,1.2,24.1,956,956,36.9,0
-L50-T50d-pay-c50-1000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",half of the edge gone,1000,-429,-437,-970,117250,80.0,1.2,23.4,970,970,60.8,432
-T25-L25-pay-c50-1000,Topstep 25K static every 5; Lucid 25K after the first payout,half of the edge gone,1000,-455,-459,-975,95849,78.8,1.4,26.2,975,975,55.2,322
-T50n-L25-pay-c50-1000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",half of the edge gone,1000,-425,-430,-950,109816,76.1,1.2,22.1,950,950,75.4,445
-T50d-L25-pay-c50-1000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",half of the edge gone,1000,-410,-416,-935,114840,78.5,1.2,23.8,935,935,74.1,457
-T150n-L25-pay-c50-1000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",half of the edge gone,1000,-526,-527,-916,17356,88.8,0.8,46.0,916,916,58.8,40
-L25-T25-five-c50-2000,Lucid 25K every 3; Topstep 25K static at five open,half of the edge gone,2000,143,-1874,-1919,147659,55.5,1.7,7.1,1962,1962,0.0,0
-L25-T50d-pay-c50-2000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",half of the edge gone,2000,-282,-1879,-1919,169191,57.8,1.7,7.1,1962,1962,50.3,0
-L50-T50d-pay-c50-2000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",half of the edge gone,2000,-1242,-1381,-1546,172564,64.6,1.5,7.0,1940,1940,71.8,496
-T25-L25-pay-c50-2000,Topstep 25K static every 5; Lucid 25K after the first payout,half of the edge gone,2000,-1136,-1414,-1626,137862,63.3,1.9,9.6,1950,1950,62.7,444
-T50n-L25-pay-c50-2000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",half of the edge gone,2000,1111,-1453,-1516,152230,59.0,1.5,6.5,1995,1995,67.5,424
-T50d-L25-pay-c50-2000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",half of the edge gone,2000,475,-1415,-1544,166016,60.0,1.5,7.2,1955,1955,72.3,466
-T150n-L25-pay-c50-2000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",half of the edge gone,2000,-1307,-1316,-1832,106487,80.1,1.3,29.0,1832,1832,63.1,84
+L25-T25-five-c50-1000,Lucid 25K every 3; Topstep 25K static at five open,half of the edge gone,1000,-879,-888,-956,118857,71.2,1.2,24.1,956,956,0.0,0
+L25-T50d-pay-c50-1000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",half of the edge gone,1000,-882,-891,-956,140061,73.8,1.2,24.1,956,956,36.5,0
+L50-T50d-pay-c50-1000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",half of the edge gone,1000,-430,-437,-970,117564,80.3,1.2,23.4,970,970,60.5,430
+T25-L25-pay-c50-1000,Topstep 25K static every 5; Lucid 25K after the first payout,half of the edge gone,1000,-456,-459,-975,93816,79.7,1.4,26.2,975,975,54.9,317
+T50n-L25-pay-c50-1000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",half of the edge gone,1000,-424,-430,-950,111600,76.5,1.2,22.1,950,950,75.6,447
+T50d-L25-pay-c50-1000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",half of the edge gone,1000,-410,-416,-935,112861,78.2,1.2,23.8,935,935,74.1,455
+T150n-L25-pay-c50-1000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",half of the edge gone,1000,-526,-527,-916,13021,88.9,0.8,46.0,916,916,58.5,40
+L25-T25-five-c50-2000,Lucid 25K every 3; Topstep 25K static at five open,half of the edge gone,2000,469,-1875,-1918,149814,55.6,1.7,7.1,1962,1962,0.0,0
+L25-T50d-pay-c50-2000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",half of the edge gone,2000,8,-1878,-1920,170757,57.6,1.7,7.1,1962,1962,50.7,1
+L50-T50d-pay-c50-2000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",half of the edge gone,2000,-1268,-1382,-1546,170123,65.0,1.5,7.0,1940,1940,71.5,494
+T25-L25-pay-c50-2000,Topstep 25K static every 5; Lucid 25K after the first payout,half of the edge gone,2000,-1201,-1414,-1626,137768,63.7,1.9,9.6,1950,1950,63.1,442
+T50n-L25-pay-c50-2000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",half of the edge gone,2000,1206,-1453,-1520,153374,58.7,1.5,6.5,1995,1995,67.3,424
+T50d-L25-pay-c50-2000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",half of the edge gone,2000,303,-1415,-1544,165543,60.2,1.5,7.2,1955,1955,71.9,466
+T150n-L25-pay-c50-2000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",half of the edge gone,2000,-1307,-1315,-1832,106375,80.2,1.3,29.0,1832,1832,62.9,83
 L25-T25-five-c50-3000,Lucid 25K every 3; Topstep 25K static at five open,half of the edge gone,3000,1328,3053,-2916,157843,42.1,1.9,1.8,2666,2968,0.0,0
-L25-T50d-pay-c50-3000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",half of the edge gone,3000,1424,4254,-2918,178739,46.8,1.9,1.8,2817,2968,54.4,9
-L50-T50d-pay-c50-3000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",half of the edge gone,3000,2143,-2224,-2489,189730,51.3,1.6,2.4,2999,2999,67.8,458
+L25-T50d-pay-c50-3000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",half of the edge gone,3000,1378,4095,-2917,178739,46.8,1.9,1.8,2817,2968,54.5,10
+L50-T50d-pay-c50-3000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",half of the edge gone,3000,2118,-2294,-2490,189437,51.4,1.6,2.4,2999,2999,67.8,459
 T25-L25-pay-c50-3000,Topstep 25K static every 5; Lucid 25K after the first payout,half of the edge gone,3000,506,-804,-2494,152815,51.3,2.2,3.0,2962,3000,55.4,396
-T50n-L25-pay-c50-3000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",half of the edge gone,3000,3067,2399,-2438,168433,45.2,1.6,2.0,2755,2945,64.8,484
-T50d-L25-pay-c50-3000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",half of the edge gone,3000,2691,5503,-2470,180536,46.7,1.6,3.0,2890,2975,68.0,462
-T150n-L25-pay-c50-3000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",half of the edge gone,3000,-1772,-2449,-2977,130698,71.2,1.8,16.1,2977,2977,41.4,-97
+T50n-L25-pay-c50-3000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",half of the edge gone,3000,3065,2405,-2438,168433,45.2,1.6,2.0,2755,2945,64.9,486
+T50d-L25-pay-c50-3000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",half of the edge gone,3000,2688,5364,-2470,180910,46.7,1.6,3.0,2890,2975,68.0,464
+T150n-L25-pay-c50-3000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",half of the edge gone,3000,-1768,-2448,-2977,130929,71.0,1.8,16.1,2977,2977,41.7,-96
 L25-T25-five-c50-none,Lucid 25K every 3; Topstep 25K static at five open,half of the edge gone,,1353,16857,-3677,161303,25.7,1.9,0.0,2666,5432,0.0,0
 L25-T50d-pay-c50-none,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",half of the edge gone,,1520,37765,-4603,180881,25.9,1.9,0.0,2817,5835,59.5,2593
 L50-T50d-pay-c50-none,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",half of the edge gone,,2735,57294,-5447,197210,21.3,1.6,0.0,3352,7762,64.7,11905
@@ -83,27 +83,27 @@ T25-L25-pay-c50-none,Topstep 25K static every 5; Lucid 25K after the first payou
 T50n-L25-pay-c50-none,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",half of the edge gone,,3301,31732,-3779,175826,23.5,1.7,0.0,2755,6460,55.7,1438
 T50d-L25-pay-c50-none,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",half of the edge gone,,3059,48406,-4484,187099,21.1,1.6,0.0,2890,6715,63.6,6374
 T150n-L25-pay-c50-none,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",half of the edge gone,,-1092,3572,-9530,155336,45.5,2.6,0.1,5496,10305,30.8,-5648
-L25-T25-five-c100-1000,Lucid 25K every 3; Topstep 25K static at five open,no edge left,1000,-904,-905,-956,-870,95.2,1.4,37.9,956,956,0.0,0
-L25-T50d-pay-c100-1000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",no edge left,1000,-904,-907,-956,-872,96.4,1.4,37.9,956,956,24.9,0
-L50-T50d-pay-c100-1000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",no edge left,1000,-465,-466,-970,-398,97.4,1.2,39.2,970,970,57.6,410
-T25-L25-pay-c100-1000,Topstep 25K static every 5; Lucid 25K after the first payout,no edge left,1000,-573,-573,-975,-434,97.1,1.6,42.2,975,975,54.6,305
-T50n-L25-pay-c100-1000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",no edge left,1000,-444,-446,-950,-407,96.7,1.3,38.0,950,950,85.5,433
-T50d-L25-pay-c100-1000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",no edge left,1000,-431,-431,-935,-393,97.6,1.2,38.3,935,935,84.8,447
-T150n-L25-pay-c100-1000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",no edge left,1000,-916,-916,-916,-384,99.3,0.7,60.5,916,916,70.0,40
-L25-T25-five-c100-2000,Lucid 25K every 3; Topstep 25K static at five open,no edge left,2000,-1886,-1901,-1962,-1213,91.4,2.1,17.0,1962,1962,0.0,0
-L25-T50d-pay-c100-2000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",no edge left,2000,-1887,-1900,-1962,-1872,92.2,2.1,17.0,1962,1962,37.8,0
-L50-T50d-pay-c100-2000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",no edge left,2000,-1400,-1412,-1940,-1360,94.8,1.9,18.9,1940,1940,84.0,482
-T25-L25-pay-c100-2000,Topstep 25K static every 5; Lucid 25K after the first payout,no edge left,2000,-1429,-1435,-1950,-1402,93.8,2.4,22.8,1950,1950,80.2,456
-T50n-L25-pay-c100-2000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",no edge left,2000,-1464,-1475,-1995,-1445,92.2,1.9,15.6,1995,1995,77.7,422
-T50d-L25-pay-c100-2000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",no edge left,2000,-1426,-1437,-1955,-1407,94.0,1.9,16.7,1955,1955,84.9,459
-T150n-L25-pay-c100-2000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",no edge left,2000,-1402,-1403,-1832,-1292,98.4,1.4,45.1,1832,1832,90.4,130
-L25-T25-five-c100-3000,Lucid 25K every 3; Topstep 25K static at five open,no edge left,3000,-2224,-2901,-2926,1916,87.2,2.4,7.5,2968,2968,0.0,0
-L25-T50d-pay-c100-3000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",no edge left,3000,-2426,-2901,-2926,1930,88.8,2.4,7.5,2968,2968,44.5,0
-L50-T50d-pay-c100-3000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",no edge left,3000,-2429,-2459,-2635,-1901,91.4,2.2,9.2,2999,2999,78.8,438
+L25-T25-five-c100-1000,Lucid 25K every 3; Topstep 25K static at five open,no edge left,1000,-904,-906,-956,-873,96.1,1.4,37.9,956,956,0.0,0
+L25-T50d-pay-c100-1000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",no edge left,1000,-905,-907,-956,-872,96.7,1.4,37.9,956,956,26.0,0
+L50-T50d-pay-c100-1000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",no edge left,1000,-467,-467,-970,-399,97.5,1.2,39.2,970,970,58.3,412
+T25-L25-pay-c100-1000,Topstep 25K static every 5; Lucid 25K after the first payout,no edge left,1000,-573,-573,-975,-433,97.0,1.6,42.2,975,975,55.1,306
+T50n-L25-pay-c100-1000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",no edge left,1000,-445,-446,-950,-407,96.7,1.3,38.0,950,950,86.2,438
+T50d-L25-pay-c100-1000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",no edge left,1000,-431,-432,-935,-393,97.5,1.2,38.3,935,935,85.3,450
+T150n-L25-pay-c100-1000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",no edge left,1000,-916,-916,-916,-384,99.3,0.7,60.5,916,916,70.7,40
+L25-T25-five-c100-2000,Lucid 25K every 3; Topstep 25K static at five open,no edge left,2000,-1890,-1901,-1962,-1432,91.5,2.1,17.0,1962,1962,0.0,0
+L25-T50d-pay-c100-2000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",no edge left,2000,-1889,-1900,-1962,-1872,92.0,2.1,17.0,1962,1962,37.9,0
+L50-T50d-pay-c100-2000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",no edge left,2000,-1400,-1412,-1940,-1360,94.6,1.9,18.9,1940,1940,84.4,485
+T25-L25-pay-c100-2000,Topstep 25K static every 5; Lucid 25K after the first payout,no edge left,2000,-1431,-1436,-1950,-1402,93.8,2.4,22.8,1950,1950,80.4,455
+T50n-L25-pay-c100-2000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",no edge left,2000,-1465,-1475,-1995,-1445,92.3,1.9,15.6,1995,1995,78.1,422
+T50d-L25-pay-c100-2000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",no edge left,2000,-1428,-1437,-1955,-1407,93.8,1.9,16.7,1955,1955,85.2,459
+T150n-L25-pay-c100-2000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",no edge left,2000,-1402,-1403,-1832,-1292,98.4,1.4,45.1,1832,1832,90.7,130
+L25-T25-five-c100-3000,Lucid 25K every 3; Topstep 25K static at five open,no edge left,3000,-2191,-2902,-2926,1916,87.2,2.4,7.5,2968,2968,0.0,0
+L25-T50d-pay-c100-3000,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",no edge left,3000,-2426,-2901,-2926,2115,88.7,2.4,7.5,2968,2968,44.3,0
+L50-T50d-pay-c100-3000,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",no edge left,3000,-2430,-2459,-2635,-1901,91.3,2.2,9.2,2999,2999,78.8,438
 T25-L25-pay-c100-3000,Topstep 25K static every 5; Lucid 25K after the first payout,no edge left,3000,-2453,-2478,-3000,-612,90.8,3.0,10.4,3000,3000,76.3,418
-T50n-L25-pay-c100-3000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",no edge left,3000,-2396,-2418,-2518,1577,88.1,2.2,7.0,2945,2945,83.5,481
-T50d-L25-pay-c100-3000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",no edge left,3000,-2425,-2451,-2615,-395,90.4,2.1,8.2,2975,2975,80.1,448
-T150n-L25-pay-c100-3000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",no edge left,3000,-2458,-2467,-2977,-2433,97.2,2.3,30.9,2977,2977,56.2,412
+T50n-L25-pay-c100-3000,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",no edge left,3000,-2396,-2418,-2517,1640,88.0,2.2,7.0,2945,2945,83.5,481
+T50d-L25-pay-c100-3000,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",no edge left,3000,-2425,-2451,-2615,-286,90.4,2.1,8.2,2975,2975,80.0,449
+T150n-L25-pay-c100-3000,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",no edge left,3000,-2458,-2467,-2977,-2432,97.2,2.3,30.9,2977,2977,56.2,412
 L25-T25-five-c100-none,Lucid 25K every 3; Topstep 25K static at five open,no edge left,,-2055,-4120,-8020,11931,75.5,2.8,0.0,5432,8350,0.0,0
 L25-T50d-pay-c100-none,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout",no edge left,,-2359,-4861,-8112,29446,73.7,2.8,0.0,5835,8450,43.3,-219
 L50-T50d-pay-c100-none,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout",no edge left,,-2635,-6264,-10598,43524,72.1,2.4,0.0,7938,11290,35.9,-1614
@@ -111,31 +111,31 @@ T25-L25-pay-c100-none,Topstep 25K static every 5; Lucid 25K after the first payo
 T50n-L25-pay-c100-none,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout",no edge left,,-1902,-4238,-8715,20634,73.5,2.4,0.0,6270,9595,48.4,-108
 T50d-L25-pay-c100-none,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout",no edge left,,-1959,-5206,-9447,36547,72.2,2.4,0.0,6970,10200,42.2,-724
 T150n-L25-pay-c100-none,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout",no edge left,,-3386,-8867,-11824,1554,89.5,4.6,1.1,9847,12366,13.8,-4249
-L25-T25-five-full-topstep-gone,Lucid 25K every 3; Topstep 25K static at five open,"the full edge, Topstep ends it after $50,000",3000,16028,124503,23521,209026,6.3,1.3,0.2,1257,2968,0.0,0
-L25-T50d-pay-full-topstep-gone,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout","the full edge, Topstep ends it after $50,000",3000,29492,131562,23967,212743,6.8,1.3,0.2,1308,2968,58.6,2448
-L50-T50d-pay-full-topstep-gone,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout","the full edge, Topstep ends it after $50,000",3000,31953,132120,-2443,212741,14.6,1.2,0.8,1588,2999,59.5,4674
-T25-L25-pay-full-topstep-gone,Topstep 25K static every 5; Lucid 25K after the first payout,"the full edge, Topstep ends it after $50,000",3000,17451,117614,2510,199623,9.8,1.5,0.4,1500,3000,41.4,-4236
-T50n-L25-pay-full-topstep-gone,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout","the full edge, Topstep ends it after $50,000",3000,24799,121994,-2395,201859,10.3,1.2,0.7,1425,2945,45.6,-1980
-T50d-L25-pay-full-topstep-gone,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout","the full edge, Topstep ends it after $50,000",3000,30735,130666,-2428,211600,10.5,1.2,0.8,1360,2975,56.3,2128
-T150n-L25-pay-full-topstep-gone,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout","the full edge, Topstep ends it after $50,000",3000,15627,103859,-2476,191374,27.9,1.3,6.9,1832,2977,33.6,-13504
-L25-T25-five-c50-topstep-gone,Lucid 25K every 3; Topstep 25K static at five open,"half of the edge gone, Topstep ends it after $50,000",3000,1328,6167,-2916,103366,39.9,1.9,1.8,2666,2968,0.0,0
-L25-T50d-pay-c50-topstep-gone,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout","half of the edge gone, Topstep ends it after $50,000",3000,1424,10512,-2917,112637,41.3,1.9,1.8,2716,2968,52.9,6
-L50-T50d-pay-c50-topstep-gone,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout","half of the edge gone, Topstep ends it after $50,000",3000,2170,6950,-2488,115101,46.4,1.6,2.4,2999,2999,67.2,460
-T25-L25-pay-c50-topstep-gone,Topstep 25K static every 5; Lucid 25K after the first payout,"half of the edge gone, Topstep ends it after $50,000",3000,506,1495,-2494,96984,48.4,2.2,3.0,2925,3000,53.8,382
-T50n-L25-pay-c50-topstep-gone,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout","half of the edge gone, Topstep ends it after $50,000",3000,3067,7714,-2437,103891,41.3,1.6,2.0,2565,2945,61.8,479
-T50d-L25-pay-c50-topstep-gone,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout","half of the edge gone, Topstep ends it after $50,000",3000,2691,11014,-2469,109357,40.8,1.6,3.0,2550,2975,64.2,456
-T150n-L25-pay-c50-topstep-gone,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout","half of the edge gone, Topstep ends it after $50,000",3000,-1772,-2447,-2977,85016,66.2,1.8,16.1,2977,2977,41.5,-98
-L25-T25-five-full-lucid-gone,Lucid 25K every 3; Topstep 25K static at five open,"the full edge, Lucid ends it after $50,000",3000,15501,116466,4925,213018,6.2,1.3,0.2,1257,2968,0.0,0
-L25-T50d-pay-full-lucid-gone,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout","the full edge, Lucid ends it after $50,000",3000,24635,130540,24454,228731,7.1,1.3,0.2,1308,2968,66.6,12204
-L50-T50d-pay-full-lucid-gone,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout","the full edge, Lucid ends it after $50,000",3000,27956,126854,-2443,231268,15.2,1.2,0.8,1588,2999,65.0,11526
-T25-L25-pay-full-lucid-gone,Topstep 25K static every 5; Lucid 25K after the first payout,"the full edge, Lucid ends it after $50,000",3000,17177,116898,1311,213426,9.8,1.5,0.4,1500,3000,53.8,496
-T50n-L25-pay-full-lucid-gone,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout","the full edge, Lucid ends it after $50,000",3000,22870,122745,-2396,215286,10.4,1.2,0.7,1425,2945,58.7,4220
-T50d-L25-pay-full-lucid-gone,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout","the full edge, Lucid ends it after $50,000",3000,26814,129225,-2429,221626,10.7,1.2,0.8,1360,2975,66.2,11726
-T150n-L25-pay-full-lucid-gone,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout","the full edge, Lucid ends it after $50,000",3000,15263,100318,-2476,202761,28.5,1.3,6.9,2061,2977,41.7,-5968
-L25-T25-five-c50-lucid-gone,Lucid 25K every 3; Topstep 25K static at five open,"half of the edge gone, Lucid ends it after $50,000",3000,1328,4181,-2916,102942,38.4,1.9,1.8,2666,2968,0.0,0
-L25-T50d-pay-c50-lucid-gone,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout","half of the edge gone, Lucid ends it after $50,000",3000,1424,9208,-2918,116960,45.4,1.9,1.8,2767,2968,54.9,10
-L50-T50d-pay-c50-lucid-gone,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout","half of the edge gone, Lucid ends it after $50,000",3000,2143,2007,-2488,120893,49.2,1.6,2.4,2999,2999,67.0,460
-T25-L25-pay-c50-lucid-gone,Topstep 25K static every 5; Lucid 25K after the first payout,"half of the edge gone, Lucid ends it after $50,000",3000,506,1682,-2494,100339,48.4,2.2,3.0,3000,3000,55.9,402
-T50n-L25-pay-c50-lucid-gone,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout","half of the edge gone, Lucid ends it after $50,000",3000,3067,2853,-2438,109538,42.8,1.6,2.0,2945,2945,64.7,486
-T50d-L25-pay-c50-lucid-gone,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout","half of the edge gone, Lucid ends it after $50,000",3000,2691,11093,-2470,118899,44.3,1.6,3.0,2805,2975,67.8,464
-T150n-L25-pay-c50-lucid-gone,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout","half of the edge gone, Lucid ends it after $50,000",3000,-1772,-2448,-2977,92288,68.0,1.8,16.1,2977,2977,42.2,-95
+L25-T25-five-full-topstep-gone,Lucid 25K every 3; Topstep 25K static at five open,"the full edge, Topstep ends it after $50,000",3000,16028,124503,23521,209246,6.3,1.3,0.2,1257,2968,0.0,0
+L25-T50d-pay-full-topstep-gone,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout","the full edge, Topstep ends it after $50,000",3000,29492,131562,24106,212743,7.0,1.3,0.2,1308,2968,58.6,2303
+L50-T50d-pay-full-topstep-gone,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout","the full edge, Topstep ends it after $50,000",3000,31953,131918,-2445,212690,14.9,1.2,0.8,1588,2999,59.4,4385
+T25-L25-pay-full-topstep-gone,Topstep 25K static every 5; Lucid 25K after the first payout,"the full edge, Topstep ends it after $50,000",3000,17451,117614,2510,199623,9.8,1.5,0.4,1500,3000,41.3,-4244
+T50n-L25-pay-full-topstep-gone,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout","the full edge, Topstep ends it after $50,000",3000,24810,121694,-2395,201859,10.3,1.2,0.7,1425,2945,45.6,-1994
+T50d-L25-pay-full-topstep-gone,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout","the full edge, Topstep ends it after $50,000",3000,30817,130748,-2429,211600,10.5,1.2,0.8,1360,2975,56.5,2095
+T150n-L25-pay-full-topstep-gone,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout","the full edge, Topstep ends it after $50,000",3000,15627,103641,-2476,191374,28.0,1.3,6.9,1832,2977,33.7,-13342
+L25-T25-five-c50-topstep-gone,Lucid 25K every 3; Topstep 25K static at five open,"half of the edge gone, Topstep ends it after $50,000",3000,1328,6229,-2915,103366,39.9,1.9,1.8,2666,2968,0.0,0
+L25-T50d-pay-c50-topstep-gone,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout","half of the edge gone, Topstep ends it after $50,000",3000,1378,10512,-2916,112637,41.2,1.9,1.8,2716,2968,53.2,7
+L50-T50d-pay-c50-topstep-gone,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout","half of the edge gone, Topstep ends it after $50,000",3000,2143,7125,-2488,115101,46.5,1.6,2.4,2999,2999,67.3,462
+T25-L25-pay-c50-topstep-gone,Topstep 25K static every 5; Lucid 25K after the first payout,"half of the edge gone, Topstep ends it after $50,000",3000,506,1495,-2494,96984,48.4,2.2,3.0,2925,3000,53.7,374
+T50n-L25-pay-c50-topstep-gone,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout","half of the edge gone, Topstep ends it after $50,000",3000,3065,7714,-2438,103964,41.3,1.6,2.0,2565,2945,62.0,480
+T50d-L25-pay-c50-topstep-gone,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout","half of the edge gone, Topstep ends it after $50,000",3000,2688,11014,-2469,109357,40.8,1.6,3.0,2550,2975,64.3,458
+T150n-L25-pay-c50-topstep-gone,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout","half of the edge gone, Topstep ends it after $50,000",3000,-1768,-2447,-2977,85016,66.1,1.8,16.1,2977,2977,41.4,-149
+L25-T25-five-full-lucid-gone,Lucid 25K every 3; Topstep 25K static at five open,"the full edge, Lucid ends it after $50,000",3000,15501,116443,4886,213004,6.2,1.3,0.2,1257,2968,0.0,0
+L25-T50d-pay-full-lucid-gone,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout","the full edge, Lucid ends it after $50,000",3000,24635,130540,24306,228731,7.2,1.3,0.2,1308,2968,66.5,12154
+L50-T50d-pay-full-lucid-gone,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout","the full edge, Lucid ends it after $50,000",3000,27906,126767,-2446,230876,15.4,1.2,0.8,1588,2999,64.9,11493
+T25-L25-pay-full-lucid-gone,Topstep 25K static every 5; Lucid 25K after the first payout,"the full edge, Lucid ends it after $50,000",3000,17177,116898,1311,213426,9.8,1.5,0.4,1500,3000,53.9,496
+T50n-L25-pay-full-lucid-gone,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout","the full edge, Lucid ends it after $50,000",3000,22870,122726,-2396,215394,10.3,1.2,0.7,1425,2945,58.9,4321
+T50d-L25-pay-full-lucid-gone,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout","the full edge, Lucid ends it after $50,000",3000,26779,129242,-2429,221626,10.6,1.2,0.8,1360,2975,66.4,11745
+T150n-L25-pay-full-lucid-gone,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout","the full edge, Lucid ends it after $50,000",3000,15263,100193,-2476,203045,28.6,1.3,6.9,2061,2977,41.8,-6036
+L25-T25-five-c50-lucid-gone,Lucid 25K every 3; Topstep 25K static at five open,"half of the edge gone, Lucid ends it after $50,000",3000,1328,4145,-2915,102942,38.3,1.9,1.8,2666,2968,0.0,0
+L25-T50d-pay-c50-lucid-gone,"Lucid 25K every 3; Topstep 50K, daily limit after the first payout","half of the edge gone, Lucid ends it after $50,000",3000,1378,9208,-2917,116960,45.5,1.9,1.8,2767,2968,55.2,11
+L50-T50d-pay-c50-lucid-gone,"Lucid 50K every 5; Topstep 50K, daily limit after the first payout","half of the edge gone, Lucid ends it after $50,000",3000,2118,1631,-2487,121604,49.4,1.6,2.4,2999,2999,67.0,460
+T25-L25-pay-c50-lucid-gone,Topstep 25K static every 5; Lucid 25K after the first payout,"half of the edge gone, Lucid ends it after $50,000",3000,506,1682,-2494,100339,48.4,2.2,3.0,3000,3000,55.8,402
+T50n-L25-pay-c50-lucid-gone,"Topstep 50K, no daily limit every 6; Lucid 25K after the first payout","half of the edge gone, Lucid ends it after $50,000",3000,3065,2853,-2438,109379,42.8,1.6,2.0,2945,2945,64.7,486
+T50d-L25-pay-c50-lucid-gone,"Topstep 50K, daily limit every 5; Lucid 25K after the first payout","half of the edge gone, Lucid ends it after $50,000",3000,2688,11093,-2470,119123,44.3,1.6,3.0,2805,2975,67.9,465
+T150n-L25-pay-c50-lucid-gone,"Topstep 150K, no daily limit every 14; Lucid 25K after the first payout","half of the edge gone, Lucid ends it after $50,000",3000,-1768,-2448,-2977,92393,68.0,1.8,16.1,2977,2977,42.4,-92

@@ -41,8 +41,22 @@ s_real_fast,257287,usd,"round 60 (results_r60/plans.txt): 205 real starts, a Luc
 s_real_now,232753,usd,"round 60 (results_r60/plans.txt): 205 real starts, today's plan, typical 3 years, no call-ups"
 s_seed_lo,156989,usd,"results_r60/seeds.txt: typical 3 years of a Lucid 25K every 3 sessions (call-ups on) on twelve other sets of 2,000 random histories, the lowest"
 s_seed_hi,163442,usd,"results_r60/seeds.txt: typical 3 years of a Lucid 25K every 3 sessions (call-ups on) on twelve other sets of 2,000 random histories, the highest"
+m_ways,64,count,PREREG_R63.md: 8 paces x 4 limits on open accounts x 2 orders of who pays
+m_own,905,usd,"results_r63/thousand_near.csv: the middle of 2,000 histories, every 7 trading days, $1,000 of your own money, the full edge, your own money first until the business has $2,000"
+m_own_pay,402,usd,"results_r63/thousand_near.csv: the middle of 2,000 histories, every 7 trading days, $1,000 of your own money, the full edge, payouts first"
+m_miss,1.6,pct,"results_r63/thousand.csv: payouts first against your own money first, average money, 2019-22, no call-up, a quarter of the edge gone"
+m_daily,151310,usd,"results_r63/road_months.csv: the same plan with Topstep's daily loss limit from the 50K step on, month 36"
+m_under6,27.1,pct,"results_r63/road_months.csv: histories below what you put in after 6 months, the full edge"
+m_under12,23.4,pct,results_r63/road_months.csv: the same after 12 months
+t_always_full,96,pct,"results_r60/index_moves.json: a Lucid 25K every 3 trading days and no limit on your own money, half index fund and half own account, share that reaches $1 million within ten years, the full edge"
+t_always_quarter,55,pct,"results_r60/index_moves.json: a Lucid 25K every 3 trading days and no limit on your own money, half index fund and half own account, share that reaches $1 million within ten years, a quarter of it gone"
+t_first_full,79,pct,"results_r63/ten.csv: $1,000 of your own money, every 7 trading days, payouts first after the first payout, half index fund and half own account, share that reaches $1 million within ten years, the full edge"
+t_first_quarter,38,pct,"results_r63/ten.csv: $1,000 of your own money, every 7 trading days, payouts first after the first payout, half index fund and half own account, share that reaches $1 million within ten years, a quarter of it gone"
 f_loses_conf,8.3,pct,"results_r62/order.csv: 2022-26 histories with call-ups, Topstep 50K after the first payout, share that ends with a loss"
-f_loses_conf_ref,5.5,pct,results_r62/order.csv: the same for the plan's order
+f_loses_conf_ref,5.6,pct,results_r62/order.csv: the same for the plan's order
+f_loses_other_lo,43.2,pct,"results_r62/order_info.csv, a limit of $1,000 on your own money, full edge, share of 2,000 histories that ends with a loss: the best other first account"
+f_loses_other_hi,64.4,pct,"results_r62/order_info.csv, a limit of $1,000 on your own money, full edge, share of 2,000 histories that ends with a loss: the worst other first account"
+f_loses_l25,31.5,pct,"results_r62/order_info.csv, a limit of $1,000 on your own money, full edge, share of 2,000 histories that ends with a loss: the Lucid 25K every 3 trading days"
 w_tests,49460,count,round 59 (results_r59/design.txt): every version and its exact opposite
 w_design_pct,17,pct,"round 59 (results_r59/design.txt): versions as published that made money after costs, 2011-22"
 w_test_pct,24,pct,"round 59 (results_r59/test.txt): the same, 2023-26"
@@ -62,4 +76,4 @@ g_now_broke,3.4,pct,"round 61 (results_r61/plan.txt): today's plan, share of the
 p_shuffled_y3,186987,usd,"round 61 (results_r61/shuffled.txt): today's plan on 2,000 reshuffled histories, typical 3 years, no call-ups"
 p_shuffled_p10,23248,usd,"round 61 (results_r61/shuffled.txt): the same, worst tenth"
 p_shuffled_broke,4.8,pct,"round 61 (results_r61/shuffled.txt): the same, share that goes broke"
-n_rounds,62,count,"rounds of research since the first review (README, Verdict)"
+n_rounds,63,count,"rounds of research since the first review (README, Verdict)"

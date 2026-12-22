@@ -1,81 +1,81 @@
 id,pocket_buys,every,second,joins,call_ups,part,year1_usd,three_years_usd,worst_tenth_usd,best_tenth_usd,loses_pct,first_payout_month,never_paid_pct,own_usd,own_90_usd,better_pct,median_diff_usd,passes
-L25-T25-five,Lucid 25K,3,Topstep 25K static,at five open,no,design,13546,382303,20243,679471,7.0,1.4,0.5,1308,2922,0.0,0,
-L25-T25-pay,Lucid 25K,3,Topstep 25K static,after the first payout,no,design,13400,382485,24578,682676,6.9,1.4,0.5,1308,2917,20.8,0,no
-L25-T50n-five,Lucid 25K,3,"Topstep 50K, no daily limit",at five open,no,design,24075,395377,91866,674059,6.0,1.4,0.5,1257,2867,60.6,11744,yes
-L25-T50n-pay,Lucid 25K,3,"Topstep 50K, no daily limit",after the first payout,no,design,23928,393888,91759,675594,6.0,1.4,0.5,1257,2822,60.7,11406,yes
-L25-T50d-five,Lucid 25K,3,"Topstep 50K, daily limit",at five open,no,design,35642,458490,132427,747989,6.5,1.4,0.5,1308,2917,81.8,47842,yes
-L25-T50d-pay,Lucid 25K,3,"Topstep 50K, daily limit",after the first payout,no,design,34892,458057,129544,746861,6.7,1.4,0.5,1308,2917,81.6,46851,yes
-L50-T25-five,Lucid 50K,5,Topstep 25K static,at five open,no,design,18887,407910,-2439,696308,13.2,1.3,0.7,1411,2999,58.6,8069,no
-L50-T25-pay,Lucid 50K,5,Topstep 25K static,after the first payout,no,design,23571,412392,-2444,704367,13.4,1.3,0.7,1499,2999,61.1,10851,no
-L50-T50n-five,Lucid 50K,5,"Topstep 50K, no daily limit",at five open,no,design,25977,401763,-2439,683993,13.5,1.3,0.7,1411,2999,59.6,14998,no
-L50-T50n-pay,Lucid 50K,5,"Topstep 50K, no daily limit",after the first payout,no,design,33195,415238,-2445,696840,14.3,1.3,0.7,1499,2999,61.7,18216,no
-L50-T50d-five,Lucid 50K,5,"Topstep 50K, daily limit",at five open,no,design,32894,448651,-2440,730759,14.3,1.3,0.7,1499,2999,68.9,34547,no
-L50-T50d-pay,Lucid 50K,5,"Topstep 50K, daily limit",after the first payout,no,design,42361,458349,-2440,750395,14.9,1.3,0.7,1499,2999,73.3,46899,no
-T25-L25-five,Topstep 25K static,5,Lucid 25K,at five open,no,design,13529,374962,-2453,681629,10.8,1.7,0.5,1575,3000,50.4,240,no
-T25-L25-pay,Topstep 25K static,5,Lucid 25K,after the first payout,no,design,14063,376415,-2456,686245,11.2,1.7,0.5,1500,3000,50.5,325,no
-T50n-L25-five,"Topstep 50K, no daily limit",6,Lucid 25K,at five open,no,design,23739,391635,38970,667140,9.1,1.4,0.6,1235,2945,53.1,2098,no
-T50n-L25-pay,"Topstep 50K, no daily limit",6,Lucid 25K,after the first payout,no,design,27049,413290,5016,683561,9.7,1.4,0.6,1330,2945,58.2,11173,no
-T50d-L25-five,"Topstep 50K, daily limit",5,Lucid 25K,at five open,no,design,34845,465676,138631,762052,6.7,1.3,0.5,1275,2975,76.4,60439,yes
-T50d-L25-pay,"Topstep 50K, daily limit",5,Lucid 25K,after the first payout,no,design,37164,467642,130571,756122,7.4,1.3,0.5,1275,2975,77.3,61653,yes
-T150n-L25-five,"Topstep 150K, no daily limit",14,Lucid 25K,at five open,no,design,11237,373439,-2461,696305,25.0,1.4,5.0,2061,2977,50.4,413,no
-T150n-L25-pay,"Topstep 150K, no daily limit",14,Lucid 25K,after the first payout,no,design,19304,400340,-2467,699775,22.2,1.4,5.0,1603,2977,54.9,4929,no
-L25-T25-five,Lucid 25K,3,Topstep 25K static,at five open,no,confirmation,17453,309671,40423,596330,5.4,1.2,0.2,1257,2817,0.0,0,
-L25-T25-pay,Lucid 25K,3,Topstep 25K static,after the first payout,no,confirmation,17613,307452,44080,598730,5.3,1.2,0.2,1257,2817,22.4,0,no
-L25-T50n-five,Lucid 25K,3,"Topstep 50K, no daily limit",at five open,no,confirmation,19769,309002,28142,587869,6.4,1.2,0.2,1232,2867,56.2,3810,no
-L25-T50n-pay,Lucid 25K,3,"Topstep 50K, no daily limit",after the first payout,no,confirmation,19928,308629,34758,586187,6.2,1.2,0.2,1257,2867,55.8,3764,no
-L25-T50d-five,Lucid 25K,3,"Topstep 50K, daily limit",at five open,no,confirmation,28354,344685,42785,647174,7.6,1.2,0.2,1308,2968,72.3,25142,no
-L25-T50d-pay,Lucid 25K,3,"Topstep 50K, daily limit",after the first payout,no,confirmation,28383,343970,41010,645712,7.8,1.2,0.2,1308,2968,71.8,23912,no
-L50-T25-five,Lucid 50K,5,Topstep 25K static,at five open,no,confirmation,18124,312964,-2425,610853,10.8,1.2,0.4,1499,2999,54.4,1126,no
-L50-T25-pay,Lucid 50K,5,Topstep 25K static,after the first payout,no,confirmation,22062,315511,-2432,613552,11.6,1.2,0.4,1499,2999,58.8,3802,no
-L50-T50n-five,Lucid 50K,5,"Topstep 50K, no daily limit",at five open,no,confirmation,20815,312144,-2438,604981,14.1,1.2,0.4,1499,2999,54.5,1843,no
-L50-T50n-pay,Lucid 50K,5,"Topstep 50K, no daily limit",after the first payout,no,confirmation,25341,321387,-2445,611677,15.7,1.2,0.4,1588,2999,57.7,6927,no
-L50-T50d-five,Lucid 50K,5,"Topstep 50K, daily limit",at five open,no,confirmation,25193,325388,-2450,636248,15.2,1.2,0.4,1588,2999,62.8,15178,no
-L50-T50d-pay,Lucid 50K,5,"Topstep 50K, daily limit",after the first payout,no,confirmation,32352,333580,-2449,651917,16.4,1.2,0.4,1588,2999,68.3,24032,no
+L25-T25-five,Lucid 25K,3,Topstep 25K static,at five open,no,design,13546,381634,17249,679471,7.1,1.4,0.5,1308,2922,0.0,0,
+L25-T25-pay,Lucid 25K,3,Topstep 25K static,after the first payout,no,design,13400,382485,23382,682676,7.0,1.4,0.5,1308,2917,20.7,0,no
+L25-T50n-five,Lucid 25K,3,"Topstep 50K, no daily limit",at five open,no,design,24075,395377,89086,674059,6.2,1.4,0.5,1257,2867,60.6,11498,yes
+L25-T50n-pay,Lucid 25K,3,"Topstep 50K, no daily limit",after the first payout,no,design,23928,393888,88181,675594,6.2,1.4,0.5,1257,2822,60.6,11172,yes
+L25-T50d-five,Lucid 25K,3,"Topstep 50K, daily limit",at five open,no,design,35642,458490,131717,746879,6.6,1.4,0.5,1308,2917,81.6,47127,yes
+L25-T50d-pay,Lucid 25K,3,"Topstep 50K, daily limit",after the first payout,no,design,34892,458057,127848,746127,6.7,1.4,0.5,1308,2917,81.5,46461,yes
+L50-T25-five,Lucid 50K,5,Topstep 25K static,at five open,no,design,19271,408171,-2437,700262,13.0,1.3,0.7,1411,2999,59.1,8275,no
+L50-T25-pay,Lucid 50K,5,Topstep 25K static,after the first payout,no,design,23683,413968,-2444,704983,13.5,1.3,0.7,1499,2999,61.3,11122,no
+L50-T50n-five,Lucid 50K,5,"Topstep 50K, no daily limit",at five open,no,design,26382,401170,-2439,683993,13.5,1.3,0.7,1411,2999,59.9,15105,no
+L50-T50n-pay,Lucid 50K,5,"Topstep 50K, no daily limit",after the first payout,no,design,33345,415505,-2444,696840,14.4,1.3,0.7,1499,2999,61.8,18989,no
+L50-T50d-five,Lucid 50K,5,"Topstep 50K, daily limit",at five open,no,design,33073,448651,-2440,730759,14.1,1.3,0.7,1499,2999,69.3,35697,no
+L50-T50d-pay,Lucid 50K,5,"Topstep 50K, daily limit",after the first payout,no,design,42243,457964,-2440,750211,14.8,1.3,0.7,1499,2999,73.4,47298,no
+T25-L25-five,Topstep 25K static,5,Lucid 25K,at five open,no,design,13529,374962,-2453,681629,10.8,1.7,0.5,1575,3000,50.4,302,no
+T25-L25-pay,Topstep 25K static,5,Lucid 25K,after the first payout,no,design,14063,376415,-2456,686245,11.2,1.7,0.5,1500,3000,50.5,347,no
+T50n-L25-five,"Topstep 50K, no daily limit",6,Lucid 25K,at five open,no,design,23978,390895,42617,667140,9.0,1.4,0.6,1235,2945,53.3,2313,no
+T50n-L25-pay,"Topstep 50K, no daily limit",6,Lucid 25K,after the first payout,no,design,27049,413369,6478,683561,9.7,1.4,0.6,1330,2945,58.3,11173,no
+T50d-L25-five,"Topstep 50K, daily limit",5,Lucid 25K,at five open,no,design,34845,465676,138631,762052,6.7,1.3,0.5,1275,2975,76.4,60526,yes
+T50d-L25-pay,"Topstep 50K, daily limit",5,Lucid 25K,after the first payout,no,design,37109,467330,130004,756122,7.5,1.3,0.5,1275,2975,77.3,61778,yes
+T150n-L25-five,"Topstep 150K, no daily limit",14,Lucid 25K,at five open,no,design,11272,371907,-2460,694376,25.4,1.4,5.0,2061,2977,50.1,309,no
+T150n-L25-pay,"Topstep 150K, no daily limit",14,Lucid 25K,after the first payout,no,design,19361,400340,-2467,700207,22.2,1.4,5.0,1603,2977,54.9,4886,no
+L25-T25-five,Lucid 25K,3,Topstep 25K static,at five open,no,confirmation,17421,309671,38657,596330,5.5,1.2,0.2,1257,2817,0.0,0,
+L25-T25-pay,Lucid 25K,3,Topstep 25K static,after the first payout,no,confirmation,17547,308126,43401,598730,5.4,1.2,0.2,1257,2817,22.4,0,no
+L25-T50n-five,Lucid 25K,3,"Topstep 50K, no daily limit",at five open,no,confirmation,19801,309325,26317,586417,6.5,1.2,0.2,1232,2867,56.2,3861,no
+L25-T50n-pay,Lucid 25K,3,"Topstep 50K, no daily limit",after the first payout,no,confirmation,20019,308701,32996,586187,6.2,1.2,0.2,1257,2867,55.8,3764,no
+L25-T50d-five,Lucid 25K,3,"Topstep 50K, daily limit",at five open,no,confirmation,28336,344685,41827,647174,7.7,1.2,0.2,1308,2968,72.1,25106,no
+L25-T50d-pay,Lucid 25K,3,"Topstep 50K, daily limit",after the first payout,no,confirmation,28383,343970,41010,645712,7.8,1.2,0.2,1308,2968,71.5,23812,no
+L50-T25-five,Lucid 50K,5,Topstep 25K static,at five open,no,confirmation,18340,312964,-2415,612488,10.5,1.2,0.4,1499,2999,54.9,1519,no
+L50-T25-pay,Lucid 50K,5,Topstep 25K static,after the first payout,no,confirmation,22062,316862,-2432,613552,11.4,1.2,0.4,1499,2999,59.2,4181,no
+L50-T50n-five,Lucid 50K,5,"Topstep 50K, no daily limit",at five open,no,confirmation,21220,311776,-2435,604751,13.9,1.2,0.4,1499,2999,54.8,2503,no
+L50-T50n-pay,Lucid 50K,5,"Topstep 50K, no daily limit",after the first payout,no,confirmation,25492,321563,-2443,612076,15.8,1.2,0.4,1588,2999,57.7,6813,no
+L50-T50d-five,Lucid 50K,5,"Topstep 50K, daily limit",at five open,no,confirmation,25331,325228,-2447,635337,15.3,1.2,0.4,1588,2999,62.9,15178,no
+L50-T50d-pay,Lucid 50K,5,"Topstep 50K, daily limit",after the first payout,no,confirmation,32150,333151,-2449,651917,16.6,1.2,0.4,1588,2999,68.2,23474,no
 T25-L25-five,Topstep 25K static,5,Lucid 25K,at five open,no,confirmation,18165,296907,5721,600728,8.3,1.6,0.2,1425,3000,48.1,-937,no
 T25-L25-pay,Topstep 25K static,5,Lucid 25K,after the first payout,no,confirmation,19090,300888,5648,607113,8.5,1.6,0.2,1425,3000,48.6,-734,no
-T50n-L25-five,"Topstep 50K, no daily limit",6,Lucid 25K,at five open,no,confirmation,17163,299222,1520,580228,9.7,1.2,0.4,1330,2945,48.0,-2345,no
-T50n-L25-pay,"Topstep 50K, no daily limit",6,Lucid 25K,after the first payout,no,confirmation,21927,309808,-2397,595370,10.8,1.2,0.4,1425,2945,53.4,526,no
-T50d-L25-five,"Topstep 50K, daily limit",5,Lucid 25K,at five open,no,confirmation,23619,333298,-2426,648680,11.3,1.3,0.7,1445,2975,64.2,18577,no
-T50d-L25-pay,"Topstep 50K, daily limit",5,Lucid 25K,after the first payout,no,confirmation,26524,334983,-2436,648658,12.7,1.3,0.7,1445,2975,65.7,21416,no
-T150n-L25-five,"Topstep 150K, no daily limit",14,Lucid 25K,at five open,no,confirmation,3472,169018,-2518,555294,37.3,1.4,7.4,2748,2977,30.6,-53122,no
-T150n-L25-pay,"Topstep 150K, no daily limit",14,Lucid 25K,after the first payout,no,confirmation,11671,258418,-2507,582235,31.0,1.4,7.4,2061,2977,39.5,-18718,no
-L25-T25-five,Lucid 25K,3,Topstep 25K static,at five open,yes,design,13296,220423,8942,381052,7.0,1.4,0.5,1308,2968,0.0,0,
-L25-T25-pay,Lucid 25K,3,Topstep 25K static,after the first payout,yes,design,12911,218136,11041,380902,7.0,1.4,0.5,1308,2917,21.1,0,no
-L25-T50n-five,Lucid 25K,3,"Topstep 50K, no daily limit",at five open,yes,design,20620,241731,37711,400971,6.2,1.4,0.5,1257,2867,64.2,12513,yes
-L25-T50n-pay,Lucid 25K,3,"Topstep 50K, no daily limit",after the first payout,yes,design,20334,241261,39083,401386,6.3,1.4,0.5,1257,2867,63.8,11825,yes
-L25-T50d-five,Lucid 25K,3,"Topstep 50K, daily limit",at five open,yes,design,27000,256136,67920,417066,6.6,1.4,0.5,1308,2917,72.5,25257,yes
-L25-T50d-pay,Lucid 25K,3,"Topstep 50K, daily limit",after the first payout,yes,design,26844,255853,63591,417885,6.7,1.4,0.5,1308,2917,73.0,25434,yes
-L50-T25-five,Lucid 50K,5,Topstep 25K static,at five open,yes,design,18375,233449,-2439,398529,13.2,1.3,0.7,1411,2999,58.0,5739,no
-L50-T25-pay,Lucid 50K,5,Topstep 25K static,after the first payout,yes,design,21455,236576,-2444,403077,13.6,1.3,0.7,1499,2999,60.5,9095,no
-L50-T50n-five,Lucid 50K,5,"Topstep 50K, no daily limit",at five open,yes,design,22504,245215,-2440,407358,13.6,1.3,0.7,1411,2999,62.8,14492,no
-L50-T50n-pay,Lucid 50K,5,"Topstep 50K, no daily limit",after the first payout,yes,design,25783,248086,-2445,409693,14.5,1.3,0.7,1499,2999,66.1,18847,no
-L50-T50d-five,Lucid 50K,5,"Topstep 50K, daily limit",at five open,yes,design,26874,251496,-2440,416378,14.5,1.3,0.7,1499,2999,65.5,19954,no
-L50-T50d-pay,Lucid 50K,5,"Topstep 50K, daily limit",after the first payout,yes,design,32096,258091,-2441,421319,15.1,1.3,0.7,1499,2999,69.5,26326,no
-T25-L25-five,Topstep 25K static,5,Lucid 25K,at five open,yes,design,13123,213553,-2454,381569,11.1,1.7,0.5,1575,3000,46.1,-3830,no
-T25-L25-pay,Topstep 25K static,5,Lucid 25K,after the first payout,yes,design,13789,214670,-2456,385517,11.4,1.7,0.5,1538,3000,47.0,-2518,no
-T50n-L25-five,"Topstep 50K, no daily limit",6,Lucid 25K,at five open,yes,design,19793,231143,4456,391569,9.2,1.4,0.6,1235,2945,54.7,2982,no
-T50n-L25-pay,"Topstep 50K, no daily limit",6,Lucid 25K,after the first payout,yes,design,23777,241158,725,397387,10.0,1.4,0.6,1330,2945,59.2,8436,no
-T50d-L25-five,"Topstep 50K, daily limit",5,Lucid 25K,at five open,yes,design,26740,252312,64105,412093,6.9,1.3,0.5,1275,2975,68.0,24542,yes
-T50d-L25-pay,"Topstep 50K, daily limit",5,Lucid 25K,after the first payout,yes,design,28289,254959,60816,414465,7.6,1.3,0.5,1275,2975,69.1,24696,no
-T150n-L25-five,"Topstep 150K, no daily limit",14,Lucid 25K,at five open,yes,design,10156,179607,-2463,353132,26.5,1.4,5.0,2061,2977,35.2,-24897,no
-T150n-L25-pay,"Topstep 150K, no daily limit",14,Lucid 25K,after the first payout,yes,design,17949,213019,-2468,374555,23.1,1.4,5.0,1603,2977,45.6,-5532,no
-L25-T25-five,Lucid 25K,3,Topstep 25K static,at five open,yes,confirmation,16282,185810,15540,339496,5.5,1.2,0.2,1257,2817,0.0,0,
-L25-T25-pay,Lucid 25K,3,Topstep 25K static,after the first payout,yes,confirmation,16527,187333,18328,341357,5.5,1.2,0.2,1257,2817,22.2,0,no
-L25-T50n-five,Lucid 25K,3,"Topstep 50K, no daily limit",at five open,yes,confirmation,17747,188231,8558,347565,6.9,1.2,0.2,1257,2917,51.2,13,no
-L25-T50n-pay,Lucid 25K,3,"Topstep 50K, no daily limit",after the first payout,yes,confirmation,18031,188604,10114,346101,6.7,1.2,0.2,1257,2872,50.9,10,no
-L25-T50d-five,Lucid 25K,3,"Topstep 50K, daily limit",at five open,yes,confirmation,22088,198322,14857,362761,8.1,1.2,0.2,1308,2968,60.6,7841,no
-L25-T50d-pay,Lucid 25K,3,"Topstep 50K, daily limit",after the first payout,yes,confirmation,22462,198090,12829,358579,8.3,1.2,0.2,1308,2968,59.9,7408,no
-L50-T25-five,Lucid 50K,5,Topstep 25K static,at five open,yes,confirmation,17368,188374,-2426,345584,11.1,1.2,0.4,1499,2999,53.4,504,no
-L50-T25-pay,Lucid 50K,5,Topstep 25K static,after the first payout,yes,confirmation,19913,191319,-2433,345910,11.8,1.2,0.4,1499,2999,58.0,3228,no
-L50-T50n-five,Lucid 50K,5,"Topstep 50K, no daily limit",at five open,yes,confirmation,18448,191967,-2440,347917,14.6,1.2,0.4,1499,2999,53.0,480,no
-L50-T50n-pay,Lucid 50K,5,"Topstep 50K, no daily limit",after the first payout,yes,confirmation,21634,192836,-2446,350018,15.9,1.2,0.4,1588,2999,56.0,3249,no
-L50-T50d-five,Lucid 50K,5,"Topstep 50K, daily limit",at five open,yes,confirmation,20998,197472,-2451,356547,15.7,1.2,0.4,1588,2999,57.0,3650,no
-L50-T50d-pay,Lucid 50K,5,"Topstep 50K, daily limit",after the first payout,yes,confirmation,25738,198260,-2450,363250,16.8,1.2,0.4,1676,2999,60.3,8278,no
+T50n-L25-five,"Topstep 50K, no daily limit",6,Lucid 25K,at five open,no,confirmation,17154,299581,2182,580228,9.6,1.2,0.4,1330,2945,48.2,-2287,no
+T50n-L25-pay,"Topstep 50K, no daily limit",6,Lucid 25K,after the first payout,no,confirmation,21977,309808,-2397,595370,10.9,1.2,0.4,1425,2945,53.7,530,no
+T50d-L25-five,"Topstep 50K, daily limit",5,Lucid 25K,at five open,no,confirmation,23794,332892,-2427,648680,11.6,1.3,0.7,1445,2975,64.2,18265,no
+T50d-L25-pay,"Topstep 50K, daily limit",5,Lucid 25K,after the first payout,no,confirmation,26531,334504,-2437,648658,13.0,1.3,0.7,1445,2975,65.8,21369,no
+T150n-L25-five,"Topstep 150K, no daily limit",14,Lucid 25K,at five open,no,confirmation,3472,169287,-2529,556023,37.4,1.4,7.4,2748,2977,31.1,-52990,no
+T150n-L25-pay,"Topstep 150K, no daily limit",14,Lucid 25K,after the first payout,no,confirmation,11713,258418,-2507,582799,31.0,1.4,7.4,2061,2977,39.6,-18319,no
+L25-T25-five,Lucid 25K,3,Topstep 25K static,at five open,yes,design,13296,220400,6753,381052,7.2,1.4,0.5,1308,2968,0.0,0,
+L25-T25-pay,Lucid 25K,3,Topstep 25K static,after the first payout,yes,design,12911,218136,10610,380902,7.0,1.4,0.5,1308,2917,21.0,0,no
+L25-T50n-five,Lucid 25K,3,"Topstep 50K, no daily limit",at five open,yes,design,20620,241731,35988,400971,6.3,1.4,0.5,1257,2867,64.3,12508,yes
+L25-T50n-pay,Lucid 25K,3,"Topstep 50K, no daily limit",after the first payout,yes,design,20334,241261,35800,401386,6.5,1.4,0.5,1257,2867,63.8,11803,yes
+L25-T50d-five,Lucid 25K,3,"Topstep 50K, daily limit",at five open,yes,design,27000,256058,66871,417066,6.7,1.4,0.5,1308,2917,72.4,25066,yes
+L25-T50d-pay,Lucid 25K,3,"Topstep 50K, daily limit",after the first payout,yes,design,26844,255686,61816,417885,6.8,1.4,0.5,1308,2917,73.0,25359,yes
+L50-T25-five,Lucid 50K,5,Topstep 25K static,at five open,yes,design,18699,233449,-2438,400174,13.0,1.3,0.7,1411,2999,58.4,5805,no
+L50-T25-pay,Lucid 50K,5,Topstep 25K static,after the first payout,yes,design,21602,236977,-2444,403169,13.7,1.3,0.7,1499,2999,60.8,9330,no
+L50-T50n-five,Lucid 50K,5,"Topstep 50K, no daily limit",at five open,yes,design,22799,244955,-2440,407345,13.7,1.3,0.7,1411,2999,63.1,14408,no
+L50-T50n-pay,Lucid 50K,5,"Topstep 50K, no daily limit",after the first payout,yes,design,25893,248380,-2445,409693,14.6,1.3,0.7,1499,2999,66.1,18671,no
+L50-T50d-five,Lucid 50K,5,"Topstep 50K, daily limit",at five open,yes,design,27242,251496,-2441,416378,14.3,1.3,0.7,1499,2999,65.8,20176,no
+L50-T50d-pay,Lucid 50K,5,"Topstep 50K, daily limit",after the first payout,yes,design,32141,258091,-2441,421319,15.0,1.3,0.7,1499,2999,69.7,26660,no
+T25-L25-five,Topstep 25K static,5,Lucid 25K,at five open,yes,design,13123,213553,-2454,381569,11.1,1.7,0.5,1575,3000,46.2,-3730,no
+T25-L25-pay,Topstep 25K static,5,Lucid 25K,after the first payout,yes,design,13789,214670,-2456,385517,11.4,1.7,0.5,1538,3000,47.1,-2419,no
+T50n-L25-five,"Topstep 50K, no daily limit",6,Lucid 25K,at five open,yes,design,19890,231471,5370,391569,9.1,1.4,0.6,1235,2945,54.9,2995,no
+T50n-L25-pay,"Topstep 50K, no daily limit",6,Lucid 25K,after the first payout,yes,design,23777,241046,901,397387,9.9,1.4,0.6,1330,2945,59.2,8344,no
+T50d-L25-five,"Topstep 50K, daily limit",5,Lucid 25K,at five open,yes,design,26683,252124,64105,412093,6.9,1.3,0.5,1275,2975,68.2,24542,yes
+T50d-L25-pay,"Topstep 50K, daily limit",5,Lucid 25K,after the first payout,yes,design,28317,254959,60060,414465,7.7,1.3,0.5,1275,2975,69.2,24678,yes
+T150n-L25-five,"Topstep 150K, no daily limit",14,Lucid 25K,at five open,yes,design,10156,178106,-2462,353132,26.8,1.4,5.0,2061,2977,35.1,-24872,no
+T150n-L25-pay,"Topstep 150K, no daily limit",14,Lucid 25K,after the first payout,yes,design,17949,212799,-2467,374555,23.1,1.4,5.0,1603,2977,45.6,-5416,no
+L25-T25-five,Lucid 25K,3,Topstep 25K static,at five open,yes,confirmation,16230,185424,14310,339496,5.6,1.2,0.2,1257,2817,0.0,0,
+L25-T25-pay,Lucid 25K,3,Topstep 25K static,after the first payout,yes,confirmation,16458,187182,17188,341357,5.5,1.2,0.2,1257,2817,22.4,0,no
+L25-T50n-five,Lucid 25K,3,"Topstep 50K, no daily limit",at five open,yes,confirmation,17806,188231,8477,347565,7.0,1.2,0.2,1257,2917,51.1,13,no
+L25-T50n-pay,Lucid 25K,3,"Topstep 50K, no daily limit",after the first payout,yes,confirmation,18119,188604,9545,346101,6.8,1.2,0.2,1257,2872,50.8,10,no
+L25-T50d-five,Lucid 25K,3,"Topstep 50K, daily limit",at five open,yes,confirmation,22088,198193,14374,362887,8.2,1.2,0.2,1308,2968,60.5,7918,no
+L25-T50d-pay,Lucid 25K,3,"Topstep 50K, daily limit",after the first payout,yes,confirmation,22462,198031,12829,358579,8.3,1.2,0.2,1308,2968,59.8,7451,no
+L50-T25-five,Lucid 50K,5,Topstep 25K static,at five open,yes,confirmation,17549,188755,-2424,345584,10.8,1.2,0.4,1499,2999,53.8,655,no
+L50-T25-pay,Lucid 50K,5,Topstep 25K static,after the first payout,yes,confirmation,19898,192712,-2434,347775,11.7,1.2,0.4,1499,2999,58.2,3228,no
+L50-T50n-five,Lucid 50K,5,"Topstep 50K, no daily limit",at five open,yes,confirmation,18658,191850,-2437,347658,14.4,1.2,0.4,1499,2999,53.4,493,no
+L50-T50n-pay,Lucid 50K,5,"Topstep 50K, no daily limit",after the first payout,yes,confirmation,21634,192858,-2444,350018,16.1,1.2,0.4,1588,2999,56.3,3288,no
+L50-T50d-five,Lucid 50K,5,"Topstep 50K, daily limit",at five open,yes,confirmation,21137,197031,-2449,354613,15.8,1.2,0.4,1588,2999,57.1,3800,no
+L50-T50d-pay,Lucid 50K,5,"Topstep 50K, daily limit",after the first payout,yes,confirmation,25772,197951,-2449,362393,17.0,1.2,0.4,1676,2999,60.2,8216,no
 T25-L25-five,Topstep 25K static,5,Lucid 25K,at five open,yes,confirmation,17550,179583,3279,333947,8.6,1.6,0.2,1425,3000,44.0,-3456,no
-T25-L25-pay,Topstep 25K static,5,Lucid 25K,after the first payout,yes,confirmation,18536,180812,2870,334525,8.8,1.6,0.2,1425,3000,46.2,-2142,no
-T50n-L25-five,"Topstep 50K, no daily limit",6,Lucid 25K,at five open,yes,confirmation,16410,176348,-918,331385,10.4,1.2,0.4,1330,2945,41.4,-6654,no
-T50n-L25-pay,"Topstep 50K, no daily limit",6,Lucid 25K,after the first payout,yes,confirmation,20449,180272,-2400,336358,11.3,1.2,0.4,1425,2945,46.7,-3112,no
-T50d-L25-five,"Topstep 50K, daily limit",5,Lucid 25K,at five open,yes,confirmation,20543,189708,-2428,347568,11.8,1.3,0.7,1445,2975,55.5,2295,no
-T50d-L25-pay,"Topstep 50K, daily limit",5,Lucid 25K,after the first payout,yes,confirmation,22979,193061,-2439,348690,13.3,1.3,0.7,1445,2975,56.5,3373,no
-T150n-L25-five,"Topstep 150K, no daily limit",14,Lucid 25K,at five open,yes,confirmation,3457,72932,-2518,286432,38.9,1.4,7.4,2748,2977,20.5,-53195,no
-T150n-L25-pay,"Topstep 150K, no daily limit",14,Lucid 25K,after the first payout,yes,confirmation,11647,138600,-2507,317867,32.3,1.4,7.4,2061,2977,31.1,-22237,no
+T25-L25-pay,Topstep 25K static,5,Lucid 25K,after the first payout,yes,confirmation,18536,180812,2870,334525,8.8,1.6,0.2,1425,3000,46.3,-2120,no
+T50n-L25-five,"Topstep 50K, no daily limit",6,Lucid 25K,at five open,yes,confirmation,16382,176447,-528,331385,10.3,1.2,0.4,1330,2945,41.8,-6575,no
+T50n-L25-pay,"Topstep 50K, no daily limit",6,Lucid 25K,after the first payout,yes,confirmation,20457,180493,-2400,336358,11.4,1.2,0.4,1425,2945,46.8,-3097,no
+T50d-L25-five,"Topstep 50K, daily limit",5,Lucid 25K,at five open,yes,confirmation,20678,189341,-2431,348970,12.0,1.3,0.7,1445,2975,55.6,2308,no
+T50d-L25-pay,"Topstep 50K, daily limit",5,Lucid 25K,after the first payout,yes,confirmation,22844,192758,-2439,348973,13.6,1.3,0.7,1445,2975,56.6,3443,no
+T150n-L25-five,"Topstep 150K, no daily limit",14,Lucid 25K,at five open,yes,confirmation,3457,72633,-2529,286499,39.0,1.4,7.4,2748,2977,20.6,-53028,no
+T150n-L25-pay,"Topstep 150K, no daily limit",14,Lucid 25K,after the first payout,yes,confirmation,11694,138600,-2507,317867,32.3,1.4,7.4,2061,2977,31.3,-22012,no

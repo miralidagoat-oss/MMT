@@ -1,0 +1,5 @@
+id,edge,three_years_usd,worst_tenth_usd,best_tenth_usd,never_paid_pct,loses_pct,payouts_first_loses_pct
+full,As in 2019 to 2026,119977,-900,246397,5.0,21.8,17.8
+c25,A quarter gone,24526,-915,168199,9.7,40.5,35.9
+c50,Half gone,-880,-956,91506,14.0,64.7,60.8
+c100,None left,-899,-956,-869,27.9,93.8,92.8

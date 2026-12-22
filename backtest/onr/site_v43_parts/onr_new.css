@@ -31,3 +31,22 @@ ul.onr-list, .onr-notes ul { list-style: disc; }
 .onr-table.onr-stack td { display: block; border: 0; padding: 0; min-width: 0; }
 .onr-stack td + td::before { content: attr(data-l); display: block; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
 }
+.onr-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--cds-gap-md); min-width: 0; }
+@container (min-width: 700px) { .onr-shots { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); } }
+.onr-shots.onr-shots-phone { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+.onr-shot { appearance: none; padding: 0; margin: 0; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); overflow: hidden; cursor: pointer; min-width: 0; }
+.onr-shot:hover { border-color: var(--color-fg-muted); }
+.onr-shot:focus-visible, .onr-bigbox:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.onr-shot img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: contain; object-position: top; }
+.onr-shots-phone .onr-shot img { aspect-ratio: 1 / 2; }
+.onr-big { box-sizing: border-box; inset: 0; margin: auto; width: min(1260px, 100vw - 16px); max-width: none; height: calc(100vh - 16px); max-height: none; padding: 0; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); }
+.onr-big[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.onr-big::backdrop { background: rgb(0 0 0 / 0.6); }
+.onr-bigbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cds-gap-sm); padding: var(--cds-pad-sm) var(--cds-pad-lg); border-bottom: 1px solid var(--color-border-line); }
+.onr-bigkeys { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
+.onr-bigkeys .onr-tab { border-color: var(--color-border-line); }
+.onr-bigkeys .onr-tab[aria-pressed="true"] { color: var(--color-fg); background: var(--color-panel); }
+.onr-bigbox { overflow: auto; min-width: 0; padding: var(--cds-pad-sm); }
+.onr-bigbox img { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.onr-real .onr-bigbox img { max-width: none; }
+@media print { #pictures { display: none !important; } }

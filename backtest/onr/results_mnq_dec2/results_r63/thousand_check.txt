@@ -1,0 +1,1 @@
+Round 63's check: 64 plans x 2 parts x 3 settings x 12 histories, and the unrepaired limit on 48 each; 714,816 figures (money, own money, payouts and fees after every month, first payout, evaluations bought), the limit reached in 2,941 histories: 0 histories differ from the plain Python version

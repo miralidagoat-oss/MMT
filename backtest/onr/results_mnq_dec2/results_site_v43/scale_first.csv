@@ -1,8 +1,8 @@
 id,buys,year1_usd,three_years_usd,loses_pct,quarter_three_years_usd,quarter_loses_pct
-L25-T25-five,"Lucid 25K every 3 trading days, then Topstep's 25K (the plan)",15427,199845,6.5,87274,17.8
-L25-T50d-pay,"Lucid 25K every 3, Topstep 50K with the daily limit after the first payout",24758,219524,7.2,111484,22.2
-L50-T50d-pay,Lucid 50K every 5,27887,219801,15.2,107106,31.2
+L25-T25-five,"Lucid 25K every 3 trading days, then Topstep's 25K (the plan's order)",15427,199556,6.5,87405,17.8
+L25-T50d-pay,"Lucid 25K every 3, Topstep 50K with the daily limit after the first payout",24758,219746,7.3,111635,22.1
+L50-T50d-pay,Lucid 50K every 5,27832,219807,15.4,107531,31.2
 T25-L25-pay,Topstep 25K static every 5,17177,191855,10.0,79579,25.0
-T50n-L25-pay,Topstep 50K without the daily limit every 6,22870,204953,10.6,92590,23.3
-T50d-L25-pay,Topstep 50K with the daily limit every 5,26493,216212,10.7,108003,25.9
-T150n-L25-pay,Topstep 150K without the daily limit every 14,15263,163519,29.2,-2428,53.3
+T50n-L25-pay,Topstep 50K without the daily limit every 6,22870,204953,10.6,93022,23.2
+T50d-L25-pay,Topstep 50K with the daily limit every 5,26487,215992,10.7,108103,25.9
+T150n-L25-pay,Topstep 150K without the daily limit every 14,15263,162384,29.3,-2428,53.2

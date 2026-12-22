@@ -6,6 +6,12 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 63 (Dec 22 2026): your $1,000. One Lucid 25K evaluation every 7 trading days, 19 in all, then stop.** 63 other ways to use it were tested
+  and none passes.
+  - With the edge of 2019-26 a typical 3 years make $119,977, and 21.8% of the histories end with a loss. With a quarter of the edge gone it is
+    $24,526 and 40.5%, with half gone a lost $880 and 64.7%.
+  - My first figures for small limits were wrong, mostly too low: the simulated business stopped buying when your own money was used up, even
+    with a payout in hand. The advice for every limit is the same.
 - **Everything checked again (Dec 22 2026): the indicator, the backtest and the plan's code hold. Some of my answers did
   not.**
   - On a funded account the first-hour orders go on both sides only when there was no drive. After a drive, only on the
@@ -18,7 +24,7 @@ futures, including several Lucid accounts side by side.
   - With $5,000 you can lose, buy a Lucid evaluation every 3 trading days instead of 7. With $3,000 every 5. With $2,000 or
     less stay at every 7.
   - With a pocket that always pays again, every 3 instead of every 7 lifts the typical 3 years from $132,570 to $158,906. With a
-    hard limit of $1,000 (every 7) they are $114,855, and 24% of the histories end with a loss.
+    hard limit of $1,000 (every 7) they are $119,977, and 22% of the histories end with a loss.
   - Every 3 days with a quarter of the edge gone makes $79,583, with half gone $18,519, with none it loses $4,049.
   - The prop firms level off at about $75,000-100,000 a year. Getting really rich takes your own money compounding outside
     them, and an edge that lasts.
@@ -32,8 +38,8 @@ futures, including several Lucid accounts side by side.
   - 17% of the versions made money in 2011-22, 24% in 2023-26, 10% in both.
   - The best survivor is gold's night range breakout: 13 of 16 years up on spot prices, and the same result on real
     futures since July 2024.
-- **Website v43 (Dec 22 2026): it opens with your trading day and how to scale, and Research lists every correction.** See
-  *Website v43* below.
+- **Website v43 (Dec 22 2026): it opens with your trading day and your $1,000 step by step, Research lists every correction, and Pictures shows
+  every page as a picture.** See *Website v43* below.
 - **Round 58 (Dec 17 2026): the funded drive as a simple bracket instead of the pyramid fails badly; the pyramid stays.**
   - In your plan (corrected rebuilt data, Dec 22), the typical 3 years fell from $283,950 to $81,435, and broke rose from
     2.0% to 12.7%.
@@ -509,8 +515,8 @@ futures, including several Lucid accounts side by side.
 ## Everything checked again, and what was wrong (Dec 22 2026; `audit_quotes.py`, `funded_day.py`, `today_plan.py`, `meter_update.py`, `r60_check.py` → `results_mnq_dec2/results_audit/`)
 
 You asked for every mistake. The indicator, the backtest and the plan's code came through: no bug that changes a
-published result. Some things I told you in chat since Dec 14, some website text and two firm rules did not. Corrections
-first.
+published result. The new money simulator of rounds 60 to 62 had two, both fixed the same day (see "Numbers that were off").
+Some things I told you in chat since Dec 14, some website text and two firm rules were wrong too. Corrections first.
 
 **Do this differently** (all from my answers of Dec 17):
 
@@ -532,6 +538,7 @@ first.
 | The broken-meter "has been drifting down" | I hadn't run it. It stood at 0.505 on Dec 16, fell to 0 on Dec 17 and is at 0.007 of 2.203 now |
 | A day like Dec 17's drive | One as big comes once a year (7 in 7 years), 80% as big 2.9 times a year, half as big 11.4 times a year. Those 11 days make 182% of the drive's profit; all other drives together lose |
 | The 3-year figures of rounds 60 to 62 as first written (the morning of Dec 22, also on the first Scaling page) | Each random history stopped 7 trading days before its 36 months were over (770 days instead of 777), so they were mostly 1 to 3% too low, at most 8%. Rerun in full: every verdict is the same. Year 1, year 2, the ten years and the 205 real starts weren't touched |
+| Round 60: with a $1,000 limit on your own money, a typical 3 years make $114,855 and 23.9% of the histories end with a loss | $119,977 and 21.8%. Once your own money was used up, the simulated business bought nothing until it had $2,000, even with a payout in hand. Every figure for a limit up to $3,000 is rerun; the advice is the same (round 63) |
 | Round 58: the plan falls from $271,508 to $66,998 with a simple bracket | $283,950 to $81,435 on the corrected data. Same verdict: the pyramid stays |
 | Dec 17's $1,500-2,000 is "most of the way" to a payout | The money is the easy part. A payout needs 5 separate days of $100 or more |
 
@@ -596,6 +603,85 @@ far" and "P&L right after your last payout" at 0 on a fresh account.
 **Holidays:** Thursday Dec 24 is a half day (futures close at 10:15 AM PT): no drive, no first hour. Friday Dec 25 is
 closed; trading is back Sunday Dec 27 at 3 PM PT. No session on the evening of Dec 31 and none on Jan 1; back Sunday Jan 3.
 
+## Round 63: the best way to use your $1,000 (Dec 22 2026; `PREREG_R63.md`, `r63_thousand.py`, `r63_check.py` → `results_mnq_dec2/results_r63/`)
+
+You said $1,000 is what you can lose completely. That is 19 Lucid 25K evaluations at $50.30 ($955.70), counted from Dec 22. 64 ways to use
+them were tested, all from where you are now: a purchase every 1 to 21 trading days; at most 1, 2, 3 or 5 Lucid accounts open until the
+first payout; and after it either your own money first (until the business has $2,000) or payouts first. With a limit this small the middle
+history says too little, so the rule, fixed before any run, compares the average over all histories, failures included, and the share that ends
+with a loss. A plan had to be at least as good as today's on both and clearly better on one (3% more, or 2 points fewer losses) in all four settings:
+the full edge and a quarter of it gone, each with and without Topstep's call-up.
+
+**None of the other 63 ways passes, so the pace stays: one Lucid 25K every 7 trading days, at most 5 Lucid accounts open until the first
+payout.** What $1,000 does at that pace (2,000 histories of 36 months from all sessions, call-ups on, after tax, your own money subtracted):
+
+| The edge | Average | Typical | 1 in 10 below | 1 in 10 above | Never a payout | Ends with a loss | The same, payouts first |
+|---|---|---|---|---|---|---|---|
+| As in 2019-26 | $119,533 | $119,977 | −$900 | $246,397 | 5.0% | 21.8% | 17.8% |
+| A quarter gone | $58,926 | $24,526 | −$915 | $168,199 | 9.7% | 40.5% | 35.9% |
+| Half gone | $21,846 | −$880 | −$956 | $91,506 | 14.0% | 64.7% | 60.8% |
+| None left | $364 | −$899 | −$956 | −$869 | 27.9% | 93.8% | 92.8% |
+
+- **Faster loses more often, slower makes less.** With the full edge, every 3 instead of every 7 ends with a loss in 31.2% instead of
+  21.8% for 0.5% more on average. Every 14 ends with one in 18.4%, for 10.8% less.
+- **The $1,000 is a bet on the edge.** With half of it gone the typical result is a lost $880, with none left 94% lose. No way of buying
+  changes that.
+- **The dates.** Bought on Dec 22, the next ones are due on Jan 4, Jan 13, Jan 22 and Feb 2 (half days count). Without any payout the 19th
+  and last is bought about June 21 2027.
+
+**When each step comes with your $1,000** (every 7 trading days, as now: the share of histories that get there within 36 months, and the middle month
+of those that do):
+
+| Step | It starts when | Full edge | A quarter gone | Half gone |
+|---|---|---|---|---|
+| The first payout | a funded account has 5 days of $100 or more | 95%, month 1.3 | 90%, month 1.5 | 86%, month 1.8 |
+| The business pays for everything | it has $2,000 | 85%, month 4.7 | 72%, month 5.2 | 59%, month 5.7 |
+| Topstep 25K static ($75) | 5 Lucid accounts are open and the business can pay | 93%, month 4.9 | 87%, month 5.9 | 80%, month 7.2 |
+| Lucid 50K | 5 Topstep accounts are open, $3,000 spare | 82%, month 7.4 | 67%, month 8.4 | 50%, month 9.1 |
+| Topstep 50K | 5 Lucid accounts are open at 50K, $3,000 spare | 81%, month 9.1 | 66%, month 9.6 | 47%, month 10.7 |
+| Lucid 150K | 5 Topstep accounts are open at 50K, $5,400 spare | 79%, month 11.8 | 63%, month 13.1 | 42%, month 13.2 |
+| Topstep 150K, and the ORB leg on | 5 Lucid accounts are open at 150K, $5,400 spare | 79%, month 13.2 | 63%, month 14.3 | 41%, month 14.8 |
+| *Made a month, after tax: year 1 / 2 / 3* | | $462 / $3,238 / $4,230 | $136 / $192 / $12 | −$39 / $0 / $0 |
+
+- The first year is slow even when it works: after 6 months 27% of the full-edge histories are below what was put in, after 12 months 23%.
+- With Topstep's daily limit from the 50K step on, a typical 3 years make $151,310 instead of $119,977, and the last two steps come about half a month
+  sooner. With a quarter of the edge gone the average rises too ($72,106 against $58,926), but the middle history falls ($17,189 against $24,526).
+
+**Ten years with your $1,000** (every 7 trading days, call-ups on, 30% tax, nothing ever spent; typical, and in brackets how many histories
+reach $1 million; for information, looked at after the test):
+
+| What you do with the money that leaves the business | Full edge | A quarter gone | Half gone | None left |
+|---|---|---|---|---|
+| Keep it as cash | $638,203 (3%) | $294,447 (0%) | −$881 (0%) | −$899 (0%) |
+| Index fund, 7% a year on average | $758,810 (30%) | $328,382 (4%) | −$879 (0%) | −$899 (0%) |
+| **Half index fund, half own futures account** | **$2,321,302 (76%)** | **$532,006 (36%)** | **−$880 (3%)** | **−$899 (0%)** |
+| All in the own account, 1 MNQ a leg per $20,000 | $8,676,556 (78%) | $789,641 (49%) | −$881 (10%) | −$900 (0%) |
+| The same per $10,000 | $24,381,754 (79%) | $1,551,570 (55%) | −$882 (16%) | −$901 (0%) |
+
+- Half and half reaches $1 million in 76% of the full-edge histories and in 36% with a quarter of the edge gone. Most of the others run out of your
+  money early. Round 60 below says 96% and 55%: that is a pocket that can always pay again, buying every 3 sessions.
+- With payouts paying first it was 79% and 38%.
+- The warning of round 60 holds here too: don't read the millions as a forecast.
+
+**The closest miss, looked at after the test: let payouts pay first,** and use your own money only when the business hasn't got the price. At the
+same pace it ended with a loss 3 to 4 points less often in all four settings, but in one of them its average was 1.6% lower, so it
+failed the rule. On the later years (2022-26) it was better in all four (1.0% to 2.8% more on average, about 4 points fewer losses), and on the 205
+real starts 16.6% instead of 22.4% ended with a loss, with 5.8% more on average. In the middle history it used $402 of your own money instead
+of $905. I looked at those years after the test, so this is strong information, not proof. The plan changes only if you say so.
+Every 5 with at most 2 open and payouts first missed by less and held on the later years too, but on the real starts it ended with a loss more often
+(23.9%).
+
+**The flaw this round found.** In rounds 60 and 62 the simulated business bought nothing once your own money was used up, until it had $2,000 or the
+first nine months were over, even with a payout in hand. Nobody would do that, and it made small limits look worse than they are. With $1,000 at every 7 a typical
+3 years were $114,855 with 23.9% losses; repaired they are $119,977 with 21.8%. Tables without a limit aren't touched. Rounds 60 and 62 below carry
+the repaired figures.
+
+**Checks:** a second version of the business in plain Python against the simulator, on 12 histories of every plan in both parts and three
+settings (714,816 figures, the limit reached in 2,941 histories): 0 differ. With the repair switched off round 60's saved table of risks comes out
+byte for byte, and in the rerun table of limits every row without a limit is unchanged. This round's table and the table of limits agree on
+the 20 plans they share. The ten-year run gives round 60's own ten-year figures again when it gets round 60's plan, and the second version agrees on
+120 histories of ten years (57,840 figures, `r63_check.py ten`).
+
 ## Round 60: how to scale the money up (Dec 22 2026; `PREREG_R60.md`, `r60_sim.py`, `r60_scale.py` → `results_mnq_dec2/results_r60/`)
 
 You asked for the best way to scale. The whole business was simulated from where you really are: one funded Lucid 25K, no
@@ -621,29 +707,35 @@ on; "loss" is the share of histories that end the 3 years with less than you put
 
 | The edge | Your limit | Every 3: 3 years | Loss | Every 5: 3 years | Loss | Every 7 (as now): 3 years | Loss |
 |---|---|---|---|---|---|---|---|
-| As in 2019-26 | $500 | −$365 | 50.9% | $13,546 | 48.3% | $38,815 | 45.5% |
-|  | $1,000 | $111,690 | 32.1% | $111,378 | 28.3% | $114,855 | 23.9% |
-|  | $2,000 | $147,907 | 13.6% | $141,395 | 10.8% | $132,043 | 7.0% |
-|  | $3,000 | $157,087 | 6.4% | $144,581 | 3.4% | $132,570 | 2.5% |
+| As in 2019-26 | $500 | −$366 | 51.3% | $60,285 | 43.2% | $82,687 | 38.6% |
+|  | $1,000 | $117,177 | 31.2% | $123,163 | 25.1% | $119,977 | 21.8% |
+|  | $2,000 | $149,739 | 14.1% | $141,395 | 10.8% | $132,043 | 7.0% |
+|  | $3,000 | $157,087 | 6.5% | $144,581 | 3.4% | $132,570 | 2.5% |
 |  | $5,000 | $158,749 | 1.5% | $144,975 | 1.4% | $132,570 | 2.0% |
 |  | No limit | $158,906 | 1.0% | $144,975 | 1.3% | $132,570 | 2.0% |
-| A quarter gone | $500 | −$391 | 67.5% | −$385 | 66.1% | −$380 | 63.6% |
-|  | $1,000 | $123 | 50.0% | $4,090 | 47.7% | $16,849 | 42.4% |
-|  | $2,000 | $56,437 | 29.0% | $59,326 | 25.7% | $57,919 | 21.1% |
-|  | $3,000 | $73,301 | 17.2% | $70,857 | 14.0% | $62,669 | 11.7% |
+| A quarter gone | $500 | −$389 | 65.0% | −$383 | 64.1% | −$376 | 58.5% |
+|  | $1,000 | $2,561 | 48.9% | $7,889 | 45.2% | $24,526 | 40.5% |
+|  | $2,000 | $56,280 | 29.5% | $59,326 | 25.7% | $57,919 | 21.1% |
+|  | $3,000 | $73,892 | 17.3% | $70,857 | 14.0% | $62,669 | 11.7% |
 |  | $5,000 | $79,262 | 7.6% | $71,325 | 8.2% | $62,972 | 10.0% |
 |  | No limit | $79,583 | 6.7% | $71,325 | 8.1% | $62,972 | 10.0% |
-| Half gone | $500 | −$401 | 81.8% | −$396 | 80.0% | −$393 | 78.4% |
-|  | $1,000 | −$890 | 71.0% | −$885 | 68.8% | −$880 | 65.5% |
-|  | $2,000 | −$1,874 | 54.4% | −$485 | 50.5% | $2,233 | 46.0% |
+| Half gone | $500 | −$401 | 81.9% | −$399 | 79.6% | −$393 | 77.2% |
+|  | $1,000 | −$889 | 71.1% | −$884 | 67.7% | −$880 | 64.7% |
+|  | $2,000 | −$1,874 | 54.3% | −$485 | 50.5% | $2,233 | 46.0% |
 |  | $3,000 | $3,666 | 41.0% | $5,732 | 37.3% | $6,178 | 33.1% |
 |  | $5,000 | $16,346 | 27.2% | $11,836 | 28.0% | $7,178 | 30.2% |
 |  | No limit | $18,519 | 24.2% | $11,861 | 27.6% | $7,178 | 30.2% |
 
-- **A small limit is a real risk.** With $1,000 and the full edge, about 1 history in 4 ends with a loss at every 7 sessions, and
+- **A small limit is a real risk.** With $1,000 and the full edge, more than 1 history in 5 ends with a loss at every 7 sessions, and almost
   1 in 3 at every 3. Faster buying brings the first payout sooner, but the money is often gone before it comes.
-- **$5,000: every 3 beats every 7 on both counts. $3,000: every 5 is the middle way. $2,000 or less: every 7.**
+- **$5,000: every 3 beats every 7 on both counts. $3,000: every 5 is the middle way. $2,000 or less: every 7.** Your limit is $1,000,
+  so round 63 tested 64 ways to use it: every 7 stays.
+- **Slower than every 7 isn't better either.** With $1,000 every 10 makes $112,411 (20.9% end with a loss) and every 14 $105,105 (18.4%);
+  with a quarter of the edge gone $13,826 (41.7%) and $20,341 (37.1%).
 - With no edge left the money is lost at every pace: 73% to 98% of the histories end with a loss, whatever the limit.
+- **The first version of this table (earlier on Dec 22) was wrong for small limits.** Once your own money was used up, the simulated business
+  bought nothing until it had $2,000 or the first nine months were over, even with a payout in hand. Repaired, every 7 with $1,000 makes $119,977 instead of
+  $114,855 and ends with a loss in 21.8% instead of 23.9%. From $2,000 on hardly anything changes, and the advice is the same.
 - **Every other table of this section assumes a pocket that always pays again** while nothing is open. At every 3 sessions that took
   at most $2,968 in 9 of 10 histories, $10,513 in the worst.
 - Buying every 7 from your own money and every 3 once payouts pay was tested too: no difference (the median history makes $0 more).
@@ -663,7 +755,7 @@ on; "loss" is the share of histories that end the 3 years with less than you put
 | Old payout sizes, then the 250K Freedom | +$17,665 | +$34,394 | 4.9% | misses the same way |
 | Topstep's 25K as soon as there is $575 | $0 | $0 | 4.7% | no difference |
 | Twice / half the cash kept on hand | −$1,073 / $0 | $0 / $0 | 3.8% / 5.5% | no difference |
-| Your pocket stops at $1,000 | $0 | $0 | 4.5% | no difference |
+| Payouts take over once the business has $1,000, not $2,000 | $0 | $0 | 4.5% | no difference |
 | From 25K straight to 150K | −$47 | −$232 | 4.2% | no difference |
 | Gold in every other big account | −$45,651 | −$19,464 | 4.4% | worse |
 | Topstep's Challenges on the side | −$52,796 | −$52,078 | 9.9% | much worse |
@@ -749,7 +841,8 @@ of such months is typically 5.
 - **All accounts trade the same signals.** They win and lose on the same days, so ten accounts are one bet, ten times as big.
 - Payouts already received are yours. That is why the money should leave the business every month.
 
-**Ten years** (every 3 sessions, call-ups on, 30% tax, nothing ever spent; typical, worst tenth in brackets):
+**Ten years** (every 3 sessions with a pocket that can always pay again, call-ups on, 30% tax, nothing ever spent; typical, worst tenth in brackets;
+with your $1,000 see round 63):
 
 | What you do with the money that leaves the business | Full edge | A quarter gone | Half gone | All gone |
 |---|---|---|---|---|
@@ -802,25 +895,28 @@ be tested: six first purchases for your own money (each about $15-18 a session),
 Twenty orders, with a hard limit of $3,000 on your own money. The rule was fixed first: more money in at least half of the histories, a median
 difference above zero, and a loss at most 0.5 points more often, on 2019-22 and then on 2022-26 and on the 205 real starts.
 
-**None passes. The Lucid 25K stays the first purchase, and the plan's order stays as it is.** Five orders qualified on 2019-22. The best of
+**None passes. The Lucid 25K stays the first purchase, and the plan's order stays as it is.** Six orders qualified on 2019-22. The best of
 them buys Topstep's 50K with the daily limit right after the first payout, instead of Topstep's 25K static when five Lucid accounts are open.
-On 2022-26 it made more ($7,408 in the middle), but it ended with a loss in 8.3% against 5.5% of the histories.
-On the real starts it was $17,967 better, and 2.0% against 0.5% ended with a loss.
+On 2022-26 it made more ($7,451 in the middle), but it ended with a loss in 8.3% against 5.6% of the histories.
+On the real starts it was $17,967 better, and 2.0% against 0.5% ended with a loss. (All of this is the rerun with round 63's repair, see above.
+Before it, five orders qualified and the figures were slightly different, with the same verdict.)
 
 For information (all sessions, call-ups on, Topstep's daily limit from the 50K step on; from the third row on the best of each kind):
 
 | Your own money buys | Year 1 | 3 years | Ends with a loss | 3 years, a quarter of the edge gone | Ends with a loss |
 |---|---|---|---|---|---|
-| Lucid 25K every 3 sessions, Topstep 25K static at five open (the plan) | $15,427 | $199,845 | 6.5% | $87,274 | 17.8% |
-| Lucid 25K every 3, Topstep 50K with the daily limit after the first payout | $24,758 | $219,524 | 7.2% | $111,484 | 22.2% |
-| Lucid 50K every 5 | $27,887 | $219,801 | 15.2% | $107,106 | 31.2% |
+| Lucid 25K every 3 sessions, Topstep 25K static at five open (the plan's order) | $15,427 | $199,556 | 6.5% | $87,405 | 17.8% |
+| Lucid 25K every 3, Topstep 50K with the daily limit after the first payout | $24,758 | $219,746 | 7.3% | $111,635 | 22.1% |
+| Lucid 50K every 5 | $27,832 | $219,807 | 15.4% | $107,531 | 31.2% |
 | Topstep 25K static every 5 | $17,177 | $191,855 | 10.0% | $79,579 | 25.0% |
-| Topstep 50K without the daily limit every 6 | $22,870 | $204,953 | 10.6% | $92,590 | 23.3% |
-| Topstep 50K with the daily limit every 5 | $26,493 | $216,212 | 10.7% | $108,003 | 25.9% |
-| Topstep 150K without the daily limit every 14 | $15,263 | $163,519 | 29.2% | −$2,428 | 53.3% |
+| Topstep 50K without the daily limit every 6 | $22,870 | $204,953 | 10.6% | $93,022 | 23.2% |
+| Topstep 50K with the daily limit every 5 | $26,487 | $215,992 | 10.7% | $108,103 | 25.9% |
+| Topstep 150K without the daily limit every 14 | $15,263 | $162,384 | 29.3% | −$2,428 | 53.2% |
 
 - **A 50K account first (Lucid's or Topstep's) makes more in the typical history, and loses your money about twice as often.** Every
   failure eats more of the limit. Topstep's 25K or 150K first is worse on both counts.
+- **With a limit of $1,000 the gap is wider** (the same paces): starting with a bigger account or at Topstep
+  ended with a loss in 43.2% to 64.4% of the histories, the Lucid 25K in 31.5%.
 - **With a pocket that always pays again the second row is the better plan:** $221,615 against $202,121 in a typical 3 years, with a loss in
   1.0% of the histories either way. So the second firm's first account is worth another look when the first payout is there. That is
   information looked at after the test, not proof.
@@ -3010,21 +3106,24 @@ ONR_OD_K=0.05 python3 -I r21_check.py MNQ_DIR NQ1719_DIR results_mnq_dec2/result
 
 ## Website v43: your trading day, how to scale, and every correction (Dec 22 2026; `site_v43.py` → `results_mnq_dec2/results_site_v43/`, `site_v43/`)
 
-You asked for the website to be updated completely. It has nine tabs now, in this order:
+You asked for the website to be updated completely. It has ten tabs now, in this order:
 
 - **Today** (new, opens first): what to do and when in Pacific time, for an evaluation and for a funded account; what I told you wrong
   on Dec 17; a calculator that says which trades fit on any day, for any account size and cushion; the last seven overnight
   signals and what each made; the inputs to check on the funded chart; free phone alarms; the holidays.
-- **Scaling** (new): pick the most of your own money you can lose and see what each buying pace makes with it; the plan in five
-  steps; what to expect with the full edge and with a quarter, half or all of it gone; the road map by month; what can go
-  wrong; ten years; what your own money should buy first.
+- **Scaling** (new): your $1,000 step by step, with the odds for the full edge and for a quarter, half or all of it gone; the plan in five
+  steps; the road map and the money month by month for exactly that plan; what another limit on your own money would change. Then the study
+  behind it: every buying pace, what to expect with a pocket that always pays again, what can go wrong, ten years, what your own money
+  should buy first.
 - **Your plan, 5-year test, Topstep, Lucid, Every year, Details:** the pages of v42, corrected. The old front page is the
   "5-year test" now and says why it can't be bought like that any more. Topstep opens with its rules of December 2026 and
   what each does to the income.
 - **Research:** first everything that was wrong, then the web hunt with all 683 strategies one by one, gold, and one table of
-  all 62 rounds. The tests of Dec 3 to Dec 9 follow in full.
+  all 63 rounds. The tests of Dec 3 to Dec 9 follow in full.
+- **Pictures** (new, you asked for it): every page as a picture, on a computer, on a computer in dark colors and on a phone. They were taken
+  fresh from the corrected pages (`site_pictures.py`), because pictures from earlier in the day still showed the wrong $1,000 figures.
 
-`site_v43.py` writes 24 data files (23 new ones and Topstep's changed rules) from the result files of rounds 59 to 62 and of the audit. It stops if a figure isn't in this
+`site_v43.py` writes 26 data files (25 new ones and Topstep's changed rules) from the result files of rounds 59 to 63 and of the audit. It stops if a figure isn't in this
 README as typed, and checks that v42's data and page still rebuild unchanged.
 
 **Faults of the old pages that are fixed too:**
@@ -3039,10 +3138,11 @@ README as typed, and checks that v42's data and page still rebuild unchanged.
 - Every tab at 1200, 760 and 400 pixels, light and dark: no script error, no empty table, no sideways scrolling, no broken link.
 - The calculator against `account.py`: 6,237 settings, 0 differ. The table of limits on your own money against its file: 378 cells,
   0 differ.
-- The published page and its data read back: identical to the build. All 75 data files are there.
+- The published page and its data read back: identical to the build. All 77 data files are there.
 
 The first version (the morning of Dec 22) still had the 3-year figures that stopped 7 trading days early; they were replaced the
-same day (see "Everything checked again").
+same day (see "Everything checked again"). The next one had the wrong figures for small limits on your own money; they were replaced the same
+day too (see round 63).
 
 ```bash
 cd backtest/onr
