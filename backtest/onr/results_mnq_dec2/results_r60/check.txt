@@ -1,0 +1,10 @@
+Round 60, step 0: the plan's code checked against a second version written from the bars (data_res)
+
+1. brackets by search against bar by bar: 142,960 compared, 0 differ
+2. one-contract legs against engine.py / round 7: overnight 591, drive 1310, IB 1130, ORB 1310 sessions; largest difference $0.000000000; present in one version only: 0
+3. the business, 4 ways x 205 starts x 36 months: 45,100 figures compared, 0 differ (old code 86 s on 4 processes, new 3.8 s on one)
+   ladder: typical 3 years old $283,950, new $283,950; broke old 2.0%, new 2.0%
+   50K, $10,000: typical 3 years old $477,702, new $477,702; broke old 0.5%, new 0.5%
+   150K, $20,000: typical 3 years old $541,240, new $541,240; broke old 0.0%, new 0.0%
+   ladder + Tradeify: typical 3 years old $361,166, new $361,166; broke old 3.4%, new 3.4%
+   Tradeify's 150K step as its rule is written (five 50Ks open first; the old code skipped that when Topstep was at 150K already): typical 3 years $357,088. Not part of the user's plan.
