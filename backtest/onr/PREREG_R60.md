@@ -65,3 +65,17 @@ per $20,000 (a cautious size) or per $10,000, 30% tax on gains, for the full edg
 tenth after 3, 5, 10 years, and the share of histories that reach $100,000, $1 million, $10 million.
 
 Nothing here changes the forward test, the indicator or the instructions without the user's word.
+
+## Added after step 1 and before step 2 (Dec 22 2026; no plan had been run)
+
+Step 1 showed that a Topstep account lives much longer when less is taken out of it (the 150K without the daily limit pays at most
+$5,000 at a time and is worth more than the one with it, which pays up to $10,000), and that Topstep's 25K static makes more per $1 of
+fees than Lucid's 25K. So three more changes, judged like the others:
+
+| | Change |
+|---|---|
+| V14 | V1, but payouts stay at the old sizes (at most $2,000 at 50K, $5,000 at 150K) |
+| V15 | V14, then the 250K Freedom as the last step, payouts of at most $10,000 |
+| V16 | Topstep's 25K static as soon as the business has $575, not only when five Lucid accounts are open |
+
+V1, V2, V3, V14 and V15 exclude each other.

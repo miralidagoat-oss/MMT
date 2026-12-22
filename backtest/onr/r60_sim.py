@@ -85,8 +85,8 @@ NEW = {
     # half the balance up to $25,000 after five days of $1,000+
     "T250f": topstep(499.0, 0.0, 15000.0, 10000.0, 250, 10, 25000.0, 5400.0, dll=5000.0, permonth=5, days=90, qday=1000.0),
     # the 150K / 50K Combine with the daily loss limit bought at checkout: $30 / $10 a month less, payout caps doubled
-    "T150d": topstep(0.0, 199.0, 9000.0, 4500.0, 150, 10, 10000.0, 5400.0, dll=3000.0, orb=1),
-    "T50d": topstep(0.0, 85.0, 3000.0, 2000.0, 50, 6, 4000.0, 3000.0, dll=1000.0, orb=1),
+    "T150d": topstep(0.0, 199.0, 9000.0, 4500.0, 150, 10, 10000.0, 5400.0, dll=3000.0, permonth=20, orb=1),
+    "T50d": topstep(0.0, 85.0, 3000.0, 2000.0, 50, 6, 4000.0, 3000.0, dll=1000.0, permonth=20, orb=1),
     # static drawdown: the floor never trails (it sits at $0 after the first payout), 90 days, 5 a month of each size
     "T50s": topstep(149.0, 0.0, 4000.0, 2000.0, 40, 6, 8000.0, 3000.0, dll=1000.0, static=True, permonth=5, days=90),
     "T100s": topstep(199.0, 0.0, 8000.0, 4000.0, 100, 10, 10000.0, 5400.0, dll=2000.0, static=True, permonth=5, days=90),
@@ -651,7 +651,7 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
     2 a third firm (Tradeify), 3 Topstep's Challenges (their own five payout-round places).
     STEPS rows: (firm, from level, to level, firm g (or -1), g's level (-1: any), g's open accounts at its own type, cash, slot in
                  `when`, orb switch, firm h (or -1), h's lowest level): both firms' conditions must hold.
-    FP[f] = (join day: -1 = when firm 0 has five accounts open, 1e9 = never; cash needed to join; funded at once; accounts open at
+    FP[f] = (join day: -1 = when firm 0 has five accounts open, -2 = when firm 0 is past its first level, 1e9 = never; cash needed to join; funded at once; accounts open at
              once before / after the reserve step; lifetime gross payouts at which the firm calls the trader up to a live
              account (1e18: never); days until new funded accounts can start again there (1e6 or more: the firm is gone)).
     PRM: 0 tax, 1 pace (sessions between pocket purchases), 2 pocket until the business has this much after the first
@@ -860,7 +860,9 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
         for f in range(1, NF):
             if onf[f]:
                 continue
-            if FP[f, 0] < 0:
+            if FP[f, 0] == -2:
+                j = level[0] >= 1
+            elif FP[f, 0] < 0:
                 j = level[0] == 0 and _open_type(T, state, firm, typ, 0, LV[0, 0, 0], na) >= 5
             else:
                 j = dd >= FP[f, 0]
