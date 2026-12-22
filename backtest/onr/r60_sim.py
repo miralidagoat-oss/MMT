@@ -657,10 +657,13 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
     PRM: 0 tax, 1 pace (sessions between pocket purchases), 2 pocket until the business has this much after the first
          payout, 3 start cash, 4 start level (0 = the ladder), 5 funded Lucid 25Ks already open at the start, 6 days of the
          pace phase (273 = 9 months), 7 broke below this price, 8 pocket money at most (1e18: no limit), 9 pocket accounts
-         open at most in the pocket phase, 10 plan's evaluations bought while the pocket phase lasts (1: as published).
+         open at most in the pocket phase, 10 not used, 11 the firm of the accounts open at the start (0; 1 when firm 0 is
+         the other one) and 12 their account type + 1 (0: that firm's starting type) (both for round 62), 13 sessions
+         between firm 0's purchases that the business pays (0: as PRM 1).
     months: calendar-day offsets at which the running totals are stored. Returns (row, table, per-type counts)."""
     NF = LV.shape[0]
     tax, pace, latch_at, cash0 = PRM[0], int(PRM[1]), PRM[2], PRM[3]
+    pace_biz = int(PRM[13]) if PRM[13] > 0 else pace
     lucid25, topstep25 = LV[0, 0, 0], LV[1, 0, 0]
     state = np.zeros(MAXA, np.int64)
     firm = np.zeros(MAXA, np.int64)
@@ -673,7 +676,8 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
     na = 0
     clock = 0
     level = np.zeros(NF, np.int64)
-    onf = np.zeros(NF, np.bool_)
+    onf = np.zeros(NF, np.bool_)            # its accounts are traded
+    joined = np.zeros(NF, np.bool_)         # the plan buys there
     gone = np.zeros(NF, np.bool_)
     N = np.zeros(NF, np.int64)
     tot = np.zeros(NF, np.int64)
@@ -697,8 +701,11 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
             level[f], onf[f], N[f], tot[f] = int(PRM[4]), True, int(FP[f, 2]), int(FP[f, 4])
         own, reserve = False, True
         orb_on = PRM[4] >= 2
+    joined[:] = onf
+    home = int(PRM[11])
     for i in range(int(PRM[5])):
-        state[i], firm[i], typ[i], na = FUNDED, 0, lucid25, i + 1
+        state[i], firm[i], typ[i], na = FUNDED, home, LV[home, 0, 0] if PRM[12] == 0 else int(PRM[12]) - 1, i + 1
+        onf[home], N[home] = True, int(FP[home, 2])
     for k in range(k0, k1):
         r, d, mo = rec[k], cal[k], mon[k]
         dd = d - cal[k0]
@@ -725,7 +732,7 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
             if _open_n(state, firm, f, na) < room:
                 w = LV[f, level[f], 0]
                 if f == 0 and (own or (early and not big)):
-                    if k - last_lu >= pace:
+                    if k - last_lu >= min(pace, pace_biz):
                         if own:
                             c, pocket = lucid25, True
                         elif latch and spare >= _need(T, state, firm, typ, f, w, na, lucid25, topstep25):
@@ -734,6 +741,8 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
                             c = lucid25
                         elif level[f] == 0 or not latch:
                             c, pocket = lucid25, True
+                        if k - last_lu < (pace if pocket else pace_biz):
+                            c = -1
                 elif not own:
                     fw = int(T[w, FAM])
                     lim = bought_m[fw, 1] if bought_m[fw, 0] == mo else 0
@@ -760,6 +769,8 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
                             c = alt
                         break
             if c >= 0 and pocket and own_total + T[c, FLAT] + T[c, MONTHLY] > PRM[8]:
+                c = -1
+            if c >= 0 and bought_m[int(T[c, FAM]), 0] == mo and bought_m[int(T[c, FAM]), 1] >= T[c, PERMONTH]:
                 c = -1
             if c >= 0:
                 pr = T[c, FLAT] + T[c, MONTHLY]
@@ -816,10 +827,18 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
                 order[i] = -order[i]                    # visited
                 mm = T[typ[i], MONTHLY]
                 while mm > 0 and d >= born[i] + 30 * bills[i]:
-                    spare -= mm
+                    if own or (not latch and not big and spare < mm):   # a monthly price while the pocket pays (round 62)
+                        if own_total + mm > PRM[8]:
+                            state[i] = 0
+                            break
+                        own_total += mm
+                    else:
+                        spare -= mm
                     ev_total += mm
                     cnt[typ[i], 1] += mm
                     bills[i] += 1
+                if state[i] == 0:
+                    continue
                 s, _ = eval_step(D, T[typ[i]], st[i], r, d - born[i], slip, comm)
                 if s == 1:
                     state[i] = READY
@@ -858,7 +877,7 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
             continue
         # the other firms join
         for f in range(1, NF):
-            if onf[f]:
+            if joined[f]:
                 continue
             if FP[f, 0] == -2:
                 j = level[0] >= 1
@@ -867,39 +886,40 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
             else:
                 j = dd >= FP[f, 0]
             if j and spare >= FP[f, 1]:
-                onf[f], N[f], tot[f] = True, int(FP[f, 2]), int(FP[f, 4] if reserve else FP[f, 3])
+                onf[f] = joined[f] = True
+                N[f], tot[f] = int(FP[f, 2]), int(FP[f, 4] if reserve else FP[f, 3])
                 if when[10 + f] < 0:
                     when[10 + f] = dd
-        if onf[1] and not reserve and _open_n(state, firm, 1, na) >= 5:
+        if joined[1] and not reserve and _open_n(state, firm, 1, na) >= 5:
             reserve = True
             for f in range(NF):
-                if onf[f]:
+                if joined[f]:
                     tot[f] = int(FP[f, 4])
             if when[2] < 0:
                 when[2] = dd
         ok = np.zeros(STEPS.shape[0], np.bool_)
         for q in range(STEPS.shape[0]):
             g = int(STEPS[q, 3])
-            ok[q] = g < 0 or gone[g] or (onf[g] and (STEPS[q, 4] < 0 or level[g] == int(STEPS[q, 4])) and
+            ok[q] = g < 0 or gone[g] or (joined[g] and (STEPS[q, 4] < 0 or level[g] == int(STEPS[q, 4])) and
                                          _open_type(T, state, firm, typ, g, LV[g, level[g], 0], na) >= STEPS[q, 5])
             g = int(STEPS[q, 9])
-            ok[q] = ok[q] and (g < 0 or gone[g] or (onf[g] and level[g] >= int(STEPS[q, 10])))
+            ok[q] = ok[q] and (g < 0 or gone[g] or (joined[g] and level[g] >= int(STEPS[q, 10])))
         for q in range(STEPS.shape[0]):
             f = int(STEPS[q, 0])
-            if ok[q] and onf[f] and level[f] == int(STEPS[q, 1]) and spare >= STEPS[q, 6]:
+            if ok[q] and joined[f] and level[f] == int(STEPS[q, 1]) and spare >= STEPS[q, 6]:
                 level[f] = int(STEPS[q, 2])
                 if when[int(STEPS[q, 7])] < 0:
                     when[int(STEPS[q, 7])] = dd
                 if STEPS[q, 8] > 0:
                     orb_on = True
                     for i in range(na):
-                        if state[i] == FUNDED and firm[i] == 1 and T[typ[i], F_ORB] > 0:
+                        if state[i] == FUNDED and T[typ[i], F_ORB] > 0:     # only Topstep's 50K and 150K have it
                             orb[i] = 1
         # nothing open and nothing affordable: the ladder starts over from the pocket
         if (dd >= PRM[6] or big) and no == 0:
             can = False
             for f in range(NF):
-                if not onf[f] or gone[f]:
+                if not joined[f] or gone[f]:
                     continue
                 w = LV[f, level[f], 0]
                 for c in (w, LV[f, 0, 0]):
@@ -912,8 +932,8 @@ def run_plan(D, T, rec, cal, mon, k0, k1, LV, STEPS, FP, PRM, slip, comm, months
                 if spare < PRM[7]:
                     broke += 1
                 for f in range(NF):
-                    level[f], onf[f], N[f], tot[f] = 0, False, 0, 0
-                onf[0], N[0], tot[0] = True, int(FP[0, 2]), int(FP[0, 3])
+                    level[f], onf[f], joined[f], N[f], tot[f] = 0, False, False, 0, 0
+                onf[0], joined[0], N[0], tot[0] = True, True, int(FP[0, 2]), int(FP[0, 3])
                 own, reserve, big = True, False, False
     row = np.array([spare, own_total, gross, ev_total, taxed, float(restarts), float(broke), low_cash, first_pay, float(called),
                     float(maxopen), float(maxfund)])
@@ -953,7 +973,7 @@ NEVER = 1e9
 
 
 def base_prm():
-    p = np.zeros(12)
+    p = np.zeros(14)
     p[0], p[1], p[2], p[6], p[7], p[8], p[9] = 0.30, 7, 2000.0, 272.5, 50.30, 1e18, 5
     return p
 

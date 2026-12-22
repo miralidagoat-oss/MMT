@@ -1,0 +1,157 @@
+<section class="onr-page" id="today" role="tabpanel" aria-labelledby="tab-today" tabindex="-1">
+<div class="onr-pagehead">
+<h2>Your trading day</h2>
+<p>All times are Pacific. The numbers are from the end of the session on Monday, Dec 21 2026, and don't update by themselves. The indicator's panel always shows the current ones, and <a href="#fit">the calculator</a> works for any day.</p>
+</div>
+<div class="onr-panel" id="today-now">
+<h3>Right now: one trade a day on your funded Lucid 25K</h3>
+<p>The Nasdaq moves [[t_adr_r|count]] points on an average day. At that range a stop is expensive, and your account may risk $600 a day, so only one trade fits. Take the first one that shows up:</p>
+<ol class="onr-list">
+<li><b>3:10 PM, the overnight trade,</b> if the panel says BUY or SELL.</li>
+<li><b>6:35 AM, the drive,</b> if there was no overnight trade.</li>
+<li><b>7:30 AM, the first-hour orders,</b> if there was no drive either.</li>
+</ol>
+<p>That is about 4 trades a week. Two a day fit again once the range is 500 points or less (<a href="#fit">what fits</a>).</p>
+</div>
+<div class="onr-panel" id="today-wrong">
+<h3>What I told you wrong on Dec 17</h3>
+<ul class="onr-list">
+<li><b>First-hour orders on both sides every day: no.</b> Both sides only when there was no drive. After a drive, only the drive's side.</li>
+<li><b>The drive and the first hour on the same day: not now.</b> At today's range only one of them fits your $600.</li>
+<li><b>"The overnight trade is too big for your funded account": no.</b> It risks [[t_on_usd|usd]] now, and that fits. It was too big until the evening of Dec 13, while the range was still above 600 points.</li>
+<li><b>The drive's second contract:</b> you can leave it as a stop order, but cancel it if the first contract is stopped out. Once it fills, the stop covers both contracts, and the trailing stop counts from your first entry.</li>
+</ul>
+<p>Every correction is on the Research page: <a href="#research-check">everything checked again</a>.</p>
+</div>
+<div class="onr-tiles" id="today-figures" aria-label="Your accounts in six numbers">
+<div class="onr-tile">
+<span class="onr-tile-label">Trades a day, funded 25K, at this range</span>
+<span class="onr-tile-value">{{f_trades_now|ratio}}</span>
+<span class="onr-tile-sub">{{f_trades_all|ratio}} a day over the whole backtest</span>
+</div>
+<div class="onr-tile">
+<span class="onr-tile-label">Funded 25Ks that pay at least once</span>
+<span class="onr-tile-value">{{f_paid|pctf}}</span>
+<span class="onr-tile-sub">{{f_never|pctf}} never pay, {{f_four|pctf}} pay all four times</span>
+</div>
+<div class="onr-tile">
+<span class="onr-tile-label">What a funded 25K brings you, on average</span>
+<span class="onr-tile-value">{{f_net|usd}}</span>
+<span class="onr-tile-sub">After Lucid's 10%. Half are over within {{f_life|count}} sessions</span>
+</div>
+<div class="onr-tile">
+<span class="onr-tile-label">Lucid 25K evaluations that pass</span>
+<span class="onr-tile-value">{{eval_sizes:passed_pct:Lucid 25K%7CB|pctf}}</span>
+<span class="onr-tile-sub">Dec 2022 to Nov 2026; {{eval_sizes:passed_pct:Lucid 25K%7CA|pctf}} in the three years before</span>
+</div>
+<div class="onr-tile">
+<span class="onr-tile-label">Broken-meter</span>
+<span class="onr-tile-value">{{m_now|raw}}</span>
+<span class="onr-tile-sub">Its stop line is {{m_line|raw}}: no sign that the strategy is broken</span>
+</div>
+<div class="onr-tile">
+<span class="onr-tile-label">The strategy since Nov 23</span>
+<span class="onr-tile-value">{{m_sum|raw}}</span>
+<span class="onr-tile-sub">Average daily ranges made in {{m_n|count}} sessions, {{m_dec17|raw}} of them on Dec 17. One is {{t_adr_usd|usd}} at 1 MNQ today</span>
+</div>
+</div>
+<div class="onr-block" id="today-funded">
+<h3 id="today-funded-h">A funded account</h3>
+<div class="onr-tablewrap">
+<table class="onr-table onr-stack" aria-labelledby="today-funded-h">
+<thead><tr><th class="onr-left">When (PT)</th><th class="onr-left">Trade</th><th class="onr-left">Rules</th><th class="onr-left">At today's range, 1 MNQ</th></tr></thead>
+<tbody>
+<tr><td class="onr-left onr-kind" data-l="When (PT)">3:10 PM, Sunday to Thursday</td><td class="onr-left onr-kind" data-l="Trade"><b>Overnight,</b> if the panel says BUY or SELL</td><td class="onr-left onr-verdict" data-l="Rules">Stop half the daily range away, no target. Close at 6:30 AM.</td><td class="onr-left onr-name" data-l="At today's range, 1 MNQ">Stop [[t_on_pts|count]] points, [[t_on_usd|usd]]</td></tr>
+<tr><td class="onr-left onr-kind" data-l="When (PT)">6:35 AM, Monday to Friday</td><td class="onr-left onr-kind" data-l="Trade"><b>Drive,</b> if the first 5 minutes moved at least 5% of the daily range</td><td class="onr-left onr-verdict" data-l="Rules">Stop 0.35 of the range away. At 0.15 of the range in profit, add a second contract and move the stop to your first entry. The stop trails 0.25 of the range behind the best price. Close at 1:00 PM.</td><td class="onr-left onr-name" data-l="At today's range, 1 MNQ">Needs [[t_first5|count]] points. Stop [[t_dr_pts|count]] points, [[t_dr_usd|usd]]. Add at +[[t_add|count]], trail [[t_trail|count]]</td></tr>
+<tr><td class="onr-left onr-kind" data-l="When (PT)">7:30 to 10:00 AM, Monday to Friday</td><td class="onr-left onr-kind" data-l="Trade"><b>First hour:</b> stop orders one tick outside its high and low</td><td class="onr-left onr-verdict" data-l="Rules">Both sides if there was no drive, else only the drive's side. When one side fills, cancel the other. Stop 0.25 of the range, target 0.5. Close at 1:00 PM.</td><td class="onr-left onr-name" data-l="At today's range, 1 MNQ">Stop [[t_ib_pts|count]] points, [[t_ib_usd|usd]]. Target [[t_ib_tgt|count]] points</td></tr>
+</tbody>
+</table>
+</div>
+<ul class="onr-list">
+<li><b>The $600 rule:</b> a trade is only taken if its stop still fits what is left of the day's $600. Money doesn't come back when a trade closes. With a cushion under $610 the day's money is the cushion minus $10, and under $200 the account doesn't trade.</li>
+<li><b>Lucid closes everything at 1:45 PM.</b> On half days there is no drive and no first-hour trade.</li>
+<li><b>Lucid's daily loss limit</b> at the cheaper price is the same $600, so it costs you nothing.</li>
+<li><b>A payout needs 5 separate days of $100 or more</b> and at least $1,000 of profit for the $500 minimum. The days take longer than the money.</li>
+</ul>
+</div>
+<div class="onr-block" id="today-eval">
+<h3 id="today-eval-h">A Lucid 25K evaluation: one trade a day at most</h3>
+<div class="onr-tablewrap">
+<table class="onr-table onr-stack" aria-labelledby="today-eval-h">
+<thead><tr><th class="onr-left">When (PT)</th><th class="onr-left">Trade</th><th class="onr-left">Rules</th></tr></thead>
+<tbody>
+<tr><td class="onr-left onr-kind" data-l="When (PT)">3:10 PM, Sunday to Thursday</td><td class="onr-left onr-name" data-l="Trade"><b>Overnight,</b> if the panel says BUY or SELL</td><td class="onr-left onr-verdict" data-l="Rules">Up to a $500 target and a $600 stop. Close at 6:30 AM. Not on Wednesday, and not on the evening before the first Friday of a month (news at 5:30 AM).</td></tr>
+<tr><td class="onr-left onr-kind" data-l="When (PT)">6:35 AM, Monday to Friday</td><td class="onr-left onr-name" data-l="Trade"><b>Drive,</b> only if there was no overnight trade</td><td class="onr-left onr-verdict" data-l="Rules">The same target and stop. Close at 1:00 PM.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="onr-muted">A fresh evaluation at today's range: [[t_ev_n|count]] contract, stop [[t_ev_stop|count]] points, target [[t_ev_tgt|count]] points. After the first day the panel changes them with your profit, so take its numbers.</p>
+</div>
+<div class="onr-panel" id="fit">
+<h3 id="fit-h">What fits today?</h3>
+<p>Type the numbers from the indicator's panel. The range is on its "NQ ADR (14 RTH days)" row, the cushion on "Cushion / day budget". Leave a box empty to use the range after Dec 21 and a fresh account.</p>
+<div class="onr-pickrow">
+<label class="onr-field" for="fit-account"><span>Funded account</span>
+<select class="dash-select" id="fit-account">
+<option value="L25" selected>Lucid 25K</option>
+<option value="L50">Lucid 50K</option>
+<option value="L100">Lucid 100K</option>
+<option value="L150">Lucid 150K</option>
+<option value="T25">Topstep 25K Static</option>
+<option value="T50">Topstep 50K</option>
+<option value="T50D">Topstep 50K with the daily limit</option>
+<option value="T100">Topstep 100K</option>
+<option value="T150">Topstep 150K</option>
+</select></label>
+<label class="onr-field" for="fit-range"><span>Average daily range (points)</span>
+<input class="onr-input" id="fit-range" type="number" inputmode="decimal" min="20" max="5000" step="any" placeholder="after Dec 21"></label>
+<label class="onr-field" for="fit-cushion"><span>Cushion ($)</span>
+<input class="onr-input" id="fit-cushion" type="number" inputmode="decimal" min="0" max="100000" step="any" placeholder="fresh account"></label>
+</div>
+<p>Contracts a trade: <b data-draw="fit" data-fit="n">—</b>. Money for the day: <b data-draw="fit" data-fit="room">—</b>.</p>
+<div class="onr-tablewrap">
+<table class="onr-table" aria-labelledby="fit-h">
+<thead><tr><th class="onr-left">Trade</th><th>Stop, points</th><th>Risk</th><th class="onr-left">Signal and a drive</th><th class="onr-left">Signal, no drive</th><th class="onr-left">Drive, no signal</th><th class="onr-left">Neither</th></tr></thead>
+<tbody data-draw="fit-rows"></tbody>
+</table>
+</div>
+<p class="onr-muted">"Signal" is the overnight BUY or SELL. The trades are taken in this order, as long as each stop still fits the day's money. The ORB leg of your plan's last step isn't included.</p>
+<p>A fresh evaluation of this size: contracts <b data-draw="fit" data-fit="en">—</b>, stop <b data-draw="fit" data-fit="es">—</b> points, target <b data-draw="fit" data-fit="et">—</b> points.</p>
+</div>
+<div class="onr-block" id="today-signals">
+<h3 id="today-signals-h">The last seven overnight signals</h3>
+<!--T:today_signals-->
+<p class="onr-muted">A trade needs a score of 0.7187 or more: plus is BUY, minus is SELL. If your funded chart showed no trade on Dec 14, 15, 16 or 21, one of the inputs below is off.</p>
+</div>
+<div class="onr-grid2" id="today-checks">
+<div class="onr-panel" id="today-inputs">
+<h3>Inputs to check on the funded chart</h3>
+<ul class="onr-list">
+<li>Prop firm: Lucid Flex. Account size: 25K. Phase: FUNDED.</li>
+<li>"FUNDED / LIVE: skip the overnight trade": off.</li>
+<li>On a fresh account at 0: "P&amp;L now", "Highest end-of-day P&amp;L so far" and "P&amp;L right after your last payout".</li>
+<li>Type the new P&amp;L in after each trading day. On the evaluation chart too.</li>
+</ul>
+</div>
+<div class="onr-panel" id="today-alarms">
+<h3>Free reminders: phone alarms</h3>
+<ul class="onr-list">
+<li>3:08 PM, Sunday to Thursday: the overnight trade.</li>
+<li>6:28 AM, Monday to Friday: close the overnight trade at 6:30.</li>
+<li>6:33 AM: the drive.</li>
+<li>7:28 AM: the first-hour orders.</li>
+<li>9:58 AM: cancel first-hour orders that haven't filled by 10:00.</li>
+<li>12:58 PM: close everything at 1:00.</li>
+</ul>
+</div>
+<div class="onr-panel" id="today-holidays">
+<h3>Holidays</h3>
+<ul class="onr-list">
+<li><b>Wed Dec 23, 3:10 PM:</b> funded accounts only, if there is a signal.</li>
+<li><b>Thu Dec 24:</b> half day, futures close at 10:15 AM. No drive, no first hour.</li>
+<li><b>Fri Dec 25:</b> closed. Trading is back on Sun Dec 27 at 3:00 PM.</li>
+<li><b>Thu Dec 31:</b> a normal day, but no session that evening. Closed on Jan 1, back on Sun Jan 3.</li>
+</ul>
+</div>
+</div>
+</section>

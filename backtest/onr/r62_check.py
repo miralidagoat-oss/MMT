@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""Round 62, checked a second time: the business written again in plain Python from the rules' text (PREREG_R62.md and round 60's README
+section), with accounts as objects, against r60_sim.run_plan. Only one account's day (eval_step, fund_step: checked in r60_check.py) is
+shared.
+
+usage: ONR_OD_K=0.05 python3 -I r62_check.py DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES A PLAN]"""
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import engine as E  # noqa: E402
+import r60_scale as R  # noqa: E402
+import r60_sim as M  # noqa: E402
+import r61_gold as G  # noqa: E402
+import r62_order as O  # noqa: E402
+
+
+class Account:
+    def __init__(self, kind, rules, day):
+        self.kind, self.rules, self.day, self.stage = kind, rules, day, "evaluation"
+        self.book, self.paid_months, self.orb = np.zeros(6), 1, 0
+
+
+class Firm:
+    def __init__(self, ladder, trades):
+        self.ladder, self.step, self.buys, self.trades = ladder, 0, False, trades
+        self.accounts, self.passed = [], []                       # in the order bought; in the order passed
+        self.lifetime, self.shut_until, self.places = 0.0, -1, 5
+
+    def of_kind(self, kind):
+        return sum(a.kind.split("/")[0] == kind.split("/")[0] for a in self.accounts)
+
+
+def business(D, q, rec, call, limit, months=36):
+    """the plan's rules, one session after another; returns (money, own money, payouts, evaluation fees) by month, the month of the
+    first payout and the number of evaluations bought"""
+    first, second, join = q
+    T = {n: r.copy() for n, r in M.ALL.items()}
+    T["T50n"][M.PERMONTH] = T["T150n"][M.PERMONTH] = 5
+    pocket_buys, pace = O.FIRST[first][0], O.FIRST[first][1]
+    lucid_first = first.startswith("L")
+    lucid = [pocket_buys if lucid_first else "L25f", "L50f", "L150f"]
+    top = [O.FIRST[second][0] if lucid_first else pocket_buys, "T50d", "T150d"]
+    A, Z = (Firm(lucid, True), Firm(top, False)) if lucid_first else (Firm(top, True), Firm(lucid, True))
+    A.buys = True
+    topstep = Z if lucid_first else A
+    home = A if lucid_first else Z
+    start = Account("L25f", T["L25f"], -1)
+    start.stage = "funded"
+    home.accounts.append(start)
+
+    price = lambda n: T[n][M.FLAT] + T[n][M.MONTHLY]                                # noqa: E731
+    money, mine, gross, fees = 0.0, 0.0, 0.0, 0.0
+    pocket_phase, enough, ten_places, orb = True, False, False, False
+    first_day, last_buy, count, table = None, -10 ** 9, 0, np.full((months, 4), np.nan)
+    month_buys = {}
+    cal, mon = D.day, D.mon
+    n = min(len(rec), int(np.searchsorted(cal, cal[0] + months * 30.44)))
+    tup = D.tup()
+
+    def wanted(firm, kind, base):
+        """what the business must hold to buy one: its price, the next bills there, and what the step keeps"""
+        x = price(kind) + sum(a.rules[M.MONTHLY] for a in firm.accounts if a.stage == "evaluation")
+        if base and kind == "L25f" and firm is A:
+            return max(90.0, x)
+        return x + (500.0 if base else {"L50f": 3000.0, "T50d": 3000.0, "L150f": 5400.0, "T150d": 5400.0}[kind])
+
+    for k in range(n):
+        r, d, mo = int(rec[k]), int(cal[k]), int(mon[k])
+        age = d - int(cal[0])
+        early = age < 272.5
+        for firm in (A, Z):
+            if not firm.trades:
+                continue
+            while d >= firm.shut_until and firm.passed and sum(a.stage == "funded" for a in firm.accounts) < 5:
+                a = firm.passed.pop(0)
+                a.stage, a.day, a.book[:] = "funded", d, 0.0
+                a.orb = 1 if orb and a.rules[M.F_ORB] > 0 else 0
+            base, now = firm.ladder[0], firm.ladder[firm.step]
+            left = lambda kind: T[kind][M.PERMONTH] - month_buys.get((mo, kind), 0)     # noqa: E731
+            buy, who = None, None
+            if firm.buys and len(firm.accounts) < firm.places:
+                if firm is A and (pocket_phase or early):
+                    if k - last_buy >= pace:
+                        if pocket_phase:
+                            buy, who = base, "me"
+                        elif enough and money >= wanted(firm, now, firm.step == 0):
+                            buy, who = now, "business"
+                        elif enough and firm.step > 0 and money >= wanted(firm, base, True):
+                            buy, who = base, "business"
+                        elif firm.step == 0 or not enough:
+                            buy, who = base, "me"
+                elif not pocket_phase:
+                    if left(now) > 0 and money >= wanted(firm, now, firm.step == 0):
+                        buy, who = now, "business"
+                    elif firm.step > 0 and left(base) > 0 and money >= wanted(firm, base, True):
+                        buy, who = base, "business"
+            if buy and (left(buy) <= 0 or (who == "me" and mine + price(buy) > limit)):
+                buy = None
+            if buy:
+                firm.accounts.append(Account(buy, T[buy], d))
+                month_buys[mo, buy] = month_buys.get((mo, buy), 0) + 1
+                if who == "me":
+                    mine += price(buy)
+                else:
+                    money -= price(buy)
+                fees += price(buy)
+                count += 1
+                if firm is A:
+                    last_buy = k
+            for a in [a for a in firm.accounts if a.stage == "funded"]:
+                s, pay, _ = M.fund_step(tup, a.rules, a.book, r, a.orb)
+                if pay > 0:
+                    money += 0.9 * pay * 0.7
+                    gross += pay
+                    firm.lifetime += pay
+                    first_day = age if first_day is None else first_day
+                    pocket_phase = False
+                if s != 0:
+                    firm.accounts.remove(a)
+            for a in [a for a in firm.accounts if a.stage == "evaluation"]:
+                bill = a.rules[M.MONTHLY]
+                while bill > 0 and d - a.day >= 30 * a.paid_months and a in firm.accounts:
+                    if pocket_phase or (not enough and money < bill):
+                        if mine + bill > limit:
+                            firm.accounts.remove(a)
+                            break
+                        mine += bill
+                    else:
+                        money -= bill
+                    fees += bill
+                    a.paid_months += 1
+                if a not in firm.accounts:
+                    continue
+                s, _ = M.eval_step(tup, a.rules, a.book, r, d - a.day, D.slip, D.comm)
+                if s == 1:
+                    a.stage = "passed"
+                    firm.passed.append(a)
+                elif s == -1:
+                    firm.accounts.remove(a)
+            if call and firm is topstep and firm.lifetime >= 40000.0:
+                firm.lifetime, firm.shut_until = 0.0, d + 14
+                firm.accounts = [a for a in firm.accounts if a.stage != "funded"]
+        if first_day is not None and money >= 2000.0:
+            enough = True
+        for m in range(months):
+            if age <= (m + 1) * 30.44:
+                table[m] = money, mine, gross, fees
+        if pocket_phase:
+            continue
+        if not Z.buys:
+            five = A.step == 0 and A.of_kind(A.ladder[0]) >= 5
+            if (join == "five" and five) or (join == "pay" and money >= price(Z.ladder[0]) + 500.0):
+                Z.buys = Z.trades = True
+                Z.places = 10 if ten_places else 5
+        if Z.buys and len(Z.accounts) >= 5 and not ten_places:
+            ten_places = True
+            A.places = Z.places = 10
+        full = lambda f: f.buys and f.of_kind(f.ladder[f.step]) >= 5                    # noqa: E731
+        can = [full(Z) and Z.step == 0, full(A) and A.step == 1, full(Z) and Z.step == 1, full(A) and A.step == 2]
+        for go, firm, frm, cash in zip(can, (A, Z, A, Z), (0, 0, 1, 1), (3000.0, 3000.0, 5400.0, 5400.0)):
+            if go and firm.buys and firm.step == frm and money >= cash:
+                firm.step = frm + 1
+                if firm is topstep and firm.step == 2:
+                    orb = True
+                    for a in firm.accounts:
+                        if a.stage == "funded" and a.rules[M.F_ORB] > 0:
+                            a.orb = 1
+        if age >= 272.5 and not A.accounts and not Z.accounts:
+            could = any(f.buys and any(T[x][M.PERMONTH] - month_buys.get((mo, x), 0) > 0 and money >= wanted(f, x, b)
+                                       for x, b in ((f.ladder[f.step], f.step == 0), (f.ladder[0], True))) for f in (A, Z))
+            if not could:
+                A.step = Z.step = 0
+                A.buys, A.trades, A.places, Z.buys, Z.trades = True, True, 5, False, False
+                pocket_phase, ten_places = True, False
+    return table, first_day, count
+
+
+def main(dd, gd, out, n):
+    D = R._J["full"] = G.load(dd, gd)
+    cells = bad = 0
+    lines = []
+    for j, q in enumerate(O.PLANS):
+        for part, seed in (("design", 603), ("confirmation", 603)):
+            H = R.hist(D, part, 2000, 770, seed)
+            pickn = np.random.default_rng(6200 + j).choice(2000, n, replace=False)
+            for call, limit in ((True, 3000.0), (False, 1000.0), (True, 1e18)):
+                pl = O.plan(q, call=call, limit=limit)
+                X, LV, ST, FP, prm = pl
+                p = M.base_prm()
+                for a, v in prm.items():
+                    p[a] = v
+                m = min(H.shape[1], int(np.searchsorted(D.day, D.day[0] + 36 * 30.44)))
+                for i in pickn:
+                    sp, when = np.zeros(m), np.full(16, -1.0)
+                    r, tab, cnt = M.run_plan(D.tup(), X, H[i], D.day, D.mon, 0, m, LV, ST, FP, p, D.slip, D.comm, M.MONTH_DAYS, sp, when)
+                    t, fd, cn = business(D, q, H[i], call, limit)
+                    same = np.allclose(tab[:, :4], t, atol=0.01, equal_nan=True) and (r[8] < 0 if fd is None else r[8] == fd) and cnt[:, 0].sum() == cn
+                    cells += 36 * 4 + 2
+                    if not same:
+                        bad += 1
+                        if bad <= 10:
+                            w = np.argwhere(~np.isclose(tab[:, :4], t, atol=0.01, equal_nan=True))
+                            lines.append(f"DIFF {q} {part} call {call} limit {limit:g} history {i}: first at month {w[0][0] + 1 if len(w) else '-'}, "
+                                         f"{tab[35, :4]} against {t[35]}, first payout {r[8]} / {fd}, bought {cnt[:, 0].sum()} / {cn}")
+                            print(lines[-1], flush=True)
+    s = (f"Round 62's check: {len(O.PLANS)} orders x 2 parts x 3 settings x {n} histories, {cells:,} figures (money, own money, payouts and fees after every "
+         f"month, first payout, evaluations bought) against a second version in plain Python: {bad} histories differ")
+    print(s, flush=True)
+    open(os.path.join(out, "order_check.txt"), "w").write("\n".join(lines + [s]) + "\n")
+    assert bad == 0
+
+
+if __name__ == "__main__":
+    assert E.OD_K == 0.05
+    os.makedirs(sys.argv[3], exist_ok=True)
+    main(sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 12)

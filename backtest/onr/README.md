@@ -27,7 +27,8 @@ futures, including several Lucid accounts side by side.
 - **Round 61 (Dec 22 2026): gold's night range breakout and six Nasdaq rules in your accounts. None improves the plan.**
 - **Round 59 (Dec 22 2026): 683 strategies from all over the web, 49,460 tests. Almost nothing works after costs.**
   - 17% of the versions made money in 2011-22, 24% in 2023-26, 10% in both.
-  - The best survivor is gold's night range breakout: 13 of 16 years up, on spot and on futures.
+  - The best survivor is gold's night range breakout: 13 of 16 years up on spot prices, and the same result on real
+    futures since July 2024.
 - **Round 58 (Dec 17 2026): the funded drive as a simple bracket instead of the pyramid fails badly; the pyramid stays.**
   - In your plan (corrected rebuilt data, Dec 22), the typical 3 years fell from $283,950 to $81,435, and broke rose from
     2.0% to 12.7%.
@@ -512,7 +513,7 @@ first.
 |---|---|
 | Place a buy and a sell stop at 7:30 AM every funded day (the first-hour breakout, "IB") | Both sides only when there was no 09:35 drive. On a drive day only the drive's side, and only if it still fits the day's $600 |
 | The funded account takes the drive on every drive day, and the first-hour trade too | On a fresh Lucid 25K at today's range (536 points a day) only **one** trade a day fits: the overnight trade if there is a signal, else the drive, else the first-hour orders |
-| The overnight trade is over the funded $600 budget "on most nights" right now | True for Nov 23 to Dec 14 (range 629-770 points), wrong on the day I said it (553 points, $553 of risk). The funded chart should show BUY on the evenings of Dec 14, 15 and 16 and SELL on Dec 21. If it doesn't, an input is off (see *Your trading day*) |
+| The overnight trade is over the funded $600 budget "on most nights" right now | True for the sessions of Nov 23 to Dec 14, so through the evening of Sunday Dec 13 (range 629-770 points). Wrong on the day I said it (553 points, $553 of risk). The funded chart should show BUY on the evenings of Dec 14, 15 and 16 and SELL on Dec 21. If it doesn't, an input is off (see *Your trading day*) |
 | Rest the pyramid's second contract as a stop order | Fine, but cancel it if the first contract is stopped. Once it fills, the stop covers both contracts, and the 0.25 ADR trail runs from the first entry on, not from the add |
 
 **Numbers that were off:**
@@ -528,8 +529,8 @@ first.
 | Round 58: the plan falls from $271,508 to $66,998 with a simple bracket | $283,950 to $81,435 on the corrected data. Same verdict: the pyramid stays |
 | Dec 17's $1,500-2,000 is "most of the way" to a payout | The money is the easy part. A payout needs 5 separate days of $100 or more |
 
-Small ones: funded accounts that never pay live a median 9 sessions (I said 10); 63% end by losses before any payout (I
-said 62%); after 3 wins in a row the 4th wins 57% of the time (I said 58%); the financing test covered 36 months and no
+Small ones: funded accounts that never pay live a median 9 sessions (I said 10); of the accounts that end by losses, 63%
+do so before any payout (I said 62%); after 3 wins in a row the 4th wins 57% of the time (I said 58%); the financing test covered 36 months and no
 insurance; "the strategy started around mid-November" was my assumption, not a measurement.
 
 **Two flaws in code, neither in your plan:**
@@ -578,7 +579,9 @@ sessions: 536 points after Dec 21, which is $1,073 on one MNQ.
   500-600 points: about 4 a week.
 - Everything must be closed by 1:45 PM PT (Lucid's rule). On half days there is no drive and no first-hour trade.
 - **Lucid's $600 daily loss limit** (the cheaper choice at checkout) equals this budget, so it costs you nothing.
-- **Reminders for free:** phone alarms at 3:08 PM (Sunday to Thursday), 6:33 AM, 7:28 AM and 12:58 PM (Monday to Friday).
+- **Reminders for free:** phone alarms at 3:08 PM (Sunday to Thursday: the overnight trade) and, Monday to Friday, 6:28 AM
+  (close it at 6:30), 6:33 AM (the drive), 7:28 AM (the first-hour orders), 9:58 AM (cancel the ones that haven't filled by
+  10:00) and 12:58 PM (close everything at 1:00).
 
 **If the funded chart shows no overnight trade although the score is past 0.72,** check the inputs: Prop firm "Lucid Flex",
 Account size "25K", Phase "FUNDED", "FUNDED / LIVE: skip the overnight trade" off, and "P&L now", "Highest end-of-day P&L so
@@ -630,6 +633,10 @@ The daily limit missed the pass mark alone. On top of the faster pace it passes 
 and it is the only way to buy more than 5 Combines a month at Topstep. I looked at that combination after the test, so read it
 as strong information, not proof. It isn't needed before about month 7.
 
+**One input is missing in the indicator for that.** With the daily loss limit a Topstep 50K may lose $1,000 a day, but the
+indicator plans with $1,200 there. At 100K and 150K the day's risk ($1,800 and $2,700) is already inside the limit ($2,000
+and $3,000), and Topstep's 25K static has its own setting. The input is added only if you say so.
+
 **How fast to buy** (Topstep's call-up on; the last column with half of the edge gone):
 
 | A Lucid 25K every | From your pocket, dearest month | From your pocket in all: typical / 9 in 10 at most | Year 1 | 3 years | Worst tenth | Broke | 3 years at half the edge |
@@ -642,8 +649,9 @@ as strong information, not proof. It isn't needed before about month 7.
 | 7 sessions (so far) | $201 | $905 / $1,811 | $6,009 | $130,506 | $21,328 | 5.2% | $7,119 |
 | 10 sessions | $151 | $754 / $1,509 | $3,614 | $119,160 | $14,402 | 5.9% | – |
 
-Buying faster costs more a month, not much more in all, because the first payout comes sooner. At most 10 Lucid accounts may
-exist at once, 5 of them funded.
+Every 3 sessions instead of every 7 costs your pocket about $350 more in all in a typical history ($1,257 instead of $905),
+and about $1,150 more in a bad one ($2,968 instead of $1,811). The first payout comes sooner, so the extra stays small. At
+most 10 Lucid accounts may exist at once, 5 of them funded.
 
 **What to expect** (after tax and pocket money, Topstep's call-up on, nothing spent):
 
@@ -781,7 +789,8 @@ Round 59's survivors, put into real accounts at real costs. **Nothing changes in
 
 **Gold's night range breakout** (René Balke): the high and low of 01:05-04:05 London time (5:05-8:05 PM PT); a buy stop at
 the high and a sell stop at the low until 15:00 London (7 AM PT), one trade a day, stop 1% of the price, out at 16:55 London
-(8:55 AM PT). It made money in 13 of 16 years on gold, on spot prices and on real futures.
+(8:55 AM PT). It made money in 13 of 16 years on spot gold, and on real futures it made nearly the same since July 2024
+(+$2,324 an ounce against +$2,403 over 589 sessions).
 
 **In one account that is always full,** gold earns about as much as the book (net $ a session, 2019-22 / 2022-26):
 
@@ -870,11 +879,14 @@ being long, 2 of these 70 stood out in 2011-22 and 2 in 2023-26, never the same 
 | W: every January the 20 best of the last 4 years | 1 | 1 | t +6.48 over 2015-26, but +2.92 without the grids and silver |
 
 **What survived a second look:**
-- **The grid opposites were mostly an assumption about fills.** With honest fills only the Nasdaq version with 0.2 ADR
-  steps still makes money (t 2.13): it follows the move away from the open, like the drive you already trade.
+- **The grid opposites were mostly an assumption about fills.** With the most careful fills only the Nasdaq version with
+  0.2 ADR steps still makes money (t 1.55; with middling ones 2.13): it follows the move away from the open, like the
+  drive you already trade.
 - **Silver 18:00-19:00 isn't real:** it comes from the spot quote after the daily break. On silver futures it is gone (t 0.88).
-- **Gold's night range is real enough to test in accounts** (round 61): 0.996 correlation between spot and futures.
-- **The rest are long-the-Nasdaq trend rules.** They went into round 61 too.
+- **Gold's night range is real enough to test in accounts** (round 61). Spot prices and real futures give nearly the same
+  results: a correlation of 0.954 over 589 sessions since July 2024 (hourly bars), 0.996 over the 25 with 5-minute bars.
+- **The rest follow the Nasdaq's trend during the day,** long and short alike, plus one that simply buys it every
+  evening. They went into round 61 too.
 - **A portfolio of hundreds of rules does work** (t 2.5 after costs in 2023-26), but it needs some 290 rules on seven
   markets at once, far beyond a prop account's contract limits.
 

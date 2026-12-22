@@ -1,0 +1,36 @@
+Ten years with an index fund that moves like the S&P 500: 2,000 histories, a Lucid 25K every 3 sessions, call-ups on; information, looked at after the round
+S&P 500 futures made 9.8% a year in these sessions, rolls taken out (4 of 1,803 sessions have no S&P price and count as no move); shifted to 7% it makes 7.00% a year here and swings 20% a year
+
+the full edge of 2019-26
+                                                                   10 years, steady 7%  fall |            10 years, with the S&P swings  fall  worst 10%  $1 million
+kept as cash                                               705,402 (493,091 - 915,724)    0% |              705,402 (493,091 - 915,724)    0%         0%          4%
+in an index fund (7% a year)                             875,948 (595,596 - 1,145,117)    0% |            866,776 (524,189 - 1,315,579)   37%        55%         40%
+half index fund, half own account at $20,000         2,971,404 (1,367,503 - 5,789,858)   18% |        2,946,561 (1,385,587 - 6,032,198)   28%        35%         96%
+own account, 1 MNQ a leg per $20,000               12,344,780 (3,476,414 - 25,215,546)   35% |      12,344,780 (3,476,414 - 25,215,546)   35%        45%         99%
+own account, 1 MNQ a leg per $10,000              28,203,730 (14,724,885 - 40,925,562)   57% |     28,203,730 (14,724,885 - 40,925,562)   57%        71%        100%
+
+a quarter of it gone
+                                                                   10 years, steady 7%  fall |            10 years, with the S&P swings  fall  worst 10%  $1 million
+kept as cash                                               434,633 (229,728 - 641,198)    0% |              434,633 (229,728 - 641,198)    0%         0%          0%
+in an index fund (7% a year)                               529,080 (275,245 - 793,405)    0% |              519,866 (253,562 - 881,540)   36%        54%          7%
+half index fund, half own account at $20,000           1,023,687 (354,396 - 2,196,584)   20% |          1,023,820 (347,904 - 2,275,832)   29%        38%         55%
+own account, 1 MNQ a leg per $20,000                   2,047,793 (439,005 - 7,383,115)   40% |          2,047,793 (439,005 - 7,383,115)   40%        54%         78%
+own account, 1 MNQ a leg per $10,000                  8,824,256 (597,619 - 23,022,183)   67% |         8,824,256 (597,619 - 23,022,183)   67%        83%         89%
+
+half of it gone
+                                                                   10 years, steady 7%  fall |            10 years, with the S&P swings  fall  worst 10%  $1 million
+kept as cash                                                210,459 (21,532 - 408,381)    0% |               210,459 (21,532 - 408,381)    0%         0%          0%
+in an index fund (7% a year)                                251,628 (25,575 - 500,588)    0% |               244,889 (26,393 - 523,862)   34%        52%          1%
+half index fund, half own account at $20,000                297,738 (23,287 - 785,837)   20% |               300,894 (24,153 - 813,570)   28%        41%          6%
+own account, 1 MNQ a leg per $20,000                      327,320 (18,294 - 1,252,887)   44% |             327,320 (18,294 - 1,252,887)   44%        61%         19%
+own account, 1 MNQ a leg per $10,000                       325,296 (6,208 - 3,599,202)   75% |              325,296 (6,208 - 3,599,202)   75%        90%         37%
+
+all of it gone
+                                                                   10 years, steady 7%  fall |            10 years, with the S&P swings  fall  worst 10%  $1 million
+kept as cash                                                -11,081 (-19,844 - 37,890)    0% |               -11,081 (-19,844 - 37,890)    0%         0%          0%
+in an index fund (7% a year)                                -10,694 (-19,838 - 42,827)    0% |               -11,040 (-19,987 - 44,349)   12%        40%          0%
+half index fund, half own account at $20,000                -11,402 (-20,024 - 34,685)    0% |               -11,381 (-20,112 - 35,872)    7%        29%          0%
+own account, 1 MNQ a leg per $20,000                        -12,857 (-21,832 - 22,647)    0% |               -12,857 (-21,832 - 22,647)    0%        45%          0%
+own account, 1 MNQ a leg per $10,000                        -14,119 (-24,531 - 11,054)    0% |               -14,119 (-24,531 - 11,054)    0%        77%          0%
+
+checks: with the steady 7% 40,000 ten-year rows equal ten_years.npz; plain Python agrees on 400 ends and falls (0 differ)

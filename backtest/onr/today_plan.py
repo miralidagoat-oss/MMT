@@ -40,7 +40,7 @@ def main():
     lines.append("largest range (whole points, 1 contract a leg) at which they fit $600: overnight alone {:.0f}, drive alone {:.0f}, drive + IB {:.0f}, overnight + IB {:.0f}, overnight + drive {:.0f}, all three {:.0f}".format(
         *(math.floor(600 / (PV * f)) for f in (0.5, 0.35, 0.60, 0.75, 0.85, 1.10))))
     lines.append(f"under {350 / 1.5:.1f} points a leg is 2 contracts or more, and the sums rise with them")
-    lines.append("overnight signals (score of the S&P's session, at least 0.7187 in size to trade; the trade enters that evening):")
+    lines.append("overnight signals (score of the S&P's session, at least 0.7187 in size to trade; the trade enters that evening, a Friday's on Sunday):")
     for d in sk[-7:]:
         sc = S.score_raw[d]
         side = "BUY" if sc >= THR else "SELL" if sc <= -THR else "none"

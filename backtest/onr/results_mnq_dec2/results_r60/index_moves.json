@@ -1,0 +1,202 @@
+[
+{
+"edge": "the full edge of 2019-26",
+"way": "kept as cash",
+"ten_usd": 705402,
+"ten_worst_tenth_usd": 493091,
+"ten_best_tenth_usd": 915724,
+"fall_pct": 0,
+"fall_worst_tenth_pct": 0,
+"million_pct": 4
+},
+{
+"edge": "the full edge of 2019-26",
+"way": "in an index fund (7% a year)",
+"ten_usd": 866776,
+"ten_worst_tenth_usd": 524189,
+"ten_best_tenth_usd": 1315579,
+"fall_pct": 37,
+"fall_worst_tenth_pct": 55,
+"million_pct": 40
+},
+{
+"edge": "the full edge of 2019-26",
+"way": "half index fund, half own account at $20,000",
+"ten_usd": 2946561,
+"ten_worst_tenth_usd": 1385587,
+"ten_best_tenth_usd": 6032198,
+"fall_pct": 28,
+"fall_worst_tenth_pct": 35,
+"million_pct": 96
+},
+{
+"edge": "the full edge of 2019-26",
+"way": "own account, 1 MNQ a leg per $20,000",
+"ten_usd": 12344780,
+"ten_worst_tenth_usd": 3476414,
+"ten_best_tenth_usd": 25215546,
+"fall_pct": 35,
+"fall_worst_tenth_pct": 45,
+"million_pct": 99
+},
+{
+"edge": "the full edge of 2019-26",
+"way": "own account, 1 MNQ a leg per $10,000",
+"ten_usd": 28203730,
+"ten_worst_tenth_usd": 14724885,
+"ten_best_tenth_usd": 40925562,
+"fall_pct": 57,
+"fall_worst_tenth_pct": 71,
+"million_pct": 100
+},
+{
+"edge": "a quarter of it gone",
+"way": "kept as cash",
+"ten_usd": 434633,
+"ten_worst_tenth_usd": 229728,
+"ten_best_tenth_usd": 641198,
+"fall_pct": 0,
+"fall_worst_tenth_pct": 0,
+"million_pct": 0
+},
+{
+"edge": "a quarter of it gone",
+"way": "in an index fund (7% a year)",
+"ten_usd": 519866,
+"ten_worst_tenth_usd": 253562,
+"ten_best_tenth_usd": 881540,
+"fall_pct": 36,
+"fall_worst_tenth_pct": 54,
+"million_pct": 7
+},
+{
+"edge": "a quarter of it gone",
+"way": "half index fund, half own account at $20,000",
+"ten_usd": 1023820,
+"ten_worst_tenth_usd": 347904,
+"ten_best_tenth_usd": 2275832,
+"fall_pct": 29,
+"fall_worst_tenth_pct": 38,
+"million_pct": 55
+},
+{
+"edge": "a quarter of it gone",
+"way": "own account, 1 MNQ a leg per $20,000",
+"ten_usd": 2047793,
+"ten_worst_tenth_usd": 439005,
+"ten_best_tenth_usd": 7383115,
+"fall_pct": 40,
+"fall_worst_tenth_pct": 54,
+"million_pct": 78
+},
+{
+"edge": "a quarter of it gone",
+"way": "own account, 1 MNQ a leg per $10,000",
+"ten_usd": 8824256,
+"ten_worst_tenth_usd": 597619,
+"ten_best_tenth_usd": 23022183,
+"fall_pct": 67,
+"fall_worst_tenth_pct": 83,
+"million_pct": 89
+},
+{
+"edge": "half of it gone",
+"way": "kept as cash",
+"ten_usd": 210459,
+"ten_worst_tenth_usd": 21532,
+"ten_best_tenth_usd": 408381,
+"fall_pct": 0,
+"fall_worst_tenth_pct": 0,
+"million_pct": 0
+},
+{
+"edge": "half of it gone",
+"way": "in an index fund (7% a year)",
+"ten_usd": 244889,
+"ten_worst_tenth_usd": 26393,
+"ten_best_tenth_usd": 523862,
+"fall_pct": 34,
+"fall_worst_tenth_pct": 52,
+"million_pct": 1
+},
+{
+"edge": "half of it gone",
+"way": "half index fund, half own account at $20,000",
+"ten_usd": 300894,
+"ten_worst_tenth_usd": 24153,
+"ten_best_tenth_usd": 813570,
+"fall_pct": 28,
+"fall_worst_tenth_pct": 41,
+"million_pct": 6
+},
+{
+"edge": "half of it gone",
+"way": "own account, 1 MNQ a leg per $20,000",
+"ten_usd": 327320,
+"ten_worst_tenth_usd": 18294,
+"ten_best_tenth_usd": 1252887,
+"fall_pct": 44,
+"fall_worst_tenth_pct": 61,
+"million_pct": 19
+},
+{
+"edge": "half of it gone",
+"way": "own account, 1 MNQ a leg per $10,000",
+"ten_usd": 325296,
+"ten_worst_tenth_usd": 6208,
+"ten_best_tenth_usd": 3599202,
+"fall_pct": 75,
+"fall_worst_tenth_pct": 90,
+"million_pct": 37
+},
+{
+"edge": "all of it gone",
+"way": "kept as cash",
+"ten_usd": -11081,
+"ten_worst_tenth_usd": -19844,
+"ten_best_tenth_usd": 37890,
+"fall_pct": 0,
+"fall_worst_tenth_pct": 0,
+"million_pct": 0
+},
+{
+"edge": "all of it gone",
+"way": "in an index fund (7% a year)",
+"ten_usd": -11040,
+"ten_worst_tenth_usd": -19987,
+"ten_best_tenth_usd": 44349,
+"fall_pct": 12,
+"fall_worst_tenth_pct": 40,
+"million_pct": 0
+},
+{
+"edge": "all of it gone",
+"way": "half index fund, half own account at $20,000",
+"ten_usd": -11381,
+"ten_worst_tenth_usd": -20112,
+"ten_best_tenth_usd": 35872,
+"fall_pct": 7,
+"fall_worst_tenth_pct": 29,
+"million_pct": 0
+},
+{
+"edge": "all of it gone",
+"way": "own account, 1 MNQ a leg per $20,000",
+"ten_usd": -12857,
+"ten_worst_tenth_usd": -21832,
+"ten_best_tenth_usd": 22647,
+"fall_pct": 0,
+"fall_worst_tenth_pct": 45,
+"million_pct": 0
+},
+{
+"edge": "all of it gone",
+"way": "own account, 1 MNQ a leg per $10,000",
+"ten_usd": -14119,
+"ten_worst_tenth_usd": -24531,
+"ten_best_tenth_usd": 11054,
+"fall_pct": 0,
+"fall_worst_tenth_pct": 77,
+"million_pct": 0
+}
+]
