@@ -1,0 +1,25 @@
+Round 59: written after the design stage and before the test years were opened (Dec 22 2026)
+
+1. Spot check. Five design results were computed again from the stored daily results with separate plain code
+   (Kaufman efficiency ratio, Twin Range Filter, Balke's gold range, the opposite grid on silver, silver 18:00-19:00):
+   t and yearly result equal the design table.
+
+2. Eight of the nine single tests over the luck line are the OPPOSITE of a grid. The grid is scored with cautious fills for the
+   grid trader (an order fills only a tick through, and nothing is closed in a minute in which something fills). Seen from the
+   other side the same assumptions are generous. Traded as a real strategy (r59_gridcheck.py: stop orders fill when touched, at
+   the level or the open beyond it; "cautious" also counts a unit as stopped when its own entry minute reaches the stop),
+   design years 2011-22, ADR units a year after costs:
+     NQ 0.1 x5: as scored: +93.1 a year before costs, 14.1 trades a day, after costs +81.8 (t +7.77); fair fills: +68.7 a year before costs, 15.2 trades a day, after costs +56.5 (t +5.26); cautious fills: +8.1 a year before costs, 17.5 trades a day, after costs -6.0 (t -0.55)
+     NQ 0.2 x3: as scored: +39.4 a year before costs, 4.5 trades a day, after costs +35.8 (t +6.03); fair fills: +32.1 a year before costs, 4.7 trades a day, after costs +28.3 (t +4.69); cautious fills: +26.3 a year before costs, 4.8 trades a day, after costs +22.4 (t +3.70)
+     ES 0.1 x5: as scored: +109.8 a year before costs, 12.9 trades a day, after costs +72.0 (t +6.85); fair fills: +50.4 a year before costs, 15.7 trades a day, after costs +4.6 (t +0.41); cautious fills: -8.2 a year before costs, 17.9 trades a day, after costs -60.4 (t -5.25)
+     ES 0.2 x3: as scored: +43.5 a year before costs, 4.3 trades a day, after costs +31.0 (t +5.24); fair fills: +27.6 a year before costs, 4.7 trades a day, after costs +13.7 (t +2.22); cautious fills: +21.2 a year before costs, 4.9 trades a day, after costs +7.0 (t +1.12)
+     GC 0.1 x5: as scored: +113.1 a year before costs, 12.6 trades a day, after costs +84.1 (t +7.75); fair fills: +72.1 a year before costs, 14.4 trades a day, after costs +39.1 (t +3.50); cautious fills: -27.5 a year before costs, 18.0 trades a day, after costs -68.9 (t -6.05)
+     GC 0.2 x3: as scored: +43.1 a year before costs, 4.2 trades a day, after costs +33.4 (t +5.42); fair fills: +30.8 a year before costs, 4.6 trades a day, after costs +20.4 (t +3.25); cautious fills: +5.5 a year before costs, 5.0 trades a day, after costs -6.0 (t -0.94)
+     SI 0.1 x5: as scored: +121.5 a year before costs, 11.6 trades a day, after costs +82.8 (t +7.84); fair fills: +48.5 a year before costs, 15.0 trades a day, after costs -1.1 (t -0.10); cautious fills: -46.6 a year before costs, 18.5 trades a day, after costs -107.9 (t -9.18)
+     SI 0.2 x3: as scored: +43.0 a year before costs, 4.1 trades a day, after costs +29.5 (t +4.92); fair fills: +20.8 a year before costs, 4.6 trades a day, after costs +5.4 (t +0.86); cautious fills: -0.2 a year before costs, 5.0 trades a day, after costs -16.8 (t -2.63)
+   So the 0.1-step versions are mostly the fill assumption. Expect them to pass the test years as scored, for the same reason; they
+   do not survive step 1 (the independent walk) unless they also make money with cautious fills in their own direction. NQ with
+   0.2 steps still does in the design years: it follows the move away from the open, like the book's own drive.
+
+3. The ninth, "silver long 18:00 to 19:00", is a suspect too: these are spot BID quotes, and the bid sits low while the spread is
+   wide right after the 17:00 break, so it "rises" as the spread closes. It counts only if silver FUTURES show it as well.

@@ -11,7 +11,9 @@ import time
 import warnings
 from multiprocessing import Pool
 
-import numpy as np
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):           # one thread each: four markets run side by side
+    os.environ.setdefault(_v, "1")
+import numpy as np  # noqa: E402
 
 warnings.filterwarnings("ignore")
 np.seterr(all="ignore")
@@ -98,7 +100,7 @@ def models():
         "logistic regression": (lambda: make_pipeline(StandardScaler(), LogisticRegression(C=0.01, max_iter=300)), 0),
         "random forest": (lambda: RandomForestRegressor(200, max_depth=7, min_samples_leaf=200, max_features=0.3, max_samples=0.3, n_jobs=1, random_state=59), 60000),
         "gradient-boosted trees": (lambda: HistGradientBoostingRegressor(max_iter=150, learning_rate=0.03, max_leaf_nodes=15, min_samples_leaf=300, l2_regularization=10, random_state=59), 0),
-        "neural network": (lambda: make_pipeline(StandardScaler(), MLPRegressor((32, 16), alpha=1.0, learning_rate_init=1e-3, max_iter=15, early_stopping=True, random_state=59)), 0),
+        "neural network": (lambda: make_pipeline(StandardScaler(), MLPRegressor(hidden_layer_sizes=(32, 16), alpha=1.0, learning_rate_init=1e-3, max_iter=15, early_stopping=True, random_state=59)), 0),
         "50 nearest neighbours": (lambda: make_pipeline(StandardScaler(), KNeighborsRegressor(50)), 40000),
     }
 

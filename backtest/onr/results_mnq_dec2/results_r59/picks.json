@@ -1,0 +1,3993 @@
+{
+"A": [
+{
+"market": "SI",
+"key": [
+"book",
+"grid around the open: 0.1 ADR steps, 5 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 2.3325788974761963,
+"t": 7.859863778775407
+},
+{
+"market": "GC",
+"key": [
+"book",
+"grid around the open: 0.1 ADR steps, 5 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 2.3955657482147217,
+"t": 7.751295806972945
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"grid around the open: 0.1 ADR steps, 5 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 2.323686122894287,
+"t": 7.728212849253454
+},
+{
+"market": "ES",
+"key": [
+"book",
+"grid around the open: 0.1 ADR steps, 5 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 2.3192811012268066,
+"t": 6.824855071821888
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"grid around the open: 0.2 ADR steps, 3 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 1.309312343597412,
+"t": 6.024154721348287
+},
+{
+"market": "SI",
+"key": [
+"book",
+"long 18:00-19:00 every day",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.18820494413375854,
+"t": 5.886810584714971
+},
+{
+"market": "GC",
+"key": [
+"book",
+"grid around the open: 0.2 ADR steps, 3 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 1.3594756126403809,
+"t": 5.441630364257847
+},
+{
+"market": "ES",
+"key": [
+"book",
+"grid around the open: 0.2 ADR steps, 3 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 1.305710792541504,
+"t": 5.251768314428188
+},
+{
+"market": "SI",
+"key": [
+"book",
+"grid around the open: 0.2 ADR steps, 3 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 1.3250919580459595,
+"t": 4.978916951201369
+}
+],
+"P": [
+{
+"name": "grid around the open: 0.1 ADR steps, 5 a side",
+"style": "as described",
+"side": -1,
+"t": 6.511576978650087
+},
+{
+"name": "grid around the open: 0.2 ADR steps, 3 a side",
+"style": "as described",
+"side": -1,
+"t": 4.7432337147344095
+},
+{
+"name": "VIX expected move x 0.5: fade the edge",
+"style": "as described",
+"side": -1,
+"t": 4.240580316383523
+}
+],
+"R": [
+{
+"market": "NQ",
+"key": [
+"sys",
+"Kalman filter slope",
+"trend followers",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.19243577122688293,
+"t": 5.29439925223211
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"price crosses SMA 50",
+"moving averages",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.2798274755477905,
+"t": 4.925581887764467
+}
+],
+"B": [
+{
+"market": "NQ",
+"key": [
+"sys",
+"Supertrend 10/3",
+"trend followers",
+"5m day flip"
+],
+"side": 1,
+"sd": 0.557278037071228,
+"t": 2.4480920979536553
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Range Filter 100/3",
+"trend followers",
+"5m day flip"
+],
+"side": 1,
+"sd": 0.5822521448135376,
+"t": 2.8000729071183077
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Chandelier exit 22/3",
+"trend followers",
+"5m day flip"
+],
+"side": 1,
+"sd": 0.5872017741203308,
+"t": 2.507698282747216
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Follow Line (BB 21/1, ATR 5)",
+"trend followers",
+"5m day flip"
+],
+"side": 1,
+"sd": 0.4962194263935089,
+"t": 3.300412972178405
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"volume spike with the bar (2x average)",
+"volume",
+"5m day flip"
+],
+"side": 1,
+"sd": 0.6170353293418884,
+"t": 2.974013535560473
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"VSA: no supply / no demand",
+"volume",
+"5m day bracket"
+],
+"side": 1,
+"sd": 0.4250692129135132,
+"t": 2.801474559088295
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"RSI hidden divergence",
+"swings and structure",
+"5m day bracket"
+],
+"side": 1,
+"sd": 0.19523561000823975,
+"t": 2.258367703871953
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Renko (ATR 14 bricks) turn",
+"swings and structure",
+"5m day flip"
+],
+"side": 1,
+"sd": 0.564219057559967,
+"t": 2.320083679324155
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"flag: impulse, then break of the pause",
+"chart patterns",
+"5m day bracket"
+],
+"side": 1,
+"sd": 0.0604497566819191,
+"t": 2.348201152576074
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Wolfe wave",
+"chart patterns",
+"5m day flip"
+],
+"side": 1,
+"sd": 0.32378000020980835,
+"t": 2.948026194792888
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Chande Kroll stop 10/1/9",
+"trend followers",
+"5m day flip"
+],
+"side": 1,
+"sd": 0.6289358139038086,
+"t": 2.3258684956595266
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"relative volatility index 14 (60 / 40)",
+"oscillators",
+"5m day flip"
+],
+"side": 1,
+"sd": 0.607755184173584,
+"t": 3.28594771368103
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"anchored VWAP from the last 100-bar high and low (pinch break)",
+"bands and channels",
+"5m day flip"
+],
+"side": 1,
+"sd": 0.6473966836929321,
+"t": 2.154768818578336
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Hull MA 20/50 cross",
+"moving averages",
+"15m all bracket"
+],
+"side": 1,
+"sd": 0.48154518008232117,
+"t": 2.250855079937792
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Zero-lag EMA 20/50 cross",
+"moving averages",
+"15m all bracket"
+],
+"side": 1,
+"sd": 0.45605430006980896,
+"t": 2.4701387479929355
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"UT Bot (1, 10)",
+"trend followers",
+"15m day flip"
+],
+"side": 1,
+"sd": 0.5740340352058411,
+"t": 2.591089473159881
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Twin Range Filter",
+"trend followers",
+"15m day flip"
+],
+"side": 1,
+"sd": 0.5430386066436768,
+"t": 4.3436976571085575
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"AlphaTrend (14, 1)",
+"trend followers",
+"15m day bracket"
+],
+"side": 1,
+"sd": 0.36626818776130676,
+"t": 3.120861741703501
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"True strength index 25/13/13",
+"oscillators",
+"15m day flip"
+],
+"side": 1,
+"sd": 0.49228227138519287,
+"t": 2.515942370223621
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"QQE 14/5/4.236",
+"oscillators",
+"15m day flip"
+],
+"side": 1,
+"sd": 0.5068594217300415,
+"t": 2.3265883813499446
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"QQE Mod colour",
+"oscillators",
+"15m day flip"
+],
+"side": 1,
+"sd": 0.46458521485328674,
+"t": 2.0267521589106057
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"TRIX 15/9",
+"oscillators",
+"15m day bracket"
+],
+"side": 1,
+"sd": 0.2931656837463379,
+"t": 2.7902022899353853
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Balance of power 14",
+"oscillators",
+"15m day bracket"
+],
+"side": 1,
+"sd": 0.35395264625549316,
+"t": 2.8457409036362233
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Know Sure Thing signal cross",
+"oscillators",
+"15m day bracket"
+],
+"side": 1,
+"sd": 0.3087189495563507,
+"t": 3.4366469870157093
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Vertical horizontal filter 28 + SMA 20",
+"trend strength",
+"15m day flip"
+],
+"side": 1,
+"sd": 0.37395331263542175,
+"t": 2.3218109082649656
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Bollinger %B with money flow",
+"bands and channels",
+"15m day flip"
+],
+"side": 1,
+"sd": 0.3911062777042389,
+"t": 3.388198037290591
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Donchian 55 breakout, 20 exit",
+"bands and channels",
+"15m day bracket"
+],
+"side": 1,
+"sd": 0.34611696004867554,
+"t": 2.2522798787134097
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Williams Alligator with fractals",
+"swings and structure",
+"15m day bracket"
+],
+"side": 1,
+"sd": 0.26402026414871216,
+"t": 2.050309823019781
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Bill Williams: awesome saucer with fractal",
+"swings and structure",
+"15m day bracket"
+],
+"side": 1,
+"sd": 0.2726576626300812,
+"t": 2.6831970326467167
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Raschke Anti (Stochastic 7/4/10 hook)",
+"recipes",
+"15m day bracket"
+],
+"side": 1,
+"sd": 0.3119162321090698,
+"t": 2.931032543891927
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"three white soldiers / black crows",
+"candlesticks",
+"15m day flip"
+],
+"side": 1,
+"sd": 0.4264132082462311,
+"t": 2.7666600087882545
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Hoffman inventory retracement bar with the 20 EMA",
+"recipes",
+"15m day bracket"
+],
+"side": 1,
+"sd": 0.21976271271705627,
+"t": 3.1390236723358127
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"volume-weighted MACD 12/26/9",
+"volume",
+"15m day flip"
+],
+"side": 1,
+"sd": 0.533669650554657,
+"t": 2.1223960089955196
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"price crosses SMA 50",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.26762089133262634,
+"t": 3.455941673632848
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"EMA 9/21 cross",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.23472148180007935,
+"t": 2.785145695568942
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"price crosses EMA 50",
+"moving averages",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.3479948341846466,
+"t": 3.5265427179231876
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"price crosses WMA 50",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.31140291690826416,
+"t": 3.003973971915547
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"price crosses Smoothed MA 50",
+"moving averages",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.3074186146259308,
+"t": 2.4197141621556755
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"DEMA 20/50 cross",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.1964966058731079,
+"t": 3.3936162351088766
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"ALMA 20/50 cross",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.24080125987529755,
+"t": 3.0429915596162314
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Least-squares MA 20/50 cross",
+"moving averages",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.285300612449646,
+"t": 2.2874213151824945
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"KAMA 9/21 cross",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.20309355854988098,
+"t": 2.1704363521953307
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"KAMA 20/50 cross",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.13584980368614197,
+"t": 2.5477372793289237
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"price crosses KAMA 50",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.29245492815971375,
+"t": 2.503509537626558
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"VIDYA 20/50 cross",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.0775965228676796,
+"t": 2.4810522961386696
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"price crosses VIDYA 50",
+"moving averages",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.29372650384902954,
+"t": 2.4661628113995566
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"T3 9/21 cross",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.19946157932281494,
+"t": 2.322414724421318
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"price crosses McGinley 50",
+"moving averages",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.3151348829269409,
+"t": 2.8720039415851413
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"price crosses Volume-weighted MA 50",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.26698678731918335,
+"t": 3.4071891277252933
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"EMA 8/21 cross",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.24042348563671112,
+"t": 3.0387956401070833
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"EMA 12/26 cross",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.20178551971912384,
+"t": 3.27485744459782
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Guppy multiple averages cross",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.2081594616174698,
+"t": 2.832639826216963
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Hull Suite 55 colour",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.2377886325120926,
+"t": 2.4839321327285857
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"OTT (VIDYA 2, 1.4%)",
+"trend followers",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.1937449872493744,
+"t": 3.1191114434716396
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Volumatic VIDYA",
+"trend followers",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.18898899853229523,
+"t": 2.2009672718607014
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Smoothed Heikin-Ashi 10/10",
+"trend followers",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.24066413938999176,
+"t": 3.608827588877741
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Supertrend + 200 EMA",
+"trend followers",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.1792702078819275,
+"t": 2.361297111305879
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Parabolic SAR + 200 EMA + MACD",
+"trend followers",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.34827563166618347,
+"t": 2.095661326270816
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"RSI 14 crosses 50",
+"oscillators",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.3277919292449951,
+"t": 2.2554798669038365
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"MACD zero cross",
+"oscillators",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.20178551971912384,
+"t": 3.27485744459782
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Awesome oscillator zero cross",
+"oscillators",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.20706166326999664,
+"t": 2.194381612630585
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Detrended price oscillator 21",
+"oscillators",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.2800341546535492,
+"t": 2.8151988715991907
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Random walk index 14",
+"trend strength",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.24324548244476318,
+"t": 3.5775839995450918
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Choppiness 14 falls under 38.2",
+"trend strength",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.2209499031305313,
+"t": 4.017015511630418
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Kaufman efficiency ratio 10 over 0.6",
+"trend strength",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.22281332314014435,
+"t": 4.530435261291327
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Bollinger 20/2 fade",
+"bands and channels",
+"60m all bracket"
+],
+"side": 1,
+"sd": 0.4679544270038605,
+"t": 2.516493243026445
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Bollinger 20/2 breakout",
+"bands and channels",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.3322902023792267,
+"t": 2.9210490624787737
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Keltner 20/2 breakout",
+"bands and channels",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.25709572434425354,
+"t": 3.9870133658540174
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Donchian 20 breakout, 10 exit",
+"bands and channels",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.32035255432128906,
+"t": 3.9843099806581685
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Ichimoku cross above/below the cloud",
+"bands and channels",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.1350528597831726,
+"t": 2.4102601601129625
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Ichimoku cloud breakout",
+"bands and channels",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.2432783991098404,
+"t": 2.6969797138961256
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"MAMA/FAMA cross",
+"Ehlers",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.2068854123353958,
+"t": 3.5799558065823978
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"super smoother 10/48 cross",
+"Ehlers",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.26385101675987244,
+"t": 2.2592715005964674
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"simple decycler 125 cross",
+"Ehlers",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.39659935235977173,
+"t": 2.102251761392175
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"RSI divergence",
+"swings and structure",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.10542548447847366,
+"t": 2.20651183867659
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"point and figure (3-box) turn",
+"swings and structure",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.20237310230731964,
+"t": 3.785522391587511
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"9/21 EMA + VWAP + RSI 50",
+"recipes",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.23359499871730804,
+"t": 2.6705398085576593
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"5 EMA: break of the bar that left it (Power of Stocks)",
+"recipes",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.24428534507751465,
+"t": 2.3784134588291423
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Williams Vix Fix 22",
+"recipes",
+"60m all flip"
+],
+"side": 1,
+"sd": 0.7160685062408447,
+"t": 2.2943511710044926
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Al Brooks: second entry (high 2 / low 2)",
+"recipes",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.20322546362876892,
+"t": 2.172771542046776
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"three-bar play",
+"candlesticks",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.2814125418663025,
+"t": 2.5346688227385137
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"The Strat 2-1-2 continuation",
+"candlesticks",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.13501499593257904,
+"t": 2.250559586657849
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"The Strat 2-2 reversal",
+"candlesticks",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.3820323348045349,
+"t": 2.7443350495851435
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"AB=CD",
+"chart patterns",
+"60m all flip"
+],
+"side": 1,
+"sd": 0.13821926712989807,
+"t": 2.013956735849299
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"head and shoulders",
+"chart patterns",
+"60m all flip"
+],
+"side": 1,
+"sd": 0.11445657908916473,
+"t": 2.2266630017035625
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Kalman filter slope",
+"trend followers",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.18658752739429474,
+"t": 4.243947036179735
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Ross hook (after a 1-2-3, break of the hook)",
+"chart patterns",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.18076327443122864,
+"t": 2.4425101851487
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"three-line break turn",
+"swings and structure",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.2754157781600952,
+"t": 2.15207403749461
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"cumulative volume delta crosses its EMA 20",
+"volume",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.3375402092933655,
+"t": 2.188044908078907
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Bollinger breakout with a volume spike",
+"bands and channels",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.3243109881877899,
+"t": 2.8445055823078285
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"Raschke momentum pinball",
+"books",
+"day"
+],
+"side": 1,
+"sd": 0.1854616403579712,
+"t": 2.5352285650699478
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"Crabel opening-range breakout by the stretch",
+"books",
+"day"
+],
+"side": 1,
+"sd": 0.51822429895401,
+"t": 2.1075139808246814
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"Dual Thrust 0.3",
+"books",
+"day"
+],
+"side": 1,
+"sd": 0.43937554955482483,
+"t": 3.332688025891107
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"R-Breaker: trend side",
+"books",
+"day"
+],
+"side": 1,
+"sd": 0.3162617087364197,
+"t": 2.770831330022474
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"Pruitt Super Combo breakout (0.3 / 0.6 ATR)",
+"books",
+"day"
+],
+"side": 1,
+"sd": 0.45814764499664307,
+"t": 3.0701392597829495
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"Unger: close beyond the open by 0.3 ATR after a counter bar",
+"books",
+"day"
+],
+"side": 1,
+"sd": 0.3950813114643097,
+"t": 3.0108364342999354
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"wtpy: ATR channel around the open",
+"books",
+"day"
+],
+"side": 1,
+"sd": 0.44927847385406494,
+"t": 3.149349309604389
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"Sky Garden: gap open, then the first bar's break",
+"books",
+"day"
+],
+"side": 1,
+"sd": 0.34983041882514954,
+"t": 3.2279461149790567
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"floor pivots: break of the second level",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.24273189902305603,
+"t": 2.354435009680179
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"Fibonacci pivots: break of the second level",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.29727357625961304,
+"t": 3.3005202716680717
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"Woodie pivots: break of the second level",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.2320936769247055,
+"t": 2.7306680714269858
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"Camarilla pivots: break of the second level",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.31853967905044556,
+"t": 3.39521656017768
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"DeMark pivots: break of the second level",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.2709805965423584,
+"t": 3.7313481631872856
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"previous full session swept, all hours, 2R",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.2684498131275177,
+"t": 3.5129188008854544
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"first hour by rejection: break of that side only",
+"first hour and gaps",
+"day"
+],
+"side": 1,
+"sd": 0.34889769554138184,
+"t": 3.7941997300585797
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"first hour breakout, both sides, stop at the middle",
+"first hour and gaps",
+"day"
+],
+"side": 1,
+"sd": 0.3932785391807556,
+"t": 3.1238337596989263
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"5-minute ORB to the close, stop at the other side",
+"first hour and gaps",
+"day"
+],
+"side": 1,
+"sd": 0.4354226887226105,
+"t": 2.080849832751492
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"first 5-minute candle's direction, to the close (Zarattini)",
+"first hour and gaps",
+"day"
+],
+"side": 1,
+"sd": 0.3972510099411011,
+"t": 2.9272135127600785
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"noise area (Zarattini, Aziz, Barbon)",
+"papers",
+"day"
+],
+"side": 1,
+"sd": 0.3565978705883026,
+"t": 3.525280222889261
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"long overnight 18:00 to 09:30",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.4512782692909241,
+"t": 3.815859621048615
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"long 02:00-03:00 after a down day (New York Fed)",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.07750145345926285,
+"t": 2.677130777637708
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"long 23:30-03:30 after a down day (overnight drift)",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.14217358827590942,
+"t": 3.076656031043452
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"gold pattern: long Asia 18:00-03:00",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.3033433258533478,
+"t": 4.1843691468904005
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"long the night before Tuesday",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.2015017867088318,
+"t": 3.074051040938198
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"long the night before Wednesday",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.1872738003730774,
+"t": 2.7997126857477537
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"Market Profile: back to yesterday's point of control",
+"Market Profile",
+"day"
+],
+"side": 1,
+"sd": 0.10349179059267044,
+"t": 2.023470732725062
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"Market Profile: open drive (first 30 minutes one way from the open)",
+"Market Profile",
+"day"
+],
+"side": 1,
+"sd": 0.23004913330078125,
+"t": 3.537430310924361
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"overnight range breakout from the open",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.4779948592185974,
+"t": 2.353279184612972
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"Bollinger + Stochastic fade",
+"bands and channels",
+"daily flip"
+],
+"side": 1,
+"sd": 0.43120190501213074,
+"t": 2.5755891251871343
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"%b under 0.2 three days (Connors)",
+"daily mean reversion",
+"daily"
+],
+"side": 1,
+"sd": 0.3292497992515564,
+"t": 2.011542999787185
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"internal bar strength under 0.2, out over 0.8",
+"daily mean reversion",
+"daily"
+],
+"side": 1,
+"sd": 0.8476535081863403,
+"t": 2.5355497972717753
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"internal bar strength under 0.2, one day",
+"daily mean reversion",
+"daily"
+],
+"side": 1,
+"sd": 0.6019206643104553,
+"t": 2.337921934515483
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"close under the 10-day high minus 2.5 ranges with IBS < 0.3",
+"daily mean reversion",
+"daily"
+],
+"side": 1,
+"sd": 0.42437994480133057,
+"t": 2.1194095577767884
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"Williams %R(10) under -90, out over -80",
+"daily mean reversion",
+"daily"
+],
+"side": 1,
+"sd": 0.29420459270477295,
+"t": 2.3066640692462714
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"down 1 ATR in a day, long one day",
+"daily mean reversion",
+"daily"
+],
+"side": 1,
+"sd": 0.3738744556903839,
+"t": 2.5760096061718762
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"down 1 ATR in a day, long five days",
+"daily mean reversion",
+"daily"
+],
+"side": 1,
+"sd": 0.6499832272529602,
+"t": 2.185671893621196
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"mid-month payday, 15th to 18th",
+"calendar",
+"daily"
+],
+"side": 1,
+"sd": 0.3073706328868866,
+"t": 2.097774583192757
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"long every Tuesday",
+"calendar",
+"daily"
+],
+"side": 1,
+"sd": 0.3624348044395447,
+"t": 2.861075153694518
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"VIX expected move x 0.5: breakout",
+"sentiment and volatility",
+"daily"
+],
+"side": 1,
+"sd": 0.3598613142967224,
+"t": 3.432983895048864
+},
+{
+"market": "NQ",
+"key": [
+"ml",
+"ridge regression, walk-forward",
+"machine learning, walk-forward",
+"strongest 2%"
+],
+"side": 1,
+"sd": 0.23933838307857513,
+"t": 2.0598074331764926
+},
+{
+"market": "NQ",
+"key": [
+"ml",
+"random forest, walk-forward",
+"machine learning, walk-forward",
+"strongest 10%"
+],
+"side": 1,
+"sd": 0.37649261951446533,
+"t": 2.542322982750194
+},
+{
+"market": "NQ",
+"key": [
+"ml",
+"gradient-boosted trees, walk-forward",
+"machine learning, walk-forward",
+"strongest 10%"
+],
+"side": 1,
+"sd": 0.3847386837005615,
+"t": 3.524061133580995
+},
+{
+"market": "NQ",
+"key": [
+"ml",
+"50 nearest neighbours, walk-forward",
+"machine learning, walk-forward",
+"strongest 10%"
+],
+"side": 1,
+"sd": 0.4240994453430176,
+"t": 2.163030091219328
+},
+{
+"market": "NQ",
+"key": [
+"ml",
+"gradient-boosted trees, one model for seven markets",
+"machine learning, walk-forward",
+"strongest 10%"
+],
+"side": 1,
+"sd": 0.36062005162239075,
+"t": 2.007094929158342
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"RSI 14 back through 30/70",
+"oscillators",
+"5m day flip"
+],
+"side": -1,
+"sd": 0.536234438419342,
+"t": 2.1660102789195252
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Stochastic 14/3/3 cross in the zones",
+"oscillators",
+"5m day flip"
+],
+"side": -1,
+"sd": 0.5609686970710754,
+"t": 3.1652866106869024
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Stochastic momentum index 10/3/3",
+"oscillators",
+"5m day flip"
+],
+"side": -1,
+"sd": 0.5752613544464111,
+"t": 2.4491539522907315
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Fisher transform 9",
+"oscillators",
+"5m day flip"
+],
+"side": -1,
+"sd": 0.5663669109344482,
+"t": 3.245951734374048
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Chande momentum 14 back through 50",
+"oscillators",
+"5m day flip"
+],
+"side": -1,
+"sd": 0.5263473391532898,
+"t": 2.6905564210760757
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Bollinger + RSI 30/70 fade",
+"bands and channels",
+"5m day flip"
+],
+"side": -1,
+"sd": 0.3822726011276245,
+"t": 3.0571147301727293
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"money flow index 14 back through 20/80",
+"volume",
+"5m day flip"
+],
+"side": -1,
+"sd": 0.4673795998096466,
+"t": 3.4245879085495297
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"volume zone oscillator 14",
+"volume",
+"5m day flip"
+],
+"side": -1,
+"sd": 0.6058112382888794,
+"t": 2.6774448494485945
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"TD Sequential setup 9",
+"swings and structure",
+"5m day flip"
+],
+"side": -1,
+"sd": 0.49409282207489014,
+"t": 3.431041583159631
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Gartley",
+"chart patterns",
+"5m day bracket"
+],
+"side": -1,
+"sd": 0.031992290169000626,
+"t": 2.2339722724707585
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Ultimate oscillator 7/14/28",
+"oscillators",
+"15m day flip"
+],
+"side": -1,
+"sd": 0.31140509247779846,
+"t": 2.7285149836743323
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"STARC bands 6/15/2 fade",
+"bands and channels",
+"15m day flip"
+],
+"side": -1,
+"sd": 0.3922867476940155,
+"t": 2.5201068050959643
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"rising / falling three methods",
+"candlesticks",
+"15m all flip"
+],
+"side": -1,
+"sd": 0.2412184476852417,
+"t": 2.3877758631954995
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"four-bar momentum fade",
+"candlesticks",
+"15m day bracket"
+],
+"side": -1,
+"sd": 0.34764450788497925,
+"t": 2.316041514377036
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"SMA 20/50 cross",
+"moving averages",
+"60m all flip"
+],
+"side": -1,
+"sd": 0.4923737049102783,
+"t": 2.2444033889320183
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Volume-weighted MA 20/50 cross",
+"moving averages",
+"60m all flip"
+],
+"side": -1,
+"sd": 0.46794167160987854,
+"t": 2.774218871810704
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Connors RSI under 10 / over 90",
+"oscillators",
+"60m day flip"
+],
+"side": -1,
+"sd": 0.2878847122192383,
+"t": 3.3172770346399725
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Nadaraya-Watson envelope 8/3 (no repaint)",
+"bands and channels",
+"60m day bracket"
+],
+"side": -1,
+"sd": 0.2144642025232315,
+"t": 3.33796211858115
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"dragonfly / gravestone doji",
+"candlesticks",
+"60m day bracket"
+],
+"side": -1,
+"sd": 0.05226228013634682,
+"t": 2.1869496628401097
+},
+{
+"market": "NQ",
+"key": [
+"yt",
+"London breakout, limit back at the edge, 20-pip stop, 1.5R",
+"YouTube strategies",
+"5m"
+],
+"side": -1,
+"sd": 0.3411555588245392,
+"t": 2.5388824590686037
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"Cooper Gilligan's island / lizard",
+"books",
+"day"
+],
+"side": -1,
+"sd": 0.06199876219034195,
+"t": 2.6095824704099346
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"floor pivots: fade the first level",
+"pivots and levels",
+"day"
+],
+"side": -1,
+"sd": 0.3532356023788452,
+"t": 2.1790333649759246
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"Woodie pivots: fade the first level",
+"pivots and levels",
+"day"
+],
+"side": -1,
+"sd": 0.33643004298210144,
+"t": 2.690711076265873
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"break and retest of the previous day's high/low",
+"pivots and levels",
+"day"
+],
+"side": -1,
+"sd": 0.14510248601436615,
+"t": 2.5981434793073497
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"Asian range fade in the Asian session",
+"ICT and sessions",
+"day"
+],
+"side": -1,
+"sd": 0.14727792143821716,
+"t": 3.706768165909024
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"yen falls in Tokyo hours (19:00-02:00)",
+"clock",
+"day"
+],
+"side": -1,
+"sd": 0.27097088098526,
+"t": 2.991165720259868
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"wide first hour (over 0.7 ADR): fade its extremes",
+"Market Profile",
+"day"
+],
+"side": -1,
+"sd": 0.11560285836458206,
+"t": 2.118927324950472
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"half an ADR from the open: limit order back to the open",
+"pivots and levels",
+"day"
+],
+"side": -1,
+"sd": 0.27872276306152344,
+"t": 2.7237114061166476
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"10:00 reversal: fade the first half hour for an hour",
+"first hour and gaps",
+"day"
+],
+"side": -1,
+"sd": 0.22855131328105927,
+"t": 2.5584715106561
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"trend day yesterday (closed at its extreme): with it, open to close",
+"papers",
+"day"
+],
+"side": -1,
+"sd": 0.3068896234035492,
+"t": 2.7403800263575
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"grid around the open: 0.1 ADR steps, 5 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 2.323686122894287,
+"t": 7.728212849253454
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"grid around the open: 0.2 ADR steps, 3 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 1.309312343597412,
+"t": 6.024154721348287
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"martingale against the first 5 minutes, doubled after losses",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 0.6648989915847778,
+"t": 3.2331699963655725
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"ALMA 9/21 cross",
+"moving averages",
+"daily flip"
+],
+"side": -1,
+"sd": 0.8478828072547913,
+"t": 2.2111690082293864
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"ZLSMA 32 + chandelier exit 1/2",
+"trend followers",
+"daily flip"
+],
+"side": -1,
+"sd": 0.5260735154151917,
+"t": 2.070033272411371
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"standard-error bands 21 breakout",
+"bands and channels",
+"daily 5 days"
+],
+"side": -1,
+"sd": 0.573511004447937,
+"t": 2.1037240743759433
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"inside bar breakout",
+"candlesticks",
+"daily 5 days"
+],
+"side": -1,
+"sd": 0.4466877579689026,
+"t": 2.6980098726287207
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"outside bar",
+"candlesticks",
+"daily flip"
+],
+"side": -1,
+"sd": 0.8478516936302185,
+"t": 2.2576766922856786
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"week after options expiration short",
+"calendar",
+"daily"
+],
+"side": -1,
+"sd": 0.4027516841888428,
+"t": 2.4854372541506193
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"VIX expected move x 0.5: fade the edge",
+"sentiment and volatility",
+"daily"
+],
+"side": -1,
+"sd": 0.20522598922252655,
+"t": 3.9223515807301013
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"flag: impulse, then break of the pause",
+"chart patterns",
+"5m day flip"
+],
+"side": 1,
+"sd": 0.11755712330341339,
+"t": 2.115428255496124
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"price crosses SMA 50",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.2745988667011261,
+"t": 2.529420685056003
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"price crosses KAMA 50",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.2872792184352875,
+"t": 2.3036914945911255
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"price crosses Volume-weighted MA 50",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.27672892808914185,
+"t": 2.3418352636078565
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"OTT (VIDYA 2, 1.4%)",
+"trend followers",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.19269505143165588,
+"t": 2.0108036740674855
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"Volumatic VIDYA",
+"trend followers",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.18808144330978394,
+"t": 3.8797462353591765
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"Random walk index 14",
+"trend strength",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.2454461008310318,
+"t": 2.4003145245475856
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"Vertical horizontal filter 28 + SMA 20",
+"trend strength",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.22093775868415833,
+"t": 2.036867254403262
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"Choppiness 14 falls under 38.2",
+"trend strength",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.21596933901309967,
+"t": 2.7930752484902928
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"regression channel 100/2 fade",
+"bands and channels",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.19853344559669495,
+"t": 2.4585114966950807
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"inside bar breakout",
+"candlesticks",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.20042388141155243,
+"t": 4.140321763203109
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"Hikkake",
+"candlesticks",
+"60m all flip"
+],
+"side": 1,
+"sd": 0.4760855436325073,
+"t": 2.2958767549710295
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"Ross hook (after a 1-2-3, break of the hook)",
+"chart patterns",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.22029522061347961,
+"t": 2.0678441407750876
+},
+{
+"market": "ES",
+"key": [
+"book",
+"Camarilla pivots: break of the second level",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.3108183443546295,
+"t": 2.22577920633191
+},
+{
+"market": "ES",
+"key": [
+"book",
+"previous full session swept, all hours, 2R",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.2913134694099426,
+"t": 2.888823816931963
+},
+{
+"market": "ES",
+"key": [
+"book",
+"long overnight 18:00 to 09:30",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.5104734301567078,
+"t": 2.430366963588994
+},
+{
+"market": "ES",
+"key": [
+"book",
+"long the night before Tuesday",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.2213519811630249,
+"t": 2.2675103961151613
+},
+{
+"market": "ES",
+"key": [
+"book",
+"long the night before Wednesday",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.20532459020614624,
+"t": 2.0875767507442577
+},
+{
+"market": "ES",
+"key": [
+"book",
+"Market Profile: open drive (first 30 minutes one way from the open)",
+"Market Profile",
+"day"
+],
+"side": 1,
+"sd": 0.2232099026441574,
+"t": 2.3559089409979936
+},
+{
+"market": "ES",
+"key": [
+"daily",
+"Fibonacci 61.8% pullback",
+"chart patterns",
+"daily 5 days"
+],
+"side": 1,
+"sd": 0.2619122564792633,
+"t": 2.248716514004284
+},
+{
+"market": "ES",
+"key": [
+"daily",
+"RSI(4) under 25, out over 55 (Connors)",
+"daily mean reversion",
+"daily"
+],
+"side": 1,
+"sd": 0.45885589718818665,
+"t": 2.1581792462066303
+},
+{
+"market": "ES",
+"key": [
+"daily",
+"Monday after two down closes",
+"daily mean reversion",
+"daily"
+],
+"side": 1,
+"sd": 0.34835997223854065,
+"t": 2.694574013142314
+},
+{
+"market": "ES",
+"key": [
+"daily",
+"Williams %R(2) under -90, out above yesterday's high",
+"daily mean reversion",
+"daily"
+],
+"side": 1,
+"sd": 0.4848438501358032,
+"t": 2.4312454079395023
+},
+{
+"market": "ES",
+"key": [
+"daily",
+"Choppiness(15) under 50 and RSI(2) under 20",
+"daily mean reversion",
+"daily"
+],
+"side": 1,
+"sd": 0.4532467722892761,
+"t": 2.1392301723833933
+},
+{
+"market": "ES",
+"key": [
+"daily",
+"Stochastic(2,2) under 20",
+"daily mean reversion",
+"daily"
+],
+"side": 1,
+"sd": 0.43490615487098694,
+"t": 2.0325300652682494
+},
+{
+"market": "ES",
+"key": [
+"daily",
+"mid-month payday, 15th to 18th",
+"calendar",
+"daily"
+],
+"side": 1,
+"sd": 0.316998690366745,
+"t": 2.381941713637642
+},
+{
+"market": "ES",
+"key": [
+"ml",
+"gradient-boosted trees, one model for seven markets",
+"machine learning, walk-forward",
+"strongest 10%"
+],
+"side": 1,
+"sd": 0.38422316312789917,
+"t": 2.3862826700256354
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"Ultimate oscillator 7/14/28",
+"oscillators",
+"5m day flip"
+],
+"side": -1,
+"sd": 0.44880411028862,
+"t": 2.266899355953322
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"money flow index 14 back through 20/80",
+"volume",
+"5m day flip"
+],
+"side": -1,
+"sd": 0.4863422214984894,
+"t": 2.2847052608607603
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"volume climax reversal (3x average)",
+"volume",
+"5m day flip"
+],
+"side": -1,
+"sd": 0.43789198994636536,
+"t": 2.013284338088114
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"TD Sequential setup 9",
+"swings and structure",
+"60m day flip"
+],
+"side": -1,
+"sd": 0.18481099605560303,
+"t": 2.086288579337315
+},
+{
+"market": "ES",
+"key": [
+"book",
+"Cooper expansion breakout",
+"books",
+"day"
+],
+"side": -1,
+"sd": 0.0658726915717125,
+"t": 2.7596614720363393
+},
+{
+"market": "ES",
+"key": [
+"book",
+"half an ADR from the open: limit order back to the open",
+"pivots and levels",
+"day"
+],
+"side": -1,
+"sd": 0.2651056945323944,
+"t": 2.9874962241150333
+},
+{
+"market": "ES",
+"key": [
+"book",
+"grid around the open: 0.1 ADR steps, 5 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 2.3192811012268066,
+"t": 6.824855071821888
+},
+{
+"market": "ES",
+"key": [
+"book",
+"grid around the open: 0.2 ADR steps, 3 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 1.305710792541504,
+"t": 5.251768314428188
+},
+{
+"market": "ES",
+"key": [
+"daily",
+"ADX rises through 25",
+"trend strength",
+"daily 5 days"
+],
+"side": -1,
+"sd": 0.24281685054302216,
+"t": 2.0717316688623826
+},
+{
+"market": "ES",
+"key": [
+"daily",
+"engulfing",
+"candlesticks",
+"daily 5 days"
+],
+"side": -1,
+"sd": 0.38459569215774536,
+"t": 2.09028133310237
+},
+{
+"market": "ES",
+"key": [
+"daily",
+"three outside up / down",
+"candlesticks",
+"daily 5 days"
+],
+"side": -1,
+"sd": 0.2519615590572357,
+"t": 3.181620913392048
+},
+{
+"market": "ES",
+"key": [
+"daily",
+"VIX expected move x 0.5: fade the edge",
+"sentiment and volatility",
+"daily"
+],
+"side": -1,
+"sd": 0.20415610074996948,
+"t": 2.9349678718515477
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"volume spike with the bar (2x average)",
+"volume",
+"15m day bracket"
+],
+"side": 1,
+"sd": 0.32017332315444946,
+"t": 2.0005841670332933
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"EMA 9/21 cross",
+"moving averages",
+"60m all bracket"
+],
+"side": 1,
+"sd": 0.4322437345981598,
+"t": 2.142159062740035
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"TEMA 20/50 cross",
+"moving averages",
+"60m all flip"
+],
+"side": 1,
+"sd": 0.6419376134872437,
+"t": 2.6293540752248465
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"Zero-lag EMA 20/50 cross",
+"moving averages",
+"60m all flip"
+],
+"side": 1,
+"sd": 0.7026605010032654,
+"t": 2.187859383431529
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"Least-squares MA 20/50 cross",
+"moving averages",
+"60m all flip"
+],
+"side": 1,
+"sd": 0.6780619025230408,
+"t": 2.651922182213631
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"TRIX 15/9",
+"oscillators",
+"60m all flip"
+],
+"side": 1,
+"sd": 0.7007062435150146,
+"t": 2.8319603598390244
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"Know Sure Thing signal cross",
+"oscillators",
+"60m all flip"
+],
+"side": 1,
+"sd": 0.7102727890014648,
+"t": 3.528907179455865
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"Random walk index 14",
+"trend strength",
+"60m all flip"
+],
+"side": 1,
+"sd": 0.5035781860351562,
+"t": 2.2507378856620517
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"Vertical horizontal filter 28 + SMA 20",
+"trend strength",
+"60m all flip"
+],
+"side": 1,
+"sd": 0.5307350754737854,
+"t": 2.5381119206649596
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"Choppiness 14 falls under 38.2",
+"trend strength",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.21549755334854126,
+"t": 2.087849898894082
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"Ichimoku cross above/below the cloud",
+"bands and channels",
+"60m all bracket"
+],
+"side": 1,
+"sd": 0.34371456503868103,
+"t": 2.1452017033013524
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"instantaneous trendline 0.07",
+"Ehlers",
+"60m all flip"
+],
+"side": 1,
+"sd": 0.752135157585144,
+"t": 2.0372085160401654
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"head and shoulders",
+"chart patterns",
+"60m all flip"
+],
+"side": 1,
+"sd": 0.1668776422739029,
+"t": 2.281072532425328
+},
+{
+"market": "GC",
+"key": [
+"yt",
+"gold time range 01:05-04:05 London, stop orders (Rene Balke)",
+"YouTube strategies",
+"5m"
+],
+"side": 1,
+"sd": 0.7540175914764404,
+"t": 4.51784780723502
+},
+{
+"market": "GC",
+"key": [
+"book",
+"Crabel stretch breakout after NR7 or an inside day",
+"books",
+"day"
+],
+"side": 1,
+"sd": 0.26768481731414795,
+"t": 2.0333703116097235
+},
+{
+"market": "GC",
+"key": [
+"book",
+"floor pivots: break of the second level",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.2779211401939392,
+"t": 2.5876262614238907
+},
+{
+"market": "GC",
+"key": [
+"book",
+"Woodie pivots: break of the second level",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.2786893844604492,
+"t": 3.0613515985253064
+},
+{
+"market": "GC",
+"key": [
+"book",
+"DeMark pivots: break of the second level",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.2921927571296692,
+"t": 2.3688695451211528
+},
+{
+"market": "GC",
+"key": [
+"book",
+"previous full session swept, all hours, 2R",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.3325228691101074,
+"t": 3.787786765349287
+},
+{
+"market": "GC",
+"key": [
+"book",
+"previous week's high/low breakout",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.20920652151107788,
+"t": 2.7749711698289063
+},
+{
+"market": "GC",
+"key": [
+"book",
+"5-minute ORB to the close, stop at the other side",
+"first hour and gaps",
+"day"
+],
+"side": 1,
+"sd": 0.4203020930290222,
+"t": 2.311143521045886
+},
+{
+"market": "GC",
+"key": [
+"book",
+"gold pattern: long Asia 18:00-03:00",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.4493039846420288,
+"t": 2.6239079705350776
+},
+{
+"market": "GC",
+"key": [
+"book",
+"yen: dollar down after the Tokyo fix",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.2674216628074646,
+"t": 2.837016169160702
+},
+{
+"market": "GC",
+"key": [
+"daily",
+"T3 20/50 cross",
+"moving averages",
+"daily 5 days"
+],
+"side": 1,
+"sd": 0.27656736969947815,
+"t": 2.939526906229274
+},
+{
+"market": "GC",
+"key": [
+"daily",
+"SSL Hybrid + QQE Mod + Waddah Attar",
+"trend followers",
+"daily 5 days"
+],
+"side": 1,
+"sd": 0.7000933885574341,
+"t": 2.1028812167628974
+},
+{
+"market": "GC",
+"key": [
+"daily",
+"three-line break turn",
+"swings and structure",
+"daily flip"
+],
+"side": 1,
+"sd": 1.0105719566345215,
+"t": 2.0474768976163826
+},
+{
+"market": "GC",
+"key": [
+"daily",
+"September short",
+"calendar",
+"daily"
+],
+"side": 1,
+"sd": 0.2742130756378174,
+"t": 2.1704096773728208
+},
+{
+"market": "GC",
+"key": [
+"daily",
+"Santa Claus: last 5 days of December and first 2 of January",
+"calendar",
+"daily"
+],
+"side": 1,
+"sd": 0.17748869955539703,
+"t": 3.2794472515227544
+},
+{
+"market": "GC",
+"key": [
+"daily",
+"long every Friday",
+"calendar",
+"daily"
+],
+"side": 1,
+"sd": 0.4846474528312683,
+"t": 2.4412421721743107
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"money flow index 14 back through 20/80",
+"volume",
+"5m day flip"
+],
+"side": -1,
+"sd": 0.3903329372406006,
+"t": 2.433005437899728
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"Stochastic momentum index 10/3/3",
+"oscillators",
+"15m all flip"
+],
+"side": -1,
+"sd": 0.9663808941841125,
+"t": 2.979164203763874
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"Fisher transform 9",
+"oscillators",
+"15m all flip"
+],
+"side": -1,
+"sd": 0.9893237352371216,
+"t": 2.3576101332468853
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"Ultimate oscillator 7/14/28",
+"oscillators",
+"60m all bracket"
+],
+"side": -1,
+"sd": 0.22805704176425934,
+"t": 2.063572297819184
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"TD Sequential setup 9",
+"swings and structure",
+"60m all flip"
+],
+"side": -1,
+"sd": 0.5671262741088867,
+"t": 2.905358444850946
+},
+{
+"market": "GC",
+"key": [
+"sys",
+"variance ratio (Hurst) regime: follow or fade the 20-bar extremes",
+"trend strength",
+"60m all bracket"
+],
+"side": -1,
+"sd": 0.5343530178070068,
+"t": 2.8924551908278406
+},
+{
+"market": "GC",
+"key": [
+"book",
+"break and retest of the previous day's high/low",
+"pivots and levels",
+"day"
+],
+"side": -1,
+"sd": 0.1299361139535904,
+"t": 2.745862550906379
+},
+{
+"market": "GC",
+"key": [
+"book",
+"quarterly theory: London quarter's sweep reversed 06:00-12:00",
+"ICT and sessions",
+"day"
+],
+"side": -1,
+"sd": 0.6222681403160095,
+"t": 2.156415930764491
+},
+{
+"market": "GC",
+"key": [
+"book",
+"Asian range fade in the Asian session",
+"ICT and sessions",
+"day"
+],
+"side": -1,
+"sd": 0.22184742987155914,
+"t": 2.353943939972563
+},
+{
+"market": "GC",
+"key": [
+"book",
+"wide first hour (over 0.7 ADR): fade its extremes",
+"Market Profile",
+"day"
+],
+"side": -1,
+"sd": 0.10029445588588715,
+"t": 2.0378051766714633
+},
+{
+"market": "GC",
+"key": [
+"book",
+"grid around the open: 0.1 ADR steps, 5 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 2.3955657482147217,
+"t": 7.751295806972945
+},
+{
+"market": "GC",
+"key": [
+"book",
+"grid around the open: 0.2 ADR steps, 3 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 1.3594756126403809,
+"t": 5.441630364257847
+},
+{
+"market": "GC",
+"key": [
+"daily",
+"short after a 5-day high in a bear market",
+"daily mean reversion",
+"daily"
+],
+"side": -1,
+"sd": 0.35710933804512024,
+"t": 2.357431678550001
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"Hoffman inventory retracement bar with the 20 EMA",
+"recipes",
+"15m day flip"
+],
+"side": 1,
+"sd": 0.29182103276252747,
+"t": 2.189220316211696
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"KAMA 20/50 cross",
+"moving averages",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.1355430632829666,
+"t": 2.0769877662296166
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"golden cross 50/200 SMA",
+"moving averages",
+"60m all flip"
+],
+"side": 1,
+"sd": 0.27915796637535095,
+"t": 2.0316228016572375
+},
+{
+"market": "SI",
+"key": [
+"book",
+"three-day unfilled gap reversal",
+"books",
+"day"
+],
+"side": 1,
+"sd": 0.33540499210357666,
+"t": 2.2851963881771478
+},
+{
+"market": "SI",
+"key": [
+"book",
+"long 18:00-19:00 every day",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.18820494413375854,
+"t": 5.886810584714971
+},
+{
+"market": "SI",
+"key": [
+"daily",
+"bounce off the 200 EMA",
+"moving averages",
+"daily 5 days"
+],
+"side": 1,
+"sd": 0.3507847189903259,
+"t": 2.105284897357461
+},
+{
+"market": "SI",
+"key": [
+"daily",
+"Supertrend 10/3",
+"trend followers",
+"daily 5 days"
+],
+"side": 1,
+"sd": 0.36554285883903503,
+"t": 2.404025914997234
+},
+{
+"market": "SI",
+"key": [
+"daily",
+"MAMA/FAMA cross",
+"Ehlers",
+"daily 5 days"
+],
+"side": 1,
+"sd": 0.43188604712486267,
+"t": 2.555722520112964
+},
+{
+"market": "SI",
+"key": [
+"daily",
+"point and figure (3-box) turn",
+"swings and structure",
+"daily 5 days"
+],
+"side": 1,
+"sd": 0.2981407940387726,
+"t": 2.1452769769209206
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"price crosses KAMA 50",
+"moving averages",
+"15m all bracket"
+],
+"side": -1,
+"sd": 0.5127965211868286,
+"t": 2.283203252150097
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"EMA 12/26 cross",
+"moving averages",
+"15m all bracket"
+],
+"side": -1,
+"sd": 0.4443320631980896,
+"t": 2.412365953347264
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"UT Bot + Schaff trend cycle",
+"trend followers",
+"15m all flip"
+],
+"side": -1,
+"sd": 0.8001635670661926,
+"t": 2.6184390136133375
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"HalfTrend 2",
+"trend followers",
+"15m all bracket"
+],
+"side": -1,
+"sd": 0.5169675946235657,
+"t": 2.4773256962383727
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"Volumatic VIDYA",
+"trend followers",
+"15m all bracket"
+],
+"side": -1,
+"sd": 0.3387705981731415,
+"t": 2.6635646541308367
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"MACD zero cross",
+"oscillators",
+"15m all bracket"
+],
+"side": -1,
+"sd": 0.4443320631980896,
+"t": 2.412365953347264
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"change of character (first break against the trend)",
+"swings and structure",
+"15m all bracket"
+],
+"side": -1,
+"sd": 0.40174558758735657,
+"t": 2.4159453373285182
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"head and shoulders",
+"chart patterns",
+"15m all bracket"
+],
+"side": -1,
+"sd": 0.10901404172182083,
+"t": 2.285879647031997
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"UT Bot (2, 1) / (2, 300)",
+"trend followers",
+"60m all bracket"
+],
+"side": -1,
+"sd": 0.5495728850364685,
+"t": 2.080730836672171
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"UT Bot + linear-regression candles",
+"trend followers",
+"60m all bracket"
+],
+"side": -1,
+"sd": 0.46017399430274963,
+"t": 2.093116168433576
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"Trend intensity index 30/60",
+"trend strength",
+"60m day flip"
+],
+"side": -1,
+"sd": 0.11914650350809097,
+"t": 2.434760225727805
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"rational quadratic kernel (8, 8)",
+"bands and channels",
+"60m all bracket"
+],
+"side": -1,
+"sd": 0.5586463809013367,
+"t": 2.36499345376223
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"VWAP 1-deviation trend",
+"bands and channels",
+"60m all bracket"
+],
+"side": -1,
+"sd": 0.7302117347717285,
+"t": 2.8164925217984647
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"money flow index 14 back through 20/80",
+"volume",
+"60m all flip"
+],
+"side": -1,
+"sd": 0.4959242641925812,
+"t": 2.0716320074242436
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"TD Sequential setup 9",
+"swings and structure",
+"60m day flip"
+],
+"side": -1,
+"sd": 0.15092551708221436,
+"t": 2.5456115741295355
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"Renko (ATR 14 bricks) turn",
+"swings and structure",
+"60m all bracket"
+],
+"side": -1,
+"sd": 0.42642518877983093,
+"t": 2.6414853079674616
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"key reversal bar",
+"candlesticks",
+"60m all flip"
+],
+"side": -1,
+"sd": 0.3493826687335968,
+"t": 2.0515732229161343
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"narrowest bar of 7, then the break",
+"candlesticks",
+"60m all bracket"
+],
+"side": -1,
+"sd": 0.5587164163589478,
+"t": 2.587064783422822
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"Wolfe wave",
+"chart patterns",
+"60m all flip"
+],
+"side": -1,
+"sd": 0.2984912395477295,
+"t": 2.035280490404415
+},
+{
+"market": "SI",
+"key": [
+"sys",
+"Fibonacci golden pocket with the 200 EMA",
+"chart patterns",
+"60m all bracket"
+],
+"side": -1,
+"sd": 0.2975820302963257,
+"t": 2.0638312902339484
+},
+{
+"market": "SI",
+"key": [
+"book",
+"break and retest of the previous day's high/low",
+"pivots and levels",
+"day"
+],
+"side": -1,
+"sd": 0.1265309900045395,
+"t": 2.475476764268285
+},
+{
+"market": "SI",
+"key": [
+"book",
+"first presented gap after the open, 2R",
+"ICT and sessions",
+"day"
+],
+"side": -1,
+"sd": 0.07932403683662415,
+"t": 2.384004727749199
+},
+{
+"market": "SI",
+"key": [
+"book",
+"long 06:00-07:00 every day",
+"clock",
+"day"
+],
+"side": -1,
+"sd": 0.17073297500610352,
+"t": 3.8892677780331995
+},
+{
+"market": "SI",
+"key": [
+"book",
+"grid around the open: 0.1 ADR steps, 5 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 2.3325788974761963,
+"t": 7.859863778775407
+},
+{
+"market": "SI",
+"key": [
+"book",
+"grid around the open: 0.2 ADR steps, 3 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 1.3250919580459595,
+"t": 4.978916951201369
+},
+{
+"market": "SI",
+"key": [
+"daily",
+"RSI 50 + 20/50 EMA + ADX 20",
+"recipes",
+"daily flip"
+],
+"side": -1,
+"sd": 0.5988710522651672,
+"t": 2.019784551377155
+},
+{
+"market": "6E",
+"key": [
+"sys",
+"Gartley",
+"chart patterns",
+"15m all flip"
+],
+"side": 1,
+"sd": 0.16111040115356445,
+"t": 2.6682328293546442
+},
+{
+"market": "6E",
+"key": [
+"daily",
+"price crosses VIDYA 50",
+"moving averages",
+"daily 5 days"
+],
+"side": 1,
+"sd": 0.31132596731185913,
+"t": 2.002432951648703
+},
+{
+"market": "6E",
+"key": [
+"sys",
+"rising / falling three methods",
+"candlesticks",
+"60m all bracket"
+],
+"side": -1,
+"sd": 0.08672000467777252,
+"t": 3.185265609358542
+},
+{
+"market": "6B",
+"key": [
+"book",
+"long the night before the Fed and to 13:55 (pre-announcement drift)",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.12010259926319122,
+"t": 2.876157529466519
+},
+{
+"market": "6B",
+"key": [
+"daily",
+"last trading day of the month",
+"calendar",
+"daily"
+],
+"side": 1,
+"sd": 0.21334335207939148,
+"t": 2.377600119577437
+},
+{
+"market": "6B",
+"key": [
+"daily",
+"first trading day of the month",
+"calendar",
+"daily"
+],
+"side": -1,
+"sd": 0.24832281470298767,
+"t": 2.094412197451288
+},
+{
+"market": "6J",
+"key": [
+"book",
+"yen: dollar down after the Tokyo fix on gotobi days",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.213235542178154,
+"t": 2.4191181117322116
+},
+{
+"market": "6J",
+"key": [
+"sys",
+"flag: impulse, then break of the pause",
+"chart patterns",
+"15m all flip"
+],
+"side": -1,
+"sd": 0.196577787399292,
+"t": 2.2446870700504995
+},
+{
+"market": "6J",
+"key": [
+"sys",
+"absorption: heavy delta, little movement, reversal",
+"volume",
+"15m all flip"
+],
+"side": -1,
+"sd": 0.22040371596813202,
+"t": 2.3223088225298505
+}
+],
+"C": [
+{
+"market": "SI",
+"key": [
+"book",
+"grid around the open: 0.1 ADR steps, 5 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 2.3325788974761963,
+"t": 7.859863778775407
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"grid around the open: 0.2 ADR steps, 3 a side",
+"grids and martingales",
+"day"
+],
+"side": -1,
+"sd": 1.309312343597412,
+"t": 6.024154721348287
+},
+{
+"market": "SI",
+"key": [
+"book",
+"long 18:00-19:00 every day",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.18820494413375854,
+"t": 5.886810584714971
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Kaufman efficiency ratio 10 over 0.6",
+"trend strength",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.22281332314014435,
+"t": 4.530435261291327
+},
+{
+"market": "GC",
+"key": [
+"yt",
+"gold time range 01:05-04:05 London, stop orders (Rene Balke)",
+"YouTube strategies",
+"5m"
+],
+"side": 1,
+"sd": 0.7540175914764404,
+"t": 4.51784780723502
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Twin Range Filter",
+"trend followers",
+"15m day flip"
+],
+"side": 1,
+"sd": 0.5430386066436768,
+"t": 4.3436976571085575
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Kalman filter slope",
+"trend followers",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.18658752739429474,
+"t": 4.243947036179735
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"gold pattern: long Asia 18:00-03:00",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.3033433258533478,
+"t": 4.1843691468904005
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"inside bar breakout",
+"candlesticks",
+"60m day flip"
+],
+"side": 1,
+"sd": 0.20042388141155243,
+"t": 4.140321763203109
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Choppiness 14 falls under 38.2",
+"trend strength",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.2209499031305313,
+"t": 4.017015511630418
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Keltner 20/2 breakout",
+"bands and channels",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.25709572434425354,
+"t": 3.9870133658540174
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"Donchian 20 breakout, 10 exit",
+"bands and channels",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.32035255432128906,
+"t": 3.9843099806581685
+},
+{
+"market": "NQ",
+"key": [
+"daily",
+"VIX expected move x 0.5: fade the edge",
+"sentiment and volatility",
+"daily"
+],
+"side": -1,
+"sd": 0.20522598922252655,
+"t": 3.9223515807301013
+},
+{
+"market": "SI",
+"key": [
+"book",
+"long 06:00-07:00 every day",
+"clock",
+"day"
+],
+"side": -1,
+"sd": 0.17073297500610352,
+"t": 3.8892677780331995
+},
+{
+"market": "ES",
+"key": [
+"sys",
+"Volumatic VIDYA",
+"trend followers",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.18808144330978394,
+"t": 3.8797462353591765
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"long overnight 18:00 to 09:30",
+"clock",
+"day"
+],
+"side": 1,
+"sd": 0.4512782692909241,
+"t": 3.815859621048615
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"first hour by rejection: break of that side only",
+"first hour and gaps",
+"day"
+],
+"side": 1,
+"sd": 0.34889769554138184,
+"t": 3.7941997300585797
+},
+{
+"market": "GC",
+"key": [
+"book",
+"previous full session swept, all hours, 2R",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.3325228691101074,
+"t": 3.787786765349287
+},
+{
+"market": "NQ",
+"key": [
+"sys",
+"point and figure (3-box) turn",
+"swings and structure",
+"60m day bracket"
+],
+"side": 1,
+"sd": 0.20237310230731964,
+"t": 3.785522391587511
+},
+{
+"market": "NQ",
+"key": [
+"book",
+"DeMark pivots: break of the second level",
+"pivots and levels",
+"day"
+],
+"side": 1,
+"sd": 0.2709805965423584,
+"t": 3.7313481631872856
+}
+],
+"line": 4.684202101843349,
+"line_P": 4.015014997303405,
+"line_R": 4.669812329938628
+}

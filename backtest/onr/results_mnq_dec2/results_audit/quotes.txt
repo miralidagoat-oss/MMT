@@ -1,0 +1,17 @@
+Numbers quoted on Dec 17 2026, counted again on the corrected data
+
+Evaluation trade, 2019-12-23 to 2026-11-20: 1,411 trades, won 56.4%, average +37.8 $
+  winning streaks 358, average 2.22, longest 16; losing streaks 359, average 1.71, longest 11
+  winning streaks by length: 1: 172 (48%), 2: 82 (23%), 3: 45 (13%), 4: 23 (6%), 5: 15 (4%), 6: 10 (3%), 7: 3 (1%), 8: 2 (1%), 9: 5 (1%), 16: 1 (0%)
+  a streak that reached n went on to n+1: 1: 186 of 358 (52%), 2: 104 of 186 (56%), 3: 59 of 104 (57%), 4: 36 of 59 (61%), 5: 21 of 36 (58%), 6: 11 of 21 (52%)
+  chance of the first n trades all winning at 56.4%: 1: 56%, 2: 32%, 3: 18%, 4: 10%
+
+The funded drive (1 MNQ + the add, commission, 1 tick a fill): 1,310 trades, 189 a year, +64.8 units of the average day's range in all; 2026-12-17 made +2.006 units
+  as big as 2026-12-17 (+2.01 units or more): 7 days, 1.0 a year, 1 in 187 drives; 29% of the drive's whole profit; all other drives together +46.1 units
+  80% of it (+1.60 units or more): 20 days, 2.9 a year, 1 in 66 drives; 64% of the drive's whole profit; all other drives together +23.3 units
+  half of it (+1.00 units or more): 79 days, 11.4 a year, 1 in 17 drives; 182% of the drive's whole profit; all other drives together -53.1 units
+
+Funded Lucid 25K started on each of 1,782 sessions, 2020-01-02 to 2026-11-20: dead 1,570, blown 3, done 205, open 4 (done = closed after the 4th payout; dead = under $200 above the floor, no trade left)
+  ended by losses: 1,573; before any payout 985 = 63%
+  those without a payout lived a median 9 sessions (half within 9, 90% within 19); median 2 winning and 6 losing days; worst day a median -393 $
+  worst day under -$600 in 0.2% of them

@@ -1,0 +1,80 @@
+Design years 2011-01-01 to 2022-12-31: 49460 tests (24730 versions, each as published and as its exact opposite), 683 named strategies, 7 markets
+as published: 17% made money after costs, 16% beat the market's own drift after costs
+t >= 2: 481 tests (random signs: 1136 on average, 95% of draws under 1717);  t >= 3: 88 (random signs: 67, 145)
+
+ROUTE A, single tests. Luck line (95% of the best of 49460 random-sign results lie under it): t = 4.68; best real t = 7.86
+above the line and profitable: 9
+  the 30 best:
+   t  7.86  net   +82.8 ADR a year   3090 days  SI  grid around the open: 0.1 ADR steps, 5 a side [day]  -- THE OPPOSITE
+   t  7.75  net   +84.1 ADR a year   3090 days  GC  grid around the open: 0.1 ADR steps, 5 a side [day]  -- THE OPPOSITE
+   t  7.73  net   +81.8 ADR a year   3075 days  NQ  grid around the open: 0.1 ADR steps, 5 a side [day]  -- THE OPPOSITE
+   t  6.82  net   +72.0 ADR a year   3071 days  ES  grid around the open: 0.1 ADR steps, 5 a side [day]  -- THE OPPOSITE
+   t  6.02  net   +35.8 ADR a year   3030 days  NQ  grid around the open: 0.2 ADR steps, 3 a side [day]  -- THE OPPOSITE
+   t  5.89  net    +5.0 ADR a year   3095 days  SI  long 18:00-19:00 every day [day]
+   t  5.44  net   +33.4 ADR a year   3045 days  GC  grid around the open: 0.2 ADR steps, 3 a side [day]  -- THE OPPOSITE
+   t  5.25  net   +31.0 ADR a year   3017 days  ES  grid around the open: 0.2 ADR steps, 3 a side [day]  -- THE OPPOSITE
+   t  4.98  net   +29.5 ADR a year   3044 days  SI  grid around the open: 0.2 ADR steps, 3 a side [day]  -- THE OPPOSITE
+   t  4.53  net    +4.6 ADR a year    964 days  NQ  Kaufman efficiency ratio 10 over 0.6 [60m day bracket]
+   t  4.52  net   +15.0 ADR a year   3071 days  GC  gold time range 01:05-04:05 London, stop orders (Rene Balke) [5m]
+   t  4.34  net   +10.8 ADR a year   2862 days  NQ  Twin Range Filter [15m day flip]
+   t  4.24  net    +3.6 ADR a year    738 days  NQ  Kalman filter slope [60m day bracket]
+   t  4.18  net    +5.8 ADR a year   3093 days  NQ  gold pattern: long Asia 18:00-03:00 [day]
+   t  4.14  net    +3.8 ADR a year    639 days  ES  inside bar breakout [60m day flip]
+   t  4.02  net    +4.0 ADR a year    902 days  NQ  Choppiness 14 falls under 38.2 [60m day bracket]
+   t  3.99  net    +4.7 ADR a year   1269 days  NQ  Keltner 20/2 breakout [60m day bracket]
+   t  3.98  net    +5.8 ADR a year   1902 days  NQ  Donchian 20 breakout, 10 exit [60m day bracket]
+   t  3.92  net    +3.7 ADR a year   2103 days  NQ  VIX expected move x 0.5: fade the edge [daily]  -- THE OPPOSITE
+   t  3.89  net    +3.0 ADR a year   3093 days  SI  long 06:00-07:00 every day [day]  -- THE OPPOSITE
+   t  3.88  net    +3.3 ADR a year    531 days  ES  Volumatic VIDYA [60m day bracket]
+   t  3.82  net    +7.8 ADR a year   3093 days  NQ  long overnight 18:00 to 09:30 [day]
+   t  3.79  net    +6.1 ADR a year   2285 days  NQ  first hour by rejection: break of that side only [day]
+   t  3.79  net    +5.6 ADR a year   2098 days  GC  previous full session swept, all hours, 2R [day]
+   t  3.79  net    +3.4 ADR a year    693 days  NQ  point and figure (3-box) turn [60m day bracket]
+   t  3.73  net    +4.6 ADR a year   1127 days  NQ  DeMark pivots: break of the second level [day]
+   t  3.71  net    +2.8 ADR a year   2880 days  NQ  Asian range fade in the Asian session [day]  -- THE OPPOSITE
+   t  3.61  net    +3.9 ADR a year   1182 days  NQ  Smoothed Heikin-Ashi 10/10 [60m day bracket]
+   t  3.58  net    +3.3 ADR a year    978 days  NQ  MAMA/FAMA cross [60m day bracket]
+   t  3.58  net    +4.0 ADR a year   1115 days  NQ  Random walk index 14 [60m day bracket]
+
+ROUTE P, one strategy over all markets and time frames: 2468 pooled tests, luck line t = 4.02, best real t = 6.51
+above the line and profitable: 3
+   t  6.51  net +    7 versions  grid around the open: 0.1 ADR steps, 5 a side (as described)  -- THE OPPOSITE
+   t  4.74  net +    7 versions  grid around the open: 0.2 ADR steps, 3 a side (as described)  -- THE OPPOSITE
+   t  4.24  net +    2 versions  VIX expected move x 0.5: fade the edge (as described)  -- THE OPPOSITE
+   t  2.91  net +    2 versions  Cooper expansion breakout (as described)  -- THE OPPOSITE
+   t  2.02  net +    2 versions  VIX expected move x 0.5: breakout (as described)
+   t  2.00  net +    7 versions  long the night before the Fed and to 13:55 (pre-announcement drift) (as described)
+   t  1.90  net +    2 versions  DIX over 45%: long the next day (as described)
+   t  1.74  net +    7 versions  mid-December to mid-January (gold) (as described)
+   t  1.69  net +    7 versions  DeMark pivots: break of the second level (as described)
+   t  1.59  net +    7 versions  September short (as described)
+   t  1.54  net +    2 versions  VIX expected move x 1: fade the edge (as described)  -- THE OPPOSITE
+   t  1.43  net +    7 versions  Santa Claus: last 5 days of December and first 2 of January (as described)
+   t  1.32  net +    2 versions  VIX 20-day high with RSI(5) over 75: long (as described)
+   t  1.29  net +    3 versions  safe haven: long after the S&P fell 1.5 ADR (as described)  -- THE OPPOSITE
+   t  1.23  net +    7 versions  Whiplash (Raschke): gap down, strong close, one day (as described)  -- THE OPPOSITE
+   t  1.05  net +    2 versions  VIX over its upper Bollinger band: long (as described)
+   t  1.02  net +    7 versions  third Friday of December to the 3rd January day (as described)
+   t  1.02  net +    1 versions  Crab (daily bars)
+   t  0.99  net +    2 versions  gamma exposure in its lowest tenth of a year: long 5 days (as described)
+   t  0.97  net +    7 versions  long the night before Wednesday (as described)
+
+ROUTE R, designed on 2019-2022 only: 48628 tests, luck line t = 4.67, best real t = 5.29; above the line and profitable: 2
+   t  5.29  net    +8.0 ADR a year  NQ  Kalman filter slope [60m day bracket]
+   t  4.93  net   +10.8 ADR a year  NQ  price crosses SMA 50 [60m day flip]
+   t  4.54  net    +7.8 ADR a year  NQ  price crosses McGinley 50 [60m day bracket]
+   t  4.41  net    +9.5 ADR a year  NQ  price crosses Volume-weighted MA 50 [60m day flip]
+   t  4.26  net   +17.0 ADR a year  NQ  Twin Range Filter [15m day flip]
+   t  4.21  net    +7.1 ADR a year  NQ  Kalman filter slope [60m day flip]
+   t  4.16  net   +10.0 ADR a year  NQ  price crosses EMA 50 [60m day flip]
+   t  4.13  net    +6.6 ADR a year  NQ  MAMA/FAMA cross [60m day bracket]
+   t  3.98  net    +7.5 ADR a year  NQ  MAMA/FAMA cross [60m day flip]
+   t  3.98  net    +7.4 ADR a year  NQ  price crosses T3 50 [60m day bracket]
+
+ROUTE B, portfolio of every rule with t >= 2 that made money in all three design blocks, one version per strategy and market: 299 rules (95 are the opposite of a published one)
+   markets {'NQ': 174, 'GC': 42, 'ES': 39, 'SI': 35, '6E': 3, '6B': 3, '6J': 3}
+   families {'moving averages': 39, 'oscillators': 25, 'trend followers': 24, 'pivots and levels': 21, 'bands and channels': 19, 'candlesticks': 16, 'clock': 16, 'swings and structure': 15, 'chart patterns': 15, 'trend strength': 13, 'daily mean reversion': 13, 'volume': 12}
+
+ROUTE C, the 20 best different strategies: SI grid around the open: 0.1 ADR steps, 5 a side [day]  -- THE OPPOSITE; NQ grid around the open: 0.2 ADR steps, 3 a side [day]  -- THE OPPOSITE; SI long 18:00-19:00 every day [day]; NQ Kaufman efficiency ratio 10 over 0.6 [60m day bracket]; GC gold time range 01:05-04:05 London, stop orders (Rene Balke) [5m]; NQ Twin Range Filter [15m day flip]; NQ Kalman filter slope [60m day bracket]; NQ gold pattern: long Asia 18:00-03:00 [day]; ES inside bar breakout [60m day flip]; NQ Choppiness 14 falls under 38.2 [60m day bracket]; NQ Keltner 20/2 breakout [60m day bracket]; NQ Donchian 20 breakout, 10 exit [60m day bracket]; NQ VIX expected move x 0.5: fade the edge [daily]  -- THE OPPOSITE; SI long 06:00-07:00 every day [day]  -- THE OPPOSITE; ES Volumatic VIDYA [60m day bracket]; NQ long overnight 18:00 to 09:30 [day]; NQ first hour by rejection: break of that side only [day]; GC previous full session swept, all hours, 2R [day]; NQ point and figure (3-box) turn [60m day bracket]; NQ DeMark pivots: break of the second level [day]
+
+Power: chance that a rule with a true yearly Sharpe ratio of 0.5 / 1.0 / 1.5 / 2.0 gets over route A's line: 0% / 11% / 70% / 99%; reaches t >= 2 (route B): 39% / 93% / 100% / 100%
