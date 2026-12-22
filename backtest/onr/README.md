@@ -32,6 +32,8 @@ futures, including several Lucid accounts side by side.
   - 17% of the versions made money in 2011-22, 24% in 2023-26, 10% in both.
   - The best survivor is gold's night range breakout: 13 of 16 years up on spot prices, and the same result on real
     futures since July 2024.
+- **Website v43 (Dec 22 2026): it opens with your trading day and how to scale, and Research lists every correction.** See
+  *Website v43* below.
 - **Round 58 (Dec 17 2026): the funded drive as a simple bracket instead of the pyramid fails badly; the pyramid stays.**
   - In your plan (corrected rebuilt data, Dec 22), the typical 3 years fell from $283,950 to $81,435, and broke rose from
     2.0% to 12.7%.
