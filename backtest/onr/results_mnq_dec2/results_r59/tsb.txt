@@ -1,0 +1,10 @@
+result after costs in average day's ranges a year, t, and gains / losses by session
+strategy as coded here                                                     version        |            2011 - Nov 2023 |        Dec 2023 - Nov 2026
+ICT Silver Bullet: first gap after 10:00, swept level, 2R (JadeCap)        5m             |     +0.8  t +0.57  PF 1.03 |     -4.0  t -1.41  PF 0.87
+gold time range 01:05-04:05 London, stop orders (Rene Balke)               5m             |    +13.2  t +4.01  PF 1.20 |    +22.7  t +3.21  PF 1.35
+10/30 EMA pullback with Heikin-Ashi, 1-hour trend, 2R (Trader DNA)         15m            |     -2.5  t -1.27  PF 0.94 |     +2.2  t +0.54  PF 1.06
+15-minute ORB, 2R (Jdub Trades, QuantCrawler)                              5m             |     +2.2  t +0.95  PF 1.04 |    +11.4  t +2.44  PF 1.25
+9:30 gap scalp, midpoint, 4R, swing trail (Craig Percoco)                  5m             |     +1.2  t +1.29  PF 1.07 |     -1.6  t -0.87  PF 0.91
+CCI back through 100 on a 10/30 EMA pullback, 2R (Trader DNA)              15m            |     +0.0  t +0.03  PF 1.00 |     +2.8  t +1.67  PF 1.30
+15-minute ORB, 1R, VWAP rising (Bull Barbie)                               5m             |     -1.2  t -0.61  PF 0.97 |    +10.7  t +2.78  PF 1.29
+15-minute ORB on 15-minute closes, 1-hour 50 EMA, 1.5R (The Moving Average 15m            |     +1.4  t +0.84  PF 1.04 |     +7.4  t +2.12  PF 1.24

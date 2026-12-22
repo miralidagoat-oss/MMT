@@ -84,8 +84,9 @@ def blend(picks, a, b):
     return np.flatnonzero(u) + dn(a), X[u] / C[u], N[u] / C[u]
 
 
-def walk(k=20, back=4):
-    """every January: the k best versions (one per strategy and market) of the last `back` years by t, traded for a year"""
+def walk(k=20, back=4, ban=None):
+    """every January: the k best versions (one per strategy and market) of the last `back` years by t, traded for a year;
+    ban(market, key): versions left out (r59_sens.py)"""
     keys, cnt, S1, S2, N1 = [], {}, {}, {}, {}
     for mk in L.ALL:
         r = R(mk, "2011-01-01", B0)
@@ -110,8 +111,8 @@ def walk(k=20, back=4):
                 t = np.where(sd > 0, a / np.maximum(sd, 1e-12) / np.sqrt(n), 0)
                 net, act = N1[mk, side]
                 good = (act[j].sum(axis=0) >= 40) & (net[j].sum(axis=0) > 0)
-                for i in np.argsort(-np.where(good, t, -9))[:200]:
-                    if good[i]:
+                for i in np.argsort(-np.where(good, t, -9))[:200 if ban is None else 4000]:
+                    if good[i] and not (ban is not None and ban(mk, r.keys[i])):
                         cand.append((t[i], mk, r.keys[i], side, sd[i]))
         cand.sort(key=lambda z: -z[0])
         seen, pick = set(), []
