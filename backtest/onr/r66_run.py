@@ -306,7 +306,7 @@ def third(dd, gd, out, B):
     top = chosen(out, NONE_)
     base = {"": setup([V.LUCID, top])}
     say(f"T2, a third firm from month 14 on, bought only from money above $15,000 (or $30,000), on top of Lucid and Topstep ({', '.join(top['levels'])}); against exactly that without a third firm")
-    good = {}
+    good, how_to = {}, {}
     for group, firms in (("trusted", TRUSTED), ("second group", SECOND)):
         makers, need = {}, {}
         for p in firm_plans(firms):
@@ -322,10 +322,16 @@ def third(dd, gd, out, B):
                         how, after = reads[r]
                         return setup([V.LUCID, top, dict(V.ladder(p, habit=h, **how), stays=(cash,) * 3)], join=(14 * 30.44, cash), after=after)
                     n = f"{V.ladder(p)['levels'][0]}{', paid soon' if h == 'soon' else ''}, ${cash:,.0f}"
-                    makers[n], need[n] = make, tuple(reads)
+                    makers[n], need[n], how_to[n] = make, tuple(reads), (p, h, cash)
         say(f"\n==== {group}: {len(firm_plans(firms))} plans, {len(makers)} setups")
-        _, good[group] = judged(base, makers, out, f"third_{group.split()[0]}", lambda n, need=need: need[n])
-    json.dump(good, open(os.path.join(out, "third_passes.json"), "w"), indent=0)
+        z, good[group] = judged(base, makers, out, f"third_{group.split()[0]}", lambda n, need=need: need[n])
+        if group == "trusted":
+            score = {n: np.mean([z["design", n, CAREFUL, e][:, 0].mean() for e in TWO]) for n in good[group]}
+            best = max(score, key=lambda n: (score[n], how_to[n][2])) if score else None
+            say("\nthe trusted third firm: " + (f"{best}" if best else "none passes"))
+            for n in sorted(score, key=lambda n: -score[n]):
+                say(f"  {n:90s}{score[n]:10,.0f}")
+    json.dump(dict(good, choice=how_to[best] if best else None), open(os.path.join(out, "third_passes.json"), "w"), indent=0)
     save(out, "third.txt")
 
 
@@ -380,8 +386,16 @@ def months(dd, gd, out, B):
 
 # ------------------------------------------------------------------------------------------------ the new plan
 def plans66(out):
-    """{name: the firms of the plan}: as it is, new with and without the offer, and with the best trusted third firm if one passes"""
-    p = {"the plan as it is": [V.LUCID, V.TOPSTEP], "the new plan, no offer": [V.LUCID, chosen(out, NONE_)], "the new plan, offer": [V.LUCID, chosen(out, OFFER)]}
+    """{name: (the firms of the plan, what else setup() needs)}: as it is; new, with Topstep's part alone and with the trusted third firm if one passes; where the offer matters, with and without it"""
+    p = {NOW_PLAN: ([V.LUCID, V.TOPSTEP], {})}
+    a, b = chosen(out, NONE_), chosen(out, OFFER)
+    for w, t in (("the new plan", a),) if a == b else (("the new plan, no offer", a), ("the new plan, offer", b)):
+        p[w] = [V.LUCID, t], {}
+        c = json.load(open(os.path.join(out, "third_passes.json")))["choice"]
+        if c:
+            third_ = dict(V.ladder(c[0], habit=c[1]), stays=(c[2],) * 3)
+            p[w + " and " + V.firm(c[0])] = [V.LUCID, t, third_], dict(join=(14 * 30.44, c[2]))
+            p[w + " and " + V.firm(c[0]) + ", careful"] = [V.LUCID, t, third_], dict(join=(14 * 30.44, c[2]), after=10)
     return p
 
 
@@ -390,7 +404,8 @@ def gone(dd, gd, out, B):
     prepare(dd, gd, out, B)
     head(B)
     say("T4, one day Lucid or Topstep closes, or bans you: every account and every unpaid profit there is gone; without Lucid, Topstep's accounts go on alone, or start in its place with what is left of your $1,000")
-    sets = dict(plans66(out), **{"Lucid alone": [V.LUCID]})
+    sets = {n: f for n, (f, more) in plans66(out).items() if len(f) < 3}
+    sets["Lucid alone"] = [V.LUCID]
     at, rows_ = {"never": None, "month 3": 63, "month 6": 126, "month 12": 252, "month 24": 504}, []
     jobs = {(n, who, w, part, e): (e, part, setup(f, gone=None if k is None else (k, i))) for n, f in sets.items() for i, who in enumerate(("Lucid", "Topstep")) if i < len(f) for w, k in at.items()
             for part in PARTS for e in TWO if k is not None or i == 0}
@@ -434,7 +449,6 @@ class Missed:
 def road(dd, gd, out, B):
     """T5: the road map of the new plan"""
     D = prepare(dd, gd, out, B, V.EDGES, (*PARTS, "all"))
-    J["design", "missed"] = None
     rng = np.random.default_rng(6401)
     U = rng.random((B, R.N36, 3))
     J["missed 10%"] = J["all"] + D.K * sum((1 << j) * (U[:, :, j] < 0.10) for j in range(3))
@@ -442,8 +456,8 @@ def road(dd, gd, out, B):
         J["missed " + e] = Missed(J[e])
     sets, rows_ = plans66(out), []
     say(f"T5, the new plan month by month; {B:,} histories a part, after 30% tax, own money subtracted")
-    jobs = {(n, h, e): (e, h, setup(f)) for n, f in sets.items() for h in ("all", *PARTS, "real") for e in (("full",) if h == "real" else ("full", "c25", "c50"))}
-    jobs.update({(n, "10% missed", e): ("missed " + e, "missed 10%", setup(f)) for n, f in sets.items() for e in TWO})
+    jobs = {(n, h, e): (e, h, setup(f, **more)) for n, (f, more) in sets.items() for h in ("all", *PARTS, "real") for e in (("full",) if h == "real" else ("full", "c25", "c50"))}
+    jobs.update({(n, "10% missed", e): ("missed " + e, "missed 10%", setup(f, **more)) for n, (f, more) in sets.items() for e in TWO})
     z = run_all(jobs)
     for h in ("all", *PARTS, "real", "10% missed"):
         for e in ("full", "c25", "c50"):

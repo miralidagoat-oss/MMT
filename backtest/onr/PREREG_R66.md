@@ -53,6 +53,9 @@ Readings that all must be better at both edges, design first, then confirmation:
 2. careful: after 10 payouts in all the firm moves the trader to a live account, closes everything there for good, and nothing after that is counted (Tradeify may do this after 10 payouts; My Funded Futures decides by itself);
 3. Tradeify only: without the overnight trade, because its rules say both "no overnight" and that a trading day runs from 18:00 to 17:00 ET.
 
+If several trusted third firms pass (added Dec 23, before T2 had given any result): the one with the highest average on the design histories in its careful reading (mean of both edges); at the same average the one that needs
+more money first.
+
 ## The new plan
 The plan as it is, changed only by what passes T0, T1 and T2. What passes only in the friendly reading is named as a lead and not put into the plan. The user decides; nothing here enters the forward test, the indicator or the
 instructions by itself. A second firm's rules on bots, and on one bot at several firms, stand next to every pass.

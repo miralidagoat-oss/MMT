@@ -75,10 +75,11 @@ def cases(out):
             p, f = r["start"].rsplit(" | ", 1)[0], {V.LUCID["levels"][0]: V.LUCID, V.TOPSTEP["levels"][0]: V.TOPSTEP}
             l = f[r["start"]] if r["start"] in f and r["habit"] == "soon" else V.ladder(p, r["start"], habit=r["habit"])
             todo.append((f"T3 {r['start']} {r['habit']}", [l], None, None, None, V.THIRD))
-    for n, f in dict(Q.plans66(out), **{"Lucid alone": [V.LUCID]}).items():      # T4 and T5
-        for i in range(len(f)):
-            for k in (None, 63, 126, 252, 504):
-                todo += [(f"T4 {n} {i} {k}", f, "Lucid", None if k is None else (k, i), None, V.THIRD)] * 2
+    for n, (f, more) in dict(Q.plans66(out), **{"Lucid alone": ([V.LUCID], {})}).items():      # T4 and T5
+        f = [dict(z, after=more["after"]) if i == 2 and "after" in more else z for i, z in enumerate(f)]
+        for i in range(2 if len(f) == 2 else 1):
+            for k in (None, 63, 126, 252, 504) if len(f) < 3 else (None,):
+                todo += [(f"T4 {n} {i} {k}", f, "Lucid", None if k is None else (k, i), more.get("after"), more.get("join", V.THIRD))] * 2
     return todo
 
 
