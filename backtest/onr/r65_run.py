@@ -3,8 +3,8 @@
 
 usage: ONR_OD_K=0.05 python3 -I r65_run.py value DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]     (one account of every type)
        ONR_OD_K=0.05 python3 -I r65_run.py unclear DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]   (list prices, the other reading of unclear rules, the bar's other order)
-       ONR_OD_K=0.05 python3 -I r65_run.py third|reserve|above|first|sizes|alone|every|safer|copy DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]   (inside the $1,000 plan: a third firm, another
-       firm first, that with every size, a firm alone, every plan as the third firm, the first purchases with fewer losses, a copy of Lucid as another firm)"""
+       ONR_OD_K=0.05 python3 -I r65_run.py third|reserve|above|first|sizes|alone|every|safer|copy|whatif DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]   (inside the $1,000 plan: a third firm, another
+       firm first, that with every size, a firm alone, every plan as the third firm, the first purchases with fewer losses, a copy of Lucid as another firm, Boxcar at other prices and with fewer payouts)"""
 import csv
 import json
 import os
@@ -208,7 +208,7 @@ def _business(a):
     """as r60_scale._pocket: final money less own money, broke, month of the first payout, after 12 months, own money by month (36); then gross payouts, fees, month the third
     firm joins, funded accounts at most"""
     edge, H, (T, LV, ST, FP, p), lo, hi = a
-    X, run = J[edge], J["run"]
+    X, run = J[edge], J["refuses" if p[10] else "run"]
     out, sp = np.empty((hi - lo, 44)), np.zeros(R.N36)
     for i, rec in enumerate(J[H][lo:hi]):
         when, k0, k1 = np.full(16, -1.0), 0, R.N36
@@ -267,6 +267,12 @@ alone = lambda l: setup([l], start=None)                                        
 def plans():
     """every plan of the other firms; without the one that takes a monthly fee for funded accounts, which the business does not know"""
     return sorted({n.rsplit(" | ", 1)[0] for n, k in F.TYPES.items() if F.INFO[n]["firm"] not in OLD_ONES and not k.get("fmonthly")})
+
+
+def affordable(n, limit=1000.0):
+    """your own money can buy it and pay its activation fee"""
+    r = F.make(F.TYPES[n])[0]
+    return r[A.PRICE] + r[A.MONTHLY] + r[A.ACT] <= limit
 
 
 def open_end(plan):
@@ -434,7 +440,7 @@ def plan_sizes(dd, gd, out, B):
     """B2: every size of every plan as the first purchase"""
     prepare(dd, gd, out, B, EDGES[:2])
     head(B)
-    who = [(p, n, h) for p in plans() for n in sizes(p) for h in habits(p, n)]
+    who = [(p, n, h) for p in plans() for n in filter(affordable, sizes(p)) for h in habits(p, n)]
     z = run_all({w: ("full", "design", first(ladder(w[0], w[1], habit=w[2]))) for w in who})
     y = run_all({(p, i): ("full", "design", b) for p in plans() for i, b in enumerate(behind(p))})
     against = {p: [a for (q, _), a in y.items() if q == p] for p in plans()}
@@ -461,25 +467,40 @@ def shown(z, plan, reading, sorts):
 
 
 def plan_alone(dd, gd, out, B):
-    """C: every firm alone"""
+    """C: every firm alone, with every size as its first purchase. Of every firm two starts are picked on the design half: the safest (of those that end with a loss at most 0.5 points more
+    often than Lucid's 25K the one with the highest average; if there is none, the one that ends with a loss least often) and the one with the highest average"""
     prepare(dd, gd, out, B, EDGES[:1])
     head(B)
-    two = {"Lucid | Flex": LUCID, "Topstep | static (Labs), then monthly": TOPSTEP}
-    ladders = {(p, h, r): ladder(p, habit=h, change=c) for p in plans() for h in habits(p) for r, c in (("as stated", ()), ("5 payouts", FIVE)) if r == "as stated" or open_end(p)}
-    for p, l in two.items():                                    # the plan's own two firms with both habits as well
-        ladders[p, "soon", "as stated"] = l
-        ladders[p, "own", "as stated"] = dict(l, habit="own", picks=own_picks(l["levels"]))
-    z = run_all({(p, part, r, h): ("full", part, alone(l)) for (p, h, r), l in ladders.items() for part in PARTS})
-    best_ = {(p, r): shown(z, p, r, [h for q, h, r2 in ladders if (q, r2) == (p, r)]) for p, _, r in ladders}
-    write(out, "plan_alone.csv", [dict(note(p, "alone", r, part, "full", ladders[p, h, r], a), shown="yes" if h == best_[p, r] else "no") for (p, part, r, h), a in z.items()])
-    say("C, every firm alone: your $1,000 buys there, nothing is funded at the start; the confirmation histories, by average (its best size per $1 first, then 50K, then 150K; the payout habit with the higher average "
-        "on the design half; at the end of the line the other habit's average and loss share)")
-    say(HEAD)
-    for (p, r), h in sorted(best_.items(), key=lambda k: -z[k[0][0], "confirmation", k[0][1], k[1]][:, 0].mean()):
-        a, d = z[p, "confirmation", r, h], z[p, "design", r, h]
-        other = [z[p, "confirmation", r, g] for q, g, r2 in ladders if (q, r2) == (p, r) and g != h]
-        say(T3.row(words(ladders[p, h, r], r), a) + f" | design half {d[:, 0].mean():9,.0f}, loss {100 * (d[:, 0] < 0).mean():4.1f}%" +
-            (f" | other habit {other[0][:, 0].mean():9,.0f}, loss {100 * (other[0][:, 0] < 0).mean():4.1f}%" if other else ""))
+    who = {}
+    for p in [*plans(), "Lucid | Flex", "Topstep | static (Labs)", "Topstep | monthly"]:
+        for n in filter(affordable, sizes(p)):
+            for h in habits(p, n):
+                for r, c in (("as stated", ()), ("5 payouts", FIVE)):
+                    if r == "as stated" or (open_end(p) and firm(p) not in OLD_ONES):
+                        who[p, n, h, r] = ladder(p, n, habit=h, change=c)
+    for l in (LUCID, TOPSTEP):                                  # the plan's own two as they are in the plan
+        n = l["levels"][0]
+        for h in ("own", "soon"):
+            who.pop((n.rsplit(" | ", 1)[0], n, h, "as stated"), None)
+        who[n.rsplit(" | ", 1)[0], n, "soon", "as stated"] = l
+        who[n.rsplit(" | ", 1)[0], n, "own", "as stated"] = dict(l, habit="own", picks=own_picks(l["levels"]))
+    z = run_all({(k, part): ("full", part, alone(l)) for k, l in who.items() for part in PARTS})
+    av, lo = lambda k, part="design": z[k, part][:, 0].mean(), lambda k, part="design": (z[k, part][:, 0] < 0).mean()     # noqa: E731
+    limit, pick = lo(("Lucid | Flex", LUCID["levels"][0], "soon", "as stated")) + 0.005, {}
+    for g in dict.fromkeys(firm(k[0]) for k in who):
+        S = [k for k in who if firm(k[0]) == g and k[3] == "as stated"]
+        ok = [k for k in S if lo(k) <= limit]
+        pick[g] = max(ok, key=av) if ok else min(S, key=lambda k: (lo(k), -av(k))), max(S, key=av)
+    word = lambda k: " and ".join(w for w, x in zip(("safest", "highest average"), pick[firm(k[0])]) if x[:3] == k[:3])     # noqa: E731
+    write(out, "plan_alone.csv", [dict(note(k[0], "alone", k[3], part, "full", who[k], a), pick=word(k)) for (k, part), a in z.items()])
+    say("C, every firm alone: your $1,000 buys there, nothing is funded at the start; the confirmation histories. Every size and both payout habits were run; two starts of every firm are shown, picked on the design half: "
+        "the safest, and the one with the highest average")
+    for i, w in enumerate(("the safest start of every firm, by the share of losses", "the start with the highest average of every firm, by average")):
+        say(f"\n{w}\n{HEAD}")
+        for g, x in sorted(pick.items(), key=lambda q: lo(q[1][0], "confirmation") if i == 0 else -av(q[1][1], "confirmation")):
+            for k in (x[i], (*x[i][:3], "5 payouts")):
+                if k in who:
+                    say(T3.row(words(who[k], k[3]), z[k, "confirmation"]) + f" | design half {av(k):9,.0f}, loss {100 * lo(k):4.1f}%")
     save(out, "plan_alone.txt")
 
 
@@ -511,7 +532,7 @@ def plan_safer(dd, gd, out, B):
     """for information: the first purchases that end with a loss at least 2 points less often than Lucid first (B2's design histories), on both halves and at both edges"""
     prepare(dd, gd, out, B, EDGES[:2])
     head(B)
-    who = [(r["plan"], r["start"], r["habit"]) for r in csv.DictReader(open(os.path.join(out, "plan_sizes.csv"))) if float(r["loss_points"]) <= -2.0]
+    who = [(r["plan"], r["start"], r["habit"]) for r in csv.DictReader(open(os.path.join(out, "plan_sizes.csv"))) if float(r["loss_points"]) <= -2.0 and affordable(r["start"])]
     now, jobs = setup([LUCID, TOPSTEP]), {}
     for part in PARTS:
         for e in TWO:
@@ -571,6 +592,71 @@ def plan_copy(dd, gd, out, B):
     save(out, "plan_copy.txt")
 
 
+def refusing(l):
+    """l first; it refuses its first payout and closes everything there; from the next day on Lucid is the first firm, as in the plan, with what is left of your own money"""
+    f = [l, TOPSTEP, dict(LUCID, stays=(ABOVE,) * 3), dict(LUCID)]
+    x = setup(f)
+    x[3][3, 0], x[4][10] = M.NEVER, 1
+    return x
+
+
+def plan_whatif(dd, gd, out, B):
+    """for information: Boxcar's Flex 25K as the first purchase at other prices, with fewer payouts an account, if the firm calls up early, and if it refuses to pay; Lucid's at other prices"""
+    prepare(dd, gd, out, B, EDGES[:2])
+    J["refuses"] = A.plan_functions(refuses=True)
+    head(B)
+
+    def at(plan, price):
+        """the plan with every size's price moved so that its 25K costs that much"""
+        name, x = f"{plan} at ${price:.2f}", price / F.TYPES[f"{plan} | 25K"]["price"]
+        for s in F.K4:
+            a, b = f"{plan} | {s}K", f"{name} | {s}K"
+            F.TYPES[b], F.INFO[b], J["picks"][b] = dict(F.TYPES[a], price=F.TYPES[a]["price"] * x), F.INFO[a], J["picks"][a]
+            for k in ("per_dollar", "per_slot"):
+                J["value"][b, k] = J["value"][a, k]
+        return name
+
+    def lucid(price):
+        n = at("Lucid | Flex", price)
+        return setup([dict(LUCID, levels=tuple(f"{n} | {s}K" for s in (25, 50, 150))), TOPSTEP])
+
+    box = lambda price, change=(), call=(1e18, 0): first(ladder(at("Boxcar | Flex 40%", price), f"{at('Boxcar | Flex 40%', price)} | 25K", habit="soon", change=change, call=call))        # noqa: E731
+    sets = {"the plan as it is (Lucid at $50.30)": setup([LUCID, TOPSTEP])}
+    sets.update({f"the plan with Lucid at ${x:.2f}": lucid(x) for x in (40.0, 45.0, 47.65, 55.0, 60.0, 72.0)})
+    sets.update({f"Boxcar first at ${x:.2f}": box(x) for x in (45.0, 50.3, 55.0, 60.0, 76.0)})
+    sets.update({f"Boxcar first at $45.00, {n} payout{'s' if n > 1 else ''} an account": box(45.0, (("npay", float(n)),)) for n in (4, 3, 2, 1)})
+    sets.update({f"Boxcar first at $45.00, moved to live at ${x:,.0f} of payouts": box(45.0, call=(x, 14)) for x in (10000.0, 5000.0, 2500.0)})
+    n = at("Boxcar | Flex 40%", 45.0)
+    no = "Boxcar first at $45.00, its first payout is refused, then Lucid"
+    sets[no] = refusing(ladder(n, f"{n} | 25K", habit="soon"))
+    sets["Boxcar first at $45.00, it never pays and you go on there"] = box(45.0, (("split", 0.0),))
+    half = "every second purchase at Boxcar, and it never pays"      # ten at Lucid, one every 14 sessions until a payout comes; the 11 at Boxcar are lost
+    sets[half] = setup([LUCID, TOPSTEP], limit=505.0)
+    sets[half][4][[1, 13]] = 14, 7
+    X = J["full"]
+    J["refuses"](X.tup(), sets[no][0], J["design"][0], X.day, X.mon, 0, 40, *sets[no][1:], X.slip, X.comm, M.MONTH_DAYS, np.zeros(R.N36), np.full(16, -1.0))      # compiled before the fork
+    z = run_all({(n, part, e): (e, part, x) for n, x in sets.items() for part in PARTS for e in TWO})
+    for part in PARTS:
+        for e in TWO:
+            z[half, part, e][:, 0] -= 11 * 45.0
+    rows_, now = [], "the plan as it is (Lucid at $50.30)"
+    for part in PARTS:
+        for e in TWO:
+            say(f"\n{part} histories, {WORDS[e]}\n{HEAD}")
+            for n in sets:
+                a = z[n, part, e]
+                say(T3.row(f"{n[:71]:72s}", a, z[now, part, e]))
+                rows_.append(dict(setup=n, part=part, edge=WORDS[e], **{k: round(v, 4) for k, v in T3.figures(a).items()}))
+    for part in PARTS:
+        w = np.full((B, 16), -1.0)
+        for i, rec in enumerate(J[part]):
+            J["refuses"](X.tup(), sets[no][0], rec, X.day, X.mon, 0, R.N36, *sets[no][1:], X.slip, X.comm, M.MONTH_DAYS, np.zeros(R.N36), w[i])
+        hit = w[:, 14] >= 0
+        say(f"\n{part}: a first payout is asked for, and refused, in {100 * hit.mean():.1f}% of the histories, typically after {np.median(w[hit, 14]) / 30.44:.1f} months and ${np.median(w[hit, 15]):,.0f} of your own money")
+    write(out, "plan_whatif.csv", rows_)
+    save(out, "plan_whatif.txt")
+
+
 # ------------------------------------------------------------------------------------------------ the other readings
 def unclear(dd, gd, out, B):
     """one account: list prices, the other reading of what is unclear, and the worst price of a bar first for floors that follow the open profit"""
@@ -602,4 +688,4 @@ if __name__ == "__main__":
     assert E.OD_K == 0.05
     os.makedirs(sys.argv[4], exist_ok=True)
     B = int(sys.argv[5]) if len(sys.argv) > 5 else 6000 if sys.argv[1] in ("value", "unclear") else 2000
-    dict(value=value, unclear=unclear, third=plan_third, reserve=plan_reserve, above=plan_above, first=plan_first, sizes=plan_sizes, alone=plan_alone, every=plan_every, safer=plan_safer, copy=plan_copy)[sys.argv[1]](*sys.argv[2:5], B)
+    dict(value=value, unclear=unclear, third=plan_third, reserve=plan_reserve, above=plan_above, first=plan_first, sizes=plan_sizes, alone=plan_alone, every=plan_every, safer=plan_safer, copy=plan_copy, whatif=plan_whatif)[sys.argv[1]](*sys.argv[2:5], B)

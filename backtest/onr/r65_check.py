@@ -493,8 +493,9 @@ class House:
         self.step, self.open, self.places, self.accounts, self.passed, self.paid, self.shut = 0, False, 5, [], [], 0.0, -1
 
 
-def plain_business(X, houses, start, rec, limit=1000.0, months=36):
+def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None):
     """houses: [whose accounts your own money buys, the second firm, the third]; start: the type of the account that is funded at the beginning (a firm's first step), None = none.
+    instead: the first firm refuses its first payout; from the next day on this firm stands in its place, with the third firm's accounts (they are the same firm's).
     Returns (money, own money, payouts, fees) by month and the day of the first payout"""
     kw = lambda n: F.TYPES[n]                                                                                             # noqa: E731
     once, monthly, act = (lambda n: kw(n).get("price", 0.0) - kw(n).get("off", 0.0)), (lambda n: kw(n).get("monthly", 0.0)), (lambda n: kw(n).get("act", 0.0))      # noqa: E731
@@ -509,7 +510,7 @@ def plain_business(X, houses, start, rec, limit=1000.0, months=36):
     if alone_:
         H.places = H.most + 5
     money = mine = gross = fees = 0.0
-    own_phase, ten, orb, first_day, last, enough = True, False, False, None, -10 ** 9, False
+    own_phase, ten, orb, first_day, last, enough, turned = True, False, False, None, -10 ** 9, False, False
     bought, table = {}, np.full((months, 4), np.nan)
     cal, mon, tup = X.day, X.mon, X.tup()
     active = lambda h: h.open or h.accounts                                                                               # noqa: E731
@@ -592,6 +593,8 @@ def plain_business(X, houses, start, rec, limit=1000.0, months=36):
                 else:
                     s, pay, _ = A.fu(tup, a.rows[0], a.book, r, d, a.orb)
                     me = a.book[13]
+                if pay > 0 and instead and h is H:
+                    pay, turned = 0.0, True
                 if pay > 0:
                     money += 0.7 * me
                     gross, h.paid = gross + pay, h.paid + pay
@@ -629,6 +632,10 @@ def plain_business(X, houses, start, rec, limit=1000.0, months=36):
             if h.paid >= h.call[0]:
                 h.paid, h.shut = 0.0, d + h.call[1]
                 h.accounts = [a for a in h.accounts if a.at != "funded"]
+        if turned and instead:
+            instead.open, instead.places = True, instead.most + 5 if ten else 5
+            instead.accounts, instead.passed = houses[2].accounts, houses[2].passed
+            houses, H, instead = [instead, houses[1]], instead, None
         enough = enough or first_day is not None
         for m in range(months):
             if age <= (m + 1) * 30.44:
@@ -715,6 +722,44 @@ def business(dd, gd, out, n, first=0, step=1):
     assert not bad
 
 
+def refuses(dd, gd, out, n=6, plans=10):
+    """the case of a refused first payout (r65_run.refusing): Boxcar's Flex 25K and further plans as the first firm, both edges, both halves, against the fast version"""
+    import r65_run as V
+    res = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results_mnq_dec2/results_r65")
+    V.prepare(dd, gd, res, 40, V.EDGES[:2])
+    run, lines, bad, cells, seen = A.plan_functions(refuses=True), [], 0, 0, np.zeros(3, int)
+    rng = np.random.default_rng(6600)
+    todo = [("Boxcar | Flex 40%", "Boxcar | Flex 40% | 25K")] * 3 + [(p, V.sizes(p)[int(rng.integers(len(V.sizes(p))))]) for p in rng.choice(V.plans(), plans, replace=False)]
+    for p, first in todo:
+        l = V.ladder(p, first, habit="soon")
+        T, LV, ST, FP, prm = V.refusing(l)
+        firms = [l, V.TOPSTEP, dict(V.LUCID, stays=(V.ABOVE,) * 3), dict(V.LUCID)]
+        rows = []
+        for i, z in enumerate(firms):
+            own = [(T[j], T[int(T[j, A.STAGE2])] if T[j, A.STAGE2] > 0 else None) for j in LV[i, :, 0]]
+            rows.append([(a, b, F.TYPES[name].get("permonth", 1e18), F.TYPES[name].get("fee2", 1)) for (a, b), name in zip(own, z["levels"])])
+        for part in R.PARTS:
+            for e in V.TWO:
+                X = V.J[e]
+                for i in rng.choice(40, n, replace=False):
+                    rec, sp, when = V.J[part][i], np.zeros(R.N36), np.full(16, -1.0)
+                    r, tab, _ = run(X.tup(), T, rec, X.day, X.mon, 0, R.N36, LV, ST, FP, prm, X.slip, X.comm, M.MONTH_DAYS, sp, when)
+                    houses = [House(z, z.get("stays", V.STAYS), q) for z, q in zip(firms, rows)]
+                    t, fd = plain_business(X, houses[:3], "Lucid | Flex | 25K", rec, instead=houses[3])
+                    cells += 36 * 4 + 1
+                    seen += [when[14] >= 0, r[2] > 0, r[8] >= 0 and when[14] > r[8]]
+                    if not (np.allclose(tab[:, :4], t, atol=0.01, equal_nan=True) and (r[8] < 0 if fd is None else r[8] == fd)):
+                        bad += 1
+                        w = np.argwhere(~np.isclose(tab[:, :4], t, atol=0.01, equal_nan=True))
+                        lines.append(f"DIFF {l['levels'][0]} {part} {e} {i}: refused on day {when[14]}, first at month {w[0][0] + 1 if len(w) else '-'}: {tab[w[0][0], :4] if len(w) else ''} against "
+                                     f"{t[w[0][0]] if len(w) else ''}, first payout {r[8]} / {fd}")
+    s = (f"a refused first payout, in plain Python against the fast version: {len(todo)} setups, {4 * n * len(todo):,} histories of 36 months, {cells:,} figures, {bad} histories differ "
+         f"(refused {seen[0]}, paid later {seen[1]}, today's account had paid before {seen[2]})")
+    print(s, *lines[:12], sep="\n", flush=True)
+    open(os.path.join(out, "check_refuses.txt"), "w").write(s + "\n")
+    assert not bad
+
+
 if __name__ == "__main__":
     assert E.OD_K == 0.05
     os.makedirs(sys.argv[4], exist_ok=True)
@@ -723,5 +768,7 @@ if __name__ == "__main__":
         old(*sys.argv[2:5], x[0] if x else 3000)
     elif sys.argv[1] == "business":
         business(*sys.argv[2:5], *(x or [2]))
+    elif sys.argv[1] == "refuses":
+        refuses(*sys.argv[2:5], *x)
     else:
         plain(*sys.argv[2:5], *(x or [6]))

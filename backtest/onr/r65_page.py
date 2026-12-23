@@ -43,7 +43,7 @@ CATCH = {
     "IQ Capital": "May close an account for too much size. Closed after 8 days without a trade.",
     "TX3": "No bots. Buying many evaluations and letting some fail counts as churning. 3.0 of 5 from 4,312 reviews.",
     "Apex": "Only worth it with its discount code. No bots.",
-    "Boxcar": "Opened on Sep 28, 2026: no payout record yet. May move you to a live account before the fifth payout.",
+    "Boxcar": "Opened on Sep 28, 2026. About six customers report payouts, one says an earned payout was refused because the firm wanted to move that trader to a live account.",
     "OneUp": "In the first 90 days the balance must be above the start every 15 days.",
     "Alpha Futures": "Sold for a limited time. No bots.",
     "Funded Futures Network": "Payout delays are reported on other sites.",
@@ -78,17 +78,23 @@ def price(k):
 def rows():
     T = {(r["name"], r["part"], r["edge"]): r for r in read("accounts.csv")}
     five = {r["name"]: float(r["per_dollar"]) for r in read("readings.csv") if r["reading"] == "5 payouts"}
-    plans = {k: {(r["plan"], r["part"]): r for r in read(f"plan_{k}.csv") if r["reading"] == "as stated" and r["shown"] == "yes"} for k in ("alone", "every")}
+    every = [r for r in read("plan_every.csv") if r["part"] == "confirmation" and r["shown"] == "yes"]
+    alone = {}                                                                                                           # every firm's two starts, picked on the design half
+    for r in read("plan_alone.csv"):
+        for w in ("safest", "highest average"):
+            if r["part"] == "confirmation" and r["reading"] == "as stated" and w in r["pick"]:
+                alone[r["plan"].split(" | ")[0], w] = r
     size = lambda n: n.split(" | ")[1] if n.split(" | ")[1].endswith(" " + n.split(" | ")[2]) else " ".join(n.split(" | ")[1:])      # noqa: E731
     v = lambda n, part="confirmation": float(T[n, part, FULL]["per_dollar"])                                             # noqa: E731
-    top = lambda k, g: max((r for (p, part), r in plans[k].items() if p.split(" | ")[0] == g and part == "confirmation"), key=lambda r: float(r["average"]), default=None)        # noqa: E731
+    top = lambda g: max((r for r in every if r["plan"].split(" | ")[0] == g), key=lambda r: float(r["average"]), default=None)        # noqa: E731
+    avg, lost = (lambda r: round(float(r["average"]))), (lambda r: round(100 * float(r["loses"]), 1))                    # noqa: E731
     out = []
     for g in dict.fromkeys(F.INFO[n]["firm"] for n in F.TYPES):
         n = max((x for x in F.TYPES if F.INFO[x]["firm"] == g), key=v)
-        a, t = top("alone", g), top("every", g)
+        a, b, t = alone[g, "safest"], alone[g, "highest average"], top(g)
         out.append(dict(g=g, u=LINK[g], acc=size(n), price=price(F.TYPES[n]), ever=round(100 * float(T[n, "confirmation", FULL]["ever_when_money_counts"]), 1), per=round(v(n), 2),
-                        old=round(v(n, "design"), 2), five=round(five[n], 2) if n in five else None, alone=round(float(a["average"])), typ=round(float(a["typical"])), loss=round(100 * float(a["loses"]), 1),
-                        acc2=size(a["start"]), more=round(float(t["more_pct"])) if t else None, pts=float(t["loss_points"]) if t else None, acc3=size(t["start"]) if t else "",
+                        old=round(v(n, "design"), 2), five=round(five[n], 2) if n in five else None, alone=avg(a), typ=round(float(a["typical"])), loss=lost(a),
+                        acc2=size(a["start"]), hi=[avg(b), lost(b), size(b["start"])] if b["start"] != a["start"] else None, more=round(float(t["more_pct"])) if t else None, pts=float(t["loss_points"]) if t else None, acc3=size(t["start"]) if t else "",
                         bots=F.INFO[n]["bots"], us=F.US[g], c=CATCH[g]))
     return out
 
@@ -131,15 +137,15 @@ td,td.n{display:flow-root;border:0;padding:3px 0 3px 162px;text-align:start;back
 td::before{content:attr(data-l);float:inline-start;width:154px;margin-inline-start:-162px;color:var(--soft);font-size:13.5px}
 td:first-child{padding-inline-start:0;font-size:17px}td:first-child::before{content:none}}
 </style></head><body><main>
-<h1>Lucid is still the best place to start</h1>
+<h1>Only Boxcar beats Lucid, if it pays</h1>
 <p class="soft">The ONR Book at 44 futures prop firms, with each firm's own rules and prices. December 23, 2026.</p>
 <figure><figcaption>$1,000 at one firm only, for three years</figcaption>
 <p class="soft"><small>Every dot is a firm. Higher is a better average after tax, further left is a smaller chance of ending with a loss.</small></p>
 <svg id="plot" role="img" aria-label="Average result against the chance of a loss for 44 firms; the numbers are in the table below"></svg></figure>
 <div class="facts">
-<div class="key"><b>0 of @PLANS@</b>No other plan is better than Lucid as your first purchase, in any of @SIZES@ account sizes tested.</div>
-<div><b>@LUCID@%</b>of the three-year runs with $1,000 at Lucid alone end with a loss. Only @SAFE@ is as safe (@NEXT@%), and it makes less than half as much.</div>
-<div><b>0 of @THIRDS@</b>None of the best candidates passes my test as a third firm later either. They add a lot on average, but also a little more risk of a loss.</div>
+<div class="key"><b>1 of @PLANS@</b>plans beats Lucid as your first purchase: Boxcar's Flex 25K. The same rules as Lucid's, but $45 instead of $50.30 and five payouts an account instead of four.</div>
+<div><b>@PAYS@%</b>of the three-year runs end with a loss if you start there and it pays (2022-26 and 2019-22). With Lucid first it is @NOW@%.</div>
+<div><b>@NO@%</b>end with a loss if Boxcar refuses your first payout. It opened in September and has no audited payout record, so stay with Lucid until it has one.</div>
 </div>
 <h2>All 44 firms</h2>
 <p class="soft">Best on paper is not best for you: the first five earn the most per dollar of fees in the backtest, but most of them have rules or a record that speak against them. Read the last column.</p>
@@ -149,8 +155,8 @@ td:first-child{padding-inline-start:0;font-size:17px}td:first-child::before{cont
 <ul>
 <li><b>It ever pays you:</b> the chance that one bought evaluation brings at least one payout.</li>
 <li><b>Made per $1 of fees:</b> what is left after the fees, for each dollar of fees. Firms that state no payout limit look very good here, because a few accounts live for years. The next column stops every account after five payouts.</li>
-<li><b>$1,000 there alone:</b> your $1,000 buys evaluations at that firm only, payouts pay for more, 36 months, after 30% tax. The account for this can be another one than in the first column: it is the firm's plan with the best average.</li>
-<li><b>As a third firm later:</b> what the firm changes when it joins your plan (Lucid, then Topstep) once $15,000 is there, about month 14. In brackets the change in the chance of a loss.</li>
+<li><b>$1,000 there alone:</b> your $1,000 buys evaluations at that firm only, payouts pay for more, 36 months, after 30% tax. The first account is the firm's safest start: of those that lose about as rarely as Lucid the one with the best average, else the one that loses most rarely. The small print is its start with the best average.</li>
+<li><b>As a third firm later:</b> what the firm changes when it joins your plan (Lucid, then Topstep) once $15,000 is there, about month 14. In brackets the change in the chance of a loss, in points. Of the @THIRDS@ best candidates none passed my test.</li>
 </ul>
 <h2>What these numbers cannot tell you</h2>
 <ul>
@@ -169,15 +175,16 @@ const show=k=>{const r=[...D].sort((a,b)=>k=="loss"?a.loss-b.loss:b[k]-a[k]),B=$
 r.forEach((d,i)=>{const tr=el("tr",d.g=="Lucid"?"me":""),f=el("td"),a=el("a","",d.g);a.href=d.u;const b=el("b");b.append(a);f.append((i+1)+". ",b,el("small","soft",d.acc+", "+d.price));
 const c=[f,el("td","n",d.ever.toFixed(1)+"%"),el("td","n",two(d.per)),el("td","n",d.five==null?"own limit":two(d.five)),el("td","n",usd(d.alone)),el("td","n",d.loss.toFixed(1)+"%"),
 el("td","n",d.more==null?(d.g=="Lucid"||d.g=="Topstep"?"in your plan":"not tested"):(d.more<0?"\u2212":"+")+Math.abs(d.more)+"% ("+(d.pts<0?"\u2212":"+")+Math.abs(d.pts).toFixed(1)+")"),el("td","",d.c)];
-if(d.acc2!=d.acc){c[4].append(el("small","soft",d.acc2))}
+c[4].append(el("small","soft",d.acc2));
+if(d.hi){c[4].append(el("small","soft","or "+usd(d.hi[0])+" with "+d.hi[2]));c[5].append(el("small","soft","or "+d.hi[1].toFixed(1)+"%"))}
 if(d.acc3&&d.acc3!=d.acc){c[6].append(el("small","soft",d.acc3))}
 c.forEach((x,j)=>x.dataset.l=L[j]);tr.append(...c);B.append(tr)});
 document.querySelectorAll(".sort button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s==k))};
 document.querySelectorAll(".sort button").forEach(b=>b.onclick=()=>show(b.dataset.s));show("per");
 const S=$("#plot"),tip=$("#tip"),NS="http://www.w3.org/2000/svg",mk=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;S.append(e);return e};
 const NAMES=["Lucid","Goat Funded Futures","Topstep","Boxcar","FTMO Futures","TX3","Tradeify","Funded Family One","Shark","Lvlup","FunderPro","Aqua Futures","The Trading Pit","IQ Capital","Funded Futures Network","Alpha Futures","Apex","OneUp","FundedNext","Blue Guardian","FuturesElite","Take Profit Trader"],SHORT={"Goat Funded Futures":"Goat","FTMO Futures":"FTMO","Aqua Futures":"Aqua","Alpha Futures":"Alpha"};
-const draw=()=>{const w=S.clientWidth,h=S.clientHeight;if(!w)return;S.textContent="";S.setAttribute("viewBox",`0 0 ${w} ${h}`);const l=46,r=14,t=16,b=46,X=v=>l+(w-l-r)*v/100,Y=v=>t+(h-t-b)*(1-(v+4000)/92000);
-for(const v of [0,20000,40000,60000,80000]){mk("line",{x1:l,x2:w-r,y1:Y(v),y2:Y(v),stroke:"var(--line)"});mk("text",{x:l-8,y:Y(v)+4,"text-anchor":"end",class:"ax"},v?"$"+v/1000+"k":"$0")}
+const draw=()=>{const w=S.clientWidth,h=S.clientHeight;if(!w)return;S.textContent="";S.setAttribute("viewBox",`0 0 ${w} ${h}`);const l=46,r=14,t=16,b=46,X=v=>l+(w-l-r)*v/100,top=Math.max(...D.map(d=>d.alone)),Y=v=>t+(h-t-b)*(1-(v+4000)/(top+8000));
+for(let v=0;v<=top;v+=20000){mk("line",{x1:l,x2:w-r,y1:Y(v),y2:Y(v),stroke:"var(--line)"});mk("text",{x:l-8,y:Y(v)+4,"text-anchor":"end",class:"ax"},v?"$"+v/1000+"k":"$0")}
 for(const v of [0,20,40,60,80,100])mk("text",{x:X(v),y:h-b+22,"text-anchor":v==100?"end":"middle",class:"ax"},v+"%");
 mk("text",{x:w-r,y:h-4,"text-anchor":"end",class:"ax"},"chance that it ends with a loss");
 const P=D.map(d=>({d,x:X(d.loss),y:Y(d.alone),me:d.g=="Lucid"})).sort((a,b)=>a.me-b.me),taken=P.map(p=>{const q=p.me?11:7;return[p.x-q,p.y-q,p.x+q,p.y+q]});
@@ -192,21 +199,30 @@ const ro=new ResizeObserver(draw);ro.observe(S);addEventListener("scroll",()=>ti
 }</script></body></html>
 """
 
+def passed(name):
+    """the plans that are better by the rule in everything that counts, on both halves"""
+    ok = {}
+    for r in read(name):
+        if r["counts"] == "yes":
+            ok.setdefault((r["plan"], r["start"], r["habit"]), {}).setdefault(r["part"], []).append(r["better"] == "yes")
+    return {k[:2] for k, x in ok.items() if all(x["design"]) and all(x.get("confirmation", [False]))}
+
+
 if __name__ == "__main__":
     R = rows()
     sizes = read("plan_sizes.csv")
     plans = {r["plan"] for r in sizes}
-    better = {r["plan"] for r in read("plan_first_sizes.csv")} if os.path.exists(os.path.join(D, "plan_first_sizes.csv")) else set()
-    above = [r for r in read("plan_above.csv") if r["part"] == "design" and r["counts"] == "yes"]
-    thirds = {r["plan"] for r in above}
-    assert not better and all(any(r["better"] == "no" for r in above if r["plan"] == p) for p in thirds), "a plan qualified: the words of the page must change"
-    alone = sorted((r for r in read("plan_alone.csv") if r["reading"] == "as stated" and r["part"] == "confirmation"), key=lambda r: float(r["loses"]))
-    lucid = next(r for r in alone if r["plan"] == "Lucid | Flex")
-    safe = [r for r in alone if r is not lucid and float(r["loses"]) < float(lucid["loses"]) + 0.02]
-    assert len(R) == 44 and len(safe) == 1 and float(safe[0]["average"]) < 0.5 * float(lucid["average"]), "the words about the fewest losses must change"
-    name = safe[0]["start"].replace("Tradeify | Miami static, daily limit | 10K", "Tradeify's Miami 10K account")
+    first, third = passed("plan_first_sizes.csv"), passed("plan_above.csv")
+    assert first == {("Boxcar | Flex 40%", "Boxcar | Flex 40% | 25K")} and not third and len(R) == 44, "the words of the page must change"
+    a, b = F.TYPES["Lucid | Flex | 25K"], F.TYPES["Boxcar | Flex 40% | 25K"]
+    assert {k for k in set(a) | set(b) if a.get(k) != b.get(k)} == {"price", "npay", "dll", "fdll"} and (a["price"], b["price"], a["npay"], b["npay"]) == (50.3, 45, 4, 5)
+    X = {(r["setup"], r["part"]): 100 * float(r["loses"]) for r in read("plan_whatif.csv") if r["edge"] == FULL}
+    lost = {k: [X[n, part] for part in ("confirmation", "design")] for k, n in (("PAYS", "Boxcar first at $45.00"), ("NOW", "the plan as it is (Lucid at $50.30)"), ("NO", "Boxcar first at $45.00, its first payout is refused, then Lucid"))}
+    assert all(a < b < c for a, b, c in zip(lost["PAYS"], lost["NOW"], lost["NO"])) and all(a < b for a, b in lost.values())
+    thirds = {r["plan"] for r in read("plan_above.csv") if r["part"] == "design" and r["counts"] == "yes"}
     s = PAGE.replace("@DATA@", json.dumps(R, ensure_ascii=False).replace("<", "\\u003c"))
-    for k, x in dict(PLANS=len(plans), SIZES=len(sizes), LUCID=f"{100 * float(lucid['loses']):.1f}", NEXT=f"{100 * float(safe[0]['loses']):.1f}", SAFE=name, THIRDS=len(thirds)).items():
+    for k, x in dict(PLANS=len(plans), THIRDS=len(thirds), **{k: f"{a:.0f} to {b:.0f}" for k, (a, b) in lost.items()}).items():
         s = s.replace(f"@{k}@", str(x))
+    assert "@" not in s.split("const D=")[0].split("</style>")[1], "an open placeholder"
     open(os.path.join(D, "all_firms.html"), "w").write(s)
-    print(len(R), "firms,", len(plans), "plans,", len(sizes), "sizes,", len(thirds), "third firms;", len(s), "bytes")
+    print(len(R), "firms,", len(plans), "plans,", len({r["start"] for r in sizes}), "sizes,", len(thirds), "third firms;", lost, len(s), "bytes")

@@ -139,3 +139,11 @@ of the confirmation histories only A3 for TX3 Core 50K. No test, no threshold an
 
 Two notes on runs that are for information only: in `unclear` a reading whose menu lacks the main type's evaluation choice tries all evaluation choices with the main type's payout choices; `safer` (first purchases that end with a
 loss at least 2 points less often than Lucid first) was added after B2's last run.
+
+**Three more runs or changes for information only (written Dec 23 2026, before their runs).** Seen before this text: every result up to here, among them the `copy` run, in which Boxcar's Flex 25K as the first purchase
+was better than Lucid's at both edges on both halves.
+- `alone` (every firm alone) starts with every size, not only with the size that is best per $1, and with both payout habits. Two starts of every firm are shown, both picked on the design half: the **safest** (among those
+  that end with a loss at most 0.5 points more often than Lucid's 25K the one with the highest average; if there is none, the one that ends with a loss least often) and the one with the **highest average**.
+- `whatif`: what buying at Boxcar first depends on: its price, the payouts an account gives, an early call-up to a live account, and a refused payout (the first payout there is refused, everything there is closed, and
+  from the next day on Lucid is the first firm again with what is left of the $1,000); and what Lucid's price is worth. Nothing is judged by it.
+- An account whose price and activation fee together cost more than $1,000 (one type, Lvlup's one-time 150K) is no first purchase: it was never bought and therefore seemed never to lose. It is left out of B2, `alone` and `safer`.
