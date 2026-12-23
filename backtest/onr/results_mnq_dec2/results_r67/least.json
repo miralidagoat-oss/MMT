@@ -1,0 +1,11 @@
+{
+"choice": {
+"Lucid 50K and 150K": 0.75,
+"Topstep static 100K and 150K": 0.4
+},
+"passes": [
+"Lucid 50K and 150K at least 75% of the cap",
+"Topstep static 100K and 150K at least 40% of the cap",
+"Lucid 50K and 150K at least 75% of the cap; Topstep static 100K and 150K at least 40% of the cap"
+]
+}

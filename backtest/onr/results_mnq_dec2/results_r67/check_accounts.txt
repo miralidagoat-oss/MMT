@@ -1,0 +1,1 @@
+plain Python against the fast version, funded accounts with round 67's payout rules: 80 rules, 9,600 accounts, 13,543 payouts, 0 differ

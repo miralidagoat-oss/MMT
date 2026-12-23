@@ -1,0 +1,43 @@
+setup,reading,part,edge,average,typical,loses,worst,best,year1,own,used_up,never,pays,against,more_pct,loss_points,better
+the big static accounts: 0.25 x the maximum loss stays in,,design,the full edge,148448.5519,154409.861,0.1975,-897.6988,292538.6811,4535.6079,452.7,0.2535,0.056,1.4455,145078,2.3,-0.2,no
+the big static accounts: 0.25 x the maximum loss stays in,,design,a quarter of the edge gone,70654.856,31930.2956,0.403,-914.4103,198799.6523,812.5052,804.8,0.4465,0.092,1.659,68311,3.4,-0.2,yes
+the big static accounts: 0.5 x the maximum loss stays in,,design,the full edge,152852.3953,159579.4464,0.1975,-897.4441,299669.4919,4535.6079,452.7,0.254,0.056,1.4455,145078,5.4,-0.2,yes
+the big static accounts: 0.5 x the maximum loss stays in,,design,a quarter of the edge gone,72888.5492,33554.9776,0.4035,-914.5382,200623.067,793.5274,804.8,0.447,0.092,1.659,68311,6.7,-0.2,yes
+the big static accounts: 1 x the maximum loss stays in,,design,the full edge,163604.0815,171858.7122,0.1955,-897.6988,320290.3222,4441.3563,452.7,0.253,0.056,1.4455,145078,12.8,-0.4,yes
+the big static accounts: 1 x the maximum loss stays in,,design,a quarter of the edge gone,79303.4266,38830.4668,0.404,-914.5513,215505.1037,793.5274,804.8,0.449,0.092,1.659,68311,16.1,-0.1,yes
+all Topstep accounts: 0.25 x the maximum loss stays in,,design,the full edge,148448.5519,154409.861,0.1975,-897.6988,292538.6811,4535.6079,452.7,0.2535,0.056,1.4455,145078,2.3,-0.2,no
+all Topstep accounts: 0.25 x the maximum loss stays in,,design,a quarter of the edge gone,70654.856,31930.2956,0.403,-914.4103,198799.6523,812.5052,804.8,0.4465,0.092,1.659,68311,3.4,-0.2,yes
+all Topstep accounts: 0.5 x the maximum loss stays in,,design,the full edge,152852.3953,159579.4464,0.1975,-897.4441,299669.4919,4535.6079,452.7,0.254,0.056,1.4455,145078,5.4,-0.2,yes
+all Topstep accounts: 0.5 x the maximum loss stays in,,design,a quarter of the edge gone,72888.5492,33554.9776,0.4035,-914.5382,200623.067,793.5274,804.8,0.447,0.092,1.659,68311,6.7,-0.2,yes
+all Topstep accounts: 1 x the maximum loss stays in,,design,the full edge,162489.231,167715.2906,0.1995,-897.8326,317581.6435,4437.4939,452.7,0.255,0.056,1.4455,145078,12.0,0.1,yes
+all Topstep accounts: 1 x the maximum loss stays in,,design,a quarter of the edge gone,78228.1445,43303.8643,0.4055,-914.6556,210653.4374,741.7578,804.8,0.4505,0.092,1.659,68311,14.5,0.1,yes
+every account from step 3 on: 0.25 x the maximum loss stays in,,design,the full edge,150750.2054,156187.7506,0.1965,-897.8056,295569.8756,4535.6079,452.7,0.2525,0.056,1.4455,145078,3.9,-0.3,yes
+every account from step 3 on: 0.25 x the maximum loss stays in,,design,a quarter of the edge gone,72339.1757,33514.7727,0.4005,-914.4103,201829.2515,812.5052,804.8,0.446,0.092,1.659,68311,5.9,-0.5,yes
+every account from step 3 on: 0.5 x the maximum loss stays in,,design,the full edge,156534.0639,162219.3783,0.199,-897.6988,307867.6626,4537.7298,452.7,0.254,0.056,1.4455,145078,7.9,0.0,yes
+every account from step 3 on: 0.5 x the maximum loss stays in,,design,a quarter of the edge gone,75509.4974,35134.4822,0.4005,-914.4103,209372.9052,793.5274,804.8,0.445,0.092,1.659,68311,10.5,-0.5,yes
+every account from step 3 on: 1 x the maximum loss stays in,,design,the full edge,164679.4252,172365.9675,0.196,-897.6487,319331.0639,4400.4072,452.7,0.2525,0.056,1.4455,145078,13.5,-0.3,yes
+every account from step 3 on: 1 x the maximum loss stays in,,design,a quarter of the edge gone,80594.1211,42547.5472,0.4015,-914.7713,221937.9322,775.6898,804.8,0.448,0.092,1.659,68311,18.0,-0.4,yes
+every account: 0.25 x the maximum loss stays in,,design,the full edge,150750.2054,156187.7506,0.1965,-897.8056,295569.8756,4535.6079,452.7,0.2525,0.056,1.4455,145078,3.9,-0.3,yes
+every account: 0.25 x the maximum loss stays in,,design,a quarter of the edge gone,72339.1757,33514.7727,0.4005,-914.4103,201829.2515,812.5052,804.8,0.446,0.092,1.659,68311,5.9,-0.5,yes
+every account: 0.5 x the maximum loss stays in,,design,the full edge,154658.2617,160311.8171,0.204,-897.9491,305055.5886,4452.8205,452.7,0.2575,0.058,1.4783,145078,6.6,0.5,yes
+every account: 0.5 x the maximum loss stays in,,design,a quarter of the edge gone,75588.8645,36317.4269,0.3975,-915.4893,208509.7987,775.6071,804.8,0.445,0.0975,1.6754,68311,10.7,-0.8,yes
+every account: 1 x the maximum loss stays in,,design,the full edge,156164.9403,161107.8782,0.2435,-908.3882,319397.3146,4200.1926,553.3,0.3035,0.081,1.8397,145078,7.6,4.4,no
+every account: 1 x the maximum loss stays in,,design,a quarter of the edge gone,73404.4105,9892.5445,0.4645,-955.7,220536.5653,266.0631,955.7,0.5105,0.1325,1.9711,68311,7.5,5.9,no
+the big static accounts: 0.5 x the maximum loss stays in,,confirmation,the full edge,148723.7003,150453.1932,0.1585,-888.2386,287402.3399,5362.8705,402.4,0.1975,0.0375,1.2812,139686,6.5,-0.1,yes
+the big static accounts: 0.5 x the maximum loss stays in,,confirmation,a quarter of the edge gone,82957.7498,64388.6205,0.2985,-905.3429,210768.2255,2236.6171,553.3,0.3335,0.06,1.4455,77991,6.4,-0.1,yes
+the big static accounts: 1 x the maximum loss stays in,,confirmation,the full edge,154614.4625,154183.8571,0.159,-889.5123,301739.4033,5245.5433,402.4,0.1985,0.0375,1.2812,139686,10.7,-0.1,yes
+the big static accounts: 1 x the maximum loss stays in,,confirmation,a quarter of the edge gone,86206.0851,68214.4338,0.302,-905.2662,220299.0452,2197.1825,553.3,0.3345,0.06,1.4455,77991,10.5,0.3,yes
+all Topstep accounts: 0.5 x the maximum loss stays in,,confirmation,the full edge,148723.7003,150453.1932,0.1585,-888.2386,287402.3399,5362.8705,402.4,0.1975,0.0375,1.2812,139686,6.5,-0.1,yes
+all Topstep accounts: 0.5 x the maximum loss stays in,,confirmation,a quarter of the edge gone,82957.7498,64388.6205,0.2985,-905.3429,210768.2255,2236.6171,553.3,0.3335,0.06,1.4455,77991,6.4,-0.1,yes
+all Topstep accounts: 1 x the maximum loss stays in,,confirmation,the full edge,155182.8513,155737.3752,0.157,-887.6739,301185.6527,5475.862,402.4,0.197,0.0375,1.2812,139686,11.1,-0.3,yes
+all Topstep accounts: 1 x the maximum loss stays in,,confirmation,a quarter of the edge gone,87559.094,70538.4698,0.2925,-904.0243,218522.7889,2259.8982,553.3,0.3255,0.06,1.4455,77991,12.3,-0.7,yes
+every account from step 3 on: 0.25 x the maximum loss stays in,,confirmation,the full edge,143932.5694,145764.0093,0.159,-889.5176,280738.6336,5344.8733,402.4,0.199,0.0375,1.2812,139686,3.0,-0.1,yes
+every account from step 3 on: 0.25 x the maximum loss stays in,,confirmation,a quarter of the edge gone,80828.3566,58961.5647,0.2995,-905.2254,206348.6175,2273.0051,553.3,0.3315,0.06,1.4455,77991,3.6,0.0,yes
+every account from step 3 on: 0.5 x the maximum loss stays in,,confirmation,the full edge,151632.2363,155169.8759,0.159,-889.5176,296248.9792,5405.0216,402.4,0.197,0.0375,1.2812,139686,8.6,-0.1,yes
+every account from step 3 on: 0.5 x the maximum loss stays in,,confirmation,a quarter of the edge gone,84882.3876,66738.6146,0.2995,-905.2832,215056.8456,2197.1825,553.3,0.332,0.06,1.4455,77991,8.8,0.0,yes
+every account from step 3 on: 1 x the maximum loss stays in,,confirmation,the full edge,153108.2585,154256.8786,0.161,-889.4436,298823.2569,5174.7444,402.4,0.1995,0.0375,1.2812,139686,9.6,0.2,yes
+every account from step 3 on: 1 x the maximum loss stays in,,confirmation,a quarter of the edge gone,85218.2799,65274.0893,0.304,-905.2254,214437.2085,2132.0571,553.3,0.3365,0.06,1.4455,77991,9.3,0.5,yes
+every account: 0.25 x the maximum loss stays in,,confirmation,the full edge,143932.5694,145764.0093,0.159,-889.5176,280738.6336,5344.8733,402.4,0.199,0.0375,1.2812,139686,3.0,-0.1,yes
+every account: 0.25 x the maximum loss stays in,,confirmation,a quarter of the edge gone,80828.3566,58961.5647,0.2995,-905.2254,206348.6175,2273.0051,553.3,0.3315,0.06,1.4455,77991,3.6,0.0,yes
+every account: 0.5 x the maximum loss stays in,,confirmation,the full edge,150646.8303,154239.7035,0.1665,-891.4835,294314.9727,5485.0833,402.4,0.2055,0.044,1.3798,139686,7.8,0.7,no
+every account: 0.5 x the maximum loss stays in,,confirmation,a quarter of the edge gone,83927.7175,65475.158,0.31,-907.8167,212063.211,2236.1874,553.3,0.3435,0.0665,1.4783,77991,7.6,1.1,no

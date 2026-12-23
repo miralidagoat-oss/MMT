@@ -1,0 +1,16 @@
+{
+"choice": [
+"every account from step 3 on",
+1.0
+],
+"passes": [
+"the big static accounts: 0.5 x the maximum loss stays in",
+"the big static accounts: 1 x the maximum loss stays in",
+"all Topstep accounts: 0.5 x the maximum loss stays in",
+"all Topstep accounts: 1 x the maximum loss stays in",
+"every account from step 3 on: 0.25 x the maximum loss stays in",
+"every account from step 3 on: 0.5 x the maximum loss stays in",
+"every account from step 3 on: 1 x the maximum loss stays in",
+"every account: 0.25 x the maximum loss stays in"
+]
+}

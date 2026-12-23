@@ -1,0 +1,25 @@
+setup,reading,part,edge,average,typical,loses,worst,best,year1,own,used_up,never,pays,against,more_pct,loss_points,better
+Lucid 25K at least 75% of the cap,,design,the full edge,161727.0466,170849.899,0.217,-907.7846,319889.7177,4349.6514,503.0,0.271,0.0765,1.7083,164679,-1.8,2.1,no
+Lucid 25K at least 75% of the cap,,design,a quarter of the edge gone,78472.9755,23378.6418,0.4325,-955.7,216847.4881,468.519,855.1,0.4765,0.1285,1.9382,80594,-2.6,3.1,no
+Lucid 25K at least 100% of the cap,,design,the full edge,157111.6187,162375.8998,0.245,-955.7,320756.9345,4314.8428,553.3,0.303,0.101,1.9382,164679,-4.6,4.9,no
+Lucid 25K at least 100% of the cap,,design,a quarter of the edge gone,74736.516,11061.2521,0.46,-955.7,215926.0153,288.85,955.7,0.5085,0.1645,2.2011,80594,-7.3,5.8,no
+Lucid 50K and 150K at least 50% of the cap,,design,the full edge,167954.5673,177119.1529,0.195,-897.8056,325133.4693,4350.4694,452.7,0.252,0.056,1.4455,164679,2.0,-0.1,no
+Lucid 50K and 150K at least 50% of the cap,,design,a quarter of the edge gone,82595.8235,44003.8575,0.4035,-914.5513,226532.2549,769.7557,804.8,0.45,0.092,1.659,80594,2.5,0.2,no
+Lucid 50K and 150K at least 75% of the cap,,design,the full edge,170450.803,178224.9157,0.1965,-897.6487,330036.1676,4379.9345,452.7,0.2525,0.056,1.4455,164679,3.5,0.1,yes
+Lucid 50K and 150K at least 75% of the cap,,design,a quarter of the edge gone,83865.5711,45908.3835,0.4055,-914.5513,228613.9127,766.2875,804.8,0.452,0.092,1.659,80594,4.1,0.4,yes
+Lucid 50K and 150K at least 100% of the cap,,design,the full edge,170454.9285,181083.9586,0.1955,-897.4441,329214.7688,4324.3181,452.7,0.2525,0.056,1.4455,164679,3.5,-0.1,yes
+Lucid 50K and 150K at least 100% of the cap,,design,a quarter of the edge gone,83394.1481,45032.9418,0.4025,-914.5513,228526.7204,757.8481,804.8,0.4495,0.092,1.659,80594,3.5,0.1,yes
+Topstep static 25K at least 25% of the cap,,design,the full edge,162969.3369,170324.8876,0.197,-898.1933,314962.1968,4361.2005,452.7,0.253,0.056,1.4455,164679,-1.0,0.1,no
+Topstep static 25K at least 25% of the cap,,design,a quarter of the edge gone,80941.8838,42932.1003,0.397,-914.5994,219444.6656,664.2061,804.8,0.448,0.092,1.659,80594,0.4,-0.5,no
+Topstep static 25K at least 50% of the cap,,design,the full edge,148129.7351,152625.4326,0.188,-894.3217,294281.3104,3500.7578,452.7,0.2425,0.056,1.4455,164679,-10.0,-0.8,no
+Topstep static 25K at least 50% of the cap,,design,a quarter of the edge gone,72644.8546,41957.5826,0.3955,-914.5071,198660.659,275.1184,804.8,0.439,0.092,1.659,80594,-9.9,-0.6,no
+Topstep static 100K and 150K at least 20% of the cap,,design,the full edge,168875.4505,175812.1334,0.1945,-896.9459,330604.2679,4405.5551,452.7,0.2525,0.056,1.4455,164679,2.5,-0.2,no
+Topstep static 100K and 150K at least 20% of the cap,,design,a quarter of the edge gone,83641.569,45946.0464,0.3995,-914.5513,227006.7618,775.6898,804.8,0.4465,0.092,1.659,80594,3.8,-0.2,yes
+Topstep static 100K and 150K at least 40% of the cap,,design,the full edge,174428.0738,183242.388,0.193,-896.9459,336996.2008,4305.3599,452.7,0.252,0.056,1.4455,164679,5.9,-0.3,yes
+Topstep static 100K and 150K at least 40% of the cap,,design,a quarter of the edge gone,86401.894,50569.0816,0.397,-914.5513,233165.5993,775.6898,804.8,0.4445,0.092,1.659,80594,7.2,-0.5,yes
+Lucid 50K and 150K at least 75% of the cap,,confirmation,the full edge,157908.1955,159203.1246,0.1615,-889.5176,307121.5283,5157.7457,402.4,0.2,0.0375,1.2812,153108,3.1,0.1,yes
+Lucid 50K and 150K at least 75% of the cap,,confirmation,a quarter of the edge gone,88251.1892,68006.7296,0.3045,-905.2662,222003.4723,2126.736,553.3,0.3355,0.06,1.4455,85218,3.6,0.1,yes
+Lucid 50K and 150K at least 100% of the cap,,confirmation,the full edge,157571.1041,160040.5391,0.161,-889.4436,304671.6623,5116.1024,402.4,0.201,0.0375,1.2812,153108,2.9,0.0,no
+Lucid 50K and 150K at least 100% of the cap,,confirmation,a quarter of the edge gone,87668.6733,67879.5405,0.3075,-905.2662,224295.1211,2100.5189,553.3,0.3375,0.06,1.4455,85218,2.9,0.4,no
+Topstep static 100K and 150K at least 40% of the cap,,confirmation,the full edge,162654.4669,168726.8381,0.1605,-888.7436,315351.6285,5112.8974,402.4,0.2,0.0375,1.2812,153108,6.2,-0.1,yes
+Topstep static 100K and 150K at least 40% of the cap,,confirmation,a quarter of the edge gone,90890.1149,71875.3965,0.302,-905.3833,230473.8733,2109.1047,553.3,0.3365,0.06,1.4455,85218,6.7,-0.2,yes
