@@ -147,3 +147,7 @@ was better than Lucid's at both edges on both halves.
 - `whatif`: what buying at Boxcar first depends on: its price, the payouts an account gives, an early call-up to a live account, and a refused payout (the first payout there is refused, everything there is closed, and
   from the next day on Lucid is the first firm again with what is left of the $1,000); and what Lucid's price is worth. Nothing is judged by it.
 - An account whose price and activation fee together cost more than $1,000 (one type, Lvlup's one-time 150K) is no first purchase: it was never bought and therefore seemed never to lose. It is left out of B2, `alone` and `safer`.
+
+**One more run for information only (written Dec 23 2026, after every plan test and `whatif` had been read; a trial of this run with 200 histories had been seen).** `later`: the advice "keep buying at Lucid for now and look at
+Boxcar again later" is only good if waiting costs little. So: Lucid first as in the plan, and from session 46, 91 or 131 on (two, four, six months) Boxcar's Flex 25K as the first purchase, if it pays; the accounts that are open at
+Lucid go on there. Compared with Boxcar from the first day and with Lucid all the way. The same case is written a second time in plain Python (`r65_check.py later`). Nothing is judged by it.

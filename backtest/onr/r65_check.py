@@ -3,7 +3,8 @@
 
 usage: ONR_OD_K=0.05 python3 -I r65_check.py old DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]     (neutral settings against r60_sim, account and business)
        ONR_OD_K=0.05 python3 -I r65_check.py plain DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES FIRST STEP READINGS ORDER]     (a second version in plain Python)
-       ONR_OD_K=0.05 python3 -I r65_check.py business DATA_DIR R59_DATA_DIR OUT_DIR HISTORIES FIRST STEP     (the $1,000 plan with other firms written again in plain Python)"""
+       ONR_OD_K=0.05 python3 -I r65_check.py business DATA_DIR R59_DATA_DIR OUT_DIR HISTORIES FIRST STEP     (the $1,000 plan with other firms written again in plain Python)
+       ONR_OD_K=0.05 python3 -I r65_check.py refuses|later DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES PLANS]     (the same with a refused first payout; with another first firm later on)"""
 import os
 import sys
 
@@ -493,9 +494,10 @@ class House:
         self.step, self.open, self.places, self.accounts, self.passed, self.paid, self.shut = 0, False, 5, [], [], 0.0, -1
 
 
-def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None):
+def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None, later=None):
     """houses: [whose accounts your own money buys, the second firm, the third]; start: the type of the account that is funded at the beginning (a firm's first step), None = none.
     instead: the first firm refuses its first payout; from the next day on this firm stands in its place, with the third firm's accounts (they are the same firm's).
+    later: (session, firm): from that session on this firm is the first one; the accounts at the first firm until then go on as the third firm's (the same firm's).
     Returns (money, own money, payouts, fees) by month and the day of the first payout"""
     kw = lambda n: F.TYPES[n]                                                                                             # noqa: E731
     once, monthly, act = (lambda n: kw(n).get("price", 0.0) - kw(n).get("off", 0.0)), (lambda n: kw(n).get("monthly", 0.0)), (lambda n: kw(n).get("act", 0.0))      # noqa: E731
@@ -530,6 +532,11 @@ def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None)
     for k, r in enumerate(rec):
         r, d, mo = int(r), int(cal[k]), int(mon[k])
         age = d - int(cal[0])
+        if later and k == later[0]:
+            new, third_ = later[1], houses[2]
+            third_.accounts, third_.passed, third_.paid = H.accounts, H.passed, H.paid
+            new.open, new.places = True, new.most + 5 if ten else 5
+            houses, H = [new, houses[1], third_], new
         for h in houses:
             if not active(h):
                 continue
@@ -760,6 +767,45 @@ def refuses(dd, gd, out, n=6, plans=10):
     assert not bad
 
 
+def later(dd, gd, out, n=6, plans=10):
+    """another firm from a later session on (r65_run.switching): Boxcar's Flex 25K after 45, 90 and 130 sessions and further plans, both edges, both halves, against the fast version"""
+    import r65_run as V
+    res = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results_mnq_dec2/results_r65")
+    V.prepare(dd, gd, res, 40, V.EDGES[:2])
+    run, lines, bad, cells, seen = A.plan_functions(later=True), [], 0, 0, np.zeros(2, int)
+    rng = np.random.default_rng(6700)
+    todo = [("Boxcar | Flex 40%", "Boxcar | Flex 40% | 25K", x) for x in (45, 90, 130)]
+    todo += [(p, V.sizes(p)[int(rng.integers(len(V.sizes(p))))], int(rng.integers(20, 200))) for p in rng.choice(V.plans(), plans, replace=False)]
+    for p, start, session in todo:
+        l = V.ladder(p, start, habit="soon")
+        T, LV, ST, FP, prm = V.switching(l, session)
+        firms = [dict(V.LUCID), V.TOPSTEP, dict(V.LUCID, stays=(V.ABOVE,) * 3), l]
+        rows = []
+        for i, z in enumerate(firms):
+            own = [(T[j], T[int(T[j, A.STAGE2])] if T[j, A.STAGE2] > 0 else None) for j in LV[i, :, 0]]
+            rows.append([(a, b, F.TYPES[name].get("permonth", 1e18), F.TYPES[name].get("fee2", 1)) for (a, b), name in zip(own, z["levels"])])
+        for part in R.PARTS:
+            for e in V.TWO:
+                X = V.J[e]
+                for i in rng.choice(40, n, replace=False):
+                    rec, sp, when = V.J[part][i], np.zeros(R.N36), np.full(16, -1.0)
+                    r, tab, _ = run(X.tup(), T, rec, X.day, X.mon, 0, R.N36, LV, ST, FP, prm, X.slip, X.comm, M.MONTH_DAYS, sp, when)
+                    houses = [House(z, z.get("stays", V.STAYS), q) for z, q in zip(firms, rows)]
+                    t, fd = plain_business(X, houses[:3], "Lucid | Flex | 25K", rec, later=(session, houses[3]))
+                    cells += 36 * 4 + 1
+                    seen += [r[8] >= 0 and r[8] < X.day[session] - X.day[0], r[2] > 0]
+                    if not (np.allclose(tab[:, :4], t, atol=0.01, equal_nan=True) and (r[8] < 0 if fd is None else r[8] == fd)):
+                        bad += 1
+                        w = np.argwhere(~np.isclose(tab[:, :4], t, atol=0.01, equal_nan=True))
+                        lines.append(f"DIFF {l['levels'][0]} from session {session} {part} {e} {i}: first at month {w[0][0] + 1 if len(w) else '-'}: {tab[w[0][0], :4] if len(w) else ''} against "
+                                     f"{t[w[0][0]] if len(w) else ''}, first payout {r[8]} / {fd}")
+    s = (f"another firm from a later session on, in plain Python against the fast version: {len(todo)} setups, {4 * n * len(todo):,} histories of 36 months, {cells:,} figures, {bad} histories differ "
+         f"(paid before the switch {seen[0]}, paid at all {seen[1]})")
+    print(s, *lines[:12], sep="\n", flush=True)
+    open(os.path.join(out, "check_later.txt"), "w").write(s + "\n")
+    assert not bad
+
+
 if __name__ == "__main__":
     assert E.OD_K == 0.05
     os.makedirs(sys.argv[4], exist_ok=True)
@@ -770,5 +816,7 @@ if __name__ == "__main__":
         business(*sys.argv[2:5], *(x or [2]))
     elif sys.argv[1] == "refuses":
         refuses(*sys.argv[2:5], *x)
+    elif sys.argv[1] == "later":
+        later(*sys.argv[2:5], *x)
     else:
         plain(*sys.argv[2:5], *(x or [6]))

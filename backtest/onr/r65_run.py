@@ -3,8 +3,9 @@
 
 usage: ONR_OD_K=0.05 python3 -I r65_run.py value DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]     (one account of every type)
        ONR_OD_K=0.05 python3 -I r65_run.py unclear DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]   (list prices, the other reading of unclear rules, the bar's other order)
-       ONR_OD_K=0.05 python3 -I r65_run.py third|reserve|above|first|sizes|alone|every|safer|copy|whatif DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]   (inside the $1,000 plan: a third firm, another
-       firm first, that with every size, a firm alone, every plan as the third firm, the first purchases with fewer losses, a copy of Lucid as another firm, Boxcar at other prices and with fewer payouts)"""
+       ONR_OD_K=0.05 python3 -I r65_run.py third|reserve|above|first|sizes|alone|every|safer|copy|whatif|later DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]   (inside the $1,000 plan: a third firm, another
+       firm first, that with every size, a firm alone, every plan as the third firm, the first purchases with fewer losses, a copy of Lucid as another firm, Boxcar at other prices and with fewer payouts,
+       Lucid first and Boxcar later)"""
 import csv
 import json
 import os
@@ -208,7 +209,7 @@ def _business(a):
     """as r60_scale._pocket: final money less own money, broke, month of the first payout, after 12 months, own money by month (36); then gross payouts, fees, month the third
     firm joins, funded accounts at most"""
     edge, H, (T, LV, ST, FP, p), lo, hi = a
-    X, run = J[edge], J["refuses" if p[10] else "run"]
+    X, run = J[edge], J["run" if not p[10] else "refuses" if p[10] == 1 else "later"]
     out, sp = np.empty((hi - lo, 44)), np.zeros(R.N36)
     for i, rec in enumerate(J[H][lo:hi]):
         when, k0, k1 = np.full(16, -1.0), 0, R.N36
@@ -600,6 +601,37 @@ def refusing(l):
     return x
 
 
+def switching(l, session):
+    """Lucid first, as in the plan, and from that session on l; the accounts that are open at Lucid then go on there"""
+    x = setup([dict(LUCID), TOPSTEP, dict(LUCID, stays=(ABOVE,) * 3), l])
+    x[3][3, 0], x[4][10] = M.NEVER, session
+    return x
+
+
+def plan_later(dd, gd, out, B):
+    """for information: what it costs to buy at Lucid first and to switch to Boxcar's Flex 25K after two, four or six months"""
+    prepare(dd, gd, out, B, EDGES[:2])
+    J["later"] = A.plan_functions(later=True)
+    head(B)
+    box = ladder("Boxcar | Flex 40%", "Boxcar | Flex 40% | 25K", habit="soon")
+    now = "Lucid first, as now"
+    sets = {now: setup([LUCID, TOPSTEP]), "Boxcar from the first day": first(box)}
+    sets.update({f"Lucid first, Boxcar from session {n + 1} on ({m} months)": switching(box, n) for n, m in ((45, "two"), (90, "four"), (130, "six"))})
+    X, x = J["full"], list(sets.values())[-1]
+    J["later"](X.tup(), x[0], J["design"][0], X.day, X.mon, 0, 200, *x[1:], X.slip, X.comm, M.MONTH_DAYS, np.zeros(R.N36), np.full(16, -1.0))      # compiled before the fork
+    z = run_all({(n, part, e): (e, part, x) for n, x in sets.items() for part in PARTS for e in TWO})
+    rows_ = []
+    for part in PARTS:
+        for e in TWO:
+            say(f"\n{part} histories, {WORDS[e]}\n{HEAD}")
+            for n in sets:
+                a = z[n, part, e]
+                say(T3.row(f"{n:72s}", a, z[now, part, e]))
+                rows_.append(dict(setup=n, part=part, edge=WORDS[e], **{k: round(v, 4) for k, v in T3.figures(a).items()}))
+    write(out, "plan_later.csv", rows_)
+    save(out, "plan_later.txt")
+
+
 def plan_whatif(dd, gd, out, B):
     """for information: Boxcar's Flex 25K as the first purchase at other prices, with fewer payouts an account, if the firm calls up early, and if it refuses to pay; Lucid's at other prices"""
     prepare(dd, gd, out, B, EDGES[:2])
@@ -688,4 +720,4 @@ if __name__ == "__main__":
     assert E.OD_K == 0.05
     os.makedirs(sys.argv[4], exist_ok=True)
     B = int(sys.argv[5]) if len(sys.argv) > 5 else 6000 if sys.argv[1] in ("value", "unclear") else 2000
-    dict(value=value, unclear=unclear, third=plan_third, reserve=plan_reserve, above=plan_above, first=plan_first, sizes=plan_sizes, alone=plan_alone, every=plan_every, safer=plan_safer, copy=plan_copy, whatif=plan_whatif)[sys.argv[1]](*sys.argv[2:5], B)
+    dict(value=value, unclear=unclear, third=plan_third, reserve=plan_reserve, above=plan_above, first=plan_first, sizes=plan_sizes, alone=plan_alone, every=plan_every, safer=plan_safer, copy=plan_copy, whatif=plan_whatif, later=plan_later)[sys.argv[1]](*sys.argv[2:5], B)

@@ -561,9 +561,19 @@ REFUSES = (("    lucid25, topstep25 = LV[0, 0, 0], LV[1, 0, 0]\n", "    LV, FP =
             "            gone[2], onf[2], joined[2] = True, False, False\n            when[14], when[15] = dd, own_total\n        nf = no = 0\n        for i in range(na):\n", 1))
 
 
-def plan_functions(refuses=False):
+# from session PRM[10] on LV[3] is the first firm: your own money and the plan's first steps go there; what is open at the first firm until then (Lucid) goes on as the third firm's
+LATER = (("    lucid25, topstep25 = LV[0, 0, 0], LV[1, 0, 0]\n", "    LV, FP = LV.copy(), FP.copy()\n    lucid25, topstep25 = LV[0, 0, 0], LV[1, 0, 0]\n", 1),
+         ("        for f in range(NF):\n            if not onf[f] or gone[f]:\n                continue\n            # a passed evaluation",
+          "        if k - k0 == int(PRM[10]):\n            for i in range(na):\n                if firm[i] == 0:\n                    firm[i] = 2\n"
+          "            LV[0, :, :] = LV[3, :, :]\n            FP[0, 2:] = FP[3, 2:]\n            N[0], tot[0] = int(FP[0, 2]), int(FP[0, 4] if reserve else FP[0, 3])\n"
+          "            lucid25, level[0] = LV[0, 0, 0], 0\n            onf[2], N[2], life[2], life[0] = True, int(FP[2, 2]), life[0], 0.0\n"
+          "        for f in range(NF):\n            if not onf[f] or gone[f]:\n                continue\n            # a passed evaluation", 1))
+
+
+def plan_functions(refuses=False, later=False):
     """r60_sim's own text of the business, with this file's accounts, activation fees and columns put in; every change must be found exactly as often as stated here.
-    refuses: the first firm refuses its first payout, closes everything there, and LV[3] takes its place (one of the cases of r65_run.py's whatif)"""
+    refuses: the first firm refuses its first payout, closes everything there, and LV[3] takes its place (one of the cases of r65_run.py's whatif); later: LV[3] is the first firm
+    from session PRM[10] on (r65_run.py's later)"""
     src = "\n".join(inspect.getsource(getattr(M, f)).replace("@njit(cache=True)", "@njit") for f in ("_open_n", "_open_type", "_need", "run_plan"))
     swaps = (("eval_step(D, T[typ[i]], st[i], r, d - born[i], slip, comm)", "ev(D, T[typ[i]], st[i], r, d - born[i], slip, comm)", 2),
              ("fund_step(D, T[typ[i]], st[i], r, orb[i])", "fu(D, T[typ[i]], st[i], r, d, orb[i])", 1),
@@ -596,7 +606,7 @@ def plan_functions(refuses=False):
              # your own money keeps enough back for the activation of what it has bought
              ("own_total + T[c, FLAT] + T[c, MONTHLY] > PRM[8]", "own_total + T[c, FLAT] + T[c, MONTHLY] + T[c, ACT] * (1 + _open_n(state, firm, f, na)) > PRM[8]", 2),
              ("    pr = T[c, FLAT] + T[c, MONTHLY]\n    for i in range(na):", "    pr = T[c, FLAT] + T[c, MONTHLY] + T[c, ACT]\n    for i in range(na):", 1))
-    for a, b, n in swaps + (REFUSES if refuses else ()):
+    for a, b, n in swaps + (REFUSES if refuses else LATER if later else ()):
         assert src.count(a) == n, (a, src.count(a))
         src = src.replace(a, b)
     ns = dict(np=np, njit=njit, ev=ev, fu=fu, NST=NST, MAXA=M.MAXA, EVALN=M.EVALN, READY=M.READY, FUNDED=M.FUNDED, FLAT=PRICE, MONTHLY=MONTHLY, KEEP=KEEP, FAM=FAM,
