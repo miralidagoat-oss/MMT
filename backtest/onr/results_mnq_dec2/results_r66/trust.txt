@@ -1,0 +1,51 @@
+A: sells futures evaluations since December 2024 or earlier
+B: at least $5 million of payouts a month counted outside
+C: at most 3 payout complaints per 1,000 payouts
+D: 4.0 or more from at least 1,000 Trustpilot reviews, no warning
+E: takes US residents and allows this way of trading
+
+firm                      group     A B C D E  since            paid a month      complaints  Trustpilot
+MyFundedFutures           trusted   y y y y y  2023             $20.0M / $35.7M        0.26      4.9 from 23,832
+Topstep                   trusted   y y y . y  2012             $97.5M / $88.4M        0.51      3.5 from 15,517
+Lucid                     trusted   . y y y y  April 2025       $92.8M / $91.1M        0.55      4.5 from 9,410
+Tradeify                  trusted   y y y y .  2024             $42.8M / $45.2M        2.21      4.6 from 8,532
+Apex                      second    y y . y y  2021             $7.0M / $17.8M        15.97      4.2 from 22,371
+BluSky                    second    y . . y y  2022             $1.47M / -                -      4.6 from 1,038
+TradeDay                  second    y . . y y  2020             $0.94M / -                -      4.5 from 1,473
+Alpha Futures             second    y . . y y  2024             $0.59M / -                -      4.3 from 6,409
+Take Profit Trader        second    y . . y y  2021             - / -                     -      4.4 from 11,646
+Earn2Trade                second    y . . y y  2016             - / -                     -      4.5 from 5,180
+OneUp                     second    y . . y y  2017             - / -                     -      4.7 from 2,867
+Bulenox                   second    y . . y y  2022             - / -                     -      4.6 from 1,876
+FundedNext                other     . y . y .  2025             - / $15.4M                -      4.5 from 87,246
+Top One Futures           other     . . . y y  March 2025       $3.01M / -                -      4.8 from 5,999
+E8 Futures                other     y . . . .  2021             $1.71M / -                -   hidden from 3,311
+Goat Funded Futures       other     y . . . .  2023             $0.47M / -                -   hidden from 188
+Funded Futures Network    other     y . . . .  2022             $0.13M / -                -      3.3 from 590
+FTMO Futures              other     . . . y .  August 2026      - / -                     -      4.8 from 60,649
+TradersLaunch             other     y . . . .  July 2024        - / -                     -      4.4 from 84
+Phoenix                   other     y . . . .  August 2023      - / -                     -      4.5 from 266
+Winbance                  other     y . . . .  September 2022   - / -                     -      4.3 from 358
+Boxcar                    other     . . . . y  September 2026   - / -                     -      4.6 from 40
+FuturesElite              other     . . . . .  ?                $3.47M / -                -   hidden from 439
+Blue Guardian             other     . . . . .  ?                $2.67M / -                -   hidden from 2,182
+IQ Capital                other     . . . . .  September 2025   $1.74M / -                -      4.6 from 776
+Phidias                   other     . . . . .  ?                $1.02M / -                -      2.9 from 348
+Funded Family One         other     . . . . .  ?                $0.7M / -                 -      2.9 from 3
+DayTraders                other     . . . . .  ?                $0.48M / -                -      4.6 from 569
+Legends                   other     . . . . .  December 2025    $0.44M / -                -      3.8 from 302
+Aqua Futures              other     . . . . .  ?                $0.08M / -                -   hidden from 590
+Elite Trader Funding      other     . . . . .  ?                $0.03M / -                -      3.6 from 1,192
+UProfit                   other     . . . . .  ?                - / -                     -      3.3 from 6,560
+The Trading Pit           other     . . . . .  ?                - / -                     -   hidden from 1,102
+FundedHero                other     . . . . .  ?                - / -                     -   hidden from 466
+Shark                     other     . . . . .  ?                - / -                     -   hidden from -
+TX3                       other     . . . . .  August 2025      - / -                     -      2.9 from 4,295
+Blueberry                 other     . . . . .  January 2026     - / -                     -      3.4 from 8
+FunderPro                 other     . . . . .  ?                - / -                     -        - from 12
+Futureify                 other     . . . . .  ?                - / -                     -      4.0 from 45
+Lvlup                     other     . . . . .  ?                - / -                     -        - from 13
+Savius                    other     . . . . .  ?                - / -                     -        - from 0
+Papaya                    other     . . . . .  ?                - / -                     -        - from -
+PropEd                    other     . . . . .  ?                - / -                     -        - from -
+Rev One                   other     . . . . .  ?                - / -                     -        - from -

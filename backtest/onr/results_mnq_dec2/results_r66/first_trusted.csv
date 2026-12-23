@@ -1,0 +1,129 @@
+setup,habit,part,edge,average,typical,loses,worst,best,year1,own,used_up,never,pays,against,more_pct,loss_points,better
+MyFundedFutures | Builder | 25K,own,design,the full edge,64452.5878,40951.724,0.2685,-945.0,167293.3168,760.1761,693.0,0.0,0.1225,1.4783,132140,-51.2,7.4,no
+MyFundedFutures | Builder | 25K,own,design,a quarter of the edge gone,26087.8594,2546.2602,0.4545,-945.0,88768.6992,-318.5637,945.0,0.0,0.1825,1.6754,58902,-55.7,5.3,no
+MyFundedFutures | Builder | 50K,own,design,the full edge,84328.1536,75004.4997,0.2315,-920.0,192027.1139,2409.2453,828.0,0.0,0.1515,1.4126,132140,-36.2,3.7,no
+MyFundedFutures | Builder | 50K,own,design,a quarter of the edge gone,38836.3405,11293.0577,0.3835,-920.0,116118.6603,12.8234,920.0,0.0,0.2195,1.6097,58902,-34.1,-1.8,no
+MyFundedFutures | Builder | 100K,own,design,the full edge,73580.9038,35055.5849,0.452,-845.0,203385.4851,344.1855,845.0,0.0,0.328,0.8213,132140,-44.3,25.8,no
+MyFundedFutures | Builder | 100K,own,design,a quarter of the edge gone,35286.0279,-722.0,0.568,-845.0,125020.7055,-723.468,845.0,0.0,0.382,0.9198,58902,-40.1,16.7,no
+MyFundedFutures | Builder | 150K,own,design,the full edge,76574.5576,-737.4375,0.5125,-956.0,235845.156,-756.4996,956.0,0.8605,0.3745,0.8213,132140,-42.1,31.8,no
+MyFundedFutures | Builder | 150K,own,design,a quarter of the edge gone,31355.7071,-866.7361,0.634,-956.0,127384.0373,-868.6057,956.0,0.908,0.439,0.8213,58902,-46.8,23.3,no
+MyFundedFutures | Pro | 50K,own,design,the full edge,85975.2714,14432.7051,0.462,-954.0,244634.9608,606.7134,954.0,0.6915,0.265,0.9527,138160,-37.8,26.6,no
+MyFundedFutures | Pro | 50K,own,design,a quarter of the edge gone,32754.847,-872.183,0.6505,-954.0,136815.2024,-850.4255,954.0,0.8125,0.3355,1.0184,59486,-44.9,24.7,no
+MyFundedFutures | Pro | 100K,own,design,the full edge,51601.8322,-864.3124,0.694,-964.0,214731.6158,-859.7703,964.0,0.88,0.389,0.7884,138160,-62.7,49.8,no
+MyFundedFutures | Pro | 100K,own,design,a quarter of the edge gone,18840.1979,-922.6909,0.8195,-964.0,89710.8562,-917.4852,964.0,0.9375,0.4515,0.7884,59486,-68.3,41.6,no
+MyFundedFutures | Pro | 150K,own,design,the full edge,41875.0574,-658.9453,0.7805,-668.0,199887.5903,-658.9453,668.0,0.0,0.4925,0.5913,138160,-69.7,58.5,no
+MyFundedFutures | Pro | 150K,own,design,a quarter of the edge gone,14088.337,-668.0,0.8815,-668.0,26817.7777,-668.0,668.0,0.0,0.5545,0.5913,59486,-76.3,47.8,no
+MyFundedFutures | Rapid | 25K,own,design,the full edge,42109.6946,-910.7627,0.7255,-957.0,191642.693,-880.7027,957.0,0.7755,0.25,0.9527,142005,-70.3,52.8,no
+MyFundedFutures | Rapid | 25K,own,design,a quarter of the edge gone,11565.2897,-920.6746,0.8675,-957.0,9012.7761,-899.565,957.0,0.8805,0.285,1.0512,57752,-80.0,46.1,no
+MyFundedFutures | Rapid | 50K,own,design,the full edge,57493.0827,-935.867,0.682,-1000.0,233079.8618,-899.9386,1000.0,0.7455,0.291,0.8213,142005,-59.5,48.5,no
+MyFundedFutures | Rapid | 50K,own,design,a quarter of the edge gone,18618.0465,-966.3276,0.8425,-1000.0,85599.0715,-939.4826,1000.0,0.8735,0.356,0.9198,57752,-67.8,43.6,no
+MyFundedFutures | Rapid | 100K,own,design,the full edge,24696.2221,-818.5689,0.8705,-856.0,112511.8101,-810.3154,856.0,0.0,0.4345,0.6899,142005,-82.6,67.3,no
+MyFundedFutures | Rapid | 100K,own,design,a quarter of the edge gone,4512.7661,-851.3606,0.9625,-856.0,-659.3716,-850.9148,856.0,0.0,0.494,0.6899,57752,-92.2,55.6,no
+MyFundedFutures | Rapid | 150K,own,design,the full edge,27958.6797,-815.3045,0.866,-834.0,140517.1245,-810.5131,834.0,0.0,0.4705,0.5913,142005,-80.3,66.8,no
+MyFundedFutures | Rapid | 150K,own,design,a quarter of the edge gone,7654.4826,-834.0,0.946,-834.0,-590.8598,-834.0,834.0,0.0,0.527,0.5913,57752,-86.7,53.9,no
+MyFundedFutures | Rapid end of day | 25K,own,design,the full edge,50540.2065,-910.6829,0.674,-970.0,207066.1406,-884.3109,970.0,0.737,0.2315,1.0184,138121,-63.4,47.8,no
+MyFundedFutures | Rapid end of day | 25K,own,design,a quarter of the edge gone,14515.842,-931.5988,0.847,-970.0,51992.2677,-921.8868,970.0,0.874,0.292,1.1005,59804,-75.7,44.2,no
+MyFundedFutures | Rapid end of day | 50K,own,design,the full edge,54316.6369,-915.9656,0.6965,-990.0,220618.7269,-893.7982,990.0,0.8175,0.3215,0.8213,138121,-60.7,50.0,no
+MyFundedFutures | Rapid end of day | 50K,own,design,a quarter of the edge gone,20407.7778,-946.8781,0.8375,-990.0,100823.0499,-936.2709,990.0,0.902,0.3865,0.9198,59804,-65.9,43.3,no
+"MyFundedFutures | Rapid end of day, daily limit | 25K",own,design,the full edge,53108.7501,-899.8763,0.665,-957.0,217811.7401,-876.7373,957.0,0.731,0.223,1.1498,143008,-62.9,46.8,no
+"MyFundedFutures | Rapid end of day, daily limit | 25K",own,design,a quarter of the edge gone,12419.7376,-927.6874,0.873,-957.0,19315.5549,-919.2879,957.0,0.8995,0.3345,1.1827,62815,-80.2,47.2,no
+"MyFundedFutures | Rapid end of day, daily limit | 50K",own,design,the full edge,92540.5655,-842.5517,0.505,-960.0,264881.9491,206.2751,960.0,0.6435,0.238,1.0512,143008,-35.3,30.8,no
+"MyFundedFutures | Rapid end of day, daily limit | 50K",own,design,a quarter of the edge gone,34874.1194,-906.8721,0.709,-960.0,153748.6633,-886.3395,960.0,0.798,0.322,1.1498,62815,-44.5,30.8,no
+"MyFundedFutures | Rapid, daily limit | 25K",own,design,the full edge,71219.5486,-880.0655,0.5905,-960.0,258705.4453,-275.9163,960.0,0.63,0.1605,1.2484,151933,-53.1,39.4,no
+"MyFundedFutures | Rapid, daily limit | 25K",own,design,a quarter of the edge gone,21819.8873,-900.0035,0.7935,-960.0,98759.4632,-788.3578,960.0,0.81,0.222,1.4455,64369,-66.1,38.9,no
+"MyFundedFutures | Rapid, daily limit | 50K",own,design,the full edge,109878.0965,38886.7073,0.444,-990.0,303369.1132,2667.7869,990.0,0.5325,0.1815,1.1498,151933,-27.7,24.7,no
+"MyFundedFutures | Rapid, daily limit | 50K",own,design,a quarter of the edge gone,44347.9398,-934.3599,0.668,-990.0,177593.3576,-610.4564,990.0,0.7195,0.2465,1.1827,64369,-31.1,26.4,no
+"MyFundedFutures | Rapid, daily limit | 100K",own,design,the full edge,50484.2435,-846.2729,0.76,-900.0,238248.3259,-831.1909,900.0,0.0,0.353,0.8213,151933,-66.8,56.3,no
+"MyFundedFutures | Rapid, daily limit | 100K",own,design,a quarter of the edge gone,15086.6127,-870.0,0.8975,-900.0,3003.7127,-866.3739,900.0,0.0,0.405,0.8213,64369,-76.6,49.3,no
+"MyFundedFutures | Rapid, daily limit | 150K",own,design,the full edge,34674.5165,-829.3684,0.847,-864.0,184710.5982,-823.1377,864.0,0.0,0.4495,0.6899,151933,-77.2,65.0,no
+"MyFundedFutures | Rapid, daily limit | 150K",own,design,a quarter of the edge gone,13333.1188,-859.8146,0.9225,-864.0,-661.7608,-859.8146,864.0,0.0,0.495,0.6899,64369,-79.3,51.8,no
+MyFundedFutures | Signature static | 5K,own,design,the full edge,12475.5859,69.6931,0.465,-708.8825,48722.1533,-247.9756,500.0,0.123,0.0515,1.6754,126478,-90.1,26.9,no
+MyFundedFutures | Signature static | 5K,own,design,a quarter of the edge gone,3364.5346,-304.262,0.6665,-929.8713,11961.658,-459.1629,687.5,0.2545,0.09,1.9382,56131,-94.0,26.4,no
+MyFundedFutures | Signature static | 10K,own,design,the full edge,22644.9712,-277.524,0.5495,-929.8912,76196.481,-493.1833,932.0,0.0,0.0945,0.9198,126478,-82.1,35.3,no
+MyFundedFutures | Signature static | 10K,own,design,a quarter of the edge gone,8520.6834,-819.4242,0.6735,-932.0,29873.6598,-819.3151,932.0,0.0,0.125,1.0184,56131,-84.8,27.1,no
+MyFundedFutures | Signature static | 20K,own,design,the full edge,41931.4622,-796.5446,0.677,-934.0,177717.0828,-785.9473,934.0,0.0,0.2515,0.7227,126478,-66.8,48.1,no
+MyFundedFutures | Signature static | 20K,own,design,a quarter of the edge gone,12600.7952,-843.3195,0.818,-934.0,41227.8532,-835.3826,934.0,0.0,0.2965,0.7227,56131,-77.6,41.6,no
+Tradeify | Growth Gauntlet | 10K,own,design,the full edge,62387.2869,32169.6623,0.1435,-457.5334,168060.3611,306.0,352.0,0.1265,0.044,2.2503,146198,-57.3,-5.4,no
+Tradeify | Growth Gauntlet | 10K,own,design,a quarter of the edge gone,25427.2929,6029.2655,0.278,-923.0029,81596.3153,-15.0,480.0,0.1975,0.0725,2.7924,63234,-59.8,-12.4,no
+Tradeify | Growth Gauntlet | 25K,own,design,the full edge,79116.0864,44893.6798,0.3045,-992.0,213097.7179,233.5,868.0,0.444,0.1535,1.6754,146198,-45.9,10.7,no
+Tradeify | Growth Gauntlet | 25K,own,design,a quarter of the edge gone,27747.9339,-733.086,0.54,-992.0,102800.6367,-708.4108,992.0,0.6045,0.2195,1.9054,63234,-56.1,13.8,no
+Tradeify | Growth Gauntlet | 25K,soon,design,the full edge,79575.2228,45786.1089,0.3005,-992.0,213999.1473,263.3977,806.0,0.4405,0.1535,1.6754,146198,-45.6,10.3,no
+Tradeify | Growth Gauntlet | 25K,soon,design,a quarter of the edge gone,28002.9529,-686.2783,0.5355,-992.0,103437.9671,-702.0077,992.0,0.599,0.2195,1.9054,63234,-55.7,13.3,no
+Tradeify | Growth Gauntlet | 50K,own,design,the full edge,113860.5459,98291.4586,0.306,-950.0,269114.0554,2574.1535,950.0,0.561,0.1965,1.2812,146198,-22.1,10.9,no
+Tradeify | Growth Gauntlet | 50K,own,design,a quarter of the edge gone,48236.7472,5019.0244,0.47,-950.0,159921.6367,-809.2394,950.0,0.672,0.2595,1.4126,63234,-23.7,6.7,no
+Tradeify | Growth Gauntlet | 50K,soon,design,the full edge,113937.0208,98276.5744,0.3065,-950.0,270746.4118,2564.2832,950.0,0.5565,0.1965,1.2812,146198,-22.1,10.9,no
+Tradeify | Growth Gauntlet | 50K,soon,design,a quarter of the edge gone,48398.6898,5165.6559,0.4625,-950.0,157841.7627,-800.0,950.0,0.6665,0.2595,1.4126,63234,-23.5,6.0,no
+Tradeify | Growth Gauntlet | 100K,own,design,the full edge,77781.5221,-730.0,0.5565,-850.0,251766.5423,-764.7476,850.0,0.0,0.378,0.8213,146198,-46.8,35.9,no
+Tradeify | Growth Gauntlet | 100K,own,design,a quarter of the edge gone,31521.4768,-796.2942,0.7,-850.0,139832.0017,-810.0,850.0,0.0,0.436,0.8213,63234,-50.2,29.7,no
+Tradeify | Growth Gauntlet | 150K,own,design,the full edge,76502.1795,-715.0,0.611,-807.0,264607.2991,-723.0747,807.0,0.0,0.4365,0.7227,146198,-47.7,41.4,no
+Tradeify | Growth Gauntlet | 150K,own,design,a quarter of the edge gone,28474.963,-807.0,0.7545,-807.0,136005.0203,-807.0,807.0,0.0,0.511,0.6899,63234,-55.0,35.2,no
+Tradeify | Growth Gauntlet | 150K,soon,design,the full edge,76530.9219,-715.0,0.611,-807.0,264690.986,-723.0747,807.0,0.0,0.4365,0.7227,146198,-47.7,41.4,no
+Tradeify | Growth Gauntlet | 150K,soon,design,a quarter of the edge gone,28446.5394,-807.0,0.754,-807.0,136005.0203,-807.0,807.0,0.0,0.511,0.6899,63234,-55.0,35.1,no
+Tradeify | Miami static | 10K,own,design,the full edge,77316.0925,14844.1289,0.3895,-926.6372,250548.7044,1399.2338,804.0,0.0,0.079,0.7227,144613,-46.5,19.1,no
+Tradeify | Miami static | 10K,own,design,a quarter of the edge gone,28604.3411,-810.6467,0.5895,-937.7696,116275.5842,-454.0543,938.0,0.0,0.0995,0.8213,62579,-54.3,18.4,no
+Tradeify | Miami static | 25K,own,design,the full edge,49576.7104,-660.0,0.7295,-774.0,220018.4832,-651.3021,774.0,0.0,0.3095,0.5585,144613,-65.7,53.2,no
+Tradeify | Miami static | 25K,own,design,a quarter of the edge gone,17699.3171,-705.6057,0.8595,-774.0,63419.3911,-691.2178,774.0,0.0,0.3455,0.5585,62579,-71.7,45.4,no
+Tradeify | Miami static | 50K,own,design,the full edge,32359.7664,-739.2554,0.8225,-828.0,175978.6062,-739.2554,828.0,0.0,0.397,0.5585,144613,-77.6,62.5,no
+Tradeify | Miami static | 50K,own,design,a quarter of the edge gone,10527.4139,-788.9501,0.908,-828.0,-419.8642,-788.9501,828.0,0.0,0.45,0.5585,62579,-83.2,50.2,no
+"Tradeify | Miami static, daily limit | 10K",own,design,the full edge,145763.4209,132694.1102,0.108,-127.1087,314854.753,5646.8834,320.0,0.116,0.02,0.7884,166548,-12.5,-8.9,no
+"Tradeify | Miami static, daily limit | 10K",own,design,a quarter of the edge gone,77630.7963,31537.858,0.2115,-895.2678,222700.5805,2375.098,480.0,0.2045,0.0235,0.9527,77050,0.8,-18.9,yes
+"Tradeify | Miami static, daily limit | 25K",own,design,the full edge,132368.42,128913.8277,0.3585,-924.0,304006.6181,5880.376,924.0,0.0,0.1405,0.7227,166548,-20.5,16.2,no
+"Tradeify | Miami static, daily limit | 25K",own,design,a quarter of the edge gone,69833.7135,669.7903,0.4995,-924.0,214272.189,230.2151,924.0,0.0,0.1695,0.7884,77050,-9.4,9.9,no
+"Tradeify | Miami static, daily limit | 50K",own,design,the full edge,94502.1509,-774.9632,0.537,-992.0,272388.9497,-766.5314,992.0,0.77,0.256,0.6899,166548,-43.3,34.1,no
+"Tradeify | Miami static, daily limit | 50K",own,design,a quarter of the edge gone,44596.3666,-864.2745,0.679,-992.0,173861.5512,-858.1939,992.0,0.8555,0.312,0.7227,77050,-42.1,27.9,no
+"Tradeify | Select 30%, Flex payouts | 25K",own,design,the full edge,148690.826,12469.9046,0.479,-966.0,426104.9463,201.6747,966.0,0.5455,0.162,1.2812,217122,-31.5,28.2,no
+"Tradeify | Select 30%, Flex payouts | 25K",own,design,a quarter of the edge gone,53228.7459,-904.0547,0.707,-966.0,225609.9081,-878.469,966.0,0.754,0.2105,1.5112,91008,-41.5,30.1,no
+"Tradeify | Select 30%, Flex payouts | 25K",soon,design,the full edge,142033.6189,12713.6742,0.475,-966.0,405574.1408,309.7175,966.0,0.531,0.122,1.3798,217122,-34.6,27.8,no
+"Tradeify | Select 30%, Flex payouts | 25K",soon,design,a quarter of the edge gone,50202.2085,-900.7821,0.697,-966.0,213618.0351,-736.2449,966.0,0.74,0.1735,1.5112,91008,-44.8,29.1,no
+"Tradeify | Select 30%, Flex payouts | 50K",own,design,the full edge,181702.2891,99452.9785,0.473,-918.0,473256.6208,2295.8911,918.0,0.0,0.2345,1.1498,217122,-16.3,27.6,no
+"Tradeify | Select 30%, Flex payouts | 50K",own,design,a quarter of the edge gone,79520.9503,-864.3542,0.6585,-918.0,300775.3798,-839.6134,918.0,0.0,0.3035,1.2155,91008,-12.6,25.2,no
+"Tradeify | Select 30%, Flex payouts | 50K",soon,design,the full edge,164762.1056,41220.4849,0.4815,-918.0,444985.6246,1967.4852,918.0,0.0,0.1725,1.1498,217122,-24.1,28.4,no
+"Tradeify | Select 30%, Flex payouts | 50K",soon,design,a quarter of the edge gone,72893.4315,-854.8923,0.655,-918.0,284193.0953,-822.4661,918.0,0.0,0.2295,1.2155,91008,-19.9,24.9,no
+"Tradeify | Select 30%, Flex payouts | 100K",own,design,the full edge,159906.9953,-841.4996,0.572,-960.0,475188.396,-815.6784,960.0,0.766,0.326,0.9198,217122,-26.4,37.5,no
+"Tradeify | Select 30%, Flex payouts | 100K",own,design,a quarter of the edge gone,69664.7191,-905.608,0.7305,-960.0,295514.261,-889.7267,960.0,0.858,0.3945,1.0184,91008,-23.5,32.5,no
+"Tradeify | Select 30%, Flex payouts | 100K",soon,design,the full edge,141690.9526,-843.0947,0.59,-960.0,446356.871,-817.4402,960.0,0.761,0.2855,1.0184,217122,-34.7,39.3,no
+"Tradeify | Select 30%, Flex payouts | 100K",soon,design,a quarter of the edge gone,58624.8419,-896.4475,0.7505,-960.0,269480.3204,-883.6139,960.0,0.8625,0.3655,1.0184,91008,-35.6,34.4,no
+"Tradeify | Select 30%, Flex payouts | 150K",own,design,the full edge,134768.8152,-780.0275,0.6565,-892.0,467654.3274,-773.8312,892.0,0.0,0.3905,0.7884,217122,-37.9,45.9,no
+"Tradeify | Select 30%, Flex payouts | 150K",own,design,a quarter of the edge gone,52823.7592,-872.0856,0.809,-892.0,267840.3259,-866.4343,892.0,0.0,0.474,0.7884,91008,-42.0,40.3,no
+"Tradeify | Select 30%, Flex payouts | 150K",soon,design,the full edge,126201.904,-772.9014,0.651,-892.0,439589.0678,-763.772,892.0,0.0,0.3655,0.8213,217122,-41.9,45.4,no
+"Tradeify | Select 30%, Flex payouts | 150K",soon,design,a quarter of the edge gone,43782.9413,-850.3126,0.8225,-892.0,223877.2687,-845.8174,892.0,0.0,0.444,0.8213,91008,-51.9,41.6,no
+Tradeify | Select 300K | 300K,own,design,the full edge,114858.1066,-736.0,0.7885,-736.0,568042.1544,-736.0,736.0,0.0,0.5065,0.5913,273223,-58.0,59.1,no
+Tradeify | Select 300K | 300K,own,design,a quarter of the edge gone,52173.7182,-736.0,0.873,-736.0,272228.5134,-736.0,736.0,0.0,0.557,0.6899,111516,-53.2,46.5,no
+Tradeify | Select 300K | 300K,soon,design,the full edge,110721.0093,-719.6401,0.788,-736.0,531777.1225,-719.2693,736.0,0.0,0.4885,0.5913,273223,-59.5,59.1,no
+Tradeify | Select 300K | 300K,soon,design,a quarter of the edge gone,45571.9306,-736.0,0.876,-736.0,204249.2071,-736.0,736.0,0.0,0.54,0.6899,111516,-59.1,46.8,no
+"Tradeify | Select 40%, Flex payouts | 25K",own,design,the full edge,158010.4899,49845.8327,0.464,-988.0,433134.8867,1149.2938,988.0,0.5415,0.142,1.2484,212513,-25.6,26.5,no
+"Tradeify | Select 40%, Flex payouts | 25K",own,design,a quarter of the edge gone,62992.8642,-923.6186,0.665,-988.0,260767.1934,-766.3951,988.0,0.7215,0.184,1.4455,89564,-29.7,25.8,no
+"Tradeify | Select 40%, Flex payouts | 25K",soon,design,the full edge,158631.2101,90620.0344,0.4235,-988.0,429101.4074,1680.3636,988.0,0.5025,0.112,1.2648,212513,-25.4,22.4,no
+"Tradeify | Select 40%, Flex payouts | 25K",soon,design,a quarter of the edge gone,59056.1371,-918.4082,0.652,-988.0,234628.611,-557.113,988.0,0.7045,0.15,1.4455,89564,-34.1,24.5,no
+"Tradeify | Select 40%, Flex payouts | 50K",own,design,the full edge,185126.0344,117188.0354,0.468,-976.0,474768.4823,2734.029,976.0,0.611,0.214,1.0184,212513,-12.9,26.9,no
+"Tradeify | Select 40%, Flex payouts | 50K",own,design,a quarter of the edge gone,84067.1281,-900.9106,0.6425,-976.0,313826.875,-871.8568,976.0,0.7435,0.2765,1.1498,89564,-6.1,23.5,no
+"Tradeify | Select 40%, Flex payouts | 50K",soon,design,the full edge,167455.9068,27950.3554,0.485,-976.0,454293.1396,1934.4451,976.0,0.606,0.1695,1.0512,212513,-21.2,28.6,no
+"Tradeify | Select 40%, Flex payouts | 50K",soon,design,a quarter of the edge gone,75527.8759,-895.8434,0.6455,-976.0,286198.9,-861.714,976.0,0.7345,0.2075,1.1498,89564,-15.7,23.8,no
+"Tradeify | Select 40%, Flex payouts | 100K",own,design,the full edge,134167.0063,-835.3684,0.636,-930.0,452792.3135,-824.0952,930.0,0.0,0.356,0.8213,212513,-36.9,43.7,no
+"Tradeify | Select 40%, Flex payouts | 100K",own,design,a quarter of the edge gone,61393.0369,-887.4768,0.7685,-930.0,280510.8627,-876.2022,930.0,0.0,0.4125,0.8213,89564,-31.5,36.1,no
+"Tradeify | Select 40%, Flex payouts | 100K",soon,design,the full edge,114596.5143,-834.1464,0.6665,-930.0,419143.9513,-812.1114,930.0,0.0,0.3235,0.8213,212513,-46.1,46.8,no
+"Tradeify | Select 40%, Flex payouts | 100K",soon,design,a quarter of the edge gone,48891.5241,-871.0349,0.792,-930.0,238896.9129,-860.1031,930.0,0.0,0.3795,0.9198,89564,-45.4,38.5,no
+"Tradeify | Select 40%, Flex payouts | 150K",own,design,the full edge,107919.0114,-703.6689,0.7255,-774.0,450357.3508,-699.3317,774.0,0.0,0.4505,0.6899,212513,-49.2,52.6,no
+"Tradeify | Select 40%, Flex payouts | 150K",own,design,a quarter of the edge gone,43875.6474,-774.0,0.842,-774.0,234218.1257,-774.0,774.0,0.0,0.5045,0.6899,89564,-51.0,43.5,no
+"Tradeify | Select 40%, Flex payouts | 150K",soon,design,the full edge,92083.9715,-703.359,0.7485,-774.0,395746.0813,-692.7307,774.0,0.0,0.428,0.7063,212513,-56.7,55.0,no
+"Tradeify | Select 40%, Flex payouts | 150K",soon,design,a quarter of the edge gone,35377.4477,-755.572,0.8635,-774.0,176277.8722,-752.1973,774.0,0.0,0.4775,0.7227,89564,-60.5,45.7,no
+"Tradeify | Select 40%, daily payouts | 25K",own,design,the full edge,73609.3879,-911.9082,0.6045,-988.0,273688.9844,-385.0043,988.0,0.636,0.1465,1.1498,153522,-52.1,40.5,no
+"Tradeify | Select 40%, daily payouts | 25K",own,design,a quarter of the edge gone,20935.229,-934.6901,0.814,-988.0,95191.0753,-908.9772,988.0,0.834,0.204,1.2648,62170,-66.3,40.8,no
+"Tradeify | Select 40%, daily payouts | 50K",own,design,the full edge,101542.4422,-861.3291,0.52,-976.0,304375.7137,978.5193,976.0,0.6325,0.195,1.0184,153522,-33.9,32.0,no
+"Tradeify | Select 40%, daily payouts | 50K",own,design,a quarter of the edge gone,36045.5929,-913.4015,0.736,-976.0,168293.3636,-883.172,976.0,0.797,0.2525,1.0512,62170,-42.0,33.0,no
+"Tradeify | Select 40%, daily payouts | 100K",own,design,the full edge,56506.9028,-858.0,0.75,-930.0,257706.957,-840.8545,930.0,0.0,0.3475,0.7227,153522,-63.2,55.0,no
+"Tradeify | Select 40%, daily payouts | 100K",own,design,a quarter of the edge gone,19592.1633,-888.5085,0.8785,-930.0,73617.695,-880.0616,930.0,0.0,0.406,0.7884,62170,-68.5,47.2,no
+"Tradeify | Select 40%, daily payouts | 150K",own,design,the full edge,39795.7918,-727.7381,0.8355,-774.0,210108.381,-722.397,774.0,0.0,0.438,0.6899,153522,-74.1,63.6,no
+"Tradeify | Select 40%, daily payouts | 150K",own,design,a quarter of the edge gone,10743.6352,-765.704,0.9325,-774.0,-534.489,-764.8542,774.0,0.0,0.489,0.6899,62170,-82.7,52.6,no
+"Tradeify | Select 50%, Flex payouts | 50K",own,design,the full edge,136613.7888,-800.3871,0.5805,-906.0,427036.0534,-778.968,906.0,0.0,0.287,0.9198,200396,-31.8,38.1,no
+"Tradeify | Select 50%, Flex payouts | 50K",own,design,a quarter of the edge gone,56068.8664,-849.4337,0.7605,-906.0,264618.175,-831.8681,906.0,0.0,0.349,0.9527,84429,-33.6,35.2,no
+"Tradeify | Select 50%, Flex payouts | 50K",soon,design,the full edge,121278.3123,-805.6552,0.612,-906.0,399213.8069,-776.4115,906.0,0.0,0.243,0.9363,200396,-39.5,41.3,no
+"Tradeify | Select 50%, Flex payouts | 50K",soon,design,a quarter of the edge gone,48892.5753,-840.3115,0.775,-906.0,232316.2677,-817.3428,906.0,0.0,0.292,0.9527,84429,-42.1,36.7,no
+"Tradeify | Select 50%, Flex payouts | 100K",own,design,the full edge,93491.3359,-851.0227,0.731,-920.0,388404.6338,-845.058,920.0,0.0,0.4035,0.7227,200396,-53.3,53.2,no
+"Tradeify | Select 50%, Flex payouts | 100K",own,design,a quarter of the edge gone,38293.3296,-876.6392,0.8455,-920.0,199226.2933,-875.5557,920.0,0.0,0.4485,0.7884,84429,-54.6,43.7,no
+"Tradeify | Select 50%, Flex payouts | 100K",soon,design,the full edge,76729.0132,-833.0845,0.764,-920.0,349327.5592,-817.5688,920.0,0.0,0.357,0.7884,200396,-61.7,56.5,no
+"Tradeify | Select 50%, Flex payouts | 100K",soon,design,a quarter of the edge gone,28584.6517,-877.697,0.878,-920.0,129020.5143,-870.5918,920.0,0.0,0.419,0.7884,84429,-66.1,47.0,no
+"Tradeify | Select 50%, Flex payouts | 150K",own,design,the full edge,95088.3927,-876.4925,0.7395,-963.0,399440.7732,-872.7154,963.0,0.9455,0.4285,0.6899,200396,-52.5,54.0,no
+"Tradeify | Select 50%, Flex payouts | 150K",own,design,a quarter of the edge gone,38861.834,-952.3935,0.8525,-963.0,210825.0786,-949.1396,963.0,0.9765,0.4885,0.6899,84429,-54.0,44.4,no
+"Tradeify | Select 50%, Flex payouts | 150K",soon,design,the full edge,81378.7341,-856.674,0.7655,-963.0,370159.4113,-845.6765,963.0,0.945,0.397,0.7227,200396,-59.4,56.6,no
+"Tradeify | Select 50%, Flex payouts | 150K",soon,design,a quarter of the edge gone,28511.8771,-917.2563,0.88,-963.0,121399.9783,-910.4968,963.0,0.9755,0.456,0.7227,84429,-66.2,47.2,no

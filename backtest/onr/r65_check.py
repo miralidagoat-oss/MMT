@@ -492,12 +492,15 @@ class House:
     def __init__(self, z, stays, rows):
         self.steps, self.rows, self.stays, self.most, self.call = z["levels"], rows, stays, z["most"], z["call"]
         self.step, self.open, self.places, self.accounts, self.passed, self.paid, self.shut = 0, False, 5, [], [], 0.0, -1
+        self.after, self.count, self.over = z.get("after"), 0, False      # round 66: the firm calls the trader up after so many payouts in all, and nothing comes after it
 
 
-def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None, later=None):
+def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None, later=None, vanish=None, joins=(14 * 30.44, 15000.0), diary=None, marks=()):
     """houses: [whose accounts your own money buys, the second firm, the third]; start: the type of the account that is funded at the beginning (a firm's first step), None = none.
     instead: the first firm refuses its first payout; from the next day on this firm stands in its place, with the third firm's accounts (they are the same firm's).
     later: (session, firm): from that session on this firm is the first one; the accounts at the first firm until then go on as the third firm's (the same firm's).
+    vanish: (session, 0 or 1): that firm is gone from that session on, with every account; the other one goes on (or starts) by the rules of one firm alone. joins: the day from which and
+    the cash with which the third firm joins. diary: a dictionary that gets the day of every step and the first day with so much (marks) more than was put in.
     Returns (money, own money, payouts, fees) by month and the day of the first payout"""
     kw = lambda n: F.TYPES[n]                                                                                             # noqa: E731
     once, monthly, act = (lambda n: kw(n).get("price", 0.0) - kw(n).get("off", 0.0)), (lambda n: kw(n).get("monthly", 0.0)), (lambda n: kw(n).get("act", 0.0))      # noqa: E731
@@ -516,6 +519,8 @@ def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None,
     bought, table = {}, np.full((months, 4), np.nan)
     cal, mon, tup = X.day, X.mon, X.tup()
     active = lambda h: h.open or h.accounts                                                                               # noqa: E731
+    diary = {} if diary is None else diary
+    wrote = lambda what: diary.setdefault(what, age)                                                                      # noqa: E731
 
     def must_have(h, name, step):
         """what the business must hold to buy one there"""
@@ -537,6 +542,18 @@ def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None,
             third_.accounts, third_.passed, third_.paid = H.accounts, H.passed, H.paid
             new.open, new.places = True, new.most + 5 if ten else 5
             houses, H = [new, houses[1], third_], new
+        if vanish and k == vanish[0]:
+            lost = houses[vanish[1]]
+            lost.accounts, lost.passed, lost.open = [], [], False
+            assert len(houses) <= 2
+            if alone_:
+                houses = []
+            else:
+                H = houses[1 - vanish[1]]
+                houses, alone_ = [H], True
+                H.open, H.places = True, H.most + 5
+                if vanish[1] == 0:
+                    last = -10 ** 9
         for h in houses:
             if not active(h):
                 continue
@@ -555,6 +572,7 @@ def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None,
                     fees += due
                 h.passed.pop(0)
                 a.at, a.day, a.orb = "funded", d, 1 if orb and kw(a.name).get("orb") else 0
+                wrote("funded")
                 a.book[:] = 0.0
             left = lambda n: h.rows[h.steps.index(n)][2] - bought.get((mo, n), 0)                                         # noqa: E731
             now, base = h.steps[h.step], h.steps[0]
@@ -604,7 +622,7 @@ def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None,
                     pay, turned = 0.0, True
                 if pay > 0:
                     money += 0.7 * me
-                    gross, h.paid = gross + pay, h.paid + pay
+                    gross, h.paid, h.count = gross + pay, h.paid + pay, h.count + 1
                     first_day = age if first_day is None else first_day
                     own_phase = False
                 if s != 0:
@@ -636,7 +654,9 @@ def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None,
                     h.passed.append(a)
                 elif s == -1:
                     h.accounts.remove(a)
-            if h.paid >= h.call[0]:
+            if h.after and h.count >= h.after:                    # called up for good: nothing there is counted after it
+                h.over, h.open, h.accounts, h.passed = True, False, [], []
+            elif h.paid >= h.call[0]:
                 h.paid, h.shut = 0.0, d + h.call[1]
                 h.accounts = [a for a in h.accounts if a.at != "funded"]
         if turned and instead:
@@ -647,15 +667,21 @@ def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None,
         for m in range(months):
             if age <= (m + 1) * 30.44:
                 table[m] = money, mine, gross, fees
-        if own_phase:
+        if first_day is not None:
+            for x in marks:
+                if money - mine >= x:
+                    wrote(x)
+        if own_phase or not houses:
             continue
         five = lambda h, step: sum(a.name == h.steps[step] for a in h.accounts) >= 5                                      # noqa: E731
         if not alone_:
             Z, Y = houses[1], houses[2] if len(houses) > 2 else None
             if not Z.open and H.step == 0 and five(H, 0):
                 Z.open, Z.places = True, Z.most + 5 if ten else 5
-            if Y and not Y.open and age >= 14 * 30.44 and money >= 15000.0:
+                wrote("second joins")
+            if Y and not Y.open and not Y.over and age >= joins[0] and money >= joins[1]:
                 Y.open, Y.places = True, Y.most + 5 if ten else 5
+                wrote("third joins")
             if Z.open and len(Z.accounts) >= 5 and not ten:
                 ten = True
                 for h in houses:
@@ -673,6 +699,7 @@ def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None,
             h = houses[i]
             if go and h.open and at[i] == frm and h.step == frm and money >= (3000.0, 5400.0)[frm]:
                 h.step = frm + 1
+                wrote((i, frm))
                 if (i, frm) == ((0, 1) if alone_ else (1, 1)):    # the opening-range trade starts with the 150K step
                     orb = True
                     for h2 in houses:

@@ -1,0 +1,157 @@
+Your $1,000 plan, 36 months, 2,000 histories a part, after 30% tax, own money subtracted. better = the average not lower, the loss share at most 0.5 points higher, and an average 3% higher or a loss share 2 points lower
+
+T0, part 1: Topstep first and Lucid second, against the plan as it is
+
+design histories: 5 of 5 setups
+                                                                                              average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+to beat                                                                                       127,678   131,850  19.6%      -896   256,549   4,662   453   25.1%   5.6%     1.4
+to beat, 1/4 gone                                                                              57,302    18,300  40.1%      -914   165,382     858   805   44.5%   9.2%     1.7
+Topstep | static (Labs) | 25K first, Lucid second                                             119,809   117,528  29.8%      -975   258,694   6,192   750   40.5%  10.1%     1.6 | average  -6.2%, loss +10.2 -
+Topstep | static (Labs) | 25K first, Lucid second, 1/4 gone                                    55,676     2,625  48.4%      -975   170,685     485   975   58.3%  13.9%     1.7 | average  -2.8%, loss  +8.4 -
+Topstep | static (Labs) | 50K first, Lucid second                                             108,435    80,311  45.1%      -894   274,129   4,644   894    0.0%  19.8%     1.1 | average -15.1%, loss +25.4 -
+Topstep | static (Labs) | 50K first, Lucid second, 1/4 gone                                    50,843      -783  60.9%      -894   179,367    -770   894    0.0%  24.1%     1.2 | average -11.3%, loss +20.8 -
+Topstep | static (Labs) | 100K first, Lucid second                                            132,094   125,335  41.1%      -995   313,577  11,733   995   68.7%  22.1%     1.0 | average  +3.5%, loss +21.5 -
+Topstep | static (Labs) | 100K first, Lucid second, 1/4 gone                                   72,510      -808  53.0%      -995   221,710     537   995   75.6%  26.4%     1.1 | average +26.5%, loss +13.0 -
+Topstep | monthly, daily limit | 50K first, Lucid second                                      175,406   186,929  20.6%      -927   322,403  14,911   510    0.0%   9.2%     1.2 | average +37.4%, loss  +1.0 -
+Topstep | monthly, daily limit | 50K first, Lucid second, 1/4 gone                             91,814    70,428  37.8%      -935   227,767   4,392   850    0.0%  14.3%     1.2 | average +60.2%, loss  -2.3 better
+Topstep | monthly, daily limit, no offer | 50K first, Lucid second                            169,101   183,292  20.7%      -927   313,655  15,241   552    0.0%   9.2%     1.2 | average +32.4%, loss  +1.1 -
+Topstep | monthly, daily limit, no offer | 50K first, Lucid second, 1/4 gone                   88,048    66,667  38.5%      -935   221,930   4,248   850    0.0%  14.3%     1.2 | average +53.7%, loss  -1.6 better
+design: better in every reading and at both edges: none
+
+confirmation histories: 0 of 5 setups
+
+T0, part 2: every size of every plan of Tradeify and My Funded Futures first, Topstep second, Lucid third; against Lucid first and that firm third
+
+design histories: 64 of 64 setups
+                                                                                              average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+MyFundedFutures | Builder | 25K                                                                64,453    40,952  26.9%      -945   167,293     760   693    0.0%  12.2%     1.5 | average -51.2%, loss  +7.4 -
+MyFundedFutures | Builder | 25K, 1/4 gone                                                      26,088     2,546  45.5%      -945    88,769    -319   945    0.0%  18.2%     1.7 | average -55.7%, loss  +5.3 -
+MyFundedFutures | Builder | 50K                                                                84,328    75,004  23.2%      -920   192,027   2,409   828    0.0%  15.2%     1.4 | average -36.2%, loss  +3.7 -
+MyFundedFutures | Builder | 50K, 1/4 gone                                                      38,836    11,293  38.4%      -920   116,119      13   920    0.0%  21.9%     1.6 | average -34.1%, loss  -1.8 -
+MyFundedFutures | Builder | 100K                                                               73,581    35,056  45.2%      -845   203,385     344   845    0.0%  32.8%     0.8 | average -44.3%, loss +25.8 -
+MyFundedFutures | Builder | 100K, 1/4 gone                                                     35,286      -722  56.8%      -845   125,021    -723   845    0.0%  38.2%     0.9 | average -40.1%, loss +16.7 -
+MyFundedFutures | Builder | 150K                                                               76,575      -737  51.2%      -956   235,845    -756   956   86.1%  37.5%     0.8 | average -42.1%, loss +31.8 -
+MyFundedFutures | Builder | 150K, 1/4 gone                                                     31,356      -867  63.4%      -956   127,384    -869   956   90.8%  43.9%     0.8 | average -46.8%, loss +23.3 -
+MyFundedFutures | Pro | 50K                                                                    85,975    14,433  46.2%      -954   244,635     607   954   69.2%  26.5%     1.0 | average -37.8%, loss +26.6 -
+MyFundedFutures | Pro | 50K, 1/4 gone                                                          32,755      -872  65.0%      -954   136,815    -850   954   81.2%  33.6%     1.0 | average -44.9%, loss +24.7 -
+MyFundedFutures | Pro | 100K                                                                   51,602      -864  69.4%      -964   214,732    -860   964   88.0%  38.9%     0.8 | average -62.7%, loss +49.8 -
+MyFundedFutures | Pro | 100K, 1/4 gone                                                         18,840      -923  82.0%      -964    89,711    -917   964   93.8%  45.1%     0.8 | average -68.3%, loss +41.6 -
+MyFundedFutures | Pro | 150K                                                                   41,875      -659  78.0%      -668   199,888    -659   668    0.0%  49.2%     0.6 | average -69.7%, loss +58.5 -
+MyFundedFutures | Pro | 150K, 1/4 gone                                                         14,088      -668  88.1%      -668    26,818    -668   668    0.0%  55.5%     0.6 | average -76.3%, loss +47.8 -
+MyFundedFutures | Rapid | 25K                                                                  42,110      -911  72.5%      -957   191,643    -881   957   77.5%  25.0%     1.0 | average -70.3%, loss +52.8 -
+MyFundedFutures | Rapid | 25K, 1/4 gone                                                        11,565      -921  86.8%      -957     9,013    -900   957   88.0%  28.5%     1.1 | average -80.0%, loss +46.1 -
+MyFundedFutures | Rapid | 50K                                                                  57,493      -936  68.2%    -1,000   233,080    -900 1,000   74.6%  29.1%     0.8 | average -59.5%, loss +48.5 -
+MyFundedFutures | Rapid | 50K, 1/4 gone                                                        18,618      -966  84.2%    -1,000    85,599    -939 1,000   87.4%  35.6%     0.9 | average -67.8%, loss +43.6 -
+MyFundedFutures | Rapid | 100K                                                                 24,696      -819  87.1%      -856   112,512    -810   856    0.0%  43.5%     0.7 | average -82.6%, loss +67.3 -
+MyFundedFutures | Rapid | 100K, 1/4 gone                                                        4,513      -851  96.2%      -856      -659    -851   856    0.0%  49.4%     0.7 | average -92.2%, loss +55.6 -
+MyFundedFutures | Rapid | 150K                                                                 27,959      -815  86.6%      -834   140,517    -811   834    0.0%  47.0%     0.6 | average -80.3%, loss +66.8 -
+MyFundedFutures | Rapid | 150K, 1/4 gone                                                        7,654      -834  94.6%      -834      -591    -834   834    0.0%  52.7%     0.6 | average -86.7%, loss +53.9 -
+MyFundedFutures | Rapid end of day | 25K                                                       50,540      -911  67.4%      -970   207,066    -884   970   73.7%  23.2%     1.0 | average -63.4%, loss +47.8 -
+MyFundedFutures | Rapid end of day | 25K, 1/4 gone                                             14,516      -932  84.7%      -970    51,992    -922   970   87.4%  29.2%     1.1 | average -75.7%, loss +44.2 -
+MyFundedFutures | Rapid end of day | 50K                                                       54,317      -916  69.7%      -990   220,619    -894   990   81.8%  32.1%     0.8 | average -60.7%, loss +50.0 -
+MyFundedFutures | Rapid end of day | 50K, 1/4 gone                                             20,408      -947  83.8%      -990   100,823    -936   990   90.2%  38.6%     0.9 | average -65.9%, loss +43.3 -
+MyFundedFutures | Rapid end of day, daily limit | 25K                                          53,109      -900  66.5%      -957   217,812    -877   957   73.1%  22.3%     1.1 | average -62.9%, loss +46.8 -
+MyFundedFutures | Rapid end of day, daily limit | 25K, 1/4 gone                                12,420      -928  87.3%      -957    19,316    -919   957   90.0%  33.5%     1.2 | average -80.2%, loss +47.2 -
+MyFundedFutures | Rapid end of day, daily limit | 50K                                          92,541      -843  50.5%      -960   264,882     206   960   64.3%  23.8%     1.1 | average -35.3%, loss +30.8 -
+MyFundedFutures | Rapid end of day, daily limit | 50K, 1/4 gone                                34,874      -907  70.9%      -960   153,749    -886   960   79.8%  32.2%     1.1 | average -44.5%, loss +30.8 -
+MyFundedFutures | Rapid, daily limit | 25K                                                     71,220      -880  59.1%      -960   258,705    -276   960   63.0%  16.1%     1.2 | average -53.1%, loss +39.4 -
+MyFundedFutures | Rapid, daily limit | 25K, 1/4 gone                                           21,820      -900  79.3%      -960    98,759    -788   960   81.0%  22.2%     1.4 | average -66.1%, loss +38.9 -
+MyFundedFutures | Rapid, daily limit | 50K                                                    109,878    38,887  44.4%      -990   303,369   2,668   990   53.2%  18.1%     1.1 | average -27.7%, loss +24.7 -
+MyFundedFutures | Rapid, daily limit | 50K, 1/4 gone                                           44,348      -934  66.8%      -990   177,593    -610   990   72.0%  24.6%     1.2 | average -31.1%, loss +26.4 -
+MyFundedFutures | Rapid, daily limit | 100K                                                    50,484      -846  76.0%      -900   238,248    -831   900    0.0%  35.3%     0.8 | average -66.8%, loss +56.3 -
+MyFundedFutures | Rapid, daily limit | 100K, 1/4 gone                                          15,087      -870  89.8%      -900     3,004    -866   900    0.0%  40.5%     0.8 | average -76.6%, loss +49.3 -
+MyFundedFutures | Rapid, daily limit | 150K                                                    34,675      -829  84.7%      -864   184,711    -823   864    0.0%  45.0%     0.7 | average -77.2%, loss +65.0 -
+MyFundedFutures | Rapid, daily limit | 150K, 1/4 gone                                          13,333      -860  92.2%      -864      -662    -860   864    0.0%  49.5%     0.7 | average -79.3%, loss +51.8 -
+MyFundedFutures | Signature static | 5K                                                        12,476        70  46.5%      -709    48,722    -248   500   12.3%   5.1%     1.7 | average -90.1%, loss +26.9 -
+MyFundedFutures | Signature static | 5K, 1/4 gone                                               3,365      -304  66.6%      -930    11,962    -459   688   25.4%   9.0%     1.9 | average -94.0%, loss +26.4 -
+MyFundedFutures | Signature static | 10K                                                       22,645      -278  54.9%      -930    76,196    -493   932    0.0%   9.4%     0.9 | average -82.1%, loss +35.3 -
+MyFundedFutures | Signature static | 10K, 1/4 gone                                              8,521      -819  67.3%      -932    29,874    -819   932    0.0%  12.5%     1.0 | average -84.8%, loss +27.1 -
+MyFundedFutures | Signature static | 20K                                                       41,931      -797  67.7%      -934   177,717    -786   934    0.0%  25.1%     0.7 | average -66.8%, loss +48.1 -
+MyFundedFutures | Signature static | 20K, 1/4 gone                                             12,601      -843  81.8%      -934    41,228    -835   934    0.0%  29.6%     0.7 | average -77.6%, loss +41.6 -
+Tradeify | Growth Gauntlet | 10K                                                               62,387    32,170  14.3%      -458   168,060     306   352   12.7%   4.4%     2.3 | average -57.3%, loss  -5.4 -
+Tradeify | Growth Gauntlet | 10K, 1/4 gone                                                     25,427     6,029  27.8%      -923    81,596     -15   480   19.8%   7.2%     2.8 | average -59.8%, loss -12.4 -
+Tradeify | Growth Gauntlet | 25K                                                               79,116    44,894  30.4%      -992   213,098     234   868   44.4%  15.3%     1.7 | average -45.9%, loss +10.7 -
+Tradeify | Growth Gauntlet | 25K, 1/4 gone                                                     27,748      -733  54.0%      -992   102,801    -708   992   60.5%  21.9%     1.9 | average -56.1%, loss +13.8 -
+Tradeify | Growth Gauntlet | 25K, paid soon                                                    79,575    45,786  30.0%      -992   213,999     263   806   44.0%  15.3%     1.7 | average -45.6%, loss +10.3 -
+Tradeify | Growth Gauntlet | 25K, paid soon, 1/4 gone                                          28,003      -686  53.5%      -992   103,438    -702   992   59.9%  21.9%     1.9 | average -55.7%, loss +13.3 -
+Tradeify | Growth Gauntlet | 50K                                                              113,861    98,291  30.6%      -950   269,114   2,574   950   56.1%  19.7%     1.3 | average -22.1%, loss +10.9 -
+Tradeify | Growth Gauntlet | 50K, 1/4 gone                                                     48,237     5,019  47.0%      -950   159,922    -809   950   67.2%  25.9%     1.4 | average -23.7%, loss  +6.7 -
+Tradeify | Growth Gauntlet | 50K, paid soon                                                   113,937    98,277  30.6%      -950   270,746   2,564   950   55.6%  19.7%     1.3 | average -22.1%, loss +10.9 -
+Tradeify | Growth Gauntlet | 50K, paid soon, 1/4 gone                                          48,399     5,166  46.2%      -950   157,842    -800   950   66.6%  25.9%     1.4 | average -23.5%, loss  +6.0 -
+Tradeify | Growth Gauntlet | 100K                                                              77,782      -730  55.6%      -850   251,767    -765   850    0.0%  37.8%     0.8 | average -46.8%, loss +35.9 -
+Tradeify | Growth Gauntlet | 100K, 1/4 gone                                                    31,521      -796  70.0%      -850   139,832    -810   850    0.0%  43.6%     0.8 | average -50.2%, loss +29.7 -
+Tradeify | Growth Gauntlet | 150K                                                              76,502      -715  61.1%      -807   264,607    -723   807    0.0%  43.6%     0.7 | average -47.7%, loss +41.4 -
+Tradeify | Growth Gauntlet | 150K, 1/4 gone                                                    28,475      -807  75.4%      -807   136,005    -807   807    0.0%  51.1%     0.7 | average -55.0%, loss +35.2 -
+Tradeify | Growth Gauntlet | 150K, paid soon                                                   76,531      -715  61.1%      -807   264,691    -723   807    0.0%  43.6%     0.7 | average -47.7%, loss +41.4 -
+Tradeify | Growth Gauntlet | 150K, paid soon, 1/4 gone                                         28,447      -807  75.4%      -807   136,005    -807   807    0.0%  51.1%     0.7 | average -55.0%, loss +35.1 -
+Tradeify | Miami static | 10K                                                                  77,316    14,844  39.0%      -927   250,549   1,399   804    0.0%   7.9%     0.7 | average -46.5%, loss +19.1 -
+Tradeify | Miami static | 10K, 1/4 gone                                                        28,604      -811  59.0%      -938   116,276    -454   938    0.0%  10.0%     0.8 | average -54.3%, loss +18.4 -
+Tradeify | Miami static | 25K                                                                  49,577      -660  73.0%      -774   220,018    -651   774    0.0%  30.9%     0.6 | average -65.7%, loss +53.2 -
+Tradeify | Miami static | 25K, 1/4 gone                                                        17,699      -706  86.0%      -774    63,419    -691   774    0.0%  34.5%     0.6 | average -71.7%, loss +45.4 -
+Tradeify | Miami static | 50K                                                                  32,360      -739  82.2%      -828   175,979    -739   828    0.0%  39.7%     0.6 | average -77.6%, loss +62.5 -
+Tradeify | Miami static | 50K, 1/4 gone                                                        10,527      -789  90.8%      -828      -420    -789   828    0.0%  45.0%     0.6 | average -83.2%, loss +50.2 -
+Tradeify | Miami static, daily limit | 10K                                                    145,763   132,694  10.8%      -127   314,855   5,647   320   11.6%   2.0%     0.8 | average -12.5%, loss  -8.9 -
+Tradeify | Miami static, daily limit | 10K, 1/4 gone                                           77,631    31,538  21.1%      -895   222,701   2,375   480   20.4%   2.4%     1.0 | average  +0.8%, loss -18.9 better
+Tradeify | Miami static, daily limit | 25K                                                    132,368   128,914  35.9%      -924   304,007   5,880   924    0.0%  14.1%     0.7 | average -20.5%, loss +16.2 -
+Tradeify | Miami static, daily limit | 25K, 1/4 gone                                           69,834       670  50.0%      -924   214,272     230   924    0.0%  17.0%     0.8 | average  -9.4%, loss  +9.9 -
+Tradeify | Miami static, daily limit | 50K                                                     94,502      -775  53.7%      -992   272,389    -767   992   77.0%  25.6%     0.7 | average -43.3%, loss +34.1 -
+Tradeify | Miami static, daily limit | 50K, 1/4 gone                                           44,596      -864  67.9%      -992   173,862    -858   992   85.5%  31.2%     0.7 | average -42.1%, loss +27.9 -
+Tradeify | Select 30%, Flex payouts | 25K                                                     148,691    12,470  47.9%      -966   426,105     202   966   54.5%  16.2%     1.3 | average -31.5%, loss +28.2 -
+Tradeify | Select 30%, Flex payouts | 25K, 1/4 gone                                            53,229      -904  70.7%      -966   225,610    -878   966   75.4%  21.1%     1.5 | average -41.5%, loss +30.1 -
+Tradeify | Select 30%, Flex payouts | 25K, paid soon                                          142,034    12,714  47.5%      -966   405,574     310   966   53.1%  12.2%     1.4 | average -34.6%, loss +27.8 -
+Tradeify | Select 30%, Flex payouts | 25K, paid soon, 1/4 gone                                 50,202      -901  69.7%      -966   213,618    -736   966   74.0%  17.3%     1.5 | average -44.8%, loss +29.1 -
+Tradeify | Select 30%, Flex payouts | 50K                                                     181,702    99,453  47.3%      -918   473,257   2,296   918    0.0%  23.4%     1.1 | average -16.3%, loss +27.6 -
+Tradeify | Select 30%, Flex payouts | 50K, 1/4 gone                                            79,521      -864  65.8%      -918   300,775    -840   918    0.0%  30.3%     1.2 | average -12.6%, loss +25.2 -
+Tradeify | Select 30%, Flex payouts | 50K, paid soon                                          164,762    41,220  48.1%      -918   444,986   1,967   918    0.0%  17.2%     1.1 | average -24.1%, loss +28.4 -
+Tradeify | Select 30%, Flex payouts | 50K, paid soon, 1/4 gone                                 72,893      -855  65.5%      -918   284,193    -822   918    0.0%  22.9%     1.2 | average -19.9%, loss +24.9 -
+Tradeify | Select 30%, Flex payouts | 100K                                                    159,907      -841  57.2%      -960   475,188    -816   960   76.6%  32.6%     0.9 | average -26.4%, loss +37.5 -
+Tradeify | Select 30%, Flex payouts | 100K, 1/4 gone                                           69,665      -906  73.0%      -960   295,514    -890   960   85.8%  39.5%     1.0 | average -23.5%, loss +32.5 -
+Tradeify | Select 30%, Flex payouts | 100K, paid soon                                         141,691      -843  59.0%      -960   446,357    -817   960   76.1%  28.5%     1.0 | average -34.7%, loss +39.3 -
+Tradeify | Select 30%, Flex payouts | 100K, paid soon, 1/4 gone                                58,625      -896  75.0%      -960   269,480    -884   960   86.2%  36.5%     1.0 | average -35.6%, loss +34.4 -
+Tradeify | Select 30%, Flex payouts | 150K                                                    134,769      -780  65.6%      -892   467,654    -774   892    0.0%  39.1%     0.8 | average -37.9%, loss +45.9 -
+Tradeify | Select 30%, Flex payouts | 150K, 1/4 gone                                           52,824      -872  80.9%      -892   267,840    -866   892    0.0%  47.4%     0.8 | average -42.0%, loss +40.3 -
+Tradeify | Select 30%, Flex payouts | 150K, paid soon                                         126,202      -773  65.1%      -892   439,589    -764   892    0.0%  36.5%     0.8 | average -41.9%, loss +45.4 -
+Tradeify | Select 30%, Flex payouts | 150K, paid soon, 1/4 gone                                43,783      -850  82.2%      -892   223,877    -846   892    0.0%  44.4%     0.8 | average -51.9%, loss +41.6 -
+Tradeify | Select 300K | 300K                                                                 114,858      -736  78.8%      -736   568,042    -736   736    0.0%  50.6%     0.6 | average -58.0%, loss +59.1 -
+Tradeify | Select 300K | 300K, 1/4 gone                                                        52,174      -736  87.3%      -736   272,229    -736   736    0.0%  55.7%     0.7 | average -53.2%, loss +46.5 -
+Tradeify | Select 300K | 300K, paid soon                                                      110,721      -720  78.8%      -736   531,777    -719   736    0.0%  48.9%     0.6 | average -59.5%, loss +59.1 -
+Tradeify | Select 300K | 300K, paid soon, 1/4 gone                                             45,572      -736  87.6%      -736   204,249    -736   736    0.0%  54.0%     0.7 | average -59.1%, loss +46.8 -
+Tradeify | Select 40%, Flex payouts | 25K                                                     158,010    49,846  46.4%      -988   433,135   1,149   988   54.1%  14.2%     1.2 | average -25.6%, loss +26.5 -
+Tradeify | Select 40%, Flex payouts | 25K, 1/4 gone                                            62,993      -924  66.5%      -988   260,767    -766   988   72.2%  18.4%     1.4 | average -29.7%, loss +25.8 -
+Tradeify | Select 40%, Flex payouts | 25K, paid soon                                          158,631    90,620  42.4%      -988   429,101   1,680   988   50.2%  11.2%     1.3 | average -25.4%, loss +22.4 -
+Tradeify | Select 40%, Flex payouts | 25K, paid soon, 1/4 gone                                 59,056      -918  65.2%      -988   234,629    -557   988   70.5%  15.0%     1.4 | average -34.1%, loss +24.5 -
+Tradeify | Select 40%, Flex payouts | 50K                                                     185,126   117,188  46.8%      -976   474,768   2,734   976   61.1%  21.4%     1.0 | average -12.9%, loss +26.9 -
+Tradeify | Select 40%, Flex payouts | 50K, 1/4 gone                                            84,067      -901  64.2%      -976   313,827    -872   976   74.4%  27.7%     1.1 | average  -6.1%, loss +23.5 -
+Tradeify | Select 40%, Flex payouts | 50K, paid soon                                          167,456    27,950  48.5%      -976   454,293   1,934   976   60.6%  17.0%     1.1 | average -21.2%, loss +28.6 -
+Tradeify | Select 40%, Flex payouts | 50K, paid soon, 1/4 gone                                 75,528      -896  64.5%      -976   286,199    -862   976   73.5%  20.8%     1.1 | average -15.7%, loss +23.8 -
+Tradeify | Select 40%, Flex payouts | 100K                                                    134,167      -835  63.6%      -930   452,792    -824   930    0.0%  35.6%     0.8 | average -36.9%, loss +43.7 -
+Tradeify | Select 40%, Flex payouts | 100K, 1/4 gone                                           61,393      -887  76.8%      -930   280,511    -876   930    0.0%  41.2%     0.8 | average -31.5%, loss +36.1 -
+Tradeify | Select 40%, Flex payouts | 100K, paid soon                                         114,597      -834  66.6%      -930   419,144    -812   930    0.0%  32.4%     0.8 | average -46.1%, loss +46.8 -
+Tradeify | Select 40%, Flex payouts | 100K, paid soon, 1/4 gone                                48,892      -871  79.2%      -930   238,897    -860   930    0.0%  38.0%     0.9 | average -45.4%, loss +38.5 -
+Tradeify | Select 40%, Flex payouts | 150K                                                    107,919      -704  72.5%      -774   450,357    -699   774    0.0%  45.1%     0.7 | average -49.2%, loss +52.6 -
+Tradeify | Select 40%, Flex payouts | 150K, 1/4 gone                                           43,876      -774  84.2%      -774   234,218    -774   774    0.0%  50.4%     0.7 | average -51.0%, loss +43.5 -
+Tradeify | Select 40%, Flex payouts | 150K, paid soon                                          92,084      -703  74.9%      -774   395,746    -693   774    0.0%  42.8%     0.7 | average -56.7%, loss +55.0 -
+Tradeify | Select 40%, Flex payouts | 150K, paid soon, 1/4 gone                                35,377      -756  86.4%      -774   176,278    -752   774    0.0%  47.8%     0.7 | average -60.5%, loss +45.7 -
+Tradeify | Select 40%, daily payouts | 25K                                                     73,609      -912  60.5%      -988   273,689    -385   988   63.6%  14.6%     1.1 | average -52.1%, loss +40.5 -
+Tradeify | Select 40%, daily payouts | 25K, 1/4 gone                                           20,935      -935  81.4%      -988    95,191    -909   988   83.4%  20.4%     1.3 | average -66.3%, loss +40.8 -
+Tradeify | Select 40%, daily payouts | 50K                                                    101,542      -861  52.0%      -976   304,376     979   976   63.2%  19.5%     1.0 | average -33.9%, loss +32.0 -
+Tradeify | Select 40%, daily payouts | 50K, 1/4 gone                                           36,046      -913  73.6%      -976   168,293    -883   976   79.7%  25.2%     1.1 | average -42.0%, loss +33.0 -
+Tradeify | Select 40%, daily payouts | 100K                                                    56,507      -858  75.0%      -930   257,707    -841   930    0.0%  34.8%     0.7 | average -63.2%, loss +55.0 -
+Tradeify | Select 40%, daily payouts | 100K, 1/4 gone                                          19,592      -889  87.8%      -930    73,618    -880   930    0.0%  40.6%     0.8 | average -68.5%, loss +47.2 -
+Tradeify | Select 40%, daily payouts | 150K                                                    39,796      -728  83.5%      -774   210,108    -722   774    0.0%  43.8%     0.7 | average -74.1%, loss +63.6 -
+Tradeify | Select 40%, daily payouts | 150K, 1/4 gone                                          10,744      -766  93.2%      -774      -534    -765   774    0.0%  48.9%     0.7 | average -82.7%, loss +52.6 -
+Tradeify | Select 50%, Flex payouts | 50K                                                     136,614      -800  58.1%      -906   427,036    -779   906    0.0%  28.7%     0.9 | average -31.8%, loss +38.1 -
+Tradeify | Select 50%, Flex payouts | 50K, 1/4 gone                                            56,069      -849  76.0%      -906   264,618    -832   906    0.0%  34.9%     1.0 | average -33.6%, loss +35.2 -
+Tradeify | Select 50%, Flex payouts | 50K, paid soon                                          121,278      -806  61.2%      -906   399,214    -776   906    0.0%  24.3%     0.9 | average -39.5%, loss +41.3 -
+Tradeify | Select 50%, Flex payouts | 50K, paid soon, 1/4 gone                                 48,893      -840  77.5%      -906   232,316    -817   906    0.0%  29.2%     1.0 | average -42.1%, loss +36.7 -
+Tradeify | Select 50%, Flex payouts | 100K                                                     93,491      -851  73.1%      -920   388,405    -845   920    0.0%  40.4%     0.7 | average -53.3%, loss +53.2 -
+Tradeify | Select 50%, Flex payouts | 100K, 1/4 gone                                           38,293      -877  84.5%      -920   199,226    -876   920    0.0%  44.9%     0.8 | average -54.6%, loss +43.7 -
+Tradeify | Select 50%, Flex payouts | 100K, paid soon                                          76,729      -833  76.4%      -920   349,328    -818   920    0.0%  35.7%     0.8 | average -61.7%, loss +56.5 -
+Tradeify | Select 50%, Flex payouts | 100K, paid soon, 1/4 gone                                28,585      -878  87.8%      -920   129,021    -871   920    0.0%  41.9%     0.8 | average -66.1%, loss +47.0 -
+Tradeify | Select 50%, Flex payouts | 150K                                                     95,088      -876  74.0%      -963   399,441    -873   963   94.5%  42.9%     0.7 | average -52.5%, loss +54.0 -
+Tradeify | Select 50%, Flex payouts | 150K, 1/4 gone                                           38,862      -952  85.2%      -963   210,825    -949   963   97.7%  48.9%     0.7 | average -54.0%, loss +44.4 -
+Tradeify | Select 50%, Flex payouts | 150K, paid soon                                          81,379      -857  76.5%      -963   370,159    -846   963   94.5%  39.7%     0.7 | average -59.4%, loss +56.6 -
+Tradeify | Select 50%, Flex payouts | 150K, paid soon, 1/4 gone                                28,512      -917  88.0%      -963   121,400    -910   963   97.5%  45.6%     0.7 | average -66.2%, loss +47.2 -
+design: better at both edges: none
+
+confirmation histories: 0 of 64 setups

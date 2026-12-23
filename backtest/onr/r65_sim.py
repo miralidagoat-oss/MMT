@@ -570,10 +570,10 @@ LATER = (("    lucid25, topstep25 = LV[0, 0, 0], LV[1, 0, 0]\n", "    LV, FP = L
           "        for f in range(NF):\n            if not onf[f] or gone[f]:\n                continue\n            # a passed evaluation", 1))
 
 
-def plan_functions(refuses=False, later=False):
+def plan_functions(refuses=False, later=False, more=(), names=None):
     """r60_sim's own text of the business, with this file's accounts, activation fees and columns put in; every change must be found exactly as often as stated here.
     refuses: the first firm refuses its first payout, closes everything there, and LV[3] takes its place (one of the cases of r65_run.py's whatif); later: LV[3] is the first firm
-    from session PRM[10] on (r65_run.py's later)"""
+    from session PRM[10] on (r65_run.py's later). more, names: further changes and what they need (round 66)"""
     src = "\n".join(inspect.getsource(getattr(M, f)).replace("@njit(cache=True)", "@njit") for f in ("_open_n", "_open_type", "_need", "run_plan"))
     swaps = (("eval_step(D, T[typ[i]], st[i], r, d - born[i], slip, comm)", "ev(D, T[typ[i]], st[i], r, d - born[i], slip, comm)", 2),
              ("fund_step(D, T[typ[i]], st[i], r, orb[i])", "fu(D, T[typ[i]], st[i], r, d, orb[i])", 1),
@@ -606,11 +606,12 @@ def plan_functions(refuses=False, later=False):
              # your own money keeps enough back for the activation of what it has bought
              ("own_total + T[c, FLAT] + T[c, MONTHLY] > PRM[8]", "own_total + T[c, FLAT] + T[c, MONTHLY] + T[c, ACT] * (1 + _open_n(state, firm, f, na)) > PRM[8]", 2),
              ("    pr = T[c, FLAT] + T[c, MONTHLY]\n    for i in range(na):", "    pr = T[c, FLAT] + T[c, MONTHLY] + T[c, ACT]\n    for i in range(na):", 1))
-    for a, b, n in swaps + (REFUSES if refuses else LATER if later else ()):
+    for a, b, n in swaps + (REFUSES if refuses else LATER if later else ()) + tuple(more):
         assert src.count(a) == n, (a, src.count(a))
         src = src.replace(a, b)
     ns = dict(np=np, njit=njit, ev=ev, fu=fu, NST=NST, MAXA=M.MAXA, EVALN=M.EVALN, READY=M.READY, FUNDED=M.FUNDED, FLAT=PRICE, MONTHLY=MONTHLY, KEEP=KEEP, FAM=FAM,
               PERMONTH=PERMONTH, E_GOLD=ZERO, STAGE2=STAGE2, DAYS=DAYS, F_ORB=ORB, F_MODE=MODE, F_SPLIT=SPLIT, F_CAP=FIXED, ACT=ACT, TOTAL=TOTAL)
+    ns.update(names or {})
     used = set(re.findall(r"\b[EF]_[A-Z]+\b", src))
     assert used <= set(ns), used - set(ns)
     exec(compile(src, "r60_sim.run_plan with round 65's accounts", "exec"), ns)      # noqa: S102

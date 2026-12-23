@@ -1,0 +1,9 @@
+{
+"choice": "static 25K, then static 100K, static 150K",
+"passes": [
+"static 25K, then daily-limit 50K, daily-limit 100K",
+"static 25K, then daily-limit 50K, static 150K",
+"static 25K, then static 50K, static 100K",
+"static 25K, then static 100K, static 150K"
+]
+}

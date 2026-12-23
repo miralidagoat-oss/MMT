@@ -27,6 +27,9 @@ shown too. The figures of the trackers for Topstep and Lucid come from the firms
 - Added at Topstep: the Consistency payouts (3 trading days, best day at most 40%, caps $3,000 / 4,000 / 6,000, doubled $6,000 / 8,000 / 12,000) and the 250K Freedom ($499 once, target $15,000, maximum loss $10,000, daily limit
   $5,000, five days of $1,000, cap $25,000, single $10,000 as round 60 had it).
 
+- Apex (added Dec 23 while T1 was running, before any run that contains Apex): its activation fee is now $79 (intraday) and $99 (end of day) instead of $89-159, and its 100K intraday evaluation $99 instead of $79. Its sale
+  prices change almost every week. Its own choices are picked again on the design half.
+
 ## What stays
 Everything of round 65: the trades, sizes, costs, data, blocks of 20 sessions, design = Dec 2019 - Nov 2022, confirmation = Dec 2022 - Nov 2026, 36 months, 30% tax, own money subtracted and never more than $1,000, one funded
 Lucid 25K on the first day, 2,000 histories a part, both payout habits of every other firm, Topstep's call-up at $40,000, Lucid's accounts closed after the 4th payout.
@@ -67,6 +70,12 @@ is, the new plan, and Lucid alone.
 ## T5. The road map of the new plan (information)
 The month of every step (as in T3), what the business makes in year 1, 2 and 3 and a month, the share of losses, with the full edge, a quarter and half of it gone, with and without the offer, on both halves, on the whole seven years and on
 the 205 real starts; and with 10% of the trades missed.
+
+## T6. Near misses and earlier call-ups (information; added after T0 and T1 had been seen, before T6 was run)
+T0 and T1 left out setups that made 20% to 60% more but ended with a loss 0.6 to 1.1 points more often than the plan as it is, more than the 0.5 points the rule allows: Topstep's daily-limit 50K as its first account or as the
+first purchase, and the daily-limit 50K and 150K after the static 25K. They stay out of the new plan. Their other half is run here only so that the user can see the price of the rule. And: Topstep's live team decides by itself when
+to call a trader up; the plan assumes after $40,000 of payouts. Here never, after $20,000, $10,000 and $5,000, for both plans.
+The second group is read as: A, D and E are met, and B or C is missing. That adds Alpha Futures to the seven firms I had in mind.
 
 ## Checks
 - Every setup of T0 to T5 on a sample of histories against a second version of the business in plain Python (0 may differ), the months and the closings included.

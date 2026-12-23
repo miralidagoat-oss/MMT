@@ -1,0 +1,232 @@
+{
+"Apex | end of day | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Apex | end of day | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Apex | end of day | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Apex | end of day | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Apex | intraday | 25K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Apex | intraday | 50K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Apex | intraday | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Apex | intraday | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"MyFundedFutures | Rapid, daily limit | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid, daily limit | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid, daily limit | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid, daily limit | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Topstep | monthly, daily limit, no offer | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | monthly, daily limit, no offer | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | monthly, daily limit, no offer | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | monthly, daily limit, Consistency | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | monthly, daily limit, Consistency | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | monthly, daily limit, Consistency | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | monthly, daily limit, Consistency, no offer | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | monthly, daily limit, Consistency, no offer | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | monthly, daily limit, Consistency, no offer | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Topstep | 250K Freedom | 250K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | 250K Freedom, no offer | 250K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+]
+}

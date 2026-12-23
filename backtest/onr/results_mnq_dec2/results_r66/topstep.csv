@@ -1,0 +1,103 @@
+setup,reading,part,edge,average,typical,loses,worst,best,year1,own,used_up,never,pays,against,more_pct,loss_points,better
+"static 25K, then daily-limit 50K, daily-limit 150K",offer,design,the full edge,166050.8433,169132.298,0.1975,-896.846,336118.2354,4476.7089,452.7,0.252,0.056,1.4455,127678,30.1,0.2,yes
+"static 25K, then daily-limit 50K, daily-limit 150K",offer,design,a quarter of the edge gone,74346.8807,15454.9298,0.4075,-914.6057,220650.1003,821.3799,804.8,0.451,0.092,1.659,57302,29.7,0.7,no
+"static 25K, then daily-limit 50K, daily-limit 150K",no offer,design,the full edge,155598.7354,158819.824,0.196,-896.4485,315379.551,4476.7089,452.7,0.2515,0.056,1.4455,127678,21.9,0.0,yes
+"static 25K, then daily-limit 50K, daily-limit 150K",no offer,design,a quarter of the edge gone,69340.6127,13621.4487,0.408,-914.6057,206743.19,821.3799,804.8,0.4515,0.092,1.659,57302,21.0,0.7,no
+"static 25K, then daily-limit 50K, daily-limit 100K",offer,design,the full edge,145850.6064,153417.2494,0.195,-896.531,287503.4774,4477.1018,452.7,0.251,0.056,1.4455,127678,14.2,-0.1,yes
+"static 25K, then daily-limit 50K, daily-limit 100K",offer,design,a quarter of the edge gone,68572.4917,25921.7305,0.4045,-914.6057,191582.7097,821.3799,804.8,0.4495,0.092,1.659,57302,19.7,0.4,yes
+"static 25K, then daily-limit 50K, daily-limit 100K",no offer,design,the full edge,141840.7185,151089.949,0.195,-896.531,278400.0522,4477.1018,452.7,0.251,0.056,1.4455,127678,11.1,-0.1,yes
+"static 25K, then daily-limit 50K, daily-limit 100K",no offer,design,a quarter of the edge gone,66270.6368,24248.3299,0.405,-914.6057,185308.2676,821.3799,804.8,0.4495,0.092,1.659,57302,15.7,0.5,yes
+"static 25K, then daily-limit 50K, 250K Freedom",offer,design,the full edge,143983.743,142908.5354,0.1985,-896.846,294258.4987,4373.6443,452.7,0.2535,0.056,1.4455,127678,12.8,0.3,yes
+"static 25K, then daily-limit 50K, 250K Freedom",offer,design,a quarter of the edge gone,62204.9111,10390.8116,0.406,-914.6057,185181.8951,821.3799,804.8,0.452,0.092,1.659,57302,8.6,0.6,no
+"static 25K, then daily-limit 50K, 250K Freedom",no offer,design,the full edge,140004.2781,141359.6742,0.1975,-896.846,288380.3024,4376.0376,452.7,0.2535,0.056,1.4455,127678,9.7,0.2,yes
+"static 25K, then daily-limit 50K, 250K Freedom",no offer,design,a quarter of the edge gone,60458.4565,9998.6213,0.4075,-914.6057,178827.1741,821.3799,804.8,0.453,0.092,1.659,57302,5.5,0.7,no
+"static 25K, then daily-limit 50K, static 150K",offer,design,the full edge,145355.3116,150405.2145,0.197,-896.531,286173.3883,4531.5599,452.7,0.2525,0.056,1.4455,127678,13.8,0.1,yes
+"static 25K, then daily-limit 50K, static 150K",offer,design,a quarter of the edge gone,68334.6948,27984.2153,0.4,-914.7713,191869.0515,821.3799,804.8,0.448,0.092,1.659,57302,19.3,-0.1,yes
+"static 25K, then daily-limit 50K, static 150K",no offer,design,the full edge,144905.5887,151177.315,0.196,-896.846,286329.9589,4531.5599,452.7,0.2525,0.056,1.4455,127678,13.5,0.0,yes
+"static 25K, then daily-limit 50K, static 150K",no offer,design,a quarter of the edge gone,67870.995,27323.9104,0.401,-914.7713,190947.9327,821.3799,804.8,0.4485,0.092,1.659,57302,18.4,0.1,yes
+"static 25K, then static 50K, static 150K",no offer,design,the full edge,141468.3995,145991.7119,0.1965,-897.6988,284122.2587,4454.429,452.7,0.2525,0.056,1.4455,127678,10.8,0.1,yes
+"static 25K, then static 50K, static 150K",no offer,design,a quarter of the edge gone,65812.1263,26133.847,0.407,-914.7713,183334.9302,798.4211,804.8,0.449,0.092,1.659,57302,14.9,0.6,no
+"static 25K, then static 50K, static 100K",no offer,design,the full edge,134515.6873,140301.1632,0.198,-897.8038,268145.5772,4560.6373,452.7,0.2535,0.056,1.4455,127678,5.4,0.2,yes
+"static 25K, then static 50K, static 100K",no offer,design,a quarter of the edge gone,63501.4136,27299.7631,0.4035,-914.7713,177315.5058,798.4211,804.8,0.4485,0.092,1.659,57302,10.8,0.3,yes
+"static 25K, then static 100K, static 150K",no offer,design,the full edge,145077.7385,151052.687,0.199,-897.6487,289000.3512,4529.9462,452.7,0.2535,0.056,1.4455,127678,13.6,0.3,yes
+"static 25K, then static 100K, static 150K",no offer,design,a quarter of the edge gone,68311.2736,29151.1473,0.405,-914.5396,192191.0309,812.5052,804.8,0.4485,0.092,1.659,57302,19.2,0.5,yes
+"static 25K, then daily-limit 50K, daily-limit 150K, Consistency payouts",offer,design,the full edge,158777.9704,164099.542,0.197,-896.846,325654.2423,4245.7648,452.7,0.2535,0.056,1.4455,127678,24.4,0.1,yes
+"static 25K, then daily-limit 50K, daily-limit 150K, Consistency payouts",offer,design,a quarter of the edge gone,69105.174,13974.7042,0.407,-914.6057,200338.3683,818.9459,804.8,0.4505,0.092,1.659,57302,20.6,0.6,no
+"static 25K, then daily-limit 50K, daily-limit 150K, Consistency payouts",no offer,design,the full edge,129768.3363,133223.7589,0.196,-896.531,270432.323,4245.7648,452.7,0.253,0.056,1.4455,127678,1.6,0.0,no
+"static 25K, then daily-limit 50K, daily-limit 150K, Consistency payouts",no offer,design,a quarter of the edge gone,55271.7765,7831.4416,0.4075,-914.6057,168731.7876,818.9459,804.8,0.4505,0.092,1.659,57302,-3.5,0.7,no
+"static 50K, then monthly 50K, monthly 150K",no offer,design,the full edge,136375.5917,137362.0619,0.231,-902.1331,280664.846,4544.3789,503.0,0.288,0.056,1.4455,127678,6.8,3.5,no
+"static 50K, then monthly 50K, monthly 150K",no offer,design,a quarter of the edge gone,62042.7244,9373.6168,0.4465,-914.6164,182496.0195,135.7619,905.4,0.487,0.092,1.659,57302,8.3,4.6,no
+"static 50K, then daily-limit 50K, daily-limit 150K",offer,design,the full edge,169557.6532,171650.5133,0.23,-902.6126,349685.6526,4462.7405,503.0,0.288,0.056,1.4455,127678,32.8,3.4,no
+"static 50K, then daily-limit 50K, daily-limit 150K",offer,design,a quarter of the edge gone,78300.8624,8164.4214,0.457,-914.3577,236993.1906,115.8339,905.4,0.494,0.092,1.659,57302,36.6,5.6,no
+"static 50K, then daily-limit 50K, daily-limit 150K",no offer,design,the full edge,158791.9728,161917.6389,0.231,-902.6603,327104.4924,4463.0643,503.0,0.2885,0.056,1.4455,127678,24.4,3.5,no
+"static 50K, then daily-limit 50K, daily-limit 150K",no offer,design,a quarter of the edge gone,72648.5446,6111.4715,0.4585,-914.3577,223440.8754,115.8339,905.4,0.4945,0.092,1.659,57302,26.8,5.8,no
+"static 50K, then daily-limit 50K, daily-limit 100K",offer,design,the full edge,149787.7816,156180.5697,0.227,-902.6603,302035.1797,4454.6119,503.0,0.2845,0.056,1.4455,127678,17.3,3.1,no
+"static 50K, then daily-limit 50K, daily-limit 100K",offer,design,a quarter of the edge gone,70307.4749,19305.9912,0.4445,-914.3577,202628.4862,115.8339,905.4,0.489,0.092,1.659,57302,22.7,4.4,no
+"static 50K, then daily-limit 50K, daily-limit 100K",no offer,design,the full edge,145454.6992,153183.4347,0.2265,-902.6603,291909.5415,4454.6119,503.0,0.2835,0.056,1.4455,127678,13.9,3.0,no
+"static 50K, then daily-limit 50K, daily-limit 100K",no offer,design,a quarter of the edge gone,68483.0355,20137.8924,0.4455,-914.3577,195928.9495,115.8339,905.4,0.489,0.092,1.659,57302,19.5,4.5,no
+"static 50K, then daily-limit 50K, 250K Freedom",offer,design,the full edge,152359.541,150474.2253,0.23,-902.1905,320460.6571,4320.1042,503.0,0.288,0.056,1.4455,127678,19.3,3.4,no
+"static 50K, then daily-limit 50K, 250K Freedom",offer,design,a quarter of the edge gone,66351.6796,4696.2599,0.461,-914.5036,201434.761,115.8339,905.4,0.494,0.092,1.659,57302,15.8,6.0,no
+"static 50K, then daily-limit 50K, 250K Freedom",no offer,design,the full edge,148597.3678,147078.2326,0.2315,-902.6126,312592.0397,4320.1042,503.0,0.2885,0.056,1.4455,127678,16.4,3.6,no
+"static 50K, then daily-limit 50K, 250K Freedom",no offer,design,a quarter of the edge gone,64624.2799,4770.8068,0.4605,-914.6126,199520.8436,115.8339,905.4,0.494,0.092,1.659,57302,12.8,6.0,no
+"static 50K, then daily-limit 50K, static 150K",offer,design,the full edge,153107.961,158331.4467,0.229,-902.6126,309295.0597,4531.1614,503.0,0.288,0.056,1.4455,127678,19.9,3.3,no
+"static 50K, then daily-limit 50K, static 150K",offer,design,a quarter of the edge gone,72210.839,20932.2499,0.4465,-914.3577,208463.022,115.8339,905.4,0.488,0.092,1.659,57302,26.0,4.6,no
+"static 50K, then daily-limit 50K, static 150K",no offer,design,the full edge,152548.876,156546.3146,0.229,-902.6126,307159.8047,4531.1614,503.0,0.287,0.056,1.4455,127678,19.5,3.3,no
+"static 50K, then daily-limit 50K, static 150K",no offer,design,a quarter of the edge gone,71929.3775,21589.095,0.4465,-914.3577,207077.3323,115.8339,905.4,0.488,0.092,1.659,57302,25.5,4.6,no
+"static 50K, then static 50K, static 150K",no offer,design,the full edge,150537.5083,154702.4409,0.225,-902.1611,303053.7414,4584.8172,503.0,0.281,0.056,1.4455,127678,17.9,2.9,no
+"static 50K, then static 50K, static 150K",no offer,design,a quarter of the edge gone,70169.5072,17236.1445,0.4485,-914.5036,203441.1153,145.198,905.4,0.488,0.092,1.659,57302,22.5,4.8,no
+"static 50K, then static 50K, static 100K",no offer,design,the full edge,144000.9166,150952.083,0.2245,-902.1611,288616.8076,4648.8081,503.0,0.281,0.056,1.4455,127678,12.8,2.8,no
+"static 50K, then static 50K, static 100K",no offer,design,a quarter of the edge gone,67651.753,18976.7887,0.446,-914.5036,195357.2321,145.198,905.4,0.488,0.092,1.659,57302,18.1,4.5,no
+"static 50K, then static 100K, static 150K",no offer,design,the full edge,152222.8116,157715.7361,0.2295,-902.1331,304166.1843,4433.6007,503.0,0.2885,0.056,1.4455,127678,19.2,3.4,no
+"static 50K, then static 100K, static 150K",no offer,design,a quarter of the edge gone,72234.5159,19885.8505,0.4475,-914.3536,207386.6502,115.8339,905.4,0.491,0.092,1.659,57302,26.1,4.7,no
+"static 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts",offer,design,the full edge,162915.1009,163624.5391,0.229,-902.1905,339632.5211,4253.496,503.0,0.288,0.056,1.4455,127678,27.6,3.3,no
+"static 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts",offer,design,a quarter of the edge gone,72704.2061,7174.8316,0.4605,-914.3577,219421.9648,115.8339,905.4,0.4955,0.092,1.659,57302,26.9,6.0,no
+"static 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts",no offer,design,the full edge,133398.2385,134046.6956,0.2295,-902.6126,280105.4645,4253.496,503.0,0.2875,0.056,1.4455,127678,4.5,3.4,no
+"static 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts",no offer,design,a quarter of the edge gone,58897.7506,5237.073,0.46,-914.3577,182802.5766,115.8339,905.4,0.496,0.092,1.659,57302,2.8,5.9,no
+"daily-limit 50K, then monthly 50K, monthly 150K",offer,design,the full edge,174237.3902,187147.0903,0.2015,-899.1669,326948.9176,9191.5744,452.7,0.2575,0.056,1.4455,127678,36.5,0.6,no
+"daily-limit 50K, then monthly 50K, monthly 150K",offer,design,a quarter of the edge gone,86775.141,59805.425,0.4015,-914.1669,221455.6061,444.8235,804.8,0.4455,0.092,1.659,57302,51.4,0.1,yes
+"daily-limit 50K, then monthly 50K, monthly 150K",no offer,design,the full edge,166738.8602,177578.0391,0.201,-897.954,313575.6469,9149.4852,452.7,0.2575,0.056,1.4455,127678,30.6,0.5,yes
+"daily-limit 50K, then monthly 50K, monthly 150K",no offer,design,a quarter of the edge gone,83114.247,55526.0197,0.3995,-914.1686,213222.8782,444.8235,804.8,0.4455,0.092,1.659,57302,45.0,-0.1,yes
+"daily-limit 50K, then daily-limit 50K, daily-limit 150K",offer,design,the full edge,193167.1569,202918.0018,0.2055,-899.0109,373251.2666,8247.5512,452.7,0.2595,0.056,1.4455,127678,51.3,0.9,no
+"daily-limit 50K, then daily-limit 50K, daily-limit 150K",offer,design,a quarter of the edge gone,93983.7652,48706.2868,0.409,-914.2728,253924.43,440.6369,804.8,0.454,0.092,1.659,57302,64.0,0.8,no
+"daily-limit 50K, then daily-limit 50K, daily-limit 150K",no offer,design,the full edge,178969.3319,188675.9845,0.2075,-898.641,346814.2403,7961.27,452.7,0.26,0.056,1.4455,127678,40.2,1.1,no
+"daily-limit 50K, then daily-limit 50K, daily-limit 150K",no offer,design,a quarter of the edge gone,86173.6573,43455.2413,0.4115,-914.3558,235765.3955,440.6369,804.8,0.4555,0.092,1.659,57302,50.4,1.1,no
+"daily-limit 50K, then daily-limit 50K, daily-limit 100K",offer,design,the full edge,168363.3829,179433.7738,0.2045,-899.0109,317518.5752,8556.3829,452.7,0.258,0.056,1.4455,127678,31.9,0.8,no
+"daily-limit 50K, then daily-limit 50K, daily-limit 100K",offer,design,a quarter of the edge gone,84251.8411,54870.5436,0.403,-914.4904,218542.0261,444.8235,804.8,0.4475,0.092,1.659,57302,47.0,0.3,yes
+"daily-limit 50K, then daily-limit 50K, daily-limit 100K",no offer,design,the full edge,161907.8459,173732.6779,0.204,-899.0109,307912.5561,8281.1191,452.7,0.258,0.056,1.4455,127678,26.8,0.8,no
+"daily-limit 50K, then daily-limit 50K, daily-limit 100K",no offer,design,a quarter of the edge gone,80927.9364,52540.2166,0.4015,-914.4904,213685.5632,444.8235,804.8,0.445,0.092,1.659,57302,41.2,0.1,yes
+"daily-limit 50K, then daily-limit 50K, 250K Freedom",offer,design,the full edge,190054.6548,198679.2211,0.2065,-899.0007,366266.9345,7835.0623,452.7,0.261,0.056,1.4455,127678,48.9,1.0,no
+"daily-limit 50K, then daily-limit 50K, 250K Freedom",offer,design,a quarter of the edge gone,91476.8421,53707.7159,0.409,-914.2728,245716.7078,433.8801,804.8,0.4545,0.092,1.659,57302,59.6,0.8,no
+"daily-limit 50K, then daily-limit 50K, 250K Freedom",no offer,design,the full edge,179195.0921,189094.0133,0.2065,-898.8614,343086.1105,7678.5639,452.7,0.26,0.056,1.4455,127678,40.3,1.0,no
+"daily-limit 50K, then daily-limit 50K, 250K Freedom",no offer,design,a quarter of the edge gone,85637.3617,44384.6685,0.4085,-914.4881,229690.1549,433.8801,804.8,0.4575,0.092,1.659,57302,49.4,0.8,no
+"daily-limit 50K, then daily-limit 50K, static 150K",offer,design,the full edge,188333.0996,201891.4259,0.204,-899.0109,353849.8161,8487.1526,452.7,0.258,0.056,1.4455,127678,47.5,0.8,no
+"daily-limit 50K, then daily-limit 50K, static 150K",offer,design,a quarter of the edge gone,95726.3871,70756.138,0.4025,-914.2728,243857.3253,433.8801,804.8,0.4485,0.092,1.659,57302,67.1,0.2,yes
+"daily-limit 50K, then daily-limit 50K, static 150K",no offer,design,the full edge,181754.2612,193298.0971,0.204,-899.0109,343198.0821,8186.9794,452.7,0.2575,0.056,1.4455,127678,42.4,0.8,no
+"daily-limit 50K, then daily-limit 50K, static 150K",no offer,design,a quarter of the edge gone,92112.449,63631.1076,0.404,-914.4914,234136.69,433.8801,804.8,0.4485,0.092,1.659,57302,60.7,0.4,yes
+"daily-limit 50K, then static 50K, static 150K",offer,design,the full edge,183848.6644,197993.4015,0.204,-898.64,344176.6032,8919.0295,452.7,0.259,0.056,1.4455,127678,44.0,0.8,no
+"daily-limit 50K, then static 50K, static 150K",offer,design,a quarter of the edge gone,94064.8963,66263.9272,0.402,-914.1411,239366.1635,430.298,804.8,0.448,0.092,1.659,57302,64.2,0.2,yes
+"daily-limit 50K, then static 50K, static 150K",no offer,design,the full edge,177377.4864,190925.6672,0.205,-898.641,332847.5236,8595.4364,452.7,0.26,0.056,1.4455,127678,38.9,0.9,no
+"daily-limit 50K, then static 50K, static 150K",no offer,design,a quarter of the edge gone,90993.1688,64288.4567,0.401,-914.1686,231981.2343,434.2685,804.8,0.4465,0.092,1.659,57302,58.8,0.1,yes
+"daily-limit 50K, then static 50K, static 100K",offer,design,the full edge,176415.9657,189826.7312,0.2025,-899.0109,326936.0982,9047.8864,452.7,0.258,0.056,1.4455,127678,38.2,0.7,no
+"daily-limit 50K, then static 50K, static 100K",offer,design,a quarter of the edge gone,90666.3234,68552.5227,0.403,-914.1411,229799.0515,430.298,804.8,0.4475,0.092,1.659,57302,58.2,0.3,yes
+"daily-limit 50K, then static 50K, static 100K",no offer,design,the full edge,171518.6556,185288.4832,0.2025,-898.4669,318916.6164,8785.0458,452.7,0.257,0.056,1.4455,127678,34.3,0.7,no
+"daily-limit 50K, then static 50K, static 100K",no offer,design,a quarter of the edge gone,87453.4731,63252.1955,0.402,-914.2728,221906.573,434.2685,804.8,0.446,0.092,1.659,57302,52.6,0.2,yes
+"daily-limit 50K, then static 100K, static 150K",offer,design,the full edge,186358.7913,199269.1533,0.204,-899.0007,347817.8074,9209.8051,452.7,0.2595,0.056,1.4455,127678,46.0,0.8,no
+"daily-limit 50K, then static 100K, static 150K",offer,design,a quarter of the edge gone,95364.2615,71763.4398,0.4025,-914.2728,238925.2828,429.874,804.8,0.45,0.092,1.659,57302,66.4,0.2,yes
+"daily-limit 50K, then static 100K, static 150K",no offer,design,the full edge,179823.733,191113.919,0.203,-898.4669,335861.7336,8944.8712,452.7,0.2585,0.056,1.4455,127678,40.8,0.7,no
+"daily-limit 50K, then static 100K, static 150K",no offer,design,a quarter of the edge gone,92009.5837,67084.4112,0.4035,-914.2728,232023.2958,429.874,804.8,0.4495,0.092,1.659,57302,60.6,0.3,yes
+"daily-limit 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts",offer,design,the full edge,184201.9655,191154.3149,0.2065,-899.0361,358512.1407,7851.7624,452.7,0.259,0.056,1.4455,127678,44.3,1.0,no
+"daily-limit 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts",offer,design,a quarter of the edge gone,89055.1624,48444.648,0.4055,-914.2728,240169.3927,444.8235,804.8,0.453,0.092,1.659,57302,55.4,0.5,yes
+"daily-limit 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts",no offer,design,the full edge,150504.8624,154967.8199,0.205,-899.0109,295674.2796,7811.2055,452.7,0.259,0.056,1.4455,127678,17.9,0.9,no
+"daily-limit 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts",no offer,design,a quarter of the edge gone,71737.9894,35722.0734,0.4095,-914.3558,198074.8435,444.8235,804.8,0.453,0.092,1.659,57302,25.2,0.9,no
+"static 25K, then daily-limit 50K, daily-limit 100K",offer,confirmation,the full edge,138922.9154,139271.126,0.1585,-887.6398,271374.7749,5560.7204,402.4,0.1975,0.0375,1.2812,121758,14.1,0.2,yes
+"static 25K, then daily-limit 50K, daily-limit 100K",offer,confirmation,a quarter of the edge gone,76117.0016,52907.8406,0.3,-905.3429,195524.8258,2315.6298,553.3,0.33,0.06,1.4455,65099,16.9,0.5,yes
+"static 25K, then daily-limit 50K, daily-limit 100K",no offer,confirmation,the full edge,132923.7761,134051.23,0.159,-888.3153,263057.087,5550.189,402.4,0.197,0.0375,1.2812,121758,9.2,0.3,yes
+"static 25K, then daily-limit 50K, daily-limit 100K",no offer,confirmation,a quarter of the edge gone,72285.742,50052.5008,0.2985,-905.2254,185791.2013,2315.6298,553.3,0.3295,0.06,1.4455,65099,11.0,0.4,yes
+"static 25K, then daily-limit 50K, static 150K",offer,confirmation,the full edge,139273.9065,138406.7224,0.158,-888.3153,274622.4693,5550.189,402.4,0.197,0.0375,1.2812,121758,14.4,0.2,yes
+"static 25K, then daily-limit 50K, static 150K",offer,confirmation,a quarter of the edge gone,77392.5189,57444.9594,0.2985,-904.3781,197418.5266,2315.6298,553.3,0.328,0.06,1.4455,65099,18.9,0.4,yes
+"static 25K, then daily-limit 50K, static 150K",no offer,confirmation,the full edge,138770.5231,138206.8696,0.1585,-888.3153,275456.9729,5578.2048,402.4,0.197,0.0375,1.2812,121758,14.0,0.2,yes
+"static 25K, then daily-limit 50K, static 150K",no offer,confirmation,a quarter of the edge gone,77106.2883,56798.6319,0.2975,-904.7569,197679.7316,2315.6298,553.3,0.3285,0.06,1.4455,65099,18.4,0.3,yes
+"static 25K, then static 50K, static 100K",no offer,confirmation,the full edge,132325.0974,132430.4214,0.158,-887.9212,258719.774,5484.104,402.4,0.197,0.0375,1.2812,121758,8.7,0.2,yes
+"static 25K, then static 50K, static 100K",no offer,confirmation,a quarter of the edge gone,74250.0489,57730.8715,0.299,-904.3252,189125.1381,2259.8946,553.3,0.3285,0.06,1.4455,65099,14.1,0.4,yes
+"static 25K, then static 100K, static 150K",no offer,confirmation,the full edge,139685.7428,140582.1228,0.1595,-889.4436,272263.8383,5375.0052,402.4,0.199,0.0375,1.2812,121758,14.7,0.3,yes
+"static 25K, then static 100K, static 150K",no offer,confirmation,a quarter of the edge gone,77990.526,57146.163,0.2995,-905.3543,203139.5052,2247.5034,553.3,0.332,0.06,1.4455,65099,19.8,0.5,yes

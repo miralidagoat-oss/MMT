@@ -1,0 +1,11 @@
+setup,reading,part,edge,average,typical,loses,worst,best,year1,own,used_up,never,pays,against,more_pct,loss_points,better
+"Topstep | static (Labs) | 25K first, Lucid second",,design,the full edge,119809.2534,117528.0769,0.298,-975.0,258693.5647,6191.623,750.0,0.4045,0.1005,1.6097,127678,-6.2,10.2,no
+"Topstep | static (Labs) | 25K first, Lucid second",,design,a quarter of the edge gone,55675.8076,2624.5058,0.4845,-975.0,170685.2246,484.7129,975.0,0.583,0.139,1.7083,57302,-2.8,8.4,no
+"Topstep | static (Labs) | 50K first, Lucid second",,design,the full edge,108435.3343,80310.7162,0.4505,-894.0,274128.6138,4643.7323,894.0,0.0,0.198,1.1498,127678,-15.1,25.4,no
+"Topstep | static (Labs) | 50K first, Lucid second",,design,a quarter of the edge gone,50843.4291,-782.9518,0.609,-894.0,179366.6046,-769.7096,894.0,0.0,0.241,1.1827,57302,-11.3,20.8,no
+"Topstep | static (Labs) | 100K first, Lucid second",,design,the full edge,132093.995,125335.3397,0.4115,-995.0,313577.4836,11733.124,995.0,0.687,0.2205,0.9527,127678,3.5,21.5,no
+"Topstep | static (Labs) | 100K first, Lucid second",,design,a quarter of the edge gone,72509.7781,-808.1682,0.5305,-995.0,221709.7722,537.1175,995.0,0.7565,0.2635,1.0512,57302,26.5,13.0,no
+"Topstep | monthly, daily limit | 50K first, Lucid second",,design,the full edge,175406.2071,186928.686,0.206,-926.7736,322402.6947,14910.67,510.0,0.0,0.0915,1.2155,127678,37.4,1.0,no
+"Topstep | monthly, daily limit | 50K first, Lucid second",,design,a quarter of the edge gone,91814.1811,70428.2831,0.378,-935.0,227767.2197,4392.0827,850.0,0.0,0.143,1.2484,57302,60.2,-2.3,yes
+"Topstep | monthly, daily limit, no offer | 50K first, Lucid second",,design,the full edge,169101.0664,183292.0272,0.207,-926.8155,313654.5944,15241.4526,552.5,0.0,0.0915,1.2155,127678,32.4,1.1,no
+"Topstep | monthly, daily limit, no offer | 50K first, Lucid second",,design,a quarter of the edge gone,88047.8798,66666.9904,0.3845,-935.0,221930.2619,4248.204,850.0,0.0,0.143,1.2484,57302,53.7,-1.6,yes

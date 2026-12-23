@@ -1,0 +1,124 @@
+Your $1,000 plan, 36 months, 2,000 histories a part, after 30% tax, own money subtracted. better = the average not lower, the loss share at most 0.5 points higher, and an average 3% higher or a loss share 2 points lower
+T1, the accounts at Topstep: the start, then the middle and the top account; with and without the offer of doubled payout caps; against the plan as it is (static 25K, then monthly 50K and 150K)
+
+design histories: 26 of 26 setups
+                                                                                              average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+to beat                                                                                       127,678   131,850  19.6%      -896   256,549   4,662   453   25.1%   5.6%     1.4
+to beat, 1/4 gone                                                                              57,302    18,300  40.1%      -914   165,382     858   805   44.5%   9.2%     1.7
+static 25K, then daily-limit 50K, daily-limit 150K, offer                                     166,051   169,132  19.8%      -897   336,118   4,477   453   25.2%   5.6%     1.4 | average +30.1%, loss  +0.2 better
+static 25K, then daily-limit 50K, daily-limit 150K, offer, 1/4 gone                            74,347    15,455  40.8%      -915   220,650     821   805   45.1%   9.2%     1.7 | average +29.7%, loss  +0.7 -
+static 25K, then daily-limit 50K, daily-limit 150K, no offer                                  155,599   158,820  19.6%      -896   315,380   4,477   453   25.1%   5.6%     1.4 | average +21.9%, loss  +0.0 better
+static 25K, then daily-limit 50K, daily-limit 150K, no offer, 1/4 gone                         69,341    13,621  40.8%      -915   206,743     821   805   45.1%   9.2%     1.7 | average +21.0%, loss  +0.7 -
+static 25K, then daily-limit 50K, daily-limit 100K, offer                                     145,851   153,417  19.5%      -897   287,503   4,477   453   25.1%   5.6%     1.4 | average +14.2%, loss  -0.1 better
+static 25K, then daily-limit 50K, daily-limit 100K, offer, 1/4 gone                            68,572    25,922  40.5%      -915   191,583     821   805   45.0%   9.2%     1.7 | average +19.7%, loss  +0.4 better
+static 25K, then daily-limit 50K, daily-limit 100K, no offer                                  141,841   151,090  19.5%      -897   278,400   4,477   453   25.1%   5.6%     1.4 | average +11.1%, loss  -0.1 better
+static 25K, then daily-limit 50K, daily-limit 100K, no offer, 1/4 gone                         66,271    24,248  40.5%      -915   185,308     821   805   45.0%   9.2%     1.7 | average +15.7%, loss  +0.5 better
+static 25K, then daily-limit 50K, 250K Freedom, offer                                         143,984   142,909  19.9%      -897   294,258   4,374   453   25.4%   5.6%     1.4 | average +12.8%, loss  +0.3 better
+static 25K, then daily-limit 50K, 250K Freedom, offer, 1/4 gone                                62,205    10,391  40.6%      -915   185,182     821   805   45.2%   9.2%     1.7 | average  +8.6%, loss  +0.6 -
+static 25K, then daily-limit 50K, 250K Freedom, no offer                                      140,004   141,360  19.8%      -897   288,380   4,376   453   25.4%   5.6%     1.4 | average  +9.7%, loss  +0.2 better
+static 25K, then daily-limit 50K, 250K Freedom, no offer, 1/4 gone                             60,458     9,999  40.8%      -915   178,827     821   805   45.3%   9.2%     1.7 | average  +5.5%, loss  +0.7 -
+static 25K, then daily-limit 50K, static 150K, offer                                          145,355   150,405  19.7%      -897   286,173   4,532   453   25.2%   5.6%     1.4 | average +13.8%, loss  +0.1 better
+static 25K, then daily-limit 50K, static 150K, offer, 1/4 gone                                 68,335    27,984  40.0%      -915   191,869     821   805   44.8%   9.2%     1.7 | average +19.3%, loss  -0.1 better
+static 25K, then daily-limit 50K, static 150K, no offer                                       144,906   151,177  19.6%      -897   286,330   4,532   453   25.2%   5.6%     1.4 | average +13.5%, loss  +0.0 better
+static 25K, then daily-limit 50K, static 150K, no offer, 1/4 gone                              67,871    27,324  40.1%      -915   190,948     821   805   44.9%   9.2%     1.7 | average +18.4%, loss  +0.1 better
+static 25K, then static 50K, static 150K, no offer                                            141,468   145,992  19.7%      -898   284,122   4,454   453   25.2%   5.6%     1.4 | average +10.8%, loss  +0.1 better
+static 25K, then static 50K, static 150K, no offer, 1/4 gone                                   65,812    26,134  40.7%      -915   183,335     798   805   44.9%   9.2%     1.7 | average +14.9%, loss  +0.6 -
+static 25K, then static 50K, static 100K, no offer                                            134,516   140,301  19.8%      -898   268,146   4,561   453   25.4%   5.6%     1.4 | average  +5.4%, loss  +0.2 better
+static 25K, then static 50K, static 100K, no offer, 1/4 gone                                   63,501    27,300  40.4%      -915   177,316     798   805   44.9%   9.2%     1.7 | average +10.8%, loss  +0.3 better
+static 25K, then static 100K, static 150K, no offer                                           145,078   151,053  19.9%      -898   289,000   4,530   453   25.4%   5.6%     1.4 | average +13.6%, loss  +0.3 better
+static 25K, then static 100K, static 150K, no offer, 1/4 gone                                  68,311    29,151  40.5%      -915   192,191     813   805   44.9%   9.2%     1.7 | average +19.2%, loss  +0.5 better
+static 25K, then daily-limit 50K, daily-limit 150K, Consistency payouts, offer                158,778   164,100  19.7%      -897   325,654   4,246   453   25.4%   5.6%     1.4 | average +24.4%, loss  +0.1 better
+static 25K, then daily-limit 50K, daily-limit 150K, Consistency payouts, offer, 1/4 gone       69,105    13,975  40.7%      -915   200,338     819   805   45.1%   9.2%     1.7 | average +20.6%, loss  +0.6 -
+static 25K, then daily-limit 50K, daily-limit 150K, Consistency payouts, no offer             129,768   133,224  19.6%      -897   270,432   4,246   453   25.3%   5.6%     1.4 | average  +1.6%, loss  +0.0 -
+static 25K, then daily-limit 50K, daily-limit 150K, Consistency payouts, no offer, 1/4 gone    55,272     7,831  40.8%      -915   168,732     819   805   45.1%   9.2%     1.7 | average  -3.5%, loss  +0.7 -
+static 50K, then monthly 50K, monthly 150K, no offer                                          136,376   137,362  23.1%      -902   280,665   4,544   503   28.8%   5.6%     1.4 | average  +6.8%, loss  +3.5 -
+static 50K, then monthly 50K, monthly 150K, no offer, 1/4 gone                                 62,043     9,374  44.6%      -915   182,496     136   905   48.7%   9.2%     1.7 | average  +8.3%, loss  +4.6 -
+static 50K, then daily-limit 50K, daily-limit 150K, offer                                     169,558   171,651  23.0%      -903   349,686   4,463   503   28.8%   5.6%     1.4 | average +32.8%, loss  +3.4 -
+static 50K, then daily-limit 50K, daily-limit 150K, offer, 1/4 gone                            78,301     8,164  45.7%      -914   236,993     116   905   49.4%   9.2%     1.7 | average +36.6%, loss  +5.6 -
+static 50K, then daily-limit 50K, daily-limit 150K, no offer                                  158,792   161,918  23.1%      -903   327,104   4,463   503   28.8%   5.6%     1.4 | average +24.4%, loss  +3.5 -
+static 50K, then daily-limit 50K, daily-limit 150K, no offer, 1/4 gone                         72,649     6,111  45.9%      -914   223,441     116   905   49.5%   9.2%     1.7 | average +26.8%, loss  +5.8 -
+static 50K, then daily-limit 50K, daily-limit 100K, offer                                     149,788   156,181  22.7%      -903   302,035   4,455   503   28.4%   5.6%     1.4 | average +17.3%, loss  +3.1 -
+static 50K, then daily-limit 50K, daily-limit 100K, offer, 1/4 gone                            70,307    19,306  44.5%      -914   202,628     116   905   48.9%   9.2%     1.7 | average +22.7%, loss  +4.4 -
+static 50K, then daily-limit 50K, daily-limit 100K, no offer                                  145,455   153,183  22.7%      -903   291,910   4,455   503   28.3%   5.6%     1.4 | average +13.9%, loss  +3.0 -
+static 50K, then daily-limit 50K, daily-limit 100K, no offer, 1/4 gone                         68,483    20,138  44.5%      -914   195,929     116   905   48.9%   9.2%     1.7 | average +19.5%, loss  +4.5 -
+static 50K, then daily-limit 50K, 250K Freedom, offer                                         152,360   150,474  23.0%      -902   320,461   4,320   503   28.8%   5.6%     1.4 | average +19.3%, loss  +3.4 -
+static 50K, then daily-limit 50K, 250K Freedom, offer, 1/4 gone                                66,352     4,696  46.1%      -915   201,435     116   905   49.4%   9.2%     1.7 | average +15.8%, loss  +6.0 -
+static 50K, then daily-limit 50K, 250K Freedom, no offer                                      148,597   147,078  23.2%      -903   312,592   4,320   503   28.8%   5.6%     1.4 | average +16.4%, loss  +3.6 -
+static 50K, then daily-limit 50K, 250K Freedom, no offer, 1/4 gone                             64,624     4,771  46.1%      -915   199,521     116   905   49.4%   9.2%     1.7 | average +12.8%, loss  +6.0 -
+static 50K, then daily-limit 50K, static 150K, offer                                          153,108   158,331  22.9%      -903   309,295   4,531   503   28.8%   5.6%     1.4 | average +19.9%, loss  +3.3 -
+static 50K, then daily-limit 50K, static 150K, offer, 1/4 gone                                 72,211    20,932  44.6%      -914   208,463     116   905   48.8%   9.2%     1.7 | average +26.0%, loss  +4.6 -
+static 50K, then daily-limit 50K, static 150K, no offer                                       152,549   156,546  22.9%      -903   307,160   4,531   503   28.7%   5.6%     1.4 | average +19.5%, loss  +3.3 -
+static 50K, then daily-limit 50K, static 150K, no offer, 1/4 gone                              71,929    21,589  44.6%      -914   207,077     116   905   48.8%   9.2%     1.7 | average +25.5%, loss  +4.6 -
+static 50K, then static 50K, static 150K, no offer                                            150,538   154,702  22.5%      -902   303,054   4,585   503   28.1%   5.6%     1.4 | average +17.9%, loss  +2.9 -
+static 50K, then static 50K, static 150K, no offer, 1/4 gone                                   70,170    17,236  44.9%      -915   203,441     145   905   48.8%   9.2%     1.7 | average +22.5%, loss  +4.8 -
+static 50K, then static 50K, static 100K, no offer                                            144,001   150,952  22.4%      -902   288,617   4,649   503   28.1%   5.6%     1.4 | average +12.8%, loss  +2.8 -
+static 50K, then static 50K, static 100K, no offer, 1/4 gone                                   67,652    18,977  44.6%      -915   195,357     145   905   48.8%   9.2%     1.7 | average +18.1%, loss  +4.5 -
+static 50K, then static 100K, static 150K, no offer                                           152,223   157,716  22.9%      -902   304,166   4,434   503   28.8%   5.6%     1.4 | average +19.2%, loss  +3.4 -
+static 50K, then static 100K, static 150K, no offer, 1/4 gone                                  72,235    19,886  44.8%      -914   207,387     116   905   49.1%   9.2%     1.7 | average +26.1%, loss  +4.7 -
+static 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts, offer                162,915   163,625  22.9%      -902   339,633   4,253   503   28.8%   5.6%     1.4 | average +27.6%, loss  +3.3 -
+static 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts, offer, 1/4 gone       72,704     7,175  46.1%      -914   219,422     116   905   49.5%   9.2%     1.7 | average +26.9%, loss  +6.0 -
+static 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts, no offer             133,398   134,047  22.9%      -903   280,105   4,253   503   28.7%   5.6%     1.4 | average  +4.5%, loss  +3.4 -
+static 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts, no offer, 1/4 gone    58,898     5,237  46.0%      -914   182,803     116   905   49.6%   9.2%     1.7 | average  +2.8%, loss  +5.9 -
+daily-limit 50K, then monthly 50K, monthly 150K, offer                                        174,237   187,147  20.2%      -899   326,949   9,192   453   25.8%   5.6%     1.4 | average +36.5%, loss  +0.6 -
+daily-limit 50K, then monthly 50K, monthly 150K, offer, 1/4 gone                               86,775    59,805  40.2%      -914   221,456     445   805   44.5%   9.2%     1.7 | average +51.4%, loss  +0.1 better
+daily-limit 50K, then monthly 50K, monthly 150K, no offer                                     166,739   177,578  20.1%      -898   313,576   9,149   453   25.8%   5.6%     1.4 | average +30.6%, loss  +0.5 better
+daily-limit 50K, then monthly 50K, monthly 150K, no offer, 1/4 gone                            83,114    55,526  40.0%      -914   213,223     445   805   44.5%   9.2%     1.7 | average +45.0%, loss  -0.1 better
+daily-limit 50K, then daily-limit 50K, daily-limit 150K, offer                                193,167   202,918  20.5%      -899   373,251   8,248   453   25.9%   5.6%     1.4 | average +51.3%, loss  +0.9 -
+daily-limit 50K, then daily-limit 50K, daily-limit 150K, offer, 1/4 gone                       93,984    48,706  40.9%      -914   253,924     441   805   45.4%   9.2%     1.7 | average +64.0%, loss  +0.8 -
+daily-limit 50K, then daily-limit 50K, daily-limit 150K, no offer                             178,969   188,676  20.8%      -899   346,814   7,961   453   26.0%   5.6%     1.4 | average +40.2%, loss  +1.1 -
+daily-limit 50K, then daily-limit 50K, daily-limit 150K, no offer, 1/4 gone                    86,174    43,455  41.1%      -914   235,765     441   805   45.6%   9.2%     1.7 | average +50.4%, loss  +1.1 -
+daily-limit 50K, then daily-limit 50K, daily-limit 100K, offer                                168,363   179,434  20.4%      -899   317,519   8,556   453   25.8%   5.6%     1.4 | average +31.9%, loss  +0.8 -
+daily-limit 50K, then daily-limit 50K, daily-limit 100K, offer, 1/4 gone                       84,252    54,871  40.3%      -914   218,542     445   805   44.8%   9.2%     1.7 | average +47.0%, loss  +0.3 better
+daily-limit 50K, then daily-limit 50K, daily-limit 100K, no offer                             161,908   173,733  20.4%      -899   307,913   8,281   453   25.8%   5.6%     1.4 | average +26.8%, loss  +0.8 -
+daily-limit 50K, then daily-limit 50K, daily-limit 100K, no offer, 1/4 gone                    80,928    52,540  40.2%      -914   213,686     445   805   44.5%   9.2%     1.7 | average +41.2%, loss  +0.1 better
+daily-limit 50K, then daily-limit 50K, 250K Freedom, offer                                    190,055   198,679  20.6%      -899   366,267   7,835   453   26.1%   5.6%     1.4 | average +48.9%, loss  +1.0 -
+daily-limit 50K, then daily-limit 50K, 250K Freedom, offer, 1/4 gone                           91,477    53,708  40.9%      -914   245,717     434   805   45.5%   9.2%     1.7 | average +59.6%, loss  +0.8 -
+daily-limit 50K, then daily-limit 50K, 250K Freedom, no offer                                 179,195   189,094  20.6%      -899   343,086   7,679   453   26.0%   5.6%     1.4 | average +40.3%, loss  +1.0 -
+daily-limit 50K, then daily-limit 50K, 250K Freedom, no offer, 1/4 gone                        85,637    44,385  40.8%      -914   229,690     434   805   45.8%   9.2%     1.7 | average +49.4%, loss  +0.8 -
+daily-limit 50K, then daily-limit 50K, static 150K, offer                                     188,333   201,891  20.4%      -899   353,850   8,487   453   25.8%   5.6%     1.4 | average +47.5%, loss  +0.8 -
+daily-limit 50K, then daily-limit 50K, static 150K, offer, 1/4 gone                            95,726    70,756  40.2%      -914   243,857     434   805   44.9%   9.2%     1.7 | average +67.1%, loss  +0.2 better
+daily-limit 50K, then daily-limit 50K, static 150K, no offer                                  181,754   193,298  20.4%      -899   343,198   8,187   453   25.8%   5.6%     1.4 | average +42.4%, loss  +0.8 -
+daily-limit 50K, then daily-limit 50K, static 150K, no offer, 1/4 gone                         92,112    63,631  40.4%      -914   234,137     434   805   44.9%   9.2%     1.7 | average +60.7%, loss  +0.4 better
+daily-limit 50K, then static 50K, static 150K, offer                                          183,849   197,993  20.4%      -899   344,177   8,919   453   25.9%   5.6%     1.4 | average +44.0%, loss  +0.8 -
+daily-limit 50K, then static 50K, static 150K, offer, 1/4 gone                                 94,065    66,264  40.2%      -914   239,366     430   805   44.8%   9.2%     1.7 | average +64.2%, loss  +0.2 better
+daily-limit 50K, then static 50K, static 150K, no offer                                       177,377   190,926  20.5%      -899   332,848   8,595   453   26.0%   5.6%     1.4 | average +38.9%, loss  +0.9 -
+daily-limit 50K, then static 50K, static 150K, no offer, 1/4 gone                              90,993    64,288  40.1%      -914   231,981     434   805   44.6%   9.2%     1.7 | average +58.8%, loss  +0.1 better
+daily-limit 50K, then static 50K, static 100K, offer                                          176,416   189,827  20.2%      -899   326,936   9,048   453   25.8%   5.6%     1.4 | average +38.2%, loss  +0.7 -
+daily-limit 50K, then static 50K, static 100K, offer, 1/4 gone                                 90,666    68,553  40.3%      -914   229,799     430   805   44.8%   9.2%     1.7 | average +58.2%, loss  +0.3 better
+daily-limit 50K, then static 50K, static 100K, no offer                                       171,519   185,288  20.2%      -898   318,917   8,785   453   25.7%   5.6%     1.4 | average +34.3%, loss  +0.7 -
+daily-limit 50K, then static 50K, static 100K, no offer, 1/4 gone                              87,453    63,252  40.2%      -914   221,907     434   805   44.6%   9.2%     1.7 | average +52.6%, loss  +0.2 better
+daily-limit 50K, then static 100K, static 150K, offer                                         186,359   199,269  20.4%      -899   347,818   9,210   453   25.9%   5.6%     1.4 | average +46.0%, loss  +0.8 -
+daily-limit 50K, then static 100K, static 150K, offer, 1/4 gone                                95,364    71,763  40.2%      -914   238,925     430   805   45.0%   9.2%     1.7 | average +66.4%, loss  +0.2 better
+daily-limit 50K, then static 100K, static 150K, no offer                                      179,824   191,114  20.3%      -898   335,862   8,945   453   25.9%   5.6%     1.4 | average +40.8%, loss  +0.7 -
+daily-limit 50K, then static 100K, static 150K, no offer, 1/4 gone                             92,010    67,084  40.4%      -914   232,023     430   805   45.0%   9.2%     1.7 | average +60.6%, loss  +0.3 better
+daily-limit 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts, offer           184,202   191,154  20.6%      -899   358,512   7,852   453   25.9%   5.6%     1.4 | average +44.3%, loss  +1.0 -
+daily-limit 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts, offer, 1/4 go    89,055    48,445  40.6%      -914   240,169     445   805   45.3%   9.2%     1.7 | average +55.4%, loss  +0.5 better
+daily-limit 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts, no offer        150,505   154,968  20.5%      -899   295,674   7,811   453   25.9%   5.6%     1.4 | average +17.9%, loss  +0.9 -
+daily-limit 50K, then daily-limit 50K, daily-limit 150K, Consistency payouts, no offer, 1/4    71,738    35,722  40.9%      -914   198,075     445   805   45.3%   9.2%     1.7 | average +25.2%, loss  +0.9 -
+design: better in every reading and at both edges: static 25K, then daily-limit 50K, daily-limit 100K; static 25K, then daily-limit 50K, static 150K; static 25K, then static 50K, static 100K; static 25K, then static 100K, static 150K
+
+confirmation histories: 4 of 26 setups
+                                                                                              average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+to beat                                                                                       121,758   122,690  15.7%      -888   243,281   5,524   402   19.6%   3.8%     1.3
+to beat, 1/4 gone                                                                              65,099    46,328  29.5%      -905   170,521   2,391   553   32.8%   6.0%     1.4
+static 25K, then daily-limit 50K, daily-limit 100K, offer                                     138,923   139,271  15.8%      -888   271,375   5,561   402   19.8%   3.8%     1.3 | average +14.1%, loss  +0.2 better
+static 25K, then daily-limit 50K, daily-limit 100K, offer, 1/4 gone                            76,117    52,908  30.0%      -905   195,525   2,316   553   33.0%   6.0%     1.4 | average +16.9%, loss  +0.5 better
+static 25K, then daily-limit 50K, daily-limit 100K, no offer                                  132,924   134,051  15.9%      -888   263,057   5,550   402   19.7%   3.8%     1.3 | average  +9.2%, loss  +0.3 better
+static 25K, then daily-limit 50K, daily-limit 100K, no offer, 1/4 gone                         72,286    50,053  29.8%      -905   185,791   2,316   553   33.0%   6.0%     1.4 | average +11.0%, loss  +0.4 better
+static 25K, then daily-limit 50K, static 150K, offer                                          139,274   138,407  15.8%      -888   274,622   5,550   402   19.7%   3.8%     1.3 | average +14.4%, loss  +0.2 better
+static 25K, then daily-limit 50K, static 150K, offer, 1/4 gone                                 77,393    57,445  29.8%      -904   197,419   2,316   553   32.8%   6.0%     1.4 | average +18.9%, loss  +0.4 better
+static 25K, then daily-limit 50K, static 150K, no offer                                       138,771   138,207  15.8%      -888   275,457   5,578   402   19.7%   3.8%     1.3 | average +14.0%, loss  +0.2 better
+static 25K, then daily-limit 50K, static 150K, no offer, 1/4 gone                              77,106    56,799  29.8%      -905   197,680   2,316   553   32.9%   6.0%     1.4 | average +18.4%, loss  +0.3 better
+static 25K, then static 50K, static 100K, no offer                                            132,325   132,430  15.8%      -888   258,720   5,484   402   19.7%   3.8%     1.3 | average  +8.7%, loss  +0.2 better
+static 25K, then static 50K, static 100K, no offer, 1/4 gone                                   74,250    57,731  29.9%      -904   189,125   2,260   553   32.9%   6.0%     1.4 | average +14.1%, loss  +0.4 better
+static 25K, then static 100K, static 150K, no offer                                           139,686   140,582  16.0%      -889   272,264   5,375   402   19.9%   3.8%     1.3 | average +14.7%, loss  +0.3 better
+static 25K, then static 100K, static 150K, no offer, 1/4 gone                                  77,991    57,146  29.9%      -905   203,140   2,248   553   33.2%   6.0%     1.4 | average +19.8%, loss  +0.5 better
+confirmation: better in every reading and at both edges: static 25K, then daily-limit 50K, daily-limit 100K; static 25K, then daily-limit 50K, static 150K; static 25K, then static 50K, static 100K; static 25K, then static 100K, static 150K
+
+pass everywhere, by the design histories' average without the offer (mean of both edges):
+  static 25K, then static 100K, static 150K                                                    106,695
+  static 25K, then daily-limit 50K, static 150K                                                106,388
+  static 25K, then daily-limit 50K, daily-limit 100K                                           104,056
+  static 25K, then static 50K, static 100K                                                      99,009
+
+the choice: static 25K, then static 100K, static 150K
