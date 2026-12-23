@@ -84,11 +84,11 @@ run monthly $K python3 -I monthly_report.py "$FD" $O/results_monthly_k05
 run be_r10 $K python3 -I be_test.py "$FD" $O/results_be_r10
 for X in evals150 eval_speed plan_extra; do run be_r10_$X $K python3 -I be_test.py "$FD" $O/results_be_r10 $X; done
 run month18 bash -c "python3 -I month18_mnq.py $O > $O/month18.txt"
-# the indicator from the committed v2.7.5 files (commit d55e5f4): must give the committed v2.7.6 files exactly
-git checkout d55e5f4 -- ../../indicators/onr_book.pine ../../indicators/onr_book_addon50.pine
-run make_v276 $K python3 -I make_v276.py ../.. "$FD"
-run indicator_diff git diff HEAD --exit-code -- ../../indicators/onr_book.pine ../../indicators/onr_book_addon50.pine
-git reset -q HEAD -- ../../indicators/onr_book.pine ../../indicators/onr_book_addon50.pine   # checkout staged v2.7.5: unstage
+# the retired indicator v2.7.6 from the committed v2.7.5 files (commit d55e5f4), in a folder of its own: must give the two files in indicators/legacy exactly
+OLD=$(mktemp -d); mkdir -p "$OLD/indicators" "$OLD/backtest"; ln -s "$PWD" "$OLD/backtest/onr"
+for F in onr_book onr_book_addon50; do git show "d55e5f4:indicators/$F.pine" > "$OLD/indicators/$F.pine"; done
+run make_v276 $K python3 -I make_v276.py "$OLD" "$FD"
+for F in onr_book onr_book_addon50; do run "indicator_diff_$F" cmp "$OLD/indicators/$F.pine" "../../indicators/legacy/${F}_v2.7.6.pine"; done
 # the website: v39's 39 files (with the checks of the indicator's quoted figures), then v40's Research page
 run site_v39 python3 -I site_v39.py $O/results_site_v39
 run site_v40 python3 -I site_v40.py $O/results_site_v40 site_v40

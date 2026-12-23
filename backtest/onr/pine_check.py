@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """The indicator's own code against the backtest, trade by trade (pine_run.py runs the Pine file, r60_sim.py is the plan's simulator).
 
-usage: ONR_OD_K=0.05 python3 -I pine_check.py DATA_DIR PINE_FILE years|states|panel OUT_FILE [part of the settings, e.g. 0/4]
+usage: ONR_OD_K=0.05 python3 -I pine_check.py DATA_DIR PINE_FILE years|states OUT_FILE [part of the settings, e.g. 0/4]
   years   the whole history (Dec 2019 - Nov 2026) for every account size, evaluation and funded: side, contracts, entry price,
           exit price and dollars of every trade
   states  random accounts in the middle of their life (profit, best day, highest profit, payouts): the size, the stop, the target
           and which funded trades still fit the day's budget
-  panel   the panel's lines for a set of accounts, to read
+(the panel: pine_panel.py)
 """
 import os
 import sys
@@ -28,11 +28,11 @@ def settings(meta):
     """(name, inputs, row of the simulator); the newer sizes only if the file knows them"""
     size = meta["Account size"]["options"]
     out = [(f"Lucid {s}K", {"Prop firm": "Lucid Flex", "Account size": f"{s}K"}, r) for s, r in LUCID.items()]
-    out += [(f"Topstep monthly {s}K", {"Prop firm": "Topstep", "Account size": f"{s}K"}, r) for s, r in MONTHLY.items()]
-    out += [(f"Topstep static {s}K", {"Prop firm": "Topstep", "Account size": z}, r) for s, r in STATIC.items() for z in ("25K" if s == 25 else f"{s}K Static",) if z in size]
     dll = next((t for t in meta if t.startswith("Daily loss limit")), None)
+    out += [(f"Topstep monthly {s}K", dict({"Prop firm": "Topstep", "Account size": f"{s}K"}, **({dll: False} if dll else {})), r) for s, r in MONTHLY.items()]
+    out += [(f"Topstep static {s}K", {"Prop firm": "Topstep", "Account size": z}, r) for s, r in STATIC.items() for z in ("25K" if s == 25 else f"{s}K Static",) if z in size]
     if dll:
-        out += [(f"Topstep monthly {s}K, daily limit", {"Prop firm": "Topstep", "Account size": f"{s}K", dll: float(r[M.E_DLL])}, r) for s, r in DAILY.items()]
+        out += [(f"Topstep monthly {s}K, daily limit", {"Prop firm": "Topstep", "Account size": f"{s}K", dll: True}, r) for s, r in DAILY.items()]
     return out
 
 
@@ -135,12 +135,15 @@ def main():
         jobs = []
         for name, inp, T in S:
             jobs += [(name + ", evaluation", dict(inp, Phase="EVAL"), T, "EVAL", False, False), (name + ", funded", dict(inp, Phase="FUNDED"), T, "FUNDED", False, False)]
-        orb = next(t for t in meta if "5-minute ORB" in t)
+        orb = next((t for t in meta if "5-minute ORB" in t), None)
         skip = next(t for t in meta if "skip the overnight trade" in t)
         name, inp, T = next(x for x in S if x[0] == "Topstep monthly 50K")
-        on = next(o for o in meta[orb]["options"] if o.startswith("On"))
-        jobs.append((name + ", funded, ORB on", dict(inp, Phase="FUNDED", **{orb: on}), T, "FUNDED", True, False))
-        jobs.append((name + ", funded, ORB on, overnight skipped", dict(inp, Phase="FUNDED", **{orb: on, skip: True}), T, "FUNDED", True, True))
+        if orb:
+            on = next(o for o in meta[orb]["options"] if o.startswith("On"))
+            jobs.append((name + ", funded, ORB on", dict(inp, Phase="FUNDED", **{orb: on}), T, "FUNDED", True, False))
+            jobs.append((name + ", funded, ORB on, overnight skipped", dict(inp, Phase="FUNDED", **{orb: on, skip: True}), T, "FUNDED", True, True))
+        else:
+            jobs.append((name + ", funded, overnight skipped", dict(inp, Phase="FUNDED", **{skip: True}), T, "FUNDED", False, True))
         for q, (name, inp, T, ph, o, s) in enumerate(jobs):
             if q % b != a:
                 continue
@@ -172,7 +175,7 @@ def main():
                 peak = float(round(rng.uniform(0, 3 * mll), 2))
                 st = (float(round(rng.uniform((0 if npay else peak - mll), peak), 2)), peak, npay)
                 more = {names["P&L now"]: st[0], names["Highest"]: st[1], names["Payouts taken"]: npay}
-            i0, i1 = first[k], first[k + 6]
+            i0, i1 = first[k], first[k + 6] + 1                      # one bar more: a trade cut off by a shortened session is closed at the next session's first bar
             W = P.run(text, nq.cut(i0, i1), sec, dict(inp, Phase=ph, **more))
             only = set(days[k:k + 6])
             n, bad = compare(W, D, days[k:k + 6] if False else days, T, ph, only=only, st=st)

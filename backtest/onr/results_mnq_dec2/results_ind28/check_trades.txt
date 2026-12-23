@@ -1,0 +1,34 @@
+pine_check.py years, on the committed indicators/onr_book.pine v2.8: each setting's trades by the indicator's own code against the backtest, Dec 2019 - Nov 2026
+Lucid 25K, evaluation                                       1411 trades, 0 days differ, sum $55,219.50
+Lucid 50K, evaluation                                       1411 trades, 0 days differ, sum $97,467.50
+Lucid 100K, evaluation                                      1411 trades, 0 days differ, sum $157,401.50
+Lucid 150K, evaluation                                      1411 trades, 0 days differ, sum $263,395.50
+Topstep monthly 50K, evaluation                             1411 trades, 0 days differ, sum $103,187.50
+Topstep monthly 100K, evaluation                            1411 trades, 0 days differ, sum $152,379.50
+Topstep monthly 150K, evaluation                            1411 trades, 0 days differ, sum $232,220.00
+Topstep static 25K, evaluation                              1411 trades, 0 days differ, sum $52,740.50
+Topstep static 50K, evaluation                              1411 trades, 0 days differ, sum $75,379.00
+Topstep static 100K, evaluation                             1411 trades, 0 days differ, sum $170,622.50
+Topstep static 150K, evaluation                             1411 trades, 0 days differ, sum $213,763.00
+Topstep monthly 50K, daily limit, evaluation                1411 trades, 0 days differ, sum $97,335.50
+Topstep monthly 100K, daily limit, evaluation               1411 trades, 0 days differ, sum $152,379.50
+Topstep monthly 150K, daily limit, evaluation               1411 trades, 0 days differ, sum $232,220.00
+Topstep monthly 50K, funded, overnight skipped              2375 trades, 0 days differ, sum $164,058.84
+Lucid 25K, funded                                           2549 trades, 0 days differ, sum $82,259.35
+Lucid 50K, funded                                           2620 trades, 0 days differ, sum $170,646.23
+Lucid 100K, funded                                          2620 trades, 0 days differ, sum $262,031.91
+Lucid 150K, funded                                          2643 trades, 0 days differ, sum $381,947.37
+Topstep monthly 50K, funded                                 2625 trades, 0 days differ, sum $167,193.20
+Topstep monthly 100K, funded                                2625 trades, 0 days differ, sum $261,015.12
+Topstep monthly 150K, funded                                2657 trades, 0 days differ, sum $373,406.42
+Topstep static 25K, funded                                  2259 trades, 0 days differ, sum $70,484.42
+Topstep static 50K, funded                                  2323 trades, 0 days differ, sum $147,495.88
+Topstep static 100K, funded                                 2298 trades, 0 days differ, sum $288,504.03
+Topstep static 150K, funded                                 2366 trades, 0 days differ, sum $422,495.35
+Topstep monthly 50K, daily limit, funded                    2323 trades, 0 days differ, sum $147,495.88
+Topstep monthly 100K, daily limit, funded                   2625 trades, 0 days differ, sum $261,015.12
+Topstep monthly 150K, daily limit, funded                   2657 trades, 0 days differ, sum $373,406.42
+
+pine_check.py states: 400 random accounts in the middle of their lives
+EVAL: 188 random accounts, 850 trades compared, 0 days differ
+FUNDED: 212 random accounts, 1334 trades compared, 0 days differ

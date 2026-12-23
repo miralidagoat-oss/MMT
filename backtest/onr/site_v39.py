@@ -32,8 +32,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results_mnq_dec2")
 PO = os.path.join(RES, "results_plan_orb")
 R7 = os.path.join(RES, "results_r7_k05")
-PINE = {e: open(os.path.join(HERE, "..", "..", "indicators", f), encoding="utf-8").read()
-        for e, f in (("main", "onr_book.pine"), ("addon", "onr_book_addon50.pine"))}
+PINE = {e: open(os.path.join(HERE, "..", "..", "indicators", "legacy", f), encoding="utf-8").read()      # v39 shows v2.7.6, retired by v2.8
+        for e, f in (("main", "onr_book_v2.7.6.pine"), ("addon", "onr_book_addon50_v2.7.6.pine"))}
 SLIPS = (("0", "No slippage"), ("0.75", "0.75 tick on every fill"), ("1", "1 tick on every fill"))
 
 # version key, plan_orb.py's name, label, Lucid 50K rule, the ORB leg, the 150K / 50K range rule, shown in the page's table

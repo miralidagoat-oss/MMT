@@ -471,13 +471,13 @@ SIMPLE = {"math.max": "max", "math.min": "min", "math.abs": "abs", "math.sqrt": 
           "dayofmonth": "R.dayofmonth", "dayofweek": "R.dayofweek", "array.new": "R.anew", "array.from": "R.afrom", "array.push": "R.apush", "array.shift": "R.ashift", "array.size": "len",
           "array.get": "R.aget", "array.set": "R.aset", "array.avg": "R.aavg", "color.new": "R.colnew", "box.new": "R.boxnew", "line.new": "R.linenew", "label.new": "R.labelnew", "box.set_right": "R.setright",
           "line.set_x2": "R.setx2", "table.new": "R.tablenew", "table.cell": "R.cell", "table.merge_cells": "R.merge", "table.clear": "R.clear", "alert": "R.alert", "alertcondition": "R.acond",
-          "plot": "R.plot", "indicator": "R.indicator", "ticker.modify": "R.modify", "input.string": "R.in_string", "input.float": "R.in_float", "input.int": "R.in_int", "input.bool": "R.in_bool", "input.symbol": "R.in_symbol"}
-VALUES = {"timeframe.isminutes": "True", "timeframe.multiplier": "R.tf", "syminfo.tickerid": "'CHART'", "barstate.islast": "R.last", "timenow": "R.now", "format.mintick": "'mintick'",
+          "plot": "R.plot", "indicator": "R.indicator", "str.split": "R.split", "str.length": "len", "str.contains": "R.contains", "ticker.modify": "R.modify", "input.string": "R.in_string", "input.float": "R.in_float", "input.int": "R.in_int", "input.bool": "R.in_bool", "input.symbol": "R.in_symbol"}
+VALUES = {"timeframe.isminutes": "True", "timeframe.multiplier": "R.tf", "syminfo.tickerid": "'CHART'", "syminfo.ticker": "R.ticker", "barstate.islast": "R.last", "timenow": "R.now", "format.mintick": "'mintick'",
           "alert.freq_once_per_bar_close": "'bar'", "barmerge.lookahead_on": "'on'", "backadjustment.on": "'on'", "dayofweek.sunday": "1", "dayofweek.monday": "2", "dayofweek.tuesday": "3", "dayofweek.wednesday": "4",
           "dayofweek.thursday": "5", "dayofweek.friday": "6", "dayofweek.saturday": "7"}
 WORDS = {"color": "white gray red lime yellow orange aqua navy purple green blue teal silver black maroon olive fuchsia", "size": "tiny small normal large huge auto",
          "position": "top_right top_left top_center middle_left middle_center middle_right bottom_left bottom_center bottom_right",
-         "label": "style_label_up style_label_down style_none", "plot": "style_linebr style_line"}
+         "label": "style_label_up style_label_down style_none", "plot": "style_linebr style_line", "text": "align_left align_center align_right align_top align_bottom"}
 
 
 class Gen:
@@ -594,12 +594,14 @@ class Gen:
                 return "float" if "float" in pos else "int"
             if n in ("math.sqrt", "array.avg", "input.float", "float"):
                 return "float"
-            if n in ("math.floor", "math.ceil", "math.round", "int", "timestamp", "hour", "minute", "year", "month", "dayofmonth", "dayofweek", "array.size", "input.int"):
+            if n in ("math.floor", "math.ceil", "math.round", "int", "timestamp", "hour", "minute", "year", "month", "dayofmonth", "dayofweek", "array.size", "str.length", "input.int"):
                 return "int"
-            if n in ("na", "input.bool"):
+            if n in ("na", "input.bool", "str.contains"):
                 return "bool"
             if n in ("str.tostring", "str.format_time", "input.string", "input.symbol", "ticker.modify"):
                 return "string"
+            if n == "str.split":
+                return "array_string"
             if n in ("array.get", "array.shift"):
                 t = pos[0]
                 if not (isinstance(t, str) and t.startswith("array_")):
@@ -936,6 +938,7 @@ def translate(text):
 
 class Bars:
     """one feed: New York wall-clock minutes and prices"""
+    ticker = "NQ1!"
 
     def __init__(self, t, o, h, l, c, tf):
         self.t, self.tf = np.asarray(t, np.int64), tf
@@ -967,7 +970,7 @@ class Now:
 class Runtime:
     def __init__(self, W, bars, last=True):
         self.W, self.b, self.B, self.tf, self.n = W, bars, Now(), bars.tf, len(bars.t)
-        self.last, self.now = False, 0
+        self.last, self.now, self.ticker = False, 0, bars.ticker
         self.want_last = last
         self.secarr, self.i = [], -1
         for k in ("string", "float", "int", "bool", "symbol"):
@@ -1037,6 +1040,14 @@ class Runtime:
     @staticmethod
     def aavg(a):
         return sum(a) / len(a)
+
+    @staticmethod
+    def split(s, by):
+        return s.split(by)
+
+    @staticmethod
+    def contains(s, x):
+        return x in s
 
     @staticmethod
     def timestamp(tz, y, m, d, h, mi):

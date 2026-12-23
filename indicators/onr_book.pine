@@ -1,233 +1,124 @@
 //@version=6
-indicator("ONR Book v2.7.6 - Lucid Flex / Topstep (overnight reversion + opening drive)", shorttitle = "ONR Book", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
+indicator("ONR Book v2.8 - Lucid Flex / Topstep (overnight reversion, opening drive, first hour)", shorttitle = "ONR Book", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
 
 // =====================================================================================================================
-// ONR BOOK v2.7.6 (2026-12-03). Chart: NQ1! or MNQ1!, 1-5 minute bars, 24h (ETH) session. Sizes in MNQ ($2/pt).
-// v2.7.6: the panel line "Next Topstep Combine" says 150K at your plan's Topstep 150K step whatever NQ's range: the
-//          150K / 50K range rule (50K while the NQ ADR is below 151) is gone, and YOUR PLAN below quotes the plan with
-//          this edition's defaults (the ORB leg on Auto). In the plan's backtest (backtest/onr/plan_orb.py) the rule
-//          could act only while NQ's 14-day range was below 151 points (114 sessions in the data, 108 of them Dec 2019
-//          - Sep 2021, the last on May 23 2024). It changed 154 of 205 starts: 113 made more (typically $325), 41 made
-//          less, 30 of them more than $10k less (up to $166.7k: in the worst four the 50K accounts it bought held all 5
-//          of Topstep's funded slots and all 5 waiting places to the end, so they bought 1 or 2 150K Combines in 3
-//          years instead of 80 to 99; backtest/onr/plan_orb_trace.py); on average it cost $16.3k a start.
-// v2.7.5: no rule changed. Every backtest figure below, in the tooltips and the panel, and the live alarm bands are now
-//          from your original 5-minute MNQ file and S&P 500 futures file (v2.7.4's came from a rebuild on full-size NQ
-//          1-minute data: Topstep 50K $83.1k a year there against $69.1k here, Lucid 50K $70.4k against $60.6k, your
-//          plan's 3 years $334.9k against $248.3k), drive 0.05, the eval-width and news-skip pass rates included
-//          (backtest/onr README, "Your original MNQ file"). v2.7.4: the 09:35 opening drive (eval trigger 2, the funded
-//          pyramid and the IB's drive side) fires when the first 5 minutes move at least 0.05 ADR (0.10 before). YOUR
-//          PLAN is the plan of Dec 1 2026.
-// ACCOUNT: Lucid Flex 25K / 50K / 100K / 150K or Topstep 25K / 50K / 100K / 150K (inputs "Prop firm" and "Account size",
-//          default Topstep 50K; TOPSTEP below). The $ amounts below are for 25K; every one scales
-//          with the account's max loss (x2 at 50K, x3 at 100K, x4.5 at 150K). Target, qualifying day and payout cap
-//          follow the firm's table. At Lucid 50K: stop <= $1,200, day budget $1,200, qualifying day $150, payout cap $2,000.
-// EVAL   : ONE bracket trade per day, first trigger that fires:
-//            1) overnight reversion at 18:10 on signal nights (exit 09:30); skipped into Thursday / first-Friday 08:30 news
-//            2) else the 09:35 opening drive (first 5 min >= 0.05 ADR, exit 16:00); not on half days (13:00 ET halt)
-//          Stop <= $600 INCLUDING commission, target <= 40% of the profit target (50% with the add-on and at Topstep),
-//          contracts = round(($stop + $target) / (width x ADR x $2)).
-// FUNDED : trades in priority order under a day risk budget = min($600, cushion - $10), N MNQ per leg:
-//            1) overnight reversion 18:10 -> 09:30, stop 0.5 ADR, no target. v2.7.1 input "FUNDED / LIVE: skip the
-//               overnight trade" (off by default): funded and live accounts then skip it and its risk stays free
-//            2) opening-drive pyramid 09:35: stop 0.35 ADR, add N at +0.15 ADR (stop -> breakeven), trail 0.25 ADR, exit 16:00
-//            3) v2.7: 5-minute ORB 09:35 (input "FUNDED: 5-minute ORB leg"; Auto = Topstep 50K and 150K XFAs once the
-//               PLAN box is ticked, v2.7.2): in the direction of the first 5 minutes when that move is >= 0.05
-//               ADR, stop 0.10 ADR, target 1 ADR, exit 16:00.
-//               It always faces the pyramid's way (the same 5 minutes and, since v2.7.4, the same 0.05 ADR bar)
-//            4) initial-balance breakout: stop order 1 tick beyond the 09:30-10:30 range, live 10:30-13:00, stop 0.25 /
-//               target 0.5 ADR; on a 09:35-drive day only on the drive's side (else both sides, OCO). While an ORB
-//               trade is open, the IB side against it waits: placed once that trade closes, or cancelled for the day
-//               if the price reaches it first (an IB fill never opposes the ORB trade)
-//          No 09:35 / 10:30 entries on US holiday half-sessions and early closes. Good Friday has no session, except
-//          when the jobs report falls on it (2021, 2023 and 2026 in your file; next in 2034): CME then halts at 09:15
-//          ET, before the 09:30 exit, so close an overnight trade by 09:10 ET (panel; alert at 09:05). The backtest
-//          exits it at 09:15, the session's last bar.
-//          N ("Auto", default) = round(350 / ADR) per $1,000 of max loss. At 50K that is round(700 / ADR): 1 MNQ above a
-//          467-point range, 2 MNQ at 280-467, 3 MNQ at 200-280, more below 200 (cap by size: Lucid 10 / 20 / 30 / 40 MNQ,
-//          Topstep 6 / 10 / 10). When eligible (Lucid: 5 qualifying days; P&L >= $1,000 at every size, and up since the
-//          last payout) request the MAXIMUM allowed: 50% of profit up to the size's cap. Abandon the account if the
-//          cushion falls below $200. LUCID: CLOSE it right after its 4th payout (input "LUCID FUNDED: payout plan"):
-//          after a 5th payout Lucid moves you to a live account and closes every sim account, funded and evals.
-// LIVE   : a LucidLive account (Phase LIVE) trades the FUNDED plan exactly. Its drawdown, the size's max loss (50K:
-//          $2,000), trails the end-of-day P&L from $0 and locks at +$100 once live profit reaches it; no consistency
-//          rule, payouts any day. Withdraw nothing before the lock (a payout locks it at once), then everything above
-//          the max loss + $100, keeping that cushion. Stop trading it below a $200 cushion; once no live account is
-//          left, Lucid lets you buy evals again after 2 weeks. Lucid only: a Topstep live account is not modelled.
-// TOPSTEP: input "Prop firm" = Topstep. Trading Combine = Phase EVAL, Express Funded Account (XFA) = Phase FUNDED. At
-//          50K / 100K / 150K the trades and every $ limit are the same as at Lucid (the same profit target and max
-//          loss); 25K differs (below). What changes, exactly as in the backtests (backtest/onr/topstep_sim.py and
-//          topstep25k.py; Topstep's help centre, read Nov 20 2026):
-//          - 50K / 100K / 150K: the max loss stops trailing at the start balance ($0; Lucid +$100), and in an XFA it is
-//            $0 after any payout;
-//          - Combine: each day's target is capped at 50% of the profit target (the add-on setting; nothing to buy at
-//            Topstep); it passes at the target with the best day <= 55% of the profit; at most 50 / 100 / 150 MNQ;
-//          - XFA, Standard payouts (recommended): 5 winning days of $150 or more at every size, then 50% of the
-//            balance up to $2,000 / $3,000 / $5,000. Consistency payouts: 3 traded days with no day above 40% of the
-//            profit since the last payout, then 50% of the balance up to $3,000 / $4,000 / $6,000. The panel asks for a
-//            payout once the XFA is $1,000 up and up since the last payout, as at Lucid;
-//          - no payout limit: an XFA trades until it fails;
-//          - funded legs at most 6 / 10 / 10 MNQ: the backtest's assumption for Topstep's Scaling Plan, whose table could
-//            not be read. Check your XFA's limit: one direction can hold up to 3 N at once (pyramid 2 N + IB N), 4 N with
-//            the ORB leg; the panel shows it.
-//          - 25K is Topstep's "Labs $25K Static" account: $2,000 target; a STATIC $1,000 max loss (it never trails; $0
-//            after the first XFA payout); a $500 daily loss limit in the Combine and the XFA, which the plan meets by
-//            capping each day's risk at $500 (the eval stop, commission included, and the funded day budget; $600
-//            otherwise at 25K); at most 20 MNQ (funded legs at most 6); XFA payout cap $4,000 on either path. The
-//            Combine costs $75 once, expires 90 days after purchase and cannot be reset; up to 5 can be bought a month.
-//          Topstep may call a trader up to a live account at its discretion, which closes every XFA: not modelled.
-//          BACKTEST on your MNQ file with the S&P 500 futures input, the last 5 years (Nov 15 2021 - Nov 20 2026),
-//          drive 0.05, 5 XFAs + 5 Combines, Standard payouts, No Activation Fee path: about $69.1k a year at 50K (worst
-//          full year +$49.4k), $91.0k at 100K (+$60.9k), $177.9k at 150K (+$88.1k); Consistency payouts $37.5k / $46.5k
-//          / $81.0k. A best case: the call-up to live is not in it. 25K ($75 Combines, at most 5 a month): Standard
-//          payouts $25.2k a year (worst full year +$4.0k), Consistency $28.2k (+$6.0k); Lucid 25K with the add-on made
-//          $31.4k (+$23.5k), with the 40% rule $32.0k (+$20.1k).
-//          v2.7 ORB LEG (round 7 of the research: 13 published strategy families, 1,556 settings, picked on 2019-2022
-//          and judged once on 2023-2026; the 5-minute ORB passed), the same test at drive 0.05 (rerun on your MNQ file
-//          Dec 2 2026), net a year without -> with it: 50K $69.1k -> $97.5k (worst full year +$49.4k -> +$57.9k;
-//          2023-26 $69.2k -> $96.6k; 1 tick of slippage on every fill $62.4k -> $89.2k); 150K $177.9k -> $208.6k (worst
-//          full year +$88.1k -> +$108.7k; 1 tick $158.2k -> $226.7k); 25K $25.2k -> $29.5k (1 tick $23.1k -> $22.5k);
-//          100K $91.0k -> $148.1k (worst full year +$60.9k -> +$102.0k). At 0.05 the leg's gain passes rule 5Y at all
-//          four Topstep sizes on this input (the S&P 500 CFD input was not rerun); Auto still turns it on at 50K and
-//          150K only. Lucid 50K (5 funded + 5 evals): 40% rule $60.6k -> $67.0k (2023-26 $58.3k -> $64.7k), add-on
-//          $57.8k -> $66.6k: on this input it passes rule 5Y at Lucid too, but Auto keeps it off there: Auto's choice
-//          also needs the S&P 500 CFD input, not rerun at 0.05 (On turns it on). backtest/onr/r7_accounts.py and
-//          r7_v27.py (results_mnq_dec2/results_r7_k05).
-//          v2.7.1 CHECKS of two proposals (another assistant, Nov 27 2026; backtest/onr/check_proposals.py,
-//          r7_skip.py):
-//          - "skip the overnight trade in funded accounts": the overnight leg alone is weak in almost every year
-//            (Nasdaq-100 CFD 2011-2019 $0.79 a trade at 1 MNQ). At drive 0.05, 5 funded + 5 evals, last 5 years, net a
-//            year keeping -> skipping it: Topstep 50K $69.1k -> $64.4k (worst full year +$49.4k -> +$45.1k; Dec 2019 -
-//            Nov 2021 $94.1k -> $72.6k); with the ORB leg $97.5k -> $92.7k (Dec 2019 - Nov 2021 $97.5k -> $82.8k);
-//            Lucid 50K 40% rule $60.6k -> $55.0k, add-on $57.8k -> $52.0k. Without the ORB leg it fails rule 5Y in
-//            every account, and with the ORB leg skipping makes less in both windows in every account too: an option,
-//            off by default;
-//          - "the ORB lost before 2021": not this rule on NQ. Nasdaq-100 CFD 2011-2020 +0.33R a trade, t 4.1, 9 of 10
-//            years up (+0.22R at 1 tick of slippage); real NQ futures Jan 2017 - Jun 2019 +0.29R a trade, t 1.9, 3 of 3
-//            years up (backtest/onr/nq1719.py); it loses on the S&P 500 CFD after costs. Kept on (Auto).
-// ADR = average 09:30-16:00 NQ range of the last 14 full sessions.
-// CHART  : every trade is drawn like TradingView's position tool, from its entry bar to its exit bar: red box = entry to
-//          stop, green box = entry to target, gray line = entry. A BUY / SELL label marks each entry and a label with
-//          the result in $ (commission included) marks each exit; trades acting on the same bar share one label, one
-//          line each (an exit label is coloured by their total). Hover a label for the prices. Trades with no fixed
-//          target (funded overnight trade, pyramid) have no green box; the pyramid's moving stop is the orange line and
-//          its add is marked ADD. Purple lines = IB stop orders waiting to fill; a gray line = an IB side held
-//          back while an ORB trade is open.
-// SEVERAL ACCOUNTS: one copy of this indicator per account (its own inputs). All copies always hold the same direction,
-//          so copy-trading never creates opposing positions across accounts (Lucid prohibits that). Until v2.7.4 a copy
-//          running the ORB leg and one without it could face opposite ways on a rare day (an IB fill against an open
-//          ORB trade); since the drive and the ORB share the 0.05 ADR bar, the ORB only trades on drive days, when the
-//          IB is placed on the drive's side alone, so they always agree. Lucid allows 10 accounts per household, at most
-//          5 of them funded: keep the 5 funded slots full from 5 evals behind them. Topstep allows up to 5 XFAs at once:
-//          the same plan, 5 XFAs with 5 Combines behind them. Copiers and bots (the firms' pages, read Dec 1 2026):
-//          Lucid permits trade copiers and automated systems (you carry any software error); Topstep allows a copier
-//          across your own XFAs and bots through its API, but all trading must come from your own device (no VPS, VPN
-//          or remote server) and the API is not for live funded accounts; Tradeify allows copying across your own
-//          accounts and a bot only if you prove you own it, not the same bot across firms. No firm allows hedging across
-//          accounts. Accounts of different sizes need their own contract counts (this panel's per account).
-// YOUR PLAN (Dec 1 2026; backtest/onr/friend_ladder8.py, README "Your plan"): your friend's order of steps. Months 0-9:
-//          one Lucid 25K eval ($50.30, 40% rule) every 7 trading days, paid from your pocket until the business's spare
-//          cash (90% of each payout, 30% of that set aside for tax, minus what the business paid for evals) first
-//          reaches $2,000, then by the business (the pocket only fills a gap under $90). The steps ("5 open" = 5 of
-//          that firm's accounts at its current size, evals and funded together): Topstep 25K Combines ($75, at most 5 a
-//          month) once Lucid has 5 open; Lucid 50K once Topstep has 5 open and $3,000 is spare; Topstep 50K once Lucid
-//          has 5 open at 50K and $3,000; Lucid 150K once Topstep has 5 open at 50K and $5,400; Topstep 150K once Lucid
-//          has 5 open at 150K and $5,400 (tick the PLAN box then: Topstep's size is then 150K whatever NQ's range, and
-//          on Auto the ORB leg starts in Topstep 50K / 150K XFAs). Each firm runs 5 funded + 5 evals once Topstep has 5
-//          open: at most 20 accounts at once, 10 funded. At 25K the business buys with $90 spare (Topstep: $500 left
-//          after the price); at 50K / 150K it keeps $3,000 / $5,400 after the price and buys that firm's 25K when that
-//          blocks. Nothing open and nothing affordable: the pocket starts again. Backtest on your MNQ file with the S&P
-//          500 futures input, drive 0.05, 205 starts every 5 sessions Dec 2019 - Nov 2023, 36 months each, with this
-//          edition's defaults (Lucid 50K evals on the 40% rule at $88.20, the ORB leg on Auto;
-//          backtest/onr/plan_orb.py): your pocket typically $805 (1 start in 10 above $1,408), 1.0% went broke (the
-//          business ran dry and the pocket started again); typical years 1 / 2 / 3 after tax $9.3k / $116.8k / $148.7k,
-//          $266.6k in 3 years (weak tenth $150.0k). Spare cash typically reaches $15k / $30k / $50k / $100k at months
-//          12.5 / 15.2 / 17.2 / 21.4. The 52 held-out starts (Dec 2022 - Nov 2023): $236.2k, 1.9% broke. At 1 tick of
-//          slippage on every fill: $228.8k (weak tenth $114.4k), 2.0% broke, held-out $192.1k with 5.8% broke (the same
-//          shares go broke without the ORB leg). Start by start the ORB leg made more than the same plan without it in
-//          150 of 205 starts, by a median $19.5k in 3 years (157 and $28.9k at 1 tick). Without it (the book's three
-//          legs; friend_ladder8.py, with the add-on at Lucid 50K): $248.3k (weak tenth $131.6k; $194.6k at 38% tax),
-//          held-out $219.3k. At Lucid 50K the 40% rule and the add-on make no real difference (with the ORB leg the
-//          add-on was ahead in 125 of 205 starts; the median difference was $282 in 3 years). Tradeify from month 12
-//          (without the ORB leg): $347.1k typical (bad tenth $154.2k), but 6.3% broke against 1.0%, so it is left out.
-//          The funded pause of Dec 1 (README "Your original MNQ file") is not in these figures.
-// LUCID BACKTEST at 50K on your MNQ file with the S&P 500 futures input, the last 5 years (Nov 15 2021 - Nov 20 2026;
-//          5-minute bars, as recorded), drive 0.05, $1.00 commission, after Lucid's 10%, evals at $88.20 (a
-//          discount-code price; $98.20 with the add-on's $10): 38.4% of evals pass (37.4% with the 50% add-on) and the
-//          first payout comes a median 49 days after the first eval (51). 5 funded + 5 evals, each account closed after
-//          its 4th payout: about $60.6k a year ($57.8k with the add-on), every full year positive, worst 12 months
-//          +$2.9k (+$4.3k), longest payout wait 8.4 months (8.6). At 0.05 the add-on no longer pays for itself. Taking
-//          5th payouts and going live instead: $60.6k a year ($58.5k with the add-on), about the same as closing; going
-//          live rests on this backtest's simple model of a live account. Lucid's risk team decides who goes live and
-//          may move a trader for other reasons, such as total payouts. Sizes (closing after the 4th payout, 40% rule /
-//          add-on): 25K $32.0k / $31.4k, 100K $69.7k / $74.5k, 150K $102.3k / $95.6k (100K and 150K at assumed prices).
-//          NOT live-tested; past results do not guarantee future payouts. Full study: backtest/onr in the MMT repo.
+// ONR BOOK v2.8 (2026-12-23). Chart: NQ1! or MNQ1!, 5 minutes (1 to 5 work), 24-hour session (ETH). Contracts are MNQ.
+// Times are New York (ET), Pacific (PT) in brackets. ADR = average range of the last 14 full days, in points.
+//
+// INPUTS. Group 1: which account this chart shows. Group 2: that account today; update it after 1:00 PM PT and before
+// 3:10 PM PT, because sizes, stops and payouts come from it. Group 3: the step of your plan. Group 4: the live alarm
+// (at weekends). Groups 5 and 6 can stay as they are.
+//
+// EVALUATION (Topstep: Combine): at most one trade a day, stop and target from the panel.
+//   18:10 (3:10 PM)  overnight, if the S&P stretch score is 0.72 or more (BUY) or -0.72 or less (SELL). Out at 09:30
+//                    (6:30 AM). Not into Thursdays and not into the first Friday of a month (08:30 news).
+//   09:35 (6:35 AM)  drive, only without an overnight trade: with the first 5 minutes if they moved 0.05 ADR or more.
+//                    Out at 16:00 (1:00 PM).
+// FUNDED: in this order, each trade only if its stop still fits into the day's budget ($600 per $1,000 of maximum loss,
+// never more than the daily loss limit, less when the cushion is small).
+//   18:10 (3:10 PM)  overnight: stop 0.5 ADR, no target, out at 09:30 (6:30 AM).
+//   09:35 (6:35 AM)  drive: stop 0.35 ADR; the same size again at +0.15 ADR, the stop then at the first entry; the stop
+//                    trails 0.25 ADR behind the best price; out at 16:00 (1:00 PM).
+//   10:30 (7:30 AM)  first hour (IB): stop orders one tick outside its high and low until 13:00 (10:00 AM); stop 0.25 ADR,
+//                    target 0.5 ADR, out at 16:00 (1:00 PM). Both sides without a drive, else only the drive's side.
+// A signal counts once its 5-minute bar has closed; until then it can still change. Half days: only the overnight trade.
+// Late? Up to an hour at 3:10 PM and up to 15 minutes at 6:35 AM still take the trade at the market price, with the same
+// distances to stop and target. Have the 7:30 AM orders ready before 7:30; if a level has already gone, take that side at
+// the market price. On TradingView's free plan CME prices are 10 minutes late: the panel then says CHART IS LATE.
+// The panel changes only when a new price or a new input arrives: on a closed market reload the chart to refresh it.
+//
+// YOUR PLAN (backtest/onr/README.md, rounds 63 to 67). "Open" counts evaluations and funded accounts together.
+//   Lucid: one evaluation every 7 trading days until Sep 20 2027, then one as soon as a place is free. Your own money pays
+//   until the first payout, never more than $1,000 in all. After it 30% of every payout goes aside for tax, and the rest
+//   pays whenever $90 of it is there. At most 5 open.
+//   2 Topstep 25K Static ($75) when 5 Lucid are open. 3 Lucid 50K ($88.20) when 5 Topstep are open, and from then on 5
+//   funded accounts and 5 evaluations at each firm. 4 Topstep 100K Static ($199) when 5 Lucid 50K are open. 5 Lucid 150K
+//   ($226.10) when 5 Topstep 100K are open. 6 Topstep 150K Static ($279) when 5 Lucid 150K are open. Steps 3 and 4 need
+//   $3,000 left after buying, steps 5 and 6 $5,400.
+//   Payouts: a 25K account as soon as it may (5 qualifying days, $1,000). The bigger ones wait until the whole maximum
+//   loss can stay in: Lucid 50K at $3,600, 150K at $6,850; Topstep 100K at $8,000, 150K at $10,800. Close a Lucid
+//   account after its 4th payout.
+// BACKTEST of the plan: 2,000 histories of 36 months, reshuffled from Dec 2019 - Nov 2026, after costs and 30% tax:
+//   average $171,589, typical $175,417, 17.5% end with a loss (at most $1,000). With a quarter of the edge gone $89,656,
+//   $60,475 and 36.1%. Simulated, not a promise.
+//
+// NEW IN v2.8: Topstep's static 50K, 100K and 150K; the new plan and what to buy next; when to take a payout and how
+//   much; the next trade's size and stops before it comes; Christmas, New Year's Day and Good Friday in the next step;
+//   the score says for which evening it counts; alarm levels for every account type; Topstep's daily loss limit.
+//   GONE: the 5-minute opening-range trade (the new plan never uses it). The other trades are the same as in v2.7.6.
 // =====================================================================================================================
 
-grpA = "Account - update before each session"
-firm = input.string("Topstep", "Prop firm", options = ["Topstep", "Lucid Flex"], group = grpA, tooltip = "Topstep: Trading Combine = Phase EVAL, Express Funded Account (XFA) = Phase FUNDED; 25K (Topstep Labs $25K Static: a static $1,000 max loss and a $500 daily loss limit) / 50K / 100K / 150K. Sets Topstep's rules as the backtests used them: the max loss stops trailing at the start balance ($0) and is $0 in an XFA after any payout; the Combine passes at the target with the best day <= 55% (the plan caps each day at 50%) and holds at most 50 / 100 / 150 MNQ; the XFA payout path's rules and caps; no payout limit; at most 6 / 10 / 10 MNQ per funded leg (the backtest's Scaling Plan assumption: check your XFA's limit). Lucid Flex: Lucid's rules. Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05, 5 funded + 5 evals: Topstep 50K with Standard payouts (No Activation Fee path) ~$69.1k a year vs ~$60.6k for Lucid 50K with the 40% rule ($57.8k with the add-on), each Lucid account closed after its 4th payout. Topstep's discretionary call-up to a live account (it closes every XFA) is not modelled, so its figure is a best case.")
-phase = input.string("EVAL", "Phase", options = ["EVAL", "FUNDED", "LIVE"], group = grpA, tooltip = "EVAL: an evaluation (one bracket trade a day); at Topstep, a Trading Combine. FUNDED: a sim-funded account (the 3-trade book; 4 with the v2.7 ORB leg); at Topstep, an Express Funded Account (XFA). LIVE: a LucidLive account, after Lucid moves you live: it trades exactly the FUNDED plan; only the drawdown and payout guidance differ. Lucid only: a Topstep live account is not modelled.")
-acctSize = input.string("50K", "Account size", options = ["25K", "50K", "100K", "150K"], group = grpA, tooltip = "Sets the firm's target, max loss, qualifying-day amount, payout cap and position limits for that size (Topstep 25K = the Labs $25K Static account: $2,000 target, a static $1,000 max loss, a $500 daily loss limit, 20 MNQ, payout cap $4,000), and scales every $ limit of the plan (stop cap, day budget, cushion levels, funded size) by max loss / $1,000. Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05, 5 funded + 5 evals, each Lucid account closed after its 4th payout: Lucid with the 40% rule 25K ~$32.0k a year, 50K ~$60.6k, 100K ~$69.7k, 150K ~$102.3k (worst 12 months +$14.1k / +$2.9k / +$6.8k / +$9.5k); with the add-on $31.4k / $57.8k / $74.5k / $95.6k (100K and 150K at assumed prices); Topstep with Standard payouts (No Activation Fee path): 25K Static ~$25.2k, 50K ~$69.1k, 100K ~$91.0k, 150K ~$177.9k.")
-pnlNow = input.float(0.0, "P&L now ($ vs account start; funded / live: after payouts)", group = grpA)
-peakEod = input.float(0.0, "Highest end-of-day P&L so far ($)", minval = 0.0, group = grpA)
-bestDay = input.float(0.0, "Best day so far ($): EVAL since the start; Topstep Consistency XFA since the last payout", minval = 0.0, group = grpA, tooltip = "EVAL (a Lucid eval or a Topstep Combine): your best day since the account started; it sets the profit you need. FUNDED at Topstep on the Consistency payout path: your best day since the last payout (since the start before the first): no day may be above 40% of the profit since then. Not used otherwise.")
-consOpt = input.string("40% (standard)", "LUCID EVAL: consistency rule you bought", options = ["40% (standard)", "50% (paid add-on)"], group = grpA, tooltip = "Lucid only (at Topstep the Combine plan always caps a day at 50%, inside Topstep's 55% best-day rule). Pick what you bought at checkout (it applies to the eval only). With the 50% add-on the eval passes when the best day is <= 50% of the profit, and the bracket's target cap rises to 50% of the profit target ($1,500 at 50K). Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05: 37.4% of evals passed with the add-on vs 38.4% with the 40% rule (an eval started every session), and the first payout came a median 51 days after the first eval vs 49. Income: 5 funded + 5 evals closing each account after its 4th payout made $57,822 a year with the add-on at $98.20 an eval vs $60,600 at $88.20 ($59,043 with the add-on before its own $10); taking 5th payouts and going live, $58,468 vs $60,601. Dec 2019 - Nov 2021: $72,163 vs $71,184. At 0.05 the add-on does not pay for itself (at 0.10 it made $12.6k a year more); the difference is inside the noise.")
-widthOpt = input.string("Wide x1.0 (recommended)", "EVAL: bracket width", options = ["Wide x1.0 (recommended)", "Medium x0.75", "Tight x0.5 (old)"], group = grpA, tooltip = "Wide = fewer contracts with a wider stop and target (at a 650-point range: 2 MNQ at 50K, 1 at 25K, stop ~300 pts). Backtest pass rate at 50K on your MNQ file with the S&P 500 futures input (40% rule), drive 0.05, last 5 years: wide 38.4%, medium 35.7%, tight 34.3%; since Dec 2019: 37.7%, 34.5%, 34.6%; Dec 2019 - Nov 2021: 35.8%, 31.4%, 35.4%. Wide passed most in every window.")
-newsSkip = input.bool(true, "EVAL: no overnight trade into Thursday / first-Friday 08:30 news", group = grpA, tooltip = "Skips the 18:10 overnight eval trade on Wednesday evenings (jobless claims Thursday 08:30) and on the evening before the first Friday of the month (jobs report; the release occasionally falls on another day). The 09:35 opening drive can still trade that day. Eval only. Backtest at 50K on your MNQ file with the S&P 500 futures input (40% rule), drive 0.05: pass rate 38.4% with the skip vs 38.2% without over the last 5 years, 37.7% vs 37.7% since Dec 2019 and 35.8% vs 36.5% in Dec 2019 - Nov 2021: mixed across the windows; the skip is kept as a risk rule (no overnight eval trade into the 08:30 news).")
-nPay = input.int(0, "Payouts taken on this account", minval = 0, maxval = 99, group = grpA, tooltip = "FUNDED: payouts taken so far. Lucid: with the default payout plan the account is closed after its 4th. Topstep: no limit; after any payout the XFA's max loss is $0. LIVE (Lucid): enter 1 once you have taken any live payout: that locks a live account's drawdown at +$100.")
-qDays = input.int(0, "FUNDED: qualifying days since last payout (Lucid >= $100 / $150 / $200 / $250 by size; Topstep: see tooltip)", minval = 0, group = grpA, tooltip = "Days since the last payout (since the start before the first) that count. Lucid: days of at least $100 / $150 / $200 / $250 at 25K / 50K / 100K / 150K, 5 needed. Topstep Standard payouts: winning days of $150 or more at every size, 5 needed. Topstep Consistency payouts: every day you traded, 3 needed.")
-pnlAfterPay = input.float(0.0, "FUNDED: P&L right after your last payout ($; 0 before the first)", group = grpA, tooltip = "The panel asks for a payout only when the account is up since the last payout (Lucid's rule; the Topstep backtest used it too, and Topstep's Consistency path measures its 40% from here). Enter the P&L your account showed right after the last payout was taken.")
-payPlan = input.string("Close after the 4th payout (recommended)", "LUCID FUNDED: payout plan", options = ["Close after the 4th payout (recommended)", "Take the 5th payout (Lucid moves you live)"], group = grpA, tooltip = "Lucid only; Topstep has no payout limit. Lucid: a Flex account can take up to 5 payouts, after which the trader is moved to a live account and EVERY sim account (funded and evals) is closed. Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05, 5 funded + 5 evals at $88.20 ($98.20 with the add-on's $10): closing each funded account right after its 4th payout (a passed eval takes its slot) made $60,600 a year with the 40% rule and $57,822 with the 50% add-on; taking the 5th payout and going live made $60,601 and $58,468, with worst full years of $39,536 and $38,180 against $44,874 and $40,308 closing. About the same either way, and going live rests on this backtest's simple model of a live account (each move also costs the evals in reserve). Lucid's risk team decides who goes live and may move a trader for other reasons, such as total payouts.")
-tsPath = input.string("Standard (recommended)", "TOPSTEP FUNDED: XFA payout path", options = ["Standard (recommended)", "Consistency"], group = grpA, tooltip = "Pick the path you chose when you activated this XFA. Standard: 5 winning days of $150 or more since the last payout, then up to 50% of the balance, cap $2,000 / $3,000 / $5,000 at 50K / 100K / 150K. Consistency: 3 traded days with no day above 40% of the profit since the last payout, cap $3,000 / $4,000 / $6,000. Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05, 5 XFAs + 5 Combines (No Activation Fee path): Standard ~$69.1k / $91.0k / $177.9k a year, Consistency ~$37.5k / $46.5k / $81.0k: its 40% rule holds payouts back for months. At 25K (Labs Static) Consistency made more ($28.2k vs $25.2k) with a better worst full year (+$6.0k vs +$4.0k).")
-plan150 = input.bool(false, "PLAN: I am at the Topstep 150K step (starts the ORB leg on Auto)", group = grpA, tooltip = "Your plan (Dec 1 2026; backtest/onr/friend_ladder8.py, header YOUR PLAN): Lucid 25K evals, then Topstep 25K, Lucid 50K, Topstep 50K, Lucid 150K, and Topstep 150K once Lucid has 5 accounts open at 150K and your spare cash (business cash after setting aside 30% of each payout for tax) is at least $5,400. Tick this when you reach that step: the panel line 'Next Topstep Combine' then says 150K whatever NQ's range (v2.7.6: the 150K / 50K range rule is gone; in the plan's backtest it cost more than $10k in 30 of 205 starts). Accounts already open keep their size; set Account size to each account's own size. With the ORB leg on Auto, ticking this also starts it in Topstep 50K / 150K XFAs; the plan's backtest with this edition's defaults made $266.6k after tax in 3 years for a typical start (header YOUR PLAN).")
-commIn = input.float(1.00, "Commission per MNQ round turn ($)", minval = 0.0, step = 0.01, group = grpA, tooltip = "Cost per micro contract, in and out: yours is $0.50 to enter + $0.50 to exit = $1.00 a round turn, and every backtest figure quoted here uses $1.00. Used for the eval stop (a full stop-out, commission included, stays inside the $ limit) and for the simulated trade list.")
-fundSize = input.string("Auto (ADR-normalised)", "FUNDED: contracts per leg", options = ["Auto (ADR-normalised)", "Fixed 1 MNQ (v1)"], group = grpA, tooltip = "Auto = round(350 / ADR) MNQ per $1,000 of max loss. At 50K that is round(700 / ADR): 1 MNQ while NQ's daily range is above 467 points, 2 MNQ at 280-467, 3 MNQ at 200-280 and more below that (at most 10 / 20 / 30 / 40 MNQ for 25K / 50K / 100K / 150K at Lucid; 6 / 10 / 10 at Topstep 50K / 100K / 150K, the backtest's Scaling Plan assumption). Fixed 1 MNQ is v1's sizing, which stalled payouts in low-range years.")
-orbOpt = input.string("Auto (Topstep 50K / 150K)", "FUNDED: 5-minute ORB leg (v2.7)", options = ["Auto (Topstep 50K / 150K)", "On (every funded account)", "Off (the v2.6.6 book)"], group = grpA, tooltip = "v2.7: a 4th funded leg from round 7 of the research (13 published strategy families, 1,556 settings, picked on 2019-2022 and judged once on 2023-2026). At 09:35 ET, if the first 5 minutes (09:30-09:35) moved at least 0.05 ADR: N MNQ in that direction, stop 0.10 ADR, target 1 ADR (10x the risk), exit 16:00. It is taken after the pyramid, inside the day budget, and always faces the pyramid's way (since v2.7.4 the pyramid needs the same move, at least 0.05 ADR). While it is open, the IB's other side waits. Not on half days; never in an eval. Auto: on for Topstep 50K and 150K XFAs once the PLAN box is ticked, off before that. Backtest on your MNQ file with the S&P 500 futures input, last 5 years, drive 0.05, 5 XFAs + 5 Combines (Standard payouts, No Activation Fee path), net a year without -> with it: 50K $69.1k -> $97.5k (worst full year +$49.4k -> +$57.9k; 2023-26 $69.2k -> $96.6k; at 1 tick of slippage on every fill $62.4k -> $89.2k); 150K $177.9k -> $208.6k (worst full year +$88.1k -> +$108.7k; 1 tick $158.2k -> $226.7k); 25K $25.2k -> $29.5k (1 tick $23.1k -> $22.5k); 100K $91.0k -> $148.1k. At Lucid 50K (5 funded + 5 evals) it passes rule 5Y on this input, though Auto keeps it off there (Auto's choice also needs the S&P 500 CFD input, not rerun at 0.05): 40% rule $60.6k -> $67.0k, add-on $57.8k -> $66.6k. In your plan on Auto (from the Topstep 150K step) it made more than the same plan without it in 150 of 205 starts, by a median $19.5k in 3 years (157 and $28.9k at 1 tick of slippage); on in every funded account from the start (Lucid and Topstep 25K too) more starts went broke: 2.9% against 1.0%, and 8.8% against 2.0% at 1 tick (backtest/onr/plan_orb.py). Before 2021 (checked Nov 27 2026): on the Nasdaq-100 CFD, 2011-2020, the same rule made +0.33R a trade (t 4.1, 9 of 10 years up; +0.22R and 7 of 10 at 1 tick of slippage on every fill); on real NQ futures, Jan 2017 - Jun 2019, +0.29R a trade (t 1.9, 3 of 3 years up); on the S&P 500 CFD it lost after costs, so it is for NQ / MNQ only. On = every funded and live account; Off = the v2.6.6 book.")
-skipON = input.bool(false, "FUNDED / LIVE: skip the overnight trade (v2.7.1)", group = grpA, tooltip = "v2.7.1. Off (recommended): funded and live accounts take the 18:10 overnight trade as before. On: they skip it (evals and Combines still take it), its 0.5 ADR risk stays free for the 09:35 and 10:30 legs, nothing is held overnight, and each skipped signal is followed on the chart: the panel shows what the skipped trades would have made. Checked on your MNQ file with the S&P 500 futures input, drive 0.05 (5 funded + 5 evals, last 5 years, net a year keeping -> skipping): Topstep 50K $69.1k -> $64.4k (worst full year $49.4k -> $45.1k; Dec 2019 - Nov 2021 $94.1k -> $72.6k); with the ORB leg on $97.5k -> $92.7k (Dec 2019 - Nov 2021 $97.5k -> $82.8k); Lucid 50K 40% rule $60.6k -> $55.0k, add-on $57.8k -> $52.0k. Without the ORB leg skipping fails rule 5Y in every account. With the ORB leg on, skipping makes less in both windows in every account too.")
-grpL = "Live tracking (alarm levels) - update each weekend"
-liveDays = input.int(0, "Trading days since this funded account started trading ONR", minval = 0, group = grpL)
-livePnl = input.float(0.0, "Live ONR trade P&L since then ($, this one funded account)", group = grpL, tooltip = "Sum of this funded account's ONR trade results since it started (no eval fees, no payouts). The bands come from the backtest: one 50K funded account (scaled to your size), Nov 2021 - Nov 2026 on your MNQ file, 20,000 bootstrap paths - median, 5th percentile (yellow) and 1st percentile (red). With the v2.7 ORB leg on, or the overnight trade skipped (v2.7.1), the bands come from the same test with that setup.")
-grpD = "Data"
-sigSym = input.symbol("CME_MINI:ES1!", "S&P 500 for the stretch score (v2.7.3: S&P 500 futures, as the backtest reads them)", group = grpD, tooltip = "v2.7.3: the stretch score reads the S&P 500 futures (CME_MINI:ES1!), back-adjusted at each roll (the indicator asks TradingView for back-adjusted data, whatever the chart's setting), as the backtest has read your S&P 500 futures file since Nov 28 2026. Until v2.7.2 it read OANDA:SPX500USD, an S&P 500 CFD, as the research had: on your file the two scores correlate at 0.9986, the futures' about 0.02 higher on average, and the overnight signal differs on about 1 night in 14 (555 trades on the futures, 564 on the CFD, 540 the same, never opposite). Every figure quoted here and the live alarm bands are on the futures input. A symbol without contract rolls (such as OANDA:SPX500USD) also works: the back-adjustment setting does nothing to it.")
-grpV = "Display"
-showPanel = input.bool(true, "Show panel", group = grpV)
-showBoxes = input.bool(true, "Show stop / target boxes", group = grpV, tooltip = "Each trade is drawn like TradingView's position tool, from its entry bar to its exit bar: red box = entry to stop, green box = entry to target, gray line = entry. Trades with no fixed target (the funded overnight trade and the pyramid) show only the red box; the pyramid's moving stop is the orange line.")
-showLevels = input.bool(true, "Show trade labels", group = grpV, tooltip = "A BUY / SELL label at each entry (with the contracts) and the result in $ at each exit, commission included. Trades acting on the same bar share one label, one line each. Hover a label for the prices.")
-showLog = input.bool(true, "Show the last 30 trades", group = grpV)
-logPos = input.string("Bottom left", "Trade list position", options = ["Bottom left", "Bottom right", "Top left", "Middle left"], group = grpV)
+// ---------- inputs
+grp1 = "1 - This account (set once)"
+firm = input.string("Lucid Flex", "Prop firm", options = ["Lucid Flex", "Topstep"], group = grp1)
+phase = input.string("EVAL", "Phase", options = ["EVAL", "FUNDED", "LIVE"], group = grp1, tooltip = "EVAL: an evaluation (Topstep: a Combine). FUNDED: the account after it (Topstep: an Express Funded Account). LIVE: only if Lucid has moved you to a live account.")
+acctSize = input.string("25K", "Account size", options = ["25K", "50K", "100K", "150K", "50K Static", "100K Static", "150K Static"], group = grp1, tooltip = "Lucid: 25K, 50K, 100K or 150K. Topstep in your plan: 25K (always static), 100K Static and 150K Static. Topstep's 50K, 100K and 150K without 'Static' are the monthly Combines. Target, maximum loss, daily limit, payouts and sizes follow from it.")
+grp2 = "2 - This account today (update after 1:00 PM PT, before 3:10 PM PT)"
+pnlNow = input.float(0.0, "P&L now ($ above the start; funded: after payouts)", group = grp2, tooltip = "The balance minus the start balance. A Topstep funded account starts at $0, so there it is the balance.")
+peakEod = input.float(0.0, "Highest P&L at the end of a day so far ($)", minval = 0.0, group = grp2, tooltip = "Only needed if the account was higher on an earlier day than it is now. The maximum loss follows it.")
+bestDay = input.float(0.0, "Best day so far ($)", minval = 0.0, group = grp2, tooltip = "EVAL: the best day since the start, for the consistency rule. FUNDED: only for Topstep's Consistency payouts, since the last payout.")
+nPay = input.int(0, "Payouts taken from this account", minval = 0, maxval = 99, group = grp2)
+qDays = input.int(0, "FUNDED: qualifying days since the last payout", minval = 0, group = grp2, tooltip = "Lucid: days of at least $100 / $150 / $200 / $250 at 25K / 50K / 100K / 150K. Topstep: days of at least $150. Five are needed.")
+pnlAfterPay = input.float(0.0, "FUNDED: P&L right after the last payout ($)", group = grp2, tooltip = "0 before the first payout. The account must be above it for the next one.")
+grp3 = "3 - Your plan"
+planStep = input.string("Start: no payout yet", "The step you are at", options = ["Start: no payout yet", "1 Lucid 25K", "2 Topstep 25K Static", "3 Lucid 50K", "4 Topstep 100K Static", "5 Lucid 150K", "6 Topstep 150K Static"], group = grp3, tooltip = "The panel's row 'Your plan: buy' then says what to buy, for how much, and when the next step comes. It is the same on every chart, whatever account the chart shows.")
+grp4 = "4 - Live alarm (funded accounts, update at weekends)"
+liveDays = input.int(0, "Trading days since your first funded account of this size", minval = 0, group = grp4)
+livePnl = input.float(0.0, "What one such account's trades made since then ($)", group = grp4, tooltip = "The trades of one funded account, without fees and payouts. When it is lost or closed, go on counting with the next one of the same size. The levels come from the backtest of such an account, Nov 2021 - Nov 2026: yellow = only 5 in 100 are lower, red = only 1 in 100.")
+grp5 = "5 - Leave as they are"
+consOpt = input.string("40% (standard)", "LUCID EVAL: consistency rule you bought", options = ["40% (standard)", "50% (paid add-on)"], group = grp5, tooltip = "Choose 50% only if you paid for that add-on.")
+dllOn = input.bool(true, "Daily loss limit: bought with it", group = grp5, tooltip = "It changes only Topstep's monthly 50K: $1,000 a day instead of $1,200. Lucid's limits equal this plan's own budget for a day. Static accounts always have one, and the indicator knows it.")
+widthOpt = input.string("Wide x1.0 (recommended)", "EVAL: bracket width", options = ["Wide x1.0 (recommended)", "Medium x0.75", "Tight x0.5"], group = grp5, tooltip = "Stop and target together, in ADRs. Wide passed most often in every test window.")
+newsSkip = input.bool(true, "EVAL: no overnight trade into Thursdays and first Fridays", group = grp5, tooltip = "08:30 ET news: jobless claims on Thursdays, the jobs report on the first Friday of a month. The 09:35 drive can still trade.")
+payPlan = input.string("Close after the 4th payout (recommended)", "LUCID FUNDED: payout plan", options = ["Close after the 4th payout (recommended)", "Take the 5th payout (Lucid moves you live)"], group = grp5, tooltip = "The 5th payout moves you to a live account, and Lucid then closes all your other accounts.")
+tsPath = input.string("Standard (recommended)", "TOPSTEP FUNDED: payout path", options = ["Standard (recommended)", "Consistency"], group = grp5, tooltip = "Standard: 5 winning days of $150 or more. Consistency: 3 traded days and no day above 40% of the profit since the last payout. Standard made clearly more.")
+commIn = input.float(1.00, "Commission per MNQ, in and out ($)", minval = 0.0, step = 0.01, group = grp5)
+fundSize = input.string("Auto (ADR-normalised)", "FUNDED: contracts per trade", options = ["Auto (ADR-normalised)", "Fixed 1 MNQ"], group = grp5, tooltip = "Auto = 350 / ADR contracts per $1,000 of maximum loss, rounded, at least 1.")
+skipON = input.bool(false, "FUNDED / LIVE: skip the overnight trade", group = grp5, tooltip = "Off in your plan: accounts made more with it. On: funded accounts don't take it, and the panel follows what it would have made.")
+sigSym = input.symbol("CME_MINI:ES1!", "S&P 500 for the stretch score", group = grp5, tooltip = "S&P 500 futures, back-adjusted at each roll, as in the backtest.")
+grp6 = "6 - Display"
+showPanel = input.bool(true, "Show panel", group = grp6)
+showBoxes = input.bool(true, "Show stop / target boxes", group = grp6, tooltip = "Red = entry to stop, green = entry to target, gray line = entry. The drive's moving stop is the orange line.")
+showLevels = input.bool(true, "Show trade labels", group = grp6)
+showLog = input.bool(true, "Show the last 30 trades", group = grp6)
+logPos = input.string("Bottom left", "Trade list position", options = ["Bottom left", "Bottom right", "Top left", "Middle left"], group = grp6)
 
 // ---------- constants (fixed from research; S&P 500 2011-2026)
 float PV = 2.0
 float TK = 0.25
-float COMM = commIn   // $ per MNQ round turn
+float COMM = commIn   // $ per MNQ, in and out
 float THR = 0.7187
 float ADRREF = 350.0  // funded Auto size = round(ADRREF x M / ADR) MNQ
-// The firm's rules by size: Lucid Flex (help centre, Nov 2026) or Topstep (help centre, read Nov 20 2026; 25K is the Labs
-// $25K Static account). M scales every $ limit of the plan with the max loss.
-bool TS = firm == "Topstep"
-bool TSCONS = TS and tsPath == "Consistency"   // Topstep XFA payout path: Consistency (else Standard)
-bool TSLAB = TS and acctSize == "25K"   // Topstep Labs $25K Static: static max loss, $500 daily loss limit
-float TARGET = TSLAB ? 2000.0 : acctSize == "50K" ? 3000.0 : acctSize == "100K" ? 6000.0 : acctSize == "150K" ? 9000.0 : 1250.0
-float MLL = acctSize == "50K" ? 2000.0 : acctSize == "100K" ? 3000.0 : acctSize == "150K" ? 4500.0 : 1000.0
-float QDAY = TS ? 150.0 : acctSize == "50K" ? 150.0 : acctSize == "100K" ? 200.0 : acctSize == "150K" ? 250.0 : 100.0
-float PAYCAP = TSLAB ? 4000.0 : TS ? (TSCONS ? (acctSize == "100K" ? 4000.0 : acctSize == "150K" ? 6000.0 : 3000.0) : (acctSize == "100K" ? 3000.0 : acctSize == "150K" ? 5000.0 : 2000.0)) : (acctSize == "50K" ? 2000.0 : acctSize == "100K" ? 2500.0 : acctSize == "150K" ? 3000.0 : 1000.0)
-int EVALMAX = TS ? (acctSize == "25K" ? 20 : acctSize == "100K" ? 100 : acctSize == "150K" ? 150 : 50) : (acctSize == "50K" ? 40 : acctSize == "100K" ? 60 : acctSize == "150K" ? 100 : 20)
-int FUNDMAX = TS ? (acctSize == "100K" or acctSize == "150K" ? 10 : 6) : (acctSize == "50K" ? 20 : acctSize == "100K" ? 30 : acctSize == "150K" ? 40 : 10)
-float LOCK = TS ? 0.0 : 100.0   // where the trailing max loss stops: Topstep at the start balance, Lucid at +$100
-float M = MLL / 1000.0
-float DAYCAP = TSLAB ? 500.0 : 600.0 * M   // the day's risk cap: Topstep 25K's $500 daily loss limit, else $600 per $1,000 of max loss
 string TZ = "America/New_York"
+// The firm's rules by size: Lucid Flex and Topstep (their help pages, Dec 2026). M scales every $ limit of the plan.
+bool TS = firm == "Topstep"
+bool STATICSZ = acctSize == "50K Static" or acctSize == "100K Static" or acctSize == "150K Static"
+bool TSLAB = TS and (STATICSZ or acctSize == "25K")   // Topstep's static accounts: the max loss never trails, a fixed daily limit
+bool TSCONS = TS and tsPath == "Consistency"
+int SZ = acctSize == "25K" ? 25 : acctSize == "50K" or acctSize == "50K Static" ? 50 : acctSize == "100K" or acctSize == "100K Static" ? 100 : 150
+f_by(float a, float b, float c, float d) =>
+    SZ == 25 ? a : SZ == 50 ? b : SZ == 100 ? c : d
+float TARGET = TSLAB ? f_by(2000.0, 4000.0, 8000.0, 12000.0) : f_by(1250.0, 3000.0, 6000.0, 9000.0)
+float MLL = TSLAB ? f_by(1000.0, 2000.0, 4000.0, 6000.0) : f_by(1000.0, 2000.0, 3000.0, 4500.0)
+float DLL = TSLAB ? f_by(500.0, 1000.0, 2000.0, 3000.0) : not dllOn ? 1000000.0 : TS ? f_by(1000.0, 1000.0, 2000.0, 3000.0) : f_by(600.0, 1200.0, 1800.0, 2700.0)
+float QDAY = TS ? 150.0 : f_by(100.0, 150.0, 200.0, 250.0)
+float PAYCAP = TSLAB ? f_by(4000.0, 8000.0, 10000.0, 12000.0) : TSCONS ? f_by(3000.0, 3000.0, 4000.0, 6000.0) : TS ? f_by(2000.0, 2000.0, 3000.0, 5000.0) : f_by(1000.0, 2000.0, 2500.0, 3000.0)
+int EVALMAX = TSLAB ? int(f_by(20.0, 40.0, 100.0, 150.0)) : TS ? int(f_by(50.0, 50.0, 100.0, 150.0)) : int(f_by(20.0, 40.0, 60.0, 100.0))
+int FUNDMAX = TS ? int(f_by(6.0, 6.0, 10.0, 10.0)) : int(f_by(10.0, 20.0, 30.0, 40.0))   // Topstep: fits its Scaling Plan from the first day
+float LOCK = TS ? 0.0 : 100.0   // where the max loss stops trailing, and where it stands after a payout: Topstep $0, Lucid +$100
+float M = MLL / 1000.0
+float DAYCAP = math.min(600.0 * M, DLL)   // the day's budget: $600 per $1,000 of max loss, never more than the daily limit
 float CONS = TS ? 0.5 : (consOpt == "50% (paid add-on)" ? 0.5 : 0.4)   // the plan keeps the eval's best day <= CONS x the profit
-float PASSCONS = TS ? 0.55 : CONS                                     // the firm's best-day rule at the pass (Topstep 55%)
-float TPCAP = TARGET * CONS                                    // eval target cap per day (25K: $500 at 40%, $625 at 50%; 50K: $1,200 / $1,500)
-float SPAN = widthOpt == "Tight x0.5 (old)" ? 0.5 : (widthOpt == "Medium x0.75" ? 0.75 : 1.0)   // eval bracket width (stop + target) in ADRs
-int PAYMAX = TS ? 1000000 : (payPlan == "Take the 5th payout (Lucid moves you live)" ? 5 : 4)   // Lucid: payouts before a funded account is closed (4) or moved live (5); Topstep: no limit
-// v2.7 5-minute ORB leg (funded / live only): Auto = Topstep 50K and 150K, the sizes where its gain passed rule 5Y on
-// both S&P inputs at drive 0.10 (backtest/onr/results_r7/v27_topstep_sizes.csv; at 0.05 on your original files it
-// passes rule 5Y at all four Topstep sizes, results_mnq_dec2/results_r7_k05/v27_topstep_sizes.csv), and only once the
-// PLAN box says the plan has reached its Topstep 150K step
-bool ORBSIZE = TS and (acctSize == "50K" or acctSize == "150K")
-bool ORBON = orbOpt == "On (every funded account)" or (orbOpt == "Auto (Topstep 50K / 150K)" and ORBSIZE and plan150)
+float PASSCONS = TS ? 0.55 : CONS                                     // the firm's own best-day rule (Topstep 55%)
+float TPCAP = TARGET * CONS                                    // eval target cap per day
+float SPAN = widthOpt == "Tight x0.5" ? 0.5 : (widthOpt == "Medium x0.75" ? 0.75 : 1.0)   // eval bracket width (stop + target) in ADRs
+int PAYMAX = TS ? 1000000 : (payPlan == "Take the 5th payout (Lucid moves you live)" ? 5 : 4)   // Lucid: payouts before a funded account is closed
+// Payouts (README round 67): the 25K accounts and Topstep's monthly ones as soon as the firm allows; the others keep the
+// whole max loss in the account and ask for at least 75% (Lucid) or 40% (Topstep) of the cap
+bool WAITS = SZ != 25 and (TSLAB or not TS)
+float KEEP = WAITS ? MLL : 0.0
+float MINPAY = not WAITS ? 500.0 : TS ? 0.4 * PAYCAP : 0.75 * PAYCAP
+float PAYFROM = math.max(1000.0, math.max(2.0 * MINPAY, LOCK + KEEP + MINPAY))   // the smallest P&L with a payout worth asking for
 
 // ---------- trade log (last 30 closed trades)
 type Trade
@@ -367,11 +258,9 @@ f_adr30() =>
 float adr30 = request.security(syminfo.tickerid, "30", f_adr30(), lookahead = barmerge.lookahead_on)
 float adr = not na(adr30) ? adr30 : (array.size(rngs) >= 14 ? array.avg(rngs) : na)
 
-// ---------- S&P stretch score: RTH sessions (09:30-16:00) of an S&P 500 CFD built from 30-minute bars, features exactly as
-// in the research (HistData SPXUSD, an S&P 500 CFD), full sessions only, fixed z constants. Final once the 16:00 bar closes.
-// The 30-min feed's history reaches far before the chart's first bar. After a half session (holiday / early close) the
-// last full session's score stays in force for the next evening, as in v1 and in the backtests (in the 2011-2026
-// research those 62 of 1,303 overnight trades were fine).
+// ---------- S&P stretch score: day sessions (09:30-16:00) built from 30-minute bars, features exactly as in the research,
+// full sessions only, fixed z constants. After a half session the last full session's score stays in force for the next
+// evening, as in the backtests.
 f_mean(array<float> a, int k0, int k1) =>
     float s = 0.0
     for i = k0 to k1
@@ -463,7 +352,7 @@ f_score() =>
     was := inR
     prevS := s0
     sc[1]
-// v2.7.3: back-adjusted, so a continuous future's roll gap never enters the 60-session features (no effect on a CFD)
+// back-adjusted, so a continuous future's roll gap never enters the 60-session features
 float score = request.security(ticker.modify(sigSym, backadjustment = backadjustment.on), "30", f_score(), lookahead = barmerge.lookahead_on)
 int sigSide = na(score) ? 0 : (score >= THR ? 1 : (score <= -THR ? -1 : 0))
 
@@ -473,15 +362,14 @@ bool isLive = phase == "LIVE"
 bool isFunded = phase == "FUNDED"
 string FTAG = isLive ? "LIVE" : "FUNDED"
 // a Lucid live account's drawdown trails from $0 and locks at +$100 once live profit reaches the max loss, or at its first payout
-bool liveLocked = isLive and not TS and (nPay > 0 or peakEod >= MLL)
+float peak = math.max(peakEod, pnlNow)   // the highest end of a day (the inputs are updated when the day is over)
+bool liveLocked = isLive and not TS and (nPay > 0 or peak >= MLL)
 // eval / funded: the trailing max loss stops at LOCK (Lucid +$100, Topstep $0) once the end-of-day peak is the max loss
-// above it, or after a payout (Topstep: an XFA's max loss is $0 after any payout; a Combine has no payouts).
-// Topstep 25K (Labs Static): the max loss never trails: -$1,000 from the start, $0 after the first XFA payout.
-float floorLvl = TSLAB ? ((nPay > 0 and not isEval) ? 0.0 : -MLL) : isLive and not TS ? (liveLocked ? 100.0 : peakEod - MLL) : (((nPay > 0 and not (TS and isEval)) or peakEod >= MLL + LOCK) ? LOCK : peakEod - MLL)
+// above it, or after a payout. Topstep's static accounts: it never trails, and stands at $0 after the first payout.
+float floorLvl = TSLAB ? (nPay > 0 and not isEval ? 0.0 : -MLL) : isLive and not TS ? (liveLocked ? 100.0 : peak - MLL) : ((nPay > 0 and not isEval) or peak >= MLL + LOCK ? LOCK : peak - MLL)
 float cushion = pnlNow - floorLvl
 float room = math.min(DAYCAP, cushion - 10.0 * M)
-// the eval has passed once the profit reaches the target with the best day inside the firm's rule (Topstep 55%, Lucid the
-// consistency rule you bought): no new eval trades from then on, as in the backtest, whose eval stops at the pass
+// the eval has passed once the profit reaches the target with the best day inside the firm's rule: no new trades from then on
 float evalNeed = math.max(TARGET, bestDay / PASSCONS) - pnlNow
 bool evalDone = isEval and evalNeed <= 0.0
 string DONETXT = "the profit target is reached - set Phase to FUNDED once " + (TS ? "Topstep" : "Lucid") + " confirms the pass"
@@ -531,15 +419,7 @@ var float iEnt = na
 var float iStp = na
 var float iTgt = na
 var int odToday = 0   // today's 09:35 drive direction (0 = none); the IB order only trades with it
-// funded 5-minute ORB (v2.7)
-var int orbSide = 0
-var int orbN = 1
-var float orbEnt = na
-var float orbStp = na
-var float orbTgt = na
-var int orbT = 0
-var int ibHold = 0    // the IB side held back while an ORB trade is open: 1 = the buy stop, -1 = the sell stop, 0 = none
-// v2.7.1: a skipped overnight signal on a funded / live account, followed as if traded (nothing at the broker)
+// a skipped overnight signal on a funded / live account, followed as if traded (nothing at the broker)
 var int vSide = 0
 var int vN = 1
 var float vEnt = na
@@ -620,9 +500,6 @@ var line pLn = na
 var box iSL = na
 var box iTP = na
 var line iLn = na
-var box orbSL = na
-var box orbTP = na
-var line orbLn = na
 
 // a session that ended before its exit time (half day / data gap) leaves nothing open: flat at its last price
 if newDay and not na(close[1])
@@ -639,9 +516,6 @@ if newDay and not na(close[1])
     if iSide != 0
         f_log(LOG, iT, time_close[1], "IB breakout x" + str.tostring(iN), iSide, iEnt, close[1], ((close[1] - iEnt) * iSide * PV - COMM) * iN, (close[1] - iEnt) * iSide / math.abs(iEnt - iStp), "session end")
         iSide := 0
-    if orbSide != 0
-        f_log(LOG, orbT, time_close[1], "ORB x" + str.tostring(orbN), orbSide, orbEnt, close[1], ((close[1] - orbEnt) * orbSide * PV - COMM) * orbN, (close[1] - orbEnt) * orbSide / math.abs(orbEnt - orbStp), "session end")
-        orbSide := 0
     if vSide != 0
         float vUsd3 = ((close[1] - vEnt) * vSide * PV - COMM) * vN
         skipN += 1
@@ -654,7 +528,6 @@ if newDay
     ibArmed := false
     ibReserve := 0.0
     odToday := 0
-    ibHold := 0
 
 // ---- 1) manage open trades on this bar (entries were made at an earlier bar's close)
 // the boxes of open trades reach this bar first, so a trade that exits on this bar ends here
@@ -672,10 +545,6 @@ if iSide != 0
     f_extend(iSL)
     f_extend(iTP)
     f_extendLine(iLn)
-if orbSide != 0
-    f_extend(orbSL)
-    f_extend(orbTP)
-    f_extendLine(orbLn)
 if eSide != 0
     bool stopHit = eSide == 1 ? low <= eStp : high >= eStp
     bool tgtHit = eSide == 1 ? high >= eTgt + TK : low <= eTgt - TK
@@ -737,44 +606,15 @@ if iSide != 0
         f_exitLbl(((ipx - iEnt) * iSide * PV - COMM) * iN, iSide, "IB breakout " + str.tostring(iN) + " MNQ: " + (iStop ? "stop" : "target") + " at " + str.tostring(ipx, format.mintick))
         f_log(LOG, iT, time, "IB breakout x" + str.tostring(iN), iSide, iEnt, ipx, ((ipx - iEnt) * iSide * PV - COMM) * iN, (ipx - iEnt) * iSide / math.abs(iEnt - iStp), iStop ? "stop" : "target")
         iSide := 0
-// the 5-minute ORB (v2.7): bracket stop 0.10 ADR / target 1 ADR. Checked before the IB orders, as in the backtest's
-// order of events: an ORB trade that ends on this bar no longer blocks an IB fill against it on this bar
-if orbSide != 0
-    bool orbHitS = orbSide == 1 ? low <= orbStp : high >= orbStp
-    bool orbHitT = orbSide == 1 ? high >= orbTgt + TK : low <= orbTgt - TK
-    if orbHitS or orbHitT
-        float orbPx = orbHitS ? ((orbSide == 1 and open <= orbStp) or (orbSide == -1 and open >= orbStp) ? open : orbStp) : orbTgt
-        f_exitLbl(((orbPx - orbEnt) * orbSide * PV - COMM) * orbN, orbSide, "ORB " + str.tostring(orbN) + " MNQ: " + (orbHitS ? "stop" : "target") + " at " + str.tostring(orbPx, format.mintick))
-        f_log(LOG, orbT, time, "ORB x" + str.tostring(orbN), orbSide, orbEnt, orbPx, ((orbPx - orbEnt) * orbSide * PV - COMM) * orbN, (orbPx - orbEnt) * orbSide / math.abs(orbEnt - orbStp), orbHitS ? "stop" : "target")
-        orbSide := 0
 if ibArmed and not evIB
     bool hu = not na(ibBuy) and high >= ibBuy
     bool hd = not na(ibSell) and low <= ibSell
-    // while an ORB trade is open the IB side against it is held back (not at the broker): the price reaching it first
-    // cancels the IB for the day, as in the backtest, which skips an IB fill against an open ORB trade
-    bool hHeld = (ibHold == 1 and hu) or (ibHold == -1 and hd)
-    bool hLive = (ibHold != 1 and hu) or (ibHold != -1 and hd)
-    if hHeld and not hLive
-        string heldTxt = ibHold == 1 ? "buy" : "sell"
-        string ordTxt = ibHold == 1 ? "sell stop " + str.tostring(ibSell, format.mintick) : "buy stop " + str.tostring(ibBuy, format.mintick)
+    if hu and hd
         ibArmed := false
         usedRisk := usedRisk - ibReserve
         ibReserve := 0.0
-        ibHold := 0
-        lastMsg := "IB CANCELLED for today: the price reached the held " + heldTxt + " level while the ORB trade was open - cancel your " + ordTxt
-        alert("ONR: IB - cancel your " + ordTxt + " for today: the price reached the held " + heldTxt + " level while the ORB trade is open (the IB never trades against it).", alert.freq_once_per_bar_close)
-    else if hu and hd
-        ibArmed := false
-        usedRisk := usedRisk - ibReserve
-        ibReserve := 0.0
-        if ibHold != 0
-            string fillTxt = ibHold == 1 ? "sell" : "buy"
-            ibHold := 0
-            lastMsg := "IB: your " + fillTxt + " stop filled in a bar that also reached the held level - not tracked here: manage it with stop 0.25 / target 0.5 ADR"
-            alert("ONR: IB - your " + fillTxt + " stop filled in a bar that also reached the held level. Not tracked here: manage it with stop 0.25 ADR (" + str.tostring(0.25 * adr, format.mintick) + " pts), target 0.5 ADR, exit 16:00.", alert.freq_once_per_bar_close)
-        else
-            lastMsg := "IB: both stop orders touched in one bar - not tracked here; the OCO kept whichever filled first: manage it with stop 0.25 / target 0.5 ADR"
-            alert("ONR: IB - both stop orders touched in one bar. Your OCO kept whichever filled first: manage it with stop 0.25 ADR (" + str.tostring(0.25 * adr, format.mintick) + " pts), target 0.5 ADR, exit 16:00.", alert.freq_once_per_bar_close)
+        lastMsg := "IB: both stop orders touched in one bar - not tracked here; the OCO kept whichever filled first: manage it with stop 0.25 / target 0.5 ADR"
+        alert("ONR: IB - both stop orders touched in one bar. Your OCO kept whichever filled first: manage it with stop 0.25 ADR (" + str.tostring(0.25 * adr, format.mintick) + " pts), target 0.5 ADR, exit 16:00.", alert.freq_once_per_bar_close)
     else if hu or hd
         iSide := hu ? 1 : -1
         iEnt := hu ? math.max(ibBuy, open) : math.min(ibSell, open)
@@ -782,7 +622,6 @@ if ibArmed and not evIB
         iTgt := iEnt + iSide * 0.5 * adr
         ibArmed := false
         ibReserve := 0.0
-        ibHold := 0
         if iSide == 1
             buyNow := true
         else
@@ -797,13 +636,6 @@ if ibArmed and not evIB
             f_exitLbl(((iStp - iEnt) * iSide * PV - COMM) * iN, iSide, "IB breakout " + str.tostring(iN) + " MNQ: stopped inside its fill bar at " + str.tostring(iStp, format.mintick))
             f_log(LOG, iT, time, "IB breakout x" + str.tostring(iN), iSide, iEnt, iStp, ((iStp - iEnt) * iSide * PV - COMM) * iN, -1.0, "stop (fill bar)")
             iSide := 0
-// the ORB trade has closed with the IB orders still live: the held side goes to the broker now (OCO with the other),
-// so it can fill from the next bar on
-if ibArmed and ibHold != 0 and orbSide == 0
-    string relTxt = ibHold == 1 ? "buy stop " + str.tostring(ibBuy, format.mintick) : "sell stop " + str.tostring(ibSell, format.mintick)
-    ibHold := 0
-    lastMsg := "ORB trade closed: now also place the IB " + relTxt + " (OCO with the other order) until 13:00"
-    alert("ONR: the ORB trade is closed - now also place the IB " + relTxt + " (OCO with the other order), live until 13:00.", alert.freq_once_per_bar_close)
 
 // ---- 2) clock events (decisions at bar close)
 if evONx
@@ -828,10 +660,9 @@ if evIBend and ibArmed
     ibArmed := false
     usedRisk := usedRisk - ibReserve
     ibReserve := 0.0
-    ibHold := 0
     alert("ONR: 13:00 - cancel unfilled IB stop orders.", alert.freq_once_per_bar_close)
 if evEOD
-    bool hadPos = eSide != 0 or pSide != 0 or iSide != 0 or orbSide != 0
+    bool hadPos = eSide != 0 or pSide != 0 or iSide != 0
     if eSide != 0
         f_exitLbl((close - eEnt) * eSide * eN * PV - eN * COMM, eSide, "Eval " + eName + " " + str.tostring(eN) + " MNQ: time exit 16:00 at " + str.tostring(close, format.mintick))
         f_log(LOG, eT, time_close, "EVAL " + eName + " x" + str.tostring(eN), eSide, eEnt, close, (close - eEnt) * eSide * eN * PV - eN * COMM, (close - eEnt) * eSide / math.abs(eEnt - eStp), "time exit")
@@ -845,13 +676,9 @@ if evEOD
         f_exitLbl(((close - iEnt) * iSide * PV - COMM) * iN, iSide, "IB breakout " + str.tostring(iN) + " MNQ: time exit 16:00 at " + str.tostring(close, format.mintick))
         f_log(LOG, iT, time_close, "IB breakout x" + str.tostring(iN), iSide, iEnt, close, ((close - iEnt) * iSide * PV - COMM) * iN, (close - iEnt) * iSide / math.abs(iEnt - iStp), "time exit")
         iSide := 0
-    if orbSide != 0
-        f_exitLbl(((close - orbEnt) * orbSide * PV - COMM) * orbN, orbSide, "ORB " + str.tostring(orbN) + " MNQ: time exit 16:00 at " + str.tostring(close, format.mintick))
-        f_log(LOG, orbT, time_close, "ORB x" + str.tostring(orbN), orbSide, orbEnt, close, ((close - orbEnt) * orbSide * PV - COMM) * orbN, (close - orbEnt) * orbSide / math.abs(orbEnt - orbStp), "time exit")
-        orbSide := 0
     if hadPos
         alert("ONR: 16:00 - close everything at market. Then update the account inputs.", alert.freq_once_per_bar_close)
-if halfDay and evEarly and (eSide != 0 or oSide != 0 or pSide != 0 or iSide != 0 or orbSide != 0)
+if halfDay and evEarly and (eSide != 0 or oSide != 0 or pSide != 0 or iSide != 0)
     alert("ONR: HALF DAY - the market halts at 13:00 ET. Close everything now (12:55 ET / 9:55 AM PT).", alert.freq_once_per_bar_close)
 if goodFri and evGF and (eSide != 0 or oSide != 0)
     lastMsg := "GOOD FRIDAY (CME halts at 09:15 ET): close the overnight trade now"
@@ -894,8 +721,7 @@ if evON and not na(adr) and sigSide != 0
         else
             lastMsg := "OVERNIGHT " + sideTxt + " signal NOT traded: eval cushion below $" + str.tostring(50.0 * M, "#")
     else if skipON
-        // v2.7.1: this funded / live account skips the overnight trade (its risk stays free for the day's later legs); the
-        // signal is followed as if traded at the size the trade would have had, so the panel shows what it would have made
+        // this funded / live account skips the overnight trade; the signal is followed as if traded, for the panel
         lastMsg := "OVERNIGHT " + sideTxt + " signal NOT traded: this account skips the overnight trade (setting FUNDED / LIVE: skip the overnight trade)"
         f_mark(sigSide == 1 ? 0 : 1, "ON skip", "Overnight " + sideTxt + " signal not traded: this " + (isLive ? "live" : "funded") + " account skips the overnight trade (setting). The panel follows what it would have made.", color.gray)
         if vSide == 0
@@ -980,52 +806,20 @@ if evOD and not halfDay and not na(adr) and not na(rOpen)
                 alert("ONR " + FTAG + ": OPENING-DRIVE PYRAMID " + sTxt + " " + str.tostring(nF) + " MNQ @ ~" + str.tostring(close, format.mintick) + " | stop " + str.tostring(pStp, format.mintick) + " | add " + str.tostring(nF) + " MNQ at " + str.tostring(close + odSide * 0.15 * adr, format.mintick) + " then stop -> breakeven | trail 0.25 ADR (" + str.tostring(0.25 * adr, format.mintick) + " pts) | exit 16:00", alert.freq_once_per_bar_close)
             else
                 lastMsg := "PYRAMID " + sTxt + " signal NOT traded: " + (cushion < 200.0 * M ? "cushion below $" + str.tostring(200.0 * M, "#") : "risk $" + str.tostring(rk2, "#") + " > day budget left $" + str.tostring(math.max(room - usedRisk, 0.0), "#"))
-    // v2.7 5-minute ORB (funded leg 3): the same first 5 minutes at the same bar (>= 0.05 ADR), taken after the pyramid,
-    // so it always faces the pyramid's way; never in an eval
-    int orbSig = math.abs(d5) >= 0.05 ? (d5 > 0 ? 1 : -1) : 0
-    if ORBON and not isEval and orbSig != 0
-        string orbTxt = orbSig == 1 ? "BUY" : "SELL"
-        float rk4 = 0.10 * adr * PV * nF
-        if cushion >= 200.0 * M and usedRisk + rk4 <= room
-            orbSide := orbSig
-            orbN := nF
-            orbEnt := close
-            orbStp := close - orbSig * 0.10 * adr
-            orbTgt := close + orbSig * adr
-            orbT := time_close
-            usedRisk := usedRisk + rk4
-            if orbSig == 1
-                buyNow := true
-            else
-                sellNow := true
-            string orbMsg = "ORB " + orbTxt + " " + str.tostring(nF) + " MNQ, stop " + str.tostring(orbStp, format.mintick) + ", target " + str.tostring(orbTgt, format.mintick) + ", exit 16:00"
-            lastMsg := odSide != 0 ? lastMsg + " | " + orbMsg : orbMsg
-            orbSL := f_zone(close, orbStp, C_SLF, C_SLE)
-            orbTP := f_zone(close, orbTgt, C_TPF, C_TPE)
-            orbLn := f_entryLine(close)
-            f_entryLbl(orbSig, nF, "5-min ORB " + orbTxt + " " + str.tostring(nF) + " MNQ @ " + str.tostring(close, format.mintick) + " | stop " + str.tostring(orbStp, format.mintick) + " | target " + str.tostring(orbTgt, format.mintick) + " | exit 16:00 ET")
-            alert("ONR " + FTAG + ": 5-MIN ORB " + orbTxt + " " + str.tostring(nF) + " MNQ @ ~" + str.tostring(close, format.mintick) + " | stop " + str.tostring(orbStp, format.mintick) + " (0.10 ADR) | target " + str.tostring(orbTgt, format.mintick) + " (1 ADR) | exit 16:00", alert.freq_once_per_bar_close)
-        else
-            string orbNo = "ORB " + orbTxt + " signal NOT traded: " + (cushion < 200.0 * M ? "cushion below $" + str.tostring(200.0 * M, "#") : "risk $" + str.tostring(rk4, "#") + " > day budget left $" + str.tostring(math.max(room - usedRisk, 0.0), "#"))
-            lastMsg := odSide != 0 ? lastMsg + " | " + orbNo : orbNo
 
-// 10:30 IB breakout orders (funded leg 4; its risk is reserved while the orders are live). On a 09:35-drive day only the
+// 10:30 IB breakout orders (funded leg 3; its risk is reserved while the orders are live). On a 09:35-drive day only the
 // drive's side is placed: no position ever opposes the pyramid or an eval's 09:35 trade on another account (Lucid's
-// hedging rule; v2 could hold long and short together). Backtest: against-drive IB trades were the weakest group.
-// v2.7: with an ORB trade still open on a day without a drive, the side against it is held back until that trade closes
-// (since v2.7.4 the ORB needs the drive's own 0.05 ADR move, so this no longer happens; kept as a guard).
+// hedging rule). Backtest: against-drive IB trades were the weakest group.
 if evIB and not isEval and not halfDay and not na(adr) and not na(ibH)
     float rk3 = 0.25 * adr * PV * nF
     if cushion >= 200.0 * M and usedRisk + rk3 <= room
         ibBuy := odToday >= 0 ? ibH + TK : na
         ibSell := odToday <= 0 ? ibL - TK : na
-        ibHold := odToday == 0 and orbSide != 0 ? -orbSide : 0
         ibArmed := true
         iN := nF
         ibReserve := rk3
         usedRisk := usedRisk + rk3
-        string holdTxt = ibHold == -1 ? "buy stop " + str.tostring(ibBuy, format.mintick) + " now, with the open ORB trade; the sell stop " + str.tostring(ibSell, format.mintick) + " waits until that trade closes (if the price reaches it first, cancel the IB for today)" : "sell stop " + str.tostring(ibSell, format.mintick) + " now, with the open ORB trade; the buy stop " + str.tostring(ibBuy, format.mintick) + " waits until that trade closes (if the price reaches it first, cancel the IB for today)"
-        string ibTxt = ibHold != 0 ? holdTxt : odToday == 0 ? "OCO buy stop " + str.tostring(ibBuy, format.mintick) + " / sell stop " + str.tostring(ibSell, format.mintick) : (odToday == 1 ? "buy stop " + str.tostring(ibBuy, format.mintick) + " only (with the 09:35 drive)" : "sell stop " + str.tostring(ibSell, format.mintick) + " only (with the 09:35 drive)")
+        string ibTxt = odToday == 0 ? "OCO buy stop " + str.tostring(ibBuy, format.mintick) + " / sell stop " + str.tostring(ibSell, format.mintick) : (odToday == 1 ? "buy stop " + str.tostring(ibBuy, format.mintick) + " only (with the 09:35 drive)" : "sell stop " + str.tostring(ibSell, format.mintick) + " only (with the 09:35 drive)")
         lastMsg := "IB " + str.tostring(nF) + " MNQ until 13:00: " + ibTxt
         alert("ONR " + FTAG + ": IB BREAKOUT " + str.tostring(nF) + " MNQ | " + ibTxt + " | stop 0.25 ADR (" + str.tostring(0.25 * adr, format.mintick) + " pts) | target 0.5 ADR (" + str.tostring(0.5 * adr, format.mintick) + " pts) | cancel at 13:00 | exit 16:00", alert.freq_once_per_bar_close)
     else
@@ -1039,150 +833,274 @@ if showLevels
             color mc = array.get(MK_NX, slot) > 0 ? (array.get(MK_USD, slot) >= 0 ? C_WIN : C_LOSS) : array.get(MK_COL, slot)
             label.new(bar_index, slot == 0 ? low : high, mt, style = slot == 0 ? label.style_label_up : label.style_label_down, color = mc, textcolor = color.white, size = size.small, tooltip = array.get(MK_TIP, slot))
 
-// ---------- lines the boxes do not show: the pyramid's moving stop and the IB stop orders waiting to fill (gray: an IB
-// side held back while an ORB trade is open)
+// ---------- lines the boxes do not show: the pyramid's moving stop and the IB stop orders waiting to fill
 plot(pSide != 0 ? pStp : na, "Pyramid stop (moves)", color.orange, 2, plot.style_linebr)
-plot(ibArmed and ibHold != 1 ? ibBuy : na, "IB buy stop order", color.purple, 1, plot.style_linebr)
-plot(ibArmed and ibHold != -1 ? ibSell : na, "IB sell stop order", color.purple, 1, plot.style_linebr)
-plot(ibArmed and ibHold != 0 ? (ibHold == 1 ? ibBuy : ibSell) : na, "IB side held back (ORB trade open)", color.gray, 1, plot.style_linebr)
+plot(ibArmed ? ibBuy : na, "IB buy stop order", color.purple, 1, plot.style_linebr)
+plot(ibArmed ? ibSell : na, "IB sell stop order", color.purple, 1, plot.style_linebr)
 alertcondition(buyNow, "ONR BUY", "ONR: BUY signal - check the alert message / panel for size, stop and target")
 alertcondition(sellNow, "ONR SELL", "ONR: SELL signal - check the alert message / panel for size, stop and target")
 
-// ---------- live alarm levels: block bootstrap (10-session blocks, 20,000 paths) of one 50K funded account's daily trade P&L,
-// Nov 15 2021 - Nov 20 2026 backtest on your MNQ file (5-minute bars, as recorded; the S&P 500 futures input since v2.7.3;
-// the indicator's trading rules, $1.00 commission; drive 0.05 since v2.7.4; your original MNQ file since v2.7.5, backtest/onr/results_mnq_dec2/results_v23_nqfut_5y_k05); median, 5th pct = yellow, 1st pct = red; scaled by size
-f_interp(float d, array<float> xs, array<float> ys) =>
-    float out = array.get(ys, 0)
-    if d >= array.get(xs, array.size(xs) - 1)
-        out := array.get(ys, array.size(ys) - 1)
-    else if d > array.get(xs, 0)
-        for k = 0 to array.size(xs) - 2
-            float x0 = array.get(xs, k)
-            float x1 = array.get(xs, k + 1)
+// ---------- live alarm levels of one funded account that is always replaced: the middle, the lowest 5% (yellow) and the
+// lowest 1% (red) of 20,000 reshuffled paths after 20, 40, 60, 120 and 250 trading days (Nov 2021 - Nov 2026, blocks of 10
+// sessions, commission and 0.75 tick a fill; backtest/onr/alarm28.py)
+f_bands() =>
+    array<float> lv = array.from(804.0, 1756.0, 2666.0, 5527.0, 11627.0, -1372.0, -1535.0, -1415.0, -388.0, 2834.0, -2156.0, -2687.0, -2911.0, -2649.0, -735.0)
+    if TSLAB and SZ == 25
+        lv := array.from(690.0, 1472.0, 2225.0, 4579.0, 9632.0, -1503.0, -1745.0, -1749.0, -1139.0, 1180.0, -2272.0, -2967.0, -3303.0, -3281.0, -2391.0)
+    else if TSLAB and SZ == 50
+        lv := array.from(1327.0, 2906.0, 4401.0, 9188.0, 19403.0, -2988.0, -3529.0, -3492.0, -2176.0, 2128.0, -4425.0, -5830.0, -6448.0, -6633.0, -4719.0)
+    else if TSLAB and SZ == 100
+        lv := array.from(2649.0, 5748.0, 8742.0, 18279.0, 38747.0, -6092.0, -7282.0, -7404.0, -5096.0, 3794.0, -9288.0, -11757.0, -13175.0, -14033.0, -10382.0)
+    else if TSLAB
+        lv := array.from(4131.0, 9021.0, 13686.0, 28798.0, 60606.0, -8200.0, -9512.0, -9086.0, -4450.0, 10768.0, -12235.0, -15680.0, -17697.0, -16771.0, -9134.0)
+    else if SZ == 50
+        lv := array.from(1574.0, 3360.0, 5120.0, 10640.0, 22432.0, -3006.0, -3420.0, -3356.0, -1627.0, 4125.0, -4806.0, -5969.0, -6571.0, -6373.0, -3070.0)
+    else if SZ == 100
+        lv := array.from(2438.0, 5156.0, 7875.0, 16303.0, 34296.0, -4419.0, -4916.0, -4710.0, -1909.0, 7320.0, -6851.0, -8681.0, -9328.0, -8829.0, -3885.0)
+    else if SZ == 150 and TS
+        lv := array.from(3525.0, 7657.0, 11769.0, 24351.0, 51311.0, -6944.0, -8032.0, -7985.0, -4123.0, 9386.0, -10768.0, -13480.0, -15167.0, -14355.0, -7943.0)
+    else if SZ == 150
+        lv := array.from(3390.0, 7400.0, 11472.0, 23619.0, 50031.0, -7091.0, -8250.0, -8306.0, -4920.0, 7543.0, -10844.0, -13830.0, -15581.0, -15275.0, -9995.0)
+    lv
+// row = 0 the middle, 1 yellow, 2 red; before day 20 the middle grows in a straight line and the other two stand still
+f_level(array<float> lv, int row, float d) =>
+    array<float> dayX = array.from(20.0, 40.0, 60.0, 120.0, 250.0)
+    float out = array.get(lv, 5 * row)
+    if d >= 250.0
+        out := array.get(lv, 5 * row + 4)
+    else if d > 20.0
+        for k = 0 to 3
+            float x0 = array.get(dayX, k)
+            float x1 = array.get(dayX, k + 1)
             if d >= x0 and d <= x1
-                out := array.get(ys, k) + (array.get(ys, k + 1) - array.get(ys, k)) * (d - x0) / (x1 - x0)
+                out := array.get(lv, 5 * row + k) + (array.get(lv, 5 * row + k + 1) - array.get(lv, 5 * row + k)) * (d - x0) / (x1 - x0)
+    else if row == 0
+        out := out * d / 20.0
     out
-var array<float> AX = array.from(20.0, 40.0, 60.0, 120.0, 250.0)
-var array<float> AMED = array.from(1555.0, 3234.0, 4985.0, 10306.0, 21819.0)
-var array<float> AYEL = array.from(-3060.0, -3509.0, -3463.0, -1947.0, 3760.0)
-var array<float> ARED = array.from(-4706.0, -5839.0, -6563.0, -6717.0, -2978.0)
-// the same test with the v2.7 ORB leg (backtest/onr/r7_v27.py, results_mnq_dec2/results_r7_k05/v27_alarm_bands.csv): used while it is on
-var array<float> AMEDB = array.from(1711.0, 3781.0, 5867.0, 12507.0, 26440.0)
-var array<float> AYELB = array.from(-3773.0, -4516.0, -4598.0, -3003.0, 3388.0)
-var array<float> AREDB = array.from(-5647.0, -7298.0, -8357.0, -8589.0, -5203.0)
-// v2.7.1: with the overnight trade skipped (backtest/onr/r7_skip.py, results_mnq_dec2/results_r7_k05/skip_alarm_bands.csv), without / with the ORB leg
-var array<float> AMEDN = array.from(1539.0, 3330.0, 5090.0, 10713.0, 22434.0)
-var array<float> AYELN = array.from(-2675.0, -2993.0, -2842.0, -1165.0, 5360.0)
-var array<float> AREDN = array.from(-4007.0, -5247.0, -5662.0, -5174.0, -1418.0)
-var array<float> AMEDNB = array.from(1895.0, 4258.0, 6735.0, 14105.0, 29613.0)
-var array<float> AYELNB = array.from(-3406.0, -3848.0, -3591.0, -1426.0, 6850.0)
-var array<float> AREDNB = array.from(-4834.0, -6566.0, -7248.0, -6599.0, -2005.0)
+
+// ---------- the exchange calendar by rule, for the panel: days without a session (weekends, Christmas, New Year's Day, Good
+// Friday unless the jobs report falls on it), days with 08:30 news, and the next evening with a session
+f_closedDay(int t) =>
+    int d = dayofmonth(t, TZ)
+    int w = dayofweek(t, TZ)
+    int mo = month(t, TZ)
+    bool wkEnd = w == dayofweek.saturday or w == dayofweek.sunday
+    bool xmas = mo == 12 and d == f_obs(year(t, TZ), 12, 25)
+    bool newYear = mo == 1 and (d == 1 or (d == 2 and w == dayofweek.monday))
+    wkEnd or xmas or newYear or (f_goodFri(t) and d > 7)
+f_newsDay(int t) =>
+    int w = dayofweek(t, TZ)
+    w == dayofweek.thursday or (w == dayofweek.friday and dayofmonth(t, TZ) <= 7)
+f_noon(int t) =>
+    timestamp(TZ, year(t, TZ), month(t, TZ), dayofmonth(t, TZ), 12, 0)
+f_nextEntry(int t) =>
+    int out = 0
+    for k = 0 to 10
+        int a = f_noon(t) + k * 86400000
+        int e = timestamp(TZ, year(a, TZ), month(a, TZ), dayofmonth(a, TZ), 18, 10)
+        if out == 0 and e > t and not f_closedDay(a + 86400000)
+            out := e
+    out
+// the market trades at this moment (18:00 to 17:00, shorter on half days and on a Good Friday with the jobs report)
+f_open(int t) =>
+    int m = hour(t, TZ) * 60 + minute(t, TZ)
+    int d = f_noon(t) + (m >= 1080 ? 86400000 : 0)
+    int halt = f_goodFri(d) ? 555 : f_halfDay(d) ? 780 : 1020
+    not f_closedDay(d) and (m >= 1080 or m < halt)
+// minutes since this chart's last bar ended while the market trades; 2 or more = late data (free CME data: 10 minutes)
+f_late() =>
+    f_open(timenow) and f_open(timenow - 120000) ? int(math.max(0, math.floor((timenow - time_close) / 60000.0))) : 0
+f_when(int e) =>
+    int w = dayofweek(e, TZ)
+    string dayTxt = w == dayofweek.sunday ? "Sun" : w == dayofweek.monday ? "Mon" : w == dayofweek.tuesday ? "Tue" : w == dayofweek.wednesday ? "Wed" : w == dayofweek.thursday ? "Thu" : "Fri"
+    dayTxt + " " + str.tostring(month(e, TZ)) + "/" + str.tostring(dayofmonth(e, TZ)) + ", 18:10 ET / 3:10 PM PT"
 
 // ---------- next step on the clock (ET and PT)
-f_nextStep(bool ev, bool orb, bool skip) =>
+f_nextStep(bool ev, bool skip) =>
     int m = hour(timenow, TZ) * 60 + minute(timenow, TZ)
-    int dw = dayofweek(timenow, TZ)
-    bool wkend = dw == dayofweek.saturday or (dw == dayofweek.sunday and m < 18 * 60) or (dw == dayofweek.friday and m >= 16 * 60)
+    int sess = f_noon(timenow) + (m >= 1080 ? 86400000 : 0)   // the session's day: from 18:00 on it is the next calendar day
+    int e = f_nextEntry(timenow)
+    string nextTxt = "Next: " + f_when(e) + ", overnight check" + (ev and newsSkip and f_newsDay(e + 21600000) ? "; evaluations skip it (08:30 news the next morning)." : skip and not ev ? "; this account skips the trade." : ".")
+    bool night = m >= 1090 or m < 570
     string s = ""
-    if wkend
-        s := "Weekend. Next: Sunday 18:10 ET / 3:10 PM PT overnight check. Update the Live tracking inputs."
-    else if m < 9 * 60 + 30
-        s := ev ? "09:30 ET / 6:30 AM PT: exit any overnight trade. Then 09:35 ET / 6:35 AM PT: opening-drive check (only if no overnight trade)." : "09:30 ET / 6:30 AM PT: exit any overnight trade. 09:35 ET / 6:35 AM PT: opening-drive pyramid check" + (orb ? " and the 5-minute ORB (first 5 min >= 0.05 ADR)." : ".")
-    else if m < 9 * 60 + 35
-        s := "09:35 ET / 6:35 AM PT: opening-drive check (first 5 min >= 0.05 ADR" + (orb and not ev ? "; the ORB on the same move)." : ").")
-    else if m < 10 * 60 + 30
-        s := ev ? "Manage the trade (stop / target on chart). Exit 16:00 ET / 1:00 PM PT." : "10:30 ET / 7:30 AM PT: place the IB breakout order - only the 09:35 drive's side on a drive day, else buy-stop + sell-stop (OCO)" + (orb ? "; while an ORB trade is open, only its side." : ".")
-    else if m < 13 * 60
-        s := ev ? "Manage the trade. Exit 16:00 ET / 1:00 PM PT." : "IB orders live until 13:00 ET / 10:00 AM PT, then cancel unfilled. Exit everything 16:00 ET / 1:00 PM PT."
-    else if m < 16 * 60
-        s := "Exit everything at 16:00 ET / 1:00 PM PT. Then update the Account inputs."
-    else if m < 18 * 60 + 10
-        s := skip and not ev ? "18:10 ET / 3:10 PM PT: overnight signal check - this account skips the trade (setting); the panel follows it." : "18:10 ET / 3:10 PM PT: overnight check (score row above; final after 16:00)."
+    if f_closedDay(sess)
+        s := "The market is closed. " + nextTxt
+    else if m >= 1080 and m < 1090
+        s := nextTxt
+    else if f_goodFri(sess)
+        s := m >= 1090 or m < 555 ? "GOOD FRIDAY: the market closes at 09:15 ET / 6:15 AM PT. Close the overnight trade by 09:05 ET / 6:05 AM PT. No other trades." : "Good Friday: the market is closed. " + nextTxt
+    else if f_halfDay(sess)
+        s := m >= 1090 or m < 780 ? "HALF DAY: the market closes at 13:00 ET / 10:00 AM PT. Overnight trade out at 09:30 ET / 6:30 AM PT, no other trades." : "Half day: the market is closed. " + nextTxt
+    else if night
+        s := (m >= 1090 and m < 1150 ? "Missed the overnight trade? Until 19:10 ET / 4:10 PM PT you can still take it at the market price. " : "") + "09:30 ET / 6:30 AM PT: overnight trade out. 09:35 ET / 6:35 AM PT: the drive" + (ev ? ", only if there was no overnight trade." : ".")
+    else if m < 575
+        s := "09:35 ET / 6:35 AM PT: the drive, if the first 5 minutes move 0.05 ADR or more" + (ev ? " and there was no overnight trade." : ".")
+    else if m < 630
+        s := (m < 590 ? "Missed the drive? Until 09:50 ET / 6:50 AM PT you can still take it at the market price. " : "") + (ev ? "Out at 16:00 ET / 1:00 PM PT if neither stop nor target is hit." : "10:30 ET / 7:30 AM PT: the first-hour orders, after a drive only on its side, else on both sides (one cancels the other).")
+    else if m < 780 and not ev
+        s := (m < 645 ? "Late with the first-hour orders? If a level has already gone, take that side at the market price (after a drive only the drive's side). " : "") + "13:00 ET / 10:00 AM PT: cancel the first-hour orders that have not filled. 16:00 ET / 1:00 PM PT: everything out."
+    else if m < 960
+        s := "16:00 ET / 1:00 PM PT: everything out. Then update group 2 of the inputs."
     else
-        s := "Overnight trade (if any) runs to 09:30 ET / 6:30 AM PT. Next: 09:35 ET / 6:35 AM PT opening drive."
+        s := "Update group 2 of the inputs. " + nextTxt
+    s
+
+// ---------- your plan: what to buy next (backtest/onr/README.md, rounds 63 to 67; prices of Dec 2026)
+f_planDate() =>
+    array<int> ds = array.from(20261222, 20270104, 20270113, 20270122, 20270202, 20270211, 20270222, 20270303, 20270312, 20270323, 20270402, 20270413, 20270422, 20270503, 20270512, 20270521, 20270601, 20270610, 20270621)
+    int today = year(timenow, TZ) * 10000 + month(timenow, TZ) * 100 + dayofmonth(timenow, TZ)
+    string s = ""
+    for k = 0 to array.size(ds) - 1
+        int d = array.get(ds, k)
+        if s == "" and d >= today
+            s := str.tostring(math.floor(d / 100.0) % 100) + "/" + str.tostring(d % 100) + " (number " + str.tostring(k + 1) + " of 19)"
+    s == "" ? "none, all 19 are over" : s
+f_plan() =>
+    string pace = timenow < timestamp(TZ, 2027, 9, 21, 0, 0) ? "one every 7 trading days" : "one as soon as a place is free"
+    string s = "Lucid Flex 25K, $50.30, from your own money: one every 7 trading days, at most 5 accounts open and $1,000 in all. Next date: " + f_planDate() + ". After your first payout choose step 1."
+    if planStep == "1 Lucid 25K"
+        s := "Lucid Flex 25K, $50.30: " + pace + ", at most 5 open. Payouts pay if $90 is there (30% of each stays aside for tax), else your own money, never more than $1,000 in all. With 5 open choose step 2."
+    else if planStep == "2 Topstep 25K Static"
+        s := "Topstep 25K Static, $75 once, whenever $575 is there, at most 5 open. Lucid 25K goes on: " + pace + ". With 5 open at Topstep and $3,000 choose step 3: from then on 5 funded accounts and 5 evaluations at each firm."
+    else if planStep == "3 Lucid 50K"
+        s := "Lucid Flex 50K, $88.20, if $3,000 is left after buying it, else a Lucid 25K: " + pace + ". Topstep 25K Static goes on. With 5 Lucid 50K open choose step 4."
+    else if planStep == "4 Topstep 100K Static"
+        s := "Topstep 100K Static, $199 once, if $3,000 is left after buying it, else a 25K Static. Lucid 50K goes on: " + pace + ". With 5 Topstep 100K open and $5,400 choose step 5."
+    else if planStep == "5 Lucid 150K"
+        s := "Lucid Flex 150K, $226.10, if $5,400 is left after buying it, else a Lucid 25K: " + pace + ". Topstep 100K Static goes on. With 5 Lucid 150K open choose step 6."
+    else if planStep == "6 Topstep 150K Static"
+        s := "Topstep 150K Static, $279 once, if $5,400 is left after buying it, else a 25K Static. Lucid 150K goes on: " + pace + ". Keep $20,000 in the business and move the rest out every month."
     s
 
 // ---------- panel
-var table T = table.new(position.top_right, 2, 13, border_width = 1)
+f_usd(float x) =>
+    math.abs(x) < 0.5 ? "$0" : (x < 0 ? "-$" : "$") + str.tostring(math.abs(x), "#")
+f_pts(float x) =>
+    str.tostring(x, format.mintick)
+// breaks a long text into lines, so that the panel stays narrow
+f_wrap(string txt) =>
+    array<string> words = str.split(txt, " ")
+    string out = array.get(words, 0)
+    int n = str.length(out)
+    if array.size(words) > 1
+        for k = 1 to array.size(words) - 1
+            string x = array.get(words, k)
+            int len = str.length(x)
+            if n + 1 + len > 74
+                out := out + "\n" + x
+                n := len
+            else
+                out := out + " " + x
+                n := n + 1 + len
+    out
+var table T = table.new(position.top_right, 2, 15, border_width = 1)
+f_row(int r, string head, string txt, color headCol, color txtCol, color back) =>
+    table.cell(T, 0, r, head, text_color = headCol, text_halign = text.align_left, text_size = size.small, bgcolor = back)
+    table.cell(T, 1, r, f_wrap(txt), text_color = txtCol, text_halign = text.align_left, text_size = size.small, bgcolor = back)
+    0
 if showPanel and barstate.islast
+    table.clear(T, 0, 0, 1, 14)
+    color wh = color.white
+    color ye = color.yellow
+    color bk = color.new(color.gray, 40)
+    color nv = color.new(color.navy, 0)
+    int nx = f_nextEntry(time)   // the evening after the chart's last bar: the one its score counts for
+    int late = f_late()
+    bool nxSkip = isEval and newsSkip and f_newsDay(nx + 21600000)
     float sincePay = pnlNow - pnlAfterPay
-    // payout ready (as in the backtest): Lucid and Topstep Standard 5 qualifying days; Topstep Consistency 3 traded days with
-    // no day above 40% of the profit since the last payout. Both firms: the account is $1,000 up and up since the last payout.
-    bool payReady = TSCONS ? (qDays >= 3 and bestDay <= 0.4 * sincePay) : qDays >= 5
-    bool eligible = isFunded and nPay < PAYMAX and payReady and pnlNow >= 1000.0 and sincePay > 0.0
-    float payAmt = math.min(PAYCAP, 0.5 * pnlNow)  // the maximum the firm allows: 50% of the profit (the balance) up to the size's cap
-    string bracketTxt = (SPAN == 1.0 ? "wide" : SPAN == 0.75 ? "medium" : "tight") + " bracket" + (newsSkip ? ", news skip" : "")
-    string needTxt = " | " + acctSize + (evalNeed > 0.0 ? " | need $" + str.tostring(evalNeed, "#") + " more" : " | profit target reached")
-    string evalTxt = TS ? "COMBINE (Topstep" + (TSLAB ? " 25K Static, max loss fixed at -$1,000, $500 daily loss limit" : "") + ": best day <= 55%; plan days <= 50%, " + bracketTxt + ")" + needTxt : "EVAL (" + (CONS == 0.5 ? "50%" : "40%") + " rule, " + bracketTxt + ")" + needTxt
-    string tsPayTxt = TSCONS ? "days traded " + str.tostring(qDays) + "/3 | best day $" + str.tostring(bestDay, "#") + " (max 40% = $" + str.tostring(math.max(0.4 * sincePay, 0.0), "#") + ")" : "winning days (>= $150) " + str.tostring(qDays) + "/5"
-    string fundTxt = TS ? "XFA " + acctSize + (TSLAB ? " Static" : "") + " (Topstep, " + (TSCONS ? "Consistency" : "Standard") + " payouts) | payouts " + str.tostring(nPay) + " (no limit) | " + tsPayTxt + " | since last payout $" + str.tostring(sincePay, "#") : "FUNDED " + acctSize + " | payouts " + str.tostring(nPay) + "/" + str.tostring(PAYMAX) + " | qualifying days (>= $" + str.tostring(QDAY, "#") + ") " + str.tostring(qDays) + "/5 | since last payout $" + str.tostring(sincePay, "#")
-    string liveTxt = TS ? "LIVE at Topstep: not modelled (trades the FUNDED plan)" : "LIVE " + acctSize + " | live P&L $" + str.tostring(pnlNow, "#") + " | drawdown " + (liveLocked ? "locked at +$100" : "trailing $" + str.tostring(MLL, "#") + " until live profit reaches it") + " | keep a $" + str.tostring(MLL, "#") + " cushion"
-    string acct = isEval ? evalTxt : (isLive ? liveTxt : fundTxt)
-    string sigTxt = na(score) ? "warming up" : (str.tostring(score, "#.##") + " (" + (sigSide == 1 ? "BUY tonight" : sigSide == -1 ? "SELL tonight" : "no overnight trade") + ", needs |score| >= 0.72; final after the 16:00 close)")
+    // a payout is due: 5 qualifying days (Topstep Consistency: 3 traded days, none above 40% of the profit since the last
+    // payout), the account up since the last payout, and enough in it (PAYFROM)
+    bool payDays = TSCONS ? (qDays >= 3 and bestDay <= 0.4 * sincePay) : qDays >= 5
+    bool payDue = isFunded and nPay < PAYMAX and payDays and pnlNow >= PAYFROM and sincePay > 0.0
+    float payAmt = math.floor(math.min(PAYCAP, math.min(0.5 * pnlNow, pnlNow - LOCK - KEEP)))
+    string who = (TS ? "Topstep " : "Lucid Flex ") + acctSize + (TS and SZ == 25 ? " Static" : "")
+    string acctTxt = who + " funded | payouts taken: " + str.tostring(nPay) + (TS ? "" : " of " + str.tostring(PAYMAX)) + (nPay > 0 ? " | since the last one " + f_usd(sincePay) : "")
+    if isEval
+        acctTxt := who + (TS ? " Combine" : " evaluation") + " | " + (evalDone ? "target reached" : f_usd(evalNeed) + " to go") + " | best day at most " + str.tostring(100.0 * PASSCONS, "#") + "% of the profit" + (TSLAB ? " | 90 days from the purchase" : "")
+    else if isLive
+        acctTxt := TS ? "LIVE at Topstep: not modelled, it trades the FUNDED plan" : who + " LIVE | drawdown " + (liveLocked ? "locked at +$100" : "trails " + f_usd(MLL) + " until the live profit reaches it") + " | keep a cushion of " + f_usd(MLL)
+    // the score counts for the next evening from 16:30 on, and on half days all day (the last full day's score stays)
+    bool scoreFinal = halfDay or goodFri or sStart >= 1350 or sStart < 10
+    string sigTxt = "warming up"
+    if not na(score)
+        string word = sigSide == 1 ? "BUY" : sigSide == -1 ? "SELL" : "no overnight trade"
+        sigTxt := str.tostring(score, "#.##") + ": " + word
+        if not scoreFinal
+            sigTxt := sigTxt + " was the last evening's signal. The next score is final at 16:30 ET / 1:30 PM PT."
+        else
+            sigTxt := sigTxt + " on " + f_when(nx) + (sigSide == 0 ? " (needs 0.72 or -0.72)" : nxSkip ? ", but evaluations skip it (08:30 news the next morning)" : skipON and not isEval ? ", but this account skips it (setting)" : "")
+    string sizeTxt = "-"
+    if not na(adr) and isEval and not evalDone and cushion >= 50.0 * M
+        [nE, slE, tpE] = f_bracket(adr)
+        sizeTxt := str.tostring(nE) + " MNQ, stop " + f_pts(slE) + " points (" + f_usd(slE * nE * PV + nE * COMM) + "), target " + f_pts(tpE) + " points (" + f_usd(tpE * nE * PV) + "), counted from your fill. The drive needs " + f_pts(0.05 * adr) + " points in its first 5 minutes."
+    else if not na(adr) and not isEval and cushion >= 200.0 * M
+        float riskA = adr * PV * nF
+        float x = room / riskA   // the day's budget in ADRs of risk: the three stops are 0.5, 0.35 and 0.25
+        string fits = x >= 1.1 ? "All three fit into one day." : x >= 0.85 ? "Two of the three fit into one day." : x >= 0.75 ? "After an overnight trade only the first hour fits; without one, the drive and the first hour." : x >= 0.6 ? "After an overnight trade nothing else fits; without one, the drive and the first hour." : x >= 0.5 ? "Only one trade a day fits: the first that comes." : x >= 0.35 ? "The overnight trade does not fit: take the drive, or without one the first hour." : x >= 0.25 ? "Only the first hour fits." : "No trade fits."
+        if skipON
+            fits := x >= 0.6 ? "The drive and the first hour both fit into one day." : x >= 0.35 ? "Only one a day fits: the drive, or without one the first hour." : x >= 0.25 ? "Only the first hour fits." : "No trade fits."
+        sizeTxt := str.tostring(nF) + " MNQ a trade, points from your fill. " + (skipON ? "" : "Overnight: stop " + f_pts(0.5 * adr) + " (" + f_usd(0.5 * riskA) + "). ") + "Drive: if the first 5 minutes move " + f_pts(0.05 * adr) + " or more, stop " + f_pts(0.35 * adr) + " (" + f_usd(0.35 * riskA) + "), add at +" + f_pts(0.15 * adr) + ", trail " + f_pts(0.25 * adr) + ". First hour: stop " + f_pts(0.25 * adr) + " (" + f_usd(0.25 * riskA) + "), target " + f_pts(0.5 * adr) + ". " + fits
+    string openTxt = (eSide != 0 ? eName + " " + str.tostring(eN) + " | " : "") + (oSide != 0 ? "ON " + str.tostring(oN) + " | " : "") + (pSide != 0 ? "PYR " + str.tostring(pNu * pN) + " stop " + f_pts(pStp) + " | " : "") + (iSide != 0 ? "IB " + str.tostring(iN) + " | " : "") + (ibArmed ? "IB orders live" : "")
     string warn = "-"
     if tfMin == 0 or tfMin > 5
-        warn := "Use a 1-5 minute chart"
+        warn := "Use a 5-minute chart (1 to 5 minutes work)"
+    else if not str.contains(syminfo.ticker, "NQ")
+        warn := "Wrong chart: open NQ1! or MNQ1! (Nasdaq-100 futures, CME)"
     else if onBars == 0
-        warn := "No overnight bars on this chart: switch it to the 24h (ETH) session"
+        warn := "No overnight bars: switch this chart to the 24-hour session (ETH)"
+    else if STATICSZ and not TS
+        warn := "Lucid has no Static accounts: choose 25K, 50K, 100K or 150K"
     else if TS and isLive
         warn := "Topstep live account: not modelled. The trades are the FUNDED plan; follow Topstep's own drawdown and payout rules"
     else if evalDone
-        warn := "No new trades on this " + (TS ? "Combine" : "eval") + ": " + DONETXT
+        warn := "No new trades here: " + DONETXT
     else if isEval and cushion < 50.0 * M
-        warn := TS ? "Combine cushion below $" + str.tostring(50.0 * M, "#") + ": this Combine can no longer trade - " + (TSLAB ? "buy a new one (the 25K cannot be reset)" : "reset it or start a new one") : "Eval cushion below $" + str.tostring(50.0 * M, "#") + ": this eval can no longer trade - buy a new one"
+        warn := "Cushion below " + f_usd(50.0 * M) + ": this " + (TS ? "Combine" : "evaluation") + " can't trade any more. The next one comes as your plan says"
     else if isFunded and nPay >= PAYMAX
-        warn := PAYMAX == 4 ? "4 payouts taken: CLOSE this account now (a 5th payout moves you live and Lucid closes ALL your sim accounts) - refill the slot from an eval" : "5 payouts taken: Lucid moves you live and closes every sim account - set Phase to LIVE on each live account"
+        warn := PAYMAX == 4 ? "4 payouts taken: CLOSE this account now. A 5th payout moves you to a live account, and Lucid then closes all your others" : "5 payouts taken: Lucid moves you to a live account and closes all your others. Set Phase to LIVE"
     else if not isEval and cushion < 200.0 * M
-        warn := isLive ? "LIVE cushion below $" + str.tostring(200.0 * M, "#") + ": stop trading this live account - once none is left, buy evals again after Lucid's 2-week wait" : "ABANDON: cushion < $" + str.tostring(200.0 * M, "#") + (TS ? " - start a new Combine" : " - buy a new eval")
-    else if eligible
-        warn := TS ? "REQUEST $" + str.tostring(payAmt, "#") + " PAYOUT NOW (Topstep " + (TSCONS ? "Consistency" : "Standard") + " path: 50% of the balance, cap $" + str.tostring(PAYCAP, "#") + ")" : "REQUEST $" + str.tostring(payAmt, "#") + " PAYOUT NOW (the maximum allowed: 50% of profit, cap $" + str.tostring(PAYCAP, "#") + ")" + (nPay == PAYMAX - 1 ? (PAYMAX == 4 ? " - your 4th and last: close this account once it is paid" : " - your 5th: Lucid then moves you live") : "")
+        warn := "Cushion below " + f_usd(200.0 * M) + ": stop trading this account" + (isLive ? "" : " and give it up. Your next evaluation that passes takes its place")
+    else if payDue
+        warn := "ASK FOR A PAYOUT OF " + f_usd(payAmt) + " NOW" + (nPay == PAYMAX - 1 ? (PAYMAX == 4 ? ". It is the 4th and last: close the account once it is paid" : ". It is the 5th: Lucid then moves you to a live account") : "")
     else if isLive and liveLocked and pnlNow > MLL + 100.0
-        warn := "WITHDRAW $" + str.tostring(pnlNow - MLL - 100.0, "#") + " (everything above $" + str.tostring(MLL + 100.0, "#") + ", keeping a $" + str.tostring(MLL, "#") + " cushion)"
+        warn := "WITHDRAW " + f_usd(pnlNow - MLL - 100.0) + " (everything above " + f_usd(MLL + 100.0) + ")"
     else if isLive and not liveLocked
-        warn := "LIVE: no withdrawal until live profit reaches $" + str.tostring(MLL, "#") + " (a payout before that locks the drawdown at +$100 at once)"
-    string skipHead = skipON and not isEval ? " | OVERNIGHT TRADE SKIPPED on this account (setting; in the backtest it made less money: see the setting's tooltip)" : ""
-    string orbHead = not ORBON or isEval ? "" : TS ? " | ORB leg ON (v2.7), same test at drive 0.05: 50K ~$97.5k/yr (worst full year +$57.9k), 150K ~$208.6k; 25K ~$29.5k, 100K ~$148.1k (worst full year +$102.0k)" : " | ORB leg ON (v2.7), same test at 50K, drive 0.05: ~" + (CONS == 0.5 ? "$66.6k/yr with the add-on vs ~$57.8k without the leg (2023-26 ~$62.4k vs ~$55.7k)" : "$67.0k/yr vs ~$60.6k without the leg (2023-26 ~$64.7k vs ~$58.3k)")
-    table.cell(T, 0, 0, "ONR Book v2.7.6", bgcolor = color.new(color.navy, 0), text_color = color.white)
-    table.cell(T, 1, 0, (TS ? "Backtest Nov 2021 - Nov 2026 on your MNQ file (S&P 500 futures input), drive 0.05, Topstep, 5 XFAs + 5 Combines, Standard payouts, No Activation Fee path: 50K ~$69.1k/yr (worst full year +$49.4k), 100K ~$91.0k (+$60.9k), 150K ~$177.9k (+$88.1k); Consistency payouts ~$37.5k / $46.5k / $81.0k; 25K Static (5 Combines a month): Standard ~$25.2k (+$4.0k), Consistency ~$28.2k (+$6.0k) | Topstep's call-up to live is not modelled: a best case | not live-tested" : "Lucid backtest Nov 2021 - Nov 2026 on your MNQ file (S&P 500 futures input, drive 0.05; 50K, $88.20 evals): eval pass 38.4%, first payout median 49 days; 5 funded + 5 evals closing each account after its 4th payout ~$60.6k/yr (every full year positive, longest gap ~8 mo); taking 5th payouts and going live ~$60.6k/yr | not live-tested") + orbHead + skipHead, bgcolor = color.new(color.navy, 0), text_color = color.yellow)
-    table.cell(T, 0, 1, "Account", text_color = color.white, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 1, 1, acct, text_color = color.white, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 0, 2, "Cushion / day budget", text_color = color.white, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 1, 2, "$" + str.tostring(cushion, "#") + " / $" + str.tostring(math.max(room, 0.0), "#") + (TSLAB ? " ($500 daily loss limit)" : "") + (isEval ? "" : " | " + (isLive ? "live" : "funded") + " size " + str.tostring(nF) + " MNQ per leg" + (fundAuto ? (TS ? " (auto, Topstep cap " + str.tostring(FUNDMAX) + ")" : " (auto)") : " (fixed)") + ", up to " + str.tostring((ORBON ? 4 : 3) * nF) + " MNQ open at once | ORB leg " + (ORBON ? "on" : orbOpt == "Auto (Topstep 50K / 150K)" and ORBSIZE ? "off until the PLAN box is ticked" : "off")), text_color = color.white, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 0, 3, "S&P stretch score", text_color = color.white, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 1, 3, sigTxt, text_color = sigSide == 0 ? color.white : color.yellow, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 0, 4, "NQ ADR (14 RTH days)", text_color = color.white, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 1, 4, na(adr) ? "warming up (needs 14 sessions on chart)" : str.tostring(adr, "#.##") + " pts", text_color = color.white, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 0, 5, "Last instruction", text_color = color.white, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 1, 5, lastMsg, text_color = color.white, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 0, 6, "Open now", text_color = color.white, bgcolor = color.new(color.gray, 40))
-    string openTxt = (eSide != 0 ? eName + " " + str.tostring(eN) + " | " : "") + (oSide != 0 ? "ON " + str.tostring(oN) + " | " : "") + (pSide != 0 ? "PYR " + str.tostring(pNu * pN) + " stop " + str.tostring(pStp, format.mintick) + " | " : "") + (iSide != 0 ? "IB " + str.tostring(iN) + " | " : "") + (orbSide != 0 ? "ORB " + str.tostring(orbN) + " | " : "") + (ibArmed ? (ibHold != 0 ? "IB order live (one side held back)" : "IB orders live") : "")
-    table.cell(T, 1, 6, openTxt == "" ? "flat" : openTxt, text_color = color.white, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 0, 7, "Action", text_color = color.white, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 1, 7, warn, text_color = warn == "-" ? color.white : color.yellow, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 0, 8, "Today's eval trigger", text_color = color.white, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 1, 8, isEval ? (evalDone ? "none: the profit target is reached" : evalUsedToday ? "used (one eval trade per day)" : (goodFri ? "Good Friday (09:15 ET halt): no 09:35 drive" : halfDay ? "half day: overnight trade only" : "waiting: 18:10 overnight -> 09:35 drive")) : "-", text_color = color.white, bgcolor = color.new(color.gray, 40))
-    string nxt = goodFri ? (timenow < halfEnd ? "GOOD FRIDAY (CME halts at 09:15 ET): close any overnight trade by 09:10 ET / 6:10 AM PT; no 09:35 / 10:30 trades." : "Good Friday: the market is closed. Next: Sunday 18:10 ET / 3:10 PM PT overnight check.") : halfDay ? (timenow < halfEnd ? "HALF DAY (13:00 ET halt): exit the overnight trade at 09:30, no new trades, flat by 12:55 ET / 9:55 AM PT." : "Half day over (13:00 ET halt). Next: 18:10 ET / 3:10 PM PT overnight check once the next session opens.") : f_nextStep(isEval, ORBON, skipON)
-    table.cell(T, 0, 9, "Next step", text_color = color.white, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 1, 9, nxt, text_color = halfDay or goodFri ? color.orange : color.aqua, bgcolor = color.new(color.gray, 40))
-    float bandScale = M / 2.0  // bands are for 50K (M = 2)
-    bool orbBands = ORBON and not isEval   // the bands of the same test with the v2.7 ORB leg
-    bool skipBands = skipON and not isEval   // ... and with the overnight trade skipped (v2.7.1)
-    float yl = (skipBands ? (orbBands ? f_interp(liveDays, AX, AYELNB) : f_interp(liveDays, AX, AYELN)) : orbBands ? f_interp(liveDays, AX, AYELB) : f_interp(liveDays, AX, AYEL)) * bandScale
-    float rd = (skipBands ? (orbBands ? f_interp(liveDays, AX, AREDNB) : f_interp(liveDays, AX, AREDN)) : orbBands ? f_interp(liveDays, AX, AREDB) : f_interp(liveDays, AX, ARED)) * bandScale
-    float md20 = skipBands ? (orbBands ? array.get(AMEDNB, 0) : array.get(AMEDN, 0)) : orbBands ? array.get(AMEDB, 0) : array.get(AMED, 0)
-    float md = (liveDays >= 20 ? (skipBands ? (orbBands ? f_interp(liveDays, AX, AMEDNB) : f_interp(liveDays, AX, AMEDN)) : orbBands ? f_interp(liveDays, AX, AMEDB) : f_interp(liveDays, AX, AMED)) : md20 * liveDays / 20.0) * bandScale
-    string alarmTxt = liveDays == 0 ? "enter your live trading days + P&L (Live tracking inputs)" : ("day " + str.tostring(liveDays) + ": $" + str.tostring(livePnl, "#") + " vs typical $" + str.tostring(md, "#") + " | yellow < $" + str.tostring(yl, "#") + " | red < $" + str.tostring(rd, "#") + (liveDays < 20 ? " (bands start at day 20)" : "") + (orbBands or skipBands ? " | bands with " + (orbBands ? "the ORB leg" : "") + (orbBands and skipBands ? " and " : "") + (skipBands ? "no overnight trade" : "") : ""))
-    color alarmCol = liveDays == 0 ? color.white : (livePnl < rd ? color.red : (livePnl < yl ? color.yellow : color.lime))
-    string alarmHead = liveDays == 0 ? "Live alarm" : (livePnl < rd ? "Live alarm: RED - STOP" : (livePnl < yl ? "Live alarm: YELLOW" : "Live alarm: GREEN"))
-    table.cell(T, 0, 10, alarmHead, text_color = alarmCol, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 1, 10, alarmTxt, text_color = alarmCol, bgcolor = color.new(color.gray, 40))
-    string nextTs = not TS ? "Topstep plan only (Prop firm = Topstep)" : not plan150 ? "your plan's step: 25K, then 50K (150K once Lucid has 5 open at 150K and $5,400 is spare: tick the PLAN input" + (orbOpt == "Auto (Topstep 50K / 150K)" ? ", which also starts the ORB leg in Topstep 50K / 150K XFAs on Auto)" : ")") : "150K (your plan's 150K step, whatever NQ's range" + (na(adr) or adr >= 151.0 ? ")" : "; NQ ADR " + str.tostring(adr, "#") + " < 151: a 150K XFA's legs are capped at 10 MNQ until it rises)")
-    table.cell(T, 0, 11, "Next Topstep Combine", text_color = color.white, bgcolor = color.new(color.gray, 40))
-    table.cell(T, 1, 11, nextTs, text_color = TS and plan150 ? color.yellow : color.white, bgcolor = color.new(color.gray, 40))
+        warn := "No withdrawal until the live profit reaches " + f_usd(MLL) + " (an earlier one locks the drawdown at +$100 at once)"
+    string dueTxt = "-"
+    if isEval
+        dueTxt := evalDone ? "none: the target is reached" : evalUsedToday ? "used (one trade a day)" : goodFri ? "Good Friday: no drive" : halfDay ? "half day: only the overnight trade" : "free: overnight at 18:10 ET / 3:10 PM PT, else the drive at 09:35 ET / 6:35 AM PT"
+    else if isFunded and nPay >= PAYMAX
+        dueTxt := "none: close this account"
+    else if isFunded
+        dueTxt := payDue ? "now: " + f_usd(payAmt) + ", " + f_usd(pnlNow - payAmt) + " stays in" : "from a P&L of " + f_usd(math.max(PAYFROM, pnlAfterPay + 1.0)) + " (now " + f_usd(pnlNow) + ") with " + (TSCONS ? "3 traded days (now " + str.tostring(qDays) + ") and no day above 40% of the profit since the last payout" : "5 days of " + f_usd(QDAY) + " or more (now " + str.tostring(qDays) + ")")
+    float lvY = f_level(f_bands(), 1, liveDays)
+    float lvR = f_level(f_bands(), 2, liveDays)
+    string alarmHead = "Live alarm"
+    string alarmTxt = "for funded accounts: enter the days and the P&L in group 4 of the inputs"
+    color alarmCol = wh
+    if liveDays > 0
+        alarmHead := livePnl < lvR ? "Live alarm: RED - STOP" : livePnl < lvY ? "Live alarm: YELLOW" : "Live alarm: GREEN"
+        alarmTxt := "day " + str.tostring(liveDays) + ": " + f_usd(livePnl) + ". Typical " + f_usd(f_level(f_bands(), 0, liveDays)) + ", yellow below " + f_usd(lvY) + ", red below " + f_usd(lvR) + (liveDays < 20 ? " (levels of day 20)" : "")
+        alarmCol := livePnl < lvR ? color.red : livePnl < lvY ? ye : color.lime
+    f_row(0, "ONR Book v2.8", "Backtest of your plan: typically $175,417 in 3 years after tax, 17.5% end with a loss. A quarter of the edge gone: $60,475 and 36.1%. Not a promise.", wh, ye, nv)
+    if late > 30
+        f_row(1, "NO NEW PRICES", "The last bar ended " + str.tostring(late) + " minutes ago. Reload the chart. If that changes nothing, the exchange has probably stopped early today: check your trading platform and open no new trade.", color.orange, color.orange, bk)
+    else if late >= 2
+        f_row(1, "CHART IS LATE", "The last bar ended " + str.tostring(late) + " minutes ago (free CME data on TradingView runs 10 minutes late). Trade by the clock with the sizes below and read the prices on your trading platform. 6:35 AM PT: price against the 6:30 open, up by the drive's trigger = BUY, down by it = SELL. 7:30 AM PT: orders one tick outside the high and low since 6:30.", color.orange, color.orange, bk)
+    f_row(2, "Account", acctTxt, wh, wh, bk)
+    f_row(3, "Cushion / day budget", f_usd(cushion) + " / " + f_usd(math.max(room, 0.0)) + (isEval ? "" : " | used today " + f_usd(usedRisk)), wh, wh, bk)
+    f_row(4, "S&P stretch score", sigTxt, wh, scoreFinal and sigSide != 0 ? ye : wh, bk)
+    f_row(5, "NQ ADR (14 RTH days)", na(adr) ? "warming up (needs 14 sessions)" : str.tostring(adr, "#.##") + " points", wh, wh, bk)
+    f_row(6, "Size and stops now", sizeTxt, wh, wh, bk)
+    f_row(7, "Last instruction", lastMsg, wh, wh, bk)
+    f_row(8, "Open now", openTxt == "" ? "flat" : openTxt, wh, wh, bk)
+    f_row(9, "Action", warn, wh, warn == "-" ? wh : ye, bk)
+    f_row(10, isEval ? "Today's eval trigger" : "Next payout", dueTxt, wh, payDue ? ye : wh, bk)
+    f_row(11, "Next step", f_nextStep(isEval, skipON), wh, halfDay or goodFri ? color.orange : color.aqua, bk)
+    f_row(12, alarmHead, alarmTxt, alarmCol, alarmCol, bk)
+    f_row(13, "Your plan: buy", f_plan(), wh, wh, bk)
     if skipON and not isEval
-        string skipTxt = str.tostring(skipN) + " skipped on this chart's history, " + str.tostring(skipWin) + " would have won; they would have made " + (skipUsd >= 0 ? "+$" : "-$") + str.tostring(math.abs(skipUsd), "#") + " (commission in, at the size each would have had)" + (vSide != 0 ? " | one is being followed now (stop " + str.tostring(vStp, format.mintick) + ", out at 09:30)" : "")
-        table.cell(T, 0, 12, "Skipped overnight signals", text_color = color.white, bgcolor = color.new(color.gray, 40))
-        table.cell(T, 1, 12, skipTxt, text_color = color.white, bgcolor = color.new(color.gray, 40))
+        f_row(14, "Skipped overnight signals", str.tostring(skipN) + " on this chart's history, " + str.tostring(skipWin) + " would have won; together they would have made " + f_usd(skipUsd) + " after commission" + (vSide != 0 ? " | one is followed now (stop " + f_pts(vStp) + ", out at 09:30)" : ""), wh, wh, bk)
 
 // ---------- last 30 trades (simulated on this chart's bars: fills estimated from bar highs/lows, commission input included)
 var table TL = table.new(logPos == "Bottom right" ? position.bottom_right : logPos == "Top left" ? position.top_left : logPos == "Middle left" ? position.middle_left : position.bottom_left, 7, 33, border_width = 1)
@@ -1223,3 +1141,4 @@ if showLog and barstate.islast
     string summ = nT == 0 ? "no closed trades on the loaded history yet" + more : (str.tostring(nT) + " trades | won " + str.tostring(wins) + " (" + str.tostring(100.0 * wins / nT, "#") + "%) | net $" + str.tostring(net, "#") + " | avg R " + str.tostring(sumR / nT, "#.##") + more)
     table.cell(TL, 0, 32, summ, bgcolor = hb, text_color = net >= 0 ? color.lime : color.red, text_size = size.tiny)
     table.merge_cells(TL, 0, 32, 6, 32)
+// ========== end of ONR Book v2.8. If this line is missing, the code was not copied completely ==========

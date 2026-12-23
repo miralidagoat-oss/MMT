@@ -2,7 +2,8 @@
 """The indicator's live alarm, one line of levels for every account type (v2.8; until v2.7.6 one 50K line was scaled to every size).
 
 usage: ONR_OD_K=0.05 python3 -I alarm28.py DATA_DIR OUT_DIR
-One funded place trades every day at the size and within the budget of its account type (fresh cushion, overnight + drive + first hour), Nov 15 2021 - Nov 20 2026.
+One funded place trades every day at the size and within the budget of its account type (fresh cushion, overnight + drive + first hour), Nov 15 2021 - Nov 20 2026,
+with the plan's $1.00 commission and 0.75 tick lost on every fill.
 20,000 paths of 10-session blocks: the middle, the lowest 5% (yellow) and the lowest 1% (red) after 20, 40, 60, 120 and 250 trading days.
 Writes alarm_bands.csv and pine.txt (the lines as they stand in the indicator)."""
 import csv
@@ -40,7 +41,7 @@ def bands(x, seed=28):
 
 def main(folder, out):
     assert E.OD_K == 0.05
-    X = M.Data(folder, 0.0)
+    X = M.Data(folder, 0.75 * 0.25)                   # three quarters of a tick (0.25 points) lost on every fill, as in the plan
     D = X.tup()
     a, b = (int(np.searchsorted(X.day, (np.datetime64(d) - np.datetime64("1970-01-01")).astype(int))) for d in ("2021-11-15", "2026-11-21"))
     rows = np.arange(a, b)
