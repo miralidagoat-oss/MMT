@@ -606,6 +606,9 @@ sessions: 536 points after Dec 21, which is $1,073 on one MNQ.
 - **Reminders for free:** phone alarms at 3:08 PM (Sunday to Thursday: the overnight trade) and, Monday to Friday, 6:28 AM
   (close it at 6:30), 6:33 AM (the drive), 7:28 AM (the first-hour orders), 9:58 AM (cancel the ones that haven't filled by
   10:00) and 12:58 PM (close everything at 1:00).
+  The same six times as a calendar file with alarms, up to June 30 2027 and without the holidays:
+  `results_mnq_dec2/results_r64/onr_reminders.ics` (`r64_reminders.py`; all 777 reminders match an exchange calendar, and the holiday rule
+  all 1,523 real sessions since 2021). On a Mac, open the file and add it to a new calendar, so that you can switch it off in one go.
 
 **If the funded chart shows no overnight trade although the score is past 0.72,** check the inputs: Prop firm "Lucid Flex",
 Account size "25K", Phase "FUNDED", "FUNDED / LIVE: skip the overnight trade" off, and "P&L now", "Highest end-of-day P&L so
