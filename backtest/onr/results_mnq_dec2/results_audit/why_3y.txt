@@ -1,0 +1,21 @@
+Why a typical 3 years is $119,737 in today's plan and no longer about $239,000 (after tax, your own money subtracted; loss = ends with less than was put in)
+
+one change after another                            typical    change   average   loss worst 10%  your own money: typical, most
+the old calculation: 205 real starts, old rules     283,950             297,582   0.0%   175,643                   905    2,263
++ today's contract size                             285,831    +1,881   280,482   0.0%   163,548                 1,006    2,767
++ Topstep's 5 Combines a month (since Dec 16)       226,665   -59,166   220,998   0.0%   124,351                 1,006    2,767
++ your funded account is there from the start       232,753    +6,088   228,514   0.0%   150,034                   805    2,767
++ 2,000 reshuffled histories, not one path          189,074   -43,679   206,983   1.9%    31,043                   905    5,080
++ Topstep's call-up after every $40,000             132,570   -56,504   137,543   2.0%    22,308                   905    5,080
++ at most $1,000 of your own money                  119,977   -12,593   119,533  21.8%      -900                   905      956
++ payouts first: the plan now                       119,737      -241   121,199  17.8%      -894                   402      956
+
+the plan now, with one thing taken out
+without the call-ups                                165,521             182,793  17.8%      -894                   402      956
+without the 5 Combines a month                      127,870             133,650  18.1%      -894                   402      956
+without both                                        232,023             238,425  18.0%      -894                   402      956
+without a limit on your own money                   129,789             134,328   2.3%    21,448                   402    4,678
+on the 205 real starts                              154,021             129,984  16.6%      -901                   453      956
+
+checked: every published figure comes out again; 6 of the plans on 40 histories each against a second version in plain Python: 0 of 240 differ
+the old calculation gave $238,845 on your original MNQ file and gives $283,950 on the file rebuilt in December; the rebuilt one is the start here, because all the rest runs on it

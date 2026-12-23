@@ -20,6 +20,8 @@ futures, including several Lucid accounts side by side.
     quarter of the edge gone it is $30,920 and 35.9%, with half gone a lost $876 and 60.8%.
   - My first figures for small limits were wrong, mostly too low: the simulated business stopped buying when your own money was used up, even
     with a payout in hand. The advice for every limit is the same.
+- **Why a typical 3 years is $119,737 now and was about $239,000 before Dec 22 2026:** the strategy's trades are the same. Topstep's two rules take
+  about $116,000, the old way of calculating (one good path instead of many) $44,000 and your $1,000 limit $13,000. See *Why the 3-year figure fell*.
 - **Everything checked again (Dec 22 2026): the indicator, the backtest and the plan's code hold. Some of my answers did
   not.**
   - On a funded account the first-hour orders go on both sides only when there was no drive. After a drive, only on the
@@ -541,6 +543,7 @@ Some things I told you in chat since Dec 14, some website text and two firm rule
 | What I said | The recount |
 |---|---|
 | A funded account brings "$830 for about $120 in" | That was before the 90% split and on the first rebuild. It is $775, of which $698 is yours. 44% of funded 25Ks pay at least once, 56% never do, 11% pay all four times |
+| A typical 3 years make about $239,000 (every section before Dec 22) | $119,737 with today's plan and rules. See *Why the 3-year figure fell* |
 | The plan's worst tenth after 3 years: about $124,000 (more in older sections) | Far too rosy. The 205 starts overlap, so they are really one seven-year path. On 2,000 histories reshuffled in blocks of 20 real sessions: typical 3 years $186,987, worst tenth **$23,248**, broke 4.8% |
 | Topstep's 5 funded accounts and 5 Combines make $69,077 a year (the website's front page) | Since Dec 16 it can't be bought like that any more: see *Topstep's new rules* |
 | Topstep's call-up to a live account can't be declined | Since Dec 17 you choose between Live, a final payout to a brokerage and a final payout in cash. All funded accounts there still close at once |
@@ -572,6 +575,33 @@ insurance; "the strategy started around mid-November" was my assumption, not a m
 
 **What stays inexact:** your original MNQ and S&P 5-minute files are gone (the machine was replaced), so everything new
 runs on the rebuild from your 1-minute NQ and ES files. Uploading the originals again would make it exact.
+
+## Why the 3-year figure fell (Dec 23 2026; `why_3y.py` → `results_mnq_dec2/results_audit/why_3y.txt`)
+
+You asked why a typical 3 years went from around $250,000 to around $130,000. The strategy is the same, trade for trade. The old figure was too
+optimistic, and Topstep changed its rules. One change after another:
+
+| Change | Typical 3 years | Difference |
+|---|---|---|
+| The old calculation ($238,845 on your original MNQ file, this on the file rebuilt in December) | $283,950 | |
+| Today's contract size | $285,831 | +$1,881 |
+| Topstep sells only 5 Combines a month without its daily loss limit (since Dec 16 2026) | $226,665 | −$59,166 |
+| Your funded account is there from the start | $232,753 | +$6,088 |
+| 2,000 reshuffled histories instead of 205 starts that overlap | $189,074 | −$43,679 |
+| Topstep's call-up: after every $40,000 of payouts all funded accounts there close, new ones 14 days later | $132,570 | −$56,504 |
+| At most $1,000 of your own money | $119,977 | −$12,593 |
+| Payouts first: the plan now | $119,737 | −$241 |
+
+- **Topstep is most of it.** Take its two rules out of today's plan and a typical 3 years is $232,023. The purchase limit is a fact, and Topstep's daily
+  loss limit gets around it (20 Combines a month; $149,047 with it from the 50K step on). The call-up is Topstep's decision: "after every $40,000,
+  with nothing paid for the closed accounts" is the cautious reading of its "over $40K in lifetime payouts before being called up". Without any
+  call-up today's plan makes $165,521.
+- **The old way was too rosy.** The 205 starts overlap, so they all live through the same seven years, and those were good ones.
+- **The $1,000 limit costs little in the middle, but it is why 17.8% of the histories end with a loss.** Without a limit 2.3% do, and then up to
+  $4,678 of your own money is needed.
+- The size of a step depends on the order. The total doesn't.
+
+**Checks:** every published figure above comes out again. Six of the plans were run on 40 histories each with the second version in plain Python: 0 of 240 differ.
 
 ## Your trading day, in Pacific time (Dec 22 2026; `today_plan.py` → `results_mnq_dec2/results_audit/today.txt`)
 
