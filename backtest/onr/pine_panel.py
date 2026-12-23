@@ -2,7 +2,7 @@
 """The indicator's panel against the rules, worked out a second time in plain Python (pine_run.py runs the Pine file itself).
 
 usage: ONR_OD_K=0.05 python3 -I pine_panel.py DATA_DIR PINE_FILE OUT_FILE [q/n]
-  clock    every row that depends on the calendar: 'Next step', the evening the score counts for, the late-chart warning; at many moments of Dec 2026 - Dec 2029 (invented bars on
+  clock    every row that depends on the calendar: 'Next step', the evening the score counts for, the late-chart warning (also in the first minutes after the market opens); at many moments of Dec 2026 - Dec 2029 (invented bars on
            the exchange's real opening hours, typed in below by date) and at the real shortened sessions of 2020-26
   account  random accounts of every kind on random real evenings: score, range, size, stops, what fits into a day, cushion, budget, payout, warnings, alarm levels, the plan's row
 Every expected text or number comes from this file, r60_sim.py or a results file, never from the Pine code."""
@@ -28,8 +28,11 @@ SHORT = """2026-11-26 2026-11-27 2026-12-24 2027-01-18 2027-02-15 2027-05-31 202
 2028-07-04 2028-09-04 2028-11-23 2028-11-24 2029-01-15 2029-02-19 2029-05-28 2029-06-19 2029-07-03 2029-07-04 2029-09-03 2029-11-22 2029-11-23 2029-12-24
 2024-11-28 2024-11-29 2024-12-24 2025-01-20 2025-02-17 2025-05-26 2025-06-19 2025-07-03 2025-07-04 2025-09-01 2025-11-27 2025-11-28 2025-12-24 2026-01-19 2026-02-16 2026-05-25
 2026-06-19 2026-07-03 2026-09-07"""
+# of these the ones that end at 13:15 ET (the day after Thanksgiving, July 3, Christmas Eve); the holidays themselves end at 13:00
+LONGER = """2026-11-27 2026-12-24 2027-11-26 2028-07-03 2028-11-24 2029-07-03 2029-11-23 2029-12-24 2024-11-29 2024-12-24 2025-07-03 2025-11-28 2025-12-24"""
 JOBS_GF = "2021-04-02 2023-04-07 2026-04-03"
-OFF, SHORT, JOBS_GF = ({date.fromisoformat(x) for x in t.split()} for t in (OFF, SHORT, JOBS_GF))
+OFF, SHORT, LONGER, JOBS_GF = ({date.fromisoformat(x) for x in t.split()} for t in (OFF, SHORT, LONGER, JOBS_GF))
+assert LONGER <= SHORT
 WD = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
 
@@ -38,8 +41,8 @@ def shut(d):
 
 
 def halt(d):
-    """minute of the day at which session d ends (the panel's careful 13:00 on short days)"""
-    return 555 if d in JOBS_GF else 780 if d in SHORT else 1020
+    """minute of the day at which session d ends"""
+    return 555 if d in JOBS_GF else 795 if d in LONGER else 780 if d in SHORT else 1020
 
 
 def sess(t):
@@ -78,7 +81,8 @@ def next_step(t, ev, skip=False, news_skip=True):
         return ("GOOD FRIDAY: the market closes at 09:15 ET / 6:15 AM PT. Close the overnight trade by 09:05 ET / 6:05 AM PT. No other trades." if evening or m < 555
                 else "Good Friday: the market is closed. " + nxt)
     if d in SHORT:
-        return "HALF DAY: the market closes at 13:00 ET / 10:00 AM PT. Overnight trade out at 09:30 ET / 6:30 AM PT, no other trades." if evening or m < 780 else "Half day: the market is closed. " + nxt
+        end = "13:15 ET / 10:15 AM PT" if d in LONGER else "13:00 ET / 10:00 AM PT"
+        return f"HALF DAY: the market closes at {end}. Overnight trade out at 09:30 ET / 6:30 AM PT, no other trades." if evening or m < halt(d) else "Half day: the market is closed. " + nxt
     if evening or m < 570:
         s = "Missed the overnight trade? Until 19:10 ET / 4:10 PM PT you can still take it at the market price. " if evening and m < 1150 else ""
         return s + "09:30 ET / 6:30 AM PT: overnight trade out. 09:35 ET / 6:35 AM PT: the drive" + (", only if there was no overnight trade." if ev else ".")
@@ -155,7 +159,7 @@ def clock(text, folder, sec, q, n, K):
         if near or rng.random() < 0.10:
             firsts.append(d)
         d += timedelta(days=1)
-    mins = [0, 480, 554, 556, 569, 571, 574, 576, 589, 591, 629, 631, 644, 646, 779, 781, 959, 961, 989, 991, 1019, 1021, 1079, 1081, 1086, 1089, 1090, 1091, 1096, 1149, 1151, 1300, 1439]
+    mins = [0, 480, 554, 556, 569, 571, 574, 576, 589, 591, 629, 631, 644, 646, 779, 781, 784, 794, 796, 959, 961, 989, 991, 1019, 1021, 1079, 1081, 1083, 1086, 1089, 1090, 1091, 1096, 1149, 1151, 1300, 1439]
     for i, d in enumerate(firsts):
         if i % n != q:
             continue
@@ -194,16 +198,33 @@ def one_time(text, b, sec, t, ph, skip, late, K, on=None):
     else:
         want = f": {word} was the last evening's signal. The next score is final at 16:30 ET / 1:30 PM PT."
     K.same("score's evening", got[got.index(":"):], want, where)
-    # late data: only while the market has been open for 2 minutes, from 2 minutes after the last bar's end
+    # late data: only while the market has been open for 2 minutes, from 2 minutes after the last bar's end; after a break the clock starts at 18:00, when trading does
     now_ = t + timedelta(seconds=30)
     is_open = lambda x: not shut(sess(x)) and (x.hour >= 18 or x.hour * 60 + x.minute < halt(sess(x)))                    # noqa: E731
-    gone = int(((now_ - last).total_seconds() / 60.0 - 5.0) // 1)
+    opened = datetime.combine(sess(now_), datetime.min.time()) - timedelta(hours=6)
+    gone = int((now_ - max(last + timedelta(minutes=5), opened)).total_seconds() // 60)
     want = is_open(now_) and is_open(now_ - timedelta(minutes=2)) and gone >= 2
     K.same("late chart", ("CHART IS LATE" in p, "NO NEW PRICES" in p), (want and gone <= 30, want and gone > 30), where)
     if want:
-        K.same("late chart, minutes", int(re.search(r"ended (\d+) minutes", p["CHART IS LATE" if gone <= 30 else "NO NEW PRICES"][0])[1]), gone, where)
+        K.same("late chart, minutes", int(re.search(r"at least (\d+) minutes", p["CHART IS LATE" if gone <= 30 else "NO NEW PRICES"][0])[1]), gone, where)
         if not late:
             K.bad.append(("late chart", where, "a warning", "the data is on time"))
+
+
+def closings(text, nq, sec, K):
+    """the closing time the panel names against the last real bar of every shortened session since 2019, two hours before the close"""
+    m, day = nq.t % 1440, nq.t // 1440
+    s = np.where(m >= 1080, day + 1, day)
+    for d in np.unique(s):
+        i = np.flatnonzero(s == d)
+        end = int(m[i[-1]]) + 5
+        when_ = date(1970, 1, 1) + timedelta(days=int(d))
+        if end >= 955 or when_ == date(2025, 1, 9) or i[-1] == len(nq.t) - 1:                # a full day; the day of mourning no calendar knew
+            continue
+        a = int(np.searchsorted(nq.t, int(d) * 1440 + end - 120))
+        W = P.run(text, nq.cut(max(0, a - 300), a), sec, {"Phase": "FUNDED"}, now=P.to_ms(int(d) * 1440 + end - 120))
+        got = panel(W)["Next step"][0]
+        K.same("closing time of the real short days", re.search(r"closes at (\d\d:\d\d) ET", got)[1], f"{end // 60:02d}:{end % 60:02d}", str(when_))
 
 
 # ------------------------------------------------------------------------------------------------ the accounts
@@ -496,6 +517,7 @@ def main():
     if q == 0:
         dates(text, sec, K)
         warnings(text, nq, sec, K)
+        closings(text, nq, sec, K)
     L = [f"{k:45s}{v:7d} compared, {sum(1 for x in K.bad if x[0] == k)} differ" for k, v in K.n.items()]
     L += [f"   DIFF {x}" for x in K.bad[:12]]
     L += [f"   seen in {k}: {len(v)} kinds of text" for k, v in K.seen.items()]

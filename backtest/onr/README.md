@@ -6,13 +6,19 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 67 and indicator v2.8 (Dec 23 2026): round 66's plan is the plan now, the bigger accounts are paid later, and the indicator does both.**
+  - A mistake of the plan itself: it took every payout as soon as allowed, which left the big accounts without a cushion. From step 3 on each account now keeps its whole maximum loss after a payout. $171,589 on average in three years instead
+    of $140,259, 17.5% of the histories end with a loss. With a quarter of the edge gone $89,656 instead of $71,210, 36.1%.
+  - Ask for a payout at: Lucid 25K and Topstep static 25K $1,000, Lucid 50K $3,600, Topstep static 100K $8,000, Lucid 150K $6,850, Topstep static 150K $10,800.
+  - TradingView's free plan shows CME futures 10 minutes late. How to trade on time without paying: *Indicator v2.8* below.
+  - The indicator's trades equal the backtest's: 57,319 trades of 29 settings, 0 days differ.
 - **Round 66 (Dec 23 2026): the best firm you can also trust is Lucid, where you already are; the new plan has two other accounts at Topstep.** All of it on one page, with the months at all 44 firms: `results_mnq_dec2/results_r66/plan_and_firms.html`.
   - Four firms pass a check of age, counted payouts, complaints, reviews and rules: Topstep, Lucid, Tradeify, My Funded Futures. $1,000 at Lucid alone makes $72,753 on average in three years, at the others $6,384 to $33,473. Lucid is only 20 months
     old; Topstep, the plan's second firm, has the longest record.
   - New plan: Lucid 25K → Topstep static 25K → Lucid 50K → Topstep static 100K → Lucid 150K → Topstep static 150K. $140,259 on average instead of $121,199, 17.6% of the histories end with a loss instead of 17.8%. With a quarter of the edge gone $71,210 instead of $60,206, 36.1% instead of 35.9%.
   - On average: first payout in month 1.9, $10,000 in month 12.7, $30,000 in month 17.5, $100,000 in month 24.5 (95, 83, 80 and 66 of 100 get there within three years).
   - Last step, not before month 14 and only with $30,000 spare: Tradeify's Select 300K, +8 to +12% in the careful reading. Its rules on overnight trades and bots must be cleared with its support first.
-  - The user decides; the indicator, the instructions and the forward test are unchanged.
+  - The user took it on Dec 23 2026 (*Round 67*). The forward test is unchanged.
 - **Round 65 (Dec 23 2026): the strategy at 42 other futures prop firms. Only Boxcar beats Lucid as your first purchase, and only if it pays.** 472 account types went through each firm's own rules
   and prices, 133 plans were tried as your first purchase. All firms on one page: `results_mnq_dec2/results_r65/all_firms.html`.
   - Boxcar's Flex 25K has Lucid Flex's rules, costs $45 instead of $50.30 and allows five payouts an account. Bought first, 10 to 13% of the 3-year histories end with a loss instead of 16 to 20%.
@@ -24,7 +30,7 @@ futures, including several Lucid accounts side by side.
   14% off the average 3 years, never being there in the morning takes all of it.
   - The 7:30 AM orders must be in at 7:30: 35% of those trades fire within 5 minutes. When you are late, up to 15 minutes in the morning and an hour at 3:10 PM,
     still take the trade, at the market price.
-  - Worth the most later: Topstep's daily limit from its 50K step on (+27%), the evaluation fees off your taxable income (+18%), and a third firm with Lucid's
+  - Worth the most later: Topstep's daily limit from its 50K step on (+27%; since round 66 the plan uses Topstep's static accounts there instead), the evaluation fees off your taxable income (+18%), and a third firm with Lucid's
     rules, if the edge holds (+42%). A bot pays for itself if it saves you one trade in 38.
 - **Round 63 (Dec 22 2026): your $1,000. One Lucid 25K evaluation every 7 trading days, at most 19 from your own money, and payouts pay first.** 63
   other ways to use it were tested and none passes the rule; you chose payouts first, which missed it by a little.
@@ -34,7 +40,7 @@ futures, including several Lucid accounts side by side.
     quarter of the edge gone it is $30,920 and 35.9%, with half gone a lost $876 and 60.8%.
   - My first figures for small limits were wrong, mostly too low: the simulated business stopped buying when your own money was used up, even
     with a payout in hand. The advice for every limit is the same.
-- **Why a typical 3 years is $119,737 now and was about $239,000 before Dec 22 2026:** the strategy's trades are the same. Topstep's two rules take
+- **Why a typical 3 years was about $239,000 before Dec 22 2026 and $119,737 after it ($175,417 since round 67):** the strategy's trades are the same. Topstep's two rules take
   about $116,000, the old way of calculating (one good path instead of many) $44,000 and your $1,000 limit $13,000. See *Why the 3-year figure fell*.
 - **Everything checked again (Dec 22 2026): the indicator, the backtest and the plan's code hold. Some of my answers did
   not.**
@@ -557,7 +563,7 @@ Some things I told you in chat since Dec 14, some website text and two firm rule
 | What I said | The recount |
 |---|---|
 | A funded account brings "$830 for about $120 in" | That was before the 90% split and on the first rebuild. It is $775, of which $698 is yours. 44% of funded 25Ks pay at least once, 56% never do, 11% pay all four times |
-| A typical 3 years make about $239,000 (every section before Dec 22) | $119,737 with today's plan and rules. See *Why the 3-year figure fell* |
+| A typical 3 years make about $239,000 (every section before Dec 22) | $119,737 with the plan and the rules of Dec 22, $175,417 with the plan since Dec 23. See *Why the 3-year figure fell* |
 | The plan's worst tenth after 3 years: about $124,000 (more in older sections) | Far too rosy. The 205 starts overlap, so they are really one seven-year path. On 2,000 histories reshuffled in blocks of 20 real sessions: typical 3 years $186,987, worst tenth **$23,248**, broke 4.8% |
 | Topstep's 5 funded accounts and 5 Combines make $69,077 a year (the website's front page) | Since Dec 16 it can't be bought like that any more: see *Topstep's new rules* |
 | Topstep's call-up to a live account can't be declined | Since Dec 17 you choose between Live, a final payout to a brokerage and a final payout in cash. All funded accounts there still close at once |
@@ -604,23 +610,25 @@ optimistic, and Topstep changed its rules. One change after another:
 | 2,000 reshuffled histories instead of 205 starts that overlap | $189,074 | −$43,679 |
 | Topstep's call-up: after every $40,000 of payouts all funded accounts there close, new ones 14 days later | $132,570 | −$56,504 |
 | At most $1,000 of your own money | $119,977 | −$12,593 |
-| Payouts first: the plan now | $119,737 | −$241 |
+| Payouts first: the plan until Dec 23 | $119,737 | −$241 |
+| Topstep's static 100K and 150K instead of its monthly 50K and 150K (*Round 66*) | $141,077 | +$21,340 |
+| The bigger accounts are paid later (*Round 67*): the plan now | $175,417 | +$34,340 |
 
-- **Topstep is most of it.** Take its two rules out of today's plan and a typical 3 years is $232,023. The purchase limit is a fact, and Topstep's daily
+- **Topstep is most of it.** Take its two rules out of the plan until Dec 23 and a typical 3 years is $232,023. The purchase limit is a fact, and Topstep's daily
   loss limit gets around it (20 Combines a month; $149,047 with it from the 50K step on). The call-up is Topstep's decision: "after every $40,000,
   with nothing paid for the closed accounts" is the cautious reading of its "over $40K in lifetime payouts before being called up". Without any
-  call-up today's plan makes $165,521.
+  call-up that plan makes $165,521.
 - **The old way was too rosy.** The 205 starts overlap, so they all live through the same seven years, and those were good ones.
-- **The $1,000 limit costs little in the middle, but it is why 17.8% of the histories end with a loss.** Without a limit 2.3% do, and then up to
+- **The $1,000 limit costs little in the middle, but it is why 17.8% of that plan's histories end with a loss (17.5% now).** Without a limit 2.3% do, and then up to
   $4,678 of your own money is needed.
 - The size of a step depends on the order. The total doesn't.
 
-**Checks:** every published figure above comes out again. Six of the plans were run on 40 histories each with the second version in plain Python: 0 of 240 differ.
+**Checks:** every published figure above comes out again (the last two rows are from rounds 66 and 67, checked there). Six of the plans were run on 40 histories each with the second version in plain Python: 0 of 240 differ.
 
 ## Your trading day, in Pacific time (Dec 22 2026; `today_plan.py` → `results_mnq_dec2/results_audit/today.txt`)
 
-Checked line by line against the indicator's code (`onr_book.pine` v2.7.6). ADR = the average range of the last 14 full
-sessions: 536 points after Dec 21, which is $1,073 on one MNQ.
+Checked line by line against the indicator's code (`onr_book.pine`, v2.7.6 and v2.8: the same trades). ADR = the average range of the last 14 full
+sessions: 536 points after Dec 21, which is $1,073 on one MNQ. v2.8's row "Size and stops now" shows these distances for the account on the chart.
 
 **An evaluation (Lucid 25K), at most one trade a day:**
 
@@ -647,6 +655,8 @@ sessions: 536 points after Dec 21, which is $1,073 on one MNQ.
 - **Lucid's $600 daily loss limit** (the cheaper choice at checkout) equals this budget, so it costs you nothing.
 - **Late, or missed one?** Up to 15 minutes late in the morning (an hour at 3:10 PM) take it at the market price, with the stop and the target measured
   from your own fill. The 7:30 AM orders must go in at 7:30: a third of them fire within 5 minutes (*Round 64*).
+- **On TradingView's free plan the chart is 10 minutes late,** so its signals are too. Trade by the clock and read the prices on your trading platform: *Indicator v2.8*
+  says how for each of the three times.
 - **Reminders for free:** phone alarms at 3:08 PM (Sunday to Thursday: the overnight trade) and, Monday to Friday, 6:28 AM
   (close it at 6:30), 6:33 AM (the drive), 7:28 AM (the first-hour orders), 9:58 AM (cancel the ones that haven't filled by
   10:00) and 12:58 PM (close everything at 1:00).
@@ -655,16 +665,269 @@ sessions: 536 points after Dec 21, which is $1,073 on one MNQ.
   all 1,523 real sessions since 2021). On a Mac, open the file and add it to a new calendar, so that you can switch it off in one go.
 
 **If the funded chart shows no overnight trade although the score is past 0.72,** check the inputs: Prop firm "Lucid Flex",
-Account size "25K", Phase "FUNDED", "FUNDED / LIVE: skip the overnight trade" off, and "P&L now", "Highest end-of-day P&L so
-far" and "P&L right after your last payout" at 0 on a fresh account.
+Account size "25K", Phase "FUNDED", "FUNDED / LIVE: skip the overnight trade" off, and "P&L now", "Highest P&L at the end of a
+day so far" and "FUNDED: P&L right after the last payout" at 0 on a fresh account.
 
 **Holidays:** Thursday Dec 24 is a half day (futures close at 10:15 AM PT): no drive, no first hour. Friday Dec 25 is
 closed; trading is back Sunday Dec 27 at 3 PM PT. No session on the evening of Dec 31 and none on Jan 1; back Sunday Jan 3.
 
+## Round 67: when to take a payout, and the plan from now on (Dec 23 2026; `PREREG_R67.md`, `r67_payouts.py`, `r67_check.py` → `results_mnq_dec2/results_r67/`)
+
+You said: "Add everything to the indicator and website ... make no mistakes check for everything and all errors". With that round 66's plan is the plan. While building it into the indicator I found a mistake in the plan itself, tested the
+repair and put it in.
+
+### The mistake
+
+The plan took every payout as soon as the firm's rules allowed one. After a payout the loss limit of a Topstep account sits at $0. A static 150K paid $500 at a balance of $1,000 is left with $500, and the plan gives such an account up below $1,200:
+it threw a $6,000 cushion away for a $500 payout. Round 66's figures for the new plan contain that mistake, and it made them too low.
+
+### The rule now
+
+The two 25K accounts are still paid as soon as they may be. **Every account from step 3 on keeps its whole maximum loss above the loss limit after a payout, and asks only for a payout that is worth it:** 75% of the cap at Lucid, 40% at Topstep.
+In practice, with five qualifying days since the last payout and the balance above where it was right after it:
+
+| Step | Account | Price | Buy it when | Ask for a payout from this profit on | What it pays |
+|---|---|---|---|---|---|
+| 1 | Lucid 25K | $50.30 | now: one every 7 trading days, at most five open | $1,000 | $500, up to $1,000 from $2,000 on |
+| 2 | Topstep static 25K | $75 once | five Lucid accounts are open and $575 is there | $1,000 | $500, up to $4,000 from $8,000 on |
+| 3 | Lucid 50K | $88.20 | five Topstep accounts are open, $3,000 stays after buying | $3,600 | $1,500, up to $2,000 from $4,100 on |
+| 4 | Topstep static 100K | $199 once | five Lucid 50K are open, $3,000 stays | $8,000 | $4,000, up to $10,000 from $20,000 on |
+| 5 | Lucid 150K | $226.10 | five Topstep 100K are open, $5,400 stays | $6,850 | $2,250, up to $3,000 from $7,600 on |
+| 6 | Topstep static 150K | $279 once | five Lucid 150K are open, $5,400 stays | $10,800 | $4,800, up to $12,000 from $24,000 on |
+
+"Pays" is before the firm's 10%. Lucid's accounts are closed after their fourth payout, so that Lucid doesn't move you to a live account. The indicator's row "Next payout" does all of this for the account on the chart.
+
+### The plan from now on
+
+1. **One Lucid 25K evaluation every 7 trading days through Sep 20 2027,** whoever pays. After that one as soon as a place is free, at most one a day.
+2. **Until the first payout your own money pays:** never more than $1,000 in all (19 evaluations, counted from Dec 22 2026) and never more than five Lucid accounts open. Evaluations and funded accounts both count as open.
+3. **From the first payout on payouts pay first.** 30% of each goes aside for tax. The rest buys the next evaluation whenever $90 of it is there; if it isn't, your own money does, within the $1,000.
+4. **Go up one step at a time,** when five accounts of the step before are open and the money is there (table above). With five Topstep accounts open, up to ten accounts may be open at each firm: five funded ones and five evaluations. If the money for a
+   bigger account isn't there, buy that firm's 25K instead. Topstep sells at most five of each static size a month.
+5. **Keep $20,000 in the business and move the rest out every month.**
+6. Later, if you want: Tradeify's Select 300K, not before month 14 and only with $30,000 spare (*Round 66*). Decide then.
+
+No opening-range (ORB) trade any more. If the broken-meter trips, stop buying and check everything again.
+
+**When each step comes.** Your funded Lucid 25K is there from the first day. First number: the average month of the histories that get there. In brackets: how many of 100 do within three years. Last: the month by which half of *all* histories are there.
+
+| Step | Full edge | A quarter gone | Half gone |
+|---|---|---|---|
+| The first payout: from here on payouts pay first | 1.9 (95), 1.4 | 2.1 (90), 1.9 | 2.3 (86), 2.3 |
+| Your own money is back | 2.1 (93), 1.4 | 2.2 (87), 1.9 | 2.5 (81), 2.3 |
+| Topstep static 25K | 5.3 (92), 5.6 | 5.9 (86), 7.2 | 6.4 (79), 9.0 |
+| Lucid 50K | 8.5 (84), 9.1 | 9.5 (70), 11.4 | 10.1 (52), 20.1 |
+| Topstep static 100K | 11.2 (84), 10.7 | 12.0 (68), 13.8 | 12.7 (50) |
+| Lucid 150K | 13.6 (83), 13.7 | 14.9 (65), 18.1 | 15.5 (44) |
+| Topstep static 150K | 15.3 (82), 15.5 | 16.6 (65), 20.0 | 17.3 (42) |
+| **$1,000** made | 4.8 (88), 4.6 | 5.3 (76), 6.0 | 5.5 (63), 8.6 |
+| **$5,000** made | 10.0 (83), 10.7 | 11.4 (66), 14.7 | 12.3 (47) |
+| **$10,000** made | 12.7 (83), 13.2 | 14.7 (64), 19.0 | 15.8 (42) |
+| **$30,000** made | 17.0 (80), 17.8 | 19.1 (58), 26.8 | 20.3 (33) |
+| **$50,000** made | 19.6 (78), 20.9 | 21.8 (55), 31.8 | 22.9 (28) |
+| **$100,000** made | 23.8 (72), 27.0 | 25.6 (43) | 26.9 (19) |
+
+**What an average month makes,** after 30% tax and all fees, the typical history in brackets:
+
+| Edge | Year 1 | Year 2 | Year 3 |
+|---|---|---|---|
+| The full edge | $1,036 ($401) | $5,670 ($4,847) | $7,594 ($7,402) |
+| A quarter gone | $537 ($117) | $2,933 ($582) | $4,002 ($1,774) |
+| Half gone | $252 (−$18) | $1,209 ($0) | $1,484 ($0) |
+
+**The money by month,** more than you put in:
+
+| Edge |  | Month 3 | Month 6 | Month 9 | Month 12 | Month 18 | Month 24 | Month 30 | Month 36 |
+|---|---|---|---|---|---|---|---|---|---|
+| Full edge | average | $799 | $2,791 | $6,191 | $12,430 | $40,362 | $80,466 | $124,308 | $171,589 |
+| Full edge | typical | $207 | $1,124 | $2,810 | $4,817 | $26,862 | $70,277 | $122,430 | $175,417 |
+| A quarter gone | average | $500 | $1,603 | $3,410 | $6,438 | $20,546 | $41,636 | $64,527 | $89,656 |
+| A quarter gone | typical | $120 | $469 | $1,116 | $1,399 | $4,200 | $12,235 | $31,304 | $60,475 |
+| Half gone | average | $266 | $869 | $1,821 | $3,030 | $9,256 | $17,535 | $26,036 | $35,342 |
+| Half gone | typical | −$77 | $120 | $264 | −$221 | −$543 | −$871 | −$875 | −$877 |
+
+**Against the plans before it.** Each cell: average / typical; the last column: how many histories end with a loss, in the same order.
+
+| Histories | Edge | The plan until Dec 23 | Round 66's plan, paid as soon as allowed | The plan now | Ends with a loss |
+|---|---|---|---|---|---|
+| Dec 2019 - Nov 2026 | full | $121,199 / $119,737 | $140,259 / $141,077 | $171,589 / $175,417 | 17.8% / 17.6% / 17.5% |
+|  | a quarter gone | $60,206 / $30,920 | $71,210 / $42,742 | $89,656 / $60,475 | 35.9% / 36.1% / 36.1% |
+|  | half gone | $22,708 / −$876 | $27,590 / −$876 | $35,342 / −$877 | 60.8% / 60.4% / 60.5% |
+| Dec 2019 - Nov 2022 | full | $127,678 / $131,850 | $145,078 / $151,053 | $180,206 / $190,912 | 19.6% / 19.9% / 19.5% |
+|  | a quarter gone | $57,302 / $18,300 | $68,311 / $29,151 | $88,740 / $50,519 | 40.1% / 40.5% / 40.1% |
+|  | half gone | $17,500 / −$884 | $22,648 / −$884 | $30,587 / −$883 | 69.2% / 69.5% / 68.3% |
+| Dec 2022 - Nov 2026 | full | $121,758 / $122,690 | $139,686 / $140,582 | $166,979 / $172,514 | 15.7% / 16.0% / 16.2% |
+|  | a quarter gone | $65,099 / $46,328 | $77,991 / $57,146 | $93,729 / $74,071 | 29.5% / 29.9% / 30.4% |
+|  | half gone | $29,560 / $996 | $36,430 / $228 | $42,229 / −$98 | 48.5% / 49.6% / 50.2% |
+| Dec 2019 - Nov 2026, one trade in ten missed | full | $104,811 / $100,441 | $121,114 / $120,582 | $150,533 / $156,840 | 20.4% / 20.7% / 20.8% |
+|  | a quarter gone | $51,456 / $14,913 | $61,497 / $23,777 | $77,690 / $35,546 | 39.1% / 38.8% / 39.0% |
+| the 205 real starts | full | $129,984 / $154,021 | $165,666 / $192,703 | $187,854 / $212,106 | 16.6% / 16.6% / 16.6% |
+
+The 205 real starts are one a week from Dec 2019 to Nov 2023, each followed by the real sessions as they came. They overlap, so they are far fewer independent cases than 205.
+
+- **Plan with the second row, not the first.** Strategies usually weaken after they are found. With a quarter of the edge gone the typical history makes $60,475 and 36.1% end with a loss.
+- **The payout rule makes the big accounts last longer; it does not make the start safer.** The first payout, your own money back and the first $10,000 come when they came before. The gain starts with step 3.
+- The tables of round 66 on a third firm, on firms that disappear and on single firms were made with payouts as soon as allowed.
+
+### What another limit on your own money would change
+
+For information; the plan stays at $1,000 and every 7 trading days. The plan now, on the same 2,000 histories, with another limit and another pace of buying Lucid evaluations in the first nine months (`r67_more.py` → `limits.csv`; `by_month.csv` has the plan's money after
+each of the 36 months). Each pair: the typical three years, and how many histories end with a loss.
+
+| Your limit | The edge | Every 3 trading days |  | Every 5 |  | Every 7, the plan |  |
+|---|---|---|---|---|---|---|---|
+| $500 | As in 2019-26 | −$366 | 51.0% | $116,635 | 42.2% | $132,407 | 37.0% |
+|  | A quarter gone | −$388 | 64.7% | −$381 | 61.7% | −$375 | 56.5% |
+|  | Half gone | −$401 | 81.0% | −$396 | 77.8% | −$392 | 75.4% |
+| $1,000 | As in 2019-26 | $181,357 | 29.7% | $185,786 | 22.2% | $175,417 | 17.5% |
+|  | A quarter gone | $13,338 | 47.2% | $42,176 | 42.0% | $60,475 | 36.1% |
+|  | Half gone | −$887 | 68.8% | −$881 | 64.1% | −$877 | 60.5% |
+| $1,500 | As in 2019-26 | $206,429 | 18.2% | $195,526 | 11.7% | $185,728 | 8.6% |
+|  | A quarter gone | $81,102 | 34.8% | $82,731 | 28.6% | $83,880 | 23.4% |
+|  | Half gone | −$1,378 | 58.5% | −$1,371 | 53.3% | $1,017 | 48.9% |
+| $2,000 | As in 2019-26 | $216,492 | 11.0% | $198,658 | 6.6% | $187,408 | 4.4% |
+|  | A quarter gone | $104,330 | 25.7% | $97,883 | 19.7% | $90,982 | 16.4% |
+|  | Half gone | −$139 | 50.1% | $3,519 | 44.6% | $4,861 | 39.9% |
+| $3,000 | As in 2019-26 | $220,264 | 4.3% | $200,220 | 2.1% | $187,623 | 2.2% |
+|  | A quarter gone | $121,907 | 12.8% | $104,856 | 10.9% | $92,926 | 10.5% |
+|  | Half gone | $18,105 | 36.2% | $16,374 | 33.4% | $11,224 | 31.2% |
+| $5,000 | As in 2019-26 | $221,138 | 1.1% | $200,220 | 1.2% | $187,623 | 2.1% |
+|  | A quarter gone | $125,224 | 6.4% | $104,965 | 7.7% | $92,992 | 9.7% |
+|  | Half gone | $36,415 | 25.0% | $23,440 | 26.9% | $12,490 | 29.3% |
+| No limit | As in 2019-26 | $221,138 | 1.0% | $200,220 | 1.1% | $187,623 | 2.1% |
+|  | A quarter gone | $125,461 | 5.7% | $104,965 | 7.7% | $92,992 | 9.7% |
+|  | Half gone | $37,344 | 23.2% | $23,440 | 26.5% | $12,490 | 29.3% |
+
+- **$2,000 or less: stay at every 7. $3,000: every 5. $5,000: every 3.** The same answer as with the plan before (*Round 63*). Faster buying brings the first payout sooner, but with a small limit the money is often gone before it comes.
+- With $1,000 the three paces make about the same on average ($171,443, $176,336 and $171,589). Every 7 loses least often and has the best typical history once the edge is weaker.
+- Never raise the limit because the last few evaluations failed.
+
+### The tests
+
+T1: how much of the maximum loss stays above the loss limit at a payout, on round 66's plan. Average in percent, share of losses in points, against being paid as soon as allowed. A setup must be better on both halves, with the full edge and with a quarter
+of it gone (better: the average not lower, at most 0.5 points more losses, and an average 3% higher or 2 points fewer losses).
+
+| Accounts | Stays in | 2019-22 | a quarter gone | 2022-26 | a quarter gone | Passes |
+|---|---|---|---|---|---|---|
+| Topstep's static 100K and 150K | a quarter | +2.3%, −0.2 | +3.4%, −0.2 | not run | not run | no |
+| Topstep's static 100K and 150K | half | +5.4%, −0.2 | +6.7%, −0.2 | +6.5%, −0.1 | +6.4%, −0.1 | yes |
+| Topstep's static 100K and 150K | all of it | +12.8%, −0.4 | +16.1%, −0.1 | +10.7%, −0.1 | +10.5%, +0.3 | yes |
+| All Topstep accounts | a quarter | +2.3%, −0.2 | +3.4%, −0.2 | not run | not run | no |
+| All Topstep accounts | half | +5.4%, −0.2 | +6.7%, −0.2 | +6.5%, −0.1 | +6.4%, −0.1 | yes |
+| All Topstep accounts | all of it | +12.0%, +0.1 | +14.5%, +0.1 | +11.1%, −0.3 | +12.3%, −0.7 | yes |
+| Every account from step 3 on | a quarter | +3.9%, −0.3 | +5.9%, −0.5 | +3.0%, −0.1 | +3.6%, +0.0 | yes |
+| Every account from step 3 on | half | +7.9%, +0.0 | +10.5%, −0.5 | +8.6%, −0.1 | +8.8%, +0.0 | yes |
+| **Every account from step 3 on** | all of it | +13.5%, −0.3 | +18.0%, −0.4 | +9.6%, +0.2 | +9.3%, +0.5 | **chosen** |
+| Every account | a quarter | +3.9%, −0.3 | +5.9%, −0.5 | +3.0%, −0.1 | +3.6%, +0.0 | yes |
+| Every account | half | +6.6%, +0.5 | +10.7%, −0.8 | +7.8%, +0.7 | +7.6%, +1.1 | no |
+| Every account | all of it | +7.6%, +4.4 | +7.5%, +5.9 | not run | not run | no |
+
+Eight of the twelve pass. The rule was the highest average on 2019-22 among them.
+
+T2: the smallest payout worth asking for, on top of T1's choice:
+
+| Asked for only | 2019-22 | a quarter gone | 2022-26 | a quarter gone | Passes |
+|---|---|---|---|---|---|
+| Lucid 25K at least 75% of the cap | −1.8%, +2.1 | −2.6%, +3.1 | not run | not run | no |
+| Lucid 25K at least 100% of the cap | −4.6%, +4.9 | −7.3%, +5.8 | not run | not run | no |
+| Lucid 50K and 150K at least 50% of the cap | +2.0%, −0.1 | +2.5%, +0.2 | not run | not run | no |
+| Lucid 50K and 150K at least 75% of the cap | +3.5%, +0.1 | +4.1%, +0.4 | +3.1%, +0.1 | +3.6%, +0.1 | **yes** |
+| Lucid 50K and 150K at least 100% of the cap | +3.5%, −0.1 | +3.5%, +0.1 | +2.9%, +0.0 | +2.9%, +0.4 | no |
+| Topstep static 25K at least 25% of the cap | −1.0%, +0.1 | +0.4%, −0.5 | not run | not run | no |
+| Topstep static 25K at least 50% of the cap | −10.0%, −0.8 | −9.9%, −0.6 | not run | not run | no |
+| Topstep static 100K and 150K at least 20% of the cap | +2.5%, −0.2 | +3.8%, −0.2 | not run | not run | no |
+| Topstep static 100K and 150K at least 40% of the cap | +5.9%, −0.3 | +7.2%, −0.5 | +6.2%, −0.1 | +6.7%, −0.2 | **yes** |
+| **Both together: the rule now** | +9.4%, −0.1 | +10.1%, −0.1 | +9.1%, +0.1 | +10.0%, +0.0 | **chosen** |
+
+- **The 25K accounts stay as they were:** waiting there costs money and more histories end with a loss, because the first payouts pay for everything that follows.
+- **The later half of the data had been used before,** so a pass means "holds in both halves", not new evidence.
+
+**Checks.** The payout rules in plain Python against the fast version: 80 rules, 9,600 accounts, 13,543 payouts, 0 differ. The whole business in plain Python: 28 setups, 224 histories, 36,064 figures, 0 differ. The plans of the limit table: 21 plans, 210 histories, 30,450 figures, 0 differ.
+
+### Reproduce
+
+```bash
+cd backtest/onr
+FD=../../data_res     # NQFUT.npz, NQFUT_V.npz and SPXUSD.npz (Round 47, Reproduce)
+export ONR_OD_K=0.05
+RD=../../r59_data     # round 59's folder (daily files; r60_scale.py reads one of them)
+O=results_mnq_dec2/results_r67
+for J in test least road; do python3 -I r67_payouts.py $J $FD $RD $O; done
+python3 -I r67_check.py accounts $FD $RD $O 120
+for i in 0 1 2; do python3 -I r67_check.py plans $FD $RD $O 8 $i 3 & done; wait
+python3 -I r67_more.py run $FD $RD $O          # by_month.csv, limits.csv
+for i in 0 1 2; do python3 -I r67_more.py check $FD $RD $O 5 $i 3 & done; wait
+```
+
+## Indicator v2.8 (Dec 23 2026; `indicators/onr_book.pine`; `pine_check.py`, `pine_panel.py`, `alarm28.py` → `results_mnq_dec2/results_ind28/`)
+
+**The trades are the same as in v2.7.6.** What is new is around them.
+
+**New**
+- Topstep's static 50K, 100K and 150K: target, maximum loss, daily limit, contracts and payouts.
+- "Daily loss limit: bought with it" as an input. It only matters for Topstep's monthly 50K ($1,000 a day instead of $1,200).
+- "Your plan: buy": what to buy at your step, the price, the pace and the next of the 19 dates.
+- "Next payout": the balance to ask at, how much, and how many qualifying days are missing (*Round 67*).
+- "Size and stops now": contracts and distances in points before the trade comes, and which trades still fit into the day.
+- "Next step" knows weekends, holidays, half days with their closing time (1:00 or 1:15 PM ET), Good Fridays and the evenings an evaluation skips.
+- The live alarm has its own levels for every account type (11 of them) instead of one line scaled from the 50K.
+- Warnings: the chart's data are late, no new prices, or the chart isn't NQ or MNQ.
+- The inputs are in six numbered groups. Only the first three matter from day to day.
+
+**What was wrong or out of date in v2.7.6**
+- It didn't know the static 50K, 100K and 150K, and gave Topstep's monthly 50K a $1,200 day where the daily limit is $1,000.
+- Its header and plan rows were those of Dec 1: another order, prices and steps, and headline figures that can't be bought any more since Topstep's rules of Dec 16.
+- It showed a payout as soon as the firm allowed one, also at the big accounts (the mistake above).
+- The score row said "BUY tonight" on evenings an evaluation skips, and all day long although it still showed the evening before.
+- "Next step" ignored holidays. The live alarm was one line for all sizes.
+- If "P&L now" was above the highest value typed in, the loss limit didn't follow it.
+- It never said that the free chart is late.
+
+**Not used any more:** the opening-range leg and its inputs, and the second edition with Lucid's 50% add-on (the add-on is an input). The old files are in `indicators/legacy/`.
+
+**Checked on the committed file**
+- `pine_run.py` runs the indicator's own code bar by bar. 29 settings (every account, evaluation and funded, with and without the daily limit), Dec 2019 - Nov 2026: 57,319 trades against the backtest, 0 days differ.
+- 400 random accounts in the middle of their lives, with other balances, best days and payouts: 2,184 trades, 0 days differ.
+- Every row of the panel against a second calculation (`pine_panel.py`): 25,917 comparisons, 0 differ. It covers 2,177 moments of the exchange's calendar to Dec 2029, 1,500 random accounts, the payout rule, the plan's dates and the warnings. The closing times it names are those of all 62 shortened sessions since Dec 2019.
+- The syntax: `pine_run.py` reads only what it knows, and a second parser (pynescript) reads the whole file. Every name is declared before it is used, and none is a reserved word.
+- **Not checked: TradingView's own compiler.** It only runs inside TradingView, with an account.
+- The first version of the day (commit `4672ceb`) had a flaw in the new warning: a late chart that was loaded between 3:02 and 3:10 PM PT said NO NEW PRICES, because the closed hour before counted as well. The clock now starts when the market opens.
+- One day in the seven years is outside every calendar rule: Jan 9 2025, a day of mourning, when the exchange stopped at 9:30 AM ET. The panel then says NO NEW PRICES.
+
+**On TradingView's free plan the chart is 10 minutes late.** "All CME Group's data is available for free on TradingView with a 10-minute delay" (https://www.tradingview.com/cme/). Real time is $7 a month for private users, and "to add data, you first need to have one of our
+paid plans" (https://www.tradingview.com/pricing/). I should have told you on the first day. What it costs, at 1 MNQ and today's range:
+
+| Trade | On time | 10 minutes late, at the market |
+|---|---|---|
+| 3:10 PM, funded / evaluation | $30 / $27 | $37 / $19 (no real difference) |
+| 6:35 AM, funded / evaluation | $61 / $32 | $49 / $25 |
+| 7:30 AM orders, a day | $31 | $23, or $13 if what has already gone is left out |
+
+Every 6:35 AM trade 10 minutes late takes 33% off the average three years of the old plan, 47% with a quarter of the edge gone (*Round 64*). **The way out without paying:**
+- **3:10 PM:** the score is final from 1:30 PM PT (1:40 on a late chart). The panel then gives the side, the contracts and the distances. At 3:10 enter on your trading platform, whose prices are live.
+- **6:35 AM:** compare the price on your trading platform with the 6:30 open. Up by the panel's drive trigger or more: BUY. Down by it: SELL. In between: no trade.
+- **7:30 AM:** the orders go one tick outside the highest and lowest price since 6:30, read off your trading platform.
+- Stops and targets count from your own fill.
+
+**For your funded Lucid 25K:** Prop firm "Lucid Flex", Phase "FUNDED", Account size "25K", the step "Start: no payout yet", and in group 2 the account's numbers. TradingView stores inputs by their place, so remove the old indicator from the chart before you add this one.
+
+**Rebuild and check:**
+
+```bash
+cd backtest/onr
+FD=../../data_res     # as in Round 67
+export ONR_OD_K=0.05
+python3 -I alarm28.py $FD results_mnq_dec2/results_ind28
+for q in 0 1 2; do python3 -I pine_check.py $FD ../../indicators/onr_book.pine years /tmp/years_$q.txt $q/3 & done; wait
+python3 -I pine_check.py $FD ../../indicators/onr_book.pine states /tmp/states.txt
+for q in 0 1 2 3; do python3 -I pine_panel.py $FD ../../indicators/onr_book.pine /tmp/panel_$q.txt $q/4 & done; wait
+```
+
 ## Round 66: the best firm you can also trust, the new plan, and the months (Dec 23 2026; `PREREG_R66.md`, `r66_trust.py`, `r66_run.py`, `r66_check.py`, `r66_page.py` → `results_mnq_dec2/results_r66/`)
 
 You asked which firm is the absolute best and can also be trusted, for the best backtested results, for the new plan, and for the average months at all of them. Everything on one page, to sort and read on a phone:
-`results_mnq_dec2/results_r66/plan_and_firms.html`. The indicator, the instructions and the forward test stay as they are until you decide.
+`results_mnq_dec2/results_r66/plan_and_firms.html`. You took the plan on Dec 23 2026, and round 67 changed one thing in it: when the bigger accounts are paid. **All figures of the new plan in this
+section are still with payouts as soon as allowed; the current ones stand in *Round 67*.** The forward test is unchanged.
 
 ### The short answer
 
@@ -802,7 +1065,7 @@ a quarter of it gone. Difference to the plan as it is: average in percent, share
 
 - **Chosen: static 25K, then static 100K, then static 150K.** The rule was the highest average on 2019-22 among those that pass without the offer.
 - They cost one payment ($199 and $279) instead of a monthly fee, the loss limit stays where it is until the first payout, and one payout can be up to $10,000 and $12,000. Topstep says its Labs accounts are "now available all the time".
-- They have a fixed daily loss limit of $2,000 and $3,000. The plan's daily budget ($2,400 and $3,600) has to stay under it, and the indicator does not know these two sizes yet. The opening-range trade is not used on them, so it stays off for good.
+- They have a fixed daily loss limit of $2,000 and $3,000. The plan's daily budget ($2,400 and $3,600) has to stay under it; the indicator knows these two sizes since v2.8. The opening-range trade is not used on them, so it stays off for good.
 - Starting at Topstep with the 50K with a daily limit instead of the static 25K makes more ($163,235 over all seven years), but more histories end with a loss: 2022-26 19.1% instead of 16.0%, with a quarter of the edge
   gone 34.2% instead of 29.9%.
 
@@ -847,7 +1110,7 @@ than half are). Dec 2019 - Nov 2026, 2,000 histories.
 | **$100,000** made | 24.5 (66), 29.4 | 26.3 (36) | 27.3 (14) |
 
 **What to do at each step.** Until the first payout: one Lucid 25K every 7 trading days from your own money, never more than $1,000 in all and never more than five open. After it: set 30% of every payout aside for tax and buy the next evaluation from
-the rest whenever $90 or more is there. With five Lucid accounts open (evaluations count as open), buy Topstep's static 25K too. With five of those open, up to ten accounts may be open at each firm: five funded ones and five evaluations. From then on go up
+the rest whenever $90 or more is there, still one Lucid every 7 trading days through Sep 20 2027 and after that as soon as a place is free. With five Lucid accounts open (evaluations count as open), buy Topstep's static 25K too. With five of those open, up to ten accounts may be open at each firm: five funded ones and five evaluations. From then on go up
 one size at a time, always when five accounts of the last step are open, and only with the spare money of the old plan: $3,000 for Lucid 50K and Topstep 100K, $5,400 for Lucid 150K and Topstep 150K.
 
 **What an average month makes** (after 30% tax and all fees; the typical history in brackets). The rows of single firms: nothing funded at the start, 2022-26.
@@ -1798,9 +2061,9 @@ The daily limit missed the pass mark alone. On top of the faster pace it passes 
 and it is the only way to buy more than 5 Combines a month at Topstep. I looked at that combination after the test, so read it
 as strong information, not proof. It isn't needed before about month 7.
 
-**One input is missing in the indicator for that.** With the daily loss limit a Topstep 50K may lose $1,000 a day, but the
-indicator plans with $1,200 there. At 100K and 150K the day's risk ($1,800 and $2,700) is already inside the limit ($2,000
-and $3,000), and Topstep's 25K static has its own setting. The input is added only if you say so.
+**The indicator has an input for that since v2.8** ("Daily loss limit: bought with it"). With the daily loss limit a Topstep 50K may lose $1,000 a day;
+v2.7.6 planned with $1,200 there. At 100K and 150K the day's risk ($1,800 and $2,700) is already inside the limit ($2,000
+and $3,000), and Topstep's 25K static has its own setting. The plan doesn't use these accounts any more (*Round 66*).
 
 **How fast to buy, if your pocket can always pay again** (Topstep's call-up on; the last column with half of the edge gone):
 
@@ -5815,8 +6078,10 @@ python3 -I plan_orb_check.py $O 0 0.75 1
 for T in 0.75 1; do ONR_OD_K=0.05 python3 -I plan_orb_parity.py $FD /tmp/plan_orb_parity $T $O/runs_slip$T.csv; done
 ONR_OD_K=0.05 python3 -I plan_orb_trace.py $FD
 # indicator v2.7.6 from the committed v2.7.5 files (commit d55e5f4); then compare with git diff
-git checkout d55e5f4 -- ../../indicators/onr_book.pine ../../indicators/onr_book_addon50.pine
-ONR_OD_K=0.05 python3 -I make_v276.py ../.. $FD
+# (in a folder of its own, so that the current onr_book.pine stays as it is; rerun_all.sh does the same)
+OLD=/tmp/v276 && mkdir -p $OLD/indicators $OLD/backtest && ln -sfn "$PWD" $OLD/backtest/onr
+for F in onr_book onr_book_addon50; do git show d55e5f4:indicators/$F.pine > $OLD/indicators/$F.pine; done
+ONR_OD_K=0.05 python3 -I make_v276.py $OLD $FD      # compare with ../../indicators/legacy/ (one comment line differs: 117 and 111 sessions instead of 114 and 108, because your original MNQ file was lost)
 # website v39: the site's producers at 0.05 (after the "Your original MNQ file" -> Reproduce block below)
 LD=../../data_live_es   # the last 53 sessions, with the whole MNQ file and SPXUSD.npz beside them, as below
 O=results_mnq_dec2

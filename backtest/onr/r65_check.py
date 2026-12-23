@@ -495,12 +495,13 @@ class House:
         self.after, self.count, self.over = z.get("after"), 0, False      # round 66: the firm calls the trader up after so many payouts in all, and nothing comes after it
 
 
-def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None, later=None, vanish=None, joins=(14 * 30.44, 15000.0), diary=None, marks=()):
+def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None, later=None, vanish=None, joins=(14 * 30.44, 15000.0), diary=None, marks=(), pace=7):
     """houses: [whose accounts your own money buys, the second firm, the third]; start: the type of the account that is funded at the beginning (a firm's first step), None = none.
     instead: the first firm refuses its first payout; from the next day on this firm stands in its place, with the third firm's accounts (they are the same firm's).
     later: (session, firm): from that session on this firm is the first one; the accounts at the first firm until then go on as the third firm's (the same firm's).
     vanish: (session, 0 or 1): that firm is gone from that session on, with every account; the other one goes on (or starts) by the rules of one firm alone. joins: the day from which and
     the cash with which the third firm joins. diary: a dictionary that gets the day of every step and the first day with so much (marks) more than was put in.
+    pace: sessions between two purchases at the first firm in the first nine months.
     Returns (money, own money, payouts, fees) by month and the day of the first payout"""
     kw = lambda n: F.TYPES[n]                                                                                             # noqa: E731
     once, monthly, act = (lambda n: kw(n).get("price", 0.0) - kw(n).get("off", 0.0)), (lambda n: kw(n).get("monthly", 0.0)), (lambda n: kw(n).get("act", 0.0))      # noqa: E731
@@ -580,7 +581,7 @@ def plain_business(X, houses, start, rec, limit=1000.0, months=36, instead=None,
             lev = 0
             if h.open and len(h.accounts) < (min(h.places, 5) if h is H and own_phase else h.places):
                 if h is H and (own_phase or age < 272.5):
-                    if k - last >= 7:
+                    if k - last >= pace:
                         if own_phase:
                             buy, who = base, "me"
                         elif money >= must_have(h, now, h.step):

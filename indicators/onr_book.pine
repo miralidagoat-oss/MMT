@@ -158,8 +158,8 @@ var int onBars = 0
 if sStart < 900
     onBars += 1
 
-// ---------- US holiday half-sessions and early closes, by rule: CME equity futures stop around 13:00-13:15 ET on
-// MLK, Presidents, Memorial, Juneteenth, Independence and Labor Day, Thanksgiving, the day after, Christmas Eve and July 3.
+// ---------- US holiday half-sessions and early closes, by rule: CME equity futures stop at 13:00 ET on MLK, Presidents,
+// Memorial, Juneteenth, Independence and Labor Day and Thanksgiving, at 13:15 ET the day after it, on Christmas Eve and July 3.
 f_nthDow(int y, int m, int dw, int nth) =>
     int d1 = dayofweek(timestamp(TZ, y, m, 1, 12, 0), TZ)
     1 + (dw - d1 + 7) % 7 + 7 * (nth - 1)
@@ -169,7 +169,8 @@ f_lastDow(int y, int m, int dw) =>
 f_obs(int y, int m, int d) =>
     int w = dayofweek(timestamp(TZ, y, m, d, 12, 0), TZ)
     w == dayofweek.saturday ? d - 1 : (w == dayofweek.sunday ? d + 1 : d)
-f_halfDay(int t) =>
+// f_shortEnd: the minute of the day at which a short day ends, 0 = a full day
+f_shortEnd(int t) =>
     int y = year(t, TZ)
     int m = month(t, TZ)
     int d = dayofmonth(t, TZ)
@@ -178,7 +179,9 @@ f_halfDay(int t) =>
     int tg = f_nthDow(y, 11, dayofweek.thursday, 4)
     bool hol = (m == 1 and d == f_nthDow(y, 1, dayofweek.monday, 3)) or (m == 2 and d == f_nthDow(y, 2, dayofweek.monday, 3)) or (m == 5 and d == f_lastDow(y, 5, dayofweek.monday)) or (m == 6 and y >= 2022 and d == f_obs(y, 6, 19)) or (m == 7 and d == f_obs(y, 7, 4)) or (m == 9 and d == f_nthDow(y, 9, dayofweek.monday, 1)) or (m == 11 and d == tg)
     bool early = (m == 11 and d == tg + 1) or (m == 12 and d == 24 and wk and f_obs(y, 12, 25) != 24) or (m == 7 and d == 3 and wk and f_obs(y, 7, 4) != 3)
-    hol or early
+    hol ? 780 : early ? 795 : 0
+f_halfDay(int t) =>
+    f_shortEnd(t) > 0
 // Good Friday = Easter Sunday - 2 days (Gregorian computus). CME equity futures are closed then, except when the jobs
 // report falls on it (2021, 2023 and 2026 in your file): that session halts at 09:15 ET, before the 09:30 exit.
 f_goodFri(int t) =>
@@ -194,13 +197,11 @@ f_goodFri(int t) =>
     month(t, TZ) == month(gf, TZ) and dayofmonth(t, TZ) == dayofmonth(gf, TZ)
 var bool halfDay = false
 var bool goodFri = false
-var int halfEnd = 0   // when a shortened session halts: 13:00 ET on half days, 09:15 ET on Good Friday
 if newDay
     // the session's calendar day = the day 6 hours after the 18:00 open (same rule as the research)
     int t6 = time + 6 * 3600000
     halfDay := f_halfDay(t6)
     goodFri := f_goodFri(t6)
-    halfEnd := timestamp(TZ, year(t6, TZ), month(t6, TZ), dayofmonth(t6, TZ), goodFri ? 9 : 13, goodFri ? 15 : 0)
 
 // ---------- NQ RTH range and ADR14
 var float rHi = na
@@ -679,7 +680,7 @@ if evEOD
     if hadPos
         alert("ONR: 16:00 - close everything at market. Then update the account inputs.", alert.freq_once_per_bar_close)
 if halfDay and evEarly and (eSide != 0 or oSide != 0 or pSide != 0 or iSide != 0)
-    alert("ONR: HALF DAY - the market halts at 13:00 ET. Close everything now (12:55 ET / 9:55 AM PT).", alert.freq_once_per_bar_close)
+    alert("ONR: HALF DAY - the market closes early (13:00 or 13:15 ET). Close everything now (12:55 ET / 9:55 AM PT).", alert.freq_once_per_bar_close)
 if goodFri and evGF and (eSide != 0 or oSide != 0)
     lastMsg := "GOOD FRIDAY (CME halts at 09:15 ET): close the overnight trade now"
     alert("ONR: GOOD FRIDAY - the market halts at 09:15 ET. Close the overnight position now (09:05 ET / 6:05 AM PT).", alert.freq_once_per_bar_close)
@@ -750,9 +751,9 @@ if evON and not na(adr) and sigSide != 0
         else
             lastMsg := "OVERNIGHT " + sideTxt + " signal NOT traded: " + (cushion < 200.0 * M ? "cushion below $" + str.tostring(200.0 * M, "#") : "risk $" + str.tostring(rk, "#") + " > day budget left $" + str.tostring(math.max(room - usedRisk, 0.0), "#"))
 
-// 09:35 opening drive (eval trigger 2 / funded leg 2 = pyramid). Not on half days: the market halts at 13:00 ET.
+// 09:35 opening drive (eval trigger 2 / funded leg 2 = pyramid). Not on half days: the market closes at 13:00 or 13:15 ET.
 if evOD and halfDay
-    lastMsg := "HALF DAY (13:00 ET halt): no 09:35 / 10:30 entries today"
+    lastMsg := "HALF DAY: no 09:35 / 10:30 entries today"
 if evOD and not halfDay and not na(adr) and not na(rOpen)
     float d5 = (close - rOpen) / adr
     int odSide = math.abs(d5) >= 0.05 ? (d5 > 0 ? 1 : -1) : 0
@@ -905,11 +906,13 @@ f_nextEntry(int t) =>
 f_open(int t) =>
     int m = hour(t, TZ) * 60 + minute(t, TZ)
     int d = f_noon(t) + (m >= 1080 ? 86400000 : 0)
-    int halt = f_goodFri(d) ? 555 : f_halfDay(d) ? 780 : 1020
+    int halt = f_goodFri(d) ? 555 : f_halfDay(d) ? f_shortEnd(d) : 1020
     not f_closedDay(d) and (m >= 1080 or m < halt)
-// minutes since this chart's last bar ended while the market trades; 2 or more = late data (free CME data: 10 minutes)
+// minutes without a new price while the market trades, from the end of this chart's last bar or, if that came later, from
+// the session's open at 18:00; 2 or more = the chart is behind (free CME data: 10 minutes)
 f_late() =>
-    f_open(timenow) and f_open(timenow - 120000) ? int(math.max(0, math.floor((timenow - time_close) / 60000.0))) : 0
+    int open18 = f_noon(timenow) + 21600000 - (hour(timenow, TZ) >= 18 ? 0 : 86400000)
+    f_open(timenow) and f_open(timenow - 120000) ? int(math.max(0, math.floor((timenow - math.max(time_close, open18)) / 60000.0))) : 0
 f_when(int e) =>
     int w = dayofweek(e, TZ)
     string dayTxt = w == dayofweek.sunday ? "Sun" : w == dayofweek.monday ? "Mon" : w == dayofweek.tuesday ? "Tue" : w == dayofweek.wednesday ? "Wed" : w == dayofweek.thursday ? "Thu" : "Fri"
@@ -930,7 +933,8 @@ f_nextStep(bool ev, bool skip) =>
     else if f_goodFri(sess)
         s := m >= 1090 or m < 555 ? "GOOD FRIDAY: the market closes at 09:15 ET / 6:15 AM PT. Close the overnight trade by 09:05 ET / 6:05 AM PT. No other trades." : "Good Friday: the market is closed. " + nextTxt
     else if f_halfDay(sess)
-        s := m >= 1090 or m < 780 ? "HALF DAY: the market closes at 13:00 ET / 10:00 AM PT. Overnight trade out at 09:30 ET / 6:30 AM PT, no other trades." : "Half day: the market is closed. " + nextTxt
+        string endTxt = f_shortEnd(sess) == 795 ? "13:15 ET / 10:15 AM PT" : "13:00 ET / 10:00 AM PT"
+        s := m >= 1090 or m < f_shortEnd(sess) ? "HALF DAY: the market closes at " + endTxt + ". Overnight trade out at 09:30 ET / 6:30 AM PT, no other trades." : "Half day: the market is closed. " + nextTxt
     else if night
         s := (m >= 1090 and m < 1150 ? "Missed the overnight trade? Until 19:10 ET / 4:10 PM PT you can still take it at the market price. " : "") + "09:30 ET / 6:30 AM PT: overnight trade out. 09:35 ET / 6:35 AM PT: the drive" + (ev ? ", only if there was no overnight trade." : ".")
     else if m < 575
@@ -1084,9 +1088,9 @@ if showPanel and barstate.islast
         alarmCol := livePnl < lvR ? color.red : livePnl < lvY ? ye : color.lime
     f_row(0, "ONR Book v2.8", "Backtest of your plan: typically $175,417 in 3 years after tax, 17.5% end with a loss. A quarter of the edge gone: $60,475 and 36.1%. Not a promise.", wh, ye, nv)
     if late > 30
-        f_row(1, "NO NEW PRICES", "The last bar ended " + str.tostring(late) + " minutes ago. Reload the chart. If that changes nothing, the exchange has probably stopped early today: check your trading platform and open no new trade.", color.orange, color.orange, bk)
+        f_row(1, "NO NEW PRICES", "No new price for at least " + str.tostring(late) + " minutes. Reload the chart. If that changes nothing, the exchange has probably stopped early today: check your trading platform and open no new trade.", color.orange, color.orange, bk)
     else if late >= 2
-        f_row(1, "CHART IS LATE", "The last bar ended " + str.tostring(late) + " minutes ago (free CME data on TradingView runs 10 minutes late). Trade by the clock with the sizes below and read the prices on your trading platform. 6:35 AM PT: price against the 6:30 open, up by the drive's trigger = BUY, down by it = SELL. 7:30 AM PT: orders one tick outside the high and low since 6:30.", color.orange, color.orange, bk)
+        f_row(1, "CHART IS LATE", "This chart is at least " + str.tostring(late) + " minutes behind (free CME data on TradingView runs 10 minutes late). Trade by the clock with the sizes below and read the prices on your trading platform. 6:35 AM PT: price against the 6:30 open, up by the drive's trigger = BUY, down by it = SELL. 7:30 AM PT: orders one tick outside the high and low since 6:30.", color.orange, color.orange, bk)
     f_row(2, "Account", acctTxt, wh, wh, bk)
     f_row(3, "Cushion / day budget", f_usd(cushion) + " / " + f_usd(math.max(room, 0.0)) + (isEval ? "" : " | used today " + f_usd(usedRisk)), wh, wh, bk)
     f_row(4, "S&P stretch score", sigTxt, wh, scoreFinal and sigSide != 0 ? ye : wh, bk)

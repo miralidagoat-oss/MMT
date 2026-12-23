@@ -27,16 +27,18 @@ to go                                             72 compared, 0 differ
 warnings                                          17 compared, 0 differ
 warnings, live                                    28 compared, 0 differ
 evaluation's trigger today                         3 compared, 0 differ
-   seen in Next step: 41 kinds of text
+closing time of the real short days               62 compared, 0 differ
+   seen in Next step: 42 kinds of text
    seen in What fits: 10 kinds of text
    seen in Action: 14 kinds of text
    seen in Account: 15 kinds of text
    seen in Your plan: buy: 6 kinds of text
+
 part 1 of 4
 next step                                        539 compared, 0 differ
 score's evening                                  539 compared, 0 differ
 late chart                                       539 compared, 0 differ
-late chart, minutes                               93 compared, 0 differ
+late chart, minutes                               91 compared, 0 differ
 range                                            375 compared, 0 differ
 score's side                                     375 compared, 0 differ
 score's evening on real bars                     375 compared, 0 differ
@@ -57,11 +59,12 @@ next payout, days                                148 compared, 0 differ
 next payout, a day                               148 compared, 0 differ
 next payout                                       79 compared, 0 differ
 a payout leaves the maximum loss in               56 compared, 0 differ
-   seen in Next step: 46 kinds of text
+   seen in Next step: 45 kinds of text
    seen in Action: 14 kinds of text
    seen in Account: 15 kinds of text
    seen in Your plan: buy: 6 kinds of text
    seen in What fits: 10 kinds of text
+
 part 2 of 4
 next step                                        546 compared, 0 differ
 score's evening                                  546 compared, 0 differ
@@ -87,11 +90,12 @@ action, evaluation                                79 compared, 0 differ
 to go                                             79 compared, 0 differ
 size against the simulator                        48 compared, 0 differ
 a payout leaves the maximum loss in               41 compared, 0 differ
-   seen in Next step: 42 kinds of text
+   seen in Next step: 44 kinds of text
    seen in What fits: 9 kinds of text
    seen in Action: 13 kinds of text
    seen in Account: 14 kinds of text
    seen in Your plan: buy: 6 kinds of text
+
 part 3 of 4
 next step                                        532 compared, 0 differ
 score's evening                                  532 compared, 0 differ
@@ -117,11 +121,11 @@ action, evaluation                                84 compared, 0 differ
 to go                                             84 compared, 0 differ
 plan, the next date                               47 compared, 0 differ
 size against the simulator                        59 compared, 0 differ
-   seen in Next step: 38 kinds of text
+   seen in Next step: 39 kinds of text
    seen in Action: 13 kinds of text
    seen in Account: 14 kinds of text
    seen in Your plan: buy: 6 kinds of text
    seen in What fits: 9 kinds of text
 
 pynescript 0.3.0, a second syntax parser for Pine
-pynescript parses the file: Script 252 statements, 315 s
+pynescript parses the file: Script 252 statements, 395 s

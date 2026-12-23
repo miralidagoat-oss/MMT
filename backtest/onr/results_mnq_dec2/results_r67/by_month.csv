@@ -1,0 +1,109 @@
+edge,month,average_usd,typical_usd,worst_tenth_usd,best_tenth_usd,below_pct
+the full edge,1,122,-151,-151,479,60.5
+the full edge,2,391,92,-352,1629,42.6
+the full edge,3,799,207,-503,2827,38.5
+the full edge,4,1399,495,-654,4332,35.0
+the full edge,5,2013,780,-805,5867,28.6
+the full edge,6,2791,1124,-569,7630,24.4
+the full edge,7,3846,1651,-586,10606,21.5
+the full edge,8,5058,2220,-594,14327,20.1
+the full edge,9,6191,2810,-585,17314,19.6
+the full edge,10,6732,2492,-736,20911,23.4
+the full edge,11,9079,3397,-778,28362,22.9
+the full edge,12,12430,4817,-867,38549,22.7
+the full edge,13,15986,6694,-874,45837,22.0
+the full edge,14,19713,8758,-879,53514,21.6
+the full edge,15,24087,11893,-884,64793,20.8
+the full edge,16,29394,16533,-886,81083,20.8
+the full edge,17,34717,21522,-889,95136,19.7
+the full edge,18,40362,26862,-890,104763,19.8
+the full edge,19,46759,32560,-890,118605,19.2
+the full edge,20,52729,38127,-890,130198,18.9
+the full edge,21,59800,45157,-892,145096,18.7
+the full edge,22,66917,54455,-893,161014,18.8
+the full edge,23,73771,61547,-893,171407,18.2
+the full edge,24,80466,70277,-893,183173,18.2
+the full edge,25,87130,76443,-893,193482,18.1
+the full edge,26,94063,84897,-893,205886,17.9
+the full edge,27,101039,94407,-893,217567,18.2
+the full edge,28,109081,103457,-894,230681,17.9
+the full edge,29,116127,112896,-894,242112,17.8
+the full edge,30,124308,122430,-894,256692,17.6
+the full edge,31,131722,130223,-894,265825,17.5
+the full edge,32,139618,138334,-894,280511,17.5
+the full edge,33,148022,147947,-894,294869,17.5
+the full edge,34,155789,156872,-894,307107,17.5
+the full edge,35,163392,165632,-894,316605,17.5
+the full edge,36,171589,175417,-894,328311,17.5
+a quarter of the edge gone,1,79,-151,-151,479,65.5
+a quarter of the edge gone,2,241,-13,-352,1351,50.3
+a quarter of the edge gone,3,500,120,-503,2043,46.1
+a quarter of the edge gone,4,852,193,-654,2917,45.1
+a quarter of the edge gone,5,1192,346,-805,3670,38.8
+a quarter of the edge gone,6,1603,469,-956,4952,34.7
+a quarter of the edge gone,7,2169,648,-956,6149,32.9
+a quarter of the edge gone,8,2829,925,-894,8497,30.8
+a quarter of the edge gone,9,3410,1116,-909,10122,32.2
+a quarter of the edge gone,10,3468,914,-911,10591,39.1
+a quarter of the edge gone,11,4669,1085,-913,15400,38.9
+a quarter of the edge gone,12,6438,1399,-913,21895,38.1
+a quarter of the edge gone,13,8290,1710,-914,29019,38.6
+a quarter of the edge gone,14,10206,2024,-914,35735,38.2
+a quarter of the edge gone,15,12316,2319,-914,40558,37.8
+a quarter of the edge gone,16,15089,3011,-915,48563,37.1
+a quarter of the edge gone,17,17587,3877,-915,56834,37.0
+a quarter of the edge gone,18,20546,4200,-915,67633,36.8
+a quarter of the edge gone,19,23701,4751,-915,77421,35.9
+a quarter of the edge gone,20,26812,5478,-915,86322,35.7
+a quarter of the edge gone,21,30440,7016,-915,95008,36.4
+a quarter of the edge gone,22,34292,9471,-916,104339,35.9
+a quarter of the edge gone,23,38195,10953,-916,114399,36.2
+a quarter of the edge gone,24,41636,12235,-916,123191,36.4
+a quarter of the edge gone,25,45145,14235,-916,133565,36.0
+a quarter of the edge gone,26,48895,16753,-916,143437,36.4
+a quarter of the edge gone,27,52481,18548,-916,153504,36.1
+a quarter of the edge gone,28,56689,23546,-916,165158,36.0
+a quarter of the edge gone,29,60207,25408,-916,173465,35.9
+a quarter of the edge gone,30,64527,31304,-916,180984,36.0
+a quarter of the edge gone,31,68661,35560,-916,187370,35.9
+a quarter of the edge gone,32,72739,40341,-916,199455,35.9
+a quarter of the edge gone,33,77317,47013,-916,209142,35.9
+a quarter of the edge gone,34,81553,50493,-916,221977,35.9
+a quarter of the edge gone,35,85384,55167,-916,229986,36.1
+a quarter of the edge gone,36,89656,60475,-916,238201,36.1
+half of the edge gone,1,47,-151,-151,479,69.7
+half of the edge gone,2,121,-352,-352,930,56.5
+half of the edge gone,3,266,-77,-503,1567,53.8
+half of the edge gone,4,461,-24,-654,2130,54.3
+half of the edge gone,5,656,50,-805,2557,48.3
+half of the edge gone,6,869,120,-956,3187,46.0
+half of the edge gone,7,1192,153,-956,3955,44.0
+half of the edge gone,8,1565,263,-956,5218,42.0
+half of the edge gone,9,1821,264,-956,5830,43.3
+half of the edge gone,10,1686,-80,-956,4896,53.0
+half of the edge gone,11,2280,-151,-956,6982,54.4
+half of the edge gone,12,3030,-221,-956,9431,55.4
+half of the edge gone,13,3886,-291,-956,13020,56.5
+half of the edge gone,14,4825,-305,-956,16956,56.0
+half of the edge gone,15,5788,-373,-956,21542,56.8
+half of the edge gone,16,6855,-435,-956,24912,56.7
+half of the edge gone,17,7973,-542,-956,30211,56.8
+half of the edge gone,18,9256,-543,-956,35184,56.3
+half of the edge gone,19,10337,-633,-956,38275,56.6
+half of the edge gone,20,11639,-733,-956,42381,56.9
+half of the edge gone,21,13145,-841,-956,48137,57.4
+half of the edge gone,22,14582,-868,-956,56342,58.2
+half of the edge gone,23,16074,-869,-956,64435,58.2
+half of the edge gone,24,17535,-871,-956,70346,59.2
+half of the edge gone,25,18774,-872,-956,74133,59.2
+half of the edge gone,26,20189,-873,-956,81039,59.2
+half of the edge gone,27,21323,-874,-956,86885,59.2
+half of the edge gone,28,23000,-874,-956,93310,59.2
+half of the edge gone,29,24581,-875,-956,97021,59.1
+half of the edge gone,30,26036,-875,-956,107355,59.5
+half of the edge gone,31,27671,-876,-956,112852,59.7
+half of the edge gone,32,29091,-876,-956,115470,60.1
+half of the edge gone,33,30878,-876,-956,122728,60.1
+half of the edge gone,34,32475,-876,-956,126789,60.4
+half of the edge gone,35,33907,-876,-956,131793,60.2
+half of the edge gone,36,35342,-877,-956,133668,60.5
