@@ -6,6 +6,13 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 66 (Dec 23 2026): the best firm you can also trust is Lucid, where you already are; the new plan has two other accounts at Topstep.** All of it on one page, with the months at all 44 firms: `results_mnq_dec2/results_r66/plan_and_firms.html`.
+  - Four firms pass a check of age, counted payouts, complaints, reviews and rules: Topstep, Lucid, Tradeify, My Funded Futures. $1,000 at Lucid alone makes $72,753 on average in three years, at the others $6,384 to $33,473. Lucid is only 20 months
+    old; Topstep, the plan's second firm, has the longest record.
+  - New plan: Lucid 25K → Topstep static 25K → Lucid 50K → Topstep static 100K → Lucid 150K → Topstep static 150K. $140,259 on average instead of $121,199, 17.6% of the histories end with a loss instead of 17.8%. With a quarter of the edge gone $71,210 instead of $60,206, 36.1% instead of 35.9%.
+  - On average: first payout in month 1.9, $10,000 in month 12.7, $30,000 in month 17.5, $100,000 in month 24.5 (95, 83, 80 and 66 of 100 get there within three years).
+  - Last step, not before month 14 and only with $30,000 spare: Tradeify's Select 300K, +8 to +12% in the careful reading. Its rules on overnight trades and bots must be cleared with its support first.
+  - The user decides; the indicator, the instructions and the forward test are unchanged.
 - **Round 65 (Dec 23 2026): the strategy at 42 other futures prop firms. Only Boxcar beats Lucid as your first purchase, and only if it pays.** 472 account types went through each firm's own rules
   and prices, 133 plans were tried as your first purchase. All firms on one page: `results_mnq_dec2/results_r65/all_firms.html`.
   - Boxcar's Flex 25K has Lucid Flex's rules, costs $45 instead of $50.30 and allows five payouts an account. Bought first, 10 to 13% of the 3-year histories end with a loss instead of 16 to 20%.
@@ -653,6 +660,404 @@ far" and "P&L right after your last payout" at 0 on a fresh account.
 
 **Holidays:** Thursday Dec 24 is a half day (futures close at 10:15 AM PT): no drive, no first hour. Friday Dec 25 is
 closed; trading is back Sunday Dec 27 at 3 PM PT. No session on the evening of Dec 31 and none on Jan 1; back Sunday Jan 3.
+
+## Round 66: the best firm you can also trust, the new plan, and the months (Dec 23 2026; `PREREG_R66.md`, `r66_trust.py`, `r66_run.py`, `r66_check.py`, `r66_page.py` → `results_mnq_dec2/results_r66/`)
+
+You asked which firm is the absolute best and can also be trusted, for the best backtested results, for the new plan, and for the average months at all of them. Everything on one page, to sort and read on a phone:
+`results_mnq_dec2/results_r66/plan_and_firms.html`. The indicator, the instructions and the forward test stay as they are until you decide.
+
+### The short answer
+
+- **The best firm you can trust is Lucid, where you already are.** Four of the 44 firms pass the check: Topstep, Lucid, Tradeify and My Funded Futures. With your $1,000 at one of them alone, 2022-26, Lucid makes $72,753 on
+  average in three years and 15.7% of the histories end with a loss. Tradeify: $33,473 and 15.4%. Topstep: $30,402 and 23.3%. My Funded Futures: $6,384 and 32.6%.
+  It stays the best when the strategy gets weaker: with a quarter of its edge gone Lucid makes $40,103, the others $3,594 to $15,882, and Lucid loses least often (27.8%).
+- **Lucid has one weak spot: it is only 20 months old.** Topstep has the longest record (since 2012). So the plan starts at Lucid and adds Topstep as soon as five Lucid accounts are open.
+- **What is new in the plan:** at Topstep the static 100K and then the static 150K follow the static 25K, instead of the monthly 50K and 150K. Over all seven years that makes $140,259 on average instead of $121,199, and 17.6% of the
+  histories end with a loss instead of 17.8%. The first of the two comes in month 11 on average; until then nothing changes.
+- **When, on average:** the first payout in month 1.9, your own money back in month 2.1, $10,000 in month 12.7, $30,000 in month 17.5, $100,000 in month 24.5.
+  95, 93, 83, 80 and 66 of 100 histories get that far within three years; the months are the average of those that do.
+- **What an average month makes:** $1,010 in the first year, $4,708 in the second, $5,970 in the third.
+- **A third firm can wait.** Of the trusted ones a single account passes: Tradeify's Select 300K, not before month 14 and only with $30,000 spare (on average that is month 18). It adds 8 to 12% if Tradeify closes your accounts after ten payouts, which
+  its rules allow, and 42 to 63% if it doesn't. Two of its rules have to be cleared with its support first. Nothing to decide now.
+- **All of it assumes that the edge lasts.** With a quarter of it gone the plan makes $71,210 on average, the typical history $42,742, and 36.1% end with a loss. With half gone 60.4% do.
+
+### Who can be trusted
+
+Five questions, answered from the web on Dec 23 2026: **A** it has sold futures evaluations since December 2024 or earlier; **B** an outside tracker counted at least $5 million of payouts in the last 28 to 30 days; **C** at most 3 payout
+complaints per 1,000 payouts; **D** at least 4.0 on Trustpilot from at least 1,000 reviews, without a warning for fake or pressured reviews; **E** it takes people in the United States and its rules allow this way of trading. **Trusted** (bold) =
+B and C and at least four of the five. The others in the table meet A, D and E, but their counted payouts are too small, nobody outside counts them, or the complaints are too many. The rule was written after the facts had been seen: it is a yardstick, not a test.
+
+| Firm | Since | Paid out in 28 to 30 days (two trackers) | Complaints per 1,000 payouts | Trustpilot | A | B | C | D | E | What to know |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **MyFundedFutures** | 2023 | $20.0M / $35.7M | 0.26 | 4.9 from 23,832 | yes | yes | yes | yes | yes | The fewest payout complaints and the best score of the big ones. Payouts can be counted on the blockchain. It may move you to a live account when it wants to. |
+| **Topstep** | 2012 | $97.5M / $88.4M | 0.51 | 3.5 from 15,517 | yes | yes | yes | **no** | yes | The longest record: $1.45 billion paid in all, by its own payout feed. The lowest score of the four, and outages late in 2025. |
+| **Lucid** | April 2025 | $92.8M / $91.1M | 0.55 | 4.5 from 9,410 | **no** | yes | yes | yes | yes | Your firm. Pays as much as Topstep, by its own payout feed, but is only 20 months old. Since August traders report payouts refused for "coordinated trading", some of them couples on one home network. |
+| **Tradeify** | 2024 | $42.8M / $45.2M | 2.21 | 4.6 from 8,532 | yes | yes | yes | yes | **no** | Payouts can be counted on the blockchain. Its pages say both that a trading day runs from 6 PM and that nothing may be held overnight. A bot may be used there only if it is used nowhere else. |
+| Apex | 2021 | $7.0M / $17.8M | 15.97 | 4.2 from 22,371 | yes | yes | **no** | yes | yes | About 30 times as many payout complaints per payout as Topstep or Lucid. No bots. |
+| BluSky | 2022 | $1.5M / - | - | 4.6 from 1,038 | yes | **no** | **no** | yes | yes | Small. At $10,000 of profit every funded account there closes for a review. |
+| TradeDay | 2020 | $0.9M / - | - | 4.5 from 1,473 | yes | **no** | **no** | yes | yes | Small. Three refused payouts among its newest reviews. |
+| Alpha Futures | 2024 | $0.6M / - | - | 4.3 from 6,409 | yes | **no** | **no** | yes | yes | In July it closed a plan and first called open payouts void. Eight refused payouts among its newest reviews. No bots. |
+| Take Profit Trader | 2021 | - / - | - | 4.4 from 11,646 | yes | **no** | **no** | yes | yes | Nobody outside counts its payouts. The Better Business Bureau shows a "pattern of complaints" alert. |
+| Earn2Trade | 2016 | - / - | - | 4.5 from 5,180 | yes | **no** | **no** | yes | yes | Nobody outside counts its payouts. Partner firms pay you. No trade copiers. |
+| OneUp | 2017 | - / - | - | 4.7 from 2,867 | yes | **no** | **no** | yes | yes | Nobody outside counts its payouts, and no page names the partners who pay you. |
+| Bulenox | 2022 | - / - | - | 4.6 from 1,876 | yes | **no** | **no** | yes | yes | Nobody outside counts its payouts. |
+
+- **What these numbers can't do.** Both trackers earn commissions from the firms. The payouts of Topstep and Lucid come from the firms' own feeds; those of Tradeify and My Funded Futures can be seen on the blockchain. A good record is about the past.
+- **My Funded Futures** is the only one with five times yes, but this strategy makes little there: its safest account reaches $10,000 in 35 of 100 histories and $30,000 never.
+- **Lucid's critics:** [Trader Review](https://www.trader-review.io/reviews/lucid-trading) (Oct 7) read the 250 newest reviews with one or two stars: 73% report a closed account and 28% a lost payout, and since August dozens report a ban for "coordinated
+  trading" when a payout was due. Of the latest 200 reviews 96% are positive. Lucid limits a *household* to 10 evaluations and 5 funded accounts: nobody else in your home should trade there, and nobody else should log in to yours.
+- **Tradeify's E is open:** its pages say both that a trading day runs from 6 PM to 5 PM and that nothing may be held overnight. Before you ever buy there, ask its support in writing whether a trade from 6:10 PM to 9:30 AM is allowed. A bot is
+  allowed there only if you use it at no other firm.
+- **My Funded Futures** writes "no overnight" for its Rapid plan and means the daily close: "All positions must be closed before the daily session close". Its hours run from 6 PM to 4:10 PM, so the overnight trade fits.
+- **Everybody else:** 32 more firms are too young, too small, have a hidden Trustpilot score, or don't clearly take US residents. FTMO is an old, respected forex firm, but its futures accounts are four months old and it forbids strategies that rely on
+  overnight exposure. Boxcar, last round's best on paper, is three months old. All 44 stand in `trust.txt`.
+
+### Your $1,000 at one firm alone
+
+Nothing funded at the start, payouts pay for more, 36 months, after 30% tax, own money subtracted, 2,000 histories a half. Two starts, picked on 2019-22: the *safest* and the one with the *highest average*. First payout and $10,000: average month,
+and in brackets how many of 100 histories get there.
+
+| Firm | Start | Picked as | 2022-26: average / typical | A month | Ends with a loss | 2019-22: average / typical | Ends with a loss | First payout | $10,000 |
+|---|---|---|---|---|---|---|---|---|---|
+| **Tradeify** | Miami static, daily limit 10K | safest | $33,473 / $14,219 | $930 | 15.4% | $38,716 / $21,724 | 10.7% | 1.2 (98) | 15.8 (59) |
+| **Lucid** | Flex 25K | safest | $72,753 / $70,423 | $2,021 | 15.7% | $78,844 / $78,131 | 20.1% | 2.5 (94) | 14.7 (84) |
+| **Topstep** | static 25K | safest | $30,402 / $17,051 | $844 | 23.3% | $31,132 / $14,652 | 27.6% | 2.4 (88) | 11.0 (62) |
+| **MyFundedFutures** | Builder 50K | safest | $6,384 / $7,232 | $177 | 32.6% | $7,590 / $8,259 | 27.0% | 2.6 (74) | 28.0 (35) |
+| Alpha Futures | Static 10K | safest | $15,054 / $4,836 | $418 | 32.8% | $20,850 / $17,733 | 15.1% | 3.2 (88) | 17.2 (41) |
+| Apex | intraday 50K | safest | $33,408 / $23,614 | $928 | 37.5% | $58,463 / $56,274 | 24.8% | 3.5 (76) | 15.2 (61) |
+| OneUp | 10 days 25K | safest | $81,826 / $65,646 | $2,273 | 38.5% | $97,533 / $94,338 | 34.4% | 2.4 (71) | 10.4 (62) |
+| Earn2Trade | Access 50K | safest | $16,392 / $7,146 | $455 | 42.4% | $17,798 / $5,606 | 46.8% | 1.9 (85) | 17.3 (57) |
+| BluSky | Launch 50K | safest | $20,519 / $11,344 | $570 | 46.1% | $13,637 / $1,815 | 49.1% | 2.7 (71) | 13.0 (54) |
+| TradeDay | Quick Pay intraday 50K | safest | $24,927 / $4,337 | $692 | 46.9% | $29,280 / $12,745 | 42.2% | 2.9 (82) | 13.9 (54) |
+| Bulenox | Qualification, end of day 50K | safest | $8,849 / −$702 | $246 | 51.6% | $19,046 / $18,478 | 31.8% | 3.2 (65) | 18.7 (45) |
+| Take Profit Trader | end of day 50K | safest | $53,257 / −$838 | $1,479 | 67.7% | $83,849 / −$765 | 53.1% | 1.6 (60) | 8.9 (35) |
+| **Lucid** | Flex 50K | highest average | $74,607 / $74,384 | $2,072 | 30.4% | $86,026 / $92,235 | 32.5% | 2.0 (86) | 10.8 (70) |
+| **Topstep** | static 100K | highest average | $126,386 / $1,205 | $3,511 | 49.5% | $162,439 / $37,667 | 41.9% | 1.7 (59) | 5.2 (48) |
+| **Tradeify** | Select 40%, Flex payouts 50K | highest average | $72,381 / −$879 | $2,011 | 54.7% | $86,925 / −$865 | 52.6% | 1.9 (68) | 8.4 (48) |
+| **MyFundedFutures** | Rapid, daily limit 50K | highest average | $22,627 / −$944 | $629 | 67.2% | $26,550 / −$905 | 51.9% | 2.1 (66) | 12.2 (39) |
+| Alpha Futures | Static 15K | highest average | $37,820 / $40,390 | $1,051 | 26.7% | $34,322 / $37,387 | 25.2% | 2.1 (86) | 11.5 (72) |
+| Apex | intraday 50K | highest average | $33,408 / $23,614 | $928 | 37.5% | $58,463 / $56,274 | 24.8% | 3.5 (76) | 15.2 (61) |
+| TradeDay | Quick Pay intraday 50K | highest average | $24,927 / $4,337 | $692 | 46.9% | $29,280 / $12,745 | 42.2% | 2.9 (82) | 13.9 (54) |
+| OneUp | 10 days 50K | highest average | $78,247 / $29,717 | $2,174 | 47.9% | $98,916 / $91,200 | 38.1% | 2.2 (62) | 8.4 (53) |
+| Bulenox | Momentum, end of day 50K | highest average | $11,540 / −$854 | $321 | 58.1% | $25,732 / $20,181 | 39.0% | 3.0 (59) | 17.6 (40) |
+| Earn2Trade | Gauntlet Mini 50K | highest average | $18,595 / −$749 | $517 | 58.1% | $24,714 / $9,219 | 49.4% | 2.1 (59) | 12.3 (42) |
+| BluSky | Launch static 200K | highest average | $20,003 / −$670 | $556 | 62.5% | $20,443 / −$687 | 61.3% | 2.4 (60) | 12.1 (38) |
+| Take Profit Trader | end of day 50K | highest average | $53,257 / −$838 | $1,479 | 67.7% | $83,849 / −$765 | 53.1% | 1.6 (60) | 8.9 (35) |
+
+Topstep's static 100K has the highest average of the trusted firms, but it costs $199 a try: about every second history loses the $1,000. That is why the plan buys it later, from payouts.
+
+**The same four with a weaker edge** (information): average, and how many histories end with a loss.
+
+| Firm | Safest start | 2022-26, full edge | a quarter gone | half gone | 2019-22, full edge | a quarter gone | half gone |
+|---|---|---|---|---|---|---|---|
+| **Lucid** | Flex 25K | $72,753, 15.7% | $40,103, 27.8% | $19,563, 42.5% | $78,844, 20.1% | $35,193, 38.7% | $11,535, 64.8% |
+| **Tradeify** | Miami static, daily limit 10K | $33,473, 15.4% | $15,882, 30.1% | $4,921, 47.1% | $38,716, 10.7% | $27,204, 17.2% | $16,610, 28.5% |
+| **Topstep** | static 25K | $30,402, 23.3% | $13,944, 35.0% | $5,963, 50.1% | $31,132, 27.6% | $13,757, 41.9% | $4,045, 61.2% |
+| **MyFundedFutures** | Builder 50K | $6,384, 32.6% | $3,594, 46.0% | $1,784, 57.8% | $7,590, 27.0% | $4,264, 41.0% | $1,925, 57.5% |
+
+Lucid makes the most in five of the six columns. On 2019-22 Tradeify's Miami 10K loses clearly less often, and with half of the edge gone it makes more there. On 2022-26 it does neither. It is a limited edition, sold in batches, and Tradeify's rule on
+overnight trades is not clear. So it is no reason to change.
+
+### Whose account your own money should buy (judged)
+
+Every size of every plan of Tradeify and My Funded Futures as the first purchase (64 setups with both payout habits), against Lucid first and that firm third; and five of Topstep's accounts first with Lucid second, against the plan as it is.
+2019-22, difference in brackets. **None passes, so your own money keeps buying Lucid's 25K.** Shown are Topstep's five and, for the other two, the start with the highest average and the one with the fewest losses.
+
+| Your own money buys | Full edge: average | Ends with a loss | A quarter gone: average | Ends with a loss | Passes |
+|---|---|---|---|---|---|
+| Topstep static 25K | $119,809 (−6%) | 29.8% (+10.2) | $55,676 (−3%) | 48.4% (+8.4) | no |
+| Topstep static 50K | $108,435 (−15%) | 45.1% (+25.4) | $50,843 (−11%) | 60.9% (+20.8) | no |
+| Topstep static 100K | $132,094 (+4%) | 41.1% (+21.5) | $72,510 (+26%) | 53.0% (+13.0) | no |
+| Topstep daily-limit 50K | $175,406 (+37%) | 20.6% (+1.0) | $91,814 (+60%) | 37.8% (−2.3) | no |
+| Topstep daily-limit 50K, without the offer | $169,101 (+32%) | 20.7% (+1.1) | $88,048 (+54%) | 38.5% (−1.6) | no |
+| Tradeify Select 40%, Flex payouts 50K | $174,242 (−15%) | 47.9% (+28.0) | $76,496 (−11%) | 66.1% (+25.4) | no |
+| Tradeify Miami static, daily limit 10K | $145,763 (−12%) | 10.8% (−8.9) | $77,631 (+1%) | 21.1% (−18.9) | no |
+| MyFundedFutures Rapid, daily limit 50K | $100,071 (−31%) | 46.1% (+26.3) | $37,932 (−38%) | 69.2% (+28.6) | no |
+| MyFundedFutures Builder 50K | $83,018 (−37%) | 24.0% (+4.5) | $37,814 (−36%) | 39.9% (−0.3) | no |
+
+- Tradeify's Miami 10K looks safer here, but not on the untouched half: in 2022-26 it ended with a loss 0.6 points less often than Lucid first with 21% less money, and with a quarter of the edge gone 2.9 points more often (round 65).
+- **The tempting one is Topstep's 50K with the daily limit.** With it as the first purchase the average is higher, and the loss share only about a point (2019-22). My rule allows half a point. Its other half shows why:
+  2022-26 28.1% of the histories end with a loss instead of 15.7%, with a quarter of the edge gone 46.2% instead of 29.5%.
+
+### Which accounts at Topstep (judged)
+
+45 setups: three starts, nine pairs of bigger accounts, those with a daily limit with and without the doubled payout caps (a "limited time offering" that Topstep can end any day). A setup must beat the plan as it is on both halves, with the full edge and with
+a quarter of it gone. Difference to the plan as it is: average in percent, share of losses in points.
+
+| Topstep's accounts | Doubled caps | Average, 2019-22 | 2019-22 | a quarter gone | 2022-26 | a quarter gone | Passes |
+|---|---|---|---|---|---|---|---|
+| static 25K, then daily-limit 50K, daily-limit 100K | offer | $145,851 | +14%, −0.1 | +20%, +0.4 | +14%, +0.2 | +17%, +0.5 | yes |
+| static 25K, then daily-limit 50K, static 150K | offer | $145,355 | +14%, +0.1 | +19%, −0.1 | +14%, +0.2 | +19%, +0.4 | yes |
+| static 25K, then static 100K, static 150K | no offer | $145,078 | +14%, +0.3 | +19%, +0.5 | +15%, +0.3 | +20%, +0.5 | **chosen** |
+| static 25K, then daily-limit 50K, static 150K | no offer | $144,906 | +14%, +0.0 | +18%, +0.1 | +14%, +0.2 | +18%, +0.3 | yes |
+| static 25K, then daily-limit 50K, daily-limit 100K | no offer | $141,841 | +11%, −0.1 | +16%, +0.5 | +9%, +0.3 | +11%, +0.4 | yes |
+| static 25K, then static 50K, static 100K | no offer | $134,516 | +5%, +0.2 | +11%, +0.3 | +9%, +0.2 | +14%, +0.4 | yes |
+| daily-limit 50K, then daily-limit 50K, daily-limit 150K | offer | $193,167 | +51%, +0.9 | +64%, +0.8 | not run | not run | no |
+| daily-limit 50K, then static 100K, static 150K | offer | $186,359 | +46%, +0.8 | +66%, +0.2 | not run | not run | no |
+| daily-limit 50K, then static 100K, static 150K | no offer | $179,824 | +41%, +0.7 | +61%, +0.3 | not run | not run | no |
+| daily-limit 50K, then daily-limit 50K, daily-limit 150K | no offer | $178,969 | +40%, +1.1 | +50%, +1.1 | not run | not run | no |
+| static 25K, then daily-limit 50K, daily-limit 150K | offer | $166,051 | +30%, +0.2 | +30%, +0.7 | not run | not run | no |
+| static 25K, then daily-limit 50K, daily-limit 150K | no offer | $155,599 | +22%, +0.0 | +21%, +0.7 | not run | not run | no |
+| static 50K, then static 100K, static 150K | no offer | $152,223 | +19%, +3.4 | +26%, +4.7 | not run | not run | no |
+
+- **Chosen: static 25K, then static 100K, then static 150K.** The rule was the highest average on 2019-22 among those that pass without the offer.
+- They cost one payment ($199 and $279) instead of a monthly fee, the loss limit stays where it is until the first payout, and one payout can be up to $10,000 and $12,000. Topstep says its Labs accounts are "now available all the time".
+- They have a fixed daily loss limit of $2,000 and $3,000. The plan's daily budget ($2,400 and $3,600) has to stay under it, and the indicator does not know these two sizes yet. The opening-range trade is not used on them, so it stays off for good.
+- Starting at Topstep with the 50K with a daily limit instead of the static 25K makes more ($163,235 over all seven years), but more histories end with a loss: 2022-26 19.1% instead of 16.0%, with a quarter of the edge
+  gone 34.2% instead of 29.9%.
+
+### A third firm
+
+Every plan of Tradeify and My Funded Futures as the third firm, 40 setups, bought from month 14 on and only from money above $15,000 or $30,000, on top of Lucid and the new accounts at Topstep. Each must be better in every reading, on both halves, with the full
+edge and with a quarter of it gone. **One account passes: Tradeify's Select 300K with $30,000 spare.** Difference to the same plan without it: average in percent, share of losses in points.
+
+| Tradeify Select 300K, from month 14, with $30,000 spare | 2019-22 | a quarter gone | 2022-26 | a quarter gone |
+|---|---|---|---|---|
+| as its rules read: five payouts an account, and so on | $230,824 (+59%), +0.0 | $97,324 (+42%), +0.2 | $227,383 (+63%), +0.1 | $116,610 (+50%), +0.1 |
+| careful: after 10 payouts in all Tradeify closes everything | $160,630 (+11%), +0.0 | $73,402 (+8%), +0.2 | $156,008 (+12%), +0.1 | $85,774 (+10%), +0.1 |
+| as its rules read, without the overnight trade | $230,740 (+59%), −0.1 | $96,736 (+42%), +0.1 | $248,658 (+78%), +0.1 | $128,147 (+64%), +0.1 |
+
+- The account: $399 with December's code ($570 without it), target $14,000, maximum loss $8,000, daily limit $4,000, at most three funded at once.
+- **The careful row is the one to count on.** Tradeify may move you to a live account after ten payouts in all; every simulated account closes then, and what is unpaid is lost.
+- **It does not help a weaker market's typical history:** with a quarter of the edge gone that makes $45,180 instead of $57,146 (2022-26) and $17,847 instead of $29,151 (2019-22). The gain comes from the good histories.
+- **Two questions for Tradeify's support, in writing, before buying:** is a trade from 6:10 PM to 9:30 AM ET allowed (its pages say yes and no; without that trade the account still passes), and may you use a bot there that also trades at other
+  firms (its pages say no)?
+- By my rule it is the last step of the plan. It changes nothing before there are $30,000 spare, so decide then.
+- None of the others gains 3% in the careful reading; the next best is My Funded Futures' Builder 50K (+2.6% and +1.8%).
+- **From the second group** (64 setups) two accounts pass as well: Earn2Trade's Gauntlet Mini 50K (+9 to +13%, careful about +5%) and OneUp's 50K with ten days (+33 to +45%, careful +3 to +6%). Nobody outside counts what these two pay, so they stay out of the plan.
+
+### The new plan, with the average months
+
+Today's funded Lucid 25K is there from the first day. First number: the average month of the histories that get there. In brackets: how many of 100 do within three years. Last: the month by which half of *all* histories are there (missing if fewer
+than half are). Dec 2019 - Nov 2026, 2,000 histories.
+
+| Step | Full edge | A quarter gone | Half gone |
+|---|---|---|---|
+| The first payout: from here on payouts pay first | 1.9 (95), 1.4 | 2.1 (90), 1.9 | 2.3 (86), 2.3 |
+| Topstep static 25K | 5.3 (92), 5.6 | 5.9 (86), 7.2 | 6.4 (79), 9.0 |
+| Lucid 50K | 8.5 (84), 9.1 | 9.5 (70), 11.4 | 10.1 (52), 20.1 |
+| Topstep static 100K | 11.2 (84), 10.6 | 12.1 (68), 13.8 | 12.7 (50) |
+| Lucid 150K | 13.6 (83), 13.5 | 14.8 (66), 18.0 | 15.4 (44) |
+| Topstep static 150K | 15.0 (83), 15.0 | 16.3 (65), 19.6 | 17.0 (43) |
+| **$1,000** made | 4.8 (88), 4.6 | 5.3 (76), 6.0 | 5.5 (63), 8.6 |
+| **$5,000** made | 10.0 (83), 10.6 | 11.4 (67), 14.3 | 12.2 (47) |
+| **$10,000** made | 12.7 (83), 13.1 | 14.6 (65), 18.7 | 15.6 (42) |
+| **$30,000** made | 17.5 (80), 18.4 | 19.5 (57), 29.3 | 20.4 (31) |
+| **$50,000** made | 20.2 (77), 21.9 | 22.2 (51), 35.0 | 23.3 (25) |
+| **$100,000** made | 24.5 (66), 29.4 | 26.3 (36) | 27.3 (14) |
+
+**What to do at each step.** Until the first payout: one Lucid 25K every 7 trading days from your own money, never more than $1,000 in all and never more than five open. After it: set 30% of every payout aside for tax and buy the next evaluation from
+the rest whenever $90 or more is there. With five Lucid accounts open (evaluations count as open), buy Topstep's static 25K too. With five of those open, up to ten accounts may be open at each firm: five funded ones and five evaluations. From then on go up
+one size at a time, always when five accounts of the last step are open, and only with the spare money of the old plan: $3,000 for Lucid 50K and Topstep 100K, $5,400 for Lucid 150K and Topstep 150K.
+
+**What an average month makes** (after 30% tax and all fees; the typical history in brackets). The rows of single firms: nothing funded at the start, 2022-26.
+
+|  | Year 1 | Year 2 | Year 3 |
+|---|---|---|---|
+| **The new plan**, the full edge | $1,010 ($424) | $4,708 ($3,773) | $5,970 ($5,570) |
+| **The new plan**, a quarter gone | $529 ($119) | $2,373 ($364) | $3,032 ($850) |
+| **The new plan**, half gone | $254 (−$18) | $955 ($0) | $1,090 ($0) |
+| Lucid alone, Flex 25K | $595 ($382) | $2,426 ($1,744) | $3,042 ($2,646) |
+| Tradeify alone, Miami static, daily limit 10K | $488 ($232) | $1,037 ($260) | $1,264 ($328) |
+| Topstep alone, static 25K | $733 ($416) | $1,083 ($217) | $717 ($0) |
+| MyFundedFutures alone, Builder 50K | $136 ($120) | $202 ($187) | $193 ($128) |
+
+**The money by month**, more than you put in:
+
+| Edge |  | Month 3 | Month 6 | Month 9 | Month 12 | Month 18 | Month 24 | Month 30 | Month 36 |
+|---|---|---|---|---|---|---|---|---|---|
+| Full edge | average | $800 | $2,813 | $6,116 | $12,121 | $36,798 | $68,621 | $102,926 | $140,259 |
+| Full edge | typical | $207 | $1,124 | $2,875 | $5,083 | $23,895 | $57,132 | $99,440 | $141,077 |
+| A quarter gone | average | $500 | $1,630 | $3,408 | $6,352 | $18,591 | $34,832 | $51,958 | $71,210 |
+| A quarter gone | typical | $120 | $469 | $1,117 | $1,431 | $4,339 | $8,635 | $21,168 | $42,742 |
+| Half gone | average | $266 | $885 | $1,859 | $3,054 | $8,449 | $14,511 | $20,719 | $27,590 |
+| Half gone | typical | −$77 | $120 | $264 | −$218 | −$523 | −$870 | −$875 | −$876 |
+
+**Against the plan as it is:**
+
+| Histories | Edge | Plan as it is: average / typical | New plan: average / typical | Ends with a loss: as it is | New |
+|---|---|---|---|---|---|
+| Dec 2019 - Nov 2026 | full | $121,199 / $119,737 | $140,259 / $141,077 | 17.8% | 17.6% |
+|  | a quarter gone | $60,206 / $30,920 | $71,210 / $42,742 | 35.9% | 36.1% |
+|  | half gone | $22,708 / −$876 | $27,590 / −$876 | 60.8% | 60.4% |
+| Dec 2019 - Nov 2022 | full | $127,678 / $131,850 | $145,078 / $151,053 | 19.6% | 19.9% |
+|  | a quarter gone | $57,302 / $18,300 | $68,311 / $29,151 | 40.1% | 40.5% |
+|  | half gone | $17,500 / −$884 | $22,648 / −$884 | 69.2% | 69.5% |
+| Dec 2022 - Nov 2026 | full | $121,758 / $122,690 | $139,686 / $140,582 | 15.7% | 16.0% |
+|  | a quarter gone | $65,099 / $46,328 | $77,991 / $57,146 | 29.5% | 29.9% |
+|  | half gone | $29,560 / $996 | $36,430 / $228 | 48.5% | 49.6% |
+| Dec 2019 - Nov 2026, one trade in ten missed | full | $104,811 / $100,441 | $121,114 / $120,582 | 20.4% | 20.7% |
+|  | a quarter gone | $51,456 / $14,913 | $61,497 / $23,777 | 39.1% | 38.8% |
+| the 205 real starts | full | $129,984 / $154,021 | $165,666 / $192,703 | 16.6% | 16.6% |
+
+The 205 real starts are one start a week from Dec 2019 to Nov 2023, each followed by the real sessions as they came. They overlap, so they are far fewer independent cases than 205.
+
+### If a firm disappears (information)
+
+One day the firm closes, or bans you: every account there and every unpaid profit is gone. Without Lucid, Topstep's accounts go on alone, or start in its place with what is left of your $1,000. 2022-26; average, and the share of histories that end with a loss.
+
+| Who disappears | New plan: average, ends with a loss | a quarter of the edge gone | Lucid alone | a quarter gone |
+|---|---|---|---|---|
+| nobody | $139,686, 16.0% | $77,991, 29.9% | $76,309, 12.7% | $42,908, 23.6% |
+| Lucid in month 3 | $46,406, 20.4% | $22,942, 32.0% | $1,010, 33.9% | $728, 39.4% |
+| Lucid in month 6 | $50,507, 16.9% | $24,822, 28.9% | $2,653, 20.2% | $1,851, 27.8% |
+| Lucid in month 12 | $56,745, 17.2% | $30,216, 29.0% | $7,266, 16.8% | $4,757, 27.1% |
+| Lucid in month 24 | $96,325, 16.1% | $53,640, 29.0% | $36,391, 13.1% | $20,877, 23.4% |
+| Topstep in month 3 | $75,981, 12.7% | $42,788, 23.9% | - | - |
+| Topstep in month 6 | $77,189, 13.3% | $42,497, 24.6% | - | - |
+| Topstep in month 12 | $81,345, 14.8% | $44,942, 26.4% | - | - |
+| Topstep in month 24 | $107,169, 15.7% | $58,810, 28.7% | - | - |
+
+- **Losing Lucid early is the worst case:** in month 3 the share of losses goes from 16.0% to 20.4%, in month 12 it is 17.2% and the average falls to $56,745. A second firm helps: with Lucid alone the same month 12 leaves
+  $7,266.
+- **Topstep's end costs less:** in month 12 the average falls to $81,345, and the share of losses does not rise (14.8%).
+- What helps in both cases: take every payout on the first day you can. Money inside an account is the firm's until it is paid.
+
+### Near misses, and Topstep calling earlier (information)
+
+Added after the judged tests had been seen, so that you can see the price of the safety rule. Average, and the share of histories that end with a loss.
+
+| Setup | 2019-22 | a quarter gone | 2022-26 | a quarter gone |
+|---|---|---|---|---|
+| the plan as it is | $127,678, 19.6% | $57,302, 40.1% | $121,758, 15.7% | $65,099, 29.5% |
+| the new plan | $145,078, 19.9% | $68,311, 40.5% | $139,686, 16.0% | $77,991, 29.9% |
+| Topstep starts with the daily-limit 50K, then as in the new plan, no offer | $179,824, 20.3% | $92,010, 40.4% | $156,316, 19.1% | $89,327, 34.2% |
+| Topstep starts with the daily-limit 50K, then that and the static 150K, no offer | $181,754, 20.4% | $92,112, 40.4% | $156,210, 19.0% | $88,387, 34.9% |
+| your own money buys Topstep's daily-limit 50K, Lucid second, no offer | $169,101, 20.7% | $88,048, 38.5% | $126,861, 28.1% | $66,740, 46.2% |
+| the same, and then as in the new plan, no offer | $187,651, 20.6% | $100,428, 38.2% | $142,289, 28.2% | $76,976, 46.6% |
+| static 25K, then daily-limit 50K, daily-limit 150K, no offer | $155,599, 19.6% | $69,341, 40.8% | $137,034, 15.8% | $71,565, 30.9% |
+| Topstep starts with the daily-limit 50K, then as in the new plan, offer | $186,359, 20.4% | $95,364, 40.2% | $162,069, 18.9% | $92,994, 33.9% |
+| Topstep starts with the daily-limit 50K, then that and the static 150K, offer | $188,333, 20.4% | $95,726, 40.2% | $162,170, 18.8% | $92,185, 34.4% |
+| your own money buys Topstep's daily-limit 50K, Lucid second, offer | $175,406, 20.6% | $91,814, 37.8% | $131,595, 27.7% | $69,387, 46.0% |
+| the same, and then as in the new plan, offer | $192,484, 20.4% | $103,153, 38.5% | $147,510, 27.6% | $80,796, 46.0% |
+| static 25K, then daily-limit 50K, daily-limit 150K, offer | $166,051, 19.8% | $74,347, 40.8% | $148,335, 15.8% | $77,532, 31.1% |
+| the plan as it is, Topstep calls you up never | $203,391, 19.6% | $89,413, 40.0% | $177,041, 15.6% | $93,846, 29.3% |
+| the new plan, Topstep calls you up never | $196,786, 19.9% | $93,120, 40.4% | $187,694, 16.0% | $106,852, 29.8% |
+| the plan as it is, Topstep calls you up after $20,000 paid | $111,991, 19.8% | $49,024, 40.3% | $105,658, 15.8% | $56,030, 29.8% |
+| the new plan, Topstep calls you up after $20,000 paid | $127,017, 20.0% | $58,143, 40.6% | $121,540, 16.0% | $66,448, 30.2% |
+| the plan as it is, Topstep calls you up after $10,000 paid | $98,013, 20.2% | $41,622, 40.8% | $91,099, 16.1% | $47,807, 30.5% |
+| the new plan, Topstep calls you up after $10,000 paid | $111,611, 20.0% | $49,335, 41.6% | $104,476, 16.4% | $56,417, 31.1% |
+| the plan as it is, Topstep calls you up after $5,000 paid | $87,924, 20.8% | $35,489, 42.1% | $80,862, 16.4% | $41,404, 31.6% |
+| the new plan, Topstep calls you up after $5,000 paid | $99,078, 20.8% | $42,134, 42.1% | $92,475, 16.6% | $48,512, 32.1% |
+
+- **The rule was right to refuse the faster starts:** on the untouched half they end with a loss much more often, not a little.
+- **Topstep's call-up** is decided by its live team. The plan assumes it after $40,000 of payouts. After $20,000, $10,000 and $5,000 the new plan makes $122,189, $105,573 and $93,122 on average over all seven years, never called up $191,895. The share of losses moves by about a
+  point at most. With earlier call-ups the new accounts stay 13 to 19% better than the old ones; if Topstep never calls, the difference is −3 to +6%.
+
+### The months at all 44 firms
+
+Your $1,000 at that firm alone, its safest start, nothing funded at the start, 2022-26. Every step: the average month of the histories that get there, and how many of 100 do. The start with the highest average and the years 2019-22 stand in `months.csv`.
+**Bold** = trusted. A short time to the first payout means little if few get there or if the firm does not pay.
+
+| Firm | Start | Average | A month | Loses | first funded account | first payout | own money back | $1,000 | $5,000 | $10,000 | $30,000 | $50,000 | $100,000 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Tradeify** | Miami static, daily limit 10K | $33,473 | $930 | 15.4% | 0.6 (100) | 1.2 (98) | 1.7 (93) | 4.7 (87) | 11.9 (71) | 15.8 (59) | 21.7 (42) | 25.4 (32) | 30.1 (9) |
+| **Lucid** | Flex 25K | $72,753 | $2,021 | 15.7% | 0.8 (100) | 2.5 (94) | 2.8 (92) | 5.3 (87) | 10.6 (85) | 14.7 (84) | 20.9 (73) | 23.6 (64) | 28.6 (36) |
+| **Topstep** | static 25K | $30,402 | $844 | 23.3% | 1.0 (99) | 2.4 (88) | 2.9 (83) | 4.8 (78) | 8.3 (69) | 11.0 (62) | 18.9 (41) | 23.4 (27) | 29.3 (6) |
+| **MyFundedFutures** | Builder 50K | $6,384 | $177 | 32.6% | 0.9 (98) | 2.6 (74) | 2.9 (71) | 7.1 (68) | 18.6 (63) | 28.0 (35) | never | never | never |
+| Alpha Futures | Static 10K | $15,054 | $418 | 32.8% | 1.0 (100) | 3.2 (88) | 4.4 (77) | 7.6 (68) | 13.4 (52) | 17.2 (41) | 25.1 (22) | 27.7 (8) | never |
+| Apex | intraday 50K | $33,408 | $928 | 37.5% | 1.0 (100) | 3.5 (76) | 3.6 (75) | 6.5 (68) | 11.5 (63) | 15.2 (61) | 22.5 (51) | 27.0 (31) | 30.7 (8) |
+| OneUp | 10 days 25K | $81,826 | $2,273 | 38.5% | 1.0 (100) | 2.4 (71) | 2.5 (70) | 3.3 (66) | 7.2 (62) | 10.4 (62) | 17.4 (58) | 20.6 (55) | 25.6 (42) |
+| Earn2Trade | Access 50K | $16,392 | $455 | 42.4% | 0.8 (99) | 1.9 (85) | 2.3 (74) | 4.4 (66) | 10.0 (60) | 17.3 (57) | 26.5 (32) | 30.3 (10) | never |
+| BluSky | Launch 50K | $20,519 | $570 | 46.1% | 2.3 (84) | 2.7 (71) | 2.8 (68) | 3.9 (63) | 8.2 (56) | 13.0 (54) | 23.5 (39) | 28.6 (17) | never |
+| TradeDay | Quick Pay intraday 50K | $24,927 | $692 | 46.9% | 1.3 (100) | 2.9 (82) | 3.2 (74) | 4.9 (65) | 9.8 (57) | 13.9 (54) | 21.1 (42) | 25.2 (28) | 29.9 (5) |
+| Bulenox | Qualification, end of day 50K | $8,849 | $246 | 51.6% | 0.6 (100) | 3.2 (65) | 3.3 (64) | 7.1 (54) | 13.3 (49) | 18.7 (45) | 29.2 (12) | 31.8 (1) | never |
+| Take Profit Trader | end of day 50K | $53,257 | $1,479 | 67.7% | 0.8 (94) | 1.6 (60) | 1.7 (54) | 2.4 (47) | 5.9 (38) | 8.9 (35) | 15.4 (32) | 18.5 (30) | 23.4 (26) |
+| Boxcar | Flex 40% 25K | $87,051 | $2,418 | 10.8% | 0.8 (100) | 2.6 (96) | 2.9 (94) | 5.4 (91) | 10.5 (89) | 14.3 (89) | 20.5 (80) | 23.1 (71) | 28.0 (45) |
+| UProfit | Day Soft 50K | $3,779 | $105 | 27.5% | 0.8 (100) | 3.6 (77) | 4.0 (75) | 11.9 (71) | 25.7 (42) | 30.2 (4) | never | never | never |
+| Funded Futures Network | STEADY 25K | $42,443 | $1,179 | 28.5% | 1.0 (100) | 3.0 (88) | 3.3 (83) | 5.6 (76) | 11.5 (72) | 15.9 (70) | 22.8 (60) | 26.7 (47) | 31.6 (10) |
+| FTMO Futures | Pro 50K | $73,493 | $2,041 | 29.7% | 0.8 (98) | 2.5 (72) | 2.5 (72) | 2.7 (72) | 5.2 (70) | 7.9 (70) | 15.1 (70) | 20.5 (67) | 28.0 (35) |
+| Blue Guardian | Reserve, daily limit 25K | $59,844 | $1,662 | 32.6% | 0.8 (100) | 2.4 (87) | 2.8 (83) | 5.2 (74) | 10.4 (69) | 14.5 (67) | 20.9 (57) | 23.7 (52) | 28.4 (30) |
+| FuturesElite | Elite 25K | $62,129 | $1,726 | 32.9% | 0.8 (100) | 2.4 (87) | 2.8 (81) | 5.0 (73) | 10.0 (69) | 14.4 (68) | 20.9 (57) | 23.4 (52) | 28.2 (32) |
+| Goat Funded Futures | end of day 50K | $13,382 | $372 | 37.0% | 0.8 (100) | 5.5 (72) | 7.1 (70) | 10.7 (64) | 17.4 (59) | 21.6 (52) | 28.8 (16) | 31.7 (1) | never |
+| FunderPro | Beginner 50K | $15,183 | $422 | 37.9% | 0.9 (100) | 2.6 (77) | 3.4 (72) | 7.2 (64) | 13.1 (61) | 18.9 (58) | 29.3 (18) | 31.2 (1) | never |
+| Funded Family One | RAW 50K | $52,447 | $1,457 | 38.8% | 0.9 (96) | 2.1 (75) | 2.4 (70) | 3.4 (65) | 6.5 (62) | 8.9 (61) | 16.2 (61) | 22.6 (57) | 30.6 (18) |
+| Aqua Futures | Flex 40% 50K | $77,342 | $2,148 | 41.2% | 0.9 (99) | 2.0 (79) | 2.2 (73) | 3.8 (66) | 7.6 (61) | 10.9 (60) | 17.4 (57) | 20.8 (53) | 26.8 (42) |
+| Shark | LITE 50K | $65,658 | $1,824 | 45.2% | 0.8 (100) | 2.6 (71) | 2.8 (66) | 4.4 (60) | 7.8 (56) | 10.2 (55) | 16.3 (54) | 20.7 (53) | 28.4 (38) |
+| IQ Capital | Core 50K | $12,542 | $348 | 45.4% | 0.9 (100) | 4.6 (65) | 4.9 (64) | 10.7 (56) | 17.7 (51) | 21.7 (45) | 29.2 (17) | 31.3 (2) | never |
+| The Trading Pit | Prime 50K | $89,482 | $2,486 | 46.0% | 0.9 (98) | 2.1 (73) | 2.4 (66) | 3.5 (61) | 6.6 (56) | 9.4 (55) | 15.5 (53) | 18.9 (51) | 24.7 (44) |
+| FundedNext | Flex 50K | $71,930 | $1,998 | 46.6% | 1.0 (99) | 2.3 (73) | 2.6 (67) | 4.1 (61) | 7.6 (56) | 11.2 (55) | 18.0 (51) | 20.7 (48) | 25.7 (38) |
+| Legends | Apprentice 50K | $9,640 | $268 | 48.1% | 0.6 (100) | 3.7 (70) | 5.0 (66) | 9.1 (55) | 16.1 (50) | 22.1 (39) | 29.1 (12) | 30.9 (2) | never |
+| Rev One | Flex 50K | $30,749 | $854 | 50.8% | 0.7 (99) | 1.5 (82) | 1.7 (76) | 3.2 (67) | 8.2 (57) | 12.7 (54) | 20.4 (45) | 24.7 (35) | 30.4 (10) |
+| Top One Futures | Elite ACCESS 50K | $13,580 | $377 | 51.7% | 0.6 (100) | 2.9 (68) | 3.2 (66) | 6.8 (55) | 13.4 (48) | 18.0 (46) | 27.7 (24) | 30.6 (6) | never |
+| TX3 | Core 50K | $124,439 | $3,457 | 54.2% | 0.9 (98) | 2.6 (58) | 2.8 (55) | 3.5 (52) | 6.3 (48) | 8.9 (47) | 14.0 (45) | 16.7 (45) | 21.0 (42) |
+| Phidias | Fundamental 50K | $9,084 | $252 | 55.7% | 0.7 (97) | 4.0 (53) | 4.0 (53) | 9.3 (47) | 15.9 (42) | 19.6 (38) | 29.3 (11) | 32.7 (1) | never |
+| FundedHero | ZERO, 2 steps 50K | $25,819 | $717 | 56.8% | 1.7 (93) | 2.4 (75) | 2.4 (75) | 4.2 (66) | 11.0 (49) | 15.5 (44) | 21.9 (36) | 25.8 (28) | 30.5 (8) |
+| Lvlup | Account, monthly 25K | $26,548 | $737 | 57.3% | 0.8 (100) | 2.9 (61) | 3.4 (55) | 6.0 (48) | 11.5 (44) | 14.5 (41) | 22.5 (34) | 26.2 (22) | 26.9 (6) |
+| DayTraders | intraday 25K | $5,847 | $162 | 61.5% | 0.7 (100) | 4.5 (69) | 5.2 (60) | 8.7 (48) | 16.3 (39) | 22.3 (31) | 30.4 (6) | 31.5 (1) | never |
+| E8 Futures | Signature 50K | $5,609 | $156 | 63.1% | 0.6 (97) | 2.8 (56) | 6.4 (50) | 10.6 (41) | 16.6 (36) | 21.3 (30) | 29.1 (7) | 32.2 (2) | never |
+| TradersLaunch | Static 25K | $4,309 | $120 | 76.8% | 1.1 (94) | 1.8 (76) | 2.3 (56) | 4.3 (40) | 11.3 (22) | 15.6 (15) | 22.5 (8) | 26.5 (4) | never |
+| Futureify | Flex 50K | $7,499 | $208 | 79.2% | 0.9 (95) | 2.1 (37) | 2.2 (34) | 5.4 (27) | 11.9 (21) | 16.3 (20) | 24.3 (14) | 29.1 (7) | never |
+| Phoenix | Classic 50K | $516 | $14 | 81.5% | 0.8 (99) | 2.1 (75) | 2.4 (58) | 5.0 (38) | 14.1 (23) | 22.7 (12) | never | never | never |
+| Elite Trader Funding | end of day 50K | −$133 | −$4 | 92.2% | 0.8 (100) | 3.4 (67) | 3.8 (57) | 7.8 (29) | 19.3 (10) | 25.3 (4) | never | never | never |
+| Blueberry | Ascent 50K | −$781 | −$22 | 97.4% | 0.6 (99) | 2.4 (41) | 2.5 (38) | 4.0 (24) | 12.2 (8) | 20.0 (2) | never | never | never |
+| Papaya | One 50K | −$603 | −$17 | 98.2% | 0.8 (98) | 2.1 (41) | 2.1 (41) | 3.2 (27) | 8.8 (11) | 14.5 (5) | 22.6 (1) | never | never |
+| Savius | Static 150K | −$881 | −$24 | 100.0% | 1.4 (10) | 1.6 (8) | 1.8 (6) | 2.1 (3) | never | never | never | never | never |
+| PropEd | Standard 150K | −$703 | −$20 | 100.0% | 0.4 (61) | 1.3 (15) | 1.3 (15) | 1.3 (15) | 4.1 (1) | never | never | never | never |
+| Winbance | Flex 15K | −$934 | −$26 | 100.0% | 1.1 (99) | 5.9 (14) | never | never | never | never | never | never | never |
+
+*A month* is what the three years make on average, divided by 36.
+
+### What a backtest can't tell you
+
+- Whether a firm pays, changes its rules or closes. Every number above assumes that it pays by the rules it had on Dec 19-23 2026.
+- Whether the edge lasts. The half and quarter columns are there for that; the forward test is judged about June 2027.
+- What you miss. One trade in ten missed takes 14% off the new plan's average ($121,114 instead of $140,259).
+- The two halves have been looked at in earlier rounds. So "passes on both halves" is weaker than a test on data nobody has seen.
+
+### What went wrong on the way
+
+- **Tradeify's 300K account** passed the first run of the third-firm test. Before believing it I read its rules again on four pages: at most three can be funded at once, not five, and it costs $399 with December's code, not $368.
+- **Tradeify's and My Funded Futures' evaluations:** the loss limit never stops following the balance there; my code, and so last round's table, stopped it at $100 above the start. Both firms' numbers were a little too good. Their best 50K accounts now make
+  $5.92 per $1 of fees instead of $6.04 (Tradeify Select 30%) and $6.64 instead of $6.77 (My Funded Futures Builder). Round 65's verdict on the first purchase stays; its three leads at My Funded Futures as a third firm are replaced by the test above. All tests of this round with these two firms were run again.
+- **Lucid's evaluation does stop there:** its [own page](https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown) says the limit "locks at the initial balance plus $100" in evaluations and funded accounts alike.
+- **At nine more firms** no page says whether an evaluation's loss limit stops at $100 above the start (Apex, Blue Guardian, Boxcar, Bulenox, Elite Trader Funding, Funded Futures Network, FundedNext, Legends, Top One Futures); my code lets it stop. If it doesn't, their best accounts make 0 to 4% less per $1 of
+  fees (the most at FundedNext: $5.11 instead of $5.35). None of the nine is trusted or in the plan.
+- **Apex** changed its activation fees in December ($79 and $99); its rows were run again. **My Funded Futures** allows only three funded Rapid accounts since Dec 8 (five with a daily limit).
+
+### Checks
+
+- **A second version of the whole business in plain Python**, written from the rules and not from the fast code: 575 setups (every one of this round), 2,300 histories of 36 months, 370,300 figures (money, own money, payouts and fees of every month, and the day
+  of every step): 0 differ. 160 of these histories have a firm disappearing, in 227 the third firm calls the trader up for good.
+- **Every new or corrected account on its own**, in plain Python: 59 account types, 47,200 accounts, 45,548 payouts: 0 differ.
+- **The plan as it is** gives the figures of the earlier rounds to the dollar: rounds 63 and 64 on all seven years, with a quarter of the edge gone, and with one trade in ten missed; round 65 on both halves. 42 firms alone also give round 65's figures
+  (1,574 compared; left out are those whose rules or fees were corrected: Apex, My Funded Futures).
+- **The second version found two mistakes in the fast one**, and both were fixed: a firm that is gone could still be marked as taking a step up, and BluSky's own call-up at $10,000 of profit was taken for the end of all business there. No number of the plan changes.
+- **Every test was run once more with the final code:** all files are the same to the last digit, except BluSky's 24 rows in the careful reading (none passed before, none passes now) and the month of one step at Tradeify after it has closed the accounts, which no table here uses.
+
+### Sources (read Dec 23 2026)
+
+- **Payouts and complaints:** [PipBack, 30 days](https://pipback.com/leaderboard/payouts) with its pages on [Lucid](https://pipback.com/firms/lucid-trading), [Topstep](https://pipback.com/firms/topstep), [Tradeify](https://pipback.com/firms/tradeify),
+  [My Funded Futures](https://pipback.com/firms/myfundedfutures), [Apex](https://pipback.com/firms/apex-trader-funding), [Take Profit Trader](https://pipback.com/firms/takeprofittrader) and [FundedNext](https://pipback.com/firms/fundednext-futures);
+  [PickAPropFirm, 28 days](https://pickapropfirm.com/futures/payouts/) with its pages on [Lucid](https://pickapropfirm.com/futures/prop-firms/lucid-trading/), [My Funded Futures](https://pickapropfirm.com/futures/prop-firms/my-funded-futures/),
+  [Tradeify](https://pickapropfirm.com/futures/prop-firms/tradeify/) and [Apex](https://pickapropfirm.com/futures/prop-firms/apex-trader-funding/). Both earn commissions from the firms.
+- **Reviews (Trustpilot):** [Topstep](https://www.trustpilot.com/review/topstep.com), [Lucid](https://www.trustpilot.com/review/lucidtrading.com), [Tradeify](https://www.trustpilot.com/review/tradeify.co),
+  [My Funded Futures](https://www.trustpilot.com/review/myfundedfutures.com), [Apex](https://www.trustpilot.com/review/apextraderfunding.com), [Take Profit Trader](https://www.trustpilot.com/review/takeprofittrader.com),
+  [Earn2Trade](https://www.trustpilot.com/review/earn2trade.com), [OneUp](https://www.trustpilot.com/review/oneuptrader.com), [TradeDay](https://www.trustpilot.com/review/tradeday.com), [Bulenox](https://www.trustpilot.com/review/bulenox.com),
+  [BluSky](https://www.trustpilot.com/review/blusky.pro), [Alpha Futures](https://www.trustpilot.com/review/alpha-futures.com), [UProfit](https://www.trustpilot.com/review/uprofit.com),
+  [Elite Trader Funding](https://www.trustpilot.com/review/elitetraderfunding.com), [FundedNext](https://www.trustpilot.com/review/fundednext.com), [Phidias](https://www.trustpilot.com/review/www.phidiaspropfirm.com),
+  [DayTraders](https://www.trustpilot.com/review/daytraders.com), [FTMO](https://www.trustpilot.com/review/ftmo.com), [Goat](https://www.trustpilot.com/review/goatfundedfutures.com), [Aqua](https://www.trustpilot.com/review/aquafutures.io),
+  [E8](https://www.trustpilot.com/review/e8markets.com), [FuturesElite](https://www.trustpilot.com/review/futureselite.com), [Top One](https://www.trustpilot.com/review/toponefutures.com),
+  [Blue Guardian](https://www.trustpilot.com/review/blueguardian.com), [Legends](https://www.trustpilot.com/review/thelegendstrading.com), [IQ Capital](https://www.trustpilot.com/review/iqcapital.io),
+  [The Trading Pit](https://www.trustpilot.com/review/thetradingpit.com), [Funded Futures Network](https://www.trustpilot.com/review/fundedfuturesnetwork.com), [Funded Family One](https://www.trustpilot.com/review/fundedfamilyone.com),
+  [TradersLaunch](https://www.trustpilot.com/review/traderslaunch.com), [Blueberry](https://www.trustpilot.com/review/blueberryfutures.com), [FundedHero](https://www.trustpilot.com/review/fundedhero.com),
+  [Futureify](https://www.trustpilot.com/review/futureify.com), [Phoenix](https://www.trustpilot.com/review/phoenixtraderfunding.com), [Savius](https://www.trustpilot.com/review/savius.com),
+  [Winbance](https://www.trustpilot.com/review/winbance.com), [TX3](https://www.trustpilot.com/review/tx3funding.com), [Boxcar](https://www.trustpilot.com/review/boxcartrading.com). For the others no page was found.
+- **Lucid's critics:** [Trader Review](https://www.trader-review.io/reviews/lucid-trading); **its terms:** [BestProps](https://bestprops.com/rules/lucid-trading-rules/). **Topstep's countries:** [BestProps](https://bestprops.com/topstep-restricted-countries/).
+  Payout records of many firms: [BestProps](https://bestprops.com/best-prop-firms-that-actually-pay-out/), [PropNavi](https://propnavi.io/en/ranking/), [Prop Firm Trend](https://propfirmtrend.com/comprehensive-firm-list), [Damn Prop Firms](https://damnpropfirms.com/futures-prop-firms/).
+- **Topstep's accounts:** [pricing](https://www.topstep.com/pricing/), [Labs](https://www.topstep.com/labs), [Labs rules](https://help.topstep.com/en/articles/15520357-topstep-labs),
+  [funded accounts](https://help.topstep.com/en/articles/8284215-express-funded-account-parameters), [payouts](https://help.topstep.com/en/articles/8284233-topstep-payout-policy),
+  [daily limit](https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account), [purchase limits](https://help.topstep.com/en/articles/10370307-reset-purchase-limits)
+- **My Funded Futures' accounts:** [Rapid 25K](https://help.myfundedfutures.com/en/articles/14116402-rapid-plan-25k-a-comprehensive-look), [Rapid 50K](https://help.myfundedfutures.com/en/articles/13134709-rapid-plan-50k-a-comprehensive-look),
+  [Rapid EOD with a daily limit](https://help.myfundedfutures.com/en/articles/18337038-rapid-eod-with-dll-a-detailed-look), [trading hours](https://help.myfundedfutures.com/en/articles/9558251-permitted-times-to-trade),
+  [prohibited practices](https://help.myfundedfutures.com/en/articles/8444599-fair-play-and-prohibited-trading-practices), [live accounts](https://help.myfundedfutures.com/en/articles/13134718-understanding-rapid-live)
+- **Tradeify's accounts** (its own help pages refuse automated reading): [ProEA, rules](https://proea.app/en/blog/tradeify-rules) and [payouts](https://proea.app/en/blog/tradeify-payout-rules), [Copilink](https://copilink.com/prop-firms/tradeify),
+  [Prop Trading Vibes](https://proptradingvibes.com/blog/tradeify-multiple-accounts), [Hello Weekends](https://www.helloweekends.com/firms/tradeify/rules), [Nexafinity](https://nexafinity.com/en/learn/tradeify-trading-hours-overnight-holding),
+  [EpicCTrader on the Miami plan](https://epicctrader.com/prop-firms/tradeify-miami/), [BestProps](https://bestprops.com/rules/tradeify-rules/)
+- **The second group:** Apex [rule changes](https://pickapropfirm.com/futures/prop-firm-rule-changes/apex-trader-funding/); OneUp [evaluation](https://help.oneuptrader.com/article/387-what-are-the-rules-of-the-evaluation),
+  [funded rules](https://help.oneuptrader.com/article/372-funded-trader-rules), [payouts](https://help.oneuptrader.com/article/376-profit-info), [history](https://bestprops.com/what-is-oneup-trader/), [review](https://propfirmrated.com/reviews/oneup-trader);
+  Earn2Trade [facts](https://truebroker.net/brokers/earn2trade/); Alpha Futures [July 2026](https://www.financemagnates.com/forex/ninjatrader-and-alpha-futures-breakup-turns-bitter-exposing-a-big-industry-risk/);
+  BluSky [review](https://velotrade.com/blog/blusky-review), [facts](https://tradingfinder.com/props/blusky/)
 
 ## Round 65: the strategy at 42 other futures prop firms (Dec 23 2026; `PREREG_R65.md`, `r65_firms.py`, `r65_sim.py`, `r65_run.py`, `r65_check.py`, `r65_page.py` → `results_mnq_dec2/results_r65/`)
 
