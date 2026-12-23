@@ -140,12 +140,12 @@ td:first-child{padding-inline-start:0;font-size:17px}td:first-child::before{cont
 <h1>Only Boxcar beats Lucid, if it pays</h1>
 <p class="soft">The ONR Book at 44 futures prop firms, with each firm's own rules and prices. December 23, 2026.</p>
 <figure><figcaption>$1,000 at one firm only, for three years</figcaption>
-<p class="soft"><small>Every dot is a firm. Higher is a better average after tax, further left is a smaller chance of ending with a loss.</small></p>
+<p class="soft"><small>Every dot is a firm with its safest start, every ring its start with the best average where that is another one. Higher is a better average after tax, further left is a smaller chance of ending with a loss.</small></p>
 <svg id="plot" role="img" aria-label="Average result against the chance of a loss for 44 firms; the numbers are in the table below"></svg></figure>
 <div class="facts">
 <div class="key"><b>1 of @PLANS@</b>plans beats Lucid as your first purchase: Boxcar's Flex 25K. The same rules as Lucid's, but $45 instead of $50.30 and five payouts an account instead of four.</div>
 <div><b>@PAYS@%</b>of the three-year runs end with a loss if you start there and it pays (2022-26 and 2019-22). With Lucid first it is @NOW@%.</div>
-<div><b>@NO@%</b>end with a loss if Boxcar refuses your first payout. It opened in September and has no audited payout record, so stay with Lucid until it has one.</div>
+<div><b>@NO@%</b>end with a loss if Boxcar refuses your first payout. It opened in September and has no audited payout record, so stay with Lucid for now. Waiting is cheap: switch at the end of February instead of today, and it is @WAIT@%.</div>
 </div>
 <h2>All 44 firms</h2>
 <p class="soft">Best on paper is not best for you: the first five earn the most per dollar of fees in the backtest, but most of them have rules or a record that speak against them. Read the last column.</p>
@@ -155,8 +155,8 @@ td:first-child{padding-inline-start:0;font-size:17px}td:first-child::before{cont
 <ul>
 <li><b>It ever pays you:</b> the chance that one bought evaluation brings at least one payout.</li>
 <li><b>Made per $1 of fees:</b> what is left after the fees, for each dollar of fees. Firms that state no payout limit look very good here, because a few accounts live for years. The next column stops every account after five payouts.</li>
-<li><b>$1,000 there alone:</b> your $1,000 buys evaluations at that firm only, payouts pay for more, 36 months, after 30% tax. The first account is the firm's safest start: of those that lose about as rarely as Lucid the one with the best average, else the one that loses most rarely. The small print is its start with the best average.</li>
-<li><b>As a third firm later:</b> what the firm changes when it joins your plan (Lucid, then Topstep) once $15,000 is there, about month 14. In brackets the change in the chance of a loss, in points. Of the @THIRDS@ best candidates none passed my test.</li>
+<li><b>$1,000 there alone:</b> your $1,000 buys evaluations at that firm only, payouts pay for more, 36 months, after 30% tax. The first account is the firm's safest start: of those that lose about as rarely as Lucid the one with the best average, else the one that loses most rarely. The small print is its start with the best average. Both were picked on 2019-22 and show what they did in 2022-26, so the second one can turn out safer (@FLIP@).</li>
+<li><b>As a third firm later:</b> what the firm changes when it joins your plan (Lucid, then Topstep) once $15,000 is there, about month 14. In brackets the change in the chance of a loss, in points. Of the @THIRDS@ best candidates none passed my test. In a later, weaker test of all plans @LEADS@ did; treat them as leads.</li>
 </ul>
 <h2>What these numbers cannot tell you</h2>
 <ul>
@@ -183,17 +183,19 @@ document.querySelectorAll(".sort button").forEach(b=>b.setAttribute("aria-presse
 document.querySelectorAll(".sort button").forEach(b=>b.onclick=()=>show(b.dataset.s));show("per");
 const S=$("#plot"),tip=$("#tip"),NS="http://www.w3.org/2000/svg",mk=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;S.append(e);return e};
 const NAMES=["Lucid","Goat Funded Futures","Topstep","Boxcar","FTMO Futures","TX3","Tradeify","Funded Family One","Shark","Lvlup","FunderPro","Aqua Futures","The Trading Pit","IQ Capital","Funded Futures Network","Alpha Futures","Apex","OneUp","FundedNext","Blue Guardian","FuturesElite","Take Profit Trader"],SHORT={"Goat Funded Futures":"Goat","FTMO Futures":"FTMO","Aqua Futures":"Aqua","Alpha Futures":"Alpha"};
-const draw=()=>{const w=S.clientWidth,h=S.clientHeight;if(!w)return;S.textContent="";S.setAttribute("viewBox",`0 0 ${w} ${h}`);const l=46,r=14,t=16,b=46,X=v=>l+(w-l-r)*v/100,top=Math.max(...D.map(d=>d.alone)),Y=v=>t+(h-t-b)*(1-(v+4000)/(top+8000));
+const draw=()=>{const w=S.clientWidth,h=S.clientHeight;if(!w)return;S.textContent="";S.setAttribute("viewBox",`0 0 ${w} ${h}`);const l=46,r=14,t=16,b=46,X=v=>l+(w-l-r)*v/100,top=Math.max(...D.map(d=>Math.max(d.alone,d.hi?d.hi[0]:0))),Y=v=>t+(h-t-b)*(1-(v+4000)/(top+8000));
 for(let v=0;v<=top;v+=20000){mk("line",{x1:l,x2:w-r,y1:Y(v),y2:Y(v),stroke:"var(--line)"});mk("text",{x:l-8,y:Y(v)+4,"text-anchor":"end",class:"ax"},v?"$"+v/1000+"k":"$0")}
 for(const v of [0,20,40,60,80,100])mk("text",{x:X(v),y:h-b+22,"text-anchor":v==100?"end":"middle",class:"ax"},v+"%");
 mk("text",{x:w-r,y:h-4,"text-anchor":"end",class:"ax"},"chance that it ends with a loss");
-const P=D.map(d=>({d,x:X(d.loss),y:Y(d.alone),me:d.g=="Lucid"})).sort((a,b)=>a.me-b.me),taken=P.map(p=>{const q=p.me?11:7;return[p.x-q,p.y-q,p.x+q,p.y+q]});
+const P=D.map(d=>({d,x:X(d.loss),y:Y(d.alone),me:d.g=="Lucid",say:d.acc2+": "+usd(d.alone)+" on average, "+d.loss.toFixed(1)+"% end with a loss"})).sort((a,b)=>a.me-b.me),
+O=D.filter(d=>d.hi).map(d=>({d,x:X(d.hi[1]),y:Y(d.hi[0]),say:d.hi[2]+": "+usd(d.hi[0])+" on average, "+d.hi[1].toFixed(1)+"% end with a loss"})),taken=[...P,...O].map(p=>{const q=p.me?11:7;return[p.x-q,p.y-q,p.x+q,p.y+q]});
+for(const p of O)mk("circle",{cx:p.x,cy:p.y,r:4.5,fill:"var(--bg)",stroke:"var(--dot)","stroke-width":2});
 for(const p of P)mk("circle",{cx:p.x,cy:p.y,r:p.me?9:5.5,fill:p.me?"var(--key)":"var(--dot)",stroke:p.me?"var(--ink)":"var(--bg)","stroke-width":2});
-for(const g of NAMES){const p=P.find(p=>p.d.g==g),T=mk("text",{x:0,y:0},SHORT[g]||g);if(p.me)T.setAttribute("font-weight",700);const n=T.getComputedTextLength(),q=p.me?14:10;
+for(const [p,g] of [...NAMES.map(g=>[P.find(p=>p.d.g==g),g]),...O.filter(p=>p.d.hi[1]<p.d.loss||p.d.hi[0]>1e5).map(p=>[p,p.d.g])]){const T=mk("text",{x:0,y:0},SHORT[g]||g);if(p.me)T.setAttribute("font-weight",700);const n=T.getComputedTextLength(),q=p.me?14:10;
 const at=[[p.x+q,p.y+4],[p.x-q-n,p.y+4],[p.x-n/2,p.y-q-2],[p.x-n/2,p.y+q+11],[p.x+q-3,p.y-q+1],[p.x+q-3,p.y+q+8],[p.x-q+3-n,p.y-q+1],[p.x-q+3-n,p.y+q+8]].find(([a,c])=>{const z=[a-3,c-12,a+n+3,c+4];return z[0]>l&&z[2]<w&&z[1]>0&&z[3]<h-b+4&&!taken.some(k=>k[0]<z[2]&&k[2]>z[0]&&k[1]<z[3]&&k[3]>z[1]&&!(k[0]==p.x-(p.me?11:7)&&k[1]==p.y-(p.me?11:7)))});
 if(!at){T.remove();continue}T.setAttribute("x",at[0]);T.setAttribute("y",at[1]);taken.push([at[0]-3,at[1]-12,at[0]+n+3,at[1]+4])}
-for(const {d,x,y} of P){const z=mk("circle",{cx:x,cy:y,r:13,fill:"transparent"});
-const on=()=>{tip.hidden=false;tip.textContent=d.g+" "+d.acc2+": "+usd(d.alone)+" on average, "+d.loss.toFixed(1)+"% end with a loss";const c=z.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,c.x+18))+"px";tip.style.top=Math.max(8,c.y-tip.offsetHeight-6)+"px"};
+for(const {d,x,y,say} of [...P,...O]){const z=mk("circle",{cx:x,cy:y,r:13,fill:"transparent"});
+const on=()=>{tip.hidden=false;tip.textContent=d.g+" "+say;const c=z.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,c.x+18))+"px";tip.style.top=Math.max(8,c.y-tip.offsetHeight-6)+"px"};
 z.addEventListener("pointerenter",on);z.addEventListener("click",on);z.addEventListener("pointerleave",()=>tip.hidden=true)}};
 const ro=new ResizeObserver(draw);ro.observe(S);addEventListener("scroll",()=>tip.hidden=true,{passive:true});
 }</script></body></html>
@@ -218,10 +220,13 @@ if __name__ == "__main__":
     assert {k for k in set(a) | set(b) if a.get(k) != b.get(k)} == {"price", "npay", "dll", "fdll"} and (a["price"], b["price"], a["npay"], b["npay"]) == (50.3, 45, 4, 5)
     X = {(r["setup"], r["part"]): 100 * float(r["loses"]) for r in read("plan_whatif.csv") if r["edge"] == FULL}
     lost = {k: [X[n, part] for part in ("confirmation", "design")] for k, n in (("PAYS", "Boxcar first at $45.00"), ("NOW", "the plan as it is (Lucid at $50.30)"), ("NO", "Boxcar first at $45.00, its first payout is refused, then Lucid"))}
-    assert all(a < b < c for a, b, c in zip(lost["PAYS"], lost["NOW"], lost["NO"])) and all(a < b for a, b in lost.values())
+    later = {(r["setup"], r["part"]): 100 * float(r["loses"]) for r in read("plan_later.csv") if r["edge"] == FULL}
+    lost["WAIT"] = [later["Lucid first, Boxcar from session 46 on (two months)", part] for part in ("confirmation", "design")]
+    assert all(a < w < b < c for a, w, b, c in zip(*(lost[k] for k in ("PAYS", "WAIT", "NOW", "NO")))) and all(a < b for a, b in lost.values())
     thirds = {r["plan"] for r in read("plan_above.csv") if r["part"] == "design" and r["counts"] == "yes"}
+    flip = [r["g"] for r in R if r["hi"] and r["hi"][1] < r["loss"]]
     s = PAGE.replace("@DATA@", json.dumps(R, ensure_ascii=False).replace("<", "\\u003c"))
-    for k, x in dict(PLANS=len(plans), THIRDS=len(thirds), **{k: f"{a:.0f} to {b:.0f}" for k, (a, b) in lost.items()}).items():
+    for k, x in dict(FLIP=" and ".join(filter(None, (", ".join(flip[:-1]), flip[-1]))), PLANS=len(plans), THIRDS=len(thirds), LEADS=len({x[0] for x in passed("plan_every_judged.csv")}), **{k: f"{a:.0f} to {b:.0f}" for k, (a, b) in lost.items()}).items():
         s = s.replace(f"@{k}@", str(x))
     assert "@" not in s.split("const D=")[0].split("</style>")[1], "an open placeholder"
     open(os.path.join(D, "all_firms.html"), "w").write(s)

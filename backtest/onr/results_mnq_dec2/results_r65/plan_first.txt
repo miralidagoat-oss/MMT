@@ -1,0 +1,116 @@
+Your $1,000 plan, 36 months, 2,000 histories a part, after 30% tax, own money subtracted. better = the average not lower, the loss share at most 0.5 points higher, and an average 3% higher or a loss share 2 points lower. Every plan with two payout habits: its best choice for one account, and paid as soon as the firm allows (paid soon)
+B, your own money buys another firm's starting account, Topstep second, Lucid third; against Lucid first and that firm third; candidates by the design half's money per $1: FunderPro | Mid-Level; Lvlup | Account, monthly; Goat Funded Futures | end of day; Goat Funded Futures | Flex; Funded Family One | RAW; Shark | LITE; Funded Family One | Prime; The Trading Pit | Prime; TX3 | Prestige; FTMO Futures | Growth
+
+design histories: 10 of 10 plans
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+FunderPro | Mid-Level | 150K                                              133,594      -654  69.3%      -816   504,765    -665   687    0.0%  46.9%     0.7 | average -40.2%, loss +49.5 -
+FunderPro | Mid-Level | 150K, 1/4 gone                                     60,134      -687  79.0%      -816   297,725    -687   687    0.1%  52.4%     0.7 | average -34.3%, loss +38.3 -
+FunderPro | Mid-Level | 150K, 5 payouts                                   107,839      -666  70.0%      -816   424,407    -665   687    0.0%  46.9%     0.7 | average -45.9%, loss +50.2 -
+FunderPro | Mid-Level | 150K, 5 payouts, 1/4 gone                          46,119      -687  80.5%      -816   234,538    -687   687    0.0%  52.4%     0.7 | average -44.5%, loss +39.8 -
+FunderPro | Mid-Level | 150K, called up at $40,000                         68,484      -669  72.4%      -816   295,894    -665   687    0.1%  46.9%     0.7 | average -56.9%, loss +52.5 -
+FunderPro | Mid-Level | 150K, called up at $40,000, 1/4 gone               24,643      -687  84.9%      -816   120,753    -687   687    0.1%  52.4%     0.7 | average -61.9%, loss +44.1 -
+FunderPro | Mid-Level | 150K, paid soon                                   131,828      -644  68.8%      -816   494,988    -644   687    0.0%  46.7%     0.7 | average -41.0%, loss +49.0 -
+FunderPro | Mid-Level | 150K, paid soon, 1/4 gone                          58,862      -687  79.1%      -816   291,103    -687   687    0.1%  52.2%     0.7 | average -35.6%, loss +38.4 -
+FunderPro | Mid-Level | 150K, paid soon, 5 payouts                        106,609      -644  69.2%      -816   408,944    -644   687    0.0%  46.7%     0.7 | average -46.6%, loss +49.5 -
+FunderPro | Mid-Level | 150K, paid soon, 5 payouts, 1/4 gone               45,562      -687  80.7%      -816   223,445    -687   687    0.0%  52.2%     0.7 | average -45.2%, loss +40.0 -
+FunderPro | Mid-Level | 150K, paid soon, called up at $40,000              66,898      -651  72.0%      -816   279,553    -644   687    0.0%  46.7%     0.7 | average -57.9%, loss +52.1 -
+FunderPro | Mid-Level | 150K, paid soon, called up at $40,000, 1/4 gone    23,798      -687  85.0%      -816   109,836    -687   687    0.1%  52.2%     0.7 | average -63.2%, loss +44.3 -
+Lvlup | Account, monthly | 100K                                           163,373      -407  62.7%      -783   520,834    -433   621   13.7%  42.8%     0.7 | average -37.2%, loss +43.0 -
+Lvlup | Account, monthly | 100K, 1/4 gone                                  78,414      -576  75.0%      -783   350,558    -576   621   13.2%  50.6%     0.7 | average -27.6%, loss +34.5 -
+Lvlup | Account, monthly | 100K, 5 payouts                                171,839      -407  62.7%      -783   562,614    -433   621   13.8%  42.8%     0.7 | average -33.0%, loss +43.0 -
+Lvlup | Account, monthly | 100K, 5 payouts, 1/4 gone                       78,700      -576  75.3%      -783   357,879    -576   621   13.2%  50.6%     0.7 | average -26.5%, loss +34.8 -
+Lvlup | Account, monthly | 100K, called up at $40,000                      98,746      -468  67.2%      -783   367,417    -447   621   13.9%  42.8%     0.7 | average -48.1%, loss +47.3 -
+Lvlup | Account, monthly | 100K, called up at $40,000, 1/4 gone            37,157      -576  81.9%      -783   181,883    -576   621   13.7%  50.6%     0.7 | average -51.6%, loss +41.3 -
+Lvlup | Account, monthly | 100K, paid soon                                167,325      -412  62.5%      -783   527,847    -446   621   13.7%  42.8%     0.7 | average -35.6%, loss +42.8 -
+Lvlup | Account, monthly | 100K, paid soon, 1/4 gone                       78,315      -576  75.9%      -783   351,086    -576   621   13.2%  50.5%     0.7 | average -27.7%, loss +35.4 -
+Lvlup | Account, monthly | 100K, paid soon, 5 payouts                     173,675      -416  62.6%      -783   565,516    -446   621   13.7%  42.8%     0.7 | average -32.3%, loss +42.9 -
+Lvlup | Account, monthly | 100K, paid soon, 5 payouts, 1/4 gone            78,423      -576  76.1%      -783   358,170    -576   621   13.2%  50.5%     0.7 | average -26.8%, loss +35.5 -
+Lvlup | Account, monthly | 100K, paid soon, called up at $40,000          103,466      -481  67.0%      -783   382,710    -450   621   13.9%  42.8%     0.7 | average -45.7%, loss +47.2 -
+Lvlup | Account, monthly | 100K, paid soon, called up at $40,000, 1/4 g    38,679      -576  82.2%      -783   192,759    -576   621   13.4%  50.5%     0.7 | average -49.6%, loss +41.6 -
+Goat Funded Futures | end of day | 50K                                     94,108    92,428  17.4%      -990   192,404     677   825   42.1%  12.2%     2.6 | average -34.0%, loss  -2.2 -
+Goat Funded Futures | end of day | 50K, 1/4 gone                           45,897    18,572  36.5%      -990   129,916    -578   990   54.3%  21.2%     2.6 | average -25.5%, loss  -3.8 -
+Goat Funded Futures | end of day | 50K, 5 payouts                          98,692    88,603  17.4%      -990   219,154     677   825   42.2%  12.2%     2.6 | average -30.3%, loss  -2.3 -
+Goat Funded Futures | end of day | 50K, 5 payouts, 1/4 gone                45,315    17,523  36.6%      -990   130,340    -578   990   54.3%  21.2%     2.6 | average -26.3%, loss  -3.7 -
+Goat Funded Futures | end of day | 50K, called up at $40,000               99,211    85,283  17.5%      -990   222,856     677   825   42.1%  12.2%     2.6 | average -28.2%, loss  -2.2 -
+Goat Funded Futures | end of day | 50K, called up at $40,000, 1/4 gone     44,713    15,579  36.6%      -990   132,350    -578   990   54.3%  21.2%     2.6 | average -25.4%, loss  -3.8 -
+Goat Funded Futures | end of day | 50K, paid soon                          94,233    92,552  17.4%      -990   192,978     681   825   42.1%  12.2%     2.6 | average -33.9%, loss  -2.2 -
+Goat Funded Futures | end of day | 50K, paid soon, 1/4 gone                45,901    18,663  36.5%      -990   129,916    -578   990   54.2%  21.2%     2.6 | average -25.5%, loss  -3.9 -
+Goat Funded Futures | end of day | 50K, paid soon, 5 payouts               98,844    88,603  17.4%      -990   219,529     681   825   42.1%  12.2%     2.6 | average -30.2%, loss  -2.3 -
+Goat Funded Futures | end of day | 50K, paid soon, 5 payouts, 1/4 gone     45,334    17,764  36.6%      -990   130,340    -578   990   54.2%  21.2%     2.6 | average -26.2%, loss  -3.8 -
+Goat Funded Futures | end of day | 50K, paid soon, called up at $40,000    99,311    85,402  17.5%      -990   222,984     681   825   42.1%  12.2%     2.6 | average -28.1%, loss  -2.2 -
+Goat Funded Futures | end of day | 50K, paid soon, called up at $40,000    44,747    15,600  36.5%      -990   132,350    -578   990   54.2%  21.2%     2.6 | average -25.3%, loss  -3.8 -
+Goat Funded Futures | Flex | 150K                                         126,924      -828  64.8%      -924   419,853    -835   924    0.0%  41.3%     0.7 | average -35.5%, loss +45.0 -
+Goat Funded Futures | Flex | 150K, 1/4 gone                                60,684      -903  76.8%      -924   288,494    -903   924    0.0%  47.4%     0.7 | average -28.7%, loss +35.9 -
+Goat Funded Futures | Flex | 150K, 5 payouts                               88,182      -848  69.2%      -924   335,653    -847   924    0.0%  41.3%     0.7 | average -48.8%, loss +49.4 -
+Goat Funded Futures | Flex | 150K, 5 payouts, 1/4 gone                     34,248      -907  83.0%      -924   178,454    -905   924    0.0%  47.4%     0.7 | average -52.8%, loss +42.1 -
+Goat Funded Futures | Flex | 150K, called up at $40,000                    77,764      -845  67.8%      -924   296,224    -836   924    0.0%  41.3%     0.7 | average -50.2%, loss +48.1 -
+Goat Funded Futures | Flex | 150K, called up at $40,000, 1/4 gone          27,796      -907  83.6%      -924   142,247    -903   924    0.0%  47.4%     0.7 | average -56.9%, loss +42.7 -
+Goat Funded Futures | Flex | 150K, paid soon                              124,735      -812  65.0%      -924   416,212    -819   924    0.0%  39.2%     0.8 | average -36.6%, loss +45.3 -
+Goat Funded Futures | Flex | 150K, paid soon, 1/4 gone                     57,637      -893  77.6%      -924   275,930    -893   924    0.0%  45.4%     0.8 | average -32.3%, loss +36.7 -
+Goat Funded Futures | Flex | 150K, paid soon, 5 payouts                    88,241      -827  69.2%      -924   335,594    -820   924    0.0%  39.2%     0.8 | average -48.8%, loss +49.5 -
+Goat Funded Futures | Flex | 150K, paid soon, 5 payouts, 1/4 gone          33,246      -898  83.3%      -924   182,860    -895   924    0.0%  45.4%     0.8 | average -54.2%, loss +42.4 -
+Goat Funded Futures | Flex | 150K, paid soon, called up at $40,000         75,898      -827  69.0%      -924   291,929    -819   924    0.0%  39.2%     0.8 | average -51.4%, loss +49.2 -
+Goat Funded Futures | Flex | 150K, paid soon, called up at $40,000, 1/4    26,062      -899  84.3%      -924   135,495    -893   924    0.0%  45.4%     0.8 | average -59.6%, loss +43.4 -
+Funded Family One | RAW | 50K                                             159,710   171,923  33.1%      -954   340,417  12,005   954   55.4%  17.4%     1.4 | average  -1.4%, loss +13.5 -
+Funded Family One | RAW | 50K, 1/4 gone                                    85,361    14,397  48.0%      -954   240,919     366   954   66.2%  22.4%     1.4 | average +16.5%, loss  +7.9 -
+Funded Family One | RAW | 50K, 5 payouts                                  148,436   157,756  34.7%      -954   327,288   9,814   954   56.4%  17.4%     1.4 | average  -6.1%, loss +15.1 -
+Funded Family One | RAW | 50K, 5 payouts, 1/4 gone                         76,537      -535  50.1%      -954   228,822      40   954   67.4%  22.4%     1.4 | average  +7.5%, loss +10.0 -
+Funded Family One | RAW | 50K, called up at $40,000                       149,719   156,143  33.4%      -954   328,069  11,941   954   55.5%  17.4%     1.4 | average  -4.7%, loss +13.8 -
+Funded Family One | RAW | 50K, called up at $40,000, 1/4 gone              77,764     8,058  48.4%      -954   228,529     366   954   66.6%  22.4%     1.4 | average  +9.8%, loss  +8.3 -
+Funded Family One | RAW | 50K, paid soon                                  156,420   165,649  34.3%      -954   340,185   9,529   954   52.3%  14.5%     1.2 | average  -3.5%, loss +14.8 -
+Funded Family One | RAW | 50K, paid soon, 1/4 gone                         80,621     5,155  49.5%      -954   236,064     -13   954   64.2%  18.2%     1.4 | average +10.1%, loss  +9.3 -
+Funded Family One | RAW | 50K, paid soon, 5 payouts                       146,618   154,037  35.7%      -954   328,355   8,330   954   53.1%  14.5%     1.2 | average  -7.3%, loss +16.1 -
+Funded Family One | RAW | 50K, paid soon, 5 payouts, 1/4 gone              72,176      -841  52.0%      -954   222,619    -125   954   66.2%  18.2%     1.4 | average  +1.4%, loss +11.9 -
+Funded Family One | RAW | 50K, paid soon, called up at $40,000            145,301   149,673  34.6%      -954   322,661   9,480   954   52.5%  14.5%     1.2 | average  -7.5%, loss +15.1 -
+Funded Family One | RAW | 50K, paid soon, called up at $40,000, 1/4 gon    71,978      -835  50.4%      -954   221,362     -13   954   64.8%  18.2%     1.4 | average  +1.7%, loss +10.2 -
+Shark | LITE | 150K                                                       174,927   134,206  47.2%      -846   436,916   2,127   735    9.2%  28.9%     1.0 | average -10.1%, loss +27.4 -
+Shark | LITE | 150K, 1/4 gone                                              91,354      -652  62.3%      -868   313,801    -608   735   11.6%  35.8%     1.1 | average  +5.3%, loss +22.1 -
+Shark | LITE | 150K, 5 payouts                                            131,837    15,168  49.4%      -846   352,447     889   735   10.0%  28.9%     1.0 | average -23.1%, loss +29.6 -
+Shark | LITE | 150K, 5 payouts, 1/4 gone                                   62,275      -674  65.3%      -875   234,532    -621   735   11.8%  35.8%     1.1 | average -18.1%, loss +25.1 -
+Shark | LITE | 150K, called up at $40,000                                 122,021    54,409  48.0%      -846   329,054   2,127   735    9.5%  28.9%     1.0 | average -24.4%, loss +28.2 -
+Shark | LITE | 150K, called up at $40,000, 1/4 gone                        57,372      -664  64.2%      -868   210,320    -608   735   11.8%  35.8%     1.1 | average -19.4%, loss +24.0 -
+Funded Family One | Prime | 100K                                          127,146       662  50.0%      -907   345,661    -745   907    0.0%  34.7%     0.8 | average -24.5%, loss +30.3 -
+Funded Family One | Prime | 100K, 1/4 gone                                 63,365      -827  61.5%      -907   232,663    -830   907    0.0%  40.9%     0.9 | average -14.6%, loss +21.3 -
+Funded Family One | Prime | 100K, 5 payouts                               121,048      -729  50.3%      -907   332,836    -745   907    0.0%  34.7%     0.8 | average -26.4%, loss +30.6 -
+Funded Family One | Prime | 100K, 5 payouts, 1/4 gone                      59,234      -830  62.5%      -907   222,702    -830   907    0.0%  40.9%     0.9 | average -18.5%, loss +22.3 -
+Funded Family One | Prime | 100K, called up at $40,000                    108,100      -735  50.9%      -907   305,193    -745   907    0.0%  34.7%     0.8 | average -30.9%, loss +31.3 -
+Funded Family One | Prime | 100K, called up at $40,000, 1/4 gone           49,369      -830  64.1%      -907   195,833    -830   907    0.0%  40.9%     0.9 | average -28.2%, loss +23.9 -
+The Trading Pit | Prime | 150K                                            121,497      -815  72.9%      -867   492,487    -815   867    0.0%  45.4%     0.7 | average -45.5%, loss +53.0 -
+The Trading Pit | Prime | 150K, 1/4 gone                                   55,478      -867  83.7%      -867   312,183    -867   867    0.0%  50.9%     0.7 | average -40.1%, loss +42.8 -
+The Trading Pit | Prime | 150K, 5 payouts                                  68,439      -815  77.2%      -867   326,753    -815   867    0.0%  45.4%     0.7 | average -61.0%, loss +57.3 -
+The Trading Pit | Prime | 150K, 5 payouts, 1/4 gone                        23,244      -867  89.1%      -867    70,687    -867   867    0.0%  50.9%     0.7 | average -67.4%, loss +48.3 -
+The Trading Pit | Prime | 150K, called up at $40,000                       56,636      -815  76.8%      -867   262,197    -815   867    0.0%  45.4%     0.7 | average -62.8%, loss +57.0 -
+The Trading Pit | Prime | 150K, called up at $40,000, 1/4 gone             18,577      -867  89.3%      -867    35,701    -867   867    0.0%  50.9%     0.7 | average -69.0%, loss +48.4 -
+The Trading Pit | Prime | 150K, paid soon                                 106,428      -810  75.2%      -867   463,709    -808   867    0.0%  43.0%     0.7 | average -52.2%, loss +55.4 -
+The Trading Pit | Prime | 150K, paid soon, 1/4 gone                        38,553      -849  87.5%      -867   186,405    -851   867    0.0%  48.5%     0.7 | average -58.4%, loss +46.6 -
+The Trading Pit | Prime | 150K, paid soon, 5 payouts                       57,458      -815  80.0%      -867   288,639    -815   867    0.0%  43.0%     0.7 | average -67.3%, loss +60.1 -
+The Trading Pit | Prime | 150K, paid soon, 5 payouts, 1/4 gone             15,803      -855  92.2%      -867      -591    -855   867    0.0%  48.5%     0.7 | average -77.8%, loss +51.4 -
+The Trading Pit | Prime | 150K, paid soon, called up at $40,000            45,668      -815  80.0%      -867   236,719    -812   867    0.0%  43.0%     0.7 | average -70.0%, loss +60.1 -
+The Trading Pit | Prime | 150K, paid soon, called up at $40,000, 1/4 go    12,095      -856  92.3%      -867      -591    -851   867    0.0%  48.5%     0.7 | average -79.8%, loss +51.4 -
+TX3 | Prestige | 150K                                                     170,276      -852  69.5%      -891   639,827    -852   891    0.0%  45.6%     0.7 | average -35.8%, loss +49.7 -
+TX3 | Prestige | 150K, 1/4 gone                                            75,579      -891  81.2%      -891   385,843    -891   891    0.0%  51.5%     0.7 | average -32.2%, loss +40.5 -
+TX3 | Prestige | 150K, 5 payouts                                          109,837      -855  71.2%      -891   432,896    -855   891    0.0%  45.6%     0.7 | average -48.1%, loss +51.4 -
+TX3 | Prestige | 150K, 5 payouts, 1/4 gone                                 45,908      -891  83.2%      -891   245,463    -891   891    0.0%  51.5%     0.7 | average -49.1%, loss +42.4 -
+TX3 | Prestige | 150K, called up at $40,000                                72,798      -855  72.9%      -891   307,739    -852   891    0.0%  45.6%     0.7 | average -55.2%, loss +52.9 -
+TX3 | Prestige | 150K, called up at $40,000, 1/4 gone                      26,170      -891  85.6%      -891   129,836    -891   891    0.0%  51.5%     0.7 | average -60.7%, loss +45.0 -
+TX3 | Prestige | 150K, paid soon                                          168,035      -850  69.2%      -891   621,147    -848   891    0.0%  45.2%     0.7 | average -36.6%, loss +49.4 -
+TX3 | Prestige | 150K, paid soon, 1/4 gone                                 72,364      -891  81.7%      -891   374,298    -891   891    0.0%  51.4%     0.7 | average -35.1%, loss +41.0 -
+TX3 | Prestige | 150K, paid soon, 5 payouts                               110,901      -854  71.0%      -891   436,205    -852   891    0.0%  45.2%     0.7 | average -47.6%, loss +51.1 -
+TX3 | Prestige | 150K, paid soon, 5 payouts, 1/4 gone                      45,612      -891  83.4%      -891   241,613    -891   891    0.0%  51.4%     0.7 | average -49.4%, loss +42.6 -
+TX3 | Prestige | 150K, paid soon, called up at $40,000                     70,324      -855  73.4%      -891   297,084    -848   891    0.0%  45.2%     0.7 | average -56.8%, loss +53.4 -
+TX3 | Prestige | 150K, paid soon, called up at $40,000, 1/4 gone           25,693      -891  85.8%      -891   128,542    -891   891    0.0%  51.4%     0.7 | average -61.5%, loss +45.1 -
+FTMO Futures | Growth | 50K                                                91,578    92,606  34.0%      -952   200,337   2,540   952   61.2%  21.8%     1.3 | average -38.2%, loss +14.4 -
+FTMO Futures | Growth | 50K, 1/4 gone                                      45,022      -864  51.9%      -952   141,889    -864   952   73.5%  30.3%     1.4 | average -30.3%, loss +11.5 -
+FTMO Futures | Growth | 50K, 5 payouts                                    106,768    91,612  34.0%      -952   259,373   2,540   952   61.2%  21.8%     1.3 | average -27.3%, loss +14.4 -
+FTMO Futures | Growth | 50K, 5 payouts, 1/4 gone                           46,560      -867  52.4%      -952   157,329    -864   952   73.6%  30.3%     1.4 | average -27.3%, loss +12.0 -
+FTMO Futures | Growth | 50K, called up at $40,000                         100,248    87,749  34.1%      -952   243,801   2,540   952   61.2%  21.8%     1.3 | average -30.8%, loss +14.4 -
+FTMO Futures | Growth | 50K, called up at $40,000, 1/4 gone                45,006      -864  51.9%      -952   149,339    -864   952   73.5%  30.3%     1.4 | average -28.6%, loss +11.5 -
+FTMO Futures | Growth | 50K, paid soon                                     94,028    95,114  32.9%      -952   206,033   3,194   952   58.9%  21.1%     1.3 | average -36.5%, loss +13.2 -
+FTMO Futures | Growth | 50K, paid soon, 1/4 gone                           46,932      -385  50.4%      -952   144,541    -817   952   71.1%  29.1%     1.4 | average -27.3%, loss +10.0 -
+FTMO Futures | Growth | 50K, paid soon, 5 payouts                         109,550    93,844  32.9%      -952   261,975   3,194   952   58.9%  21.1%     1.3 | average -25.4%, loss +13.2 -
+FTMO Futures | Growth | 50K, paid soon, 5 payouts, 1/4 gone                48,612      -857  50.9%      -952   164,424    -817   952   71.2%  29.1%     1.4 | average -24.0%, loss +10.5 -
+FTMO Futures | Growth | 50K, paid soon, called up at $40,000              102,950    89,912  32.9%      -952   247,167   3,194   952   59.0%  21.1%     1.3 | average -28.9%, loss +13.2 -
+FTMO Futures | Growth | 50K, paid soon, called up at $40,000, 1/4 gone     47,144      -463  50.5%      -952   153,638    -817   952   71.2%  29.1%     1.4 | average -25.2%, loss +10.1 -
+design: better in every reading that counts and at both edges: none
+
+confirmation histories: 0 of 10 plans

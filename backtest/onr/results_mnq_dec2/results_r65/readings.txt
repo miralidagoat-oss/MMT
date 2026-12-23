@@ -1,0 +1,865 @@
+One account, confirmation half, 6,000 histories, the full edge: another reading of a rule or another price against the one in the main table
+                                                                                                            per $1       per slot day
+Bulenox | Momentum, end of day | 25K: no payout limit                                               2.89 ->  13.08     5.47 ->   6.38
+Bulenox | Momentum, end of day | 50K: no payout limit                                               4.44 ->  27.18    11.81 ->  18.27
+Bulenox | Momentum, end of day | 100K: no payout limit                                              2.47 ->  18.91    13.04 ->  24.75
+Bulenox | Momentum, end of day | 150K: no payout limit                                              2.38 ->  22.11    18.47 ->  37.15
+Bulenox | Qualification, end of day | 25K: no payout limit                                          2.43 ->  10.84     4.52 ->   5.66
+Bulenox | Qualification, end of day | 50K: no payout limit                                          3.82 ->  20.46     9.63 ->  11.53
+Bulenox | Qualification, end of day | 100K: no payout limit                                         2.19 ->  13.32    10.39 ->  13.73
+Bulenox | Qualification, end of day | 150K: no payout limit                                         1.20 ->  10.73    10.37 ->  17.88
+Bulenox | Momentum, intraday | 25K: no payout limit                                                 1.20 ->   6.94     3.47 ->   5.76
+Bulenox | Momentum, intraday | 50K: no payout limit                                                 2.51 ->  16.97     9.77 ->  17.58
+Bulenox | Momentum, intraday | 100K: no payout limit                                                2.10 ->  16.67    12.13 ->  24.37
+Bulenox | Momentum, intraday | 150K: no payout limit                                                0.73 ->  10.89    10.58 ->  35.39
+Bulenox | Qualification, intraday | 25K: no payout limit                                            2.38 ->  17.09     6.72 ->   9.30
+Bulenox | Qualification, intraday | 50K: no payout limit                                            3.50 ->  23.89    11.22 ->  14.54
+Bulenox | Qualification, intraday | 100K: no payout limit                                           1.54 ->  10.35     8.49 ->  13.22
+Bulenox | Qualification, intraday | 150K: no payout limit                                           0.79 ->   8.54     7.23 ->  17.14
+MyFundedFutures | Rapid | 25K: no payout limit                                                      1.24 ->   1.83     8.61 ->  11.90
+MyFundedFutures | Rapid | 50K: no payout limit                                                      1.36 ->   2.70    15.52 ->  27.23
+MyFundedFutures | Rapid | 100K: no payout limit                                                     0.69 ->   1.72    15.74 ->  34.68
+MyFundedFutures | Rapid | 150K: no payout limit                                                     0.69 ->   1.91    20.99 ->  50.67
+MyFundedFutures | Rapid end of day | 25K: no payout limit                                           1.71 ->   2.53    10.23 ->  13.99
+MyFundedFutures | Rapid end of day | 50K: no payout limit                                           1.46 ->   2.95    16.39 ->  28.96
+MyFundedFutures | Rapid end of day, daily limit | 25K: no payout limit                              1.97 ->   3.00     9.60 ->  13.40
+MyFundedFutures | Rapid end of day, daily limit | 50K: no payout limit                              2.35 ->   4.57    17.72 ->  29.97
+Phidias | Fundamental | 50K: no payout limit                                                        6.55 ->  17.37    10.90 ->  11.86
+Phidias | Fundamental | 100K: no payout limit                                                       4.87 ->  10.79    10.71 ->  11.72
+Phidias | Fundamental | 150K: no payout limit                                                       5.01 ->  13.15    13.79 ->  15.41
+Phidias | Premium | 50K: no payout limit                                                            5.47 ->  16.37    11.48 ->  14.01
+Phidias | Premium | 100K: no payout limit                                                           4.03 ->  10.04    11.21 ->  13.67
+Phidias | Premium | 150K: no payout limit                                                           3.93 ->  11.85    14.33 ->  18.18
+Phidias | Fundamental | 50K: paid down to the floor                                                 6.55 ->   6.55    10.90 ->  10.90
+Phidias | Fundamental | 100K: paid down to the floor                                                4.87 ->   4.86    10.71 ->  10.73
+Phidias | Fundamental | 150K: paid down to the floor                                                5.01 ->   5.01    13.79 ->  13.80
+Phidias | Premium | 50K: paid down to the floor                                                     5.47 ->   5.45    11.48 ->  11.49
+Phidias | Premium | 100K: paid down to the floor                                                    4.03 ->   4.02    11.21 ->  11.22
+Phidias | Premium | 150K: paid down to the floor                                                    3.93 ->   3.93    14.33 ->  14.33
+Alpha Futures | Zero | 25K: no payout limit                                                         4.56 ->  15.77     7.25 ->   8.34
+Alpha Futures | Zero | 50K: no payout limit                                                         3.47 ->  13.05    10.92 ->  12.95
+Alpha Futures | Zero | 100K: no payout limit                                                        2.45 ->   8.71    15.33 ->  19.05
+Alpha Futures | Standard | 50K: no payout limit                                                     5.45 ->  18.97    16.66 ->  19.27
+Alpha Futures | Standard | 100K: no payout limit                                                    2.20 ->   7.81    14.47 ->  18.98
+Alpha Futures | Standard | 150K: no payout limit                                                    2.21 ->   9.56    21.39 ->  29.33
+Alpha Futures | Advanced | 50K: no payout limit                                                     1.34 ->   1.91    19.64 ->  25.84
+Alpha Futures | Advanced | 100K: no payout limit                                                    1.76 ->   2.64    45.21 ->  61.22
+Alpha Futures | Advanced | 150K: no payout limit                                                    1.78 ->   2.77    64.04 ->  91.61
+IQ Capital | Core | 50K: no payout limit                                                           22.65 ->  25.22    12.69 ->  13.27
+IQ Capital | Core | 100K: no payout limit                                                          10.84 ->  12.64    12.55 ->  13.37
+IQ Capital | Core | 50K: no best-day rule                                                          22.65 ->  17.51    12.69 ->  33.80
+IQ Capital | Core | 100K: no best-day rule                                                         10.84 ->   9.46    12.55 ->  35.71
+FTMO Futures | Growth | 50K: without the overnight trade                                           40.96 ->  64.36    22.56 ->  25.63
+FTMO Futures | Growth | 100K: without the overnight trade                                          15.85 ->  27.55    23.97 ->  27.27
+FTMO Futures | Growth | 150K: without the overnight trade                                          21.20 ->  27.88    38.14 ->  37.89
+FTMO Futures | Pro | 50K: without the overnight trade                                              92.23 ->  97.95    55.92 ->  56.93
+FTMO Futures | Pro | 100K: without the overnight trade                                             52.01 ->  65.48    63.86 ->  69.55
+FTMO Futures | Pro | 150K: without the overnight trade                                             51.72 ->  59.62    88.42 ->  92.58
+Elite Trader Funding | static | 25K: $25,000 in all                                                -0.14 ->   8.64    -0.97 ->   6.47
+Elite Trader Funding | static | 50K: $25,000 in all                                                 0.20 ->   8.28     1.54 ->   6.91
+Elite Trader Funding | end of day | 50K: $25,000 in all                                             0.45 ->  10.24     3.03 ->   7.08
+Elite Trader Funding | end of day | 100K: $25,000 in all                                            0.50 ->  11.53     5.09 ->  10.71
+Elite Trader Funding | intraday | 50K: $25,000 in all                                              -0.09 ->   6.15    -0.69 ->   5.63
+FTMO Futures | Growth | 50K: and the older 4 days                                                  40.96 ->  40.94    22.56 ->  22.57
+FTMO Futures | Growth | 100K: and the older 4 days                                                 15.85 ->  15.84    23.97 ->  23.94
+FTMO Futures | Growth | 150K: and the older 4 days                                                 21.20 ->  21.11    38.14 ->  37.91
+FTMO Futures | Pro | 50K: and the older 5 days                                                     92.23 ->  93.14    55.92 ->  55.17
+FTMO Futures | Pro | 100K: and the older 5 days                                                    52.01 ->  52.44    63.86 ->  63.04
+FTMO Futures | Pro | 150K: and the older 5 days                                                    51.72 ->  52.33    88.42 ->  87.03
+FTMO Futures | Growth | 50K: older rules: 4 days, no best-day rule                                 40.96 ->  16.57    22.56 ->  54.55
+FTMO Futures | Growth | 100K: older rules: 4 days, no best-day rule                                15.85 ->  14.16    23.97 ->  73.06
+FTMO Futures | Growth | 150K: older rules: 4 days, no best-day rule                                21.20 ->  26.61    38.14 -> 122.51
+FTMO Futures | Pro | 50K: older rules: 5 days, no best-day rule                                    92.23 ->  26.66    55.92 ->  79.66
+FTMO Futures | Pro | 100K: older rules: 5 days, no best-day rule                                   52.01 ->  24.12    63.86 -> 112.88
+FTMO Futures | Pro | 150K: older rules: 5 days, no best-day rule                                   51.72 ->  27.14    88.42 -> 156.57
+Aqua Futures | Flex 50% | 25K: 5 payouts                                                           19.58 ->   3.45    22.70 ->  12.44
+Aqua Futures | Flex 50% | 50K: 5 payouts                                                           23.07 ->   4.80    44.72 ->  27.12
+Aqua Futures | Flex 50% | 100K: 5 payouts                                                          13.68 ->   1.76    52.28 ->  22.29
+Aqua Futures | Flex 50% | 150K: 5 payouts                                                          22.90 ->   2.04    81.62 ->  35.49
+Aqua Futures | Flex 40% | 25K: 5 payouts                                                           20.91 ->   3.74    22.40 ->  12.05
+Aqua Futures | Flex 40% | 50K: 5 payouts                                                           28.62 ->   6.14    44.76 ->  27.59
+Aqua Futures | Flex 40% | 100K: 5 payouts                                                          17.49 ->   2.48    52.58 ->  24.16
+Aqua Futures | Flex 40% | 150K: 5 payouts                                                          26.61 ->   2.51    81.30 ->  36.09
+Aqua Futures | Bolt | 25K: 5 payouts                                                                5.41 ->   1.67     5.61 ->   4.01
+Aqua Futures | Bolt | 50K: 5 payouts                                                               10.02 ->   3.59    17.22 ->  13.96
+Aqua Futures | Bolt | 100K: 5 payouts                                                              10.17 ->   2.74    25.15 ->  18.62
+Aqua Futures | Bolt | 150K: 5 payouts                                                               7.94 ->   2.04    30.90 ->  21.04
+The Trading Pit | Prime | 50K: 5 payouts                                                           18.77 ->   5.50    47.20 ->  27.79
+The Trading Pit | Prime | 100K: 5 payouts                                                          14.54 ->   2.48    67.01 ->  29.87
+The Trading Pit | Prime | 150K: 5 payouts                                                          24.59 ->   2.18    99.70 ->  39.87
+Goat Funded Futures | Flex, daily limit | 50K: 5 payouts                                           57.05 ->  10.06    37.76 ->  25.64
+Goat Funded Futures | Flex, daily limit | 100K: 5 payouts                                          26.99 ->   3.79    43.64 ->  23.96
+Goat Funded Futures | Flex, daily limit | 150K: 5 payouts                                          40.60 ->   4.39    65.28 ->  37.35
+Goat Funded Futures | Flex | 50K: 5 payouts                                                        34.11 ->   6.27    35.94 ->  25.19
+Goat Funded Futures | Flex | 100K: 5 payouts                                                       25.22 ->   3.27    47.00 ->  27.02
+Goat Funded Futures | Flex | 150K: 5 payouts                                                       30.62 ->   2.99    67.52 ->  35.81
+Goat Funded Futures | end of day | 50K: 5 payouts                                                  30.30 ->  14.90    10.51 ->   9.39
+Goat Funded Futures | end of day | 100K: 5 payouts                                                 17.14 ->   7.77    14.48 ->  12.32
+Goat Funded Futures | end of day | 150K: 5 payouts                                                 17.96 ->   6.89    19.90 ->  16.43
+FTMO Futures | Growth | 50K: 5 payouts                                                             40.96 ->  12.39    22.56 ->  20.98
+FTMO Futures | Growth | 100K: 5 payouts                                                            15.85 ->   4.87    23.97 ->  20.45
+FTMO Futures | Growth | 150K: 5 payouts                                                            21.20 ->   5.50    38.14 ->  32.04
+FTMO Futures | Pro | 50K: 5 payouts                                                                92.23 ->  24.00    55.92 ->  50.02
+FTMO Futures | Pro | 100K: 5 payouts                                                               52.01 ->  13.49    63.86 ->  55.55
+FTMO Futures | Pro | 150K: 5 payouts                                                               51.72 ->  12.94    88.42 ->  76.45
+Take Profit Trader | end of day | 25K: 5 payouts                                                    1.90 ->   1.33    11.95 ->   9.00
+Take Profit Trader | end of day | 50K: 5 payouts                                                    3.42 ->   2.20    28.83 ->  20.62
+Take Profit Trader | end of day | 150K: 5 payouts                                                   2.09 ->   1.22    52.26 ->  33.52
+Topstep | static (Labs) | 25K: 5 payouts                                                           10.12 ->   7.76    25.57 ->  22.10
+Topstep | static (Labs) | 50K: 5 payouts                                                            9.80 ->   7.08    51.35 ->  42.76
+Topstep | static (Labs) | 100K: 5 payouts                                                          12.53 ->   9.28    97.41 ->  81.50
+Topstep | static (Labs) | 150K: 5 payouts                                                          11.94 ->   8.84   136.12 -> 113.13
+Topstep | monthly | 50K: 5 payouts                                                                 39.49 ->   5.73    66.82 ->  35.34
+Topstep | monthly | 100K: 5 payouts                                                                12.11 ->   4.20    76.67 ->  43.99
+Topstep | monthly | 150K: 5 payouts                                                                23.38 ->   3.89   164.10 ->  72.62
+DayTraders | end of day | 25K: 5 payouts                                                            0.88 ->   0.84     2.81 ->   2.72
+DayTraders | end of day | 50K: 5 payouts                                                            1.78 ->   1.72     7.80 ->   7.65
+DayTraders | end of day | 150K: 5 payouts                                                           1.36 ->   1.15    11.45 ->  10.44
+Apex | end of day | 25K: list price                                                                 4.90 ->   0.04    10.81 ->   0.49
+Apex | end of day | 50K: list price                                                                10.79 ->   1.04    26.75 ->  14.87
+Apex | end of day | 100K: list price                                                                6.85 ->   0.05    30.46 ->   1.72
+Apex | end of day | 150K: list price                                                                4.63 ->  -0.33    34.42 -> -20.54
+Apex | intraday | 25K: list price                                                                   4.46 ->   0.13     9.41 ->   1.22
+Apex | intraday | 50K: list price                                                                   9.40 ->   1.01    23.20 ->  12.79
+Apex | intraday | 100K: list price                                                                  5.67 ->  -0.13    31.61 ->  -5.78
+Apex | intraday | 150K: list price                                                                  3.10 ->  -0.41    35.04 -> -32.23
+Aqua Futures | Flex 50% | 25K: soft daily limit                                                    19.58 ->  17.77    22.70 ->  21.76
+Aqua Futures | Flex 50% | 50K: soft daily limit                                                    23.07 ->  22.34    44.72 ->  44.15
+Aqua Futures | Flex 50% | 100K: soft daily limit                                                   13.68 ->  14.68    52.28 ->  53.42
+Aqua Futures | Flex 50% | 150K: soft daily limit                                                   22.90 ->  22.90    81.62 ->  81.62
+Aqua Futures | Flex 40% | 25K: soft daily limit                                                    20.91 ->  19.00    22.40 ->  21.53
+Aqua Futures | Flex 40% | 50K: soft daily limit                                                    28.62 ->  27.55    44.76 ->  44.41
+Aqua Futures | Flex 40% | 100K: soft daily limit                                                   17.49 ->  18.14    52.58 ->  53.45
+Aqua Futures | Flex 40% | 150K: soft daily limit                                                   26.61 ->  26.61    81.30 ->  81.30
+Aqua Futures | Bolt | 25K: soft daily limit                                                         5.41 ->   5.00     5.61 ->   5.27
+Aqua Futures | Bolt | 50K: soft daily limit                                                        10.02 ->  10.02    17.22 ->  17.22
+Aqua Futures | Bolt | 100K: soft daily limit                                                       10.17 ->  10.17    25.15 ->  25.15
+Aqua Futures | Bolt | 150K: soft daily limit                                                        7.94 ->   7.94    30.90 ->  30.90
+Blue Guardian | Reserve, daily limit | 25K: list price                                              4.93 ->   2.57    15.11 ->  13.08
+Blue Guardian | Reserve, daily limit | 50K: list price                                              5.98 ->   3.19    32.31 ->  28.71
+Blue Guardian | Reserve, daily limit | 100K: list price                                             2.77 ->   1.26    33.37 ->  25.36
+Blue Guardian | Reserve, daily limit | 150K: list price                                             2.93 ->   1.36    48.51 ->  37.49
+Blue Guardian | Elite | 25K: caps of its payout page                                                5.37 ->   2.12    13.37 ->   4.41
+Blue Guardian | Elite | 50K: caps of its payout page                                                8.36 ->   3.89    24.01 ->  10.09
+Blue Guardian | Elite | 100K: caps of its payout page                                               6.46 ->   3.62    31.52 ->  16.93
+Blue Guardian | Elite | 150K: caps of its payout page                                               4.98 ->   2.59    37.25 ->  18.47
+Earn2Trade | Access | 25K: full caps                                                                1.49 ->   2.78     5.95 ->  11.63
+Earn2Trade | Access | 50K: full caps                                                                2.71 ->   4.53    16.27 ->  28.06
+Earn2Trade | Access | 100K: full caps                                                               1.21 ->   2.56    13.40 ->  28.99
+Earn2Trade | Access | 150K: full caps                                                               1.11 ->   2.58    18.23 ->  43.20
+Funded Futures Network | STEADY | 25K: other platforms' price                                       3.94 ->   1.96    12.44 ->  10.34
+Funded Futures Network | STEADY | 50K: other platforms' price                                       4.61 ->   2.37    19.79 ->  16.93
+Funded Futures Network | STEADY | 100K: other platforms' price                                      4.48 ->   2.29    29.42 ->  25.03
+Funded Futures Network | STEADY | 150K: other platforms' price                                      2.20 ->   0.92    27.50 ->  19.17
+Funded Futures Network | MAX | 25K: the best day starts again after a payout                        5.62 ->   5.63     4.47 ->   5.53
+Funded Futures Network | MAX | 50K: the best day starts again after a payout                        5.27 ->   5.31     4.89 ->   6.34
+Funded Futures Network | MAX | 100K: the best day starts again after a payout                       3.53 ->   3.54     7.51 ->   9.44
+Funded Futures Network | MAX | 150K: the best day starts again after a payout                       3.27 ->   3.27     8.71 ->  10.93
+Funded Futures Network | MAX | 25K: any day of trading counts                                       5.62 ->   6.01     4.47 ->   4.58
+Funded Futures Network | MAX | 50K: any day of trading counts                                       5.27 ->   5.64     4.89 ->   5.01
+Funded Futures Network | MAX | 100K: any day of trading counts                                      3.53 ->   3.65     7.51 ->   7.64
+Funded Futures Network | MAX | 150K: any day of trading counts                                      3.27 ->   3.38     8.71 ->   8.86
+Funded Futures Network | STEADY | 25K: any day of trading counts                                    3.94 ->   4.00    12.44 ->  12.58
+Funded Futures Network | STEADY | 50K: any day of trading counts                                    4.61 ->   4.64    19.79 ->  19.87
+Funded Futures Network | STEADY | 100K: any day of trading counts                                   4.48 ->   4.48    29.42 ->  29.42
+Funded Futures Network | STEADY | 150K: any day of trading counts                                   2.20 ->   2.22    27.50 ->  27.63
+FundedNext | Rapid Pro, daily limit | 25K: 40% of all profit                                        5.22 ->   5.10     5.40 ->  12.76
+FundedNext | Rapid Pro, daily limit | 50K: 40% of all profit                                        3.18 ->   3.24     7.94 ->  22.10
+FundedNext | Rapid Pro, daily limit | 100K: 40% of all profit                                       2.56 ->   2.25    14.93 ->  35.48
+FundedNext | Rapid Pro, daily limit | 25K: list price                                               5.22 ->   2.23     5.40 ->   4.44
+FundedNext | Rapid Pro, daily limit | 50K: list price                                               3.18 ->   1.17     7.94 ->   5.62
+FundedNext | Rapid Pro, daily limit | 100K: list price                                              2.56 ->   0.97    14.93 ->  10.13
+FundedNext | Rapid Pro | 25K: 40% of all profit                                                     2.92 ->   3.01     4.51 ->  11.62
+FundedNext | Rapid Pro | 50K: 40% of all profit                                                     1.80 ->   1.98     6.34 ->  19.23
+FundedNext | Rapid Pro | 100K: 40% of all profit                                                    2.19 ->   1.86    15.44 ->  35.26
+FundedNext | Flex | 50K: list price                                                                 5.35 ->   2.80    23.98 ->  20.97
+FundedNext | Flex | 100K: list price                                                                3.88 ->   1.85    38.00 ->  31.02
+FundedNext | Flex | 150K: list price                                                                3.18 ->   1.47    56.92 ->  44.51
+FundedNext | Flex | 50K: price of the first two                                                     5.35 ->   6.19    23.98 ->  24.51
+FundedNext | Flex | 100K: price of the first two                                                    3.88 ->   4.38    38.00 ->  38.92
+FundedNext | Flex | 150K: price of the first two                                                    3.18 ->   3.66    56.92 ->  58.77
+FundedNext | Rapid Pro, daily limit | 25K: price of the first                                       5.22 ->   6.60     5.40 ->   5.58
+FundedNext | Rapid Pro, daily limit | 50K: price of the first                                       3.18 ->   4.12     7.94 ->   8.40
+FundedNext | Rapid Pro, daily limit | 100K: price of the first                                      2.56 ->   3.27    14.93 ->  15.94
+FundedNext | Rapid Pro | 25K: price of the first                                                    2.92 ->   3.53     4.51 ->   4.71
+FundedNext | Rapid Pro | 50K: price of the first                                                    1.80 ->   2.27     6.34 ->   6.84
+FundedNext | Rapid Pro | 100K: price of the first                                                   2.19 ->   2.70    15.44 ->  16.41
+FundedNext | Rapid Daily | 25K: price of the first                                                  2.87 ->   3.46    14.01 ->  14.66
+FundedNext | Rapid Daily | 50K: price of the first                                                  1.72 ->   2.26    23.24 ->  25.49
+FundedNext | Rapid Daily | 100K: price of the first                                                 0.90 ->   1.21    24.26 ->  27.97
+MyFundedFutures | Builder | 25K: list price                                                         4.36 ->   2.22     8.46 ->   7.16
+MyFundedFutures | Builder | 50K: list price                                                         7.52 ->   4.12    19.58 ->  17.86
+MyFundedFutures | Builder | 100K: list price                                                        4.45 ->   2.26    25.80 ->  21.92
+MyFundedFutures | Builder | 150K: list price                                                        4.27 ->   2.17    34.09 ->  28.79
+MyFundedFutures | Builder | 25K: 150K cap 4,500                                                     4.36 ->   4.36     8.46 ->   8.46
+MyFundedFutures | Builder | 50K: 150K cap 4,500                                                     7.52 ->   7.52    19.58 ->  19.58
+MyFundedFutures | Builder | 100K: 150K cap 4,500                                                    4.45 ->   4.45    25.80 ->  25.80
+MyFundedFutures | Builder | 150K: 150K cap 4,500                                                    4.27 ->   5.38    34.09 ->  45.13
+The Trading Pit | Prime | 50K: higher caps                                                         18.77 ->  12.12    47.20 ->  45.67
+The Trading Pit | Prime | 100K: higher caps                                                        14.54 ->   6.39    67.01 ->  60.27
+The Trading Pit | Prime | 150K: higher caps                                                        24.59 ->   7.57    99.70 -> 101.76
+The Trading Pit | Prime | 50K: no time limit                                                       18.77 ->  19.09    47.20 ->  47.32
+The Trading Pit | Prime | 100K: no time limit                                                      14.54 ->  14.92    67.01 ->  67.29
+The Trading Pit | Prime | 150K: no time limit                                                      24.59 ->  25.15    99.70 ->  99.93
+The Trading Pit | Prime | 50K: flat around big news                                                18.77 ->  18.41    47.20 ->  45.90
+The Trading Pit | Prime | 100K: flat around big news                                               14.54 ->  15.04    67.01 ->  66.33
+The Trading Pit | Prime | 150K: flat around big news                                               24.59 ->  24.25    99.70 ->  98.50
+The Trading Pit | Prime | 50K: activation $129                                                     18.77 ->  12.14    47.20 ->  45.94
+The Trading Pit | Prime | 100K: activation $129                                                    14.54 ->  11.93    67.01 ->  66.08
+The Trading Pit | Prime | 150K: activation $129                                                    24.59 ->  21.60    99.70 ->  99.17
+Tradeify | Miami static, daily limit | 10K: 25K target 2,000                                        3.16 ->   3.16     3.85 ->   3.85
+Tradeify | Miami static, daily limit | 25K: 25K target 2,000                                        3.31 ->   2.23    29.28 ->  25.93
+Tradeify | Miami static, daily limit | 50K: 25K target 2,000                                        2.10 ->   2.10    31.23 ->  31.23
+Tradeify | Select 40%, Flex payouts | 25K: list price                                               3.79 ->   2.34    15.57 ->  13.79
+Tradeify | Select 40%, Flex payouts | 50K: list price                                               5.65 ->   3.66    35.64 ->  32.95
+Tradeify | Select 40%, Flex payouts | 100K: list price                                              3.66 ->   2.27    43.58 ->  38.52
+Tradeify | Select 40%, Flex payouts | 150K: list price                                              3.91 ->   2.43    65.04 ->  57.89
+Tradeify | Select 30%, Flex payouts | 25K: list price                                               4.19 ->   2.62    14.68 ->  13.15
+Tradeify | Select 30%, Flex payouts | 50K: list price                                               6.04 ->   3.95    31.73 ->  29.51
+Tradeify | Select 30%, Flex payouts | 100K: list price                                              4.54 ->   2.87    41.53 ->  37.58
+Tradeify | Select 30%, Flex payouts | 150K: list price                                              4.44 ->   2.81    59.73 ->  53.94
+Tradeify | Growth Gauntlet | 10K: list price                                                        4.35 ->   2.72     2.91 ->   2.61
+Tradeify | Growth Gauntlet | 25K: list price                                                        5.37 ->   3.44     7.41 ->   6.80
+Tradeify | Growth Gauntlet | 50K: list price                                                        5.87 ->   3.80    11.39 ->  10.55
+Tradeify | Growth Gauntlet | 100K: list price                                                       4.33 ->   2.73    17.06 ->  15.36
+Tradeify | Growth Gauntlet | 150K: list price                                                       3.04 ->   1.83    19.35 ->  16.63
+TradeDay | Fast Pass | 25K: list price                                                              3.24 ->   0.69     4.86 ->   2.59
+TradeDay | Fast Pass | 50K: list price                                                              5.12 ->   1.44    11.06 ->   7.80
+TradeDay | Fast Pass | 100K: list price                                                             2.03 ->   0.21    10.71 ->   2.79
+TradeDay | Fast Pass | 150K: list price                                                             1.61 ->   0.04    13.20 ->   0.86
+Lucid | Flex | 25K: list price                                                                      5.68 ->   3.42    14.80 ->  13.36
+Lucid | Flex | 50K: list price                                                                      6.38 ->   4.13    30.33 ->  28.24
+Lucid | Flex | 100K: list price                                                                     3.31 ->   2.02    33.08 ->  28.80
+Lucid | Flex | 150K: list price                                                                     2.91 ->   1.74    43.60 ->  37.18
+Lucid | Pro | 25K: list price                                                                       6.54 ->   4.28    10.36 ->   9.68
+Lucid | Pro | 50K: list price                                                                       6.71 ->   4.40    18.25 ->  17.08
+Lucid | Pro | 100K: list price                                                                      4.58 ->   2.90    20.82 ->  18.87
+Lucid | Pro | 150K: list price                                                                      4.61 ->   2.92    28.48 ->  25.83
+Boxcar | Flex 40% | 25K: list price                                                                 7.52 ->   4.05    16.38 ->  14.88
+Boxcar | Flex 40% | 50K: list price                                                                 7.55 ->   4.93    33.61 ->  31.64
+Boxcar | Flex 40% | 100K: list price                                                                4.05 ->   2.52    37.85 ->  33.80
+Boxcar | Flex 40% | 150K: list price                                                                3.66 ->   2.25    50.65 ->  44.63
+Boxcar | Prime | 25K: list price                                                                    6.56 ->   4.28    10.37 ->   9.68
+Boxcar | Prime | 50K: list price                                                                    6.71 ->   4.40    18.25 ->  17.08
+Boxcar | Prime | 100K: list price                                                                   4.59 ->   2.90    20.83 ->  18.87
+Boxcar | Prime | 150K: list price                                                                   4.62 ->   2.92    28.49 ->  25.83
+Boxcar | Flex 40% | 25K: 4 payouts, as in the plan at Lucid                                         7.52 ->   6.47    16.38 ->  15.09
+Boxcar | Flex 40% | 50K: 4 payouts, as in the plan at Lucid                                         7.55 ->   6.40    33.61 ->  30.34
+Boxcar | Flex 40% | 100K: 4 payouts, as in the plan at Lucid                                        4.05 ->   3.33    37.85 ->  33.11
+Boxcar | Flex 40% | 150K: 4 payouts, as in the plan at Lucid                                        3.66 ->   2.93    50.65 ->  43.68
+Bulenox | Momentum, end of day | 25K: list price                                                    2.89 ->   1.72     5.47 ->   4.66
+Bulenox | Momentum, end of day | 50K: list price                                                    4.44 ->   2.81    11.81 ->  10.67
+Bulenox | Momentum, end of day | 100K: list price                                                   2.47 ->   1.43    13.04 ->  10.78
+Bulenox | Momentum, end of day | 150K: list price                                                   2.38 ->   1.36    18.47 ->  15.14
+Elite Trader Funding | static | 25K: the code covers every month                                   -0.14 ->  -0.13    -0.97 ->  -0.84
+Elite Trader Funding | static | 50K: the code covers every month                                    0.20 ->   0.22     1.54 ->   1.69
+Elite Trader Funding | end of day | 50K: the code covers every month                                0.45 ->   0.46     3.03 ->   3.07
+Elite Trader Funding | end of day | 100K: the code covers every month                               0.50 ->   0.51     5.09 ->   5.14
+Elite Trader Funding | intraday | 50K: the code covers every month                                 -0.09 ->  -0.09    -0.69 ->  -0.69
+Elite Trader Funding | end of day | 50K: list price                                                 0.45 ->  -0.64     3.03 -> -17.19
+Elite Trader Funding | end of day | 100K: list price                                                0.50 ->  -0.64     5.09 -> -26.67
+Goat Funded Futures | GOAT Daily | 25K: 5 payouts                                                   7.70 ->   1.88    18.62 ->   7.21
+Goat Funded Futures | GOAT Daily | 50K: 5 payouts                                                   9.91 ->   2.62    35.29 ->  14.90
+Goat Funded Futures | GOAT Daily | 100K: 5 payouts                                                  5.20 ->   1.12    39.68 ->  12.32
+Goat Funded Futures | GOAT Daily | 150K: 5 payouts                                                  3.88 ->   1.13    49.11 ->  17.86
+Goat Funded Futures | Static | 5K: 5 payouts                                                        0.93 ->   0.90     0.08 ->   0.08
+Goat Funded Futures | Static | 10K: 5 payouts                                                       3.35 ->   2.73     4.57 ->   4.33
+Goat Funded Futures | Static | 25K: 5 payouts                                                       2.38 ->   1.50    26.58 ->  20.38
+Goat Funded Futures | GOAT Daily | 25K: list price                                                  7.70 ->   2.53    18.62 ->  15.07
+Goat Funded Futures | GOAT Daily | 50K: list price                                                  9.91 ->   3.41    35.29 ->  30.04
+Goat Funded Futures | GOAT Daily | 100K: list price                                                 5.20 ->   1.50    39.68 ->  28.35
+Goat Funded Futures | GOAT Daily | 150K: list price                                                 3.88 ->   0.96    49.11 ->  30.26
+Goat Funded Futures | Static | 5K: list price                                                       0.93 ->  -0.23     0.08 ->  -0.05
+Goat Funded Futures | Static | 10K: list price                                                      3.35 ->   0.74     4.57 ->   2.43
+Goat Funded Futures | Static | 25K: list price                                                      2.38 ->   0.35    26.58 ->   9.83
+Alpha Futures | Static | 5K: list price                                                            -0.45 ->  -0.73    -0.03 ->  -0.09
+Alpha Futures | Static | 10K: list price                                                            4.40 ->   1.70     1.91 ->   1.47
+Alpha Futures | Static | 15K: list price                                                            6.45 ->   2.72    17.87 ->  14.93
+Alpha Futures | Daily | 50K: list price                                                             0.49 ->   0.04     9.36 ->   1.20
+Earn2Trade | Gauntlet Mini | 50K: list price                                                        2.02 ->   0.84    19.52 ->  13.32
+TradersLaunch | Premium | 100K: list price                                                          1.37 ->   0.66    10.68 ->   7.34
+TradersLaunch | Premium | 200K: list price                                                          1.36 ->   0.65    21.15 ->  14.49
+TradersLaunch | Premium | 300K: list price                                                          0.78 ->   0.25    24.64 ->  11.15
+TradersLaunch | Rapid | 25K: no best-day rule                                                       0.09 ->   0.19     0.19 ->   0.38
+TradersLaunch | Premium | 100K: 5 payouts                                                           1.37 ->   0.92    10.68 ->   7.65
+TradersLaunch | Premium | 200K: 5 payouts                                                           1.36 ->   0.65    21.15 ->  11.11
+TradersLaunch | Premium | 300K: 5 payouts                                                           0.78 ->   0.26    24.64 ->   9.01
+TradersLaunch | Premium, 60% split | 100K: 5 payouts                                                1.85 ->   1.31     9.01 ->   6.80
+TradersLaunch | Premium, 60% split | 200K: 5 payouts                                                1.66 ->   0.86    17.18 ->   9.78
+TradersLaunch | Premium, 60% split | 300K: 5 payouts                                                1.01 ->   0.42    21.12 ->   9.69
+Legends | Elite 40% | 50K: list price                                                               4.59 ->   3.19    11.94 ->  11.08
+Legends | Elite 40% | 100K: list price                                                              3.04 ->   2.03    17.25 ->  15.36
+Legends | Elite 40% | 150K: list price                                                              2.91 ->   1.93    22.42 ->  19.85
+Goat Funded Futures | end of day | 50K: list price                                                 30.30 ->  11.47    10.51 ->   9.99
+Goat Funded Futures | end of day | 100K: list price                                                17.14 ->   6.28    14.48 ->  13.22
+Goat Funded Futures | end of day | 150K: list price                                                17.96 ->   6.59    19.90 ->  18.23
+Goat Funded Futures | Flex, daily limit | 50K: list price                                          57.05 ->  22.15    37.76 ->  36.76
+Goat Funded Futures | Flex, daily limit | 100K: list price                                         26.99 ->  10.18    43.64 ->  41.21
+Goat Funded Futures | Flex, daily limit | 150K: list price                                         40.60 ->  15.62    65.28 ->  62.86
+DayTraders | static | 25K: list price x 10                                                          1.49 ->  -0.74     2.78 -> -13.50
+DayTraders | static | 50K: list price x 10                                                          0.54 ->  -0.84     1.80 -> -27.48
+DayTraders | static | 100K: list price x 10                                                         0.73 ->  -0.83     3.64 -> -40.83
+DayTraders | static | 150K: list price x 10                                                         1.57 ->  -0.74     8.03 -> -37.36
+Take Profit Trader | end of day | 25K: list price                                                   1.90 ->   0.35    11.95 ->   4.74
+Take Profit Trader | end of day | 50K: list price                                                   3.42 ->   1.19    28.83 ->  20.25
+Take Profit Trader | end of day | 150K: list price                                                  2.09 ->   0.73    52.26 ->  32.61
+BluSky | Launch | 50K: half price (a new customer's first account)                                  3.04 ->   4.83    24.19 ->  26.63
+BluSky | Launch | 100K: half price (a new customer's first account)                                 1.19 ->   2.33    13.21 ->  17.01
+BluSky | Launch | 50K: all profit is paid at the call-up                                            3.04 ->   5.03    24.19 ->  40.06
+BluSky | Launch | 100K: all profit is paid at the call-up                                           1.19 ->   3.11    13.21 ->  34.42
+BluSky | Launch | 50K: caps of accounts bought before Dec 18                                        3.04 ->   3.31    24.19 ->  27.07
+BluSky | Launch | 100K: caps of accounts bought before Dec 18                                       1.19 ->   1.66    13.21 ->  18.84
+BluSky | Launch | 50K: no call-up                                                                   3.04 ->   7.73    24.19 ->  53.48
+BluSky | Launch | 100K: no call-up                                                                  1.19 ->   6.53    13.21 ->  59.84
+BluSky | Propel | 25K: all profit is paid at the call-up                                            3.57 ->   3.82    23.87 ->  25.51
+BluSky | Propel | 50K: all profit is paid at the call-up                                            2.46 ->   4.17    22.87 ->  38.74
+BluSky | Propel | 100K: all profit is paid at the call-up                                           0.43 ->   1.69     7.35 ->  28.56
+BluSky | Orbit | 50K: all profit is paid at the call-up                                             0.12 ->   3.27     1.42 ->  39.80
+BluSky | Orbit | 100K: all profit is paid at the call-up                                           -0.36 ->   2.04    -8.35 ->  46.88
+BluSky | Orbit | 150K: all profit is paid at the call-up                                           -0.57 ->   1.88   -20.57 ->  67.59
+Lvlup | Account, monthly | 25K: list price                                                         18.24 ->  13.20    17.71 ->  17.37
+Lvlup | Account, monthly | 50K: list price                                                         30.43 ->  22.10    43.54 ->  43.02
+Lvlup | Account, monthly | 100K: list price                                                        28.76 ->  20.60    84.44 ->  83.33
+Lvlup | Account, monthly | 150K: list price                                                        36.32 ->  25.45   133.56 -> 132.05
+Lvlup | Account, monthly | 25K: the code covers every month                                        18.24 ->  18.28    17.71 ->  17.71
+Lvlup | Account, monthly | 50K: the code covers every month                                        30.43 ->  30.59    43.54 ->  43.54
+Lvlup | Account, monthly | 100K: the code covers every month                                       28.76 ->  28.91    84.44 ->  84.45
+Lvlup | Account, monthly | 150K: the code covers every month                                       36.32 ->  36.44   133.56 -> 133.57
+Lvlup | Account, one-time | 25K: list price                                                        11.19 ->   7.88    17.15 ->  16.58
+Lvlup | Account, one-time | 50K: list price                                                        18.89 ->  13.38    42.71 ->  41.84
+Lvlup | Account, one-time | 100K: list price                                                       18.30 ->  12.85    82.85 ->  81.07
+Lvlup | Account, one-time | 150K: list price                                                       24.09 ->  16.74   131.77 -> 129.50
+FTMO Futures | Growth | 50K: list price                                                            40.96 ->  32.63    22.56 ->  22.42
+FTMO Futures | Growth | 100K: list price                                                           15.85 ->  15.85    23.97 ->  23.97
+FTMO Futures | Growth | 150K: list price                                                           21.20 ->  21.20    38.14 ->  38.14
+FTMO Futures | Growth | 50K: the code covers every month                                           40.96 ->  41.04    22.56 ->  22.57
+FTMO Futures | Growth | 100K: the code covers every month                                          15.85 ->  15.85    23.97 ->  23.97
+FTMO Futures | Growth | 150K: the code covers every month                                          21.20 ->  21.20    38.14 ->  38.14
+FTMO Futures | Pro | 50K: list price                                                               92.23 ->  74.87    55.92 ->  55.79
+FTMO Futures | Pro | 100K: list price                                                              52.01 ->  52.01    63.86 ->  63.86
+FTMO Futures | Pro | 150K: list price                                                              51.72 ->  51.72    88.42 ->  88.42
+FTMO Futures | Pro | 50K: the code covers every month                                              92.23 ->  93.84    55.92 ->  55.93
+FTMO Futures | Pro | 100K: the code covers every month                                             52.01 ->  52.01    63.86 ->  63.86
+FTMO Futures | Pro | 150K: the code covers every month                                             51.72 ->  51.72    88.42 ->  88.42
+Aqua Futures | Flex 40% | 25K: list price                                                          20.91 ->  14.47    22.40 ->  21.96
+Aqua Futures | Flex 40% | 50K: list price                                                          28.62 ->  19.76    44.76 ->  44.09
+Aqua Futures | Flex 40% | 100K: list price                                                         17.49 ->  11.98    52.58 ->  51.31
+Aqua Futures | Flex 40% | 150K: list price                                                         26.61 ->  18.34    81.30 ->  79.99
+Aqua Futures | Flex 50% | 25K: list price                                                          19.58 ->  13.38    22.70 ->  22.20
+Aqua Futures | Flex 50% | 50K: list price                                                          23.07 ->  15.90    44.72 ->  43.90
+Aqua Futures | Flex 50% | 100K: list price                                                         13.68 ->   9.26    52.28 ->  50.64
+Aqua Futures | Flex 50% | 150K: list price                                                         22.90 ->  15.74    81.62 ->  80.09
+Aqua Futures | Bolt | 25K: list price                                                               5.41 ->   3.51     5.61 ->   5.17
+Aqua Futures | Bolt | 50K: list price                                                              10.02 ->   6.75    17.22 ->  16.50
+Aqua Futures | Bolt | 100K: list price                                                             10.17 ->   6.82    25.15 ->  24.09
+Aqua Futures | Bolt | 150K: list price                                                              7.94 ->   5.26    30.90 ->  29.24
+Funded Family One | RAW | 50K: list price                                                          47.87 ->  38.09    34.00 ->  33.82
+Goat Funded Futures | Flex | 50K: list price                                                       34.11 ->  13.02    35.94 ->  34.35
+Goat Funded Futures | Flex | 100K: list price                                                      25.22 ->   9.47    47.00 ->  44.20
+Goat Funded Futures | Flex | 150K: list price                                                      30.62 ->  11.64    67.52 ->  64.21
+Legends | Elite 40% | 50K: 2 payouts                                                                4.59 ->   3.02    11.94 ->  10.88
+Legends | Elite 40% | 100K: 2 payouts                                                               3.04 ->   1.91    17.25 ->  14.57
+Legends | Elite 40% | 150K: 2 payouts                                                               2.91 ->   1.77    22.42 ->  18.48
+Legends | Elite 50% | 50K: 2 payouts                                                                2.76 ->   1.83    14.99 ->  12.63
+Legends | Elite 50% | 100K: 2 payouts                                                               1.89 ->   1.14    20.15 ->  15.43
+Legends | Elite 50% | 150K: 2 payouts                                                               1.66 ->   0.89    24.36 ->  16.79
+Legends | Elite 40% | 50K: 35% off                                                                  4.59 ->   5.45    11.94 ->  12.29
+Legends | Elite 40% | 100K: 35% off                                                                 3.04 ->   3.66    17.25 ->  18.01
+Legends | Elite 40% | 150K: 35% off                                                                 2.91 ->   3.51    22.42 ->  23.45
+Legends | Elite 50% | 50K: 35% off                                                                  2.76 ->   3.34    14.99 ->  15.71
+Legends | Elite 50% | 100K: 35% off                                                                 1.89 ->   2.33    20.15 ->  21.60
+Legends | Elite 50% | 150K: 35% off                                                                 1.66 ->   2.07    24.36 ->  26.32
+Legends | Elite 50% | 50K: list price                                                               2.76 ->   1.82    14.99 ->  13.18
+Legends | Elite 50% | 100K: list price                                                              1.89 ->   1.17    20.15 ->  16.53
+Legends | Elite 50% | 150K: list price                                                              1.66 ->   0.99    24.36 ->  19.46
+Legends | Apprentice | 50K: list price                                                              3.25 ->   2.47     6.51 ->   6.06
+Legends | Apprentice | 100K: list price                                                             3.22 ->   2.31    10.89 ->   9.97
+Legends | Apprentice | 150K: list price                                                             3.67 ->   2.64    16.01 ->  14.78
+Legends | Apprentice | 50K: the code covers every month                                             3.25 ->   3.25     6.51 ->   6.51
+Legends | Apprentice | 100K: the code covers every month                                            3.22 ->   3.22    10.89 ->  10.90
+Legends | Apprentice | 150K: the code covers every month                                            3.67 ->   3.67    16.01 ->  16.01
+Legends | Apprentice | 50K: renewals 25% off                                                        3.25 ->   3.25     6.51 ->   6.51
+Legends | Apprentice | 100K: renewals 25% off                                                       3.22 ->   3.22    10.89 ->  10.90
+Legends | Apprentice | 150K: renewals 25% off                                                       3.67 ->   3.67    16.01 ->  16.01
+Legends | Apprentice | 50K: activation before Dec 23                                                3.25 ->   3.97     6.51 ->   6.80
+Legends | Apprentice | 100K: activation before Dec 23                                               3.22 ->   3.73    10.89 ->  11.26
+Legends | Apprentice | 150K: activation before Dec 23                                               3.67 ->   4.21    16.01 ->  16.46
+Legends | Apprentice | 50K: held through news                                                       3.25 ->   3.26     6.51 ->   6.75
+Legends | Apprentice | 100K: held through news                                                      3.22 ->   3.19    10.89 ->  11.28
+Legends | Apprentice | 150K: held through news                                                      3.67 ->   3.66    16.01 ->  16.45
+Legends | Apprentice | 50K: 2 payouts                                                               3.25 ->   1.96     6.51 ->   5.72
+Legends | Apprentice | 100K: 2 payouts                                                              3.22 ->   1.93    10.89 ->   9.51
+Legends | Apprentice | 150K: 2 payouts                                                              3.67 ->   2.21    16.01 ->  14.00
+Top One Futures | Elite Daily | 25K: one-time price of another list                                 2.18 ->   1.77    10.52 ->   9.80
+Top One Futures | Elite Daily | 50K: one-time price of another list                                 3.46 ->   2.83    21.82 ->  20.78
+Top One Futures | Elite Daily | 100K: one-time price of another list                                1.16 ->   0.88    15.21 ->  13.27
+Top One Futures | Elite Daily | 150K: one-time price of another list                                1.04 ->   0.87    18.62 ->  16.97
+Top One Futures | Elite Daily | 25K: list price                                                     2.18 ->   0.48    10.52 ->   4.97
+Top One Futures | Elite Daily | 50K: list price                                                     3.46 ->   1.06    21.82 ->  14.47
+Top One Futures | Elite Daily | 100K: list price                                                    1.16 ->   0.01    15.21 ->   0.18
+Top One Futures | Elite Daily | 150K: list price                                                    1.04 ->  -0.03    18.62 ->  -0.96
+Top One Futures | Elite Daily | 25K: the code covers every month                                    2.18 ->   2.29    10.52 ->  10.68
+Top One Futures | Elite Daily | 50K: the code covers every month                                    3.46 ->   3.58    21.82 ->  21.98
+Top One Futures | Elite Daily | 100K: the code covers every month                                   1.16 ->   1.24    15.21 ->  15.65
+Top One Futures | Elite Daily | 150K: the code covers every month                                   1.04 ->   1.17    18.62 ->  19.67
+Blueberry | Ascent | 25K: floor stops at +100                                                      -0.01 ->  21.77    -0.03 ->   9.74
+Blueberry | Ascent | 50K: floor stops at +100                                                       0.05 ->  23.70     0.46 ->  16.70
+Blueberry | Ascent | 100K: floor stops at +100                                                     -0.08 ->  19.43    -1.13 ->  23.99
+Blueberry | Ascent | 150K: floor stops at +100                                                     -0.18 ->  19.71    -4.56 ->  36.22
+Blueberry | Accelerated | 25K: floor stops at +100                                                 -0.98 ->   6.43    -6.21 ->   3.95
+Blueberry | Accelerated | 50K: floor stops at +100                                                 -0.97 ->   7.30    -9.05 ->   6.61
+Blueberry | Accelerated | 100K: floor stops at +100                                                -0.97 ->   6.25   -17.98 ->   9.72
+Blueberry | Accelerated | 150K: floor stops at +100                                                -0.99 ->   5.97   -33.12 ->  14.52
+Blueberry | Ascent | 25K: list price                                                               -0.01 ->  -0.60    -0.03 ->  -7.16
+Blueberry | Ascent | 50K: list price                                                                0.05 ->  -0.58     0.46 -> -12.47
+Blueberry | Ascent | 100K: list price                                                              -0.08 ->  -0.63    -1.13 -> -23.60
+Blueberry | Ascent | 150K: list price                                                              -0.18 ->  -0.67    -4.56 -> -43.51
+Blueberry | Ascent | 25K: 5 payouts                                                                -0.01 ->  -0.01    -0.03 ->  -0.03
+Blueberry | Ascent | 50K: 5 payouts                                                                 0.05 ->   0.05     0.46 ->   0.46
+Blueberry | Ascent | 100K: 5 payouts                                                               -0.08 ->  -0.08    -1.13 ->  -1.13
+Blueberry | Ascent | 150K: 5 payouts                                                               -0.18 ->  -0.18    -4.56 ->  -4.56
+Funded Family One | Velocity | 25K: floor stops at the start                                       -0.52 ->  24.27    -2.78 ->  14.14
+Funded Family One | Velocity | 50K: floor stops at the start                                       -0.43 ->  38.84    -2.94 ->  23.57
+Funded Family One | Velocity | 100K: floor stops at the start                                      -0.67 ->  27.45    -9.83 ->  35.89
+Funded Family One | Velocity | 150K: floor stops at the start                                      -0.64 ->  26.41   -13.51 ->  48.19
+Funded Family One | RAW | 50K: floor stays after a payout                                          47.87 ->  68.81    34.00 ->  34.47
+Funded Family One | Premier+ | 50K: no best-day rule when funded                                   15.39 ->  15.50    15.40 ->  51.45
+Funded Family One | Premier+ | 100K: no best-day rule when funded                                  12.15 ->  18.48    19.64 ->  75.75
+Funded Family One | Premier+ | 50K: funded: the floor follows the open profit                      15.39 ->  10.24    15.40 ->  14.55
+Funded Family One | Premier+ | 100K: funded: the floor follows the open profit                     12.15 ->   9.16    19.64 ->  18.90
+Funded Family One | Velocity | 25K: price of the first five                                        -0.52 ->  -0.05    -2.78 ->  -0.12
+Funded Family One | Velocity | 50K: price of the first five                                        -0.43 ->   0.14    -2.94 ->   0.48
+Funded Family One | Velocity | 100K: price of the first five                                       -0.67 ->  -0.35    -9.83 ->  -2.54
+Funded Family One | Velocity | 150K: price of the first five                                       -0.64 ->  -0.29   -13.51 ->  -3.00
+Funded Family One | Prime | 50K: price of the first five                                           23.98 ->  35.08    19.94 ->  20.19
+Funded Family One | Prime | 100K: price of the first five                                          18.55 ->  27.22    28.59 ->  29.06
+Funded Family One | Premier+ | 50K: price of the first five                                        15.39 ->  22.61    15.40 ->  15.71
+Funded Family One | Premier+ | 100K: price of the first five                                       12.15 ->  17.92    19.64 ->  20.14
+Funded Family One | Velocity | 25K: the code covers every month                                    -0.52 ->  -0.52    -2.78 ->  -2.78
+Funded Family One | Velocity | 50K: the code covers every month                                    -0.43 ->  -0.43    -2.94 ->  -2.94
+Funded Family One | Velocity | 100K: the code covers every month                                   -0.67 ->  -0.67    -9.83 ->  -9.83
+Funded Family One | Velocity | 150K: the code covers every month                                   -0.64 ->  -0.64   -13.51 -> -13.51
+Funded Family One | Prime | 50K: the code covers every month                                       23.98 ->  23.99    19.94 ->  19.94
+Funded Family One | Prime | 100K: the code covers every month                                      18.55 ->  18.55    28.59 ->  28.59
+Funded Family One | Premier+ | 50K: the code covers every month                                    15.39 ->  15.42    15.40 ->  15.40
+Funded Family One | Premier+ | 100K: the code covers every month                                   12.15 ->  12.18    19.64 ->  19.64
+Funded Family One | RAW | 50K: 5 payouts                                                           47.87 ->   6.53    34.00 ->  26.81
+FundedHero | ONE, 1 step | 25K: no payout limit, no fee                                             0.06 ->   0.12     0.42 ->   0.83
+FundedHero | ONE, 1 step | 50K: no payout limit, no fee                                             0.42 ->   0.49     3.66 ->   4.31
+FundedHero | ONE, 1 step | 75K: no payout limit, no fee                                            -0.12 ->  -0.08    -1.60 ->  -1.00
+FundedHero | ONE, 1 step | 100K: no payout limit, no fee                                           -0.01 ->   0.04    -0.19 ->   0.59
+FundedHero | ONE, 1 step | 150K: no payout limit, no fee                                            0.03 ->   0.09     0.61 ->   1.66
+FundedHero | ZERO, 1 step | 25K: no payout limit, no fee                                            0.51 ->   0.60     2.92 ->   3.40
+FundedHero | ZERO, 1 step | 50K: no payout limit, no fee                                            0.43 ->   0.51     4.59 ->   5.39
+FundedHero | ZERO, 1 step | 75K: no payout limit, no fee                                            0.01 ->   0.07     0.21 ->   0.99
+FundedHero | ZERO, 1 step | 100K: no payout limit, no fee                                          -0.05 ->   0.00    -0.95 ->   0.04
+FundedHero | ZERO, 1 step | 150K: no payout limit, no fee                                           0.03 ->   0.08     0.74 ->   2.07
+FundedHero | ONE, 2 steps | 50K: no payout limit, no fee                                            0.58 ->   0.66     4.88 ->   5.58
+FundedHero | ONE, 2 steps | 75K: no payout limit, no fee                                            0.08 ->   0.13     0.81 ->   1.41
+FundedHero | ONE, 2 steps | 100K: no payout limit, no fee                                           0.06 ->   0.12     0.80 ->   1.49
+FundedHero | ONE, 2 steps | 150K: no payout limit, no fee                                           0.63 ->   0.74     8.92 ->  10.46
+FundedHero | ONE, 2 steps | 200K: no payout limit, no fee                                           0.34 ->   0.43     5.90 ->   7.31
+FundedHero | ZERO, 2 steps | 50K: no payout limit, no fee                                           1.70 ->   1.85    13.89 ->  15.06
+FundedHero | ZERO, 2 steps | 75K: no payout limit, no fee                                           0.53 ->   0.61     5.59 ->   6.44
+FundedHero | ZERO, 2 steps | 100K: no payout limit, no fee                                          0.45 ->   0.52     5.82 ->   6.82
+FundedHero | ZERO, 2 steps | 150K: no payout limit, no fee                                          1.91 ->   2.15    26.27 ->  29.34
+FundedHero | ZERO, 2 steps | 200K: no payout limit, no fee                                          1.25 ->   1.40    21.31 ->  23.80
+FundedHero | X | 25K: no payout limit, no fee                                                       0.77 ->   0.87     4.57 ->   5.14
+FundedHero | X | 50K: no payout limit, no fee                                                       0.76 ->   0.85     8.90 ->  10.03
+FundedHero | X | 100K: no payout limit, no fee                                                      0.05 ->   0.11     1.27 ->   2.77
+FundedHero | X | 150K: no payout limit, no fee                                                     -0.13 ->  -0.07    -4.90 ->  -2.87
+FundedHero | ZERO, 2 steps | 50K: list price                                                        1.70 ->  -0.05    13.89 ->  -1.24
+FundedHero | ZERO, 2 steps | 75K: list price                                                        0.53 ->  -0.47     5.59 -> -14.05
+FundedHero | ZERO, 2 steps | 100K: list price                                                       0.45 ->  -0.49     5.82 -> -18.46
+FundedHero | ZERO, 2 steps | 150K: list price                                                       1.91 ->   0.02    26.27 ->   0.79
+FundedHero | ZERO, 2 steps | 200K: list price                                                       1.25 ->  -0.21    21.31 -> -10.46
+FundedHero | ONE, 2 steps | 50K: list price                                                         0.58 ->  -0.11     4.88 ->  -1.66
+FundedHero | ONE, 2 steps | 75K: list price                                                         0.08 ->  -0.47     0.81 -> -10.29
+FundedHero | ONE, 2 steps | 100K: list price                                                        0.06 ->  -0.51     0.80 -> -13.78
+FundedHero | ONE, 2 steps | 150K: list price                                                        0.63 ->  -0.28     8.92 ->  -9.00
+FundedHero | ONE, 2 steps | 200K: list price                                                        0.34 ->  -0.43     5.90 -> -17.76
+FundedHero | X | 25K: list price                                                                    0.77 ->  -0.38     4.57 ->  -6.41
+FundedHero | X | 50K: list price                                                                    0.76 ->  -0.39     8.90 -> -12.97
+FundedHero | X | 100K: list price                                                                   0.05 ->  -0.63     1.27 -> -45.21
+FundedHero | X | 150K: list price                                                                  -0.13 ->  -0.69    -4.90 -> -77.14
+FunderPro | Beginner | 50K: 5 payouts                                                              24.26 ->   5.18    10.56 ->   9.11
+FunderPro | Beginner | 100K: 5 payouts                                                             13.99 ->   3.15    18.29 ->  14.12
+FunderPro | Beginner | 150K: 5 payouts                                                             18.87 ->   3.60    33.05 ->  25.09
+FunderPro | Mid-Level | 50K: 5 payouts                                                             45.02 ->   6.80    38.09 ->  21.96
+FunderPro | Mid-Level | 100K: 5 payouts                                                            25.92 ->   5.28    50.50 ->  33.71
+FunderPro | Mid-Level | 150K: 5 payouts                                                            34.96 ->   6.07    90.91 ->  58.31
+FunderPro | Mid-Level | 200K: 5 payouts                                                            32.90 ->   5.73   119.91 ->  76.62
+FunderPro | Professional | 50K: 5 payouts                                                           4.31 ->   3.84    42.19 ->  39.77
+FunderPro | Professional | 100K: 5 payouts                                                          3.69 ->   2.56    57.57 ->  47.12
+FunderPro | Professional | 150K: 5 payouts                                                         10.83 ->   3.15    99.36 ->  68.21
+FunderPro | Professional | 200K: 5 payouts                                                         14.25 ->   3.29   105.42 ->  76.18
+FunderPro | Mid-Level | 50K: 50% of all profit                                                     45.02 ->  11.99    38.09 ->  54.17
+FunderPro | Mid-Level | 100K: 50% of all profit                                                    25.92 ->   7.53    50.50 ->  69.21
+FunderPro | Mid-Level | 150K: 50% of all profit                                                    34.96 ->   8.14    90.91 -> 109.84
+FunderPro | Mid-Level | 200K: 50% of all profit                                                    32.90 ->   7.10   119.91 -> 137.94
+FunderPro | Beginner | 50K: held through news                                                      24.26 ->  24.61    10.56 ->  10.64
+FunderPro | Beginner | 100K: held through news                                                     13.99 ->  14.37    18.29 ->  18.81
+FunderPro | Beginner | 150K: held through news                                                     18.87 ->  18.94    33.05 ->  33.79
+Futureify | Flex | 50K: floor stops at the start                                                   10.02 ->  21.38    16.89 ->  18.90
+Futureify | Flex | 100K: floor stops at the start                                                   8.16 ->  16.90    21.58 ->  24.02
+Futureify | Flex | 150K: floor stops at the start                                                   5.42 ->  11.52    23.91 ->  27.42
+Futureify | Flex | 50K: list price                                                                 10.02 ->   6.16    16.89 ->  15.97
+Futureify | Flex | 100K: list price                                                                 8.16 ->   4.96    21.58 ->  20.16
+Futureify | Flex | 150K: list price                                                                 5.42 ->   3.17    23.91 ->  21.54
+Futureify | Flex | 50K: 5 payouts                                                                  10.02 ->   2.30    16.89 ->  11.08
+Futureify | Flex | 100K: 5 payouts                                                                  8.16 ->   1.64    21.58 ->  13.02
+Futureify | Flex | 150K: 5 payouts                                                                  5.42 ->   0.92    23.91 ->  11.90
+FuturesElite | Elite | 25K: no daily limit, 50%                                                     4.20 ->   4.47    13.91 ->  14.97
+FuturesElite | Elite | 50K: no daily limit, 50%                                                     4.93 ->   4.39    28.15 ->  27.79
+FuturesElite | Elite | 100K: no daily limit, 50%                                                    2.34 ->   2.20    31.18 ->  31.82
+FuturesElite | Elite | 150K: no daily limit, 50%                                                    3.12 ->   2.82    49.28 ->  49.59
+FuturesElite | Elite | 25K: list price                                                              4.20 ->   2.64    13.91 ->  12.49
+FuturesElite | Elite | 50K: list price                                                              4.93 ->   3.15    28.15 ->  25.70
+FuturesElite | Elite | 100K: list price                                                             2.34 ->   1.34    31.18 ->  25.48
+FuturesElite | Elite | 150K: list price                                                             3.12 ->   1.89    49.28 ->  42.52
+FuturesElite | Prime | 25K: 40% of the profit                                                      -1.00 ->   7.40    -0.33 ->  10.60
+FuturesElite | Prime | 50K: 40% of the profit                                                      -1.00 ->   6.18    -0.71 ->  19.10
+FuturesElite | Prime | 100K: 40% of the profit                                                     -1.00 ->   4.12    -1.26 ->  22.13
+FuturesElite | Prime | 150K: 40% of the profit                                                     -1.00 ->   4.02    -1.51 ->  28.35
+FuturesElite | Prime | 25K: no payout limit                                                        -1.00 ->  -1.00    -0.33 ->  -0.33
+FuturesElite | Prime | 50K: no payout limit                                                        -1.00 ->  -1.00    -0.71 ->  -0.71
+FuturesElite | Prime | 100K: no payout limit                                                       -1.00 ->  -1.00    -1.26 ->  -1.26
+FuturesElite | Prime | 150K: no payout limit                                                       -1.00 ->  -1.00    -1.51 ->  -1.51
+FuturesElite | Nitro | 25K: no payout limit                                                         1.19 ->   1.88     9.47 ->  13.83
+FuturesElite | Nitro | 50K: no payout limit                                                         1.63 ->   3.05    17.46 ->  29.19
+FuturesElite | Nitro | 100K: no payout limit                                                        1.02 ->   2.36    19.97 ->  40.79
+FuturesElite | Nitro | 150K: no payout limit                                                        0.87 ->   2.64    23.77 ->  61.71
+Lvlup | Starter | 25K: floor stops at the start                                                     0.06 ->   4.79     0.33 ->   7.53
+Lvlup | Starter | 50K: floor stops at the start                                                     0.48 ->   7.63     3.90 ->  16.67
+Lvlup | Starter | 100K: floor stops at the start                                                   -0.20 ->   3.93    -3.13 ->  17.79
+Lvlup | Starter | 150K: floor stops at the start                                                   -0.31 ->   3.82    -6.45 ->  23.89
+Lvlup | Starter | 25K: list price                                                                   0.06 ->  -0.36     0.33 ->  -3.41
+Lvlup | Starter | 50K: list price                                                                   0.48 ->  -0.11     3.90 ->  -1.57
+Lvlup | Starter | 100K: list price                                                                 -0.20 ->  -0.52    -3.13 -> -13.52
+Lvlup | Starter | 150K: list price                                                                 -0.31 ->  -0.58    -6.45 -> -20.45
+Lvlup | Account, monthly | 25K: 5 payouts                                                          18.24 ->   6.15    17.71 ->  15.54
+Lvlup | Account, monthly | 50K: 5 payouts                                                          30.43 ->   8.49    43.54 ->  38.15
+Lvlup | Account, monthly | 100K: 5 payouts                                                         28.76 ->   8.60    84.44 ->  74.13
+Lvlup | Account, monthly | 150K: 5 payouts                                                         36.32 ->  10.18   133.56 -> 117.85
+OneUp | 10 days | 25K: end of day                                                                   5.63 ->   9.32    30.53 ->  38.94
+OneUp | 10 days | 50K: end of day                                                                   6.42 ->  11.39    46.49 ->  61.29
+OneUp | 10 days | 100K: end of day                                                                  2.81 ->   5.44    48.91 ->  69.02
+OneUp | 10 days | 150K: end of day                                                                  3.41 ->   6.11    70.03 ->  92.80
+OneUp | 10 days | 25K: nothing more on passing                                                      5.63 ->   8.46    30.53 ->  32.15
+OneUp | 10 days | 50K: nothing more on passing                                                      6.42 ->   8.98    46.49 ->  48.35
+OneUp | 10 days | 100K: nothing more on passing                                                     2.81 ->   3.79    48.91 ->  52.44
+OneUp | 10 days | 150K: nothing more on passing                                                     3.41 ->   4.51    70.03 ->  74.14
+OneUp | Pro, 5 days | 25K: end of day                                                               3.31 ->   5.71    31.11 ->  40.24
+OneUp | Pro, 5 days | 50K: end of day                                                               3.84 ->   7.08    48.17 ->  64.18
+OneUp | Pro, 5 days | 100K: end of day                                                              1.54 ->   3.29    44.91 ->  68.63
+OneUp | Pro, 5 days | 150K: end of day                                                              1.91 ->   3.70    66.36 ->  92.99
+Papaya | One | 25K: held through news                                                              -0.23 ->  -0.23    -1.69 ->  -1.70
+Papaya | One | 50K: held through news                                                               0.29 ->   0.34     2.51 ->   2.98
+Papaya | One | 100K: held through news                                                             -0.30 ->  -0.25    -6.10 ->  -5.20
+Papaya | One | 150K: held through news                                                             -0.05 ->  -0.00    -1.24 ->  -0.03
+Papaya | Signature | 25K: held through news                                                        -0.68 ->  -0.69    -4.32 ->  -4.48
+Papaya | Signature | 50K: held through news                                                        -0.06 ->  -0.05    -0.48 ->  -0.41
+Papaya | Signature | 100K: held through news                                                       -0.22 ->  -0.20    -3.63 ->  -3.29
+Papaya | Signature | 150K: held through news                                                        0.01 ->   0.02     0.24 ->   0.46
+Papaya | One | 25K: floor stops at the start                                                       -0.23 ->   3.80    -1.69 ->   7.97
+Papaya | One | 50K: floor stops at the start                                                        0.29 ->   7.53     2.51 ->  18.57
+Papaya | One | 100K: floor stops at the start                                                      -0.30 ->   4.33    -6.10 ->  26.17
+Papaya | One | 150K: floor stops at the start                                                      -0.05 ->   6.44    -1.24 ->  47.64
+Papaya | Signature | 25K: floor stops at the start                                                 -0.68 ->   3.91    -4.32 ->   8.05
+Papaya | Signature | 50K: floor stops at the start                                                 -0.06 ->   9.04    -0.48 ->  20.37
+Papaya | Signature | 100K: floor stops at the start                                                -0.22 ->   5.71    -3.63 ->  26.93
+Papaya | Signature | 150K: floor stops at the start                                                 0.01 ->   8.59     0.24 ->  48.63
+Papaya | One | 25K: list price                                                                     -0.23 ->  -0.54    -1.69 ->  -6.54
+Papaya | One | 50K: list price                                                                      0.29 ->  -0.22     2.51 ->  -3.23
+Papaya | One | 100K: list price                                                                    -0.30 ->  -0.58    -6.10 -> -19.48
+Papaya | One | 150K: list price                                                                    -0.05 ->  -0.43    -1.24 -> -16.35
+Papaya | One | 25K: the code covers every month                                                    -0.23 ->  -0.23    -1.69 ->  -1.67
+Papaya | One | 50K: the code covers every month                                                     0.29 ->   0.29     2.51 ->   2.55
+Papaya | One | 100K: the code covers every month                                                   -0.30 ->  -0.30    -6.10 ->  -6.01
+Papaya | One | 150K: the code covers every month                                                   -0.05 ->  -0.05    -1.24 ->  -1.19
+Papaya | Signature | 25K: list price                                                               -0.68 ->  -0.81    -4.32 ->  -8.54
+Papaya | Signature | 50K: list price                                                               -0.06 ->  -0.44    -0.48 ->  -5.45
+Papaya | Signature | 100K: list price                                                              -0.22 ->  -0.53    -3.63 -> -14.46
+Papaya | Signature | 150K: list price                                                               0.01 ->  -0.39     0.24 -> -12.03
+Papaya | Signature | 25K: the code covers every month                                              -0.68 ->  -0.68    -4.32 ->  -4.30
+Papaya | Signature | 50K: the code covers every month                                              -0.06 ->  -0.06    -0.48 ->  -0.46
+Papaya | Signature | 100K: the code covers every month                                             -0.22 ->  -0.22    -3.63 ->  -3.56
+Papaya | Signature | 150K: the code covers every month                                              0.01 ->   0.02     0.24 ->   0.28
+Phoenix | Classic | 25K: floor stops at +100                                                        0.37 ->   3.13     1.74 ->  10.92
+Phoenix | Classic | 50K: floor stops at +100                                                        0.63 ->   3.18     4.34 ->  16.17
+Phoenix | Classic | 100K: floor stops at +100                                                      -0.01 ->   1.85    -0.12 ->  24.38
+Phoenix | Classic | 25K: list price                                                                 0.37 ->  -0.04     1.74 ->  -0.27
+Phoenix | Classic | 50K: list price                                                                 0.63 ->   0.14     4.34 ->   1.37
+Phoenix | Classic | 100K: list price                                                               -0.01 ->  -0.30    -0.12 ->  -7.90
+PropEd | Standard | 25K: floor stops at +100                                                       -0.40 ->   1.58    -3.18 ->   4.51
+PropEd | Standard | 50K: floor stops at +100                                                       -0.23 ->   2.69    -2.93 ->  11.09
+PropEd | Standard | 100K: floor stops at +100                                                      -0.35 ->   2.23    -7.17 ->  15.64
+PropEd | Standard | 150K: floor stops at +100                                                      -0.30 ->   2.33    -7.76 ->  20.15
+Rev One | Flex | 25K: 90% to you                                                                    1.29 ->   1.94     8.32 ->  12.54
+Rev One | Flex | 50K: 90% to you                                                                    2.11 ->   3.00    19.62 ->  27.88
+Rev One | Flex | 100K: 90% to you                                                                   2.29 ->   3.23    32.91 ->  46.42
+Rev One | Flex | 150K: 90% to you                                                                   1.05 ->   1.63    28.84 ->  44.95
+Rev One | Flex | 25K: floor stops at +100                                                           1.29 ->   3.40     8.32 ->  16.35
+Rev One | Flex | 50K: floor stops at +100                                                           2.11 ->   5.27    19.62 ->  36.60
+Rev One | Flex | 100K: floor stops at +100                                                          2.29 ->   4.49    32.91 ->  50.15
+Rev One | Flex | 150K: floor stops at +100                                                          1.05 ->   2.64    28.84 ->  55.54
+Rev One | Flex | 25K: 90% to you, floor stops at +100                                               1.29 ->   4.66     8.32 ->  22.40
+Rev One | Flex | 50K: 90% to you, floor stops at +100                                               2.11 ->   7.06    19.62 ->  49.05
+Rev One | Flex | 100K: 90% to you, floor stops at +100                                              2.29 ->   6.06    32.91 ->  67.68
+Rev One | Flex | 150K: 90% to you, floor stops at +100                                              1.05 ->   3.68    28.84 ->  77.42
+Shark | FLASH | 25K: 5 payouts                                                                      1.50 ->   0.98    11.22 ->   7.93
+Shark | FLASH | 50K: 5 payouts                                                                      2.72 ->   1.68    32.65 ->  22.52
+Shark | FLASH | 100K: 5 payouts                                                                     1.47 ->   0.73    34.49 ->  18.97
+Shark | FLASH | 150K: 5 payouts                                                                     2.42 ->   0.84    70.23 ->  29.78
+Shark | FLASH, daily limit | 25K: 5 payouts                                                         2.24 ->   1.57    12.94 ->   9.78
+Shark | FLASH, daily limit | 50K: 5 payouts                                                         3.54 ->   2.27    34.83 ->  24.96
+Shark | FLASH, daily limit | 100K: 5 payouts                                                        2.10 ->   1.17    39.26 ->  24.27
+Shark | FLASH, daily limit | 150K: 5 payouts                                                        3.20 ->   1.26    75.59 ->  36.34
+Shark | PACE 3 days | 25K: 5 payouts                                                                7.44 ->   1.41     8.61 ->   5.83
+Shark | PACE 3 days | 50K: 5 payouts                                                               13.64 ->   2.75    19.07 ->  15.17
+Shark | PACE 3 days | 100K: 5 payouts                                                               7.97 ->   1.24    23.90 ->  14.33
+Shark | PACE 3 days | 150K: 5 payouts                                                               8.51 ->   0.85    37.45 ->  17.11
+Shark | PACE 3 days, daily limit | 25K: 5 payouts                                                  11.60 ->   2.59     8.99 ->   7.20
+Shark | PACE 3 days, daily limit | 50K: 5 payouts                                                  21.31 ->   4.71    19.55 ->  17.07
+Shark | PACE 3 days, daily limit | 100K: 5 payouts                                                 13.60 ->   2.59    25.21 ->  18.35
+Shark | PACE 3 days, daily limit | 150K: 5 payouts                                                 11.60 ->   1.45    38.53 ->  22.03
+Shark | PACE 2 days | 25K: 5 payouts                                                                6.43 ->   1.12     8.53 ->   5.44
+Shark | PACE 2 days | 50K: 5 payouts                                                               10.20 ->   1.87    18.66 ->  13.53
+Shark | PACE 2 days | 100K: 5 payouts                                                               6.37 ->   0.84    23.43 ->  12.18
+Shark | PACE 2 days | 150K: 5 payouts                                                               6.58 ->   0.48    36.53 ->  12.32
+Shark | PACE 2 days, daily limit | 25K: 5 payouts                                                  10.59 ->   2.30     9.01 ->   7.18
+Shark | PACE 2 days, daily limit | 50K: 5 payouts                                                  16.43 ->   3.46    19.31 ->  16.13
+Shark | PACE 2 days, daily limit | 100K: 5 payouts                                                  9.98 ->   1.70    24.75 ->  16.41
+Shark | PACE 2 days, daily limit | 150K: 5 payouts                                                  9.02 ->   0.95    37.89 ->  18.61
+Shark | LITE | 25K: activation of another table                                                    20.27 ->  21.91    22.18 ->  22.26
+Shark | LITE | 50K: activation of another table                                                    34.78 ->  39.35    41.41 ->  41.54
+Shark | LITE | 100K: activation of another table                                                   38.38 ->  44.55    54.78 ->  54.98
+Shark | LITE | 150K: activation of another table                                                   36.46 ->  44.17    69.02 ->  69.35
+Shark | LITE | 25K: 5 payouts                                                                      20.27 ->   2.96    22.18 ->  11.10
+Shark | LITE | 50K: 5 payouts                                                                      34.78 ->   4.75    41.41 ->  22.43
+Shark | LITE | 100K: 5 payouts                                                                     38.38 ->   4.75    54.78 ->  28.28
+Shark | LITE | 150K: 5 payouts                                                                     36.46 ->   4.29    69.02 ->  32.52
+Shark | LITE | 25K: without the lucky-shot rule                                                    20.27 ->  38.16    22.18 ->  24.32
+Shark | LITE | 50K: without the lucky-shot rule                                                    34.78 ->  59.87    41.41 ->  43.23
+Shark | LITE | 100K: without the lucky-shot rule                                                   38.38 ->  69.61    54.78 ->  57.35
+Shark | LITE | 150K: without the lucky-shot rule                                                   36.46 ->  59.05    69.02 ->  68.40
+Shark | FLASH | 25K: without the lucky-shot rule                                                    1.50 ->   8.25    11.22 ->  28.56
+Shark | FLASH | 50K: without the lucky-shot rule                                                    2.72 ->   9.87    32.65 ->  57.87
+Shark | FLASH | 100K: without the lucky-shot rule                                                   1.47 ->  11.00    34.49 ->  85.38
+Shark | FLASH | 150K: without the lucky-shot rule                                                   2.42 ->  21.99    70.23 -> 139.75
+Shark | FLASH, daily limit | 25K: without the lucky-shot rule                                       2.24 ->  11.00    12.94 ->  29.36
+Shark | FLASH, daily limit | 50K: without the lucky-shot rule                                       3.54 ->  12.28    34.83 ->  58.94
+Shark | FLASH, daily limit | 100K: without the lucky-shot rule                                      2.10 ->  14.06    39.26 ->  86.96
+Shark | FLASH, daily limit | 150K: without the lucky-shot rule                                      3.20 ->  27.20    75.59 -> 140.92
+Shark | PACE 3 days | 25K: without the lucky-shot rule                                              7.44 ->  14.43     8.61 ->  17.99
+Shark | PACE 3 days | 50K: without the lucky-shot rule                                             13.64 ->  20.20    19.07 ->  39.32
+Shark | PACE 3 days | 100K: without the lucky-shot rule                                             7.97 ->  15.74    23.90 ->  55.34
+Shark | PACE 3 days | 150K: without the lucky-shot rule                                             8.51 ->  17.35    37.45 ->  81.45
+Shark | PACE 3 days, daily limit | 25K: without the lucky-shot rule                                11.60 ->  22.04     8.99 ->  18.40
+Shark | PACE 3 days, daily limit | 50K: without the lucky-shot rule                                21.31 ->  31.29    19.55 ->  39.99
+Shark | PACE 3 days, daily limit | 100K: without the lucky-shot rule                               13.60 ->  23.70    25.21 ->  54.30
+Shark | PACE 3 days, daily limit | 150K: without the lucky-shot rule                               11.60 ->  23.31    38.53 ->  82.60
+Shark | PACE 2 days | 25K: without the lucky-shot rule                                              6.43 ->  12.59     8.53 ->  17.99
+Shark | PACE 2 days | 50K: without the lucky-shot rule                                             10.20 ->  15.21    18.66 ->  38.78
+Shark | PACE 2 days | 100K: without the lucky-shot rule                                             6.37 ->  12.75    23.43 ->  55.07
+Shark | PACE 2 days | 150K: without the lucky-shot rule                                             6.58 ->  13.63    36.53 ->  80.73
+Shark | PACE 2 days, daily limit | 25K: without the lucky-shot rule                                10.59 ->  20.17     9.01 ->  18.50
+Shark | PACE 2 days, daily limit | 50K: without the lucky-shot rule                                16.43 ->  24.23    19.31 ->  39.69
+Shark | PACE 2 days, daily limit | 100K: without the lucky-shot rule                                9.98 ->  17.58    24.75 ->  53.97
+Shark | PACE 2 days, daily limit | 150K: without the lucky-shot rule                                9.02 ->  18.34    37.89 ->  82.17
+TX3 | Core | 50K: 3 days of $150                                                                   12.11 ->  11.59    55.42 ->  54.64
+TX3 | Core | 100K: 3 days of $150                                                                   8.68 ->   8.47    76.99 ->  76.94
+TX3 | Core | 150K: 3 days of $150                                                                  13.96 ->  13.20   134.81 -> 133.42
+TX3 | Core | 50K: list price                                                                       12.11 ->   5.55    55.42 ->  50.85
+TX3 | Core | 100K: list price                                                                       8.68 ->   3.84    76.99 ->  68.12
+TX3 | Core | 150K: list price                                                                      13.96 ->   6.48   134.81 -> 125.15
+TX3 | Core | 50K: 5 payouts                                                                        12.11 ->   6.98    55.42 ->  39.31
+TX3 | Core | 100K: 5 payouts                                                                        8.68 ->   4.82    76.99 ->  52.06
+TX3 | Core | 150K: 5 payouts                                                                       13.96 ->   4.77   134.81 ->  70.81
+TX3 | Core | 50K: no daily limit in the evaluation                                                 12.11 ->  12.21    55.42 ->  56.18
+TX3 | Core | 100K: no daily limit in the evaluation                                                 8.68 ->   9.09    76.99 ->  79.02
+TX3 | Core | 150K: no daily limit in the evaluation                                                13.96 ->  14.47   134.81 -> 140.94
+TX3 | Core | 50K: without the overnight trade                                                      12.11 ->  25.11    55.42 ->  72.88
+TX3 | Core | 100K: without the overnight trade                                                      8.68 ->  16.83    76.99 ->  97.34
+TX3 | Core | 150K: without the overnight trade                                                     13.96 ->  26.82   134.81 -> 157.19
+TX3 | Prestige | 50K: 5 days of $150                                                               14.19 ->  12.37    56.46 ->  54.64
+TX3 | Prestige | 100K: 5 days of $150                                                               8.64 ->   7.68    77.27 ->  74.95
+TX3 | Prestige | 150K: 5 days of $150                                                              21.37 ->  19.66   134.85 -> 136.05
+TX3 | Prestige | 50K: list price                                                                   14.19 ->   6.59    56.46 ->  52.48
+TX3 | Prestige | 100K: list price                                                                   8.64 ->   3.82    77.27 ->  68.33
+TX3 | Prestige | 150K: list price                                                                  21.37 ->  10.18   134.85 -> 128.54
+TX3 | Prestige | 50K: activation $149                                                              14.19 ->   9.54    56.46 ->  54.71
+TX3 | Prestige | 100K: activation $149                                                              8.64 ->   7.05    77.27 ->  75.51
+TX3 | Prestige | 150K: activation $149                                                             21.37 ->  18.62   134.85 -> 133.97
+TX3 | Prestige | 50K: 5 payouts                                                                    14.19 ->   5.92    56.46 ->  35.99
+TX3 | Prestige | 100K: 5 payouts                                                                    8.64 ->   3.32    77.27 ->  44.45
+TX3 | Prestige | 150K: 5 payouts                                                                   21.37 ->   3.19   134.85 ->  60.06
+UProfit | Day Soft | 50K: list price                                                                8.98 ->   5.03    11.01 ->  10.20
+UProfit | Day Soft | 100K: list price                                                               8.80 ->   4.91    21.85 ->  20.22
+UProfit | Day Soft | 50K: the code covers every month                                               8.98 ->   9.04    11.01 ->  11.02
+UProfit | Day Soft | 100K: the code covers every month                                              8.80 ->   8.84    21.85 ->  21.86
+Winbance | Flex | 15K: no activation, no best-day rule                                             -0.94 ->  -0.91    -4.22 ->  -3.36
+Winbance | Flex | 15K: list price                                                                  -0.94 ->  -0.98    -4.22 ->  -9.74
+Lucid | Daily | 25K: 5 payouts                                                                      3.53 ->   3.16    14.24 ->  13.09
+Lucid | Daily | 50K: 5 payouts                                                                      4.97 ->   3.76    30.70 ->  24.68
+Lucid | Daily | 100K: 5 payouts                                                                     3.35 ->   2.34    39.96 ->  29.72
+Lucid | Daily | 150K: 5 payouts                                                                     3.36 ->   2.23    56.91 ->  40.44
+Topstep | monthly, daily limit | 50K: 5 payouts                                                    10.99 ->   7.68    55.80 ->  44.47
+Topstep | monthly, daily limit | 100K: 5 payouts                                                    8.10 ->   5.79    67.86 ->  54.44
+Topstep | monthly, daily limit | 150K: 5 payouts                                                    7.76 ->   5.63   120.67 ->  96.63
+Blue Guardian | Zero | 25K: 5 payouts                                                               1.86 ->   1.63    11.27 ->  10.10
+Blue Guardian | Zero | 50K: 5 payouts                                                               3.28 ->   2.42    28.27 ->  22.10
+Blue Guardian | Zero | 100K: 5 payouts                                                              2.31 ->   1.54    36.21 ->  25.73
+Blue Guardian | Zero | 150K: 5 payouts                                                              2.44 ->   1.54    52.36 ->  35.56
+Boxcar | Payout 40%, funded intraday | 25K: 5 payouts                                               3.54 ->   3.18    14.26 ->  13.10
+Boxcar | Payout 40%, funded intraday | 50K: 5 payouts                                               5.00 ->   3.79    30.73 ->  24.71
+Boxcar | Payout 40%, funded intraday | 100K: 5 payouts                                              3.35 ->   2.34    39.96 ->  29.72
+Boxcar | Payout 40%, funded intraday | 150K: 5 payouts                                              3.37 ->   2.23    56.93 ->  40.46
+Boxcar | Payout 50%, funded intraday | 25K: 5 payouts                                               3.39 ->   3.03    15.36 ->  14.12
+Boxcar | Payout 50%, funded intraday | 50K: 5 payouts                                               3.87 ->   2.89    29.64 ->  23.49
+Boxcar | Payout 50%, funded intraday | 100K: 5 payouts                                              2.76 ->   1.89    40.24 ->  29.40
+Boxcar | Payout 50%, funded intraday | 150K: 5 payouts                                              2.68 ->   1.72    56.20 ->  38.88
+Boxcar | Payout 30%, end of day | 25K: 5 payouts                                                    3.27 ->   2.87    15.36 ->  13.90
+Boxcar | Payout 30%, end of day | 50K: 5 payouts                                                    4.01 ->   2.93    31.04 ->  24.25
+Boxcar | Payout 30%, end of day | 100K: 5 payouts                                                   2.84 ->   1.95    40.16 ->  29.45
+Boxcar | Payout 30%, end of day | 150K: 5 payouts                                                   2.60 ->   1.65    55.40 ->  37.84
+Boxcar | Payout 40%, end of day | 25K: 5 payouts                                                    2.43 ->   2.10    15.84 ->  14.22
+Boxcar | Payout 40%, end of day | 50K: 5 payouts                                                    3.46 ->   2.50    34.87 ->  27.21
+Boxcar | Payout 40%, end of day | 100K: 5 payouts                                                   1.99 ->   1.29    40.14 ->  28.14
+Boxcar | Payout 40%, end of day | 150K: 5 payouts                                                   1.97 ->   1.19    57.93 ->  37.97
+Boxcar | Payout 40%, intraday | 25K: 5 payouts                                                      3.31 ->   2.97    13.59 ->  12.46
+Boxcar | Payout 40%, intraday | 50K: 5 payouts                                                      5.19 ->   3.94    30.17 ->  24.28
+Boxcar | Payout 40%, intraday | 100K: 5 payouts                                                     3.34 ->   2.34    39.82 ->  29.61
+Boxcar | Payout 40%, intraday | 150K: 5 payouts                                                     3.22 ->   2.12    55.26 ->  39.01
+Boxcar | Payout 50%, intraday | 25K: 5 payouts                                                      2.72 ->   2.42    13.75 ->  12.55
+Boxcar | Payout 50%, intraday | 50K: 5 payouts                                                      3.60 ->   2.67    28.25 ->  22.22
+Boxcar | Payout 50%, intraday | 100K: 5 payouts                                                     2.50 ->   1.69    38.37 ->  27.64
+Boxcar | Payout 50%, intraday | 150K: 5 payouts                                                     2.49 ->   1.59    55.54 ->  38.02
+DayTraders | static | 25K: 5 payouts                                                                1.49 ->   1.47     2.78 ->   2.77
+DayTraders | static | 50K: 5 payouts                                                                0.54 ->   0.54     1.80 ->   1.80
+DayTraders | static | 100K: 5 payouts                                                               0.73 ->   0.73     3.64 ->   3.64
+DayTraders | static | 150K: 5 payouts                                                               1.57 ->   1.56     8.03 ->   7.99
+DayTraders | intraday | 25K: 5 payouts                                                              3.23 ->   2.88     5.46 ->   5.30
+DayTraders | intraday | 50K: 5 payouts                                                              4.41 ->   3.83    11.56 ->  11.01
+DayTraders | intraday | 150K: 5 payouts                                                             2.45 ->   2.12    16.44 ->  15.34
+MyFundedFutures | Signature static | 5K: 5 payouts                                                  0.10 ->   0.09     0.01 ->   0.01
+MyFundedFutures | Signature static | 10K: 5 payouts                                                 1.24 ->   1.02     2.51 ->   2.25
+MyFundedFutures | Signature static | 20K: 5 payouts                                                 1.08 ->   0.69    20.05 ->  14.46
+Take Profit Trader | Classic | 25K: 5 payouts                                                       1.64 ->   1.23    11.07 ->   8.71
+Take Profit Trader | Classic | 50K: 5 payouts                                                       3.19 ->   2.09    26.19 ->  18.69
+Take Profit Trader | Classic | 150K: 5 payouts                                                      1.67 ->   0.85    44.38 ->  24.78
+Take Profit Trader | intraday | 25K: 5 payouts                                                      1.65 ->   1.24    10.77 ->   8.47
+Take Profit Trader | intraday | 50K: 5 payouts                                                      2.66 ->   1.70    24.52 ->  17.03
+Take Profit Trader | intraday | 150K: 5 payouts                                                     1.71 ->   0.88    45.19 ->  25.47
+TradersLaunch | Static | 25K: 5 payouts                                                             1.10 ->   0.65     1.98 ->   1.34
+TradersLaunch | Static | 50K: 5 payouts                                                             1.28 ->   0.45    16.05 ->   6.84
+TradersLaunch | Rapid | 25K: 5 payouts                                                              0.09 ->  -0.00     0.19 ->  -0.00
+TradersLaunch | Drop 4 | 25K: 5 payouts                                                             0.69 ->   0.38     7.22 ->   4.27
+Blueberry | Accelerated | 25K: 5 payouts                                                           -0.98 ->  -0.98    -6.21 ->  -6.21
+Blueberry | Accelerated | 50K: 5 payouts                                                           -0.97 ->  -0.97    -9.05 ->  -9.05
+Blueberry | Accelerated | 100K: 5 payouts                                                          -0.97 ->  -0.97   -17.98 -> -17.98
+Blueberry | Accelerated | 150K: 5 payouts                                                          -0.99 ->  -0.99   -33.12 -> -33.12
+Funded Family One | Velocity | 25K: 5 payouts                                                      -0.52 ->  -0.52    -2.78 ->  -2.78
+Funded Family One | Velocity | 50K: 5 payouts                                                      -0.43 ->  -0.43    -2.94 ->  -2.94
+Funded Family One | Velocity | 100K: 5 payouts                                                     -0.67 ->  -0.67    -9.83 ->  -9.83
+Funded Family One | Velocity | 150K: 5 payouts                                                     -0.64 ->  -0.64   -13.51 -> -13.51
+Funded Family One | Prime | 50K: 5 payouts                                                         23.98 ->   7.73    19.94 ->  18.47
+Funded Family One | Prime | 100K: 5 payouts                                                        18.55 ->   5.67    28.59 ->  25.27
+Funded Family One | Premier+ | 50K: 5 payouts                                                      15.39 ->   4.89    15.40 ->  13.58
+Funded Family One | Premier+ | 100K: 5 payouts                                                     12.15 ->   3.56    19.64 ->  16.20
+Lvlup | Account, one-time | 25K: 5 payouts                                                         11.19 ->   3.53    17.15 ->  14.08
+Lvlup | Account, one-time | 50K: 5 payouts                                                         18.89 ->   5.01    42.71 ->  35.42
+Lvlup | Account, one-time | 100K: 5 payouts                                                        18.30 ->   5.23    82.85 ->  69.46
+Lvlup | Account, one-time | 150K: 5 payouts                                                        24.09 ->   6.52   131.77 -> 112.21
+OneUp | 10 days | 25K: 5 payouts                                                                    5.63 ->   4.96    30.53 ->  27.96
+OneUp | 10 days | 50K: 5 payouts                                                                    6.42 ->   5.34    46.49 ->  40.64
+OneUp | 10 days | 100K: 5 payouts                                                                   2.81 ->   2.22    48.91 ->  40.51
+OneUp | 10 days | 150K: 5 payouts                                                                   3.41 ->   2.64    70.03 ->  57.15
+OneUp | Pro, 5 days | 25K: 5 payouts                                                                3.31 ->   2.88    31.11 ->  28.23
+OneUp | Pro, 5 days | 50K: 5 payouts                                                                3.84 ->   3.13    48.17 ->  41.61
+OneUp | Pro, 5 days | 100K: 5 payouts                                                               1.54 ->   1.15    44.91 ->  35.24
+OneUp | Pro, 5 days | 150K: 5 payouts                                                               1.91 ->   1.41    66.36 ->  51.69
+Winbance | Flex | 15K: 5 payouts                                                                   -0.94 ->  -0.94    -4.22 ->  -4.22
+Lucid | Daily | 25K: the bar's worst price first                                                    3.53 ->   3.53    14.24 ->  14.24
+Lucid | Daily | 50K: the bar's worst price first                                                    4.97 ->   4.97    30.70 ->  30.70
+Lucid | Daily | 100K: the bar's worst price first                                                   3.35 ->   3.35    39.96 ->  39.96
+Lucid | Daily | 150K: the bar's worst price first                                                   3.36 ->   3.36    56.91 ->  56.91
+Apex | intraday | 25K: the bar's worst price first                                                  4.46 ->   4.46     9.41 ->   9.42
+Apex | intraday | 50K: the bar's worst price first                                                  9.40 ->   9.40    23.20 ->  23.22
+Apex | intraday | 100K: the bar's worst price first                                                 5.67 ->   5.75    31.61 ->  31.75
+Apex | intraday | 150K: the bar's worst price first                                                 3.10 ->   3.23    35.04 ->  35.59
+Blue Guardian | Zero | 25K: the bar's worst price first                                             1.86 ->   1.86    11.27 ->  11.27
+Blue Guardian | Zero | 50K: the bar's worst price first                                             3.28 ->   3.28    28.27 ->  28.27
+Blue Guardian | Zero | 100K: the bar's worst price first                                            2.31 ->   2.31    36.21 ->  36.21
+Blue Guardian | Zero | 150K: the bar's worst price first                                            2.44 ->   2.44    52.36 ->  52.36
+Boxcar | Payout 40%, funded intraday | 25K: the bar's worst price first                             3.54 ->   3.54    14.26 ->  14.26
+Boxcar | Payout 40%, funded intraday | 50K: the bar's worst price first                             5.00 ->   5.00    30.73 ->  30.73
+Boxcar | Payout 40%, funded intraday | 100K: the bar's worst price first                            3.35 ->   3.35    39.96 ->  39.96
+Boxcar | Payout 40%, funded intraday | 150K: the bar's worst price first                            3.37 ->   3.37    56.93 ->  56.93
+Boxcar | Payout 50%, funded intraday | 25K: the bar's worst price first                             3.39 ->   3.39    15.36 ->  15.36
+Boxcar | Payout 50%, funded intraday | 50K: the bar's worst price first                             3.87 ->   3.87    29.64 ->  29.64
+Boxcar | Payout 50%, funded intraday | 100K: the bar's worst price first                            2.76 ->   2.76    40.24 ->  40.24
+Boxcar | Payout 50%, funded intraday | 150K: the bar's worst price first                            2.68 ->   2.68    56.20 ->  56.20
+Boxcar | Payout 40%, intraday | 25K: the bar's worst price first                                    3.31 ->   3.31    13.59 ->  13.59
+Boxcar | Payout 40%, intraday | 50K: the bar's worst price first                                    5.19 ->   5.19    30.17 ->  30.17
+Boxcar | Payout 40%, intraday | 100K: the bar's worst price first                                   3.34 ->   3.34    39.82 ->  39.82
+Boxcar | Payout 40%, intraday | 150K: the bar's worst price first                                   3.22 ->   3.22    55.26 ->  55.26
+Boxcar | Payout 50%, intraday | 25K: the bar's worst price first                                    2.72 ->   2.72    13.75 ->  13.75
+Boxcar | Payout 50%, intraday | 50K: the bar's worst price first                                    3.60 ->   3.60    28.25 ->  28.25
+Boxcar | Payout 50%, intraday | 100K: the bar's worst price first                                   2.50 ->   2.50    38.37 ->  38.37
+Boxcar | Payout 50%, intraday | 150K: the bar's worst price first                                   2.49 ->   2.49    55.54 ->  55.49
+Bulenox | Qualification, intraday | 25K: the bar's worst price first                                2.38 ->   2.39     6.72 ->   6.75
+Bulenox | Qualification, intraday | 50K: the bar's worst price first                                3.50 ->   3.50    11.22 ->  11.23
+Bulenox | Qualification, intraday | 100K: the bar's worst price first                               1.54 ->   1.60     8.49 ->   8.75
+Bulenox | Qualification, intraday | 150K: the bar's worst price first                               0.79 ->   0.79     7.23 ->   7.49
+Bulenox | Momentum, intraday | 25K: the bar's worst price first                                     1.20 ->   1.20     3.47 ->   3.49
+Bulenox | Momentum, intraday | 50K: the bar's worst price first                                     2.51 ->   2.51     9.77 ->   9.79
+Bulenox | Momentum, intraday | 100K: the bar's worst price first                                    2.10 ->   2.15    12.13 ->  12.26
+Bulenox | Momentum, intraday | 150K: the bar's worst price first                                    0.73 ->   0.78    10.58 ->  11.01
+DayTraders | intraday | 25K: the bar's worst price first                                            3.23 ->   3.23     5.46 ->   5.46
+DayTraders | intraday | 50K: the bar's worst price first                                            4.41 ->   4.41    11.56 ->  11.56
+DayTraders | intraday | 150K: the bar's worst price first                                           2.45 ->   2.45    16.44 ->  16.44
+Elite Trader Funding | intraday | 50K: the bar's worst price first                                 -0.09 ->  -0.09    -0.69 ->  -0.68
+Goat Funded Futures | GOAT Daily | 25K: the bar's worst price first                                 7.70 ->   7.74    18.62 ->  18.68
+Goat Funded Futures | GOAT Daily | 50K: the bar's worst price first                                 9.91 ->   9.91    35.29 ->  35.29
+Goat Funded Futures | GOAT Daily | 100K: the bar's worst price first                                5.20 ->   5.20    39.68 ->  39.68
+Goat Funded Futures | GOAT Daily | 150K: the bar's worst price first                                3.88 ->   3.88    49.11 ->  49.11
+MyFundedFutures | Rapid | 25K: the bar's worst price first                                          1.24 ->   1.24     8.61 ->   8.61
+MyFundedFutures | Rapid | 50K: the bar's worst price first                                          1.36 ->   1.36    15.52 ->  15.52
+MyFundedFutures | Rapid | 100K: the bar's worst price first                                         0.69 ->   0.69    15.74 ->  15.74
+MyFundedFutures | Rapid | 150K: the bar's worst price first                                         0.69 ->   0.69    20.99 ->  20.99
+Take Profit Trader | Classic | 25K: the bar's worst price first                                     1.64 ->   1.64    11.07 ->  11.07
+Take Profit Trader | Classic | 50K: the bar's worst price first                                     3.19 ->   3.19    26.19 ->  26.19
+Take Profit Trader | Classic | 150K: the bar's worst price first                                    1.67 ->   1.67    44.38 ->  44.38
+Take Profit Trader | intraday | 25K: the bar's worst price first                                    1.65 ->   1.65    10.77 ->  10.77
+Take Profit Trader | intraday | 50K: the bar's worst price first                                    2.66 ->   2.66    24.52 ->  24.52
+Take Profit Trader | intraday | 150K: the bar's worst price first                                   1.71 ->   1.71    45.19 ->  45.15
+TradeDay | Quick Pay intraday | 25K: the bar's worst price first                                    2.29 ->   2.29     6.71 ->   6.71
+TradeDay | Quick Pay intraday | 50K: the bar's worst price first                                    3.78 ->   3.78    13.24 ->  13.24
+TradeDay | Quick Pay intraday | 100K: the bar's worst price first                                   1.90 ->   1.90    15.30 ->  15.30
+TradeDay | Quick Pay intraday | 150K: the bar's worst price first                                   1.30 ->   1.30    16.05 ->  16.05
+TradeDay | Quick Pay end of day | 25K: the bar's worst price first                                  2.16 ->   2.16     6.69 ->   6.69
+TradeDay | Quick Pay end of day | 50K: the bar's worst price first                                  3.22 ->   3.22    13.03 ->  13.03
+TradeDay | Quick Pay end of day | 100K: the bar's worst price first                                 2.22 ->   2.22    16.89 ->  16.89
+TradeDay | Quick Pay end of day | 150K: the bar's worst price first                                 1.64 ->   1.64    18.20 ->  18.20
+Blueberry | Accelerated | 25K: the bar's worst price first                                         -0.98 ->  -0.98    -6.21 ->  -6.13
+Blueberry | Accelerated | 50K: the bar's worst price first                                         -0.97 ->  -0.97    -9.05 ->  -9.05
+Blueberry | Accelerated | 100K: the bar's worst price first                                        -0.97 ->  -0.97   -17.98 -> -17.98
+Blueberry | Accelerated | 150K: the bar's worst price first                                        -0.99 ->  -0.99   -33.12 -> -32.72
+Funded Family One | Velocity | 25K: the bar's worst price first                                    -0.52 ->  -0.52    -2.78 ->  -2.78
+Funded Family One | Velocity | 50K: the bar's worst price first                                    -0.43 ->  -0.43    -2.94 ->  -2.94
+Funded Family One | Velocity | 100K: the bar's worst price first                                   -0.67 ->  -0.67    -9.83 ->  -9.81
+Funded Family One | Velocity | 150K: the bar's worst price first                                   -0.64 ->  -0.64   -13.51 -> -13.51
+FuturesElite | Nitro | 25K: the bar's worst price first                                             1.19 ->   1.19     9.47 ->   9.47
+FuturesElite | Nitro | 50K: the bar's worst price first                                             1.63 ->   1.63    17.46 ->  17.46
+FuturesElite | Nitro | 100K: the bar's worst price first                                            1.02 ->   1.02    19.97 ->  19.97
+FuturesElite | Nitro | 150K: the bar's worst price first                                            0.87 ->   0.87    23.77 ->  23.77
+OneUp | 10 days | 25K: the bar's worst price first                                                  5.63 ->   5.63    30.53 ->  30.53
+OneUp | 10 days | 50K: the bar's worst price first                                                  6.42 ->   6.42    46.49 ->  46.49
+OneUp | 10 days | 100K: the bar's worst price first                                                 2.81 ->   2.81    48.91 ->  48.91
+OneUp | 10 days | 150K: the bar's worst price first                                                 3.41 ->   3.41    70.03 ->  70.02
+OneUp | Pro, 5 days | 25K: the bar's worst price first                                              3.31 ->   3.31    31.11 ->  31.11
+OneUp | Pro, 5 days | 50K: the bar's worst price first                                              3.84 ->   3.84    48.17 ->  48.16
+OneUp | Pro, 5 days | 100K: the bar's worst price first                                             1.54 ->   1.54    44.91 ->  44.90
+OneUp | Pro, 5 days | 150K: the bar's worst price first                                             1.91 ->   1.91    66.36 ->  66.36
+Winbance | Flex | 15K: the bar's worst price first                                                 -0.94 ->  -0.94    -4.22 ->  -4.18

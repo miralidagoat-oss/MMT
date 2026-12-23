@@ -6,6 +6,13 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 65 (Dec 23 2026): the strategy at 42 other futures prop firms. Only Boxcar beats Lucid as your first purchase, and only if it pays.** 472 account types went through each firm's own rules
+  and prices, 133 plans were tried as your first purchase. All firms on one page: `results_mnq_dec2/results_r65/all_firms.html`.
+  - Boxcar's Flex 25K has Lucid Flex's rules, costs $45 instead of $50.30 and allows five payouts an account. Bought first, 10 to 13% of the 3-year histories end with a loss instead of 16 to 20%.
+  - It opened on Sep 28 2026 and has no audited payout record. If it refused your first payout, 32 to 40% would end with a loss. So keep buying Lucid, and look at Boxcar again at the end of
+    February. Waiting is cheap: with a switch then instead of today it is 12 to 14% instead of 10 to 13%, if it pays.
+  - The most money per $1 of fees: FTMO Futures, Goat Funded Futures, Funded Family One, FunderPro, Topstep. A few accounts that live for years make most of it, and most of these firms have rules or a record that speak against them.
+  - A third firm can come later, from about month 14 with $15,000: 19 plans of 14 firms pass a weaker test. Leads only; nothing to decide now.
 - **Round 64 (Dec 23 2026, for information): what makes more, and what costs the most.** Missed trades cost by far the most: one in ten takes
   14% off the average 3 years, never being there in the morning takes all of it.
   - The 7:30 AM orders must be in at 7:30: 35% of those trades fire within 5 minutes. When you are late, up to 15 minutes in the morning and an hour at 3:10 PM,
@@ -646,6 +653,442 @@ far" and "P&L right after your last payout" at 0 on a fresh account.
 
 **Holidays:** Thursday Dec 24 is a half day (futures close at 10:15 AM PT): no drive, no first hour. Friday Dec 25 is
 closed; trading is back Sunday Dec 27 at 3 PM PT. No session on the evening of Dec 31 and none on Jan 1; back Sunday Jan 3.
+
+## Round 65: the strategy at 42 other futures prop firms (Dec 23 2026; `PREREG_R65.md`, `r65_firms.py`, `r65_sim.py`, `r65_run.py`, `r65_check.py`, `r65_page.py` → `results_mnq_dec2/results_r65/`)
+
+You asked how the strategy does at all other prop firms and which are the best. So far only Lucid, Topstep and Tradeify had been tested. This round puts the same trades through the published rules and prices of every
+futures prop firm whose rules could be read: 44 firms with Lucid and Topstep, 141 plans, 472 account types. Nothing in your plan, the indicator or the forward test changes. All firms on one page, to sort
+and read on a phone: `results_mnq_dec2/results_r65/all_firms.html`.
+
+### The short answer
+
+- **One of 133 plans beats Lucid as your first purchase on paper: Boxcar's Flex 25K.** It has Lucid Flex's rules, costs $45 instead of $50.30 and allows five payouts an account. Bought first, 10.1% of the histories end with a
+  loss instead of 15.7% (2019-22: 12.9% instead of 19.6%). It passes on both halves, with the full edge and with a quarter of it gone; nothing else passes even the first step.
+- **But only if it pays, and nobody knows that yet.** It opened on Sep 28 2026. If it refused your first payout, 31.7% of the histories would end with a loss, even if you went straight back to Lucid (2019-22: 40.3%). So Lucid is the safer first
+  purchase as soon as you think that a refusal is likelier than about 24 to 27 in 100. So far about six customers report a payout and one a refused one.
+- **What I would do:** keep buying Lucid now, and look at Boxcar again at the end of February: is there a public payout record, does the price still hold, are the rules the same? If yes, buy there from then on. Waiting costs little:
+  switching then instead of today, 11.5% of the histories end with a loss instead of 10.1% (2019-22: 14.1% instead of 12.9%). You decide.
+- **Everything else is worse as the first purchase.** The highest average is TX3 Core 50K's, but 36.8% of its histories end with a loss. The closest of the others is Goat Funded Futures Flex, daily limit 50K: +10% on average and +1.6 points of losses, at
+  a firm with many reports of refused payouts.
+- **Most money per $1 of fees:** FTMO Futures, Goat Funded Futures, Funded Family One, FunderPro, Topstep, Shark, Lvlup, Aqua Futures, The Trading Pit, IQ Capital, TX3. The same eleven lead in 2019-22 and in 2022-26, in another order. Most of them state no limit to the payouts of an account, and a few
+  accounts that live for years make most of the money. With five payouts an account at most the first five are FTMO Futures ($24.00), IQ Capital ($21.69), Goat Funded Futures ($14.90), Apex ($10.79), Lvlup ($10.18); Boxcar makes $7.55 and Lucid $7.53. Most of them have
+  rules or a record that speak against them, see *The firms themselves*.
+- **A third firm** can come later, from about month 14 and with $15,000 in the business: 19 plans of 14 firms pass, with +8% to +57% on average and about the same chance of a loss. That is weak evidence, and it hardly
+  helps the typical history if the edge weakens. Nothing to decide now.
+- **45 of the 472 account types lose money** with this strategy, 64 with a quarter of the edge gone. At PropEd, Savius and Winbance all of them do.
+
+### Every firm's best account
+
+One evaluation is bought; if it passes, the funded account is traded until it is lost, closed by the firm, or six years are over. 6,000 histories a half; the first columns come from Dec 2022 - Nov 2026.
+
+| Firm | Its best account | Price | It ever pays you | Made per evaluation | Per $1 of fees | 2019-22 | A quarter gone | Half gone | With 5 payouts at most | Bots | Takes US residents |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| FTMO Futures | Pro 50K | $111.20, then $139 a month | 22.6% | $11,207 | $92.23 | $35.65 | $52.72 | $13.87 | $24.00 | yes | yes |
+| Goat Funded Futures | Flex, daily limit 50K | $63 | 16.2% | $3,594 | $57.05 | $41.25 | $15.70 | $7.18 | $10.06 | yes | not on its list of refused countries |
+| Funded Family One | RAW 50K | $119.20 | 23.4% | $5,706 | $47.87 | $54.69 | $22.26 | $9.38 | $6.53 | no | yes |
+| FunderPro | Mid-Level 50K | $89 a month + $129 when passed | 17.0% | $6,447 | $45.02 | $50.23 | $21.24 | $8.07 | $6.80 | yes | yes |
+| Topstep | monthly 50K | $95 a month | 13.1% | $3,774 | $39.49 | $87.38 | $17.92 | $7.27 | $5.73 | yes | yes |
+| Shark | LITE 100K | $55.65 + $177.45 when passed | 11.7% | $4,077 | $38.38 | $39.11 | $14.38 | $5.02 | $4.75 | with limits | yes |
+| Lvlup | Account, monthly 150K | $285.60, then $476 a month + $476 when passed | 14.0% | $16,828 | $36.32 | $60.91 | $17.03 | $6.19 | $10.18 | yes | yes |
+| Aqua Futures | Flex 40% 50K | $89 | 14.0% | $2,547 | $28.62 | $23.62 | $7.72 | $3.23 | $6.14 | no | yes |
+| The Trading Pit | Prime 150K | $289 | 13.1% | $7,106 | $24.59 | $47.35 | $9.94 | $3.27 | $2.18 | with limits | yes |
+| IQ Capital | Core 50K | $49 + $129 when passed | 12.2% | $2,052 | $21.69 | $27.70 | $10.69 | $4.00 | own limit | yes | not on its list of refused countries |
+| TX3 | Prestige 150K | $297 | 10.9% | $6,347 | $21.37 | $45.54 | $8.04 | $3.06 | $3.19 | no | yes |
+| Apex | end of day 50K | $59.90 + $139 when passed | 15.0% | $1,223 | $10.79 | $12.28 | $7.31 | $4.12 | own limit | no | yes |
+| Futureify | Flex 50K | $116.35 | 6.3% | $1,166 | $10.02 | $15.99 | $3.46 | $0.91 | $2.30 | yes | yes |
+| UProfit | Day Soft 50K | $78, then $130 a month | 12.8% | $711 | $8.98 | $12.45 | $5.44 | $2.59 | own limit | no | not on its list of refused countries |
+| Boxcar | Flex 40% 50K | $88 | 16.6% | $665 | $7.55 | $7.20 | $5.28 | $3.14 | the same | yes | yes |
+| Blue Guardian | Elite 50K | $139 | 12.7% | $1,048 | $7.54 | $9.52 | $4.49 | $2.37 | the same | no | yes |
+| Lucid | Flex, all 5 payouts 50K | $88.20 | 16.6% | $665 | $7.53 | $7.18 | $5.26 | $3.13 | the same | yes | yes |
+| MyFundedFutures | Builder 50K | $92 | 13.8% | $623 | $6.77 | $8.70 | $4.10 | $2.36 | the same | yes | yes |
+| Phidias | Fundamental 50K | $116 | 11.9% | $760 | $6.55 | $9.95 | $4.33 | $2.03 | the same | no | yes |
+| Alpha Futures | Static 15K | $95 | 21.7% | $612 | $6.45 | $8.15 | $4.54 | $3.10 | the same | no | yes |
+| OneUp | 10 days 50K | $75 a month + $75 when passed | 10.5% | $648 | $6.42 | $9.27 | $4.23 | $2.65 | $5.34 | not stated | not on its list of refused countries |
+| Tradeify | Select 30%, Flex payouts 50K | $102 | 15.1% | $616 | $6.04 | $6.24 | $3.93 | $2.07 | the same | with limits | yes |
+| Funded Futures Network | MAX 25K | $45.90 | 14.4% | $258 | $5.62 | $7.37 | $3.32 | $1.78 | the same | with limits | not on its list of refused countries |
+| FundedNext | Flex 50K | $84.99 | 14.5% | $454 | $5.35 | $6.67 | $3.31 | $1.85 | the same | yes | not on its list of refused countries |
+| TradeDay | Fast Pass 50K | $99 | 14.1% | $507 | $5.12 | $7.13 | $3.08 | $1.41 | the same | with limits | yes |
+| FuturesElite | Elite 50K | $112 | 16.4% | $552 | $4.93 | $4.89 | $3.41 | $1.97 | the same | no | yes |
+| Legends | Elite 40% 50K | $90 | 13.7% | $408 | $4.54 | $5.27 | $2.95 | $1.44 | the same | not stated | yes |
+| Bulenox | Momentum, end of day 50K | $100.10 | 12.3% | $444 | $4.44 | $6.52 | $2.74 | $1.22 | the same | yes | yes |
+| DayTraders | intraday 50K | $70 + $5 when passed | 7.3% | $316 | $4.41 | $5.78 | $2.11 | $0.60 | $3.83 | yes | yes |
+| E8 Futures | Signature 50K | $128 | 14.0% | $501 | $3.91 | $4.72 | $2.40 | $1.12 | the same | no | yes |
+| Top One Futures | Elite ACCESS 100K | $39 + $259 when passed | 12.8% | $452 | $3.65 | $3.72 | $2.64 | $1.47 | the same | no | yes |
+| BluSky | Propel 25K | $105 a month | 14.3% | $380 | $3.57 | $3.22 | $2.35 | $1.29 | own limit | yes | yes |
+| Take Profit Trader | end of day 50K | $125.40 a month | 15.3% | $436 | $3.42 | $4.65 | $2.18 | $1.43 | $2.20 | with limits | yes |
+| Earn2Trade | Access 50K | $99 | 17.7% | $252 | $2.54 | $2.53 | $1.79 | $1.01 | the same | yes | yes |
+| Rev One | Flex 100K | $205 | 24.3% | $469 | $2.29 | $2.68 | $1.38 | $0.97 | the same | yes | yes |
+| FundedHero | ZERO, 2 steps 150K | $135.45 | 11.2% | $259 | $1.91 | $2.55 | $1.06 | $0.60 | the same | no | not stated |
+| TradersLaunch | Premium, 60% split 100K | $69.30 | 14.5% | $128 | $1.85 | $0.99 | $1.10 | $0.65 | $1.31 | with limits | yes |
+| Phoenix | Classic 50K | $89.60 | 14.4% | $56 | $0.63 | $0.91 | $0.34 | $0.01 | the same | no | yes |
+| Elite Trader Funding | end of day 100K | $48.70, then $487 a month + $257 when passed | 13.0% | $70 | $0.51 | $0.69 | $0.25 | $0.01 | the same | no | not stated |
+| Papaya | One 50K | $121.44, then $202.40 a month | 8.9% | $35 | $0.29 | $0.33 | −$0.03 | −$0.33 | the same | yes | yes |
+| Blueberry | Ascent 50K | $98 | 6.2% | $5 | $0.05 | $0.24 | −$0.25 | −$0.45 | $0.05 | with limits | yes |
+| PropEd | Standard 50K | $175 | 8.5% | −$41 | −$0.23 | −$0.23 | −$0.42 | −$0.60 | the same | no | yes |
+| Savius | Static 150K | $179 | 1.3% | −$151 | −$0.85 | −$0.87 | −$0.89 | −$0.91 | own limit | no | not stated |
+| Winbance | Flex 15K | $57 + $47 when passed | 1.0% | −$65 | −$0.95 | −$0.91 | −$0.96 | −$0.96 | −$0.94 | no | yes |
+
+*It ever pays you*: the chance that one bought evaluation brings a payout. *Made per evaluation* and *per $1 of fees*: your share of all payouts less the fees. *With 5 payouts at most*: every account ends after its
+fifth payout. *Own limit*: the firm itself ends an account after a number of payouts. The best account is picked on 2022-26, which flatters it a little; 2019-22 stands beside it. The order among
+the first eleven changes from one half to the other, so one place more or less means little.
+
+### $1,000 at one firm alone
+
+Your $1,000 buys evaluations at that firm only, nothing is funded at the start, payouts pay for more, 36 months, after 30% tax, 2,000 histories a half, columns without a year: 2022-26. Every size was tried as the first
+purchase; two are shown, picked on 2019-22: the **safest** (among those that end with a loss at most 0.5 points more often than Lucid's 25K the one with the highest average; if there is none, the one with the fewest
+losses) and the one with the **highest average**. For information, not judged.
+
+| Firm | Its safest start | Average | Typical | Ends with a loss | 2019-22: average | Loss | With 5 payouts at most: average | Loss | Its start with the highest average | Average | Ends with a loss | 2019-22: average | Loss |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Boxcar | Flex 40% 25K, paid soon | $87,051 | $86,265 | 10.8% | $95,695 | 13.4% | own limit |  | Flex 40% 50K | $80,667 | 36.6% | $99,532 | 35.0% |
+| Tradeify | Miami static, daily limit 10K | $33,473 | $14,219 | 15.4% | $38,716 | 10.7% | own limit |  | Select 40%, Flex payouts 50K | $78,749 | 53.3% | $96,392 | 51.0% |
+| Lucid | Flex 25K, paid soon | $72,753 | $70,423 | 15.7% | $78,844 | 20.1% | own limit |  | Flex 50K, paid soon | $74,607 | 30.4% | $86,026 | 32.5% |
+| Topstep | static (Labs) 25K, paid soon | $30,402 | $17,051 | 23.3% | $31,132 | 27.6% | own limit |  | static (Labs) 100K | $126,386 | 49.5% | $162,439 | 41.9% |
+| UProfit | Day Soft 50K | $3,779 | $4,024 | 27.5% | $5,163 | 18.6% | own limit |  | Day Soft 100K | $5,619 | 50.8% | $10,851 | 40.0% |
+| Funded Futures Network | STEADY 25K, paid soon | $42,443 | $40,864 | 28.5% | $56,466 | 20.3% | own limit |  | STEADY 50K, paid soon | $48,112 | 31.3% | $62,291 | 25.9% |
+| FTMO Futures | Pro 50K, paid soon | $73,493 | $81,672 | 29.7% | $74,055 | 35.6% | $81,644 | 29.7% | the same | | | | |
+| MyFundedFutures | Builder 50K | $6,522 | $7,376 | 32.0% | $7,836 | 26.1% | own limit |  | Rapid end of day, daily limit 50K | $15,550 | 63.6% | $18,625 | 54.4% |
+| Blue Guardian | Reserve, daily limit 25K, paid soon | $59,844 | $45,774 | 32.6% | $74,465 | 31.2% | own limit |  | Reserve, daily limit 50K | $67,818 | 44.8% | $93,476 | 37.5% |
+| Alpha Futures | Static 10K | $15,054 | $4,836 | 32.8% | $20,850 | 15.1% | own limit |  | Static 15K | $37,820 | 26.7% | $34,322 | 25.2% |
+| FuturesElite | Elite 25K, paid soon | $62,129 | $46,736 | 32.9% | $68,280 | 37.2% | own limit |  | Elite 50K, paid soon | $61,083 | 48.9% | $74,473 | 48.6% |
+| Goat Funded Futures | end of day 50K, paid soon | $13,382 | $10,511 | 37.0% | $23,617 | 20.5% | $12,195 | 37.0% | Flex, daily limit 50K, paid soon | $82,646 | 23.6% | $92,425 | 23.2% |
+| FunderPro | Beginner 50K, paid soon | $15,183 | $16,066 | 37.9% | $15,801 | 34.4% | $20,301 | 39.2% | Mid-Level 150K | $37,317 | 81.2% | $73,699 | 73.1% |
+| OneUp | 10 days 25K | $81,826 | $65,646 | 38.5% | $97,533 | 34.4% | $70,910 | 38.6% | 10 days 50K | $78,247 | 47.9% | $98,916 | 38.1% |
+| Funded Family One | RAW 50K | $52,447 | $62,081 | 38.8% | $55,503 | 35.0% | $46,671 | 39.3% | the same | | | | |
+| Aqua Futures | Flex 40% 50K, paid soon | $77,342 | $64,525 | 41.2% | $87,533 | 40.7% | $50,921 | 42.0% | the same | | | | |
+| Earn2Trade | Access 50K, paid soon | $16,392 | $7,146 | 42.4% | $17,798 | 46.8% | own limit |  | Gauntlet Mini 50K | $18,595 | 58.1% | $24,714 | 49.4% |
+| Apex | intraday 50K | $30,112 | $16,774 | 42.7% | $54,128 | 28.2% | own limit |  | the same | | | | |
+| Shark | LITE 50K | $65,658 | $66,189 | 45.2% | $69,931 | 43.9% | $44,826 | 47.1% | LITE 150K | $59,287 | 62.6% | $83,965 | 52.5% |
+| IQ Capital | Core 50K, paid soon | $12,542 | $5,618 | 45.4% | $16,569 | 35.6% | own limit |  | Flex 50K | $31,851 | 62.5% | $46,286 | 54.8% |
+| The Trading Pit | Prime 50K | $89,482 | $51,081 | 46.0% | $111,299 | 45.1% | $49,603 | 48.0% | the same | | | | |
+| BluSky | Launch 50K | $20,519 | $11,344 | 46.1% | $13,637 | 49.1% | own limit |  | Launch static 200K | $20,003 | 62.5% | $20,443 | 61.3% |
+| FundedNext | Flex 50K | $71,930 | $22,864 | 46.6% | $93,172 | 42.9% | own limit |  | the same | | | | |
+| TradeDay | Quick Pay intraday 50K | $24,927 | $4,337 | 46.9% | $29,280 | 42.2% | own limit |  | the same | | | | |
+| Legends | Apprentice 50K | $9,640 | $2,347 | 48.1% | $21,298 | 28.3% | own limit |  | Elite 40% 50K, paid soon | $20,444 | 48.5% | $30,979 | 41.4% |
+| Rev One | Flex 50K | $30,749 | −$877 | 50.8% | $34,298 | 46.7% | own limit |  | the same | | | | |
+| Bulenox | Qualification, end of day 50K | $8,849 | −$702 | 51.6% | $19,046 | 31.8% | own limit |  | Momentum, end of day 50K, paid soon | $11,540 | 58.1% | $25,732 | 39.0% |
+| Top One Futures | Elite ACCESS 50K, paid soon | $13,580 | −$609 | 51.7% | $19,202 | 44.2% | own limit |  | Elite Daily 50K | $26,776 | 48.2% | $26,599 | 50.2% |
+| TX3 | Core 50K | $124,439 | −$886 | 54.2% | $211,823 | 41.1% | $76,945 | 54.9% | the same | | | | |
+| Phidias | Fundamental 50K | $9,084 | −$860 | 55.7% | $16,176 | 43.1% | own limit |  | Fundamental 150K | $7,063 | 72.2% | $18,580 | 54.9% |
+| FundedHero | ZERO, 2 steps 50K | $25,819 | −$895 | 56.8% | $32,668 | 49.2% | own limit |  | the same | | | | |
+| Lvlup | Account, monthly 25K | $26,548 | −$738 | 57.3% | $35,656 | 45.1% | $43,736 | 58.5% | Account, monthly 100K, paid soon | $49,314 | 80.2% | $104,044 | 66.8% |
+| DayTraders | intraday 25K | $5,847 | −$900 | 61.5% | $12,760 | 42.6% | $5,753 | 61.6% | static 100K | $3,169 | 88.1% | $15,572 | 66.3% |
+| E8 Futures | Signature 50K | $5,609 | −$840 | 63.1% | $9,405 | 53.9% | own limit |  | Signature 100K | $2,930 | 84.4% | $11,796 | 69.1% |
+| Take Profit Trader | end of day 50K | $53,257 | −$838 | 67.7% | $83,849 | 53.1% | $27,019 | 72.3% | the same | | | | |
+| TradersLaunch | Static 25K | $4,309 | −$880 | 76.8% | $4,877 | 71.9% | $845 | 82.8% | the same | | | | |
+| Futureify | Flex 50K, paid soon | $7,499 | −$931 | 79.2% | $11,806 | 72.8% | $4,360 | 82.7% | the same | | | | |
+| Phoenix | Classic 50K | $516 | −$954 | 81.5% | $1,152 | 77.5% | own limit |  | the same | | | | |
+| Elite Trader Funding | end of day 50K | −$133 | −$804 | 92.2% | $1,056 | 81.8% | own limit |  | the same | | | | |
+| Blueberry | Ascent 50K | −$781 | −$980 | 97.4% | −$624 | 96.2% | −$781 | 97.4% | Ascent 100K | −$804 | 99.5% | −$547 | 98.1% |
+| Papaya | One 50K | −$603 | −$972 | 98.2% | −$343 | 97.5% | own limit |  | Signature 150K | −$638 | 99.4% | $68 | 97.6% |
+| PropEd | Standard 150K | −$703 | −$730 | 100.0% | −$697 | 100.0% | own limit |  | the same | | | | |
+| Savius | Static 150K | −$881 | −$895 | 100.0% | −$891 | 100.0% | own limit |  | the same | | | | |
+| Winbance | Flex 15K | −$934 | −$939 | 100.0% | −$931 | 100.0% | −$934 | 100.0% | the same | | | | |
+
+### Another firm first (tests B and B2)
+
+Your own money buys the other firm's account instead of Lucid's; Topstep comes second and Lucid third. It is compared with Lucid first and that firm third. Better means: the average not lower, the share that ends with a loss at
+most 0.5 points higher, and either an average 3% higher or a loss share 2 points lower, with the full edge and with a quarter of it gone. *Paid soon*: payouts as soon as the firm allows, as in your plan; else the payout
+choice that is best for one account there. The candidates of test B, picked on 2019-22 by money per $1:
+
+| Firm and account | Full edge: average | Loss share | A quarter gone: average | Loss share | With 5 payouts an account: average, full / quarter gone | Better by the rule |
+|---|---|---|---|---|---|---|
+| Shark LITE 150K | $174,927 (−10%) | 47.2% (+27.4) | $91,354 (+5%) | 62.3% (+22.1) | −23% / −18% | no |
+| TX3 Prestige 150K | $170,276 (−36%) | 69.5% (+49.7) | $75,579 (−32%) | 81.2% (+40.5) | −48% / −49% | no |
+| Lvlup Account, monthly 100K, paid soon | $167,325 (−36%) | 62.5% (+42.8) | $78,315 (−28%) | 75.9% (+35.4) | −32% / −27% | no |
+| Funded Family One RAW 50K | $159,710 (−1%) | 33.1% (+13.5) | $85,361 (+16%) | 48.0% (+7.9) | −6% / +8% | no |
+| FunderPro Mid-Level 150K | $133,594 (−40%) | 69.3% (+49.5) | $60,134 (−34%) | 79.0% (+38.3) | −46% / −44% | no |
+| Funded Family One Prime 100K | $127,146 (−24%) | 50.0% (+30.3) | $63,365 (−15%) | 61.5% (+21.3) | −26% / −18% | no |
+| Goat Funded Futures Flex 150K | $126,924 (−36%) | 64.8% (+45.0) | $60,684 (−29%) | 76.8% (+35.9) | −49% / −53% | no |
+| The Trading Pit Prime 150K | $121,497 (−46%) | 72.9% (+53.0) | $55,478 (−40%) | 83.7% (+42.8) | −61% / −67% | no |
+| Goat Funded Futures end of day 50K, paid soon | $94,233 (−34%) | 17.4% (−2.2) | $45,901 (−26%) | 36.5% (−3.9) | −30% / −26% | no |
+| FTMO Futures Growth 50K, paid soon | $94,028 (−36%) | 32.9% (+13.2) | $46,932 (−27%) | 50.4% (+10.0) | −25% / −24% | no |
+
+Test B2 tries every size of all 133 plans (430 sizes) with the full edge on 2019-22 (the twelve highest averages, then every plan that ends with a loss less often than Lucid first):
+
+| Bought first | Average | Against Lucid first and this firm third | Ends with a loss | Difference in points |
+|---|---|---|---|---|
+| TX3 Core 50K | $316,716 | +6% | 36.8% | +17.1 |
+| TX3 Prestige 50K, paid soon | $218,332 | −18% | 49.9% | +30.0 |
+| Boxcar Flex 40% 50K | $205,725 | +6% | 31.1% | +11.3 |
+| OneUp 10 days 50K | $203,410 | +3% | 33.2% | +13.5 |
+| The Trading Pit Prime 50K | $203,090 | −9% | 41.1% | +21.2 |
+| Goat Funded Futures Flex, daily limit 50K, paid soon | $202,771 | +10% | 21.3% | +1.6 |
+| Boxcar Flex 50% 50K | $199,274 | +3% | 34.1% | +14.2 |
+| Blue Guardian Reserve, daily limit 50K | $196,202 | +2% | 34.4% | +14.5 |
+| FundedNext Flex 50K | $191,120 | −5% | 38.1% | +18.3 |
+| Tradeify Select 40%, Flex payouts 50K | $185,126 | −13% | 46.8% | +26.9 |
+| Tradeify Select 30%, Flex payouts 50K | $181,702 | −16% | 47.3% | +27.6 |
+| Aqua Futures Flex 40% 50K, paid soon | $181,409 | −6% | 37.4% | +17.5 |
+| Tradeify Miami static, daily limit 10K | $145,763 | −12% | 10.8% | −8.9 |
+| Funded Futures Network MAX 25K | $99,623 | −27% | 9.8% | −9.8 |
+| Goat Funded Futures end of day 50K, paid soon | $94,233 | −34% | 17.4% | −2.2 |
+
+Only one size passes that and goes on:
+
+| Boxcar Flex 40% 25K first, paid soon | Average | Against Lucid first and Boxcar third | Ends with a loss | Difference in points | Better |
+|---|---|---|---|---|---|
+| 2019-22, the full edge | $204,780 | +6% | 12.9% | −6.9 | yes |
+| 2019-22, a quarter of the edge gone | $92,269 | +11% | 31.4% | −9.0 | yes |
+| 2022-26, the full edge | $187,761 | +5% | 10.1% | −5.8 | yes |
+| 2022-26, a quarter of the edge gone | $99,716 | +11% | 22.1% | −7.9 | yes |
+
+Why the untouched half matters: six starts ended with a loss at least 2 points less often than Lucid first in 2019-22 (Alpha Futures Static 10K, Boxcar Flex 40% 25K, Funded Futures Network MAX 25K, Goat Funded Futures end of day 50K, Tradeify Growth Gauntlet 10K, Tradeify Miami static, daily limit 10K). In 2022-26 only Boxcar's still does (−5.8 points). Tradeify's Miami 10K, a limited offer, ties
+(−0.6 points) with 21% less money, and the other four end with a loss 7 to 17 points more often. Boxcar's lead is no luck of the draw: it is the same account at a lower price.
+
+### Boxcar first: what it depends on
+
+For information, not judged. With Boxcar first, Lucid becomes the third firm; that adds to the average, so compare the averages only among the Boxcar rows and the shares of losses everywhere.
+
+| | Full edge, 2022-26: average | Loss | 2019-22: average | Loss | A quarter gone, 2022-26: average | Loss | 2019-22: average | Loss |
+|---|---|---|---|---|---|---|---|---|
+| **Lucid first, as now** ($50.30, four payouts an account) | $121,758 | 15.7% | $127,678 | 19.6% | $65,099 | 29.5% | $57,302 | 40.1% |
+| **Boxcar first, and it pays** ($45, five payouts) | $187,761 | 10.1% | $204,780 | 12.9% | $99,716 | 22.1% | $92,269 | 31.4% |
+| **Boxcar refuses your first payout**, then Lucid with the rest of the $1,000 | $93,364 | 31.7% | $88,687 | 40.3% | $45,339 | 49.1% | $33,657 | 62.9% |
+| **Lucid until the end of February, then Boxcar, and it pays** | $184,343 | 11.5% | $201,657 | 14.1% | $96,674 | 22.9% | $90,293 | 33.2% |
+| Every second purchase at Boxcar, and it never pays | $104,839 | 26.1% | $104,525 | 33.3% | $52,040 | 44.4% | $44,246 | 53.7% |
+| Boxcar first, four payouts an account | $177,312 | 10.2% | $193,181 | 13.2% | $92,006 | 22.6% | $84,123 | 32.1% |
+| Boxcar first, two payouts an account | $127,978 | 13.2% | $139,253 | 18.2% | $61,482 | 26.4% | $54,206 | 38.0% |
+| Boxcar first, one payout an account | $70,220 | 23.8% | $73,467 | 32.6% | $29,587 | 42.5% | $22,522 | 56.0% |
+| Boxcar first; at $10,000 of payouts in all it closes every account there, new ones two weeks later | $99,277 | 11.8% | $110,685 | 15.4% | $45,189 | 25.7% | $39,452 | 36.6% |
+| The same at $2,500 | $69,174 | 20.4% | $69,593 | 26.3% | $28,712 | 37.5% | $20,082 | 52.2% |
+| Boxcar first at $50.30 | $172,561 | 15.6% | $187,232 | 19.2% | $87,552 | 29.9% | $78,527 | 40.0% |
+| Boxcar first at $55 | $160,841 | 19.1% | $175,129 | 23.2% | $78,875 | 34.8% | $69,796 | 45.6% |
+| Boxcar first at $76, its price without a code | $114,389 | 37.0% | $122,053 | 41.3% | $46,852 | 56.9% | $37,126 | 68.1% |
+| Lucid first at $45 | $133,153 | 10.2% | $142,089 | 13.0% | $74,038 | 22.0% | $67,719 | 32.1% |
+| Lucid first at $40 | $143,347 | 6.7% | $152,507 | 9.0% | $83,477 | 16.0% | $77,542 | 25.8% |
+| Lucid first at $55 | $112,715 | 18.9% | $117,979 | 23.3% | $57,829 | 34.4% | $50,697 | 46.2% |
+
+- **Waiting is cheap.** If you buy at Lucid until the end of February (seven evaluations) and only then at Boxcar, the chance of a loss is 11.5% (2019-22: 14.1%), with a switch today 10.1% (2019-22: 12.9%), with Lucid all the way
+  15.7% (2019-22: 19.6%). So two months cost 0.9 to 1.9 points and keep 74 to 89% of the gain (the four cases of the table); after four months it is 11.9% (2019-22: 15.0%). If these months show whether it
+  pays, buying there today is better only for someone who is at least 92 to 96% sure of it.
+- **It wins by its price.** At Lucid's $50.30 it would end with a loss in 15.6% (2019-22: 19.2%), close to Lucid's own 15.7% (2019-22: 19.6%); at $55 in 19.1% (2019-22: 23.2%), at $76, its price without a code, in 37.0% (2019-22: 41.3%).
+  Lucid at $45 would do about as well as Boxcar: 10.2% (2019-22: 13.0%). So a better code for Lucid is worth as much as the switch.
+- **Fewer payouts an account** hurt only at the end: four payouts 10.2% (2019-22: 13.2%), two 13.2% (2019-22: 18.2%), one 23.8% (2019-22: 32.6%).
+- **An early move to a live account** closes everything there. At $10,000 of payouts in all the average falls from $187,761 to $99,277, and the chance of a loss is 11.8% (2019-22: 15.4%);
+  at $2,500 it is 20.4% (2019-22: 26.3%).
+- **A refused first payout is what hurts.** You would ask for it after 2.2 months and $225 of your own money (typical; 2019-22: 2.4 months, $270). If it is refused and you go back to Lucid with what is left, the
+  chance of a loss is 31.7% (2019-22: 40.3%); with a quarter of the edge gone 49.1% (2019-22: 62.9%).
+- **How likely may a refusal be?** By the chance of a loss Lucid is the better first purchase as soon as a refusal is likelier than 24 to 27 in 100 (the four cases of the table); by the average, 25 to 34 in 100. Lucid refuses payouts too, so what
+  counts is how much likelier it is at Boxcar.
+- **Buying at both in turn** is no way out: if every second purchase goes to Boxcar and it never pays, the chance of a loss is 26.1% (2019-22: 33.3%).
+
+### A third firm later (tests A to A4)
+
+The third firm joins your plan from month 14 with $15,000. In A its first accounts were bought without a reserve: every candidate raised the average and also the loss share, by +1.8 to +10.0 points (+3.3 to +14.6 with a quarter
+of the edge gone). A2 kept the plan's own reserves: +0.2 to +1.3 and +0.8 to +2.7 points. A3 pays it only from money above $15,000: +0.1 to +0.6 and +0.5 to +1.0 points; 0.5 is allowed. A3's table (2019-22):
+
+| Firm and account | Full edge: average | Loss share | A quarter gone: average | Loss share | With 5 payouts an account: average, full / quarter gone | Better by the rule |
+|---|---|---|---|---|---|---|
+| TX3 Core 150K | $297,991 (+133%) | 19.7% (+0.1) | $128,182 (+124%) | 40.6% (+0.6) | +87% / +82% | no |
+| Tradeify Select 300K | $273,223 (+114%) | 19.8% (+0.2) | $111,516 (+95%) | 40.8% (+0.7) | the same | no |
+| TX3 Prestige 150K | $265,124 (+108%) | 19.9% (+0.3) | $111,543 (+95%) | 40.7% (+0.6) | +65% / +56% | no |
+| Lvlup Account, monthly 100K, paid soon | $259,968 (+104%) | 19.8% (+0.2) | $108,296 (+89%) | 40.6% (+0.5) | +101% / +87% | yes |
+| Shark FLASH, daily limit 150K | $244,498 (+92%) | 19.9% (+0.3) | $94,663 (+65%) | 40.8% (+0.8) | +40% / +22% | no |
+| Lvlup Account, one-time 100K, paid soon | $242,822 (+90%) | 20.1% (+0.5) | $93,879 (+64%) | 40.9% (+0.9) | +85% / +60% | no |
+| Shark FLASH 150K | $233,343 (+83%) | 20.0% (+0.4) | $86,771 (+51%) | 41.0% (+1.0) | +29% / +8% | no |
+| The Trading Pit Prime 150K | $222,772 (+74%) | 19.9% (+0.3) | $92,660 (+62%) | 40.9% (+0.8) | +38% / +24% | no |
+| FunderPro Professional 150K | $221,946 (+74%) | 19.8% (+0.2) | $82,978 (+45%) | 41.0% (+0.9) | +62% / +37% | no |
+| Aqua Futures Flex 50% 150K | $197,979 (+55%) | 19.8% (+0.2) | $84,645 (+48%) | 41.0% (+0.9) | +33% / +24% | no |
+| Goat Funded Futures Flex 150K | $196,822 (+54%) | 19.8% (+0.2) | $85,108 (+48%) | 40.9% (+0.8) | +35% / +27% | no |
+
+One of the 11 plans passes in 2019-22: Lvlup's monthly 100K account (+104% on average, +0.2 points; a quarter of the edge gone +89%, +0.5).
+On the untouched 2022-26 it misses by a little: +90% and +0.1 points, but with a quarter of the edge gone +0.8 points. So none passes. All of them do the
+same thing: they raise the average a lot (+53% to +133%) and hardly change the chance of a loss. But with a quarter of the edge gone the typical history gets worse with every one of them: $5,222 to $12,846 instead of $18,300.
+
+A4 is A3's rule for every plan. It is weaker evidence, because both halves had been seen with the full edge before it was written. Every firm's plan with the highest average on 2022-26, against your plan as it is, full edge:
+
+| Firm | Account it starts with | 2022-26: average | Loss share in points | 2019-22: average | Loss share in points |
+|---|---|---|---|---|---|
+| Tradeify | Select 300K | +121% | +0.2 | +114% | +0.2 |
+| TX3 | Core 150K | +110% | +0.2 | +133% | +0.1 |
+| Lvlup | Account, monthly 100K, paid soon | +90% | +0.1 | +104% | +0.2 |
+| Boxcar | Payout 50%, funded intraday 150K | +67% | +0.2 | +79% | +0.1 |
+| Shark | FLASH, daily limit 150K | +64% | +0.2 | +92% | +0.3 |
+| The Trading Pit | Prime 150K | +62% | +0.2 | +74% | +0.3 |
+| Take Profit Trader | end of day 50K | +60% | +0.2 | +61% | +0.3 |
+| OneUp | 10 days 50K | +57% | +0.1 | +54% | +0.1 |
+| FunderPro | Mid-Level 150K | +56% | +0.3 | +75% | +0.2 |
+| Blue Guardian | Zero 100K | +56% | +0.1 | +63% | +0.2 |
+| FundedNext | Flex 50K | +52% | +0.2 | +57% | +0.3 |
+| Alpha Futures | Advanced 50K | +52% | +0.2 | +50% | +0.4 |
+| Goat Funded Futures | GOAT Daily 50K | +50% | +0.2 | +55% | +0.2 |
+| Aqua Futures | Flex 50% 150K | +50% | +0.1 | +55% | +0.2 |
+| FTMO Futures | Pro 100K, paid soon | +44% | +0.1 | +39% | +0.0 |
+| FuturesElite | Elite 50K | +42% | +0.1 | +48% | +0.2 |
+| Funded Family One | RAW 50K | +30% | +0.1 | +27% | −0.1 |
+| Funded Futures Network | STEADY 50K, paid soon | +26% | +0.0 | +29% | +0.1 |
+| IQ Capital | Flex 50K | +25% | +0.1 | +30% | +0.1 |
+| FundedHero | ZERO, 2 steps 50K | +25% | +0.0 | +24% | +0.1 |
+| Apex | end of day 100K | +22% | +0.2 | +31% | +0.3 |
+| Rev One | Flex 100K | +21% | +0.2 | +19% | +0.2 |
+| TradeDay | Quick Pay end of day 50K | +20% | +0.1 | +21% | +0.1 |
+| BluSky | Launch static 200K | +17% | +0.0 | +16% | +0.1 |
+| Legends | Elite 50% 50K, paid soon | +17% | +0.1 | +21% | +0.3 |
+| Earn2Trade | Gauntlet Mini 50K | +16% | +0.0 | +16% | −0.1 |
+| MyFundedFutures | Rapid end of day, daily limit 50K | +14% | +0.1 | +12% | +0.1 |
+| Top One Futures | Elite Daily 50K | +14% | +0.1 | +14% | +0.2 |
+| TradersLaunch | Static 25K | +9% | +0.2 | +6% | +0.3 |
+| Bulenox | Momentum, end of day 50K, paid soon | +7% | +0.1 | +13% | +0.1 |
+| DayTraders | static 150K | +6% | +0.0 | +13% | +0.0 |
+| Phidias | Fundamental 50K | +6% | +0.1 | +10% | +0.0 |
+| Futureify | Flex 50K, paid soon | +3% | +0.2 | +10% | +0.4 |
+| UProfit | Day Soft 100K | +3% | −0.1 | +5% | −0.1 |
+| E8 Futures | Signature 50K | +1% | +0.2 | +6% | +0.1 |
+| Elite Trader Funding | end of day 50K | −1% | −0.1 | +0% | +0.2 |
+| Phoenix | Classic 50K | −7% | +0.1 | −4% | +0.1 |
+| Winbance | Flex 15K | −9% | −0.1 | −8% | −0.1 |
+| Papaya | Signature 150K | −11% | +0.3 | −4% | +0.2 |
+| Blueberry | Ascent 100K | −15% | +0.2 | −10% | +0.3 |
+| PropEd | Standard 100K | −25% | +0.3 | −19% | +0.3 |
+| Savius | Static 150K | −26% | +0.3 | −25% | +0.4 |
+
+104 of 133 plans are better than your plan as it is with the full edge in 2019-22; those were judged. 52 pass everything in 2019-22 and 19 of these, from 14 firms, in 2022-26 as well (average in
+2022-26 with the full edge): OneUp (10 days: +57%); Shark (LITE: +52%); Boxcar (Flex 40%: +46%); Goat Funded Futures (Flex, daily limit: +44%); FTMO Futures (Pro, Growth: +13% to +44%); Funded Family One (RAW: +30%); Funded Futures Network (STEADY: +26%); FundedHero (ZERO, 2 steps: +25%); BluSky (Launch static, Propel static: +8% to +17%); Alpha Futures (Static: +16%); Earn2Trade (Gauntlet Mini: +16%); MyFundedFutures (Rapid end of day, daily limit, Rapid end of day, Pro: +10% to +14%); Top One Futures (Elite Daily, Elite ACCESS: +11% to +14%); Legends (Apprentice: +11%).
+They add +8% to +57% on average with the full edge and +3% to +51% with a quarter of it gone, and move the chance of a loss by −0.2 to +0.5 points. The money comes from the good histories: with a
+quarter of the edge gone the typical history of 2019-22 gets better with one of them only (Alpha's: $19,895 instead of $18,300). These are leads, not findings. The choice can wait until the plan gets
+there, and whether a firm has paid until then says more than its place in this list.
+
+### The firms themselves
+
+Every number above assumes that a firm pays by its own rules. What its own pages and its customers say (read on Dec 22-23 2026):
+
+| Firm | For it | Against it |
+|---|---|---|
+| FTMO Futures | A large, old forex prop firm from Prague; US clients go through a Delaware company ([who can join](https://ftmo.com/en/futures/faq/who-can-join-ftmo-futures/): not from Arkansas, Delaware, Louisiana, Montana or South Carolina); bots allowed; 90% to you | Futures only since a beta on Aug 31 2026 ([Finance Magnates](https://www.financemagnates.com/forex/prop-firm-ftmo-launches-futures-beta/)), and "still has zero payout track record" there ([Damn Prop Firms](https://damnpropfirms.com/futures-prop-firms/ftmo/), Sep 26). Its [forbidden practices](https://ftmo.com/en/futures/forbidden-trading-practices/) name "any strategy that relies on or benefits from overnight market exposure", overleveraging, account rolling and an evaluation traded in another manner than the funded account. The [monthly price](https://ftmo.com/en/futures/faq/how-does-the-payment-for-the-evaluation-work-is-it-one-time-fee-or-a-subscription/) runs on after a failed evaluation until you cancel it; touching the daily limit ends the account |
+| Goat Funded Futures | $63 once, bots allowed, but only on a computer of your own: [no rented server](https://help.goatfundedfutures.com/account-security.html) | Payouts only on eight days a month, 3% of each is kept. "Disproportionate all-in bets on a single position, account rolling" may count as gambling, and a big day followed by small trades just to reach the winning days can cost the payout or the account ([its rules](https://help.goatfundedfutures.com/en/articles/14111227-what-strategies-are-prohibited)). Many reports of refused payouts ([Trustpilot](https://www.trustpilot.com/review/goatfundedfutures.com), [Damn Prop Firms](https://damnpropfirms.com/prop-firms/goat-funded-futures-review/)); a Hong Kong company |
+| Funded Family One | A California company since 2024 (before: Funded Futures Family), 4.1 of 5 from 4,146 reviews ([El Trader Financiado](https://www.eltraderfinanciado.com/en/review/funded-family-one)), one price, no monthly fee on RAW | A trade that wins or loses 80% of the loss limit is "all or nothing" there. One is allowed, repeated ones across accounts are "account rolling": all accounts closed, no payout ([its rule](https://intercom.help/funded-futures-family/en/articles/17709039-all-or-nothing-trading-and-account-rolling)). Your evaluation trade there would aim at up to 100% of it. Every account is reviewed before every payout; no bots |
+| FunderPro Futures | Publishes its numbers; bots allowed | $89 a month and $129 more when you pass. 3.9 of 5 from only 12 reviews; one of Aug 19 2026 says three payouts were refused for trading only one market ([Trustpilot](https://uk.trustpilot.com/review/funderprofutures.com)), and this strategy trades only the Nasdaq. A company from Malta |
+| Shark Futures | $53 and a 5% fee for every size, the activation fee only after you pass | Trustpilot shows no rating "due to a breach of our guidelines" and removed fake reviews; several customers report refused $1,500 payouts from October to December ([Trustpilot](https://www.trustpilot.com/review/sharkfutures.com)). One trade may bring at most half of what a pass or a payout needs ([its rules](https://help.sharkfutures.com/en/articles/13964118-prohibited-trading-practices)). Closed after 7 days without a trade; if you are chosen for a live account, the others close and unpaid profit is lost. Bots only with its approval. From Lithuania |
+| Lvlup | No report of a refused payout found | Only 13 reviews ([Trustpilot](https://uk.trustpilot.com/review/lvlupfutures.com)) and no independent payout record. [Its rules](https://lvlupfutures.com/rules) forbid "all-in trading" and an "artificial high-risk method used only to pass the Evaluation". The code covers the first month only |
+| Aqua Futures | One price, no monthly fee | No bots, a hard daily limit, 3% of each payout is kept. Its [rules](https://intercom.help/aquafutures-help-center/en/articles/15863742-prohibited-trading-strategies) forbid all-or-nothing trades, account rolling and "purchasing excessive numbers of accounts"; several refused payouts in 2026 ([Trustpilot](https://uk.trustpilot.com/review/aquafutures.io?page=4)). Saint Lucia and Dubai |
+| The Trading Pit | One price, a payout every 7 days, from Liechtenstein; 3.7 to 4.2 of 5 from about 900 reviews ([Trustpilot](https://ie.trustpilot.com/review/thetradingpit.com)) | More than 40% of the profit from one trade or day and small trades after it is "account rolling" there ([its rules](https://support.thetradingpit.com/en/articles/836071-futures-prime-rules)). 30 days to pass; closed after 21 days without a trade; in and out by 2:55 PM Chicago time |
+| IQ Capital | One price; 4.6 to 4.7 of 5 ([Trustpilot](https://nz.trustpilot.com/review/iqcapital.io)) | "Excessive position sizing or aggressive overtrading that does not match the account size" may close the account ([its rules](https://support.iqcapital.io/en/articles/15001521-prohibited-trading-practices)). Closed after 8 days without a trade; you may be moved to a live account after $25,000. Its loss limits stand only on comparison sites. Dubai and Saint Lucia |
+| TX3 Futures | Exact rules on [its help center](https://faq.tx3futures.com/help/tx3-futures/what-is-prestige); one price, no activation fee named on its plan pages | No bots. Buying many evaluations in a short time and letting some fail is "churning", and "risking a large portion of capital on a single trade" is gambling: refused payouts, bans ([1](https://faq.tx3futures.com/help/tx3-futures/account-rolling-churning), [2](https://faq.tx3futures.com/help/tx3-futures/gambling-behavior)). 3.0 of 5 from 4,312 reviews ([Trustpilot](https://nl.trustpilot.com/review/www.tx3funding.com)) |
+| Boxcar | Lucid Flex's rules at a lower price (25K $45, 50K $88) and five payouts an account; a New York company that publishes all its prices and rules as data; bots, copying between your own accounts, also at other firms, and flipping are allowed; US residents are taken. 4.5 of 5 from 41 reviews, and about six customers report payouts, some within hours ([Trustpilot](https://www.trustpilot.com/review/boxcartrading.com)) | Opened on Sep 28 2026, no audited payout record ([The Industry Spread](https://theindustryspread.com/boxcar-trading-review-payout-caps-before-live-capital/), Dec 10). Five payouts are "a maximum, not a guaranteed minimum": it may move you to a live account earlier, which closes all simulated accounts, and their profit is lost ([its rules](https://boxcartrading.com/data/rules.md)). A customer writes that an earned payout was refused in December "because the company wanted to offer me a live account". Its prices changed twice in December and its live rules on Dec 23 ([its log](https://boxcartrading.com/data/v1/changes.json)). It runs on Rithmic, not on Tradovate. There is a page to trade in the browser with TradingView's charts ([platforms](https://boxcartrading.com/support/supported-platforms)); whether it takes the first hour's OCO orders is not stated |
+
+**Rules that could be used against this way of trading.** The plan buys one evaluation after another and risks up to 60% of the loss limit on one trade. Many firms forbid that in words like "account rolling", "churning" or "all or nothing"
+(the table above; Alpha Futures and The Trading Pit too). Most of these rules leave the decision to the firm, and it is usually made when you ask for a payout.
+- **Lucid:** its [rule pages](https://support.lucidtrading.com/en/collections/12931279-rules-and-guidelines) name nothing of the kind. Bots, copying between your own accounts and news trades are allowed
+  ([Other Trading Activities](https://support.lucidtrading.com/en/articles/11404728-other-trading-activities)). Its terms of use could not be read. 4.5 of 5 from about 9,400 reviews, 10% of them with
+  one star. In the 80 reviews of Dec 9-16 that I read, 13 customers report a payout, some within minutes, and 3 write that they were banned when one was due (for "chargeback activity", for logins from several
+  devices, once without a clear reason); 3 more are unclear ([Trustpilot](https://www.trustpilot.com/review/lucidtrading.com?page=2), pages 2 to 5). At Boxcar it is about 6 to 1. **So the reviews do not show that Boxcar refuses more
+  often than Lucid;** they are few, though, and angry customers write more often. Keep your accounts on your own device and let nobody else log in.
+- **Topstep, the plan's second firm, does:** it calls "repeatedly hitting the Maximum Loss Limit in one account and switching to another to repeat high-risk attempts" *account stacking* and also names "excessive purchases of Trading
+  Combines" ([Prohibited Conduct](https://help.topstep.com/en/articles/10296582-prohibited-conduct), [strategies](https://help.topstep.com/en/articles/10305426-prohibited-trading-strategies-at-topstep)). The
+  consequences go from a warning to a closed account and a refused payout. That risk is not in any of my numbers, those of the earlier rounds included.
+- **Prop firms also close.** Between 80 and 100 of them may have disappeared in 2024 alone ([Finance Magnates](https://www.financemagnates.com/forex/exclusive-80-100-prop-firms-wiped-out-in-2024s-industry-collapse/), an estimate). One more
+  reason not to be among the first customers of a firm that is three months old.
+- **How many get that far, by the firms' own numbers:** FunderPro says 10% of its challenges are passed and Tradeify 17%, of whom 28.5% got a payout (both quoted by [TradingLookup](https://tradinglookup.com/prop-firms/us-futures/)),
+  [Earn2Trade](https://www.earn2trade.com/non-us/gauntlet-mini) 9% in 2025, [UProfit](https://uprofit.com/help/uprofit-soft-payout-policy-52063548100500) 22% in one quarter of 2024. The backtest passes 24 to 41% at four of five account types. Theirs are
+  all their customers with every kind of trading, but it is a reminder of what usually happens.
+
+### Where a rule or a price can be read in two ways
+
+Money made per $1 of fees, 2022-26. The main table always takes the reading that is worse for you, or the price a new customer pays now.
+
+| Account | As in the table | At the list price | Other readings of what is unclear |
+|---|---|---|---|
+| FTMO Futures Pro 50K | $92.23 | $74.87 | without the overnight trade: $97.95; and the older 5 days: $93.14; older rules: 5 days, no best-day rule: $26.66; the code covers every month: $93.84 |
+| Goat Funded Futures Flex, daily limit 50K | $57.05 | $22.15 | none |
+| Funded Family One RAW 50K | $47.87 | $38.09 | floor stays after a payout: $68.81 |
+| FunderPro Mid-Level 50K | $45.02 | no code used | 50% of all profit: $11.99 |
+| Shark LITE 100K | $38.38 | no code used | activation of another table: $44.55; without the lucky-shot rule: $69.61 |
+| Lvlup Account, monthly 150K | $36.32 | $25.45 | the code covers every month: $36.44 |
+| Aqua Futures Flex 40% 50K | $28.62 | $19.76 | soft daily limit: $27.55 |
+| The Trading Pit Prime 150K | $24.59 | no code used | higher caps: $7.57; no time limit: $25.15; flat around big news: $24.25; activation $129: $21.60 |
+| IQ Capital Core 50K | $21.69 | no code used | no payout limit: $25.22; no best-day rule: $17.51 |
+| TX3 Prestige 150K | $21.37 | $10.18 | 5 days of $150: $19.66; activation $149: $18.62 |
+| Apex end of day 50K | $10.79 | $1.04 | none |
+| Futureify Flex 50K | $10.02 | $6.16 | floor stops at the start: $21.38 |
+| UProfit Day Soft 50K | $8.98 | $5.03 | the code covers every month: $9.04 |
+| Boxcar Flex 40% 50K | $7.55 | $4.93 | 4 payouts, as in the plan at Lucid: $6.40 |
+
+FTMO's rule against "overnight market exposure" would cost nothing in the backtest: without the overnight trade its account makes $97.95 per $1, with it $92.23.
+
+### What was left out
+
+- **Plans without an evaluation** (instant funding: Lucid Direct, Alpha Direct, Tradeify Lightning, Goat Instant, TX3 Instant, BoxcarFunded and others). They cost hundreds of dollars an account (Boxcar's 25K $230, Alpha's $349: five to seven
+  Lucid evaluations), so $1,000 buys too few tries.
+- **Plans whose rules or prices could not be read in full:** Funded Family One Prime and Premier+ 25K/150K, Goat Access, Aqua Daily and Flex without a daily limit, Top One Elite ACCESS Static and Intraday, E8 Zero Starter and 150K, DayTraders Spark and 300K,
+  MyFundedFutures Pro One Day, Earn2Trade Trader Career Path and Gauntlet Mini 100-200K, TradersLaunch Static 100K and Legacy NYC, Elite Trader Funding Fast Track and Diamond Hands, Funded Futures Network 250K and Express, IQ Capital Core with a
+  limit per position, Savius 50K/100K, Winbance beyond 15K.
+- **Firms whose rules could not be read in full, or that sold no futures evaluation:** The5ers, Hola Prime, Swiss Firmup, Purdia, Legacy Funded Futures, Nextproptrader, Leeloo, PropShopTrader, BrightFunded, Vest, FundingTicks, FTUK, TickTick.
+- **Not in any number:** whether a firm pays, taxes at another firm, a change of its rules, and what happens after you are moved to a live account (the account ends there in the test).
+
+### What went wrong on the way
+
+Rules and prices came from comparison sites first, and some were out of date or incomplete. Before believing a result I read the firms' own pages and tested the test itself. Five times that changed something:
+- **BluSky** looked better than Lucid as the first purchase until its own help pages showed other prices, payout steps and an account review at $10,000 of profit. With them it makes a third less.
+- **21 of the 42 other firms** had at least one wrong rule or price in my code. All were corrected.
+- **Shark, Funded Family One, IQ Capital and TX3** had rules in their help articles that I had missed. Shark's rule against a "lucky shot" (one trade may bring at most half of what a pass or a payout needs) took it from the best plan as a third firm down to
+  the middle, and TX3 turned out to have a second plan.
+- **Boxcar's prices** were not on the pages I had read, so Lucid's stood in the code. Its own data file has them: its Flex costs less than Lucid's, and it sells more plans than I had.
+- **The test itself was unfair to the other firms.** An exact copy of Lucid Flex, entered as if it were another firm, must tie with Lucid. It lost: 4.6% less on average and 3.6 points more losses. The other
+  firms' first accounts kept their whole loss limit in the account (best for one account), while Lucid's are paid as soon as the rules allow (best when $1,000 has to last). Now every plan runs both ways, and the copy ties
+  (−1.0%, −0.2 points). That is how Boxcar's lead came out.
+
+After every correction all tests were run again from the start with the same rule for judging. All of it stands in `PREREG_R65.md`, with what had been seen before each correction.
+
+### Checks
+
+- **Against the old code:** with neutral settings the new account code gives exactly what the code of the earlier rounds gives, on 84,000 accounts of 14 types and on 400 whole 36-month histories.
+- **A second version in plain Python,** written from the rules and not from the fast code, was run against it: 21,804 accounts with 21,067 payouts (all 472 account types, all other readings, and once more with the worst price of a bar first),
+  1,596 histories of 36 months in 399 setups with 231,420 figures, 864 histories with a refused first payout (526 refusals) and 608 with a switch to another firm later on. Nothing differs anywhere.
+- **Boxcar's numbers:** 1,484 numbers of its 36 account types agree with the firm's own data file, and its 36 types went through the plain version once more with ten times the histories (8,640 accounts, 6,637 payouts, 0 differ).
+- **The other firms' numbers did not move** when Boxcar's were corrected: 2,616 rows of the one-account table are the same to the last digit.
+
+### Sources for the rules and prices (read Dec 19-23 2026)
+
+- **FTMO:** [objectives](https://ftmo.com/en/futures/trading-objectives-and-rules/), [comparison](https://ftmo.com/en/futures/comparison-table/), [withdrawals](https://ftmo.com/en/futures/faq/how-do-i-withdraw-my-payout-from-a-sim-funded-account/),
+  [live accounts](https://ftmo.com/en/futures/faq/how-does-the-transfer-to-a-live-funded-account-work/), [codes](https://dealpropfirm.com/ftmo-futures/pricing)
+- **Goat:** [plans](https://help.goatfundedfutures.com/plans.html), [Flex](https://help.goatfundedfutures.com/en/articles/14888545-flex-challenge-specifications-rules-and-payouts),
+  [end of day](https://help.goatfundedfutures.com/en/articles/14095302-eod-challenge-specifications-rules-and-payouts), [payouts](https://help.goatfundedfutures.com/payouts.html), [refused countries](https://help.goatfundedfutures.com/get-started.html)
+- **Funded Family One:** [plans](https://fundedfamilyone.com/plans/), [RAW](https://intercom.help/funded-futures-family/en/articles/19011284-raw-evaluation), [funded](https://intercom.help/funded-futures-family/en/articles/19011345-raw-funded-account),
+  [payouts](https://intercom.help/funded-futures-family/en/articles/19011363-raw-payout-requirements), [drawdown](https://intercom.help/funded-futures-family/en/articles/19013113-raw-drawdown),
+  [Prime](https://intercom.help/funded-futures-family/en/articles/15715050-prime-payout-requirements), [Premier+](https://intercom.help/funded-futures-family/en/articles/15811464-premier-payout-requirements),
+  [Velocity](https://intercom.help/funded-futures-family/en/articles/15878902-velocity-payout-requirements), [terms](https://fundedfamilyone.com/terms-and-conditions/)
+- **FunderPro:** [Mid-Level](https://support.funderprofutures.com/en/articles/709492-everything-you-need-to-know-about-the-mid-level-challenge), [rewards](https://support.funderprofutures.com/en/articles/709498-funderpro-futures-reward-rules-and-requirements),
+  [trading rules](https://support.funderprofutures.com/en/articles/709496-funderpro-futures-trading-rules-at-a-glance)
+- **Shark:** [LITE](https://help.sharkfutures.com/en/articles/17326690-lite-account), [FLASH](https://help.sharkfutures.com/en/articles/17326683-flash-account), [PACE](https://help.sharkfutures.com/en/articles/17326674-pace-account)
+- **Lvlup:** [evaluation](https://lvlupfutures.com/evaluation), [rules](https://lvlupfutures.com/rules). **Aqua:** [Flex](https://intercom.help/aquafutures-help-center/en/articles/18597529-flex-daily-loss),
+  [payouts](https://intercom.help/aquafutures-help-center/en/articles/16941660-payout-policy). **The Trading Pit:** [rules](https://support.thetradingpit.com/en/articles/836071-futures-prime-rules),
+  [rewards](https://support.thetradingpit.com/en/articles/836079-futures-prime-rewards)
+- **IQ Capital:** [Core](https://support.iqcapital.io/en/articles/15005697-performance-reward-core-core-dll), [Rapid](https://support.iqcapital.io/en/articles/16987970-performance-rewards-rapid-futures),
+  [drawdown](https://support.iqcapital.io/en/articles/15001850-max-drawdown-end-of-day), [inactivity](https://support.iqcapital.io/en/articles/17722897-account-durations-and-inactivity), [QTPPro](https://qtppro.com/tools/prop-firm-finder/iqcapital)
+- **TX3:** [Core](https://www.tx3futures.com/en/tx3-core), [Prestige](https://www.tx3futures.com/en/tx3-prestige), [Prestige payouts](https://faq.tx3futures.com/help/tx3-futures/prestige-payouts),
+  [Core payouts](https://faq.tx3futures.com/help/tx3-futures/core-payouts), [hours](https://faq.tx3futures.com/help/tx3-futures/trading-hours-and-permitted-trading-times)
+- **Topstep:** [payouts](https://help.topstep.com/en/articles/8284233-topstep-payout-policy), [prices](https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions). **Tradeify:** [plans](https://tradeify.co/select-plan),
+  [payouts](https://thepropfirmguide.com/tradeify-payouts/), [Growth Gauntlet](https://pipback.com/news/tradeify-new-growth-gauntlet-replaces-growth)
+- **Apex:** [QTPPro](https://qtppro.com/tools/prop-firm-finder/apex), [CrossTrade](https://crosstrade.io/prop-firms/apex-trader-funding), [PipBack](https://pipback.com/firms/apex-trader-funding).
+  **UProfit:** [payouts](https://uprofit.com/help/uprofit-soft-payout-policy-52063548100500), [countries](https://uprofit.com/help/-restricted-countries-41564123018772). **Futureify:** [accounts](https://futureify.com/faqs/general-rules/account-parameters-overview/),
+  [payouts](https://futureify.com/faqs/flex-plan/flex-plan-payout-policy/)
+- **Blue Guardian:** [Elite](https://blueguardian.com/faq/articles/18426760-elite-account-rules), [Reserve](https://blueguardian.com/faq/articles/18426756-reserve-account-rules), [Zero](https://blueguardian.com/faq/articles/18446026-zero-account-rules).
+  **MyFundedFutures:** [Builder](https://myfundedfutures.com/plans/builder), [payouts](https://help.myfundedfutures.com/en/articles/13745661-payout-policy-overview-best-and-fastest-prop-firm-payouts). **Phidias:** [rules](https://phidiaspropfirm.com/rules),
+  [accounts](https://phidiaspropfirm.com/accounts)
+- **Alpha Futures:** [payouts](https://help.alpha-futures.com/en/articles/9492051-payout-policy), [2026 rules](https://alpha-futures.com/posts/alpha-futures-payout-rules-2026), [Static](https://alpha-futures.com/posts/ops-003-static-plan-2026).
+  **OneUp:** [evaluation](https://help.oneuptrader.com/article/387-what-are-the-rules-of-the-evaluation), [funded](https://help.oneuptrader.com/article/372-funded-trader-rules). **Funded Futures Network:** [plans](https://fundedfuturesnetwork.com/),
+  [questions](https://fundedfuturesnetwork.com/faq)
+- **FundedNext:** [Flex](https://helpfutures.fundednext.com/en/articles/18732222-fundednext-futures-flex), [Rapid Pro](https://helpfutures.fundednext.com/en/articles/18568699-fundednext-futures-rapid-pro),
+  [Rapid Daily](https://helpfutures.fundednext.com/en/articles/18568768-fundednext-futures-rapid-daily). **TradeDay:** [plans](https://tradeday.com),
+  [Quick Pay](https://tradeday.freshdesk.com/support/solutions/articles/103000353468-quick-pay-funded-sim-path-to-live-trading). **FuturesElite:** [rules](https://faq.futureselite.com/en/articles/17584185-elite-rules-at-a-glance),
+  [payouts](https://faq.futureselite.com/en/articles/17584271-elite-payouts)
+- **Legends:** [BestProps](https://bestprops.com/prop-firms/legends-trading/), [QTPPro](https://qtppro.com/tools/prop-firm-finder/legends). **Bulenox:** [prices](https://bulenox.com/accounts-pricing), [help](https://bulenox.com/help-center/master).
+  **DayTraders:** [intraday](https://daytraders.com/help/articles/17684700-trail-payouts), [end of day](https://daytraders.com/help/articles/17684739-eod-payouts), [all accounts](https://daytraders.com/help/articles/18688099-payout-rules-for-all-accounts)
+- **E8:** [Signature](https://helpfutures.e8markets.com/en/articles/11755943-e8-signature), [payouts](https://helpfutures.e8markets.com/en/articles/15272556-everything-about-payouts-when-how-how-fast). **Top One:** [plans](https://www.toponefutures.com/),
+  [ACCESS](https://help.toponefutures.com/en/articles/14595161-elite-access-payout-requirements). **BluSky:** [Launch](https://help.blusky.pro/en/articles/16300846-launch-plans-phases-rules-and-costs),
+  [payouts](https://help.blusky.pro/en/articles/12292284-sim-funded-payout-rewards), [review](https://help.blusky.pro/en/articles/17286518-called-up-to-live-go-live-or-take-the-buyout)
+- **Take Profit Trader:** [plans](https://takeprofittrader.com/), [codes](https://takeprofittradercouponcode.com/). **Earn2Trade:** [Gauntlet Mini](https://www.earn2trade.com/non-us/gauntlet-mini),
+  [withdrawals](https://help.earn2trade.com/en/articles/5452472-what-is-the-withdrawal-policy-for-the-trader-career-path-gauntlet-mini). **Rev One:** [rules](https://revonetrading.com/rules). **FundedHero:** [plans](https://fundedherofutures.com/).
+  **TradersLaunch:** [prices](https://traderslaunch.com/pricing), [rules](https://traderslaunch.com/futures/rules), [payouts](https://traderslaunch.com/payout-rules)
+- **Phoenix:** [Classic](https://phoenixtraderfunding.com/classic-accounts). **Elite Trader Funding:** [payouts](https://elitetraderfunding.app/help/how-do-payouts-work), [end of day](https://elitetraderfunding.app/help/how-the-end-of-day-plan-works).
+  **Papaya:** [futures](https://papayafunding.com/futures). **Blueberry:** [Ascent](https://help.blueberryfutures.com/en/articles/12916577-ascent-account-specs-rules-targets). **PropEd:** [plans](https://propedcapital.com/plans),
+  [payouts](https://propedcapital.com/faq/payouts-profit-splits). **Savius:** [rules](https://docs.savius.com/faq/what-are-the-rules-of-the-savius-evaluation), [payouts](https://docs.savius.com/faq/how-do-payouts-work-on-the-savius-evaluation).
+  **Winbance:** [plans](https://www.winbance.com/). **Boxcar:** [all prices and rules as data](https://boxcartrading.com/data), [as text](https://boxcartrading.com/data/rules.md)
+- **On Boxcar's payout record:** [Trustpilot](https://www.trustpilot.com/review/boxcartrading.com), [The Industry Spread](https://theindustryspread.com/boxcar-trading-review-payout-caps-before-live-capital/),
+  [SelectPropFirms](https://selectpropfirms.com/boxcar-trading-first-look/), [FirmScopes](https://firmscopes.com/firms/boxcar-trading), [Compare Futures Prop](https://comparefuturesprop.com/firms/boxcar-trading)
+- **Comparison tables used to find the firms:** [TradingLookup](https://tradinglookup.com/prop-firms/us-futures/), [QTPPro](https://qtppro.com/tools/prop-firm-finder), [TheGodFunded](https://thegodfunded.com/en/firms/). Dates of the US jobs report:
+  [Bureau of Labor Statistics](https://www.bls.gov/bls/news-release/empsit.htm)
 
 ## Round 64, for information: what makes more, and what costs the most (Dec 23 2026; `r64_levers.py` → `results_mnq_dec2/results_r64/`)
 

@@ -1,0 +1,128 @@
+Your $1,000 plan, 36 months, 2,000 histories a part, after 30% tax, own money subtracted. better = the average not lower, the loss share at most 0.5 points higher, and an average 3% higher or a loss share 2 points lower. Every plan with two payout habits: its best choice for one account, and paid as soon as the firm allows (paid soon)
+C, every firm alone: your $1,000 buys there, nothing is funded at the start; the confirmation histories. Every size and both payout habits were run; two starts of every firm are shown, picked on the design half: the safest, and the one with the highest average
+
+the safest start of every firm, by the share of losses
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+Boxcar | Flex 40% | 25K, paid soon                                         87,051    86,265  10.8%      -906   170,362   4,976   405   14.3%   3.5%     2.2 | design half    95,695, loss 13.4%
+Tradeify | Miami static, daily limit | 10K                                 33,473    14,219  15.4%      -881    94,637   2,790   400   16.7%   1.9%     0.9 | design half    38,716, loss 10.7%
+Lucid | Flex | 25K, paid soon                                              72,753    70,423  15.7%      -891   152,193   4,586   453   21.1%   5.5%     2.2 | design half    78,844, loss 20.1%
+Topstep | static (Labs) | 25K, paid soon                                   30,402    17,051  23.3%      -975    84,739   4,998   975   86.9%  11.6%     2.2 | design half    31,132, loss 27.6%
+UProfit | Day Soft | 50K                                                    3,779     4,024  27.5%      -936     8,500     486   936    3.0%  23.3%     3.1 | design half     5,163, loss 18.6%
+Funded Futures Network | STEADY | 25K, paid soon                           42,443    40,864  28.5%      -970    97,186   2,711   601   33.9%  12.3%     2.6 | design half    56,466, loss 20.3%
+FTMO Futures | Pro | 50K, paid soon                                        73,493    81,672  29.7%      -890   145,372  12,275   890    0.6%  27.7%     2.3 | design half    74,055, loss 35.6%
+FTMO Futures | Pro | 50K, paid soon, 5 payouts                             81,644    87,744  29.7%      -890   164,425  12,275   890    0.6%  27.7%     2.3 | design half    76,841, loss 35.6%
+MyFundedFutures | Builder | 50K                                             6,522     7,376  32.0%      -920    14,001   1,529   920    0.0%  26.0%     2.4 | design half     7,836, loss 26.1%
+Blue Guardian | Reserve, daily limit | 25K, paid soon                      59,844    45,774  32.6%      -944   153,150   2,911   708    0.0%  12.8%     2.1 | design half    74,465, loss 31.2%
+Alpha Futures | Static | 10K                                               15,054     4,836  32.8%      -990    46,724     988   715   32.8%  11.7%     2.8 | design half    20,850, loss 15.1%
+FuturesElite | Elite | 25K, paid soon                                      62,129    46,736  32.9%      -970   156,120   3,212   762   41.5%  13.5%     2.1 | design half    68,280, loss 37.2%
+Goat Funded Futures | end of day | 50K, paid soon                          13,382    10,511  37.0%      -990    34,743    -632   990   59.4%  27.6%     4.7 | design half    23,617, loss 20.5%
+Goat Funded Futures | end of day | 50K, paid soon, 5 payouts               12,195    10,333  37.0%      -990    30,361    -632   990   59.4%  27.6%     4.7 | design half    21,503, loss 20.5%
+FunderPro | Beginner | 50K, paid soon                                      15,183    16,066  37.9%      -948    35,087     282   948    0.0%  23.2%     2.4 | design half    15,801, loss 34.4%
+FunderPro | Beginner | 50K, paid soon, 5 payouts                           20,301    10,292  39.2%      -948    57,574     224   948    0.0%  23.2%     2.4 | design half    23,448, loss 36.9%
+OneUp | 10 days | 25K                                                      81,826    65,646  38.5%      -910   207,975   4,021   845   14.0%  29.1%     2.2 | design half    97,533, loss 34.4%
+OneUp | 10 days | 25K, 5 payouts                                           70,910    56,172  38.6%      -910   179,774   3,933   845   14.1%  29.1%     2.2 | design half    78,171, loss 34.7%
+Funded Family One | RAW | 50K                                              52,447    62,081  38.8%      -954   112,223   7,984   954   65.0%  25.1%     2.0 | design half    55,503, loss 35.0%
+Funded Family One | RAW | 50K, 5 payouts                                   46,671    55,214  39.3%      -954   101,044   6,818   954   65.3%  25.1%     2.0 | design half    47,738, loss 35.9%
+Aqua Futures | Flex 40% | 50K, paid soon                                   77,342    64,525  41.2%      -979   191,114   2,856   979   52.5%  20.8%     1.9 | design half    87,533, loss 40.7%
+Aqua Futures | Flex 40% | 50K, paid soon, 5 payouts                        50,921    30,891  42.0%      -979   134,180   2,652   979   53.1%  20.8%     1.9 | design half    58,056, loss 42.1%
+Earn2Trade | Access | 50K, paid soon                                       16,392     7,146  42.4%      -990    47,158   1,869   990   55.5%  15.0%     1.7 | design half    17,798, loss 46.8%
+Apex | intraday | 50K                                                      30,112    16,774  42.7%      -943    86,372     267   880   16.4%  27.4%     3.0 | design half    54,128, loss 28.2%
+Shark | LITE | 50K                                                         65,658    66,189  45.2%      -925   157,727   1,840   858   12.1%  29.4%     2.4 | design half    69,931, loss 43.9%
+Shark | LITE | 50K, 5 payouts                                              44,826    31,964  47.1%      -925   116,337     814   858   12.4%  29.4%     2.4 | design half    51,810, loss 46.9%
+IQ Capital | Core | 50K, paid soon                                         12,542     5,618  45.4%      -926    36,207    -760   859   19.7%  35.4%     4.0 | design half    16,569, loss 35.6%
+The Trading Pit | Prime | 50K                                              89,482    51,081  46.0%      -990   235,564   2,274   990   60.7%  26.6%     1.9 | design half   111,299, loss 45.1%
+The Trading Pit | Prime | 50K, 5 payouts                                   49,603    12,825  48.0%      -990   140,902   1,741   990   62.0%  26.6%     1.9 | design half    60,865, loss 47.2%
+BluSky | Launch | 50K                                                      20,519    11,344  46.1%      -885    56,248   1,618   866    5.3%  29.1%     2.4 | design half    13,637, loss 49.1%
+FundedNext | Flex | 50K                                                    71,930    22,864  46.6%      -935   198,793   1,598   935    0.0%  27.0%     2.2 | design half    93,172, loss 42.9%
+TradeDay | Quick Pay intraday | 50K                                        24,927     4,337  46.9%      -980    77,122   1,242   980   50.7%  18.4%     2.6 | design half    29,280, loss 42.2%
+Legends | Apprentice | 50K                                                  9,640     2,347  48.1%      -933    31,328    -705   875   14.0%  29.8%     3.3 | design half    21,298, loss 28.3%
+Rev One | Flex | 50K                                                       30,749      -877  50.8%    -1,000    96,393   1,392 1,000   62.9%  18.2%     1.4 | design half    34,298, loss 46.7%
+Bulenox | Qualification, end of day | 50K                                   8,849      -702  51.6%      -939    29,103    -725   838   13.0%  35.3%     2.8 | design half    19,046, loss 31.8%
+Top One Futures | Elite ACCESS | 50K, paid soon                            13,580      -609  51.7%      -918    42,764    -642   807   20.1%  31.6%     2.5 | design half    19,202, loss 44.2%
+TX3 | Core | 50K                                                          124,439      -886  54.2%      -963   371,134    -876   963   76.6%  42.4%     2.4 | design half   211,823, loss 41.1%
+TX3 | Core | 50K, 5 payouts                                                76,945      -892  54.9%      -963   229,642    -876   963   77.0%  42.4%     2.4 | design half   140,985, loss 41.2%
+Phidias | Fundamental | 50K                                                 9,084      -860  55.7%      -928    30,511    -892   928    0.0%  46.8%     3.4 | design half    16,176, loss 43.1%
+FundedHero | ZERO, 2 steps | 50K                                           25,819      -895  56.8%      -970    86,451    -172   970   62.8%  24.9%     2.2 | design half    32,668, loss 49.2%
+Lvlup | Account, monthly | 25K                                             26,548      -738  57.3%      -901    76,251    -751   820    4.1%  38.8%     2.6 | design half    35,656, loss 45.1%
+Lvlup | Account, monthly | 25K, 5 payouts                                  43,736      -748  58.5%      -901   167,868    -751   820    4.2%  38.8%     2.6 | design half    72,463, loss 45.8%
+DayTraders | intraday | 25K                                                 5,847      -900  61.5%      -970    22,680    -885   960   72.0%  30.8%     4.1 | design half    12,760, loss 42.6%
+DayTraders | intraday | 25K, 5 payouts                                      5,753      -900  61.6%      -970    22,541    -885   960   72.0%  30.8%     4.1 | design half    13,011, loss 42.9%
+E8 Futures | Signature | 50K                                                5,609      -840  63.1%      -896    21,453    -850   896    0.0%  44.0%     2.4 | design half     9,405, loss 53.9%
+Take Profit Trader | end of day | 50K                                      53,257      -838  67.7%      -878   204,659    -816   878    0.0%  40.2%     1.5 | design half    83,849, loss 53.1%
+Take Profit Trader | end of day | 50K, 5 payouts                           27,019      -845  72.3%      -878   114,013    -821   878    0.0%  40.2%     1.5 | design half    39,797, loss 57.8%
+TradersLaunch | Static | 25K                                                4,309      -880  76.8%      -939    16,892    -868   939    0.0%  24.1%     1.6 | design half     4,877, loss 71.9%
+TradersLaunch | Static | 25K, 5 payouts                                       845      -886  82.8%      -939     3,964    -876   939    0.0%  24.1%     1.6 | design half       996, loss 79.5%
+Futureify | Flex | 50K, paid soon                                           7,499      -931  79.2%      -931    40,631    -931   931    0.0%  63.2%     2.1 | design half    11,806, loss 72.8%
+Futureify | Flex | 50K, paid soon, 5 payouts                                4,360      -931  82.7%      -931    20,833    -931   931    0.0%  63.2%     2.1 | design half     7,728, loss 76.8%
+Phoenix | Classic | 50K                                                       516      -954  81.5%      -986     4,524    -934   986   85.5%  25.1%     1.9 | design half     1,152, loss 77.5%
+Elite Trader Funding | end of day | 50K                                      -133      -804  92.2%      -935      -600    -771   847   21.4%  33.0%     3.0 | design half     1,056, loss 81.8%
+Blueberry | Ascent | 50K                                                     -781      -980  97.4%      -980      -896    -980   980   98.2%  58.8%     2.4 | design half      -624, loss 96.2%
+Blueberry | Ascent | 50K, 5 payouts                                          -781      -980  97.4%      -980      -896    -980   980   98.2%  58.8%     2.4 | design half      -624, loss 96.2%
+Papaya | One | 50K                                                           -603      -972  98.2%      -972      -880    -972   972   96.7%  58.8%     2.1 | design half      -343, loss 97.5%
+PropEd | Standard | 150K                                                     -703      -730 100.0%      -730      -707    -730   730    0.0%  85.5%     1.2 | design half      -697, loss 100.0%
+Savius | Static | 150K                                                       -881      -895 100.0%      -895      -895    -895   895    0.0%  91.8%     1.5 | design half      -891, loss 100.0%
+Winbance | Flex | 15K                                                        -934      -939 100.0%      -986      -902    -929   939   19.5%  85.7%     4.6 | design half      -931, loss 100.0%
+Winbance | Flex | 15K, 5 payouts                                             -934      -939 100.0%      -986      -902    -929   939   19.5%  85.7%     4.6 | design half      -931, loss 100.0%
+
+the start with the highest average of every firm, by average
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+Topstep | static (Labs) | 100K                                            126,386     1,205  49.5%      -995   416,015     571   995   92.5%  40.6%     1.6 | design half   162,439, loss 41.9%
+TX3 | Core | 50K                                                          124,439      -886  54.2%      -963   371,134    -876   963   76.6%  42.4%     2.4 | design half   211,823, loss 41.1%
+TX3 | Core | 50K, 5 payouts                                                76,945      -892  54.9%      -963   229,642    -876   963   77.0%  42.4%     2.4 | design half   140,985, loss 41.2%
+The Trading Pit | Prime | 50K                                              89,482    51,081  46.0%      -990   235,564   2,274   990   60.7%  26.6%     1.9 | design half   111,299, loss 45.1%
+The Trading Pit | Prime | 50K, 5 payouts                                   49,603    12,825  48.0%      -990   140,902   1,741   990   62.0%  26.6%     1.9 | design half    60,865, loss 47.2%
+Goat Funded Futures | Flex, daily limit | 50K, paid soon                   82,646    92,401  23.6%      -945   154,153   6,483   630    0.0%  13.2%     2.1 | design half    92,425, loss 23.2%
+Goat Funded Futures | Flex, daily limit | 50K, paid soon, 5 payouts        68,871    74,765  23.9%      -945   132,551   5,624   630    0.0%  13.2%     2.1 | design half    75,305, loss 23.4%
+Boxcar | Flex 40% | 50K                                                    80,667    80,531  36.6%      -968   186,961   4,719   880   49.8%  23.2%     2.0 | design half    99,532, loss 35.0%
+Tradeify | Select 40%, Flex payouts | 50K                                  78,749      -872  53.3%      -976   231,863    -679   976   69.8%  32.0%     1.7 | design half    96,392, loss 51.0%
+OneUp | 10 days | 50K                                                      78,247    29,717  47.9%      -900   216,211   2,013   900   14.3%  37.6%     2.1 | design half    98,916, loss 38.1%
+OneUp | 10 days | 50K, 5 payouts                                           66,551    21,426  48.2%      -900   188,701   1,956   900   14.3%  37.6%     2.1 | design half    77,600, loss 38.4%
+Aqua Futures | Flex 40% | 50K, paid soon                                   77,342    64,525  41.2%      -979   191,114   2,856   979   52.5%  20.8%     1.9 | design half    87,533, loss 40.7%
+Aqua Futures | Flex 40% | 50K, paid soon, 5 payouts                        50,921    30,891  42.0%      -979   134,180   2,652   979   53.1%  20.8%     1.9 | design half    58,056, loss 42.1%
+Lucid | Flex | 50K, paid soon                                              74,607    74,384  30.4%      -970   164,550   4,727   794   43.2%  14.4%     1.7 | design half    86,026, loss 32.5%
+FTMO Futures | Pro | 50K, paid soon                                        73,493    81,672  29.7%      -890   145,372  12,275   890    0.6%  27.7%     2.3 | design half    74,055, loss 35.6%
+FTMO Futures | Pro | 50K, paid soon, 5 payouts                             81,644    87,744  29.7%      -890   164,425  12,275   890    0.6%  27.7%     2.3 | design half    76,841, loss 35.6%
+FundedNext | Flex | 50K                                                    71,930    22,864  46.6%      -935   198,793   1,598   935    0.0%  27.0%     2.2 | design half    93,172, loss 42.9%
+Blue Guardian | Reserve, daily limit | 50K                                 67,818    48,442  44.8%      -990   175,402   2,688   990   57.9%  27.8%     1.9 | design half    93,476, loss 37.5%
+FuturesElite | Elite | 50K, paid soon                                      61,083    11,227  48.9%      -896   171,434   1,328   896    0.0%  26.2%     1.7 | design half    74,473, loss 48.6%
+Shark | LITE | 150K                                                        59,287      -701  62.6%      -902   192,908    -701   735   11.2%  47.9%     2.1 | design half    83,965, loss 52.5%
+Shark | LITE | 150K, 5 payouts                                             32,394      -701  65.3%      -902   114,025    -701   735   11.9%  47.9%     2.1 | design half    48,712, loss 54.6%
+Take Profit Trader | end of day | 50K                                      53,257      -838  67.7%      -878   204,659    -816   878    0.0%  40.2%     1.5 | design half    83,849, loss 53.1%
+Take Profit Trader | end of day | 50K, 5 payouts                           27,019      -845  72.3%      -878   114,013    -821   878    0.0%  40.2%     1.5 | design half    39,797, loss 57.8%
+Funded Family One | RAW | 50K                                              52,447    62,081  38.8%      -954   112,223   7,984   954   65.0%  25.1%     2.0 | design half    55,503, loss 35.0%
+Funded Family One | RAW | 50K, 5 payouts                                   46,671    55,214  39.3%      -954   101,044   6,818   954   65.3%  25.1%     2.0 | design half    47,738, loss 35.9%
+Lvlup | Account, monthly | 100K, paid soon                                 49,314      -576  80.2%      -783   246,916    -576   621   12.9%  72.2%     1.7 | design half   104,044, loss 66.8%
+Lvlup | Account, monthly | 100K, paid soon, 5 payouts                      50,054      -576  80.4%      -783   253,300    -576   621   12.9%  72.2%     1.7 | design half   106,642, loss 66.9%
+Funded Futures Network | STEADY | 50K, paid soon                           48,112    50,004  31.3%      -983   105,107   4,228   702   39.7%  17.8%     2.0 | design half    62,291, loss 25.9%
+Alpha Futures | Static | 15K                                               37,820    40,390  26.7%      -950    76,204   7,083   855   43.3%  13.9%     1.8 | design half    34,322, loss 25.2%
+FunderPro | Mid-Level | 150K                                               37,317      -687  81.2%      -816   196,424    -687   716    0.0%  73.8%     1.5 | design half    73,699, loss 73.1%
+FunderPro | Mid-Level | 150K, 5 payouts                                    27,033      -687  82.2%      -816   143,474    -687   716    0.0%  73.8%     1.5 | design half    51,827, loss 73.7%
+IQ Capital | Flex | 50K                                                    31,851      -899  62.5%      -973   110,515    -892   973   78.1%  37.5%     1.6 | design half    46,286, loss 54.8%
+Rev One | Flex | 50K                                                       30,749      -877  50.8%    -1,000    96,393   1,392 1,000   62.9%  18.2%     1.4 | design half    34,298, loss 46.7%
+Apex | intraday | 50K                                                      30,112    16,774  42.7%      -943    86,372     267   880   16.4%  27.4%     3.0 | design half    54,128, loss 28.2%
+Top One Futures | Elite Daily | 50K                                        26,776     4,377  48.2%      -980    83,659   1,070   980   56.6%  30.1%     1.9 | design half    26,599, loss 50.2%
+FundedHero | ZERO, 2 steps | 50K                                           25,819      -895  56.8%      -970    86,451    -172   970   62.8%  24.9%     2.2 | design half    32,668, loss 49.2%
+TradeDay | Quick Pay intraday | 50K                                        24,927     4,337  46.9%      -980    77,122   1,242   980   50.7%  18.4%     2.6 | design half    29,280, loss 42.2%
+Legends | Elite 40% | 50K, paid soon                                       20,444     3,756  48.5%      -990    65,143    -672   990   68.9%  33.1%     2.6 | design half    30,979, loss 41.4%
+BluSky | Launch static | 200K                                              20,003      -670  62.5%      -811    68,063    -608   790    9.3%  40.2%     2.3 | design half    20,443, loss 61.3%
+Earn2Trade | Gauntlet Mini | 50K                                           18,595      -749  58.1%      -904    58,199    -673   819   12.0%  40.6%     1.9 | design half    24,714, loss 49.4%
+MyFundedFutures | Rapid end of day, daily limit | 50K                      15,550      -917  63.6%      -960    55,609    -906   960   77.2%  42.1%     1.9 | design half    18,625, loss 54.4%
+Bulenox | Momentum, end of day | 50K, paid soon                            11,540      -854  58.1%      -901    41,324    -857   901    0.0%  41.0%     2.7 | design half    25,732, loss 39.0%
+Futureify | Flex | 50K, paid soon                                           7,499      -931  79.2%      -931    40,631    -931   931    0.0%  63.2%     2.1 | design half    11,806, loss 72.8%
+Futureify | Flex | 50K, paid soon, 5 payouts                                4,360      -931  82.7%      -931    20,833    -931   931    0.0%  63.2%     2.1 | design half     7,728, loss 76.8%
+Phidias | Fundamental | 150K                                                7,063      -863  72.2%      -863    31,526    -863   863    0.0%  63.3%     2.8 | design half    18,580, loss 54.9%
+UProfit | Day Soft | 100K                                                   5,619      -832  50.8%      -928    16,680    -894   928    0.1%  46.2%     2.6 | design half    10,851, loss 40.0%
+TradersLaunch | Static | 25K                                                4,309      -880  76.8%      -939    16,892    -868   939    0.0%  24.1%     1.6 | design half     4,877, loss 71.9%
+TradersLaunch | Static | 25K, 5 payouts                                       845      -886  82.8%      -939     3,964    -876   939    0.0%  24.1%     1.6 | design half       996, loss 79.5%
+DayTraders | static | 100K                                                  3,169      -980  88.1%      -995    12,501    -980   985   78.1%  66.8%     3.7 | design half    15,572, loss 66.3%
+DayTraders | static | 100K, 5 payouts                                       3,164      -980  88.1%      -995    12,501    -980   985   78.1%  66.8%     3.7 | design half    15,524, loss 66.3%
+E8 Futures | Signature | 100K                                               2,930      -840  84.4%      -840    14,966    -840   840    0.0%  66.5%     1.9 | design half    11,796, loss 69.1%
+Phoenix | Classic | 50K                                                       516      -954  81.5%      -986     4,524    -934   986   85.5%  25.1%     1.9 | design half     1,152, loss 77.5%
+Elite Trader Funding | end of day | 50K                                      -133      -804  92.2%      -935      -600    -771   847   21.4%  33.0%     3.0 | design half     1,056, loss 81.8%
+Papaya | Signature | 150K                                                    -638      -838  99.4%      -838      -725    -838   838    0.0%  82.8%     1.5 | design half        68, loss 97.6%
+PropEd | Standard | 150K                                                     -703      -730 100.0%      -730      -707    -730   730    0.0%  85.5%     1.2 | design half      -697, loss 100.0%
+Blueberry | Ascent | 100K                                                    -804      -883  99.5%      -883      -760    -883   883    0.0%  75.0%     1.7 | design half      -547, loss 98.1%
+Blueberry | Ascent | 100K, 5 payouts                                         -804      -883  99.5%      -883      -760    -883   883    0.0%  75.0%     1.7 | design half      -547, loss 98.1%
+Savius | Static | 150K                                                       -881      -895 100.0%      -895      -895    -895   895    0.0%  91.8%     1.5 | design half      -891, loss 100.0%
+Winbance | Flex | 15K                                                        -934      -939 100.0%      -986      -902    -929   939   19.5%  85.7%     4.6 | design half      -931, loss 100.0%
+Winbance | Flex | 15K, 5 payouts                                             -934      -939 100.0%      -986      -902    -929   939   19.5%  85.7%     4.6 | design half      -931, loss 100.0%

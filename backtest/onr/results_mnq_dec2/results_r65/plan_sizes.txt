@@ -1,0 +1,160 @@
+Your $1,000 plan, 36 months, 2,000 histories a part, after 30% tax, own money subtracted. better = the average not lower, the loss share at most 0.5 points higher, and an average 3% higher or a loss share 2 points lower. Every plan with two payout habits: its best choice for one account, and paid as soon as the firm allows (paid soon)
+B2, every size of every plan as the first purchase (430 sizes of 133 plans, 595 setups), design histories, the full edge: the best average of every plan, against Lucid first and that firm third
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+TX3 | Core | 50K                                                          316,716   342,781  36.8%      -963   688,743   8,883   963   62.4%  24.2%     1.2 | average  +6.3%, loss +17.1 -
+TX3 | Prestige | 50K, paid soon                                           218,332     5,794  49.9%      -889   593,704      38   889    0.0%  28.0%     1.0 | average -17.6%, loss +30.0 -
+Boxcar | Flex 40% | 50K                                                   205,725   217,186  31.1%      -968   431,032   9,757   792   42.0%  15.3%     1.2 | average  +6.4%, loss +11.3 -
+OneUp | 10 days | 50K                                                     203,410   204,993  33.2%      -900   451,074  10,006   825   11.6%  20.4%     1.1 | average  +3.4%, loss +13.5 -
+The Trading Pit | Prime | 50K                                             203,090   208,812  41.1%      -990   476,397   4,519   990   53.2%  18.2%     1.2 | average  -8.8%, loss +21.2 -
+Goat Funded Futures | Flex, daily limit | 50K, paid soon                  202,771   217,000  21.3%      -903   384,023   9,237   567    0.0%   7.5%     1.6 | average  +9.9%, loss  +1.6 -
+Boxcar | Flex 50% | 50K                                                   199,274   210,220  34.1%      -960   433,584   8,086   768   45.5%  17.6%     1.1 | average  +3.1%, loss +14.2 -
+Blue Guardian | Reserve, daily limit | 50K                                196,202   207,522  34.4%      -990   428,684   8,135   792   45.4%  17.6%     1.1 | average  +2.2%, loss +14.5 -
+FundedNext | Flex | 50K                                                   191,120   180,229  38.1%      -935   452,523   4,785   850    0.0%  18.2%     1.2 | average  -4.8%, loss +18.3 -
+Tradeify | Select 40%, Flex payouts | 50K                                 185,126   117,188  46.8%      -976   474,768   2,734   976   61.1%  21.4%     1.0 | average -12.9%, loss +26.9 -
+Tradeify | Select 30%, Flex payouts | 50K                                 181,702    99,453  47.3%      -918   473,257   2,296   918    0.0%  23.4%     1.1 | average -16.3%, loss +27.6 -
+Aqua Futures | Flex 40% | 50K, paid soon                                  181,409   179,295  37.4%      -979   417,835   4,838   801   46.4%  13.7%     1.2 | average  -6.2%, loss +17.5 -
+Boxcar | Payout 40%, funded intraday | 50K                                177,825    58,335  47.8%      -935   487,642   1,808   935    0.0%  21.6%     1.1 | average -18.5%, loss +27.8 -
+Boxcar | Payout 50%, funded intraday | 50K                                177,433       -19  50.0%      -950   499,328   1,354   950   57.8%  23.9%     1.0 | average -22.5%, loss +30.3 -
+FTMO Futures | Pro | 50K, paid soon                                       177,054   192,187  30.9%      -890   366,793  14,740   890    0.4%  23.4%     1.1 | average  -0.1%, loss +11.2 -
+Aqua Futures | Flex 50% | 50K, paid soon                                  176,484   174,734  38.8%      -990   412,618   4,569   891   48.9%  16.2%     1.1 | average -10.9%, loss +19.0 -
+Goat Funded Futures | Flex | 50K, paid soon                               176,474   195,410  33.8%      -950   376,021   6,170   855   48.0%  15.2%     1.2 | average -10.3%, loss +14.1 -
+Shark | LITE | 150K                                                       174,927   134,206  47.2%      -846   436,916   2,127   735    9.2%  28.9%     1.0 | average -10.1%, loss +27.4 -
+Funded Futures Network | STEADY | 50K, paid soon                          171,647   179,973  24.3%      -983   345,491   7,438   562   31.2%  11.1%     1.2 | average  +4.1%, loss  +4.6 -
+Take Profit Trader | end of day | 50K                                     168,995    39,122  48.2%      -878   468,669   1,452   878    0.0%  20.9%     0.9 | average -17.9%, loss +28.4 -
+Boxcar | Payout 40%, intraday | 50K                                       168,145    94,132  45.4%      -975   447,549   1,600   975   50.3%  19.7%     1.1 | average -19.9%, loss +25.6 -
+Goat Funded Futures | GOAT Daily | 50K                                    167,591   110,815  43.0%      -960   441,214   3,041   960   50.7%  17.6%     1.1 | average -15.2%, loss +23.2 -
+Lvlup | Account, monthly | 100K, paid soon                                167,325      -412  62.5%      -783   527,847    -446   621   13.7%  42.8%     0.7 | average -35.6%, loss +42.8 -
+Boxcar | Payout 50%, intraday | 50K                                       163,742    20,786  48.4%      -975   456,610   1,676   975   53.4%  21.1%     1.0 | average -22.5%, loss +28.6 -
+FuturesElite | Elite | 50K, paid soon                                     162,642   122,655  44.6%      -896   409,463   3,185   896    0.0%  19.2%     1.1 | average -14.1%, loss +24.9 -
+Funded Family One | RAW | 50K                                             159,710   171,923  33.1%      -954   340,417  12,005   954   55.4%  17.4%     1.4 | average  -1.4%, loss +13.5 -
+Boxcar | Payout 30%, end of day | 25K                                     153,181      -440  50.3%      -990   466,991     444   990   57.9%  15.5%     1.1 | average -29.3%, loss +30.5 -
+Apex | intraday | 50K                                                     149,356   140,260  23.9%      -898   324,265   3,547   620   10.4%  14.3%     1.5 | average  -6.3%, loss  +4.3 -
+Alpha Futures | Static | 15K                                              146,436   152,860  23.2%      -950   301,583  10,263   760   42.9%  11.8%     1.5 | average  +2.1%, loss  +3.7 -
+Shark | FLASH, daily limit | 50K                                          146,051      -915  65.6%      -995   535,553    -887   995   80.5%  34.1%     0.8 | average -40.3%, loss +45.8 -
+Tradeify | Miami static, daily limit | 10K                                145,763   132,694  10.8%      -127   314,855   5,647   320   11.6%   2.0%     0.8 | average -12.5%, loss  -8.9 -
+Apex | end of day | 50K                                                   141,774   129,689  32.4%      -877   329,666   3,018   817   12.4%  18.4%     1.2 | average -15.3%, loss +12.5 -
+Take Profit Trader | Classic | 50K                                        138,326      -830  53.6%      -918   415,535     220   918    0.0%  24.2%     0.9 | average -29.5%, loss +33.6 -
+Tradeify | Select 50%, Flex payouts | 50K                                 136,614      -800  58.1%      -906   427,036    -779   906    0.0%  28.7%     0.9 | average -31.8%, loss +38.1 -
+OneUp | Pro, 5 days | 25K                                                 135,234     2,522  49.6%      -900   388,281   1,494   900   16.2%  27.3%     0.9 | average -27.1%, loss +29.8 -
+FunderPro | Mid-Level | 150K                                              133,594      -654  69.3%      -816   504,765    -665   687    0.0%  46.9%     0.7 | average -40.2%, loss +49.5 -
+Boxcar | Payout 40%, end of day | 50K                                     131,256      -889  62.9%      -990   465,529    -856   990   75.8%  28.8%     0.8 | average -37.5%, loss +43.0 -
+IQ Capital | Flex | 50K                                                   127,488      -835  50.0%      -973   350,437      -5   973   65.5%  24.3%     1.0 | average -23.5%, loss +30.3 -
+Blue Guardian | Reserve | 50K                                             127,157      -782  57.0%      -894   389,194    -760   894    0.0%  29.3%     0.8 | average -31.1%, loss +37.1 -
+Funded Family One | Prime | 100K                                          127,146       662  50.0%      -907   345,661    -745   907    0.0%  34.7%     0.8 | average -24.5%, loss +30.3 -
+Take Profit Trader | intraday | 50K                                       121,107      -910  54.9%      -990   383,755     -48   990   61.1%  21.9%     1.0 | average -34.9%, loss +35.1 -
+Blue Guardian | Zero | 50K                                                120,285      -882  64.4%      -952   428,859    -851   952   72.9%  29.0%     0.8 | average -42.1%, loss +44.6 -
+Boxcar | Prime | 50K                                                      117,634    91,048  40.6%      -882   298,953     160   882    0.0%  27.3%     1.0 | average -24.9%, loss +20.9 -
+Rev One | Flex | 50K                                                      116,526    73,873  41.5%    -1,000   310,654   3,789 1,000   53.8%  14.1%     1.0 | average -23.4%, loss +21.7 -
+Tradeify | Select 300K | 300K                                             114,858      -736  78.8%      -736   568,042    -736   736    0.0%  50.6%     0.6 | average -58.0%, loss +59.1 -
+Legends | Elite 40% | 50K, paid soon                                      114,782    88,822  36.3%      -990   294,176   1,126   990   57.6%  19.8%     1.4 | average -24.2%, loss +16.5 -
+Tradeify | Growth Gauntlet | 50K, paid soon                               113,937    98,277  30.6%      -950   270,746   2,564   950   55.6%  19.7%     1.3 | average -22.1%, loss +10.9 -
+TradeDay | Quick Pay intraday | 50K                                       112,676    83,613  37.5%      -980   289,549   2,669   686   41.1%  11.1%     1.3 | average -24.2%, loss +17.8 -
+Blue Guardian | Elite | 50K                                               112,393    43,235  47.0%      -973   317,028    -839   973   76.5%  29.4%     1.1 | average -32.6%, loss +27.4 -
+Legends | Apprentice | 150K                                               109,910    81,455  41.3%      -835   276,774      29   781    7.0%  28.6%     1.1 | average -25.6%, loss +21.7 -
+FundedHero | ZERO, 2 steps | 50K                                          107,592    47,105  44.2%      -970   295,480   1,090   901   49.5%  15.7%     1.2 | average -32.2%, loss +24.5 -
+TradeDay | Quick Pay end of day | 50K                                     107,119    21,744  46.8%      -966   298,735   1,410   966   53.0%  15.9%     1.1 | average -30.5%, loss +27.1 -
+Bulenox | Qualification, end of day | 50K                                 106,187    92,513  29.0%      -898   254,140   2,454   794   10.7%  17.0%     1.6 | average -22.6%, loss  +9.2 -
+Bulenox | Momentum, end of day | 50K, paid soon                           105,528    77,643  34.8%      -901   267,936     339   901    0.0%  22.7%     1.3 | average -27.0%, loss +15.2 -
+Earn2Trade | Gauntlet Mini | 50K                                          104,100    57,617  45.6%      -873   273,719   2,513   788   11.5%  23.6%     1.1 | average -29.6%, loss +26.0 -
+Top One Futures | Elite Daily | 50K                                       101,652    20,599  45.6%      -980   291,367   1,822   980   53.8%  19.6%     1.1 | average -30.3%, loss +25.9 -
+Tradeify | Select 40%, daily payouts | 50K                                101,542      -861  52.0%      -976   304,376     979   976   63.2%  19.5%     1.0 | average -33.9%, loss +32.0 -
+Funded Futures Network | MAX | 25K                                         99,623    86,865   9.8%       285   219,096   2,639   436   14.6%   5.5%     1.9 | average -27.3%, loss  -9.8 -
+Legends | Elite 50% | 50K                                                  98,294      -844  50.9%      -960   298,650    -509   960   69.0%  25.6%     1.0 | average -36.3%, loss +31.1 -
+TradeDay | Fast Pass | 50K, paid soon                                      98,108    68,976  36.6%      -990   253,934     838   990   59.4%  22.1%     1.2 | average -29.1%, loss +16.8 -
+Shark | PACE 3 days, daily limit | 100K, paid soon                         96,908      -713  56.1%      -835   290,093    -740   835    0.0%  37.1%     0.8 | average -39.7%, loss +36.4 -
+Top One Futures | Elite ACCESS | 150K                                      96,150    17,046  47.5%      -883   271,167    -340   796   12.6%  27.1%     1.1 | average -34.7%, loss +27.9 -
+Shark | FLASH | 50K                                                        95,545      -764  76.8%      -811   438,195    -756   811    0.0%  42.0%     0.7 | average -59.1%, loss +56.9 -
+Earn2Trade | Access | 50K, paid soon                                       94,715    41,838  42.0%      -990   257,700   2,028   990   51.3%  11.6%     1.1 | average -32.8%, loss +22.3 -
+Goat Funded Futures | end of day | 50K, paid soon                          94,233    92,552  17.4%      -990   192,978     681   825   42.1%  12.2%     2.6 | average -33.9%, loss  -2.2 -
+FTMO Futures | Growth | 50K, paid soon                                     94,028    95,114  32.9%      -952   206,033   3,194   952   58.9%  21.1%     1.3 | average -36.5%, loss +13.2 -
+UProfit | Day Soft | 100K                                                  92,643    66,544  34.8%      -928   235,149   1,841   928    0.2%  26.4%     1.2 | average -30.6%, loss +15.3 -
+MyFundedFutures | Rapid end of day, daily limit | 50K                      92,541      -843  50.5%      -960   264,882     206   960   64.3%  23.8%     1.1 | average -35.3%, loss +30.8 -
+BluSky | Launch | 50K                                                      91,207    45,782  43.3%      -885   242,726   2,320   847    4.5%  20.9%     1.2 | average -31.3%, loss +23.6 -
+Funded Family One | Premier+ | 50K, paid soon                              91,087    72,654  39.5%      -930   230,808    -267   930    1.3%  26.9%     1.1 | average -38.8%, loss +19.9 -
+BluSky | Launch static | 200K                                              89,759      -559  53.8%      -790   268,874    -208   790    6.9%  28.6%     1.1 | average -39.3%, loss +34.1 -
+Bulenox | Qualification, intraday | 50K                                    89,241    59,009  33.6%      -913   233,592   1,009   836   15.4%  17.7%     1.7 | average -32.1%, loss +14.0 -
+FunderPro | Beginner | 150K, paid soon                                     88,275      -767  63.3%      -876   312,131    -791   876    0.0%  42.9%     0.7 | average -45.9%, loss +43.5 -
+IQ Capital | Core | 100K, paid soon                                        86,444    23,912  42.5%      -845   246,282    -590   773    9.8%  29.1%     1.2 | average -37.8%, loss +22.8 -
+Goat Funded Futures | Static | 25K                                         86,235    60,010  33.4%      -980   223,807   1,384   840   48.9%  11.0%     0.7 | average -33.6%, loss +14.0 -
+MyFundedFutures | Pro | 50K                                                85,975    14,433  46.2%      -954   244,635     607   954   69.2%  26.5%     1.0 | average -37.8%, loss +26.6 -
+MyFundedFutures | Builder | 50K                                            84,328    75,004  23.2%      -920   192,027   2,409   828    0.0%  15.2%     1.4 | average -36.2%, loss  +3.7 -
+Phidias | Fundamental | 150K                                               83,709     6,537  48.9%      -863   246,080    -751   863    0.0%  36.1%     0.9 | average -40.3%, loss +29.2 -
+Shark | PACE 2 days, daily limit | 50K, paid soon                          83,376      -785  51.1%      -911   238,255    -796   911    0.0%  28.3%     1.0 | average -47.4%, loss +31.4 -
+Lvlup | Account, one-time | 100K                                           83,241      -332  64.0%      -886   417,596    -332   332    0.0%  53.8%     0.6 | average -65.7%, loss +43.9 -
+FunderPro | Professional | 50K                                             82,253      -708  78.1%      -895   385,964    -694   876   10.8%  41.4%     0.8 | average -62.9%, loss +58.4 -
+IQ Capital | Rapid, every 3 days | 50K                                     78,257      -571  50.3%      -945   242,446    -847   945    0.0%  30.5%     1.0 | average -44.1%, loss +30.6 -
+FundedNext | Rapid Daily | 25K                                             77,717      -894  56.7%      -975   267,097    -239   975   60.6%  11.9%     1.2 | average -49.1%, loss +36.9 -
+Tradeify | Miami static | 10K                                              77,316    14,844  39.0%      -927   250,549   1,399   804    0.0%   7.9%     0.7 | average -46.5%, loss +19.1 -
+DayTraders | static | 100K                                                 74,503      -922  59.0%      -990   249,493    -896   975   60.4%  32.0%     1.1 | average -48.2%, loss +39.4 -
+IQ Capital | Rapid, daily | 50K                                            74,044      -842  60.5%      -945   258,897    -810   945    0.0%  21.1%     0.9 | average -47.5%, loss +40.7 -
+FuturesElite | Nitro | 50K                                                 73,719      -896  62.7%      -973   265,663    -865   973   70.3%  29.1%     0.8 | average -50.6%, loss +42.8 -
+DayTraders | intraday | 50K                                                72,053      -876  53.8%      -985   224,662    -580   935   33.5%  27.1%     1.4 | average -48.4%, loss +34.0 -
+Phidias | Premium | 50K, paid soon                                         67,226     8,996  47.6%      -868   210,951    -786   868    0.0%  33.4%     1.0 | average -51.5%, loss +28.0 -
+FundedHero | ONE, 2 steps | 50K                                            66,919      -752  51.3%      -915   223,273      54   882   12.0%  17.9%     1.5 | average -51.6%, loss +31.6 -
+Bulenox | Momentum, intraday | 50K, paid soon                              62,486     1,398  49.0%      -927   204,424    -799   927    0.0%  28.3%     1.1 | average -51.8%, loss +29.2 -
+FundedNext | Rapid Pro, daily limit | 50K                                  61,772      -258  50.3%      -945   208,143    -855   945    0.0%  28.1%     1.1 | average -55.8%, loss +30.6 -
+E8 Futures | Signature | 50K                                               61,750     3,743  48.4%      -896   206,856    -802   896    0.0%  28.0%     1.1 | average -54.6%, loss +28.7 -
+Shark | PACE 3 days | 50K                                                  60,093      -766  63.4%      -856   210,697    -766   856    0.0%  36.5%     0.8 | average -60.8%, loss +43.6 -
+Alpha Futures | Zero | 100K, paid soon                                     59,957      -765  68.2%      -837   242,629    -775   837    0.0%  45.1%     0.7 | average -58.6%, loss +48.5 -
+Aqua Futures | Bolt | 50K                                                  59,669      -939  66.0%      -981   229,337    -936   981   76.6%  38.1%     0.8 | average -61.8%, loss +46.1 -
+Alpha Futures | Advanced | 50K                                             59,558      -804  81.8%      -836   303,800    -801   836    0.0%  41.2%     0.8 | average -68.9%, loss +61.9 -
+MyFundedFutures | Rapid | 50K                                              57,070      -947  72.2%    -1,000   246,389    -904 1,000   77.0%  29.2%     0.8 | average -61.8%, loss +52.2 -
+MyFundedFutures | Rapid end of day | 50K                                   54,317      -916  69.7%      -990   220,619    -894   990   81.8%  32.1%     0.8 | average -60.7%, loss +50.0 -
+TradersLaunch | Premium, 60% split | 100K                                  52,452      -898  64.3%      -970   203,864    -574   970   67.5%  13.1%     1.1 | average -60.3%, loss +44.7 -
+DayTraders | end of day | 50K                                              52,286      -910  67.2%      -960   205,724    -893   955   71.2%  33.2%     1.0 | average -60.6%, loss +47.2 -
+Shark | PACE 2 days | 100K                                                 50,505      -904  73.2%      -958   220,048    -913   958   96.6%  46.5%     0.7 | average -66.5%, loss +53.4 -
+BluSky | Propel | 25K                                                      49,877      -890  63.6%      -945   193,226    -852   945    0.0%  28.3%     1.0 | average -57.9%, loss +43.9 -
+TradersLaunch | Static | 25K                                               49,467      -854  62.3%      -939   197,308    -836   939    0.0%  16.0%     1.0 | average -63.5%, loss +42.4 -
+Futureify | Flex | 50K, paid soon                                          49,112      -881  66.5%      -931   193,877    -883   931    0.0%  40.0%     0.8 | average -65.2%, loss +46.5 -
+FundedNext | Rapid Pro | 50K, paid soon                                    48,301      -767  58.9%      -875   184,878    -787   875    0.0%  33.6%     0.8 | average -64.7%, loss +39.1 -
+BluSky | Propel static | 150K                                              47,198      -918  75.0%      -952   216,102    -910   952   84.5%  38.5%     0.8 | average -66.3%, loss +55.4 -
+MyFundedFutures | Signature static | 20K                                   41,931      -797  67.7%      -934   177,717    -786   934    0.0%  25.1%     0.7 | average -66.8%, loss +48.1 -
+Phoenix | Classic | 50K                                                    39,388      -925  66.4%      -986   167,785    -732   986   71.4%  15.9%     1.2 | average -67.8%, loss +46.8 -
+TradersLaunch | Premium | 100K                                             34,393      -840  79.0%      -890   174,790    -824   890    0.0%  25.9%     0.8 | average -73.6%, loss +59.2 -
+Elite Trader Funding | end of day | 50K                                    33,015      -727  69.1%      -911   143,881    -578   843   19.2%  17.4%     1.5 | average -74.2%, loss +49.3 -
+FundedHero | ZERO, 1 step | 50K                                            25,340      -938  80.0%      -989   129,602    -914   989   83.5%  27.2%     1.0 | average -79.1%, loss +60.1 -
+Alpha Futures | Daily | 50K                                                25,124      -864  86.2%      -921   129,362    -856   921    0.0%  39.4%     0.7 | average -80.9%, loss +66.5 -
+TradersLaunch | Rapid | 25K                                                23,630      -880  80.2%      -935   118,059    -867   935    0.0%  25.9%     1.0 | average -81.1%, loss +60.7 -
+FundedHero | X | 50K                                                       23,418      -880  81.0%      -951   115,531    -844   951   86.1%  21.1%     1.0 | average -78.3%, loss +61.1 -
+TradersLaunch | Drop 4 | 25K                                               22,500      -801  86.2%      -847   112,428    -796   847    0.0%  33.0%     0.8 | average -82.1%, loss +66.5 -
+FundedHero | ONE, 1 step | 50K                                             22,342      -800  82.0%      -907   107,998    -777   856   16.4%  26.9%     1.0 | average -81.7%, loss +62.1 -
+Elite Trader Funding | static | 50K                                        20,694      -734  79.4%      -901    93,359    -656   829   12.6%  22.1%     1.4 | average -83.5%, loss +59.7 -
+Papaya | One | 50K                                                         14,635      -931  89.1%      -972    10,913    -926   972   88.6%  36.4%     0.8 | average -87.8%, loss +69.3 -
+Blueberry | Ascent | 50K                                                   13,797      -944  87.1%      -980    21,068    -933   980   89.4%  35.4%     0.8 | average -88.0%, loss +67.2 -
+Lvlup | Starter | 50K                                                      12,970      -907  88.8%      -931     8,511    -893   931    0.0%  36.5%     0.8 | average -88.3%, loss +69.0 -
+Papaya | Signature | 150K                                                  10,225      -838  94.2%      -838      -654    -838   838    0.0%  49.9%     0.7 | average -91.6%, loss +74.4 -
+Phidias | Express to Live | 25K                                            10,018      -899  85.6%      -970     8,449    -882   970   86.4%  21.2%     1.1 | average -90.4%, loss +65.6 -
+E8 Futures | Zero Max | 25K                                                 9,789      -826  91.3%      -894      -746    -808   894    0.0%  20.6%     0.7 | average -90.9%, loss +71.5 -
+Elite Trader Funding | intraday | 50K                                       9,584      -798  88.3%      -928    10,224    -708   874   20.8%  21.5%     1.5 | average -92.2%, loss +68.7 -
+BluSky | Orbit | 50K                                                        6,444      -935  92.0%      -995      -800    -929   995   96.2%  38.1%     0.8 | average -93.7%, loss +72.0 -
+FuturesElite | Prime | 25K                                                  2,891      -998  92.1%      -998      -105    -998   998   70.0%  61.7%     0.6 | average -97.6%, loss +72.2 -
+PropEd | Standard | 100K                                                    2,883      -845  98.0%      -855      -625    -845   855    0.0%  49.1%     0.7 | average -97.2%, loss +78.0 -
+Funded Family One | Velocity | 50K                                          2,349      -910  94.9%      -954      -869    -908   954   95.0%  40.1%     0.8 | average -97.7%, loss +75.2 -
+BluSky | Orbit static | 200K                                                1,096      -826  98.5%      -838      -507    -826   838    0.0%  46.9%     0.7 | average -99.0%, loss +78.7 -
+Blueberry | Accelerated | 25K                                                -204      -980  99.1%      -980      -903    -980   980   98.9%  60.1%     0.6 | average -100.2%, loss +79.2 -
+Winbance | Flex | 15K                                                        -231      -927  99.2%      -970      -862    -919   939   19.8%  49.9%     0.7 | average -100.2%, loss +79.7 -
+Savius | Static | 150K                                                       -446      -895  99.6%      -895      -765    -895   895    0.0%  59.6%     0.6 | average -100.5%, loss +79.7 -
+
+better with the full edge: 2 setups of 1 plans; these are judged at both edges, also against Lucid first and that firm third with the same first size
+
+design histories: 1 of 1 plans
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+Boxcar | Flex 40% | 25K                                                   200,532   205,239  17.1%      -929   403,261   5,017   450   21.1%   5.3%     1.5 | average  +3.7%, loss  -2.6 better
+Boxcar | Flex 40% | 25K, 1/4 gone                                          89,135    17,727  36.8%      -945   262,219   1,100   720   41.0%   9.2%     1.7 | average  +7.5%, loss  -3.6 better
+Boxcar | Flex 40% | 25K, paid soon                                        204,780   205,978  12.9%      -917   403,173   5,192   360   16.8%   4.0%     1.5 | average  +5.9%, loss  -6.9 better
+Boxcar | Flex 40% | 25K, paid soon, 1/4 gone                               92,269    31,630  31.4%      -940   260,052   1,659   630   35.4%   6.9%     1.7 | average +11.2%, loss  -9.0 better
+design: better in every reading that counts and at both edges: Boxcar | Flex 40% | 25K; Boxcar | Flex 40% | 25K, paid soon
+
+confirmation histories: 1 of 1 plans
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+Boxcar | Flex 40% | 25K                                                   183,532   182,139  14.8%      -923   377,270   6,562   360   18.1%   4.5%     1.4 | average  +3.0%, loss  -1.1 better
+Boxcar | Flex 40% | 25K, 1/4 gone                                          96,386    57,272  27.3%      -939   262,755   2,723   540   30.9%   7.0%     1.6 | average  +7.2%, loss  -2.7 better
+Boxcar | Flex 40% | 25K, paid soon                                        187,761   183,506  10.1%      -350   373,599   6,278   315   13.5%   2.4%     1.4 | average  +5.4%, loss  -5.8 better
+Boxcar | Flex 40% | 25K, paid soon, 1/4 gone                               99,716    62,869  22.1%      -931   259,938   3,035   450   25.2%   4.1%     1.5 | average +10.9%, loss  -7.9 better
+confirmation: better in every reading that counts and at both edges: Boxcar | Flex 40% | 25K; Boxcar | Flex 40% | 25K, paid soon
+
+the 205 real starts (Dec 2019 - Nov 2023), first, for information
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+compared with                                                             129,984   154,021  16.6%      -901   194,902   4,009   453   26.8%   8.8%     1.2
+Boxcar | Flex 40% | 25K                                                   203,401   237,291  10.2%     5,318   288,150   3,935   405   20.0%   6.8%     1.3 | average +56.5%, loss  -6.3 better
+Boxcar | Flex 40% | 25K, paid soon                                        222,852   245,456   8.3%    80,149   314,460   4,794   360   15.1%   5.4%     1.3 | average +71.4%, loss  -8.3 better

@@ -1,0 +1,105 @@
+Your $1,000 plan, 36 months, 2,000 histories a part, after 30% tax, own money subtracted. better = the average not lower, the loss share at most 0.5 points higher, and an average 3% higher or a loss share 2 points lower. Every plan with two payout habits: its best choice for one account, and paid as soon as the firm allows (paid soon)
+
+design histories, the full edge
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+the plan as it is (Lucid at $50.30)                                       127,678   131,850  19.6%      -896   256,549   4,662   453   25.1%   5.6%     1.4 | average  +0.0%, loss  +0.0 -
+the plan with Lucid at $40.00                                             152,507   157,335   9.0%     3,646   272,939   5,589   320   12.8%   2.9%     1.5 | average +19.4%, loss -10.6 better
+the plan with Lucid at $45.00                                             142,089   148,230  13.0%      -917   263,641   5,178   360   16.7%   4.0%     1.5 | average +11.3%, loss  -6.6 better
+the plan with Lucid at $47.65                                             133,882   140,969  17.1%      -894   259,933   4,887   381   21.9%   5.1%     1.4 | average  +4.9%, loss  -2.5 better
+the plan with Lucid at $55.00                                             117,979   117,729  23.3%      -940   250,766   4,231   495   28.6%   6.3%     1.4 | average  -7.6%, loss  +3.7 -
+the plan with Lucid at $60.00                                             106,694   101,829  29.8%      -928   242,987   3,570   600   35.2%   8.3%     1.4 | average -16.4%, loss +10.1 -
+the plan with Lucid at $72.00                                              83,979    51,936  40.9%      -936   222,378   1,945   864    0.0%  12.7%     1.2 | average -34.2%, loss +21.3 -
+Boxcar first at $45.00                                                    204,780   205,978  12.9%      -917   403,173   5,192   360   16.8%   4.0%     1.5 | average +60.4%, loss  -6.7 better
+Boxcar first at $50.30                                                    187,232   188,610  19.2%      -897   394,375   4,683   453   24.5%   5.6%     1.4 | average +46.6%, loss  -0.4 better
+Boxcar first at $55.00                                                    175,129   169,171  23.2%      -938   388,059   4,360   495   28.2%   6.3%     1.4 | average +37.2%, loss  +3.6 -
+Boxcar first at $60.00                                                    159,636   143,956  29.1%      -929   375,519   3,770   600   34.8%   8.4%     1.4 | average +25.0%, loss  +9.5 -
+Boxcar first at $76.00                                                    122,053    39,426  41.3%      -988   343,456   1,809   912   48.9%  12.7%     1.2 | average  -4.4%, loss +21.7 -
+Boxcar first at $45.00, 4 payouts an account                              193,181   192,762  13.2%      -917   387,365   4,894   360   17.0%   4.0%     1.5 | average +51.3%, loss  -6.4 better
+Boxcar first at $45.00, 3 payouts an account                              172,573   165,311  14.1%      -921   362,909   4,355   360   18.0%   4.0%     1.5 | average +35.2%, loss  -5.5 better
+Boxcar first at $45.00, 2 payouts an account                              139,253   128,652  18.2%      -928   316,005   3,110   405   21.6%   4.0%     1.5 | average  +9.1%, loss  -1.4 better
+Boxcar first at $45.00, 1 payout an account                                73,467    16,854  32.6%      -937   220,545     746   585   35.5%   4.0%     1.5 | average -42.5%, loss +13.1 -
+Boxcar first at $45.00, moved to live at $10,000 of payouts               110,685    93,636  15.4%      -920   259,147   4,130   405   18.4%   4.0%     1.5 | average -13.3%, loss  -4.2 -
+Boxcar first at $45.00, moved to live at $5,000 of payouts                 89,887    63,352  19.1%      -926   229,986   2,992   405   21.9%   4.0%     1.5 | average -29.6%, loss  -0.6 -
+Boxcar first at $45.00, moved to live at $2,500 of payouts                 69,593    16,743  26.3%      -933   206,769   1,628   495   28.7%   4.0%     1.5 | average -45.5%, loss  +6.7 -
+Boxcar first at $45.00, its first payout is refused, then Lucid            88,687    64,354  40.3%      -987   223,457     370   925   48.4%  22.1%     2.1 | average -30.5%, loss +20.7 -
+Boxcar first at $45.00, it never pays and you go on there                   1,465      -990  96.8%      -990      -912    -990   990   96.2%   4.0%     1.5 | average -98.9%, loss +77.2 -
+every second purchase at Boxcar, and it never pays                        104,525    96,932  33.3%      -998   241,988   2,635   327    0.0%  13.1%     1.4 | average -18.1%, loss +13.7 -
+
+design histories, a quarter of the edge gone
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+the plan as it is (Lucid at $50.30)                                        57,302    18,300  40.1%      -914   165,382     858   805   44.5%   9.2%     1.7 | average  +0.0%, loss  +0.0 -
+the plan with Lucid at $40.00                                              77,542    64,932  25.8%      -941   181,095   1,898   520   30.0%   5.5%     1.7 | average +35.3%, loss -14.3 better
+the plan with Lucid at $45.00                                              67,719    46,104  32.1%      -941   173,630   1,474   630   36.0%   6.9%     1.7 | average +18.2%, loss  -8.0 better
+the plan with Lucid at $47.65                                              61,995    28,505  36.9%      -908   169,653   1,123   715   40.9%   8.4%     1.7 | average  +8.2%, loss  -3.2 better
+the plan with Lucid at $55.00                                              50,697     4,451  46.2%      -990   155,586     355   935   49.8%  10.6%     1.6 | average -11.5%, loss  +6.1 -
+the plan with Lucid at $60.00                                              43,185      -871  52.6%      -960   145,612     -28   960   57.5%  12.6%     1.6 | average -24.6%, loss +12.6 -
+the plan with Lucid at $72.00                                              28,374      -870  66.1%      -936   115,883    -590   936    0.0%  17.6%     1.4 | average -50.5%, loss +26.1 -
+Boxcar first at $45.00                                                     92,269    31,630  31.4%      -940   260,052   1,659   630   35.4%   6.9%     1.7 | average +61.0%, loss  -8.7 better
+Boxcar first at $50.30                                                     78,527     9,212  40.0%      -915   243,871     923   754   44.1%   9.2%     1.7 | average +37.0%, loss  -0.1 better
+Boxcar first at $55.00                                                     69,796     3,726  45.6%      -990   233,411     499   935   49.5%  10.6%     1.6 | average +21.8%, loss  +5.5 -
+Boxcar first at $60.00                                                     59,363      -871  52.0%      -960   216,961       3   960   56.7%  12.6%     1.6 | average  +3.6%, loss +12.0 -
+Boxcar first at $76.00                                                     37,126      -926  68.1%      -988   165,833    -672   988   73.5%  17.6%     1.4 | average -35.2%, loss +28.1 -
+Boxcar first at $45.00, 4 payouts an account                               84,123    21,460  32.1%      -940   241,914   1,422   630   36.1%   6.9%     1.7 | average +46.8%, loss  -8.0 better
+Boxcar first at $45.00, 3 payouts an account                               71,644    12,246  34.2%      -940   220,211   1,140   675   37.6%   6.9%     1.7 | average +25.0%, loss  -5.8 better
+Boxcar first at $45.00, 2 payouts an account                               54,206     5,386  38.0%      -942   175,132     557   720   40.6%   6.9%     1.7 | average  -5.4%, loss  -2.0 -
+Boxcar first at $45.00, 1 payout an account                                22,522      -904  56.0%      -944    96,148    -113   990   56.9%   6.9%     1.7 | average -60.7%, loss +15.9 -
+Boxcar first at $45.00, moved to live at $10,000 of payouts                39,452     4,716  36.6%      -940   135,584   1,445   675   38.6%   6.9%     1.7 | average -31.2%, loss  -3.5 -
+Boxcar first at $45.00, moved to live at $5,000 of payouts                 28,841     2,903  42.4%      -941   108,374     625   810   43.2%   6.9%     1.7 | average -49.7%, loss  +2.4 -
+Boxcar first at $45.00, moved to live at $2,500 of payouts                 20,082      -509  52.2%      -942    81,183      20   990   52.0%   6.9%     1.7 | average -65.0%, loss +12.2 -
+Boxcar first at $45.00, its first payout is refused, then Lucid            33,657      -908  62.9%      -990   130,011    -715   969   68.8%  30.0%     2.4 | average -41.3%, loss +22.9 -
+Boxcar first at $45.00, it never pays and you go on there                    -419      -990  98.9%      -990      -914    -990   990   98.4%   6.9%     1.7 | average -100.7%, loss +58.8 -
+every second purchase at Boxcar, and it never pays                         44,246      -913  53.7%      -998   149,026     -16   503    0.0%  18.9%     1.6 | average -22.8%, loss +13.7 -
+
+confirmation histories, the full edge
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+the plan as it is (Lucid at $50.30)                                       121,758   122,690  15.7%      -888   243,281   5,524   402   19.6%   3.8%     1.3 | average  +0.0%, loss  +0.0 -
+the plan with Lucid at $40.00                                             143,347   141,457   6.7%    15,796   258,693   6,901   280   10.2%   1.6%     1.4 | average +17.7%, loss  -9.0 better
+the plan with Lucid at $45.00                                             133,153   133,143  10.2%      -900   250,256   6,189   315   13.9%   2.4%     1.4 | average  +9.4%, loss  -5.4 better
+the plan with Lucid at $47.65                                             127,102   126,933  13.5%      -876   247,005   5,788   334   17.1%   3.2%     1.4 | average  +4.4%, loss  -2.2 better
+the plan with Lucid at $55.00                                             112,715   112,036  18.9%      -932   237,193   5,146   440   23.1%   4.8%     1.3 | average  -7.4%, loss  +3.2 -
+the plan with Lucid at $60.00                                             104,080    99,004  22.7%      -919   229,965   4,655   540   29.7%   6.0%     1.2 | average -14.5%, loss  +7.1 -
+the plan with Lucid at $72.00                                              81,691    58,073  34.3%      -914   213,646   3,451   720    0.0%   9.0%     1.2 | average -32.9%, loss +18.7 -
+Boxcar first at $45.00                                                    187,761   183,506  10.1%      -350   373,599   6,278   315   13.5%   2.4%     1.4 | average +54.2%, loss  -5.6 better
+Boxcar first at $50.30                                                    172,561   166,049  15.6%      -886   365,999   5,503   402   19.6%   3.8%     1.3 | average +41.7%, loss  -0.1 better
+Boxcar first at $55.00                                                    160,841   149,763  19.1%      -933   357,945   5,137   440   23.2%   4.8%     1.3 | average +32.1%, loss  +3.5 -
+Boxcar first at $60.00                                                    150,384   131,677  22.9%      -917   350,288   4,680   540   29.5%   6.0%     1.2 | average +23.5%, loss  +7.3 -
+Boxcar first at $76.00                                                    114,389    54,893  37.0%      -970   323,626   3,068   836   44.5%   9.0%     1.2 | average  -6.1%, loss +21.4 -
+Boxcar first at $45.00, 4 payouts an account                              177,312   170,386  10.2%      -902   360,938   5,697   315   13.7%   2.4%     1.4 | average +45.6%, loss  -5.4 better
+Boxcar first at $45.00, 3 payouts an account                              159,058   151,617  10.9%      -906   335,425   5,141   315   14.5%   2.4%     1.4 | average +30.6%, loss  -4.7 better
+Boxcar first at $45.00, 2 payouts an account                              127,978   112,798  13.2%      -915   290,952   3,660   360   16.4%   2.4%     1.4 | average  +5.1%, loss  -2.4 better
+Boxcar first at $45.00, 1 payout an account                                70,220    24,666  23.8%      -930   201,592   1,266   450   26.1%   2.4%     1.4 | average -42.3%, loss  +8.2 -
+Boxcar first at $45.00, moved to live at $10,000 of payouts                99,277    80,616  11.8%      -909   238,814   4,876   315   15.2%   2.4%     1.4 | average -18.5%, loss  -3.9 -
+Boxcar first at $45.00, moved to live at $5,000 of payouts                 82,810    55,906  15.2%      -920   213,918   3,574   360   17.6%   2.4%     1.4 | average -32.0%, loss  -0.5 -
+Boxcar first at $45.00, moved to live at $2,500 of payouts                 69,174    29,359  20.4%      -925   197,168   2,167   405   22.6%   2.4%     1.4 | average -43.2%, loss  +4.8 -
+Boxcar first at $45.00, its first payout is refused, then Lucid            93,364    78,653  31.7%      -971   226,860   1,930   786   40.2%  15.7%     2.3 | average -23.3%, loss +16.1 -
+Boxcar first at $45.00, it never pays and you go on there                   1,819      -990  95.2%      -990      -909    -990   990   94.3%   2.4%     1.4 | average -98.5%, loss +79.5 -
+every second purchase at Boxcar, and it never pays                        104,839   100,679  26.1%      -956   234,382   3,947   252    0.0%   9.3%     1.4 | average -13.9%, loss +10.5 -
+
+confirmation histories, a quarter of the edge gone
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+the plan as it is (Lucid at $50.30)                                        65,099    46,328  29.5%      -905   170,521   2,391   553   32.8%   6.0%     1.4 | average  +0.0%, loss  +0.0 -
+the plan with Lucid at $40.00                                              83,477    75,417  16.0%      -930   187,204   3,373   360   19.1%   3.1%     1.5 | average +28.2%, loss -13.5 better
+the plan with Lucid at $45.00                                              74,038    60,560  22.0%      -932   179,813   2,900   450   25.3%   4.1%     1.5 | average +13.7%, loss  -7.5 better
+the plan with Lucid at $47.65                                              68,882    51,683  26.5%      -898   175,465   2,623   476   29.8%   5.3%     1.4 | average  +5.8%, loss  -3.0 better
+the plan with Lucid at $55.00                                              57,829    28,108  34.4%      -949   163,718   1,924   660   38.5%   7.0%     1.4 | average -11.2%, loss  +4.9 -
+the plan with Lucid at $60.00                                              50,215     8,682  41.2%      -930   152,445   1,193   780   45.5%   8.9%     1.4 | average -22.9%, loss +11.8 -
+the plan with Lucid at $72.00                                              35,741      -854  55.1%      -936   130,791    -108   936    0.0%  13.3%     1.2 | average -45.1%, loss +25.7 -
+Boxcar first at $45.00                                                     99,716    62,869  22.1%      -931   259,938   3,035   450   25.2%   4.1%     1.5 | average +53.2%, loss  -7.4 better
+Boxcar first at $50.30                                                     87,552    36,623  29.9%      -904   247,584   2,494   553   32.6%   6.0%     1.4 | average +34.5%, loss  +0.5 better
+Boxcar first at $55.00                                                     78,875    15,556  34.8%      -949   236,214   2,142   660   38.6%   7.0%     1.4 | average +21.2%, loss  +5.3 -
+Boxcar first at $60.00                                                     69,256     5,616  41.5%      -930   221,407   1,339   780   45.2%   8.9%     1.4 | average  +6.4%, loss +12.0 -
+Boxcar first at $76.00                                                     46,852      -908  56.9%      -988   182,693    -153   988   62.3%  13.3%     1.2 | average -28.0%, loss +27.4 -
+Boxcar first at $45.00, 4 payouts an account                               92,006    51,484  22.6%      -931   247,934   2,867   450   25.3%   4.1%     1.5 | average +41.3%, loss  -6.9 better
+Boxcar first at $45.00, 3 payouts an account                               81,162    37,275  23.9%      -932   226,772   2,663   450   27.0%   4.1%     1.5 | average +24.7%, loss  -5.5 better
+Boxcar first at $45.00, 2 payouts an account                               61,482    14,008  26.4%      -933   189,474   1,914   495   29.3%   4.1%     1.5 | average  -5.6%, loss  -3.1 -
+Boxcar first at $45.00, 1 payout an account                                29,587     3,244  42.5%      -937   115,576     265   810   43.8%   4.1%     1.5 | average -54.6%, loss +13.1 -
+Boxcar first at $45.00, moved to live at $10,000 of payouts                45,189     8,389  25.7%      -932   146,737   2,573   495   27.9%   4.1%     1.5 | average -30.6%, loss  -3.8 -
+Boxcar first at $45.00, moved to live at $5,000 of payouts                 34,878     5,004  30.9%      -934   126,058   1,828   540   31.6%   4.1%     1.5 | average -46.4%, loss  +1.4 -
+Boxcar first at $45.00, moved to live at $2,500 of payouts                 28,712     3,791  37.5%      -936   106,818     639   675   38.2%   4.1%     1.5 | average -55.9%, loss  +8.0 -
+Boxcar first at $45.00, its first payout is refused, then Lucid            45,339     1,780  49.1%      -987   144,085    -172   958   55.1%  22.3%     2.4 | average -30.4%, loss +19.6 -
+Boxcar first at $45.00, it never pays and you go on there                    -449      -990  98.1%      -990      -913    -990   990   97.4%   4.1%     1.5 | average -100.7%, loss +68.6 -
+every second purchase at Boxcar, and it never pays                         52,040     7,935  44.4%      -998   159,313     785   453    0.0%  14.4%     1.4 | average -20.1%, loss +14.9 -
+
+design: a first payout is asked for, and refused, in 95.6% of the histories, typically after 2.4 months and $270 of your own money
+
+confirmation: a first payout is asked for, and refused, in 97.4% of the histories, typically after 2.2 months and $225 of your own money

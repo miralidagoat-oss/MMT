@@ -1,0 +1,93 @@
+setup,part,edge,average,typical,loses,worst,best,year1,own,used_up,never,pays
+the plan as it is,design,the full edge,127678.4485,131850.1041,0.196,-896.4485,256549.2156,4661.5464,452.7,0.2505,0.056,1.4455
+"the plan, all 5 payouts at Lucid",design,the full edge,139197.646,142960.7786,0.1865,-894.6784,274807.3397,4922.9724,452.7,0.2425,0.056,1.4455
+"first Copy of Lucid | Flex, 4 payouts 25K, own",design,the full edge,174983.6058,172634.5934,0.2335,-905.6621,376770.6618,4153.244,503.0,0.2935,0.0715,1.4783
+"Lucid first, third Copy of Lucid | Flex, 4 payouts 25K, own",design,the full edge,183368.2861,185463.246,0.198,-896.531,383728.1256,4661.5464,452.7,0.2505,0.056,1.4455
+"first Copy of Lucid | Flex, 4 payouts 25K, soon",design,the full edge,181516.4918,183177.3254,0.196,-897.1514,385693.6458,4538.9804,452.7,0.2485,0.056,1.4455
+"Lucid first, third Copy of Lucid | Flex, 4 payouts 25K, soon",design,the full edge,183151.9121,184962.6945,0.1975,-896.531,386098.4793,4661.5464,452.7,0.25,0.056,1.4455
+"without Lucid: Copy of Lucid | Flex, 4 payouts 25K",design,the full edge,120693.3979,122169.3507,0.2355,-908.0638,252650.0649,3868.6154,553.3,0.3035,0.083,2.3325
+"first Copy of Lucid | Flex, 5 payouts 25K, own",design,the full edge,190038.4618,192316.3561,0.231,-905.5017,399580.9539,4561.7754,503.0,0.287,0.0715,1.4783
+"Lucid first, third Copy of Lucid | Flex, 5 payouts 25K, own",design,the full edge,191575.2298,195448.1936,0.1975,-896.531,399470.3841,4661.5464,452.7,0.2505,0.056,1.4455
+"first Copy of Lucid | Flex, 5 payouts 25K, soon",design,the full edge,194122.3451,199580.3322,0.186,-895.9199,403334.2809,4814.3104,452.7,0.24,0.056,1.4455
+"Lucid first, third Copy of Lucid | Flex, 5 payouts 25K, soon",design,the full edge,189682.6923,192730.7685,0.198,-896.531,397717.1059,4661.5464,452.7,0.25,0.056,1.4455
+"without Lucid: Copy of Lucid | Flex, 5 payouts 25K",design,the full edge,131947.6234,134687.6766,0.23,-907.8335,271270.4062,4130.4234,553.3,0.298,0.083,2.3325
+"first Boxcar | Flex 40% 25K, 4 payouts, own",design,the full edge,184954.2594,184515.369,0.176,-928.3329,380068.909,4634.3017,450.0,0.2145,0.053,1.5112
+"Lucid first, third Boxcar | Flex 40% 25K, 4 payouts, own",design,the full edge,183606.8142,186282.15,0.197,-896.531,383884.6197,4661.5464,452.7,0.2505,0.056,1.4455
+"first Boxcar | Flex 40% 25K, 4 payouts, soon",design,the full edge,193181.3325,192761.6611,0.132,-916.6643,387364.7818,4894.3832,360.0,0.17,0.0395,1.4783
+"Lucid first, third Boxcar | Flex 40% 25K, 4 payouts, soon",design,the full edge,183368.9009,185160.4371,0.197,-896.4485,386146.4861,4661.5464,452.7,0.25,0.056,1.4455
+"without Lucid: Boxcar | Flex 40% 25K, 4 payouts",design,the full edge,129031.1549,132676.9047,0.1715,-929.0729,254211.6724,4349.7575,495.0,0.219,0.058,2.3982
+"first Boxcar | Flex 40% 25K, 5 payouts, own",design,the full edge,200532.1124,205238.539,0.171,-928.7342,403260.5912,5017.05,450.0,0.2105,0.053,1.5112
+"Lucid first, third Boxcar | Flex 40% 25K, 5 payouts, own",design,the full edge,191789.23,195725.5936,0.197,-896.531,399639.0641,4661.5464,452.7,0.2505,0.056,1.4455
+"first Boxcar | Flex 40% 25K, 5 payouts, soon",design,the full edge,204779.5207,205977.8397,0.129,-916.9821,403172.5145,5191.9643,360.0,0.168,0.0395,1.4783
+"Lucid first, third Boxcar | Flex 40% 25K, 5 payouts, soon",design,the full edge,189990.2175,192823.9178,0.1975,-896.4485,397646.3923,4661.5464,452.7,0.25,0.056,1.4455
+"without Lucid: Boxcar | Flex 40% 25K, 5 payouts",design,the full edge,139832.7847,141306.73,0.1685,-929.6564,272016.284,4624.4891,495.0,0.2135,0.058,2.3982
+without a funded account at the start: Lucid,design,the full edge,120693.3979,122169.3507,0.2355,-908.0638,252650.0649,3868.6154,553.3,0.3035,0.083,2.3325
+the plan as it is,design,a quarter of the edge gone,57302.3589,18299.7521,0.4005,-914.3481,165381.9675,857.5562,804.8,0.4445,0.092,1.659
+"the plan, all 5 payouts at Lucid",design,a quarter of the edge gone,64426.4533,23395.0392,0.388,-914.3854,179557.474,987.8016,754.5,0.4355,0.092,1.659
+"first Copy of Lucid | Flex, 4 payouts 25K, own",design,a quarter of the edge gone,71534.485,4114.565,0.4565,-955.7,232160.5127,272.2811,905.4,0.499,0.119,1.6754
+"Lucid first, third Copy of Lucid | Flex, 4 payouts 25K, own",design,a quarter of the edge gone,77544.3189,9672.171,0.4035,-914.3481,243982.0746,857.5562,804.8,0.446,0.092,1.659
+"first Copy of Lucid | Flex, 4 payouts 25K, soon",design,a quarter of the edge gone,76156.0352,9810.7706,0.403,-914.7862,234537.0926,834.0877,804.8,0.4445,0.092,1.659
+"Lucid first, third Copy of Lucid | Flex, 4 payouts 25K, soon",design,a quarter of the edge gone,76598.4258,9842.321,0.403,-914.3481,237917.881,857.5562,804.8,0.4455,0.092,1.659
+"without Lucid: Copy of Lucid | Flex, 4 payouts 25K",design,a quarter of the edge gone,52459.6181,5608.7441,0.454,-955.7,155783.398,220.1795,955.7,0.507,0.1235,2.5624
+"first Copy of Lucid | Flex, 5 payouts 25K, own",design,a quarter of the edge gone,80921.6396,5715.328,0.447,-955.7,254937.2917,431.1105,905.4,0.4905,0.119,1.6754
+"Lucid first, third Copy of Lucid | Flex, 5 payouts 25K, own",design,a quarter of the edge gone,81881.5464,9959.2808,0.4035,-914.3481,254069.5021,857.5562,804.8,0.446,0.092,1.659
+"first Copy of Lucid | Flex, 5 payouts 25K, soon",design,a quarter of the edge gone,83971.2089,13450.8574,0.39,-914.8713,255320.2591,933.0005,754.5,0.4365,0.092,1.659
+"Lucid first, third Copy of Lucid | Flex, 5 payouts 25K, soon",design,a quarter of the edge gone,79763.6155,9971.8526,0.403,-914.3481,247758.2104,857.5562,804.8,0.4455,0.092,1.659
+"without Lucid: Copy of Lucid | Flex, 5 payouts 25K",design,a quarter of the edge gone,58669.3679,8326.8477,0.442,-955.7,176429.4559,343.6363,905.4,0.4995,0.1235,2.5624
+"first Boxcar | Flex 40% 25K, 4 payouts, own",design,a quarter of the edge gone,79268.3347,11446.7367,0.379,-945.0,236628.8455,940.3049,765.0,0.416,0.092,1.7411
+"Lucid first, third Boxcar | Flex 40% 25K, 4 payouts, own",design,a quarter of the edge gone,77653.2977,9536.021,0.404,-914.3481,244253.3046,857.5562,804.8,0.446,0.092,1.659
+"first Boxcar | Flex 40% 25K, 4 payouts, soon",design,a quarter of the edge gone,84123.0217,21460.0381,0.321,-940.2682,241913.5452,1422.3384,630.0,0.361,0.069,1.7083
+"Lucid first, third Boxcar | Flex 40% 25K, 4 payouts, soon",design,a quarter of the edge gone,76794.6148,9763.8902,0.402,-914.3481,238834.2254,857.5562,804.8,0.4455,0.092,1.659
+"without Lucid: Boxcar | Flex 40% 25K, 4 payouts",design,a quarter of the edge gone,58878.4007,24492.8379,0.369,-945.0,163095.7675,841.0536,810.0,0.421,0.0935,2.6281
+"first Boxcar | Flex 40% 25K, 5 payouts, own",design,a quarter of the edge gone,89135.1685,17727.3857,0.368,-945.0,262218.6743,1100.2846,720.0,0.41,0.092,1.7411
+"Lucid first, third Boxcar | Flex 40% 25K, 5 payouts, own",design,a quarter of the edge gone,81921.2957,9544.2305,0.404,-914.3481,254560.283,857.5562,804.8,0.446,0.092,1.659
+"first Boxcar | Flex 40% 25K, 5 payouts, soon",design,a quarter of the edge gone,92269.0539,31629.513,0.314,-939.7108,260052.3173,1659.0942,630.0,0.3535,0.069,1.7083
+"Lucid first, third Boxcar | Flex 40% 25K, 5 payouts, soon",design,a quarter of the edge gone,79907.6402,9823.2056,0.4025,-914.3481,248106.0425,857.5562,804.8,0.4455,0.092,1.659
+"without Lucid: Boxcar | Flex 40% 25K, 5 payouts",design,a quarter of the edge gone,65637.9424,31560.4478,0.362,-945.0,179380.2042,1035.8489,765.0,0.4135,0.0935,2.6281
+without a funded account at the start: Lucid,design,a quarter of the edge gone,52459.6181,5608.7441,0.454,-955.7,155783.398,220.1795,955.7,0.507,0.1235,2.5624
+the plan as it is,confirmation,the full edge,121757.5694,122690.2883,0.1565,-887.6398,243281.4847,5523.8551,402.4,0.1955,0.0375,1.2812
+"the plan, all 5 payouts at Lucid",confirmation,the full edge,131097.7948,132370.6508,0.1555,-886.8201,257442.52,6159.5435,402.4,0.1935,0.0375,1.2812
+"first Copy of Lucid | Flex, 4 payouts 25K, own",confirmation,the full edge,160882.5301,154633.534,0.2025,-901.0079,355714.489,5348.7891,452.7,0.254,0.0645,1.4126
+"Lucid first, third Copy of Lucid | Flex, 4 payouts 25K, own",confirmation,the full edge,169177.264,163241.3609,0.157,-887.9212,356544.2284,5523.8551,402.4,0.196,0.0375,1.2812
+"first Copy of Lucid | Flex, 4 payouts 25K, soon",confirmation,the full edge,168984.593,163447.3738,0.1575,-887.9212,357482.0918,5419.1081,402.4,0.1965,0.038,1.2812
+"Lucid first, third Copy of Lucid | Flex, 4 payouts 25K, soon",confirmation,the full edge,170359.1351,165544.624,0.157,-887.9212,359290.9729,5523.8551,402.4,0.196,0.0375,1.2812
+"without Lucid: Copy of Lucid | Flex, 4 payouts 25K",confirmation,the full edge,115391.4285,115135.9555,0.1925,-896.136,241193.5624,4833.2795,503.0,0.2465,0.055,2.1682
+"first Copy of Lucid | Flex, 5 payouts 25K, own",confirmation,the full edge,174471.9992,168434.9693,0.197,-899.9552,373245.3042,5812.5794,452.7,0.2475,0.0645,1.4126
+"Lucid first, third Copy of Lucid | Flex, 5 payouts 25K, own",confirmation,the full edge,176507.1112,171793.1436,0.157,-887.9212,368878.5832,5523.8551,402.4,0.196,0.0375,1.2812
+"first Copy of Lucid | Flex, 5 payouts 25K, soon",confirmation,the full edge,178938.2071,173350.8133,0.155,-886.7794,372275.0138,5844.9926,402.4,0.1945,0.038,1.2812
+"Lucid first, third Copy of Lucid | Flex, 5 payouts 25K, soon",confirmation,the full edge,176450.3695,171990.7729,0.157,-887.9212,371835.9716,5523.8551,402.4,0.196,0.0375,1.2812
+"without Lucid: Copy of Lucid | Flex, 5 payouts 25K",confirmation,the full edge,124480.4528,124457.8184,0.189,-895.5661,255599.1552,5115.5525,503.0,0.2415,0.055,2.1682
+"first Boxcar | Flex 40% 25K, 4 payouts, own",confirmation,the full edge,170337.6265,165907.1525,0.1505,-923.4228,359801.4499,5949.38,405.0,0.1845,0.045,1.4455
+"Lucid first, third Boxcar | Flex 40% 25K, 4 payouts, own",confirmation,the full edge,169398.7908,163640.8393,0.157,-887.9212,356634.6784,5523.8551,402.4,0.196,0.0375,1.2812
+"first Boxcar | Flex 40% 25K, 4 payouts, soon",confirmation,the full edge,177311.6692,170385.7885,0.1025,-901.7915,360937.5494,5697.4214,315.0,0.137,0.024,1.3798
+"Lucid first, third Boxcar | Flex 40% 25K, 4 payouts, soon",confirmation,the full edge,170620.5676,165660.5032,0.157,-887.6398,359521.0287,5523.8551,402.4,0.196,0.0375,1.2812
+"without Lucid: Boxcar | Flex 40% 25K, 4 payouts",confirmation,the full edge,122506.1779,121818.9415,0.135,-916.7203,242058.6403,5161.7561,450.0,0.1735,0.0355,2.1682
+"first Boxcar | Flex 40% 25K, 5 payouts, own",confirmation,the full edge,183532.4857,182138.8083,0.1475,-923.0967,377269.6189,6561.8149,360.0,0.181,0.045,1.4455
+"Lucid first, third Boxcar | Flex 40% 25K, 5 payouts, own",confirmation,the full edge,176752.9697,172976.0508,0.157,-887.9212,369101.5544,5523.8551,402.4,0.196,0.0375,1.2812
+"first Boxcar | Flex 40% 25K, 5 payouts, soon",confirmation,the full edge,187760.9675,183506.285,0.1005,-350.1621,373599.2983,6277.7501,315.0,0.1345,0.024,1.3798
+"Lucid first, third Boxcar | Flex 40% 25K, 5 payouts, soon",confirmation,the full edge,176696.9613,172213.4133,0.157,-887.6398,372060.936,5523.8551,402.4,0.196,0.0375,1.2812
+"without Lucid: Boxcar | Flex 40% 25K, 5 payouts",confirmation,the full edge,131930.4725,132282.8677,0.1325,-916.5461,256400.8313,5524.5819,450.0,0.1705,0.0355,2.1682
+without a funded account at the start: Lucid,confirmation,the full edge,115391.4285,115135.9555,0.1925,-896.136,241193.5624,4833.2795,503.0,0.2465,0.055,2.1682
+the plan as it is,confirmation,a quarter of the edge gone,65098.8213,46328.0069,0.295,-905.2662,170521.3586,2390.786,553.3,0.3275,0.06,1.4455
+"the plan, all 5 payouts at Lucid",confirmation,a quarter of the edge gone,71563.2162,53437.8457,0.29,-904.3252,182203.3321,2589.9832,553.3,0.324,0.06,1.4455
+"first Copy of Lucid | Flex, 4 payouts 25K, own",confirmation,a quarter of the edge gone,81398.5275,22317.7063,0.3555,-915.159,236879.095,2043.7861,704.2,0.3955,0.0945,1.4783
+"Lucid first, third Copy of Lucid | Flex, 4 payouts 25K, own",confirmation,a quarter of the edge gone,85562.815,31534.8217,0.2995,-905.3543,241118.0119,2390.786,553.3,0.331,0.06,1.4455
+"first Copy of Lucid | Flex, 4 payouts 25K, soon",confirmation,a quarter of the edge gone,85749.6355,34647.6737,0.3015,-905.3539,243456.062,2419.7007,553.3,0.33,0.0605,1.4455
+"Lucid first, third Copy of Lucid | Flex, 4 payouts 25K, soon",confirmation,a quarter of the edge gone,86149.2841,34868.9196,0.3,-905.3543,245070.8313,2390.786,553.3,0.3305,0.06,1.4455
+"without Lucid: Copy of Lucid | Flex, 4 payouts 25K",confirmation,a quarter of the edge gone,60882.9223,35548.9779,0.343,-912.1128,168358.6947,1805.9573,653.9,0.3825,0.0865,2.2996
+"first Copy of Lucid | Flex, 5 payouts 25K, own",confirmation,a quarter of the edge gone,89685.8591,36210.5678,0.3415,-915.2667,256698.165,2169.99,653.9,0.3905,0.0945,1.4783
+"Lucid first, third Copy of Lucid | Flex, 5 payouts 25K, own",confirmation,a quarter of the edge gone,89373.9716,34577.6498,0.2995,-905.3543,254714.3377,2390.786,553.3,0.331,0.06,1.4455
+"first Copy of Lucid | Flex, 5 payouts 25K, soon",confirmation,a quarter of the edge gone,92536.7986,45860.0733,0.295,-904.1898,253920.9646,2589.9832,553.3,0.3245,0.0605,1.4455
+"Lucid first, third Copy of Lucid | Flex, 5 payouts 25K, soon",confirmation,a quarter of the edge gone,89615.3279,35684.4807,0.3,-905.3543,253592.2317,2390.786,553.3,0.3305,0.06,1.4455
+"without Lucid: Copy of Lucid | Flex, 5 payouts 25K",confirmation,a quarter of the edge gone,66645.1497,41835.6091,0.3395,-912.1064,179005.0677,1987.2428,653.9,0.3795,0.0865,2.2996
+"first Boxcar | Flex 40% 25K, 4 payouts, own",confirmation,a quarter of the edge gone,87371.1438,39132.5179,0.285,-939.8214,241069.1523,2583.7879,540.0,0.3185,0.07,1.6097
+"Lucid first, third Boxcar | Flex 40% 25K, 4 payouts, own",confirmation,a quarter of the edge gone,85770.5695,31404.7657,0.3005,-905.3429,241359.7319,2390.786,553.3,0.331,0.06,1.4455
+"first Boxcar | Flex 40% 25K, 4 payouts, soon",confirmation,a quarter of the edge gone,92005.9264,51484.3076,0.226,-930.6485,247934.4849,2866.7664,450.0,0.253,0.041,1.4783
+"Lucid first, third Boxcar | Flex 40% 25K, 4 payouts, soon",confirmation,a quarter of the edge gone,86266.0531,34996.3856,0.301,-905.2662,244666.9284,2390.786,553.3,0.3305,0.06,1.4455
+"without Lucid: Boxcar | Flex 40% 25K, 4 payouts",confirmation,a quarter of the edge gone,65998.4186,48150.019,0.26,-936.9562,168969.7995,2357.002,585.0,0.2995,0.06,2.3653
+"first Boxcar | Flex 40% 25K, 5 payouts, own",confirmation,a quarter of the edge gone,96386.257,57272.1924,0.273,-938.783,262754.5699,2722.7104,540.0,0.309,0.07,1.6097
+"Lucid first, third Boxcar | Flex 40% 25K, 5 payouts, own",confirmation,a quarter of the edge gone,89573.4244,34138.4763,0.3005,-905.3429,254513.5682,2390.786,553.3,0.331,0.06,1.4455
+"first Boxcar | Flex 40% 25K, 5 payouts, soon",confirmation,a quarter of the edge gone,99716.3033,62868.9705,0.221,-930.6679,259938.2049,3035.3295,450.0,0.2525,0.041,1.4783
+"Lucid first, third Boxcar | Flex 40% 25K, 5 payouts, soon",confirmation,a quarter of the edge gone,89728.8512,36744.7037,0.301,-905.2662,253769.6964,2390.786,553.3,0.3305,0.06,1.4455
+"without Lucid: Boxcar | Flex 40% 25K, 5 payouts",confirmation,a quarter of the edge gone,72781.4928,56070.4722,0.256,-936.4209,182007.9306,2607.7913,540.0,0.2965,0.06,2.3653
+without a funded account at the start: Lucid,confirmation,a quarter of the edge gone,60882.9223,35548.9779,0.343,-912.1128,168358.6947,1805.9573,653.9,0.3825,0.0865,2.2996

@@ -1,0 +1,4722 @@
+{
+"Lucid | Flex | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Lucid | Flex | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Lucid | Flex | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Lucid | Flex | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Lucid | Flex, all 5 payouts | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Lucid | Flex, all 5 payouts | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Lucid | Flex, all 5 payouts | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Lucid | Flex, all 5 payouts | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Lucid | Pro | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Lucid | Pro | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Lucid | Pro | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Lucid | Pro | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Lucid | Daily | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Lucid | Daily | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Lucid | Daily | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Lucid | Daily | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Topstep | static (Labs) | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | static (Labs) | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | static (Labs) | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | static (Labs) | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | monthly | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | monthly | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | monthly | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | monthly, daily limit | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | monthly, daily limit | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Topstep | monthly, daily limit | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Alpha Futures | Zero | 25K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+0.0
+]
+],
+"Alpha Futures | Zero | 50K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+0.0
+]
+],
+"Alpha Futures | Zero | 100K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+0.0
+]
+],
+"Alpha Futures | Standard | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Alpha Futures | Standard | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Alpha Futures | Standard | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Alpha Futures | Advanced | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Alpha Futures | Advanced | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Alpha Futures | Advanced | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Alpha Futures | Daily | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Alpha Futures | Static | 5K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Alpha Futures | Static | 10K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Alpha Futures | Static | 15K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Apex | end of day | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Apex | end of day | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Apex | end of day | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Apex | end of day | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Apex | intraday | 25K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Apex | intraday | 50K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Apex | intraday | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Apex | intraday | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Aqua Futures | Flex 50% | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Aqua Futures | Flex 50% | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Aqua Futures | Flex 50% | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Aqua Futures | Flex 50% | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Aqua Futures | Flex 40% | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Aqua Futures | Flex 40% | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Aqua Futures | Flex 40% | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Aqua Futures | Flex 40% | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Aqua Futures | Bolt | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Aqua Futures | Bolt | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Aqua Futures | Bolt | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Aqua Futures | Bolt | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Blue Guardian | Reserve, daily limit | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Blue Guardian | Reserve, daily limit | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Blue Guardian | Reserve, daily limit | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Blue Guardian | Reserve, daily limit | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Blue Guardian | Reserve | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Blue Guardian | Reserve | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Blue Guardian | Reserve | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Blue Guardian | Reserve | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Blue Guardian | Elite | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Blue Guardian | Elite | 50K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Blue Guardian | Elite | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Blue Guardian | Elite | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Blue Guardian | Zero | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Blue Guardian | Zero | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Blue Guardian | Zero | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Blue Guardian | Zero | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"BluSky | Launch | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"BluSky | Launch | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"BluSky | Launch static | 200K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"BluSky | Propel | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"BluSky | Propel | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"BluSky | Propel | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"BluSky | Propel static | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"BluSky | Propel static | 200K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"BluSky | Propel static | 300K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"BluSky | Orbit | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"BluSky | Orbit | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"BluSky | Orbit | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"BluSky | Orbit static | 200K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Boxcar | Flex 40% | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Flex 40% | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Boxcar | Flex 40% | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Boxcar | Flex 40% | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Boxcar | Flex 50% | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Flex 50% | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Boxcar | Flex 50% | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Boxcar | Flex 50% | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Boxcar | Prime | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Boxcar | Prime | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Boxcar | Prime | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Boxcar | Prime | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Boxcar | Payout 40%, funded intraday | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 40%, funded intraday | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 40%, funded intraday | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 40%, funded intraday | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 50%, funded intraday | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 50%, funded intraday | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 50%, funded intraday | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 50%, funded intraday | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 30%, end of day | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 30%, end of day | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 30%, end of day | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 30%, end of day | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 40%, end of day | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 40%, end of day | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 40%, end of day | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 40%, end of day | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 40%, intraday | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 40%, intraday | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 40%, intraday | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 40%, intraday | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 50%, intraday | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 50%, intraday | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 50%, intraday | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Boxcar | Payout 50%, intraday | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Bulenox | Qualification, end of day | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Bulenox | Qualification, end of day | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Bulenox | Qualification, end of day | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Bulenox | Qualification, end of day | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Bulenox | Qualification, intraday | 25K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Bulenox | Qualification, intraday | 50K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Bulenox | Qualification, intraday | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Bulenox | Qualification, intraday | 150K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Bulenox | Momentum, end of day | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Bulenox | Momentum, end of day | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Bulenox | Momentum, end of day | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Bulenox | Momentum, end of day | 150K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+1.0
+]
+],
+"Bulenox | Momentum, intraday | 25K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Bulenox | Momentum, intraday | 50K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Bulenox | Momentum, intraday | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Bulenox | Momentum, intraday | 150K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+1.0
+]
+],
+"DayTraders | end of day | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"DayTraders | end of day | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"DayTraders | end of day | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"DayTraders | static | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"DayTraders | static | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"DayTraders | static | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"DayTraders | static | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"DayTraders | intraday | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"DayTraders | intraday | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"DayTraders | intraday | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"E8 Futures | Zero Max | 25K": [
+[
+null,
+0.5
+],
+[
+null,
+0.5
+]
+],
+"E8 Futures | Zero Max | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"E8 Futures | Zero Max | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"E8 Futures | Zero Max | 200K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"E8 Futures | Signature | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"E8 Futures | Signature | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"E8 Futures | Signature | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"E8 Futures | Signature | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Earn2Trade | Access | 25K": [
+[
+null,
+0.5
+],
+[
+null,
+0.5
+]
+],
+"Earn2Trade | Access | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+0.5
+]
+],
+"Earn2Trade | Access | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Earn2Trade | Access | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+0.5
+]
+],
+"Earn2Trade | Gauntlet Mini | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Elite Trader Funding | static | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Elite Trader Funding | static | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Elite Trader Funding | end of day | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Elite Trader Funding | end of day | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Elite Trader Funding | intraday | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Funded Futures Network | STEADY | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Funded Futures Network | STEADY | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Funded Futures Network | STEADY | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Funded Futures Network | STEADY | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Funded Futures Network | MAX | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Funded Futures Network | MAX | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Funded Futures Network | MAX | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Funded Futures Network | MAX | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"FTMO Futures | Growth | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+0.5
+]
+],
+"FTMO Futures | Growth | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FTMO Futures | Growth | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FTMO Futures | Pro | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"FTMO Futures | Pro | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"FTMO Futures | Pro | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FundedNext | Flex | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FundedNext | Flex | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FundedNext | Flex | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FundedNext | Rapid Pro, daily limit | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedNext | Rapid Pro, daily limit | 50K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedNext | Rapid Pro, daily limit | 100K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+0.5
+]
+],
+"FundedNext | Rapid Pro | 25K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+0.5
+]
+],
+"FundedNext | Rapid Pro | 50K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedNext | Rapid Pro | 100K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+0.5
+]
+],
+"FundedNext | Rapid Daily | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedNext | Rapid Daily | 50K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedNext | Rapid Daily | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Goat Funded Futures | end of day | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Goat Funded Futures | end of day | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Goat Funded Futures | end of day | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Goat Funded Futures | Flex, daily limit | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Goat Funded Futures | Flex, daily limit | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Goat Funded Futures | Flex, daily limit | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Goat Funded Futures | Flex | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Goat Funded Futures | Flex | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Goat Funded Futures | Flex | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Goat Funded Futures | GOAT Daily | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Goat Funded Futures | GOAT Daily | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Goat Funded Futures | GOAT Daily | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Goat Funded Futures | GOAT Daily | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Goat Funded Futures | Static | 5K": [
+[
+0.5,
+0.0
+],
+[
+0.5,
+0.0
+]
+],
+"Goat Funded Futures | Static | 10K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Goat Funded Futures | Static | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"IQ Capital | Core | 50K": [
+[
+0.5,
+1.0
+],
+[
+1.0,
+0.0
+]
+],
+"IQ Capital | Core | 100K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+1.0
+]
+],
+"IQ Capital | Rapid, every 3 days | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"IQ Capital | Rapid, every 3 days | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"IQ Capital | Rapid, every 3 days | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"IQ Capital | Rapid, daily | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+0.5
+]
+],
+"IQ Capital | Rapid, daily | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"IQ Capital | Rapid, daily | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"IQ Capital | Flex | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"IQ Capital | Flex | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"IQ Capital | Flex | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Legends | Elite 40% | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Legends | Elite 40% | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Legends | Elite 40% | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Legends | Elite 50% | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+0.5
+]
+],
+"Legends | Elite 50% | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+0.5
+]
+],
+"Legends | Elite 50% | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Legends | Apprentice | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Legends | Apprentice | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Legends | Apprentice | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"MyFundedFutures | Builder | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"MyFundedFutures | Builder | 50K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"MyFundedFutures | Builder | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"MyFundedFutures | Builder | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"MyFundedFutures | Rapid | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid end of day, daily limit | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid end of day, daily limit | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid end of day | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid end of day | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Pro | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Pro | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Pro | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Signature static | 5K": [
+[
+0.5,
+0.0
+],
+[
+0.5,
+0.0
+]
+],
+"MyFundedFutures | Signature static | 10K": [
+[
+0.5,
+0.0
+],
+[
+0.5,
+0.0
+]
+],
+"MyFundedFutures | Signature static | 20K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Phidias | Express to Live | 25K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Phidias | Express to Live | 50K": [
+[
+0.5,
+0.0
+],
+[
+0.5,
+0.0
+]
+],
+"Phidias | Express to Live | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Phidias | Express to Live | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Phidias | Fundamental | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Phidias | Fundamental | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Phidias | Fundamental | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Phidias | Premium | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Phidias | Premium | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Phidias | Premium | 150K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+1.0
+]
+],
+"Take Profit Trader | end of day | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Take Profit Trader | end of day | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Take Profit Trader | end of day | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Take Profit Trader | Classic | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Take Profit Trader | Classic | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Take Profit Trader | Classic | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Take Profit Trader | intraday | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Take Profit Trader | intraday | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Take Profit Trader | intraday | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"The Trading Pit | Prime | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"The Trading Pit | Prime | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"The Trading Pit | Prime | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Top One Futures | Elite ACCESS | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Top One Futures | Elite ACCESS | 50K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+1.0
+]
+],
+"Top One Futures | Elite ACCESS | 100K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+0.0
+]
+],
+"Top One Futures | Elite ACCESS | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Top One Futures | Elite Daily | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Top One Futures | Elite Daily | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Top One Futures | Elite Daily | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Top One Futures | Elite Daily | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradeDay | Quick Pay intraday | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradeDay | Quick Pay intraday | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradeDay | Quick Pay intraday | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradeDay | Quick Pay intraday | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradeDay | Quick Pay end of day | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradeDay | Quick Pay end of day | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradeDay | Quick Pay end of day | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradeDay | Quick Pay end of day | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradeDay | Fast Pass | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"TradeDay | Fast Pass | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"TradeDay | Fast Pass | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+0.5
+]
+],
+"TradeDay | Fast Pass | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"TradersLaunch | Premium | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradersLaunch | Premium | 200K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradersLaunch | Premium | 300K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradersLaunch | Premium, 60% split | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradersLaunch | Premium, 60% split | 200K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradersLaunch | Premium, 60% split | 300K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradersLaunch | Static | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradersLaunch | Static | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TradersLaunch | Rapid | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"TradersLaunch | Drop 4 | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Tradeify | Select 40%, Flex payouts | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 40%, Flex payouts | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 40%, Flex payouts | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 40%, Flex payouts | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 30%, Flex payouts | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 30%, Flex payouts | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 30%, Flex payouts | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 30%, Flex payouts | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 50%, Flex payouts | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 50%, Flex payouts | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 50%, Flex payouts | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 40%, daily payouts | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Tradeify | Select 40%, daily payouts | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Tradeify | Select 40%, daily payouts | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Tradeify | Select 40%, daily payouts | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Tradeify | Growth Gauntlet | 10K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Tradeify | Growth Gauntlet | 25K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+0.5
+]
+],
+"Tradeify | Growth Gauntlet | 50K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+0.0
+]
+],
+"Tradeify | Growth Gauntlet | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Tradeify | Growth Gauntlet | 150K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+0.0
+]
+],
+"Tradeify | Miami static, daily limit | 10K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Tradeify | Miami static, daily limit | 25K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Tradeify | Miami static, daily limit | 50K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Tradeify | Miami static | 10K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Tradeify | Miami static | 25K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Tradeify | Miami static | 50K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Tradeify | Select 300K | 300K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Blueberry | Ascent | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Blueberry | Ascent | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Blueberry | Ascent | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Blueberry | Ascent | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Blueberry | Accelerated | 25K": [
+[
+0.5,
+0.0
+],
+[
+0.5,
+0.0
+]
+],
+"Blueberry | Accelerated | 50K": [
+[
+1.0,
+0.0
+],
+[
+0.5,
+0.0
+]
+],
+"Blueberry | Accelerated | 100K": [
+[
+1.0,
+0.0
+],
+[
+0.5,
+0.0
+]
+],
+"Blueberry | Accelerated | 150K": [
+[
+1.0,
+0.0
+],
+[
+0.5,
+0.0
+]
+],
+"Funded Family One | Velocity | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Funded Family One | Velocity | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Funded Family One | Velocity | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Funded Family One | Velocity | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Funded Family One | Prime | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Funded Family One | Prime | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Funded Family One | Premier+ | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Funded Family One | Premier+ | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Funded Family One | RAW | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FundedHero | ONE, 1 step | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"FundedHero | ONE, 1 step | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"FundedHero | ONE, 1 step | 75K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"FundedHero | ONE, 1 step | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"FundedHero | ONE, 1 step | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"FundedHero | ZERO, 1 step | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedHero | ZERO, 1 step | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedHero | ZERO, 1 step | 75K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedHero | ZERO, 1 step | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedHero | ZERO, 1 step | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedHero | ONE, 2 steps | 50K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedHero | ONE, 2 steps | 75K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedHero | ONE, 2 steps | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedHero | ONE, 2 steps | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedHero | ONE, 2 steps | 200K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedHero | ZERO, 2 steps | 50K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedHero | ZERO, 2 steps | 75K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedHero | ZERO, 2 steps | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedHero | ZERO, 2 steps | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedHero | ZERO, 2 steps | 200K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FundedHero | X | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"FundedHero | X | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"FundedHero | X | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"FundedHero | X | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"FunderPro | Beginner | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"FunderPro | Beginner | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FunderPro | Beginner | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+0.5
+]
+],
+"FunderPro | Mid-Level | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FunderPro | Mid-Level | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FunderPro | Mid-Level | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FunderPro | Mid-Level | 200K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FunderPro | Professional | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FunderPro | Professional | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FunderPro | Professional | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FunderPro | Professional | 200K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Futureify | Flex | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+0.0
+]
+],
+"Futureify | Flex | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Futureify | Flex | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FuturesElite | Elite | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FuturesElite | Elite | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FuturesElite | Elite | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FuturesElite | Elite | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"FuturesElite | Prime | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FuturesElite | Prime | 50K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FuturesElite | Prime | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FuturesElite | Prime | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"FuturesElite | Nitro | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"FuturesElite | Nitro | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"FuturesElite | Nitro | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"FuturesElite | Nitro | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Lvlup | Starter | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Lvlup | Starter | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Lvlup | Starter | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Lvlup | Starter | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Lvlup | Account, monthly | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Lvlup | Account, monthly | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+0.5
+]
+],
+"Lvlup | Account, monthly | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Lvlup | Account, monthly | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Lvlup | Account, one-time | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Lvlup | Account, one-time | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Lvlup | Account, one-time | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Lvlup | Account, one-time | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"OneUp | 10 days | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"OneUp | 10 days | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"OneUp | 10 days | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"OneUp | 10 days | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"OneUp | Pro, 5 days | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"OneUp | Pro, 5 days | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"OneUp | Pro, 5 days | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"OneUp | Pro, 5 days | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Papaya | One | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Papaya | One | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Papaya | One | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Papaya | One | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Papaya | Signature | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Papaya | Signature | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Papaya | Signature | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Papaya | Signature | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Phoenix | Classic | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Phoenix | Classic | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Phoenix | Classic | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"PropEd | Standard | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"PropEd | Standard | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"PropEd | Standard | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"PropEd | Standard | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Rev One | Flex | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Rev One | Flex | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Rev One | Flex | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Rev One | Flex | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Savius | Static | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Savius | Static | 300K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Shark | PACE 3 days, daily limit | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | PACE 3 days, daily limit | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | PACE 3 days, daily limit | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | PACE 3 days, daily limit | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | PACE 3 days | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | PACE 3 days | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | PACE 3 days | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | PACE 3 days | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | PACE 2 days, daily limit | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | PACE 2 days, daily limit | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | PACE 2 days, daily limit | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | PACE 2 days, daily limit | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | PACE 2 days | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | PACE 2 days | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | PACE 2 days | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | PACE 2 days | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | FLASH, daily limit | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | FLASH, daily limit | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | FLASH, daily limit | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | FLASH, daily limit | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | FLASH | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | FLASH | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | FLASH | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | FLASH | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Shark | LITE | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Shark | LITE | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Shark | LITE | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Shark | LITE | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"TX3 | Core | 50K": [
+[
+0.5,
+1.0
+],
+[
+1.0,
+1.0
+]
+],
+"TX3 | Core | 100K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+1.0
+]
+],
+"TX3 | Core | 150K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+1.0
+]
+],
+"TX3 | Prestige | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"TX3 | Prestige | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"TX3 | Prestige | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"UProfit | Day Soft | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"UProfit | Day Soft | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Winbance | Flex | 15K": [
+[
+1.0,
+0.0
+],
+[
+0.5,
+0.0
+]
+]
+}

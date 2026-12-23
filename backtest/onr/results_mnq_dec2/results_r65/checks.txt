@@ -1,0 +1,21 @@
+sessions cut short before the news: 54 overnight trades (CPI, jobs report), 54 afternoons (FOMC)
+neutral settings against r60_sim: 14 account types, 84,000 accounts: 0 differ
+the whole business (the $1,000 plan, 36 months) with the new accounts in it against r60_sim: 400 histories, 0 differ
+plain Python against the fast version, account types 0::4, worst price of a bar after its best: 118 types, 2,880 accounts, 2,674 payouts, 0 differ
+plain Python against the fast version, account types 1::4, worst price of a bar after its best: 118 types, 2,892 accounts, 2,947 payouts, 0 differ
+plain Python against the fast version, account types 2::4, worst price of a bar after its best: 118 types, 2,904 accounts, 3,139 payouts, 0 differ
+plain Python against the fast version, account types 3::4, worst price of a bar after its best: 118 types, 2,904 accounts, 2,349 payouts, 0 differ
+plain Python against the fast version, other readings 0::4, worst price of a bar after its best: 195 types, 1,592 accounts, 1,608 payouts, 0 differ
+plain Python against the fast version, other readings 1::4, worst price of a bar after its best: 195 types, 1,592 accounts, 1,702 payouts, 0 differ
+plain Python against the fast version, other readings 2::4, worst price of a bar after its best: 195 types, 1,588 accounts, 1,966 payouts, 0 differ
+plain Python against the fast version, other readings 3::4, worst price of a bar after its best: 195 types, 1,592 accounts, 1,323 payouts, 0 differ
+plain Python against the fast version, account types 0::4, worst price of a bar first: 118 types, 960 accounts, 952 payouts, 0 differ
+plain Python against the fast version, account types 1::4, worst price of a bar first: 118 types, 964 accounts, 794 payouts, 0 differ
+plain Python against the fast version, account types 2::4, worst price of a bar first: 118 types, 968 accounts, 934 payouts, 0 differ
+plain Python against the fast version, account types 3::4, worst price of a bar first: 118 types, 968 accounts, 679 payouts, 0 differ
+the business in plain Python against the fast version, setups 0::4: 100 setups, 400 histories of 36 months, 58,000 figures, 0 histories differ (histories with a payout 298, a third firm joined 171, a firm at its last step at the end 208, started over 114, called up 178)
+the business in plain Python against the fast version, setups 1::4: 100 setups, 400 histories of 36 months, 58,000 figures, 0 histories differ (histories with a payout 299, a third firm joined 163, a firm at its last step at the end 207, started over 110, called up 183)
+the business in plain Python against the fast version, setups 2::4: 100 setups, 400 histories of 36 months, 58,000 figures, 0 histories differ (histories with a payout 281, a third firm joined 155, a firm at its last step at the end 193, started over 91, called up 167)
+the business in plain Python against the fast version, setups 3::4: 99 setups, 396 histories of 36 months, 57,420 figures, 0 histories differ (histories with a payout 292, a third firm joined 158, a firm at its last step at the end 194, started over 109, called up 167)
+a refused first payout, in plain Python against the fast version: 27 setups, 864 histories of 36 months, 125,280 figures, 0 histories differ (refused 526, paid later 470, today's account had paid before 227)
+another firm from a later session on, in plain Python against the fast version: 19 setups, 608 histories of 36 months, 88,160 figures, 0 histories differ (paid before the switch 493, paid at all 547)

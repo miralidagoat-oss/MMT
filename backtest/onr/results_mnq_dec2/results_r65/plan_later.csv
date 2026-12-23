@@ -1,0 +1,21 @@
+setup,part,edge,average,typical,loses,worst,best,year1,own,used_up,never,pays
+"Lucid first, as now",design,the full edge,127678.4485,131850.1041,0.196,-896.4485,256549.2156,4661.5464,452.7,0.2505,0.056,1.4455
+Boxcar from the first day,design,the full edge,204779.5207,205977.8397,0.129,-916.9821,403172.5145,5191.9643,360.0,0.168,0.0395,1.4783
+"Lucid first, Boxcar from session 46 on (two months)",design,the full edge,201657.419,202660.229,0.1405,-904.5958,402786.9368,4822.3659,397.1,0.1865,0.047,1.4455
+"Lucid first, Boxcar from session 91 on (four months)",design,the full edge,199261.7611,197598.2605,0.15,-907.4773,401791.2974,4843.5627,402.4,0.2025,0.0505,1.4455
+"Lucid first, Boxcar from session 131 on (six months)",design,the full edge,194699.0198,194517.5054,0.156,-909.4989,397731.028,4843.9275,402.4,0.213,0.056,1.4455
+"Lucid first, as now",design,a quarter of the edge gone,57302.3589,18299.7521,0.4005,-914.3481,165381.9675,857.5562,804.8,0.4445,0.092,1.659
+Boxcar from the first day,design,a quarter of the edge gone,92269.0539,31629.513,0.314,-939.7108,260052.3173,1659.0942,630.0,0.3535,0.069,1.7083
+"Lucid first, Boxcar from session 46 on (two months)",design,a quarter of the edge gone,90292.6818,26942.7636,0.3325,-929.6691,263351.4747,1457.6648,651.2,0.3695,0.0775,1.6754
+"Lucid first, Boxcar from session 91 on (four months)",design,a quarter of the edge gone,88745.4618,19364.818,0.347,-931.5236,260520.7834,1267.6912,692.25,0.389,0.084,1.6754
+"Lucid first, Boxcar from session 131 on (six months)",design,a quarter of the edge gone,87927.1108,19184.6034,0.359,-939.2428,258653.2277,1196.295,704.2,0.3995,0.091,1.6754
+"Lucid first, as now",confirmation,the full edge,121757.5694,122690.2883,0.1565,-887.6398,243281.4847,5523.8551,402.4,0.1955,0.0375,1.2812
+Boxcar from the first day,confirmation,the full edge,187760.9675,183506.285,0.1005,-350.1621,373599.2983,6277.7501,315.0,0.1345,0.024,1.3798
+"Lucid first, Boxcar from session 46 on (two months)",confirmation,the full edge,184342.8184,180565.6421,0.115,-892.1,371527.5749,5707.1809,352.1,0.1475,0.028,1.3798
+"Lucid first, Boxcar from session 91 on (four months)",confirmation,the full edge,183742.1166,181805.0322,0.119,-889.8406,371495.7749,5764.4103,352.1,0.156,0.0325,1.3798
+"Lucid first, Boxcar from session 131 on (six months)",confirmation,the full edge,179401.2629,176676.5993,0.1265,-895.7257,364210.0905,5734.8825,352.1,0.1625,0.0375,1.2812
+"Lucid first, as now",confirmation,a quarter of the edge gone,65098.8213,46328.0069,0.295,-905.2662,170521.3586,2390.786,553.3,0.3275,0.06,1.4455
+Boxcar from the first day,confirmation,a quarter of the edge gone,99716.3033,62868.9705,0.221,-930.6679,259938.2049,3035.3295,450.0,0.2525,0.041,1.4783
+"Lucid first, Boxcar from session 46 on (two months)",confirmation,a quarter of the edge gone,96673.8562,56894.4299,0.2295,-916.1826,259177.5304,2795.9737,487.1,0.2615,0.0475,1.4455
+"Lucid first, Boxcar from session 91 on (four months)",confirmation,a quarter of the edge gone,95623.2162,52770.0795,0.248,-915.5418,258084.0481,2750.7379,503.0,0.28,0.053,1.4455
+"Lucid first, Boxcar from session 131 on (six months)",confirmation,a quarter of the edge gone,94214.2567,51527.9866,0.2525,-920.8801,255544.2079,2785.8489,503.0,0.288,0.06,1.4455

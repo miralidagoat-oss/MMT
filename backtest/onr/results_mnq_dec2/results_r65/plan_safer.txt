@@ -1,0 +1,50 @@
+Your $1,000 plan, 36 months, 2,000 histories a part, after 30% tax, own money subtracted. better = the average not lower, the loss share at most 0.5 points higher, and an average 3% higher or a loss share 2 points lower. Every plan with two payout habits: its best choice for one account, and paid as soon as the firm allows (paid soon)
+The first purchases with fewer losses than Lucid first and that firm third (compared with exactly that); below them the plan as it is
+
+design histories, the full edge
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+the plan as it is                                                         127,678   131,850  19.6%      -896   256,549   4,662   453   25.1%   5.6%     1.4
+Alpha Futures | Static | 10K                                              104,415    84,460  14.3%      -677   245,860   3,557   495   20.1%   5.5%     2.3 | average -27.2%, loss  -5.1 -
+Boxcar | Flex 40% | 25K                                                   200,532   205,239  17.1%      -929   403,261   5,017   450   21.1%   5.3%     1.5 | average  +3.7%, loss  -2.6 better
+Boxcar | Flex 40% | 25K, paid soon                                        204,780   205,978  12.9%      -917   403,173   5,192   360   16.8%   4.0%     1.5 | average  +5.9%, loss  -6.9 better
+Funded Futures Network | MAX | 25K                                         99,623    86,865   9.8%       285   219,096   2,639   436   14.6%   5.5%     1.9 | average -27.3%, loss  -9.8 -
+Goat Funded Futures | end of day | 50K                                     94,108    92,428  17.4%      -990   192,404     677   825   42.1%  12.2%     2.6 | average -34.0%, loss  -2.2 -
+Goat Funded Futures | end of day | 50K, paid soon                          94,233    92,552  17.4%      -990   192,978     681   825   42.1%  12.2%     2.6 | average -33.9%, loss  -2.2 -
+Tradeify | Growth Gauntlet | 10K                                           62,387    32,170  14.3%      -458   168,060     306   352   12.7%   4.4%     2.3 | average -57.3%, loss  -5.4 -
+Tradeify | Miami static, daily limit | 10K                                145,763   132,694  10.8%      -127   314,855   5,647   320   11.6%   2.0%     0.8 | average -12.5%, loss  -8.9 -
+
+design histories, a quarter of the edge gone
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+the plan as it is                                                          57,302    18,300  40.1%      -914   165,382     858   805   44.5%   9.2%     1.7
+Alpha Futures | Static | 10K                                               51,746    16,895  26.5%      -949   151,618     801   605   28.5%   9.3%     2.6 | average -20.3%, loss -13.7 -
+Boxcar | Flex 40% | 25K                                                    89,135    17,727  36.8%      -945   262,219   1,100   720   41.0%   9.2%     1.7 | average  +7.5%, loss  -3.6 better
+Boxcar | Flex 40% | 25K, paid soon                                         92,269    31,630  31.4%      -940   260,052   1,659   630   35.4%   6.9%     1.7 | average +11.2%, loss  -9.0 better
+Funded Futures Network | MAX | 25K                                         43,634    14,140  22.5%      -920   135,629     250   551   26.7%  10.0%     2.1 | average -27.0%, loss -17.5 -
+Goat Funded Futures | end of day | 50K                                     45,897    18,572  36.5%      -990   129,916    -578   990   54.3%  21.2%     2.6 | average -25.5%, loss  -3.8 -
+Goat Funded Futures | end of day | 50K, paid soon                          45,901    18,663  36.5%      -990   129,916    -578   990   54.2%  21.2%     2.6 | average -25.5%, loss  -3.9 -
+Tradeify | Growth Gauntlet | 10K                                           25,427     6,029  27.8%      -923    81,596     -15   480   19.8%   7.2%     2.8 | average -59.8%, loss -12.4 -
+Tradeify | Miami static, daily limit | 10K                                 77,631    31,538  21.1%      -895   222,701   2,375   480   20.4%   2.4%     1.0 | average  +0.8%, loss -18.9 better
+
+confirmation histories, the full edge
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+the plan as it is                                                         121,758   122,690  15.7%      -888   243,281   5,524   402   19.6%   3.8%     1.3
+Alpha Futures | Static | 10K                                               85,541    51,874  30.6%      -941   231,292   2,023   495   22.1%   7.5%     1.6 | average -39.6%, loss +15.0 -
+Boxcar | Flex 40% | 25K                                                   183,532   182,139  14.8%      -923   377,270   6,562   360   18.1%   4.5%     1.4 | average  +3.0%, loss  -1.1 better
+Boxcar | Flex 40% | 25K, paid soon                                        187,761   183,506  10.1%      -350   373,599   6,278   315   13.5%   2.4%     1.4 | average  +5.4%, loss  -5.8 better
+Funded Futures Network | MAX | 25K                                         65,867    39,648  22.9%      -912   173,103     227   597   27.1%   8.7%     1.9 | average -47.9%, loss  +7.3 -
+Goat Funded Futures | end of day | 50K                                     73,136    56,923  32.6%      -990   183,680    -190   935   50.0%  17.8%     2.1 | average -43.8%, loss +16.9 -
+Goat Funded Futures | end of day | 50K, paid soon                          73,356    57,336  32.4%      -990   183,863    -182   935   49.8%  17.8%     2.1 | average -43.6%, loss +16.7 -
+Tradeify | Growth Gauntlet | 10K                                           57,296    24,735  22.8%      -911   162,367      45   416   17.4%   5.8%     1.8 | average -56.8%, loss  +7.0 -
+Tradeify | Miami static, daily limit | 10K                                125,136   104,883  15.2%      -698   285,712   5,266   320   12.7%   1.3%     0.6 | average -20.7%, loss  -0.6 -
+
+confirmation histories, a quarter of the edge gone
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+the plan as it is                                                          65,099    46,328  29.5%      -905   170,521   2,391   553   32.8%   6.0%     1.4
+Alpha Futures | Static | 10K                                               39,222     3,425  44.2%      -990   137,892      36   605   28.2%  10.4%     1.7 | average -48.8%, loss +14.7 -
+Boxcar | Flex 40% | 25K                                                    96,386    57,272  27.3%      -939   262,755   2,723   540   30.9%   7.0%     1.6 | average  +7.2%, loss  -2.7 better
+Boxcar | Flex 40% | 25K, paid soon                                         99,716    62,869  22.1%      -931   259,938   3,035   450   25.2%   4.1%     1.5 | average +10.9%, loss  -7.9 better
+Funded Futures Network | MAX | 25K                                         25,078       828  47.6%      -964    89,245    -422   872   43.6%  15.8%     1.9 | average -61.7%, loss +17.7 -
+Goat Funded Futures | end of day | 50K                                     32,408      -436  52.9%      -990   117,617    -797   990   63.3%  25.4%     1.6 | average -50.8%, loss +22.9 -
+Goat Funded Futures | end of day | 50K, paid soon                          32,457      -434  52.9%      -990   117,666    -784   990   63.0%  25.4%     1.7 | average -50.8%, loss +22.9 -
+Tradeify | Growth Gauntlet | 10K                                           22,419       815  44.2%      -992    82,894    -165   608   30.4%  11.7%     2.1 | average -66.3%, loss +14.0 -
+Tradeify | Miami static, daily limit | 10K                                 55,295    11,719  33.0%      -910   180,125   1,715   480   22.6%   2.7%     0.7 | average -32.7%, loss  +2.9 -

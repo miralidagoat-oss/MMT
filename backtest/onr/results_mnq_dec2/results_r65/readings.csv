@@ -1,0 +1,864 @@
+name,reading,per_dollar_main,per_slot_main,ever_main,mine_main,per_dollar,per_slot,ever,mine
+"Bulenox | Momentum, end of day | 25K",no payout limit,2.89,5.47,0.12,642.58,13.08,6.38,0.12,2326.78
+"Bulenox | Momentum, end of day | 50K",no payout limit,4.44,11.81,0.12,1404.32,27.18,18.27,0.12,7276.82
+"Bulenox | Momentum, end of day | 100K",no payout limit,2.47,13.04,0.11,1842.4,18.91,24.75,0.11,10563.4
+"Bulenox | Momentum, end of day | 150K",no payout limit,2.38,18.47,0.11,2552.75,22.11,37.15,0.11,17471.75
+"Bulenox | Qualification, end of day | 25K",no payout limit,2.43,4.52,0.16,731.85,10.84,5.66,0.16,2523.75
+"Bulenox | Qualification, end of day | 50K",no payout limit,3.82,9.63,0.15,1182.61,20.46,11.53,0.15,5263.89
+"Bulenox | Qualification, end of day | 100K",no payout limit,2.19,10.39,0.11,1325.98,13.32,13.73,0.11,5958.85
+"Bulenox | Qualification, end of day | 150K",no payout limit,1.2,10.37,0.11,1654.27,10.73,17.88,0.11,8841.07
+"Bulenox | Momentum, intraday | 25K",no payout limit,1.2,3.47,0.06,475.78,6.94,5.76,0.06,1716.43
+"Bulenox | Momentum, intraday | 50K",no payout limit,2.51,9.77,0.06,975.85,16.97,17.58,0.06,4991.65
+"Bulenox | Momentum, intraday | 100K",no payout limit,2.1,12.13,0.05,1409.85,16.67,24.37,0.05,8042.25
+"Bulenox | Momentum, intraday | 150K",no payout limit,0.73,10.58,0.05,1934.38,10.89,35.39,0.05,13275.88
+"Bulenox | Qualification, intraday | 25K",no payout limit,2.38,6.72,0.11,609.45,17.09,9.3,0.11,3264.6
+"Bulenox | Qualification, intraday | 50K",no payout limit,3.5,11.22,0.09,921.92,23.89,14.54,0.09,5093.42
+"Bulenox | Qualification, intraday | 100K",no payout limit,1.54,8.49,0.04,1014.28,10.35,13.22,0.04,4542.01
+"Bulenox | Qualification, intraday | 150K",no payout limit,0.79,7.23,0.05,1258.0,8.54,17.14,0.05,6698.8
+MyFundedFutures | Rapid | 25K,no payout limit,1.24,8.61,0.11,486.37,1.83,11.9,0.11,615.73
+MyFundedFutures | Rapid | 50K,no payout limit,1.36,15.52,0.1,785.68,2.7,27.23,0.1,1233.22
+MyFundedFutures | Rapid | 100K,no payout limit,0.69,15.74,0.09,1257.06,1.72,34.68,0.09,2028.54
+MyFundedFutures | Rapid | 150K,no payout limit,0.69,20.99,0.09,1687.87,1.91,50.67,0.09,2898.95
+MyFundedFutures | Rapid end of day | 25K,no payout limit,1.71,10.23,0.15,683.57,2.53,13.99,0.15,890.41
+MyFundedFutures | Rapid end of day | 50K,no payout limit,1.46,16.39,0.15,1112.14,2.95,28.96,0.15,1780.44
+"MyFundedFutures | Rapid end of day, daily limit | 25K",no payout limit,1.97,9.6,0.15,649.74,3.0,13.4,0.15,874.4
+"MyFundedFutures | Rapid end of day, daily limit | 50K",no payout limit,2.35,17.72,0.15,1162.86,4.57,29.97,0.15,1930.82
+Phidias | Fundamental | 50K,no payout limit,6.55,10.9,0.12,2475.84,17.37,11.86,0.12,6026.51
+Phidias | Fundamental | 100K,no payout limit,4.87,10.71,0.1,2650.75,10.79,11.72,0.1,5329.75
+Phidias | Fundamental | 150K,no payout limit,5.01,13.79,0.1,3261.79,13.15,15.41,0.1,7679.76
+Phidias | Premium | 50K,no payout limit,5.47,11.48,0.12,2644.53,16.37,14.01,0.12,7102.53
+Phidias | Premium | 100K,no payout limit,4.03,11.21,0.1,2829.5,10.04,13.67,0.1,6209.08
+Phidias | Premium | 150K,no payout limit,3.93,14.33,0.11,3485.49,11.85,18.18,0.11,9078.53
+Phidias | Fundamental | 50K,paid down to the floor,6.55,10.9,0.12,2475.84,6.55,10.9,0.12,2476.27
+Phidias | Fundamental | 100K,paid down to the floor,4.87,10.71,0.1,2650.75,4.86,10.73,0.1,2647.33
+Phidias | Fundamental | 150K,paid down to the floor,5.01,13.79,0.1,3261.79,5.01,13.8,0.1,3260.77
+Phidias | Premium | 50K,paid down to the floor,5.47,11.48,0.12,2644.53,5.45,11.49,0.12,2638.62
+Phidias | Premium | 100K,paid down to the floor,4.03,11.21,0.1,2829.5,4.02,11.22,0.1,2824.19
+Phidias | Premium | 150K,paid down to the floor,3.93,14.33,0.11,3485.49,3.93,14.33,0.11,3485.49
+Alpha Futures | Zero | 25K,no payout limit,4.56,7.25,0.14,1229.12,15.77,8.34,0.14,3705.92
+Alpha Futures | Zero | 50K,no payout limit,3.47,10.92,0.14,1963.65,13.05,12.95,0.14,6175.2
+Alpha Futures | Zero | 100K,no payout limit,2.45,15.33,0.11,2937.45,8.71,19.05,0.11,8270.84
+Alpha Futures | Standard | 50K,no payout limit,5.45,16.66,0.14,2566.26,18.97,19.27,0.14,7940.37
+Alpha Futures | Standard | 100K,no payout limit,2.2,14.47,0.1,2782.58,7.81,18.98,0.1,7664.66
+Alpha Futures | Standard | 150K,no payout limit,2.21,21.39,0.1,4038.62,9.56,29.33,0.1,13282.7
+Alpha Futures | Advanced | 50K,no payout limit,1.34,19.64,0.1,1906.28,1.91,25.84,0.1,2374.67
+Alpha Futures | Advanced | 100K,no payout limit,1.76,45.21,0.11,3823.72,2.64,61.22,0.11,5042.53
+Alpha Futures | Advanced | 150K,no payout limit,1.78,64.04,0.1,5419.5,2.77,91.61,0.1,7334.94
+IQ Capital | Core | 50K,no payout limit,22.65,12.69,0.13,6070.92,25.22,13.27,0.13,6731.4
+IQ Capital | Core | 100K,no payout limit,10.84,12.55,0.1,5342.69,12.64,13.37,0.1,6154.83
+IQ Capital | Core | 50K,no best-day rule,22.65,12.69,0.13,6070.92,17.51,33.8,0.18,4951.92
+IQ Capital | Core | 100K,no best-day rule,10.84,12.55,0.1,5342.69,9.46,35.71,0.12,4719.96
+FTMO Futures | Growth | 50K,without the overnight trade,40.96,22.56,0.16,9714.61,64.36,25.63,0.19,16012.57
+FTMO Futures | Growth | 100K,without the overnight trade,15.85,23.97,0.11,9578.62,27.55,27.27,0.13,15181.7
+FTMO Futures | Growth | 150K,without the overnight trade,21.2,38.14,0.11,17024.32,27.88,37.89,0.13,21753.09
+FTMO Futures | Pro | 50K,without the overnight trade,92.23,55.92,0.23,23866.2,97.95,56.93,0.24,23803.61
+FTMO Futures | Pro | 100K,without the overnight trade,52.01,63.86,0.18,28182.02,65.48,69.55,0.2,33414.21
+FTMO Futures | Pro | 150K,without the overnight trade,51.72,88.42,0.16,40458.84,59.62,92.58,0.18,43312.7
+Elite Trader Funding | static | 25K,"$25,000 in all",-0.14,-0.97,0.12,219.68,8.64,6.47,0.12,2475.94
+Elite Trader Funding | static | 50K,"$25,000 in all",0.2,1.54,0.13,383.35,8.28,6.91,0.13,2967.71
+Elite Trader Funding | end of day | 50K,"$25,000 in all",0.45,3.03,0.14,390.14,10.24,7.08,0.14,3019.92
+Elite Trader Funding | end of day | 100K,"$25,000 in all",0.5,5.09,0.13,599.29,11.53,10.71,0.13,4989.12
+Elite Trader Funding | intraday | 50K,"$25,000 in all",-0.09,-0.69,0.07,228.8,6.15,5.63,0.07,1802.28
+FTMO Futures | Growth | 50K,and the older 4 days,40.96,22.56,0.16,9714.61,40.94,22.57,0.16,9708.28
+FTMO Futures | Growth | 100K,and the older 4 days,15.85,23.97,0.11,9578.62,15.84,23.94,0.11,9571.11
+FTMO Futures | Growth | 150K,and the older 4 days,21.2,38.14,0.11,17024.32,21.11,37.91,0.11,16955.94
+FTMO Futures | Pro | 50K,and the older 5 days,92.23,55.92,0.23,23866.2,93.14,55.17,0.23,24098.36
+FTMO Futures | Pro | 100K,and the older 5 days,52.01,63.86,0.18,28182.02,52.44,63.04,0.17,28411.09
+FTMO Futures | Pro | 150K,and the older 5 days,51.72,88.42,0.16,40458.84,52.33,87.03,0.16,40924.25
+FTMO Futures | Growth | 50K,"older rules: 4 days, no best-day rule",40.96,22.56,0.16,9714.61,16.57,54.55,0.23,4067.71
+FTMO Futures | Growth | 100K,"older rules: 4 days, no best-day rule",15.85,23.97,0.11,9578.62,14.16,73.06,0.13,8619.38
+FTMO Futures | Growth | 150K,"older rules: 4 days, no best-day rule",21.2,38.14,0.11,17024.32,26.61,122.51,0.14,21171.92
+FTMO Futures | Pro | 50K,"older rules: 5 days, no best-day rule",92.23,55.92,0.23,23866.2,26.66,79.66,0.29,7080.62
+FTMO Futures | Pro | 100K,"older rules: 5 days, no best-day rule",52.01,63.86,0.18,28182.02,24.12,112.88,0.23,13353.99
+FTMO Futures | Pro | 150K,"older rules: 5 days, no best-day rule",51.72,88.42,0.16,40458.84,27.14,156.57,0.18,21597.62
+Aqua Futures | Flex 50% | 25K,5 payouts,19.58,22.7,0.12,3447.65,3.45,12.44,0.12,745.58
+Aqua Futures | Flex 50% | 50K,5 payouts,23.07,44.72,0.13,6390.91,4.8,27.12,0.13,1539.86
+Aqua Futures | Flex 50% | 100K,5 payouts,13.68,52.28,0.08,10205.81,1.76,22.29,0.08,1918.79
+Aqua Futures | Flex 50% | 150K,5 payouts,22.9,81.62,0.1,23189.26,2.04,35.49,0.1,2950.06
+Aqua Futures | Flex 40% | 25K,5 payouts,20.91,22.4,0.12,3447.65,3.74,12.05,0.12,745.58
+Aqua Futures | Flex 40% | 50K,5 payouts,28.62,44.76,0.14,6390.91,6.14,27.59,0.14,1539.86
+Aqua Futures | Flex 40% | 100K,5 payouts,17.49,52.58,0.09,10205.81,2.48,24.16,0.09,1918.79
+Aqua Futures | Flex 40% | 150K,5 payouts,26.61,81.3,0.1,23189.26,2.51,36.09,0.1,2950.06
+Aqua Futures | Bolt | 25K,5 payouts,5.41,5.61,0.07,1111.79,1.67,4.01,0.07,462.86
+Aqua Futures | Bolt | 50K,5 payouts,10.02,17.22,0.06,3096.16,3.59,13.96,0.06,1288.61
+Aqua Futures | Bolt | 100K,5 payouts,10.17,25.15,0.06,6125.02,2.74,18.62,0.06,2051.53
+Aqua Futures | Bolt | 150K,5 payouts,7.94,30.9,0.06,7102.3,2.04,21.04,0.06,2416.25
+The Trading Pit | Prime | 50K,5 payouts,18.77,47.2,0.17,5058.48,5.5,27.79,0.17,1662.36
+The Trading Pit | Prime | 100K,5 payouts,14.54,67.01,0.13,9951.02,2.48,29.87,0.13,2226.0
+The Trading Pit | Prime | 150K,5 payouts,24.59,99.7,0.13,24956.51,2.18,39.87,0.13,3105.3
+"Goat Funded Futures | Flex, daily limit | 50K",5 payouts,57.05,37.76,0.16,9321.39,10.06,25.64,0.16,1775.72
+"Goat Funded Futures | Flex, daily limit | 100K",5 payouts,26.99,43.64,0.1,12080.66,3.79,23.96,0.1,2067.73
+"Goat Funded Futures | Flex, daily limit | 150K",5 payouts,40.6,65.28,0.13,23686.22,4.39,37.35,0.13,3068.49
+Goat Funded Futures | Flex | 50K,5 payouts,34.11,35.94,0.16,8037.69,6.27,25.19,0.16,1664.99
+Goat Funded Futures | Flex | 100K,5 payouts,25.22,47.0,0.12,13789.16,3.27,27.02,0.12,2248.11
+Goat Funded Futures | Flex | 150K,5 payouts,30.62,67.52,0.12,24123.4,2.99,35.81,0.12,3046.91
+Goat Funded Futures | end of day | 50K,5 payouts,30.3,10.51,0.11,4565.72,14.9,9.39,0.11,2320.04
+Goat Funded Futures | end of day | 100K,5 payouts,17.14,14.48,0.09,6680.57,7.77,12.32,0.09,3228.34
+Goat Funded Futures | end of day | 150K,5 payouts,17.96,19.9,0.09,10054.18,6.89,16.43,0.09,4183.74
+FTMO Futures | Growth | 50K,5 payouts,40.96,22.56,0.16,9714.61,12.39,20.98,0.16,3099.67
+FTMO Futures | Growth | 100K,5 payouts,15.85,23.97,0.11,9578.62,4.87,20.45,0.11,3336.23
+FTMO Futures | Growth | 150K,5 payouts,21.2,38.14,0.11,17024.32,5.5,32.04,0.11,4982.65
+FTMO Futures | Pro | 50K,5 payouts,92.23,55.92,0.23,23866.2,24.0,50.02,0.23,6400.9
+FTMO Futures | Pro | 100K,5 payouts,52.01,63.86,0.18,28182.02,13.49,55.55,0.18,7700.59
+FTMO Futures | Pro | 150K,5 payouts,51.72,88.42,0.16,40458.84,12.94,76.45,0.16,10697.32
+Take Profit Trader | end of day | 25K,5 payouts,1.9,11.95,0.15,783.85,1.33,9.0,0.15,628.58
+Take Profit Trader | end of day | 50K,5 payouts,3.42,28.83,0.15,1637.18,2.2,20.62,0.15,1186.07
+Take Profit Trader | end of day | 150K,5 payouts,2.09,52.26,0.13,3332.89,1.22,33.52,0.13,2392.88
+Topstep | static (Labs) | 25K,5 payouts,10.12,25.57,0.22,2063.78,7.76,22.1,0.22,1625.1
+Topstep | static (Labs) | 50K,5 payouts,9.8,51.35,0.23,4075.46,7.08,42.76,0.23,3046.67
+Topstep | static (Labs) | 100K,5 payouts,12.53,97.41,0.22,6852.63,9.28,81.5,0.22,5205.55
+Topstep | static (Labs) | 150K,5 payouts,11.94,136.12,0.22,9220.12,8.84,113.13,0.22,7007.94
+Topstep | monthly | 50K,5 payouts,39.49,66.82,0.13,10265.07,5.73,35.34,0.13,1706.97
+Topstep | monthly | 100K,5 payouts,12.11,76.67,0.12,6823.77,4.2,43.99,0.12,2706.1
+Topstep | monthly | 150K,5 payouts,23.38,164.1,0.1,20112.28,3.89,72.62,0.1,4031.17
+DayTraders | end of day | 25K,5 payouts,0.88,2.81,0.09,390.9,0.84,2.72,0.09,383.24
+DayTraders | end of day | 50K,5 payouts,1.78,7.8,0.09,798.4,1.72,7.65,0.09,781.4
+DayTraders | end of day | 150K,5 payouts,1.36,11.45,0.06,2169.89,1.15,10.44,0.06,1977.39
+Apex | end of day | 25K,list price,4.9,10.81,0.14,1421.24,0.04,0.49,0.14,1421.24
+Apex | end of day | 50K,list price,10.79,26.75,0.15,3472.83,1.04,14.87,0.15,3472.83
+Apex | end of day | 100K,list price,6.85,30.46,0.11,4149.76,0.05,1.72,0.11,4149.76
+Apex | end of day | 150K,list price,4.63,34.42,0.11,5024.55,-0.33,-20.54,0.11,5024.55
+Apex | intraday | 25K,list price,4.46,9.41,0.07,908.91,0.13,1.22,0.07,908.91
+Apex | intraday | 50K,list price,9.4,23.2,0.07,2035.97,1.01,12.79,0.07,2035.97
+Apex | intraday | 100K,list price,5.67,31.61,0.06,3337.9,-0.13,-5.78,0.06,3337.9
+Apex | intraday | 150K,list price,3.1,35.04,0.05,4133.02,-0.41,-32.23,0.05,4133.02
+Aqua Futures | Flex 50% | 25K,soft daily limit,19.58,22.7,0.12,3447.65,17.77,21.76,0.12,3103.71
+Aqua Futures | Flex 50% | 50K,soft daily limit,23.07,44.72,0.13,6390.91,22.34,44.15,0.13,6214.42
+Aqua Futures | Flex 50% | 100K,soft daily limit,13.68,52.28,0.08,10205.81,14.68,53.42,0.08,10685.96
+Aqua Futures | Flex 50% | 150K,soft daily limit,22.9,81.62,0.1,23189.26,22.9,81.62,0.1,23189.26
+Aqua Futures | Flex 40% | 25K,soft daily limit,20.91,22.4,0.12,3447.65,19.0,21.53,0.12,3103.71
+Aqua Futures | Flex 40% | 50K,soft daily limit,28.62,44.76,0.14,6390.91,27.55,44.41,0.14,6214.42
+Aqua Futures | Flex 40% | 100K,soft daily limit,17.49,52.58,0.09,10205.81,18.14,53.45,0.09,10685.96
+Aqua Futures | Flex 40% | 150K,soft daily limit,26.61,81.3,0.1,23189.26,26.61,81.3,0.1,23189.26
+Aqua Futures | Bolt | 25K,soft daily limit,5.41,5.61,0.07,1111.79,5.0,5.27,0.07,1043.26
+Aqua Futures | Bolt | 50K,soft daily limit,10.02,17.22,0.06,3096.16,10.02,17.22,0.06,3096.16
+Aqua Futures | Bolt | 100K,soft daily limit,10.17,25.15,0.06,6125.02,10.17,25.15,0.06,6125.02
+Aqua Futures | Bolt | 150K,soft daily limit,7.94,30.9,0.06,7102.3,7.94,30.9,0.06,7102.3
+"Blue Guardian | Reserve, daily limit | 25K",list price,4.93,15.11,0.17,874.28,2.57,13.08,0.17,874.28
+"Blue Guardian | Reserve, daily limit | 50K",list price,5.98,32.31,0.15,1841.06,3.19,28.71,0.15,1841.06
+"Blue Guardian | Reserve, daily limit | 100K",list price,2.77,33.37,0.11,2495.53,1.26,25.36,0.11,2495.53
+"Blue Guardian | Reserve, daily limit | 150K",list price,2.93,48.51,0.12,3508.66,1.36,37.49,0.12,3508.66
+Blue Guardian | Elite | 25K,caps of its payout page,5.37,13.37,0.13,1584.87,2.12,4.41,0.13,776.59
+Blue Guardian | Elite | 50K,caps of its payout page,8.36,24.01,0.14,3378.24,3.89,10.09,0.14,1766.2
+Blue Guardian | Elite | 100K,caps of its payout page,6.46,31.52,0.13,4571.01,3.62,16.93,0.13,2832.33
+Blue Guardian | Elite | 150K,caps of its payout page,4.98,37.25,0.12,5186.5,2.59,18.47,0.12,3113.0
+Earn2Trade | Access | 25K,full caps,1.49,5.95,0.18,410.06,2.78,11.63,0.17,623.9
+Earn2Trade | Access | 50K,full caps,2.71,16.27,0.21,885.34,4.53,28.06,0.21,1319.98
+Earn2Trade | Access | 100K,full caps,1.21,13.4,0.13,1162.33,2.56,28.99,0.13,1871.85
+Earn2Trade | Access | 150K,full caps,1.11,18.23,0.15,1544.64,2.58,43.2,0.15,2618.74
+Funded Futures Network | STEADY | 25K,other platforms' price,3.94,12.44,0.12,717.65,1.96,10.34,0.12,717.65
+Funded Futures Network | STEADY | 50K,other platforms' price,4.61,19.79,0.15,1054.36,2.37,16.93,0.15,1054.36
+Funded Futures Network | STEADY | 100K,other platforms' price,4.48,29.42,0.13,1628.06,2.29,25.03,0.13,1628.06
+Funded Futures Network | STEADY | 150K,other platforms' price,2.2,27.5,0.12,1841.74,0.92,19.17,0.12,1841.74
+Funded Futures Network | MAX | 25K,the best day starts again after a payout,5.62,4.47,0.14,783.66,5.63,5.53,0.14,784.18
+Funded Futures Network | MAX | 50K,the best day starts again after a payout,5.27,4.89,0.13,882.41,5.31,6.34,0.13,887.01
+Funded Futures Network | MAX | 100K,the best day starts again after a payout,3.53,7.51,0.12,1373.35,3.54,9.44,0.12,1375.99
+Funded Futures Network | MAX | 150K,the best day starts again after a payout,3.27,8.71,0.11,1668.04,3.27,10.93,0.11,1667.77
+Funded Futures Network | MAX | 25K,any day of trading counts,5.62,4.47,0.14,783.66,6.01,4.58,0.15,783.66
+Funded Futures Network | MAX | 50K,any day of trading counts,5.27,4.89,0.13,882.41,5.64,5.01,0.14,882.41
+Funded Futures Network | MAX | 100K,any day of trading counts,3.53,7.51,0.12,1373.35,3.65,7.64,0.12,1373.35
+Funded Futures Network | MAX | 150K,any day of trading counts,3.27,8.71,0.11,1668.04,3.38,8.86,0.11,1668.04
+Funded Futures Network | STEADY | 25K,any day of trading counts,3.94,12.44,0.12,717.65,4.0,12.58,0.12,717.65
+Funded Futures Network | STEADY | 50K,any day of trading counts,4.61,19.79,0.15,1054.36,4.64,19.87,0.15,1054.36
+Funded Futures Network | STEADY | 100K,any day of trading counts,4.48,29.42,0.13,1628.06,4.48,29.42,0.13,1628.06
+Funded Futures Network | STEADY | 150K,any day of trading counts,2.2,27.5,0.12,1841.74,2.22,27.63,0.12,1841.74
+"FundedNext | Rapid Pro, daily limit | 25K",40% of all profit,5.22,5.4,0.14,850.57,5.1,12.76,0.14,834.28
+"FundedNext | Rapid Pro, daily limit | 50K",40% of all profit,3.18,7.94,0.14,1464.0,3.24,22.1,0.14,1486.99
+"FundedNext | Rapid Pro, daily limit | 100K",40% of all profit,2.56,14.93,0.11,2697.43,2.25,35.48,0.11,2462.39
+"FundedNext | Rapid Pro, daily limit | 25K",list price,5.22,5.4,0.14,850.57,2.23,4.44,0.14,850.57
+"FundedNext | Rapid Pro, daily limit | 50K",list price,3.18,7.94,0.14,1464.0,1.17,5.62,0.14,1464.0
+"FundedNext | Rapid Pro, daily limit | 100K",list price,2.56,14.93,0.11,2697.43,0.97,10.13,0.11,2697.43
+FundedNext | Rapid Pro | 25K,40% of all profit,2.92,4.51,0.14,738.6,3.01,11.62,0.14,755.27
+FundedNext | Rapid Pro | 50K,40% of all profit,1.8,6.34,0.14,1263.8,1.98,19.23,0.14,1345.99
+FundedNext | Rapid Pro | 100K,40% of all profit,2.19,15.44,0.12,2868.87,1.86,35.26,0.12,2567.24
+FundedNext | Flex | 50K,list price,5.35,23.98,0.15,1611.74,2.8,20.97,0.15,1611.74
+FundedNext | Flex | 100K,list price,3.88,38.0,0.14,2553.49,1.85,31.02,0.14,2553.49
+FundedNext | Flex | 150K,list price,3.18,56.92,0.13,3987.64,1.47,44.51,0.13,3987.64
+FundedNext | Flex | 50K,price of the first two,5.35,23.98,0.15,1611.74,6.19,24.51,0.15,1611.74
+FundedNext | Flex | 100K,price of the first two,3.88,38.0,0.14,2553.49,4.38,38.92,0.14,2553.49
+FundedNext | Flex | 150K,price of the first two,3.18,56.92,0.13,3987.64,3.66,58.77,0.13,3987.64
+"FundedNext | Rapid Pro, daily limit | 25K",price of the first,5.22,5.4,0.14,850.57,6.6,5.58,0.14,850.57
+"FundedNext | Rapid Pro, daily limit | 50K",price of the first,3.18,7.94,0.14,1464.0,4.12,8.4,0.14,1464.0
+"FundedNext | Rapid Pro, daily limit | 100K",price of the first,2.56,14.93,0.11,2697.43,3.27,15.94,0.11,2697.43
+FundedNext | Rapid Pro | 25K,price of the first,2.92,4.51,0.14,738.6,3.53,4.71,0.14,738.6
+FundedNext | Rapid Pro | 50K,price of the first,1.8,6.34,0.14,1263.8,2.27,6.84,0.14,1263.8
+FundedNext | Rapid Pro | 100K,price of the first,2.19,15.44,0.12,2868.87,2.7,16.41,0.12,2868.87
+FundedNext | Rapid Daily | 25K,price of the first,2.87,14.01,0.16,721.73,3.46,14.66,0.16,721.73
+FundedNext | Rapid Daily | 50K,price of the first,1.72,23.24,0.18,1271.22,2.26,25.49,0.18,1271.22
+FundedNext | Rapid Daily | 100K,price of the first,0.9,24.26,0.14,1743.85,1.21,27.97,0.14,1743.85
+MyFundedFutures | Builder | 25K,list price,4.36,8.46,0.14,848.83,2.22,7.16,0.14,848.83
+MyFundedFutures | Builder | 50K,list price,7.52,19.58,0.15,2035.64,4.12,17.86,0.15,2035.64
+MyFundedFutures | Builder | 100K,list price,4.45,25.8,0.12,2796.96,2.26,21.92,0.12,2796.96
+MyFundedFutures | Builder | 150K,list price,4.27,34.09,0.13,3874.94,2.17,28.79,0.13,3874.94
+MyFundedFutures | Builder | 25K,"150K cap 4,500",4.36,8.46,0.14,848.83,4.36,8.46,0.14,848.83
+MyFundedFutures | Builder | 50K,"150K cap 4,500",7.52,19.58,0.15,2035.64,7.52,19.58,0.15,2035.64
+MyFundedFutures | Builder | 100K,"150K cap 4,500",4.45,25.8,0.12,2796.96,4.45,25.8,0.12,2796.96
+MyFundedFutures | Builder | 150K,"150K cap 4,500",4.27,34.09,0.13,3874.94,5.38,45.13,0.13,4689.44
+The Trading Pit | Prime | 50K,higher caps,18.77,47.2,0.17,5058.48,12.12,45.67,0.17,3356.58
+The Trading Pit | Prime | 100K,higher caps,14.54,67.01,0.13,9951.02,6.39,60.27,0.13,4733.15
+The Trading Pit | Prime | 150K,higher caps,24.59,99.7,0.13,24956.51,7.57,101.76,0.13,8353.98
+The Trading Pit | Prime | 50K,no time limit,18.77,47.2,0.17,5058.48,19.09,47.32,0.17,5058.48
+The Trading Pit | Prime | 100K,no time limit,14.54,67.01,0.13,9951.02,14.92,67.29,0.13,9951.02
+The Trading Pit | Prime | 150K,no time limit,24.59,99.7,0.13,24956.51,25.15,99.93,0.13,24956.51
+The Trading Pit | Prime | 50K,flat around big news,18.77,47.2,0.17,5058.48,18.41,45.9,0.17,4867.45
+The Trading Pit | Prime | 100K,flat around big news,14.54,67.01,0.13,9951.02,15.04,66.33,0.13,10134.82
+The Trading Pit | Prime | 150K,flat around big news,24.59,99.7,0.13,24956.51,24.25,98.5,0.13,24749.59
+The Trading Pit | Prime | 50K,activation $129,18.77,47.2,0.17,5058.48,12.14,45.94,0.17,5058.48
+The Trading Pit | Prime | 100K,activation $129,14.54,67.01,0.13,9951.02,11.93,66.08,0.13,9951.02
+The Trading Pit | Prime | 150K,activation $129,24.59,99.7,0.13,24956.51,21.6,99.17,0.13,24956.51
+"Tradeify | Miami static, daily limit | 10K","25K target 2,000",3.16,3.85,0.3,670.63,3.16,3.85,0.3,670.63
+"Tradeify | Miami static, daily limit | 25K","25K target 2,000",3.31,29.28,0.34,1338.35,2.23,25.93,0.26,1338.35
+"Tradeify | Miami static, daily limit | 50K","25K target 2,000",2.1,31.23,0.25,2171.38,2.1,31.23,0.25,2171.38
+"Tradeify | Select 40%, Flex payouts | 25K",list price,3.79,15.57,0.15,931.89,2.34,13.79,0.15,931.89
+"Tradeify | Select 40%, Flex payouts | 50K",list price,5.65,35.64,0.17,1963.2,3.66,32.95,0.17,1963.2
+"Tradeify | Select 40%, Flex payouts | 100K",list price,3.66,43.58,0.13,2887.51,2.27,38.52,0.13,2887.51
+"Tradeify | Select 40%, Flex payouts | 150K",list price,3.91,65.04,0.13,4208.68,2.43,57.89,0.13,4208.68
+"Tradeify | Select 30%, Flex payouts | 25K",list price,4.19,14.68,0.15,931.89,2.62,13.15,0.15,931.89
+"Tradeify | Select 30%, Flex payouts | 50K",list price,6.04,31.73,0.15,1963.2,3.95,29.51,0.15,1963.2
+"Tradeify | Select 30%, Flex payouts | 100K",list price,4.54,41.53,0.13,2887.51,2.87,37.58,0.13,2887.51
+"Tradeify | Select 30%, Flex payouts | 150K",list price,4.44,59.73,0.13,4208.68,2.81,53.94,0.13,4208.68
+Tradeify | Growth Gauntlet | 10K,list price,4.35,2.91,0.09,495.75,2.72,2.61,0.09,495.75
+Tradeify | Growth Gauntlet | 25K,list price,5.37,7.41,0.13,992.03,3.44,6.8,0.13,992.03
+Tradeify | Growth Gauntlet | 50K,list price,5.87,11.39,0.13,1683.4,3.8,10.55,0.13,1683.4
+Tradeify | Growth Gauntlet | 100K,list price,4.33,17.06,0.13,2592.0,2.73,15.36,0.13,2592.0
+Tradeify | Growth Gauntlet | 150K,list price,3.04,19.35,0.12,3156.39,1.83,16.63,0.12,3156.39
+TradeDay | Fast Pass | 25K,list price,3.24,4.86,0.15,732.49,0.69,2.59,0.15,732.49
+TradeDay | Fast Pass | 50K,list price,5.12,11.06,0.15,1521.96,1.44,7.8,0.15,1521.96
+TradeDay | Fast Pass | 100K,list price,2.03,10.71,0.11,2008.03,0.21,2.79,0.11,2008.03
+TradeDay | Fast Pass | 150K,list price,1.61,13.2,0.11,2662.33,0.04,0.86,0.11,2662.33
+Lucid | Flex | 25K,list price,5.68,14.8,0.18,758.76,3.42,13.36,0.18,758.76
+Lucid | Flex | 50K,list price,6.38,30.33,0.17,1575.66,4.13,28.24,0.17,1575.66
+Lucid | Flex | 100K,list price,3.31,33.08,0.12,2163.98,2.02,28.8,0.12,2163.98
+Lucid | Flex | 150K,list price,2.91,43.6,0.13,2934.9,1.74,37.18,0.13,2934.9
+Lucid | Pro | 25K,list price,6.54,10.36,0.15,1317.59,4.28,9.68,0.15,1317.59
+Lucid | Pro | 50K,list price,6.71,18.25,0.13,2506.2,4.4,17.08,0.13,2506.2
+Lucid | Pro | 100K,list price,4.58,20.82,0.11,3240.68,2.9,18.87,0.11,3240.68
+Lucid | Pro | 150K,list price,4.61,28.48,0.12,4315.12,2.92,25.83,0.12,4315.12
+Boxcar | Flex 40% | 25K,list price,7.52,16.38,0.18,866.05,4.05,14.88,0.18,866.05
+Boxcar | Flex 40% | 50K,list price,7.55,33.61,0.17,1821.17,4.93,31.64,0.17,1821.17
+Boxcar | Flex 40% | 100K,list price,4.05,37.85,0.12,2525.72,2.52,33.8,0.12,2525.72
+Boxcar | Flex 40% | 150K,list price,3.66,50.65,0.13,3484.37,2.25,44.63,0.13,3484.37
+Boxcar | Prime | 25K,list price,6.56,10.37,0.15,1317.59,4.28,9.68,0.15,1317.59
+Boxcar | Prime | 50K,list price,6.71,18.25,0.13,2506.2,4.4,17.08,0.13,2506.2
+Boxcar | Prime | 100K,list price,4.59,20.83,0.11,3240.68,2.9,18.87,0.11,3240.68
+Boxcar | Prime | 150K,list price,4.62,28.49,0.12,4315.12,2.92,25.83,0.12,4315.12
+Boxcar | Flex 40% | 25K,"4 payouts, as in the plan at Lucid",7.52,16.38,0.18,866.05,6.47,15.09,0.18,758.76
+Boxcar | Flex 40% | 50K,"4 payouts, as in the plan at Lucid",7.55,33.61,0.17,1821.17,6.4,30.34,0.17,1575.66
+Boxcar | Flex 40% | 100K,"4 payouts, as in the plan at Lucid",4.05,37.85,0.12,2525.72,3.33,33.11,0.12,2163.98
+Boxcar | Flex 40% | 150K,"4 payouts, as in the plan at Lucid",3.66,50.65,0.13,3484.37,2.93,43.68,0.13,2934.9
+"Bulenox | Momentum, end of day | 25K",list price,2.89,5.47,0.12,642.58,1.72,4.66,0.12,642.58
+"Bulenox | Momentum, end of day | 50K",list price,4.44,11.81,0.12,1404.32,2.81,10.67,0.12,1404.32
+"Bulenox | Momentum, end of day | 100K",list price,2.47,13.04,0.11,1842.4,1.43,10.78,0.11,1842.4
+"Bulenox | Momentum, end of day | 150K",list price,2.38,18.47,0.11,2552.75,1.36,15.14,0.11,2552.75
+Elite Trader Funding | static | 25K,the code covers every month,-0.14,-0.97,0.12,219.68,-0.13,-0.84,0.12,219.68
+Elite Trader Funding | static | 50K,the code covers every month,0.2,1.54,0.13,383.35,0.22,1.69,0.13,383.35
+Elite Trader Funding | end of day | 50K,the code covers every month,0.45,3.03,0.14,390.14,0.46,3.07,0.14,390.14
+Elite Trader Funding | end of day | 100K,the code covers every month,0.5,5.09,0.13,599.29,0.51,5.14,0.13,599.29
+Elite Trader Funding | intraday | 50K,the code covers every month,-0.09,-0.69,0.07,228.8,-0.09,-0.69,0.07,228.8
+Elite Trader Funding | end of day | 50K,list price,0.45,3.03,0.14,390.14,-0.64,-17.19,0.14,390.14
+Elite Trader Funding | end of day | 100K,list price,0.5,5.09,0.13,599.29,-0.64,-26.67,0.13,599.29
+Goat Funded Futures | GOAT Daily | 25K,5 payouts,7.7,18.62,0.11,1362.92,1.88,7.21,0.11,451.85
+Goat Funded Futures | GOAT Daily | 50K,5 payouts,9.91,35.29,0.12,2245.46,2.62,14.9,0.12,745.78
+Goat Funded Futures | GOAT Daily | 100K,5 payouts,5.2,39.68,0.09,2885.92,1.12,12.32,0.09,988.46
+Goat Funded Futures | GOAT Daily | 150K,5 payouts,3.88,49.11,0.09,3180.04,1.13,17.86,0.09,1386.58
+Goat Funded Futures | Static | 5K,5 payouts,0.93,0.08,0.2,193.42,0.9,0.08,0.2,190.14
+Goat Funded Futures | Static | 10K,5 payouts,3.35,4.57,0.25,678.8,2.73,4.33,0.25,583.3
+Goat Funded Futures | Static | 25K,5 payouts,2.38,26.58,0.27,1385.86,1.5,20.38,0.27,1023.62
+Goat Funded Futures | GOAT Daily | 25K,list price,7.7,18.62,0.11,1362.92,2.53,15.07,0.11,1362.92
+Goat Funded Futures | GOAT Daily | 50K,list price,9.91,35.29,0.12,2245.46,3.41,30.04,0.12,2245.46
+Goat Funded Futures | GOAT Daily | 100K,list price,5.2,39.68,0.09,2885.92,1.5,28.35,0.09,2885.92
+Goat Funded Futures | GOAT Daily | 150K,list price,3.88,49.11,0.09,3180.04,0.96,30.26,0.09,3180.04
+Goat Funded Futures | Static | 5K,list price,0.93,0.08,0.2,193.42,-0.23,-0.05,0.2,193.42
+Goat Funded Futures | Static | 10K,list price,3.35,4.57,0.25,678.8,0.74,2.43,0.25,678.8
+Goat Funded Futures | Static | 25K,list price,2.38,26.58,0.27,1385.86,0.35,9.83,0.27,1385.86
+Alpha Futures | Static | 5K,list price,-0.45,-0.03,0.03,52.06,-0.73,-0.09,0.03,52.06
+Alpha Futures | Static | 10K,list price,4.4,1.91,0.15,802.98,1.7,1.47,0.15,802.98
+Alpha Futures | Static | 15K,list price,6.45,17.87,0.22,1822.42,2.72,14.93,0.22,1822.42
+Alpha Futures | Daily | 50K,list price,0.49,9.36,0.11,1317.13,0.04,1.2,0.11,1317.13
+Earn2Trade | Gauntlet Mini | 50K,list price,2.02,19.52,0.15,1165.0,0.84,13.32,0.15,1165.0
+TradersLaunch | Premium | 100K,list price,1.37,10.68,0.15,814.29,0.66,7.34,0.15,814.29
+TradersLaunch | Premium | 200K,list price,1.36,21.15,0.13,1668.19,0.65,14.49,0.13,1668.19
+TradersLaunch | Premium | 300K,list price,0.78,24.64,0.14,2473.44,0.25,11.15,0.14,2473.44
+TradersLaunch | Rapid | 25K,no best-day rule,0.09,0.19,0.07,345.75,0.19,0.38,0.08,345.75
+TradersLaunch | Premium | 100K,5 payouts,1.37,10.68,0.15,814.29,0.92,7.65,0.15,660.87
+TradersLaunch | Premium | 200K,5 payouts,1.36,21.15,0.13,1668.19,0.65,11.11,0.13,1164.48
+TradersLaunch | Premium | 300K,5 payouts,0.78,24.64,0.14,2473.44,0.26,9.01,0.14,1746.13
+"TradersLaunch | Premium, 60% split | 100K",5 payouts,1.85,9.01,0.15,610.71,1.31,6.8,0.15,495.65
+"TradersLaunch | Premium, 60% split | 200K",5 payouts,1.66,17.18,0.13,1251.14,0.86,9.78,0.13,873.36
+"TradersLaunch | Premium, 60% split | 300K",5 payouts,1.01,21.12,0.14,1855.08,0.42,9.69,0.14,1309.6
+Legends | Elite 40% | 50K,list price,4.59,11.94,0.14,1217.51,3.19,11.08,0.14,1217.51
+Legends | Elite 40% | 100K,list price,3.04,17.25,0.11,2018.64,2.03,15.36,0.11,2018.64
+Legends | Elite 40% | 150K,list price,2.91,22.42,0.11,2628.25,1.93,19.85,0.11,2628.25
+Goat Funded Futures | end of day | 50K,list price,30.3,10.51,0.11,4565.72,11.47,9.99,0.11,4565.72
+Goat Funded Futures | end of day | 100K,list price,17.14,14.48,0.09,6680.57,6.28,13.22,0.09,6680.57
+Goat Funded Futures | end of day | 150K,list price,17.96,19.9,0.09,10054.18,6.59,18.23,0.09,10054.18
+"Goat Funded Futures | Flex, daily limit | 50K",list price,57.05,37.76,0.16,9321.39,22.15,36.76,0.16,9321.39
+"Goat Funded Futures | Flex, daily limit | 100K",list price,26.99,43.64,0.1,12080.66,10.18,41.21,0.1,12080.66
+"Goat Funded Futures | Flex, daily limit | 150K",list price,40.6,65.28,0.13,23686.22,15.62,62.86,0.13,23686.22
+DayTraders | static | 25K,list price x 10,1.49,2.78,0.07,377.36,-0.74,-13.5,0.07,377.36
+DayTraders | static | 50K,list price x 10,0.54,1.8,0.04,342.33,-0.84,-27.48,0.04,342.33
+DayTraders | static | 100K,list price x 10,0.73,3.64,0.04,589.41,-0.83,-40.83,0.04,589.41
+DayTraders | static | 150K,list price x 10,1.57,8.03,0.05,1047.73,-0.74,-37.36,0.05,1047.73
+Take Profit Trader | end of day | 25K,list price,1.9,11.95,0.15,783.85,0.35,4.74,0.15,783.85
+Take Profit Trader | end of day | 50K,list price,3.42,28.83,0.15,1637.18,1.19,20.25,0.15,1637.18
+Take Profit Trader | end of day | 150K,list price,2.09,52.26,0.13,3332.89,0.73,32.61,0.13,3332.89
+BluSky | Launch | 50K,half price (a new customer's first account),3.04,24.19,0.1,2761.57,4.83,26.63,0.1,2761.57
+BluSky | Launch | 100K,half price (a new customer's first account),1.19,13.21,0.06,2645.54,2.33,17.01,0.06,2645.54
+BluSky | Launch | 50K,all profit is paid at the call-up,3.04,24.19,0.1,2761.57,5.03,40.06,0.1,4125.07
+BluSky | Launch | 100K,all profit is paid at the call-up,1.19,13.21,0.06,2645.54,3.11,34.42,0.06,4955.59
+BluSky | Launch | 50K,caps of accounts bought before Dec 18,3.04,24.19,0.1,2761.57,3.31,27.07,0.1,2947.53
+BluSky | Launch | 100K,caps of accounts bought before Dec 18,1.19,13.21,0.06,2645.54,1.66,18.84,0.06,3213.94
+BluSky | Launch | 50K,no call-up,3.04,24.19,0.1,2761.57,7.73,53.48,0.1,5973.71
+BluSky | Launch | 100K,no call-up,1.19,13.21,0.06,2645.54,6.53,59.84,0.06,9088.04
+BluSky | Propel | 25K,all profit is paid at the call-up,3.57,23.87,0.14,2444.02,3.82,25.51,0.14,2575.26
+BluSky | Propel | 50K,all profit is paid at the call-up,2.46,22.87,0.1,2761.57,4.17,38.74,0.1,4125.07
+BluSky | Propel | 100K,all profit is paid at the call-up,0.43,7.35,0.06,2645.54,1.69,28.56,0.06,4955.59
+BluSky | Orbit | 50K,all profit is paid at the call-up,0.12,1.42,0.12,569.76,3.27,39.8,0.14,2177.58
+BluSky | Orbit | 100K,all profit is paid at the call-up,-0.36,-8.35,0.08,581.8,2.04,46.88,0.12,2777.24
+BluSky | Orbit | 150K,all profit is paid at the call-up,-0.57,-20.57,0.07,541.71,1.88,67.59,0.12,3637.22
+"Lvlup | Account, monthly | 25K",list price,18.24,17.71,0.17,5366.06,13.2,17.37,0.17,5366.06
+"Lvlup | Account, monthly | 50K",list price,30.43,43.54,0.17,15825.13,22.1,43.02,0.17,15825.13
+"Lvlup | Account, monthly | 100K",list price,28.76,84.44,0.15,26042.96,20.6,83.33,0.15,26042.96
+"Lvlup | Account, monthly | 150K",list price,36.32,133.56,0.14,47352.08,25.45,132.05,0.14,47352.08
+"Lvlup | Account, monthly | 25K",the code covers every month,18.24,17.71,0.17,5366.06,18.28,17.71,0.17,5366.06
+"Lvlup | Account, monthly | 50K",the code covers every month,30.43,43.54,0.17,15825.13,30.59,43.54,0.17,15825.13
+"Lvlup | Account, monthly | 100K",the code covers every month,28.76,84.44,0.15,26042.96,28.91,84.45,0.15,26042.96
+"Lvlup | Account, monthly | 150K",the code covers every month,36.32,133.56,0.14,47352.08,36.44,133.57,0.14,47352.08
+"Lvlup | Account, one-time | 25K",list price,11.19,17.15,0.17,5366.06,7.88,16.58,0.17,5366.06
+"Lvlup | Account, one-time | 50K",list price,18.89,42.71,0.17,15825.13,13.38,41.84,0.17,15825.13
+"Lvlup | Account, one-time | 100K",list price,18.3,82.85,0.15,26042.96,12.85,81.07,0.15,26042.96
+"Lvlup | Account, one-time | 150K",list price,24.09,131.77,0.14,47352.08,16.74,129.5,0.14,47352.08
+FTMO Futures | Growth | 50K,list price,40.96,22.56,0.16,9714.61,32.63,22.42,0.16,9714.61
+FTMO Futures | Growth | 100K,list price,15.85,23.97,0.11,9578.62,15.85,23.97,0.11,9578.62
+FTMO Futures | Growth | 150K,list price,21.2,38.14,0.11,17024.32,21.2,38.14,0.11,17024.32
+FTMO Futures | Growth | 50K,the code covers every month,40.96,22.56,0.16,9714.61,41.04,22.57,0.16,9714.61
+FTMO Futures | Growth | 100K,the code covers every month,15.85,23.97,0.11,9578.62,15.85,23.97,0.11,9578.62
+FTMO Futures | Growth | 150K,the code covers every month,21.2,38.14,0.11,17024.32,21.2,38.14,0.11,17024.32
+FTMO Futures | Pro | 50K,list price,92.23,55.92,0.23,23866.2,74.87,55.79,0.23,23866.2
+FTMO Futures | Pro | 100K,list price,52.01,63.86,0.18,28182.02,52.01,63.86,0.18,28182.02
+FTMO Futures | Pro | 150K,list price,51.72,88.42,0.16,40458.84,51.72,88.42,0.16,40458.84
+FTMO Futures | Pro | 50K,the code covers every month,92.23,55.92,0.23,23866.2,93.84,55.93,0.23,23866.2
+FTMO Futures | Pro | 100K,the code covers every month,52.01,63.86,0.18,28182.02,52.01,63.86,0.18,28182.02
+FTMO Futures | Pro | 150K,the code covers every month,51.72,88.42,0.16,40458.84,51.72,88.42,0.16,40458.84
+Aqua Futures | Flex 40% | 25K,list price,20.91,22.4,0.12,3447.65,14.47,21.96,0.12,3447.65
+Aqua Futures | Flex 40% | 50K,list price,28.62,44.76,0.14,6390.91,19.76,44.09,0.14,6390.91
+Aqua Futures | Flex 40% | 100K,list price,17.49,52.58,0.09,10205.81,11.98,51.31,0.09,10205.81
+Aqua Futures | Flex 40% | 150K,list price,26.61,81.3,0.1,23189.26,18.34,79.99,0.1,23189.26
+Aqua Futures | Flex 50% | 25K,list price,19.58,22.7,0.12,3447.65,13.38,22.2,0.12,3447.65
+Aqua Futures | Flex 50% | 50K,list price,23.07,44.72,0.13,6390.91,15.9,43.9,0.13,6390.91
+Aqua Futures | Flex 50% | 100K,list price,13.68,52.28,0.08,10205.81,9.26,50.64,0.08,10205.81
+Aqua Futures | Flex 50% | 150K,list price,22.9,81.62,0.1,23189.26,15.74,80.09,0.1,23189.26
+Aqua Futures | Bolt | 25K,list price,5.41,5.61,0.07,1111.79,3.51,5.17,0.07,1111.79
+Aqua Futures | Bolt | 50K,list price,10.02,17.22,0.06,3096.16,6.75,16.5,0.06,3096.16
+Aqua Futures | Bolt | 100K,list price,10.17,25.15,0.06,6125.02,6.82,24.09,0.06,6125.02
+Aqua Futures | Bolt | 150K,list price,7.94,30.9,0.06,7102.3,5.26,29.24,0.06,7102.3
+Funded Family One | RAW | 50K,list price,47.87,34.0,0.23,14740.12,38.09,33.82,0.23,14740.12
+Goat Funded Futures | Flex | 50K,list price,34.11,35.94,0.16,8037.69,13.02,34.35,0.16,8037.69
+Goat Funded Futures | Flex | 100K,list price,25.22,47.0,0.12,13789.16,9.47,44.2,0.12,13789.16
+Goat Funded Futures | Flex | 150K,list price,30.62,67.52,0.12,24123.4,11.64,64.21,0.12,24123.4
+Legends | Elite 40% | 50K,2 payouts,4.59,11.94,0.14,1217.51,3.02,10.88,0.14,876.32
+Legends | Elite 40% | 100K,2 payouts,3.04,17.25,0.11,2018.64,1.91,14.57,0.11,1456.68
+Legends | Elite 40% | 150K,2 payouts,2.91,22.42,0.11,2628.25,1.77,18.48,0.11,1862.98
+Legends | Elite 50% | 50K,2 payouts,2.76,14.99,0.16,1201.92,1.83,12.63,0.16,904.16
+Legends | Elite 50% | 100K,2 payouts,1.89,20.15,0.12,1961.79,1.14,15.43,0.12,1452.89
+Legends | Elite 50% | 150K,2 payouts,1.66,24.36,0.11,2570.94,0.89,16.79,0.11,1831.41
+Legends | Elite 40% | 50K,35% off,4.59,11.94,0.14,1217.51,5.45,12.29,0.14,1217.51
+Legends | Elite 40% | 100K,35% off,3.04,17.25,0.11,2018.64,3.66,18.01,0.11,2018.64
+Legends | Elite 40% | 150K,35% off,2.91,22.42,0.11,2628.25,3.51,23.45,0.11,2628.25
+Legends | Elite 50% | 50K,35% off,2.76,14.99,0.16,1201.92,3.34,15.71,0.16,1201.92
+Legends | Elite 50% | 100K,35% off,1.89,20.15,0.12,1961.79,2.33,21.6,0.12,1961.79
+Legends | Elite 50% | 150K,35% off,1.66,24.36,0.11,2570.94,2.07,26.32,0.11,2570.94
+Legends | Elite 50% | 50K,list price,2.76,14.99,0.16,1201.92,1.82,13.18,0.16,1201.92
+Legends | Elite 50% | 100K,list price,1.89,20.15,0.12,1961.79,1.17,16.53,0.12,1961.79
+Legends | Elite 50% | 150K,list price,1.66,24.36,0.11,2570.94,0.99,19.46,0.11,2570.94
+Legends | Apprentice | 50K,list price,3.25,6.51,0.12,872.82,2.47,6.06,0.12,872.82
+Legends | Apprentice | 100K,list price,3.22,10.89,0.1,1509.0,2.31,9.97,0.1,1509.0
+Legends | Apprentice | 150K,list price,3.67,16.01,0.11,2057.62,2.64,14.78,0.11,2057.62
+Legends | Apprentice | 50K,the code covers every month,3.25,6.51,0.12,872.82,3.25,6.51,0.12,872.82
+Legends | Apprentice | 100K,the code covers every month,3.22,10.89,0.1,1509.0,3.22,10.9,0.1,1509.0
+Legends | Apprentice | 150K,the code covers every month,3.67,16.01,0.11,2057.62,3.67,16.01,0.11,2057.62
+Legends | Apprentice | 50K,renewals 25% off,3.25,6.51,0.12,872.82,3.25,6.51,0.12,872.82
+Legends | Apprentice | 100K,renewals 25% off,3.22,10.89,0.1,1509.0,3.22,10.9,0.1,1509.0
+Legends | Apprentice | 150K,renewals 25% off,3.67,16.01,0.11,2057.62,3.67,16.01,0.11,2057.62
+Legends | Apprentice | 50K,activation before Dec 23,3.25,6.51,0.12,872.82,3.97,6.8,0.12,872.82
+Legends | Apprentice | 100K,activation before Dec 23,3.22,10.89,0.1,1509.0,3.73,11.26,0.1,1509.0
+Legends | Apprentice | 150K,activation before Dec 23,3.67,16.01,0.11,2057.62,4.21,16.46,0.11,2057.62
+Legends | Apprentice | 50K,held through news,3.25,6.51,0.12,872.82,3.26,6.75,0.12,875.7
+Legends | Apprentice | 100K,held through news,3.22,10.89,0.1,1509.0,3.19,11.28,0.11,1500.6
+Legends | Apprentice | 150K,held through news,3.67,16.01,0.11,2057.62,3.66,16.45,0.11,2049.75
+Legends | Apprentice | 50K,2 payouts,3.25,6.51,0.12,872.82,1.96,5.72,0.12,607.5
+Legends | Apprentice | 100K,2 payouts,3.22,10.89,0.1,1509.0,1.93,9.51,0.1,1047.0
+Legends | Apprentice | 150K,2 payouts,3.67,16.01,0.11,2057.62,2.21,14.0,0.11,1414.88
+Top One Futures | Elite Daily | 25K,one-time price of another list,2.18,10.52,0.15,680.51,1.77,9.8,0.15,680.51
+Top One Futures | Elite Daily | 50K,one-time price of another list,3.46,21.82,0.17,1170.24,2.83,20.78,0.17,1170.24
+Top One Futures | Elite Daily | 100K,one-time price of another list,1.16,15.21,0.11,1470.64,0.88,13.27,0.11,1470.64
+Top One Futures | Elite Daily | 150K,one-time price of another list,1.04,18.62,0.12,1934.55,0.87,16.97,0.12,1934.55
+Top One Futures | Elite Daily | 25K,list price,2.18,10.52,0.15,680.51,0.48,4.97,0.15,680.51
+Top One Futures | Elite Daily | 50K,list price,3.46,21.82,0.17,1170.24,1.06,14.47,0.17,1170.24
+Top One Futures | Elite Daily | 100K,list price,1.16,15.21,0.11,1470.64,0.01,0.18,0.11,1470.64
+Top One Futures | Elite Daily | 150K,list price,1.04,18.62,0.12,1934.55,-0.03,-0.96,0.12,1934.55
+Top One Futures | Elite Daily | 25K,the code covers every month,2.18,10.52,0.15,680.51,2.29,10.68,0.15,680.51
+Top One Futures | Elite Daily | 50K,the code covers every month,3.46,21.82,0.17,1170.24,3.58,21.98,0.17,1170.24
+Top One Futures | Elite Daily | 100K,the code covers every month,1.16,15.21,0.11,1470.64,1.24,15.65,0.11,1470.64
+Top One Futures | Elite Daily | 150K,the code covers every month,1.04,18.62,0.12,1934.55,1.17,19.67,0.12,1934.55
+Blueberry | Ascent | 25K,floor stops at +100,-0.01,-0.03,0.07,139.0,21.77,9.74,0.12,3148.83
+Blueberry | Ascent | 50K,floor stops at +100,0.05,0.46,0.06,269.55,23.7,16.7,0.12,6220.17
+Blueberry | Ascent | 100K,floor stops at +100,-0.08,-1.13,0.05,441.3,19.43,23.99,0.1,9302.53
+Blueberry | Ascent | 150K,floor stops at +100,-0.18,-4.56,0.05,678.58,19.71,36.22,0.11,16144.42
+Blueberry | Accelerated | 25K,floor stops at +100,-0.98,-6.21,0.0,3.68,6.43,3.95,0.05,1357.47
+Blueberry | Accelerated | 50K,floor stops at +100,-0.97,-9.05,0.0,8.96,7.3,6.61,0.05,2198.11
+Blueberry | Accelerated | 100K,floor stops at +100,-0.97,-17.98,0.0,19.96,6.25,9.72,0.04,3750.04
+Blueberry | Accelerated | 150K,floor stops at +100,-0.99,-33.12,0.0,14.72,5.97,14.52,0.05,6350.25
+Blueberry | Ascent | 25K,list price,-0.01,-0.03,0.07,139.0,-0.6,-7.16,0.07,139.0
+Blueberry | Ascent | 50K,list price,0.05,0.46,0.06,269.55,-0.58,-12.47,0.06,269.55
+Blueberry | Ascent | 100K,list price,-0.08,-1.13,0.05,441.3,-0.63,-23.6,0.05,441.3
+Blueberry | Ascent | 150K,list price,-0.18,-4.56,0.05,678.58,-0.67,-43.51,0.05,678.58
+Blueberry | Ascent | 25K,5 payouts,-0.01,-0.03,0.07,139.0,-0.01,-0.03,0.07,139.0
+Blueberry | Ascent | 50K,5 payouts,0.05,0.46,0.06,269.55,0.05,0.46,0.06,269.55
+Blueberry | Ascent | 100K,5 payouts,-0.08,-1.13,0.05,441.3,-0.08,-1.13,0.05,441.3
+Blueberry | Ascent | 150K,5 payouts,-0.18,-4.56,0.05,678.58,-0.18,-4.56,0.05,678.58
+Funded Family One | Velocity | 25K,floor stops at the start,-0.52,-2.78,0.02,103.94,24.27,14.14,0.06,4367.59
+Funded Family One | Velocity | 50K,floor stops at the start,-0.43,-2.94,0.03,142.71,38.84,23.57,0.07,8406.38
+Funded Family One | Velocity | 100K,floor stops at the start,-0.67,-9.83,0.02,193.66,27.45,35.89,0.06,12868.88
+Funded Family One | Velocity | 150K,floor stops at the start,-0.64,-13.51,0.02,309.31,26.41,48.19,0.06,18102.82
+Funded Family One | RAW | 50K,floor stays after a payout,47.87,34.0,0.23,14740.12,68.81,34.47,0.25,21058.46
+Funded Family One | Premier+ | 50K,no best-day rule when funded,15.39,15.4,0.1,6214.66,15.5,51.45,0.15,6255.7
+Funded Family One | Premier+ | 100K,no best-day rule when funded,12.15,19.64,0.09,8360.44,18.48,75.75,0.14,12392.64
+Funded Family One | Premier+ | 50K,funded: the floor follows the open profit,15.39,15.4,0.1,6214.66,10.24,14.55,0.07,4263.74
+Funded Family One | Premier+ | 100K,funded: the floor follows the open profit,12.15,19.64,0.09,8360.44,9.16,18.9,0.07,6464.09
+Funded Family One | Velocity | 25K,price of the first five,-0.52,-2.78,0.02,103.94,-0.05,-0.12,0.02,103.94
+Funded Family One | Velocity | 50K,price of the first five,-0.43,-2.94,0.03,142.71,0.14,0.48,0.03,142.71
+Funded Family One | Velocity | 100K,price of the first five,-0.67,-9.83,0.02,193.66,-0.35,-2.54,0.02,193.66
+Funded Family One | Velocity | 150K,price of the first five,-0.64,-13.51,0.02,309.31,-0.29,-3.0,0.02,309.31
+Funded Family One | Prime | 50K,price of the first five,23.98,19.94,0.14,7454.27,35.08,20.19,0.14,7454.27
+Funded Family One | Prime | 100K,price of the first five,18.55,28.59,0.12,10831.44,27.22,29.06,0.12,10831.44
+Funded Family One | Premier+ | 50K,price of the first five,15.39,15.4,0.1,6214.66,22.61,15.71,0.1,6214.66
+Funded Family One | Premier+ | 100K,price of the first five,12.15,19.64,0.09,8360.44,17.92,20.14,0.09,8360.44
+Funded Family One | Velocity | 25K,the code covers every month,-0.52,-2.78,0.02,103.94,-0.52,-2.78,0.02,103.94
+Funded Family One | Velocity | 50K,the code covers every month,-0.43,-2.94,0.03,142.71,-0.43,-2.94,0.03,142.71
+Funded Family One | Velocity | 100K,the code covers every month,-0.67,-9.83,0.02,193.66,-0.67,-9.83,0.02,193.66
+Funded Family One | Velocity | 150K,the code covers every month,-0.64,-13.51,0.02,309.31,-0.64,-13.51,0.02,309.31
+Funded Family One | Prime | 50K,the code covers every month,23.98,19.94,0.14,7454.27,23.99,19.94,0.14,7454.27
+Funded Family One | Prime | 100K,the code covers every month,18.55,28.59,0.12,10831.44,18.55,28.59,0.12,10831.44
+Funded Family One | Premier+ | 50K,the code covers every month,15.39,15.4,0.1,6214.66,15.42,15.4,0.1,6214.66
+Funded Family One | Premier+ | 100K,the code covers every month,12.15,19.64,0.09,8360.44,12.18,19.64,0.09,8360.44
+Funded Family One | RAW | 50K,5 payouts,47.87,34.0,0.23,14740.12,6.53,26.81,0.23,2272.23
+"FundedHero | ONE, 1 step | 25K","no payout limit, no fee",0.06,0.42,0.14,235.07,0.12,0.83,0.14,248.52
+"FundedHero | ONE, 1 step | 50K","no payout limit, no fee",0.42,3.66,0.1,406.07,0.49,4.31,0.1,427.44
+"FundedHero | ONE, 1 step | 75K","no payout limit, no fee",-0.12,-1.6,0.07,439.79,-0.08,-1.0,0.07,462.94
+"FundedHero | ONE, 1 step | 100K","no payout limit, no fee",-0.01,-0.19,0.07,545.55,0.04,0.59,0.07,574.27
+"FundedHero | ONE, 1 step | 150K","no payout limit, no fee",0.03,0.61,0.07,772.16,0.09,1.66,0.07,812.8
+"FundedHero | ZERO, 1 step | 25K","no payout limit, no fee",0.51,2.92,0.15,235.07,0.6,3.4,0.15,248.52
+"FundedHero | ZERO, 1 step | 50K","no payout limit, no fee",0.43,4.59,0.1,406.07,0.51,5.39,0.1,427.44
+"FundedHero | ZERO, 1 step | 75K","no payout limit, no fee",0.01,0.21,0.08,439.79,0.07,0.99,0.08,462.94
+"FundedHero | ZERO, 1 step | 100K","no payout limit, no fee",-0.05,-0.95,0.09,545.55,0.0,0.04,0.09,574.27
+"FundedHero | ZERO, 1 step | 150K","no payout limit, no fee",0.03,0.74,0.09,772.16,0.08,2.07,0.09,812.8
+"FundedHero | ONE, 2 steps | 50K","no payout limit, no fee",0.58,4.88,0.07,588.11,0.66,5.58,0.07,619.06
+"FundedHero | ONE, 2 steps | 75K","no payout limit, no fee",0.08,0.81,0.04,639.15,0.13,1.41,0.04,672.79
+"FundedHero | ONE, 2 steps | 100K","no payout limit, no fee",0.06,0.8,0.04,810.0,0.12,1.49,0.04,852.63
+"FundedHero | ONE, 2 steps | 150K","no payout limit, no fee",0.63,8.92,0.07,1088.43,0.74,10.46,0.07,1162.82
+"FundedHero | ONE, 2 steps | 200K","no payout limit, no fee",0.34,5.9,0.06,1195.83,0.43,7.31,0.06,1269.86
+"FundedHero | ZERO, 2 steps | 50K","no payout limit, no fee",1.7,13.89,0.11,893.86,1.85,15.06,0.11,941.59
+"FundedHero | ZERO, 2 steps | 75K","no payout limit, no fee",0.53,5.59,0.06,871.72,0.61,6.44,0.06,917.6
+"FundedHero | ZERO, 2 steps | 100K","no payout limit, no fee",0.45,5.82,0.06,1118.25,0.52,6.82,0.06,1177.1
+"FundedHero | ZERO, 2 steps | 150K","no payout limit, no fee",1.91,26.27,0.11,1819.83,2.15,29.34,0.11,1968.18
+"FundedHero | ZERO, 2 steps | 200K","no payout limit, no fee",1.25,21.31,0.09,1932.5,1.4,23.8,0.09,2061.91
+FundedHero | X | 25K,"no payout limit, no fee",0.77,4.57,0.2,297.44,0.87,5.14,0.2,313.6
+FundedHero | X | 50K,"no payout limit, no fee",0.76,8.9,0.18,641.2,0.85,10.03,0.18,676.84
+FundedHero | X | 100K,"no payout limit, no fee",0.05,1.27,0.15,869.89,0.11,2.77,0.15,919.54
+FundedHero | X | 150K,"no payout limit, no fee",-0.13,-4.9,0.13,1220.79,-0.07,-2.87,0.13,1293.41
+"FundedHero | ZERO, 2 steps | 50K",list price,1.7,13.89,0.11,893.86,-0.05,-1.24,0.11,893.86
+"FundedHero | ZERO, 2 steps | 75K",list price,0.53,5.59,0.06,871.72,-0.47,-14.05,0.06,871.72
+"FundedHero | ZERO, 2 steps | 100K",list price,0.45,5.82,0.06,1118.25,-0.49,-18.46,0.06,1118.25
+"FundedHero | ZERO, 2 steps | 150K",list price,1.91,26.27,0.11,1819.83,0.02,0.79,0.11,1819.83
+"FundedHero | ZERO, 2 steps | 200K",list price,1.25,21.31,0.09,1932.5,-0.21,-10.46,0.09,1932.5
+"FundedHero | ONE, 2 steps | 50K",list price,0.58,4.88,0.07,588.11,-0.11,-1.66,0.07,588.11
+"FundedHero | ONE, 2 steps | 75K",list price,0.08,0.81,0.04,639.15,-0.47,-10.29,0.04,639.15
+"FundedHero | ONE, 2 steps | 100K",list price,0.06,0.8,0.04,810.0,-0.51,-13.78,0.04,810.0
+"FundedHero | ONE, 2 steps | 150K",list price,0.63,8.92,0.07,1088.43,-0.28,-9.0,0.07,1088.43
+"FundedHero | ONE, 2 steps | 200K",list price,0.34,5.9,0.06,1195.83,-0.43,-17.76,0.06,1195.83
+FundedHero | X | 25K,list price,0.77,4.57,0.2,297.44,-0.38,-6.41,0.2,297.44
+FundedHero | X | 50K,list price,0.76,8.9,0.18,641.2,-0.39,-12.97,0.18,641.2
+FundedHero | X | 100K,list price,0.05,1.27,0.15,869.89,-0.63,-45.21,0.15,869.89
+FundedHero | X | 150K,list price,-0.13,-4.9,0.13,1220.79,-0.69,-77.14,0.13,1220.79
+FunderPro | Beginner | 50K,5 payouts,24.26,10.56,0.17,4843.05,5.18,9.11,0.17,1185.72
+FunderPro | Beginner | 100K,5 payouts,13.99,18.29,0.11,7514.48,3.15,14.12,0.11,2077.68
+FunderPro | Beginner | 150K,5 payouts,18.87,33.05,0.12,14571.11,3.6,25.09,0.12,3375.51
+FunderPro | Mid-Level | 50K,5 payouts,45.02,38.09,0.17,15879.61,6.8,21.96,0.17,2691.61
+FunderPro | Mid-Level | 100K,5 payouts,25.92,50.5,0.11,16966.64,5.28,33.71,0.11,3956.39
+FunderPro | Mid-Level | 150K,5 payouts,34.96,90.91,0.12,32220.8,6.07,58.31,0.12,6337.92
+FunderPro | Mid-Level | 200K,5 payouts,32.9,119.91,0.12,41572.6,5.73,76.62,0.12,8251.91
+FunderPro | Professional | 50K,5 payouts,4.31,42.19,0.16,3451.9,3.84,39.77,0.16,3146.79
+FunderPro | Professional | 100K,5 payouts,3.69,57.57,0.1,5752.41,2.56,47.12,0.1,4367.56
+FunderPro | Professional | 150K,5 payouts,10.83,99.36,0.11,19202.61,3.15,68.21,0.11,6741.68
+FunderPro | Professional | 200K,5 payouts,14.25,105.42,0.11,29410.47,3.29,76.18,0.11,8272.93
+FunderPro | Mid-Level | 50K,50% of all profit,45.02,38.09,0.17,15879.61,11.99,54.17,0.17,4482.67
+FunderPro | Mid-Level | 100K,50% of all profit,25.92,50.5,0.11,16966.64,7.53,69.21,0.11,5375.1
+FunderPro | Mid-Level | 150K,50% of all profit,34.96,90.91,0.12,32220.8,8.14,109.84,0.12,8188.27
+FunderPro | Mid-Level | 200K,50% of all profit,32.9,119.91,0.12,41572.6,7.1,137.94,0.12,9926.37
+FunderPro | Beginner | 50K,held through news,24.26,10.56,0.17,4843.05,24.61,10.64,0.18,4910.76
+FunderPro | Beginner | 100K,held through news,13.99,18.29,0.11,7514.48,14.37,18.81,0.11,7702.88
+FunderPro | Beginner | 150K,held through news,18.87,33.05,0.12,14571.11,18.94,33.79,0.12,14626.17
+Futureify | Flex | 50K,floor stops at the start,10.02,16.89,0.07,4147.92,21.38,18.9,0.12,7957.26
+Futureify | Flex | 100K,floor stops at the start,8.16,21.58,0.06,6103.09,16.9,24.02,0.11,11177.07
+Futureify | Flex | 150K,floor stops at the start,5.42,23.91,0.06,7152.76,11.52,27.42,0.1,13218.97
+Futureify | Flex | 50K,list price,10.02,16.89,0.07,4147.92,6.16,15.97,0.07,4147.92
+Futureify | Flex | 100K,list price,8.16,21.58,0.06,6103.09,4.96,20.16,0.06,6103.09
+Futureify | Flex | 150K,list price,5.42,23.91,0.06,7152.76,3.17,21.54,0.06,7152.76
+Futureify | Flex | 50K,5 payouts,10.02,16.89,0.07,4147.92,2.3,11.08,0.07,1241.52
+Futureify | Flex | 100K,5 payouts,8.16,21.58,0.06,6103.09,1.64,13.02,0.06,1760.22
+Futureify | Flex | 150K,5 payouts,5.42,23.91,0.06,7152.76,0.92,11.9,0.06,2134.36
+FuturesElite | Elite | 25K,"no daily limit, 50%",4.2,13.91,0.17,813.3,4.47,14.97,0.17,813.3
+FuturesElite | Elite | 50K,"no daily limit, 50%",4.93,28.15,0.16,1607.18,4.39,27.79,0.15,1607.18
+FuturesElite | Elite | 100K,"no daily limit, 50%",2.34,31.18,0.12,2387.07,2.2,31.82,0.12,2387.07
+FuturesElite | Elite | 150K,"no daily limit, 50%",3.12,49.28,0.13,3528.01,2.82,49.59,0.12,3528.01
+FuturesElite | Elite | 25K,list price,4.2,13.91,0.17,813.3,2.64,12.49,0.17,813.3
+FuturesElite | Elite | 50K,list price,4.93,28.15,0.16,1607.18,3.15,25.7,0.16,1607.18
+FuturesElite | Elite | 100K,list price,2.34,31.18,0.12,2387.07,1.34,25.48,0.12,2387.07
+FuturesElite | Elite | 150K,list price,3.12,49.28,0.13,3528.01,1.89,42.52,0.13,3528.01
+FuturesElite | Prime | 25K,40% of the profit,-1.0,-0.33,0.0,0.0,7.4,10.6,0.15,1123.28
+FuturesElite | Prime | 50K,40% of the profit,-1.0,-0.71,0.0,0.3,6.18,19.1,0.13,2153.49
+FuturesElite | Prime | 100K,40% of the profit,-1.0,-1.26,0.0,0.0,4.12,22.13,0.11,2833.88
+FuturesElite | Prime | 150K,40% of the profit,-1.0,-1.51,0.0,0.0,4.02,28.35,0.12,3623.6
+FuturesElite | Prime | 25K,no payout limit,-1.0,-0.33,0.0,0.0,-1.0,-0.33,0.0,0.0
+FuturesElite | Prime | 50K,no payout limit,-1.0,-0.71,0.0,0.3,-1.0,-0.71,0.0,0.3
+FuturesElite | Prime | 100K,no payout limit,-1.0,-1.26,0.0,0.0,-1.0,-1.26,0.0,0.0
+FuturesElite | Prime | 150K,no payout limit,-1.0,-1.51,0.0,0.0,-1.0,-1.51,0.0,0.0
+FuturesElite | Nitro | 25K,no payout limit,1.19,9.47,0.13,514.06,1.88,13.83,0.13,677.37
+FuturesElite | Nitro | 50K,no payout limit,1.63,17.46,0.1,853.27,3.05,29.19,0.1,1313.16
+FuturesElite | Nitro | 100K,no payout limit,1.02,19.97,0.09,1352.71,2.36,40.79,0.09,2247.35
+FuturesElite | Nitro | 150K,no payout limit,0.87,23.77,0.09,1760.47,2.64,61.71,0.09,3418.69
+Lvlup | Starter | 25K,floor stops at the start,0.06,0.33,0.09,212.77,4.79,7.53,0.13,1140.09
+Lvlup | Starter | 50K,floor stops at the start,0.48,3.9,0.1,421.94,7.63,16.67,0.15,2433.26
+Lvlup | Starter | 100K,floor stops at the start,-0.2,-3.13,0.05,587.26,3.93,17.79,0.09,3200.78
+Lvlup | Starter | 150K,floor stops at the start,-0.31,-6.45,0.04,759.85,3.82,23.89,0.08,4298.35
+Lvlup | Starter | 25K,list price,0.06,0.33,0.09,212.77,-0.36,-3.41,0.09,212.77
+Lvlup | Starter | 50K,list price,0.48,3.9,0.1,421.94,-0.11,-1.57,0.1,421.94
+Lvlup | Starter | 100K,list price,-0.2,-3.13,0.05,587.26,-0.52,-13.52,0.05,587.26
+Lvlup | Starter | 150K,list price,-0.31,-6.45,0.04,759.85,-0.58,-20.45,0.04,759.85
+"Lvlup | Account, monthly | 25K",5 payouts,18.24,17.71,0.17,5366.06,6.15,15.54,0.17,1995.13
+"Lvlup | Account, monthly | 50K",5 payouts,30.43,43.54,0.17,15825.13,8.49,38.15,0.17,4781.13
+"Lvlup | Account, monthly | 100K",5 payouts,28.76,84.44,0.15,26042.96,8.6,74.13,0.15,8405.75
+"Lvlup | Account, monthly | 150K",5 payouts,36.32,133.56,0.14,47352.08,10.18,117.85,0.14,14188.08
+OneUp | 10 days | 25K,end of day,5.63,30.53,0.13,1444.25,9.32,38.94,0.22,1944.24
+OneUp | 10 days | 50K,end of day,6.42,46.49,0.1,2168.98,11.39,61.29,0.19,3068.67
+OneUp | 10 days | 100K,end of day,2.81,48.91,0.08,2815.72,5.44,69.02,0.14,3921.18
+OneUp | 10 days | 150K,end of day,3.41,70.03,0.08,3855.5,6.11,92.8,0.13,5129.69
+OneUp | 10 days | 25K,nothing more on passing,5.63,30.53,0.13,1444.25,8.46,32.15,0.13,1444.25
+OneUp | 10 days | 50K,nothing more on passing,6.42,46.49,0.1,2168.98,8.98,48.35,0.1,2168.98
+OneUp | 10 days | 100K,nothing more on passing,2.81,48.91,0.08,2815.72,3.79,52.44,0.08,2815.72
+OneUp | 10 days | 150K,nothing more on passing,3.41,70.03,0.08,3855.5,4.51,74.14,0.08,3855.5
+"OneUp | Pro, 5 days | 25K",end of day,3.31,31.11,0.13,1444.25,5.71,40.24,0.22,1944.24
+"OneUp | Pro, 5 days | 50K",end of day,3.84,48.17,0.1,2168.98,7.08,64.18,0.19,3068.67
+"OneUp | Pro, 5 days | 100K",end of day,1.54,44.91,0.08,2815.72,3.29,68.63,0.14,3921.18
+"OneUp | Pro, 5 days | 150K",end of day,1.91,66.36,0.08,3855.5,3.7,92.99,0.13,5129.69
+Papaya | One | 25K,held through news,-0.23,-1.69,0.09,202.66,-0.23,-1.7,0.09,204.92
+Papaya | One | 50K,held through news,0.29,2.51,0.09,379.37,0.34,2.98,0.09,399.81
+Papaya | One | 100K,held through news,-0.3,-6.1,0.06,593.85,-0.25,-5.2,0.06,633.29
+Papaya | One | 150K,held through news,-0.05,-1.24,0.06,885.08,-0.0,-0.03,0.06,932.3
+Papaya | Signature | 25K,held through news,-0.68,-4.32,0.04,99.24,-0.69,-4.48,0.04,96.85
+Papaya | Signature | 50K,held through news,-0.06,-0.48,0.07,287.64,-0.05,-0.41,0.07,289.34
+Papaya | Signature | 100K,held through news,-0.22,-3.63,0.06,540.04,-0.2,-3.29,0.06,554.3
+Papaya | Signature | 150K,held through news,0.01,0.24,0.06,783.29,0.02,0.46,0.06,789.96
+Papaya | One | 25K,floor stops at the start,-0.23,-1.69,0.09,202.66,3.8,7.97,0.14,1231.15
+Papaya | One | 50K,floor stops at the start,0.29,2.51,0.09,379.37,7.53,18.57,0.15,2481.12
+Papaya | One | 100K,floor stops at the start,-0.3,-6.1,0.06,593.85,4.33,26.17,0.11,4070.11
+Papaya | One | 150K,floor stops at the start,-0.05,-1.24,0.06,885.08,6.44,47.64,0.11,6431.87
+Papaya | Signature | 25K,floor stops at the start,-0.68,-4.32,0.04,99.24,3.91,8.05,0.09,1351.52
+Papaya | Signature | 50K,floor stops at the start,-0.06,-0.48,0.07,287.64,9.04,20.37,0.12,2886.59
+Papaya | Signature | 100K,floor stops at the start,-0.22,-3.63,0.06,540.04,5.71,26.93,0.1,4185.88
+Papaya | Signature | 150K,floor stops at the start,0.01,0.24,0.06,783.29,8.59,48.63,0.11,6847.85
+Papaya | One | 25K,list price,-0.23,-1.69,0.09,202.66,-0.54,-6.54,0.09,202.66
+Papaya | One | 50K,list price,0.29,2.51,0.09,379.37,-0.22,-3.23,0.09,379.37
+Papaya | One | 100K,list price,-0.3,-6.1,0.06,593.85,-0.58,-19.48,0.06,593.85
+Papaya | One | 150K,list price,-0.05,-1.24,0.06,885.08,-0.43,-16.35,0.06,885.08
+Papaya | One | 25K,the code covers every month,-0.23,-1.69,0.09,202.66,-0.23,-1.67,0.09,202.66
+Papaya | One | 50K,the code covers every month,0.29,2.51,0.09,379.37,0.29,2.55,0.09,379.37
+Papaya | One | 100K,the code covers every month,-0.3,-6.1,0.06,593.85,-0.3,-6.01,0.06,593.85
+Papaya | One | 150K,the code covers every month,-0.05,-1.24,0.06,885.08,-0.05,-1.19,0.06,885.08
+Papaya | Signature | 25K,list price,-0.68,-4.32,0.04,99.24,-0.81,-8.54,0.04,99.24
+Papaya | Signature | 50K,list price,-0.06,-0.48,0.07,287.64,-0.44,-5.45,0.07,287.64
+Papaya | Signature | 100K,list price,-0.22,-3.63,0.06,540.04,-0.53,-14.46,0.06,540.04
+Papaya | Signature | 150K,list price,0.01,0.24,0.06,783.29,-0.39,-12.03,0.06,783.29
+Papaya | Signature | 25K,the code covers every month,-0.68,-4.32,0.04,99.24,-0.68,-4.3,0.04,99.24
+Papaya | Signature | 50K,the code covers every month,-0.06,-0.48,0.07,287.64,-0.06,-0.46,0.07,287.64
+Papaya | Signature | 100K,the code covers every month,-0.22,-3.63,0.06,540.04,-0.22,-3.56,0.06,540.04
+Papaya | Signature | 150K,the code covers every month,0.01,0.24,0.06,783.29,0.02,0.28,0.06,783.29
+Phoenix | Classic | 25K,floor stops at +100,0.37,1.74,0.14,217.14,3.13,10.92,0.16,642.64
+Phoenix | Classic | 50K,floor stops at +100,0.63,4.34,0.14,391.76,3.18,16.17,0.17,998.25
+Phoenix | Classic | 100K,floor stops at +100,-0.01,-0.12,0.1,686.78,1.85,24.38,0.12,1868.62
+Phoenix | Classic | 25K,list price,0.37,1.74,0.14,217.14,-0.04,-0.27,0.14,217.14
+Phoenix | Classic | 50K,list price,0.63,4.34,0.14,391.76,0.14,1.37,0.14,391.76
+Phoenix | Classic | 100K,list price,-0.01,-0.12,0.1,686.78,-0.3,-7.9,0.1,686.78
+PropEd | Standard | 25K,floor stops at +100,-0.4,-3.18,0.08,169.89,1.58,4.51,0.13,718.49
+PropEd | Standard | 50K,floor stops at +100,-0.23,-2.93,0.09,328.37,2.69,11.09,0.14,1564.36
+PropEd | Standard | 100K,floor stops at +100,-0.35,-7.17,0.08,480.39,2.23,15.64,0.13,2354.61
+PropEd | Standard | 150K,floor stops at +100,-0.3,-7.76,0.08,671.88,2.33,20.15,0.14,3128.84
+Rev One | Flex | 25K,90% to you,1.29,8.32,0.23,446.13,1.94,12.54,0.23,573.6
+Rev One | Flex | 50K,90% to you,2.11,19.62,0.24,845.59,3.0,27.88,0.24,1087.18
+Rev One | Flex | 100K,90% to you,2.29,32.91,0.24,1490.25,3.23,46.42,0.24,1916.03
+Rev One | Flex | 150K,90% to you,1.05,28.84,0.24,1781.22,1.63,44.95,0.24,2290.14
+Rev One | Flex | 25K,floor stops at +100,1.29,8.32,0.23,446.13,3.4,16.35,0.24,855.55
+Rev One | Flex | 50K,floor stops at +100,2.11,19.62,0.24,845.59,5.27,36.6,0.25,1702.06
+Rev One | Flex | 100K,floor stops at +100,2.29,32.91,0.24,1490.25,4.49,50.15,0.25,2487.42
+Rev One | Flex | 150K,floor stops at +100,1.05,28.84,0.24,1781.22,2.64,55.54,0.25,3165.81
+Rev One | Flex | 25K,"90% to you, floor stops at +100",1.29,8.32,0.23,446.13,4.66,22.4,0.24,1099.99
+Rev One | Flex | 50K,"90% to you, floor stops at +100",2.11,19.62,0.24,845.59,7.06,49.05,0.25,2188.36
+Rev One | Flex | 100K,"90% to you, floor stops at +100",2.29,32.91,0.24,1490.25,6.06,67.68,0.25,3198.11
+Rev One | Flex | 150K,"90% to you, floor stops at +100",1.05,28.84,0.24,1781.22,3.68,77.42,0.25,4070.33
+Shark | FLASH | 25K,5 payouts,1.5,11.22,0.13,804.04,0.98,7.93,0.13,637.85
+Shark | FLASH | 50K,5 payouts,2.72,32.65,0.14,2024.03,1.68,22.52,0.14,1457.64
+Shark | FLASH | 100K,5 payouts,1.47,34.49,0.1,2867.54,0.73,18.97,0.1,2004.7
+Shark | FLASH | 150K,5 payouts,2.42,70.23,0.1,5484.73,0.84,29.78,0.1,2947.74
+"Shark | FLASH, daily limit | 25K",5 payouts,2.24,12.94,0.13,804.04,1.57,9.78,0.13,637.85
+"Shark | FLASH, daily limit | 50K",5 payouts,3.54,34.83,0.14,2024.03,2.27,24.96,0.14,1457.64
+"Shark | FLASH, daily limit | 100K",5 payouts,2.1,39.26,0.1,2867.54,1.17,24.27,0.1,2004.7
+"Shark | FLASH, daily limit | 150K",5 payouts,3.2,75.59,0.1,5484.73,1.26,36.34,0.1,2947.74
+Shark | PACE 3 days | 25K,5 payouts,7.44,8.61,0.14,2351.5,1.41,5.83,0.14,670.19
+Shark | PACE 3 days | 50K,5 payouts,13.64,19.07,0.16,6097.59,2.75,15.17,0.16,1560.46
+Shark | PACE 3 days | 100K,5 payouts,7.97,23.9,0.11,8254.4,1.24,14.33,0.11,2066.0
+Shark | PACE 3 days | 150K,5 payouts,8.51,37.45,0.12,14203.9,0.85,17.11,0.12,2767.15
+"Shark | PACE 3 days, daily limit | 25K",5 payouts,11.6,8.99,0.14,2351.5,2.59,7.2,0.14,670.19
+"Shark | PACE 3 days, daily limit | 50K",5 payouts,21.31,19.55,0.16,6097.59,4.71,17.07,0.16,1560.46
+"Shark | PACE 3 days, daily limit | 100K",5 payouts,13.6,25.21,0.11,8436.79,2.59,18.35,0.11,2073.19
+"Shark | PACE 3 days, daily limit | 150K",5 payouts,11.6,38.53,0.12,14203.9,1.45,22.03,0.12,2767.15
+Shark | PACE 2 days | 25K,5 payouts,6.43,8.53,0.14,2351.5,1.12,5.44,0.14,670.19
+Shark | PACE 2 days | 50K,5 payouts,10.2,18.66,0.15,6097.59,1.87,13.53,0.15,1560.46
+Shark | PACE 2 days | 100K,5 payouts,6.37,23.43,0.11,8254.4,0.84,12.18,0.11,2066.0
+Shark | PACE 2 days | 150K,5 payouts,6.58,36.53,0.11,14203.9,0.48,12.32,0.11,2767.15
+"Shark | PACE 2 days, daily limit | 25K",5 payouts,10.59,9.01,0.14,2351.5,2.3,7.18,0.14,670.19
+"Shark | PACE 2 days, daily limit | 50K",5 payouts,16.43,19.31,0.15,6097.59,3.46,16.13,0.15,1560.46
+"Shark | PACE 2 days, daily limit | 100K",5 payouts,9.98,24.75,0.11,8436.79,1.7,16.41,0.11,2073.19
+"Shark | PACE 2 days, daily limit | 150K",5 payouts,9.02,37.89,0.11,14203.9,0.95,18.61,0.11,2767.15
+Shark | LITE | 25K,activation of another table,20.27,22.18,0.13,4735.53,21.91,22.26,0.13,4735.53
+Shark | LITE | 50K,activation of another table,34.78,41.41,0.14,9745.26,39.35,41.54,0.14,9745.26
+Shark | LITE | 100K,activation of another table,38.38,54.78,0.12,14677.82,44.55,54.98,0.12,14677.82
+Shark | LITE | 150K,activation of another table,36.46,69.02,0.11,17375.08,44.17,69.35,0.11,17375.08
+Shark | LITE | 25K,5 payouts,20.27,22.18,0.13,4735.53,2.96,11.1,0.13,882.57
+Shark | LITE | 50K,5 payouts,34.78,41.41,0.14,9745.26,4.75,22.43,0.14,1567.25
+Shark | LITE | 100K,5 payouts,38.38,54.78,0.12,14677.82,4.75,28.28,0.12,2142.84
+Shark | LITE | 150K,5 payouts,36.46,69.02,0.11,17375.08,4.29,32.52,0.11,2455.28
+Shark | LITE | 25K,without the lucky-shot rule,20.27,22.18,0.13,4735.53,38.16,24.32,0.12,8719.14
+Shark | LITE | 50K,without the lucky-shot rule,34.78,41.41,0.14,9745.26,59.87,43.23,0.14,16216.7
+Shark | LITE | 100K,without the lucky-shot rule,38.38,54.78,0.12,14677.82,69.61,57.35,0.13,24539.27
+Shark | LITE | 150K,without the lucky-shot rule,36.46,69.02,0.11,17375.08,59.05,68.4,0.11,26518.35
+Shark | FLASH | 25K,without the lucky-shot rule,1.5,11.22,0.13,804.04,8.25,28.56,0.13,2973.98
+Shark | FLASH | 50K,without the lucky-shot rule,2.72,32.65,0.14,2024.03,9.87,57.87,0.13,5681.22
+Shark | FLASH | 100K,without the lucky-shot rule,1.47,34.49,0.1,2867.54,11.0,85.38,0.11,12130.67
+Shark | FLASH | 150K,without the lucky-shot rule,2.42,70.23,0.1,5484.73,21.99,139.75,0.12,30729.25
+"Shark | FLASH, daily limit | 25K",without the lucky-shot rule,2.24,12.94,0.13,804.04,11.0,29.36,0.13,2973.98
+"Shark | FLASH, daily limit | 50K",without the lucky-shot rule,3.54,34.83,0.14,2024.03,12.28,58.94,0.13,5681.22
+"Shark | FLASH, daily limit | 100K",without the lucky-shot rule,2.1,39.26,0.1,2867.54,14.06,86.96,0.11,12130.67
+"Shark | FLASH, daily limit | 150K",without the lucky-shot rule,3.2,75.59,0.1,5484.73,27.2,140.92,0.12,30729.25
+Shark | PACE 3 days | 25K,without the lucky-shot rule,7.44,8.61,0.14,2351.5,14.43,17.99,0.14,4297.85
+Shark | PACE 3 days | 50K,without the lucky-shot rule,13.64,19.07,0.16,6097.59,20.2,39.32,0.17,8827.65
+Shark | PACE 3 days | 100K,without the lucky-shot rule,7.97,23.9,0.11,8254.4,15.74,55.34,0.12,15404.63
+Shark | PACE 3 days | 150K,without the lucky-shot rule,8.51,37.45,0.12,14203.9,17.35,81.45,0.13,27412.5
+"Shark | PACE 3 days, daily limit | 25K",without the lucky-shot rule,11.6,8.99,0.14,2351.5,22.04,18.4,0.14,4297.85
+"Shark | PACE 3 days, daily limit | 50K",without the lucky-shot rule,21.31,19.55,0.16,6097.59,31.29,39.99,0.17,8827.65
+"Shark | PACE 3 days, daily limit | 100K",without the lucky-shot rule,13.6,25.21,0.11,8436.79,23.7,54.3,0.12,14274.89
+"Shark | PACE 3 days, daily limit | 150K",without the lucky-shot rule,11.6,38.53,0.12,14203.9,23.31,82.6,0.13,27412.5
+Shark | PACE 2 days | 25K,without the lucky-shot rule,6.43,8.53,0.14,2351.5,12.59,17.99,0.14,4297.85
+Shark | PACE 2 days | 50K,without the lucky-shot rule,10.2,18.66,0.15,6097.59,15.21,38.78,0.15,8827.65
+Shark | PACE 2 days | 100K,without the lucky-shot rule,6.37,23.43,0.11,8254.4,12.75,55.07,0.12,15404.63
+Shark | PACE 2 days | 150K,without the lucky-shot rule,6.58,36.53,0.11,14203.9,13.63,80.73,0.12,27412.5
+"Shark | PACE 2 days, daily limit | 25K",without the lucky-shot rule,10.59,9.01,0.14,2351.5,20.17,18.5,0.14,4297.85
+"Shark | PACE 2 days, daily limit | 50K",without the lucky-shot rule,16.43,19.31,0.15,6097.59,24.23,39.69,0.15,8827.65
+"Shark | PACE 2 days, daily limit | 100K",without the lucky-shot rule,9.98,24.75,0.11,8436.79,17.58,53.97,0.11,14274.89
+"Shark | PACE 2 days, daily limit | 150K",without the lucky-shot rule,9.02,37.89,0.11,14203.9,18.34,82.17,0.12,27412.5
+TX3 | Core | 50K,3 days of $150,12.11,55.42,0.13,3643.25,11.59,54.64,0.13,3500.42
+TX3 | Core | 100K,3 days of $150,8.68,76.99,0.11,5451.52,8.47,76.94,0.11,5331.54
+TX3 | Core | 150K,3 days of $150,13.96,134.81,0.12,11971.88,13.2,133.42,0.12,11361.49
+TX3 | Core | 50K,list price,12.11,55.42,0.13,3643.25,5.55,50.85,0.13,3643.25
+TX3 | Core | 100K,list price,8.68,76.99,0.11,5451.52,3.84,68.12,0.11,5451.52
+TX3 | Core | 150K,list price,13.96,134.81,0.12,11971.88,6.48,125.15,0.12,11971.88
+TX3 | Core | 50K,5 payouts,12.11,55.42,0.13,3643.25,6.98,39.31,0.13,2218.98
+TX3 | Core | 100K,5 payouts,8.68,76.99,0.11,5451.52,4.82,52.06,0.11,3275.11
+TX3 | Core | 150K,5 payouts,13.96,134.81,0.12,11971.88,4.77,70.81,0.12,4616.56
+TX3 | Core | 50K,no daily limit in the evaluation,12.11,55.42,0.13,3643.25,12.21,56.18,0.13,3643.25
+TX3 | Core | 100K,no daily limit in the evaluation,8.68,76.99,0.11,5451.52,9.09,79.02,0.12,5451.52
+TX3 | Core | 150K,no daily limit in the evaluation,13.96,134.81,0.12,11971.88,14.47,140.94,0.12,11971.88
+TX3 | Core | 50K,without the overnight trade,12.11,55.42,0.13,3643.25,25.11,72.88,0.17,6988.1
+TX3 | Core | 100K,without the overnight trade,8.68,76.99,0.11,5451.52,16.83,97.34,0.14,8973.34
+TX3 | Core | 150K,without the overnight trade,13.96,134.81,0.12,11971.88,26.82,157.19,0.15,20318.22
+TX3 | Prestige | 50K,5 days of $150,14.19,56.46,0.15,5139.2,12.37,54.64,0.15,4523.3
+TX3 | Prestige | 100K,5 days of $150,8.64,77.27,0.11,7289.38,7.68,74.95,0.11,6563.84
+TX3 | Prestige | 150K,5 days of $150,21.37,134.85,0.11,23797.7,19.66,136.05,0.11,21979.97
+TX3 | Prestige | 50K,list price,14.19,56.46,0.15,5139.2,6.59,52.48,0.15,5139.2
+TX3 | Prestige | 100K,list price,8.64,77.27,0.11,7289.38,3.82,68.33,0.11,7289.38
+TX3 | Prestige | 150K,list price,21.37,134.85,0.11,23797.7,10.18,128.54,0.11,23797.7
+TX3 | Prestige | 50K,activation $149,14.19,56.46,0.15,5139.2,9.54,54.71,0.15,5139.2
+TX3 | Prestige | 100K,activation $149,8.64,77.27,0.11,7289.38,7.05,75.51,0.11,7289.38
+TX3 | Prestige | 150K,activation $149,21.37,134.85,0.11,23797.7,18.62,133.97,0.11,23797.7
+TX3 | Prestige | 50K,5 payouts,14.19,56.46,0.15,5139.2,5.92,35.99,0.15,2342.66
+TX3 | Prestige | 100K,5 payouts,8.64,77.27,0.11,7289.38,3.32,44.45,0.11,3265.59
+TX3 | Prestige | 150K,5 payouts,21.37,134.85,0.11,23797.7,3.19,60.06,0.11,4460.37
+UProfit | Day Soft | 50K,list price,8.98,11.01,0.13,2096.53,5.03,10.2,0.13,2096.53
+UProfit | Day Soft | 100K,list price,8.8,21.85,0.1,3986.0,4.91,20.22,0.1,3986.0
+UProfit | Day Soft | 50K,the code covers every month,8.98,11.01,0.13,2096.53,9.04,11.02,0.13,2096.53
+UProfit | Day Soft | 100K,the code covers every month,8.8,21.85,0.1,3986.0,8.84,21.86,0.1,3986.0
+Winbance | Flex | 15K,"no activation, no best-day rule",-0.94,-4.22,0.01,14.43,-0.91,-3.36,0.02,20.03
+Winbance | Flex | 15K,list price,-0.94,-4.22,0.01,14.43,-0.98,-9.74,0.01,14.43
+Lucid | Daily | 25K,5 payouts,3.53,14.24,0.12,615.73,3.16,13.09,0.12,565.92
+Lucid | Daily | 50K,5 payouts,4.97,30.7,0.11,1233.22,3.76,24.68,0.11,984.15
+Lucid | Daily | 100K,5 payouts,3.35,39.96,0.1,2028.54,2.34,29.72,0.1,1559.26
+Lucid | Daily | 150K,5 payouts,3.36,56.91,0.1,2898.95,2.23,40.44,0.1,2145.12
+"Topstep | monthly, daily limit | 50K",5 payouts,10.99,55.8,0.14,2921.99,7.68,44.47,0.14,2115.86
+"Topstep | monthly, daily limit | 100K",5 payouts,8.1,67.86,0.12,4101.42,5.79,54.44,0.12,3057.8
+"Topstep | monthly, daily limit | 150K",5 payouts,7.76,120.67,0.1,6280.71,5.63,96.63,0.1,4752.52
+Blue Guardian | Zero | 25K,5 payouts,1.86,11.27,0.11,615.73,1.63,10.1,0.11,565.92
+Blue Guardian | Zero | 50K,5 payouts,3.28,28.27,0.11,1233.22,2.42,22.1,0.11,984.15
+Blue Guardian | Zero | 100K,5 payouts,2.31,36.21,0.1,2028.54,1.54,25.73,0.1,1559.26
+Blue Guardian | Zero | 150K,5 payouts,2.44,52.36,0.1,2898.95,1.54,35.56,0.1,2145.12
+"Boxcar | Payout 40%, funded intraday | 25K",5 payouts,3.54,14.26,0.12,615.73,3.18,13.1,0.12,565.92
+"Boxcar | Payout 40%, funded intraday | 50K",5 payouts,5.0,30.73,0.11,1233.22,3.79,24.71,0.11,984.15
+"Boxcar | Payout 40%, funded intraday | 100K",5 payouts,3.35,39.96,0.1,2028.54,2.34,29.72,0.1,1559.26
+"Boxcar | Payout 40%, funded intraday | 150K",5 payouts,3.37,56.93,0.1,2898.95,2.23,40.46,0.1,2145.12
+"Boxcar | Payout 50%, funded intraday | 25K",5 payouts,3.39,15.36,0.12,615.73,3.03,14.12,0.12,565.92
+"Boxcar | Payout 50%, funded intraday | 50K",5 payouts,3.87,29.64,0.1,1233.22,2.89,23.49,0.1,984.15
+"Boxcar | Payout 50%, funded intraday | 100K",5 payouts,2.76,40.24,0.09,2028.54,1.89,29.4,0.09,1559.26
+"Boxcar | Payout 50%, funded intraday | 150K",5 payouts,2.68,56.2,0.09,2898.95,1.72,38.88,0.09,2145.12
+"Boxcar | Payout 30%, end of day | 25K",5 payouts,3.27,15.36,0.17,890.41,2.87,13.9,0.17,806.26
+"Boxcar | Payout 30%, end of day | 50K",5 payouts,4.01,31.04,0.15,1780.44,2.93,24.25,0.15,1398.72
+"Boxcar | Payout 30%, end of day | 100K",5 payouts,2.84,40.16,0.13,2688.02,1.95,29.45,0.13,2065.03
+"Boxcar | Payout 30%, end of day | 150K",5 payouts,2.6,55.4,0.13,3802.42,1.65,37.84,0.13,2798.87
+"Boxcar | Payout 40%, end of day | 25K",5 payouts,2.43,15.84,0.17,890.41,2.1,14.22,0.17,806.26
+"Boxcar | Payout 40%, end of day | 50K",5 payouts,3.46,34.87,0.17,1780.44,2.5,27.21,0.17,1398.72
+"Boxcar | Payout 40%, end of day | 100K",5 payouts,1.99,40.14,0.13,2688.02,1.29,28.14,0.13,2065.03
+"Boxcar | Payout 40%, end of day | 150K",5 payouts,1.97,57.93,0.14,3802.42,1.19,37.97,0.14,2798.87
+"Boxcar | Payout 40%, intraday | 25K",5 payouts,3.31,13.59,0.09,615.73,2.97,12.46,0.09,565.92
+"Boxcar | Payout 40%, intraday | 50K",5 payouts,5.19,30.17,0.09,1233.22,3.94,24.28,0.09,984.15
+"Boxcar | Payout 40%, intraday | 100K",5 payouts,3.34,39.82,0.07,2028.54,2.34,29.61,0.07,1559.26
+"Boxcar | Payout 40%, intraday | 150K",5 payouts,3.22,55.26,0.08,2898.95,2.12,39.01,0.08,2145.12
+"Boxcar | Payout 50%, intraday | 25K",5 payouts,2.72,13.75,0.09,615.73,2.42,12.55,0.09,565.92
+"Boxcar | Payout 50%, intraday | 50K",5 payouts,3.6,28.25,0.08,1233.22,2.67,22.22,0.08,984.15
+"Boxcar | Payout 50%, intraday | 100K",5 payouts,2.5,38.37,0.07,2028.54,1.69,27.64,0.07,1559.26
+"Boxcar | Payout 50%, intraday | 150K",5 payouts,2.49,55.54,0.07,2898.95,1.59,38.02,0.07,2145.12
+DayTraders | static | 25K,5 payouts,1.49,2.78,0.07,377.36,1.47,2.77,0.07,375.03
+DayTraders | static | 50K,5 payouts,0.54,1.8,0.04,342.33,0.54,1.8,0.04,342.33
+DayTraders | static | 100K,5 payouts,0.73,3.64,0.04,589.41,0.73,3.64,0.04,589.41
+DayTraders | static | 150K,5 payouts,1.57,8.03,0.05,1047.73,1.56,7.99,0.05,1043.64
+DayTraders | intraday | 25K,5 payouts,3.23,5.46,0.09,566.81,2.88,5.3,0.09,520.14
+DayTraders | intraday | 50K,5 payouts,4.41,11.56,0.07,1142.67,3.83,11.01,0.07,1019.0
+DayTraders | intraday | 150K,5 payouts,2.45,16.44,0.04,1930.43,2.12,15.34,0.04,1742.01
+MyFundedFutures | Signature static | 5K,5 payouts,0.1,0.01,0.2,177.24,0.09,0.01,0.2,174.24
+MyFundedFutures | Signature static | 10K,5 payouts,1.24,2.51,0.22,679.08,1.02,2.25,0.22,613.69
+MyFundedFutures | Signature static | 20K,5 payouts,1.08,20.05,0.27,1306.74,0.69,14.46,0.27,1059.71
+Take Profit Trader | Classic | 25K,5 payouts,1.64,11.07,0.12,593.5,1.23,8.71,0.12,500.16
+Take Profit Trader | Classic | 50K,5 payouts,3.19,26.19,0.11,1140.21,2.09,18.69,0.11,840.23
+Take Profit Trader | Classic | 150K,5 payouts,1.67,44.38,0.1,2680.72,0.85,24.78,0.1,1862.71
+Take Profit Trader | intraday | 25K,5 payouts,1.65,10.77,0.09,593.5,1.24,8.47,0.09,500.16
+Take Profit Trader | intraday | 50K,5 payouts,2.66,24.52,0.09,1140.21,1.7,17.03,0.09,840.23
+Take Profit Trader | intraday | 150K,5 payouts,1.71,45.19,0.08,2680.72,0.88,25.47,0.08,1862.71
+TradersLaunch | Static | 25K,5 payouts,1.1,1.98,0.15,731.77,0.65,1.34,0.15,573.84
+TradersLaunch | Static | 50K,5 payouts,1.28,16.05,0.18,1717.71,0.45,6.84,0.18,1091.76
+TradersLaunch | Rapid | 25K,5 payouts,0.09,0.19,0.07,345.75,-0.0,-0.0,0.07,316.63
+TradersLaunch | Drop 4 | 25K,5 payouts,0.69,7.22,0.16,775.59,0.38,4.27,0.16,636.27
+Blueberry | Accelerated | 25K,5 payouts,-0.98,-6.21,0.0,3.68,-0.98,-6.21,0.0,3.68
+Blueberry | Accelerated | 50K,5 payouts,-0.97,-9.05,0.0,8.96,-0.97,-9.05,0.0,8.96
+Blueberry | Accelerated | 100K,5 payouts,-0.97,-17.98,0.0,19.96,-0.97,-17.98,0.0,19.96
+Blueberry | Accelerated | 150K,5 payouts,-0.99,-33.12,0.0,14.72,-0.99,-33.12,0.0,14.72
+Funded Family One | Velocity | 25K,5 payouts,-0.52,-2.78,0.02,103.94,-0.52,-2.78,0.02,103.94
+Funded Family One | Velocity | 50K,5 payouts,-0.43,-2.94,0.03,142.71,-0.43,-2.94,0.03,142.71
+Funded Family One | Velocity | 100K,5 payouts,-0.67,-9.83,0.02,193.66,-0.67,-9.83,0.02,193.66
+Funded Family One | Velocity | 150K,5 payouts,-0.64,-13.51,0.02,309.31,-0.64,-13.51,0.02,309.31
+Funded Family One | Prime | 50K,5 payouts,23.98,19.94,0.14,7454.27,7.73,18.47,0.14,2603.27
+Funded Family One | Prime | 100K,5 payouts,18.55,28.59,0.12,10831.44,5.67,25.27,0.12,3695.64
+Funded Family One | Premier+ | 50K,5 payouts,15.39,15.4,0.1,6214.66,4.89,13.58,0.1,2231.86
+Funded Family One | Premier+ | 100K,5 payouts,12.15,19.64,0.09,8360.44,3.56,16.2,0.09,2897.84
+"Lvlup | Account, one-time | 25K",5 payouts,11.19,17.15,0.17,5366.06,3.53,14.08,0.17,1995.13
+"Lvlup | Account, one-time | 50K",5 payouts,18.89,42.71,0.17,15825.13,5.01,35.42,0.17,4781.13
+"Lvlup | Account, one-time | 100K",5 payouts,18.3,82.85,0.15,26042.96,5.23,69.46,0.15,8405.75
+"Lvlup | Account, one-time | 150K",5 payouts,24.09,131.77,0.14,47352.08,6.52,112.21,0.14,14188.08
+OneUp | 10 days | 25K,5 payouts,5.63,30.53,0.13,1444.25,4.96,27.96,0.13,1298.31
+OneUp | 10 days | 50K,5 payouts,6.42,46.49,0.1,2168.98,5.34,40.64,0.1,1853.0
+OneUp | 10 days | 100K,5 payouts,2.81,48.91,0.08,2815.72,2.22,40.51,0.08,2375.96
+OneUp | 10 days | 150K,5 payouts,3.41,70.03,0.08,3855.5,2.64,57.15,0.08,3184.67
+"OneUp | Pro, 5 days | 25K",5 payouts,3.31,31.11,0.13,1444.25,2.88,28.23,0.13,1298.31
+"OneUp | Pro, 5 days | 50K",5 payouts,3.84,48.17,0.1,2168.98,3.13,41.61,0.1,1853.0
+"OneUp | Pro, 5 days | 100K",5 payouts,1.54,44.91,0.08,2815.72,1.15,35.24,0.08,2375.96
+"OneUp | Pro, 5 days | 150K",5 payouts,1.91,66.36,0.08,3855.5,1.41,51.69,0.08,3184.67
+Winbance | Flex | 15K,5 payouts,-0.94,-4.22,0.01,14.43,-0.94,-4.22,0.01,14.43
+Lucid | Daily | 25K,the bar's worst price first,3.53,14.24,0.12,615.73,3.53,14.24,0.12,615.73
+Lucid | Daily | 50K,the bar's worst price first,4.97,30.7,0.11,1233.22,4.97,30.7,0.11,1233.22
+Lucid | Daily | 100K,the bar's worst price first,3.35,39.96,0.1,2028.54,3.35,39.96,0.1,2028.54
+Lucid | Daily | 150K,the bar's worst price first,3.36,56.91,0.1,2898.95,3.36,56.91,0.1,2898.95
+Apex | intraday | 25K,the bar's worst price first,4.46,9.41,0.07,908.91,4.46,9.42,0.07,908.91
+Apex | intraday | 50K,the bar's worst price first,9.4,23.2,0.07,2035.97,9.4,23.22,0.07,2035.97
+Apex | intraday | 100K,the bar's worst price first,5.67,31.61,0.06,3337.9,5.75,31.75,0.06,3337.9
+Apex | intraday | 150K,the bar's worst price first,3.1,35.04,0.05,4133.02,3.23,35.59,0.05,4133.02
+Blue Guardian | Zero | 25K,the bar's worst price first,1.86,11.27,0.11,615.73,1.86,11.27,0.11,615.73
+Blue Guardian | Zero | 50K,the bar's worst price first,3.28,28.27,0.11,1233.22,3.28,28.27,0.11,1233.22
+Blue Guardian | Zero | 100K,the bar's worst price first,2.31,36.21,0.1,2028.54,2.31,36.21,0.1,2028.54
+Blue Guardian | Zero | 150K,the bar's worst price first,2.44,52.36,0.1,2898.95,2.44,52.36,0.1,2898.95
+"Boxcar | Payout 40%, funded intraday | 25K",the bar's worst price first,3.54,14.26,0.12,615.73,3.54,14.26,0.12,615.73
+"Boxcar | Payout 40%, funded intraday | 50K",the bar's worst price first,5.0,30.73,0.11,1233.22,5.0,30.73,0.11,1233.22
+"Boxcar | Payout 40%, funded intraday | 100K",the bar's worst price first,3.35,39.96,0.1,2028.54,3.35,39.96,0.1,2028.54
+"Boxcar | Payout 40%, funded intraday | 150K",the bar's worst price first,3.37,56.93,0.1,2898.95,3.37,56.93,0.1,2898.95
+"Boxcar | Payout 50%, funded intraday | 25K",the bar's worst price first,3.39,15.36,0.12,615.73,3.39,15.36,0.12,615.73
+"Boxcar | Payout 50%, funded intraday | 50K",the bar's worst price first,3.87,29.64,0.1,1233.22,3.87,29.64,0.1,1233.22
+"Boxcar | Payout 50%, funded intraday | 100K",the bar's worst price first,2.76,40.24,0.09,2028.54,2.76,40.24,0.09,2028.54
+"Boxcar | Payout 50%, funded intraday | 150K",the bar's worst price first,2.68,56.2,0.09,2898.95,2.68,56.2,0.09,2898.95
+"Boxcar | Payout 40%, intraday | 25K",the bar's worst price first,3.31,13.59,0.09,615.73,3.31,13.59,0.09,615.73
+"Boxcar | Payout 40%, intraday | 50K",the bar's worst price first,5.19,30.17,0.09,1233.22,5.19,30.17,0.09,1233.22
+"Boxcar | Payout 40%, intraday | 100K",the bar's worst price first,3.34,39.82,0.07,2028.54,3.34,39.82,0.07,2028.54
+"Boxcar | Payout 40%, intraday | 150K",the bar's worst price first,3.22,55.26,0.08,2898.95,3.22,55.26,0.08,2898.95
+"Boxcar | Payout 50%, intraday | 25K",the bar's worst price first,2.72,13.75,0.09,615.73,2.72,13.75,0.09,615.73
+"Boxcar | Payout 50%, intraday | 50K",the bar's worst price first,3.6,28.25,0.08,1233.22,3.6,28.25,0.08,1233.22
+"Boxcar | Payout 50%, intraday | 100K",the bar's worst price first,2.5,38.37,0.07,2028.54,2.5,38.37,0.07,2028.54
+"Boxcar | Payout 50%, intraday | 150K",the bar's worst price first,2.49,55.54,0.07,2898.95,2.49,55.49,0.07,2898.95
+"Bulenox | Qualification, intraday | 25K",the bar's worst price first,2.38,6.72,0.11,609.45,2.39,6.75,0.11,611.85
+"Bulenox | Qualification, intraday | 50K",the bar's worst price first,3.5,11.22,0.09,921.92,3.5,11.23,0.09,921.92
+"Bulenox | Qualification, intraday | 100K",the bar's worst price first,1.54,8.49,0.04,1014.28,1.6,8.75,0.04,1014.28
+"Bulenox | Qualification, intraday | 150K",the bar's worst price first,0.79,7.23,0.05,1258.0,0.79,7.49,0.05,1258.0
+"Bulenox | Momentum, intraday | 25K",the bar's worst price first,1.2,3.47,0.06,475.78,1.2,3.49,0.06,475.78
+"Bulenox | Momentum, intraday | 50K",the bar's worst price first,2.51,9.77,0.06,975.85,2.51,9.79,0.06,975.85
+"Bulenox | Momentum, intraday | 100K",the bar's worst price first,2.1,12.13,0.05,1409.85,2.15,12.26,0.05,1409.85
+"Bulenox | Momentum, intraday | 150K",the bar's worst price first,0.73,10.58,0.05,1934.38,0.78,11.01,0.06,1934.38
+DayTraders | intraday | 25K,the bar's worst price first,3.23,5.46,0.09,566.81,3.23,5.46,0.09,566.81
+DayTraders | intraday | 50K,the bar's worst price first,4.41,11.56,0.07,1142.67,4.41,11.56,0.07,1142.67
+DayTraders | intraday | 150K,the bar's worst price first,2.45,16.44,0.04,1930.43,2.45,16.44,0.04,1930.43
+Elite Trader Funding | intraday | 50K,the bar's worst price first,-0.09,-0.69,0.07,228.8,-0.09,-0.68,0.07,228.8
+Goat Funded Futures | GOAT Daily | 25K,the bar's worst price first,7.7,18.62,0.11,1362.92,7.74,18.68,0.11,1369.92
+Goat Funded Futures | GOAT Daily | 50K,the bar's worst price first,9.91,35.29,0.12,2245.46,9.91,35.29,0.12,2245.46
+Goat Funded Futures | GOAT Daily | 100K,the bar's worst price first,5.2,39.68,0.09,2885.92,5.2,39.68,0.09,2885.92
+Goat Funded Futures | GOAT Daily | 150K,the bar's worst price first,3.88,49.11,0.09,3180.04,3.88,49.11,0.09,3180.04
+MyFundedFutures | Rapid | 25K,the bar's worst price first,1.24,8.61,0.11,486.37,1.24,8.61,0.11,486.37
+MyFundedFutures | Rapid | 50K,the bar's worst price first,1.36,15.52,0.1,785.68,1.36,15.52,0.1,785.68
+MyFundedFutures | Rapid | 100K,the bar's worst price first,0.69,15.74,0.09,1257.06,0.69,15.74,0.09,1257.06
+MyFundedFutures | Rapid | 150K,the bar's worst price first,0.69,20.99,0.09,1687.87,0.69,20.99,0.09,1687.87
+Take Profit Trader | Classic | 25K,the bar's worst price first,1.64,11.07,0.12,593.5,1.64,11.07,0.12,593.5
+Take Profit Trader | Classic | 50K,the bar's worst price first,3.19,26.19,0.11,1140.21,3.19,26.19,0.11,1140.21
+Take Profit Trader | Classic | 150K,the bar's worst price first,1.67,44.38,0.1,2680.72,1.67,44.38,0.1,2680.72
+Take Profit Trader | intraday | 25K,the bar's worst price first,1.65,10.77,0.09,593.5,1.65,10.77,0.09,593.5
+Take Profit Trader | intraday | 50K,the bar's worst price first,2.66,24.52,0.09,1140.21,2.66,24.52,0.09,1140.21
+Take Profit Trader | intraday | 150K,the bar's worst price first,1.71,45.19,0.08,2680.72,1.71,45.15,0.08,2680.72
+TradeDay | Quick Pay intraday | 25K,the bar's worst price first,2.29,6.71,0.1,396.21,2.29,6.71,0.1,396.21
+TradeDay | Quick Pay intraday | 50K,the bar's worst price first,3.78,13.24,0.09,779.52,3.78,13.24,0.09,779.52
+TradeDay | Quick Pay intraday | 100K,the bar's worst price first,1.9,15.3,0.08,1185.79,1.9,15.3,0.08,1185.79
+TradeDay | Quick Pay intraday | 150K,the bar's worst price first,1.3,16.05,0.09,1531.13,1.3,16.05,0.09,1531.13
+TradeDay | Quick Pay end of day | 25K,the bar's worst price first,2.16,6.69,0.12,396.21,2.16,6.69,0.12,396.21
+TradeDay | Quick Pay end of day | 50K,the bar's worst price first,3.22,13.03,0.11,779.52,3.22,13.03,0.11,779.52
+TradeDay | Quick Pay end of day | 100K,the bar's worst price first,2.22,16.89,0.11,1185.79,2.22,16.89,0.11,1185.79
+TradeDay | Quick Pay end of day | 150K,the bar's worst price first,1.64,18.2,0.11,1531.13,1.64,18.2,0.11,1531.13
+Blueberry | Accelerated | 25K,the bar's worst price first,-0.98,-6.21,0.0,3.68,-0.98,-6.13,0.0,4.29
+Blueberry | Accelerated | 50K,the bar's worst price first,-0.97,-9.05,0.0,8.96,-0.97,-9.05,0.0,8.96
+Blueberry | Accelerated | 100K,the bar's worst price first,-0.97,-17.98,0.0,19.96,-0.97,-17.98,0.0,19.96
+Blueberry | Accelerated | 150K,the bar's worst price first,-0.99,-33.12,0.0,14.72,-0.99,-32.72,0.0,14.72
+Funded Family One | Velocity | 25K,the bar's worst price first,-0.52,-2.78,0.02,103.94,-0.52,-2.78,0.02,103.94
+Funded Family One | Velocity | 50K,the bar's worst price first,-0.43,-2.94,0.03,142.71,-0.43,-2.94,0.03,142.71
+Funded Family One | Velocity | 100K,the bar's worst price first,-0.67,-9.83,0.02,193.66,-0.67,-9.81,0.02,194.05
+Funded Family One | Velocity | 150K,the bar's worst price first,-0.64,-13.51,0.02,309.31,-0.64,-13.51,0.02,309.31
+FuturesElite | Nitro | 25K,the bar's worst price first,1.19,9.47,0.13,514.06,1.19,9.47,0.13,514.06
+FuturesElite | Nitro | 50K,the bar's worst price first,1.63,17.46,0.1,853.27,1.63,17.46,0.1,853.27
+FuturesElite | Nitro | 100K,the bar's worst price first,1.02,19.97,0.09,1352.71,1.02,19.97,0.09,1352.71
+FuturesElite | Nitro | 150K,the bar's worst price first,0.87,23.77,0.09,1760.47,0.87,23.77,0.09,1760.47
+OneUp | 10 days | 25K,the bar's worst price first,5.63,30.53,0.13,1444.25,5.63,30.53,0.13,1444.25
+OneUp | 10 days | 50K,the bar's worst price first,6.42,46.49,0.1,2168.98,6.42,46.49,0.1,2168.98
+OneUp | 10 days | 100K,the bar's worst price first,2.81,48.91,0.08,2815.72,2.81,48.91,0.08,2815.72
+OneUp | 10 days | 150K,the bar's worst price first,3.41,70.03,0.08,3855.5,3.41,70.02,0.08,3855.5
+"OneUp | Pro, 5 days | 25K",the bar's worst price first,3.31,31.11,0.13,1444.25,3.31,31.11,0.13,1444.25
+"OneUp | Pro, 5 days | 50K",the bar's worst price first,3.84,48.17,0.1,2168.98,3.84,48.16,0.1,2168.98
+"OneUp | Pro, 5 days | 100K",the bar's worst price first,1.54,44.91,0.08,2815.72,1.54,44.9,0.08,2815.72
+"OneUp | Pro, 5 days | 150K",the bar's worst price first,1.91,66.36,0.08,3855.5,1.91,66.36,0.08,3855.5
+Winbance | Flex | 15K,the bar's worst price first,-0.94,-4.22,0.01,14.43,-0.94,-4.18,0.01,14.93

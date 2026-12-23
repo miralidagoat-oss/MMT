@@ -1,0 +1,33 @@
+Your $1,000 plan, 36 months, 2,000 histories a part, after 30% tax, own money subtracted. better = the average not lower, the loss share at most 0.5 points higher, and an average 3% higher or a loss share 2 points lower. Every plan with two payout habits: its best choice for one account, and paid as soon as the firm allows (paid soon)
+
+design histories, the full edge
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+Lucid first, as now                                                       127,678   131,850  19.6%      -896   256,549   4,662   453   25.1%   5.6%     1.4 | average  +0.0%, loss  +0.0 -
+Boxcar from the first day                                                 204,780   205,978  12.9%      -917   403,173   5,192   360   16.8%   4.0%     1.5 | average +60.4%, loss  -6.7 better
+Lucid first, Boxcar from session 46 on (two months)                       201,657   202,660  14.1%      -905   402,787   4,822   397   18.6%   4.7%     1.4 | average +57.9%, loss  -5.5 better
+Lucid first, Boxcar from session 91 on (four months)                      199,262   197,598  15.0%      -907   401,791   4,844   402   20.2%   5.1%     1.4 | average +56.1%, loss  -4.6 better
+Lucid first, Boxcar from session 131 on (six months)                      194,699   194,518  15.6%      -909   397,731   4,844   402   21.3%   5.6%     1.4 | average +52.5%, loss  -4.0 better
+
+design histories, a quarter of the edge gone
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+Lucid first, as now                                                        57,302    18,300  40.1%      -914   165,382     858   805   44.5%   9.2%     1.7 | average  +0.0%, loss  +0.0 -
+Boxcar from the first day                                                  92,269    31,630  31.4%      -940   260,052   1,659   630   35.4%   6.9%     1.7 | average +61.0%, loss  -8.7 better
+Lucid first, Boxcar from session 46 on (two months)                        90,293    26,943  33.2%      -930   263,351   1,458   651   37.0%   7.8%     1.7 | average +57.6%, loss  -6.8 better
+Lucid first, Boxcar from session 91 on (four months)                       88,745    19,365  34.7%      -932   260,521   1,268   692   38.9%   8.4%     1.7 | average +54.9%, loss  -5.4 better
+Lucid first, Boxcar from session 131 on (six months)                       87,927    19,185  35.9%      -939   258,653   1,196   704   40.0%   9.1%     1.7 | average +53.4%, loss  -4.2 better
+
+confirmation histories, the full edge
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+Lucid first, as now                                                       121,758   122,690  15.7%      -888   243,281   5,524   402   19.6%   3.8%     1.3 | average  +0.0%, loss  +0.0 -
+Boxcar from the first day                                                 187,761   183,506  10.1%      -350   373,599   6,278   315   13.5%   2.4%     1.4 | average +54.2%, loss  -5.6 better
+Lucid first, Boxcar from session 46 on (two months)                       184,343   180,566  11.5%      -892   371,528   5,707   352   14.8%   2.8%     1.4 | average +51.4%, loss  -4.1 better
+Lucid first, Boxcar from session 91 on (four months)                      183,742   181,805  11.9%      -890   371,496   5,764   352   15.6%   3.2%     1.4 | average +50.9%, loss  -3.8 better
+Lucid first, Boxcar from session 131 on (six months)                      179,401   176,677  12.7%      -896   364,210   5,735   352   16.2%   3.8%     1.3 | average +47.3%, loss  -3.0 better
+
+confirmation histories, a quarter of the edge gone
+                                                                          average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+Lucid first, as now                                                        65,099    46,328  29.5%      -905   170,521   2,391   553   32.8%   6.0%     1.4 | average  +0.0%, loss  +0.0 -
+Boxcar from the first day                                                  99,716    62,869  22.1%      -931   259,938   3,035   450   25.2%   4.1%     1.5 | average +53.2%, loss  -7.4 better
+Lucid first, Boxcar from session 46 on (two months)                        96,674    56,894  22.9%      -916   259,178   2,796   487   26.2%   4.8%     1.4 | average +48.5%, loss  -6.5 better
+Lucid first, Boxcar from session 91 on (four months)                       95,623    52,770  24.8%      -916   258,084   2,751   503   28.0%   5.3%     1.4 | average +46.9%, loss  -4.7 better
+Lucid first, Boxcar from session 131 on (six months)                       94,214    51,528  25.2%      -921   255,544   2,786   503   28.8%   6.0%     1.4 | average +44.7%, loss  -4.2 better
