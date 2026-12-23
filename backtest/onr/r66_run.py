@@ -349,6 +349,12 @@ def months_row(z):
     return {f"{n}: {w}": round(v, 4) for n, c in STEP.items() for w, v in zip(("share", "average month", "typical month"), month(z[:, c]))}
 
 
+def a_month(z):
+    """what a month makes in year 1, 2 and 3: the average, and the typical history's"""
+    m = z[:, MONEY]
+    return {f"a month in year {i + 1}: {w}": round(float(f(q)) / 12, 1) for i, q in enumerate((m[:, 11], m[:, 23] - m[:, 11], m[:, 35] - m[:, 23])) for w, f in (("average", np.mean), ("typical", np.median))}
+
+
 def say_months(names, rows):
     """rows: {name: array}; a table of the months of STEPS"""
     say(f"{'':64s}" + "".join(f"{n:>23s}" for n in STEP))
@@ -361,25 +367,28 @@ def say_months(names, rows):
 
 
 def months(dd, gd, out, B):
-    """T3: the months at every firm alone, for its two starts of round 65; My Funded Futures' starts are picked again with today's rules"""
+    """T3: the months at every firm alone, for its two starts of round 65; the starts of the firms whose rules were corrected in this round are picked again"""
     prepare(dd, gd, out, B, V.EDGES[:1])
+    corrected = (*TRUSTED, "Apex")
     head(B)
     pick = {}
     for r in csv.DictReader(open(os.path.join(R65, "plan_alone.csv"))):
-        if r["pick"] and r["part"] == "design" and r["reading"] == "as stated" and not r["plan"].startswith("MyFundedFutures"):
+        if r["pick"] and r["part"] == "design" and r["reading"] == "as stated" and V.firm(r["plan"]) not in corrected:
             for w in r["pick"].split(" and "):
                 pick[V.firm(r["plan"]), w] = r["plan"], r["start"], r["habit"]
-    who = [(p, n, h) for p in firm_plans(("MyFundedFutures",)) for n in filter(V.affordable, V.sizes(p)) for h in V.habits(p, n)]
+    who = [(p, n, h) for p in firm_plans(corrected) for n in filter(V.affordable, V.sizes(p)) for h in V.habits(p, n)]
     lad = lambda k: dict({"Lucid": V.LUCID, "Topstep": V.TOPSTEP}[V.firm(k[0])], habit=k[2]) if k[1] in (V.LUCID["levels"][0], V.TOPSTEP["levels"][0]) and k[2] == "soon" else V.ladder(k[0], k[1], habit=k[2])      # noqa: E731
     z = run_all({k: ("full", "design", wide(V.alone(lad(k)))) for k in who + [("Lucid | Flex", V.LUCID["levels"][0], "soon")]})
     lo, av = (lambda k: (z[k][:, 0] < 0).mean()), (lambda k: z[k][:, 0].mean())                                           # noqa: E731
     limit = lo(("Lucid | Flex", V.LUCID["levels"][0], "soon")) + 0.005
-    ok = [k for k in who if lo(k) <= limit]
-    pick["MyFundedFutures", "safest"] = max(ok, key=av) if ok else min(who, key=lambda k: (lo(k), -av(k)))
-    pick["MyFundedFutures", "highest average"] = max(who, key=av)
+    for g in corrected:
+        mine = [k for k in who if V.firm(k[0]) == g]
+        ok = [k for k in mine if lo(k) <= limit]
+        pick[g, "safest"] = max(ok, key=av) if ok else min(mine, key=lambda k: (lo(k), -av(k)))
+        pick[g, "highest average"] = max(mine, key=av)
     assert len({g for g, _ in pick}) == 44
     z = run_all({(g, w, part): ("full", part, wide(V.alone(lad(k)))) for (g, w), k in pick.items() for part in PARTS})
-    V.write(out, "months.csv", [dict(firm=g, pick=w, start=pick[g, w][1], habit=pick[g, w][2], part=part, **figures(a), **months_row(a)) for (g, w, part), a in z.items()])
+    V.write(out, "months.csv", [dict(firm=g, pick=w, start=pick[g, w][1], habit=pick[g, w][2], part=part, **figures(a), **months_row(a), **a_month(a)) for (g, w, part), a in z.items()])
     say("T3, your $1,000 at one firm alone, nothing funded at the start, the full edge. For every step: the share of the histories that get there within 36 months, the average month of those that do, the month by which half of all are there")
     for w in ("safest", "highest average"):
         for part in PARTS[::-1]:
@@ -489,7 +498,7 @@ def road(dd, gd, out, B):
                 y = [m[:, 11], m[:, 23] - m[:, 11], m[:, 35] - m[:, 23]]
                 say(f"{n[:63]:64s}" + "".join(f"{q.mean() / 12:12,.0f} {np.median(q) / 12:10,.0f}" for q in y) + f"   after 1, 2, 3 years, average: " + ", ".join(f"{m[:, i].mean():,.0f}" for i in (11, 23, 35))
                     + "; typical: " + ", ".join(f"{np.median(m[:, i]):,.0f}" for i in (11, 23, 35)))
-                rows_.append(dict(plan=n, histories=h, edge=WORDS[e], **figures(z[n, h, e]), **months_row(z[n, h, e]),
+                rows_.append(dict(plan=n, histories=h, edge=WORDS[e], **figures(z[n, h, e]), **months_row(z[n, h, e]), **a_month(z[n, h, e]),
                                   **{f"{q}: {w}": round(v, 4) for q, c in WAY.items() for w, v in zip(("share", "average month", "typical month"), month(z[n, h, e][:, c]))},
                                   **{f"average after {i} months": round(float(m[:, i - 1].mean())) for i in (3, 6, 9, 12, 18, 24, 30, 36)},
                                   **{f"typical after {i} months": round(float(np.median(m[:, i - 1]))) for i in (3, 6, 9, 12, 18, 24, 30, 36)}))

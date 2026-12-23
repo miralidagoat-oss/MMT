@@ -81,16 +81,21 @@ table.w7{table-layout:auto}
 <p class="soft">Month 0 is now. The bar ends at the average month of the runs that get there; the number behind it says how many of 100 get there within three years. Dec 2019 to Nov 2026, the full edge.</p>
 <div class="road" id="road"></div>
 <p class="soft" style="margin-top:14px"><small>If a quarter of the edge is gone: first payout month @Q1@ (@Q1S@ of 100), $10,000 month @Q2@ (@Q2S@ of 100), $100,000 month @Q3@ (@Q3S@ of 100), and @QL@% end with a loss.</small></p>
+<h2>What an average month makes</h2>
+<p class="soft">With the new plan, after 30% tax and all evaluations paid. The middle run in brackets.</p>
+<table class="w7"><thead><tr><th>Edge</th><th class="n">Year 1</th><th class="n">Year 2</th><th class="n">Year 3</th></tr></thead><tbody>
+@MONTHS@
+</tbody></table>
 <h2>The plan, step by step</h2>
 <table class="w7"><thead><tr><th>Step</th><th>What to buy</th><th>When</th></tr></thead><tbody id="steps"></tbody></table>
-<p class="soft" style="margin-top:12px"><small>New are the last two Topstep steps: the static 100K and 150K instead of the monthly 50K and 150K. Their loss limit never follows your profit, they cost one payment, and they don't need the offer of doubled payouts that Topstep can end any day.</small></p>
+<p class="soft" style="margin-top:12px"><small>New are the last two Topstep steps: the static 100K and 150K instead of the monthly 50K and 150K. They cost one payment instead of one every month, their loss limit never follows your profit, and the opening-range trade stays off for good. Nothing changes until step 4.</small></p>
 <h2>The firms you can trust</h2>
 <p class="soft">Five questions, answered from the web on December 23. Trusted means: it pays at least $5 million a month by an outside count, it has at most 3 payout complaints per 1,000 payouts, and at least four of the five answers are yes.</p>
 <table><colgroup><col class="f"><col span="7"></colgroup><thead><tr><th>Firm</th><th class="n">Since</th><th class="n">Paid out a month</th><th class="n">Complaints per 1,000 payouts</th><th class="n">Trustpilot</th><th class="n">Yes</th><th class="n">$1,000 there alone</th><th class="n">Ends with a loss</th></tr></thead><tbody id="trust"></tbody></table>
 <h2>All 44 firms, month by month</h2>
-<p class="soft">Your $1,000 at that firm alone, nothing funded at the start, with the firm's safest account for this strategy. A month is the average of the runs that get there; in brackets how many of 100 do. Dec 2022 to Nov 2026.</p>
+<p class="soft">Your $1,000 at that firm alone, nothing funded at the start, with the firm's safest account for this strategy. From "First funded" on every column is the average month of the runs that get there; in brackets how many of 100 do. Dec 2022 to Nov 2026.</p>
 <div class="sort" role="group" aria-label="Sort the table"><button data-s="trust">Most trusted</button><button data-s="loss">Fewest losses</button><button data-s="avg">Best average</button><button data-s="pay">Most often paid</button></div>
-<table><colgroup><col class="f"><col span="8"></colgroup><thead><tr><th>Firm and account</th><th class="n">Three years, average</th><th class="n">Ends with a loss</th><th class="n">First funded</th><th class="n">First payout</th><th class="n">Own money back</th><th class="n">$10,000</th><th class="n">$30,000</th><th class="n">$100,000</th></tr></thead><tbody id="rows"></tbody></table>
+<table><colgroup><col class="f"><col span="9"></colgroup><thead><tr><th>Firm and account</th><th class="n">Three years, average</th><th class="n">A month, on average</th><th class="n">Ends with a loss</th><th class="n">First funded</th><th class="n">First payout</th><th class="n">Own money back</th><th class="n">$10,000</th><th class="n">$30,000</th><th class="n">$100,000</th></tr></thead><tbody id="rows"></tbody></table>
 <h2>What can go wrong</h2>
 <ul>
 @WRONG@
@@ -110,10 +115,10 @@ const LT=["Firm","Since","Paid out a month","Complaints per 1,000 payouts","Trus
 for(const d of D.filter(d=>d.t=="trusted").sort((a,b)=>a.loss-b.loss)){const f=el("td");f.append(link(d),el("small","soft",d.acc+", "+d.price));const c=[f,el("td","n",d.since),el("td","n","$"+d.paid+" million"),el("td","n",d.bad.toFixed(2)),el("td","n",d.score.toFixed(1)),el("td","n",d.yes+" of 5"),el("td","n",usd(d.avg)),el("td","n",d.loss.toFixed(1)+"%")];
 c[4].append(el("small","soft","from "+d.n.toLocaleString("en-US")));c[6].append(el("small","soft","2019-22: "+usd(d.old[0])));c[7].append(el("small","soft","2019-22: "+d.old[1].toFixed(1)+"%"));put($("#trust"),LT,c,d.g=="Lucid");
 const n=el("tr","note"),t=el("td","soft",d.note);t.colSpan=8;n.append(t);$("#trust").append(n)}
-const L=["Firm and account","Three years, average","Ends with a loss","First funded","First payout","Own money back","$10,000","$30,000","$100,000"],K={trusted:0,second:1,other:2},IX=[0,1,2,5,6,8];
+const L=["Firm and account","Three years, average","A month, on average","Ends with a loss","First funded","First payout","Own money back","$10,000","$30,000","$100,000"],K={trusted:0,second:1,other:2},IX=[0,1,2,5,6,8];
 const by={trust:(a,b)=>K[a.t]-K[b.t]||b.yes-a.yes||a.loss-b.loss,loss:(a,b)=>a.loss-b.loss,avg:(a,b)=>b.avg-a.avg,pay:(a,b)=>b.m[1][0]-a.m[1][0]};
 const show=k=>{const B=$("#rows");B.textContent="";[...D].sort(by[k]).forEach(d=>{const f=el("td");f.append(link(d)," ");if(d.t!="other")f.append(el("span","tag "+d.t,d.t=="trusted"?"trusted":"second group"));f.append(el("small","soft",d.acc+", "+d.price));if(d.note&&d.t!="trusted")f.append(el("small","soft",d.note));
-const c=[f,el("td","n",usd(d.avg)),el("td","n",d.loss.toFixed(1)+"%"),...IX.map(i=>{const [p,m]=d.m[i],t=el("td","n",m==null||p<1?"never":m.toFixed(1));if(m!=null&&p>=1)t.append(el("small","soft","("+p+")"));return t})];put(B,L,c,d.g=="Lucid")});
+const c=[f,el("td","n",usd(d.avg)),el("td","n",usd(Math.round(d.avg/36))),el("td","n",d.loss.toFixed(1)+"%"),...IX.map(i=>{const [p,m]=d.m[i],t=el("td","n",m==null||p<1?"never":m.toFixed(1));if(m!=null&&p>=1)t.append(el("small","soft","("+p+")"));return t})];put(B,L,c,d.g=="Lucid")});
 document.querySelectorAll(".sort button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s==k))};
 document.querySelectorAll(".sort button").forEach(b=>b.onclick=()=>show(b.dataset.s));show("trust");
 }</script></body></html>
@@ -144,6 +149,8 @@ if __name__ == "__main__":
              ("4. Bigger at Topstep", f"Topstep static 100K, {price('Topstep | static (Labs) | 100K')}. New.", "When five Lucid 50K accounts are open and $3,000 is spare."),
              ("5. Biggest at Lucid", f"Lucid Flex 150K, {price('Lucid | Flex | 150K')}", "When five Topstep 100K accounts are open and $5,400 is spare."),
              ("6. Biggest at Topstep", f"Topstep static 150K, {price('Topstep | static (Labs) | 150K')}. New.", "When five Lucid 150K accounts are open and $5,400 is spare.")]
+    cash = lambda r, y: f'<td class="n" data-l="Year {y}">{money(float(r[f"a month in year {y}: average"]))} <small class="soft">({money(float(r[f"a month in year {y}: typical"]))})</small></td>'      # noqa: E731
+    per_month = "\n".join(f'<tr><td data-l="Edge">{w}</td>' + "".join(cash(R[NEW, "all", e], y) for y in (1, 2, 3)) + "</tr>" for w, e in (("The full edge", FULL), ("A quarter gone", QUARTER), ("Half gone", HALF)))
     g = lambda who, when: pct(G[NEW, who, when, "confirmation", FULL])                                                    # noqa: E731
     ten = R[NEW, "10% missed", FULL]
     early = X["the new plan, Topstep calls you up after $10,000 paid", "all", FULL]
@@ -158,7 +165,7 @@ if __name__ == "__main__":
     s = PAGE
     for k, x in dict(CSS=css, AVG=money(float(new["average"])), AVG0=money(float(now["average"])), TYP=money(float(new["typical"])), TYP0=money(float(now["typical"])), LOSS=f"{pct(new):.1f}", LOSS0=f"{pct(now):.1f}", WORST="$1,000",
                      Q1=cell(q, "first payout")[1], Q1S=cell(q, "first payout")[0], Q2=cell(q, "$10,000")[1], Q2S=cell(q, "$10,000")[0], Q3=cell(q, "$100,000")[1], Q3S=cell(q, "$100,000")[0], QL=f"{pct(q):.0f}",
-                     WRONG="\n".join(f"<li>{x}</li>" for x in wrong)).items():
+                     MONTHS=per_month, WRONG="\n".join(f"<li>{x}</li>" for x in wrong)).items():
         s = s.replace(f"@{k}@", str(x))
     dump = lambda x: json.dumps(x, ensure_ascii=False).replace("<", "\\u003c")                                            # noqa: E731
     s = s.replace("@DATA@", dump(firms())).replace("@ROAD@", dump(road)).replace("@STEPS@", dump(steps))
