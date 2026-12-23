@@ -79,6 +79,366 @@
 0.0
 ]
 ],
+"MyFundedFutures | Builder | 25K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"MyFundedFutures | Builder | 50K": [
+[
+0.5,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"MyFundedFutures | Builder | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"MyFundedFutures | Builder | 150K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"MyFundedFutures | Rapid | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid end of day, daily limit | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid end of day, daily limit | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid end of day | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Rapid end of day | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Pro | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Pro | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"MyFundedFutures | Pro | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Tradeify | Select 40%, Flex payouts | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 40%, Flex payouts | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 40%, Flex payouts | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 40%, Flex payouts | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 30%, Flex payouts | 25K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 30%, Flex payouts | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 30%, Flex payouts | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 30%, Flex payouts | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 50%, Flex payouts | 50K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 50%, Flex payouts | 100K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 50%, Flex payouts | 150K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
+"Tradeify | Select 40%, daily payouts | 25K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Tradeify | Select 40%, daily payouts | 50K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Tradeify | Select 40%, daily payouts | 100K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Tradeify | Select 40%, daily payouts | 150K": [
+[
+null,
+0.0
+],
+[
+null,
+0.0
+]
+],
+"Tradeify | Growth Gauntlet | 10K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Tradeify | Growth Gauntlet | 25K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+0.5
+]
+],
+"Tradeify | Growth Gauntlet | 50K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+0.0
+]
+],
+"Tradeify | Growth Gauntlet | 100K": [
+[
+1.0,
+0.0
+],
+[
+1.0,
+0.0
+]
+],
+"Tradeify | Growth Gauntlet | 150K": [
+[
+1.0,
+1.0
+],
+[
+1.0,
+0.0
+]
+],
+"Tradeify | Select 300K | 300K": [
+[
+null,
+1.0
+],
+[
+null,
+1.0
+]
+],
 "MyFundedFutures | Rapid, daily limit | 25K": [
 [
 null,

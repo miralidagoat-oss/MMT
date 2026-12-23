@@ -72,6 +72,8 @@ first funded account, first payout, own money back, and the first day on which t
 For each: the **share** of histories that get there within 36 months, the **average month** of those that do, and the **typical month** (the month by which half of *all* histories are there; none if fewer than half are).
 An average month alone flatters a firm where most never get there, so the share always stands next to it.
 
+Added openly after T3 had been seen: the two starts of the four trusted firms also with a quarter and with half of the edge gone (`weaker`, information), to see whether the best of them stays the best when the edge is weaker.
+
 ## T4. If a firm disappears (information)
 After 3, 6, 12 and 24 months Lucid or Topstep closes or bans the trader: every account there and every unpaid profit is gone. If Topstep has not joined yet, it takes Lucid's place, with what is left of your $1,000. For the plan as it
 is, the new plan, and Lucid alone.

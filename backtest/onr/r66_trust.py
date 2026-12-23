@@ -15,7 +15,7 @@ FACTS = {
               "payouts refused for \"coordinated trading\", some of them couples on one home network."),
     "Tradeify": ("2024", 2024.5, "Florida", (42.8, 45.2), 2.21, 4.6, 8532, "", Y, Q, "Payouts can be counted on the blockchain. Its pages say both that a trading day runs from 6 PM and that nothing may be held overnight. A bot may be used there only if it is used nowhere else."),
     "MyFundedFutures": ("2023", 2023.5, "Dallas", (20.0, 35.7), 0.26, 4.9, 23832, "", Y, Y, "The fewest payout complaints and the best score of the big ones. Payouts can be counted on the blockchain. It may move you to a live account when it wants to."),
-    "Apex": ("2021", 2021.5, "Austin", (7.0, 17.8), 15.97, 4.2, 22371, "", Y, Y, "30 times as many payout complaints per payout as Topstep or Lucid. No bots."),
+    "Apex": ("2021", 2021.5, "Austin", (7.0, 17.8), 15.97, 4.2, 22371, "", Y, Y, "About 30 times as many payout complaints per payout as Topstep or Lucid. No bots."),
     "Take Profit Trader": ("2021", 2021.5, "Florida", (None, None), None, 4.4, 11646, "", Y, Y, "Nobody outside counts its payouts. The Better Business Bureau shows a \"pattern of complaints\" alert."),
     "Earn2Trade": ("2016", 2016.5, "Wyoming", (None, None), None, 4.5, 5180, "", Y, Y, "Nobody outside counts its payouts. Partner firms pay you. No trade copiers."),
     "OneUp": ("2017", 2017.5, "Delaware", (None, None), None, 4.7, 2867, "", Y, Y, "Nobody outside counts its payouts, and no page names the partners who pay you."),

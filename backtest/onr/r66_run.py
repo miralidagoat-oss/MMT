@@ -2,8 +2,8 @@
 """Round 66 (PREREG_R66.md): the best firm that can also be trusted, the new plan, and the months.
 
 usage: ONR_OD_K=0.05 python3 -I r66_run.py accounts DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]          (one account of every type that is new or corrected)
-       ONR_OD_K=0.05 python3 -I r66_run.py first|topstep|third|trusted|second|months|gone|road|extra DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]
-       (T0 whose account your own money buys, T1 the accounts at Topstep, T2 a third firm (or one group of them), T3 the months of all firms, T4 a firm disappears, T5 the road map, T6 near misses and earlier call-ups; `topstep` first)"""
+       ONR_OD_K=0.05 python3 -I r66_run.py first|topstep|third|trusted|second|months|weaker|gone|road|extra DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]
+       (T0 whose account your own money buys, T1 the accounts at Topstep, T2 a third firm (or one group of them), T3 the months of all firms and the trusted ones with a weaker edge, T4 a firm disappears, T5 the road map, T6 near misses and earlier call-ups; `topstep` first)"""
 import csv
 import json
 import os
@@ -67,7 +67,9 @@ SWAPS = (
     # a firm that calls its trader up after so many payouts in all (FP's last column)
     ("    life = np.zeros(NF)\n", "    life, paidn = np.zeros(NF), np.zeros(NF, np.int64)\n", 1),
     ("                        life[f] += amt\n", "                        life[f] += amt\n                        paidn[f] += 1\n", 1),
-    ("            if life[f] >= FP[f, 5]:\n", "            if life[f] >= FP[f, 5] or paidn[f] >= FP[f, 7]:\n                paidn[f] = 0\n", 1),
+    ("            if life[f] >= FP[f, 5]:\n", "            over = paidn[f] >= FP[f, 7]\n            if life[f] >= FP[f, 5] or over:\n", 1),
+    ("                gone[f] = FP[f, 6] >= 1e6\n", "                gone[f] = over or FP[f, 6] >= 1e6\n", 1),
+    ("            if ok[q] and joined[f] and level[f] == int(STEPS[q, 1])", "            if ok[q] and joined[f] and not gone[f] and level[f] == int(STEPS[q, 1])", 1),      # a firm that is gone takes no more steps
     # PRM[15] = the session on which firm PRM[16] disappears with every account; without Lucid, Topstep's accounts and rules go on in the first place
     ("        for f in range(NF):\n            if not onf[f] or gone[f]:\n                continue\n            # a passed evaluation",
      "        if PRM[15] > 0 and k - k0 == int(PRM[15]):\n            q = int(PRM[16])\n            two = FP[1, 0] < 1e8\n            for i in range(na):\n                if firm[i] == q:\n                    state[i] = 0\n"
@@ -89,7 +91,7 @@ def setup(firms, gone=None, after=None, **k):
     T, LV, ST, FP, p = V.setup(firms, **k)
     FP, p = np.c_[FP, np.full(4, 1e18)], np.r_[p, 0.0, 0.0]
     if after:
-        FP[2, 6], FP[2, 7] = 1e9, after
+        FP[2, 7] = after
     if gone:
         p[15], p[16] = gone
     return T, LV, ST, FP, p
@@ -402,6 +404,22 @@ def months(dd, gd, out, B):
     save(out, "months.txt")
 
 
+def weaker(dd, gd, out, B):
+    """T3's two starts of the trusted firms with a quarter and with half of the edge gone (information): is the best of them still the best?"""
+    prepare(dd, gd, out, B, V.EDGES)
+    old = {(r["firm"], r["pick"], r["part"]): r for r in csv.DictReader(open(os.path.join(out, "months.csv"))) if r["firm"] in W.TRUSTED}
+    own = {V.LUCID["levels"][0]: V.LUCID, V.TOPSTEP["levels"][0]: V.TOPSTEP}
+    lad = lambda n, h: dict(own[n], habit=h) if n in own and h == "soon" else V.ladder(n.rsplit(" | ", 1)[0], n, habit=h)      # noqa: E731
+    z = run_all({(*k, e): (e, k[2], wide(V.alone(lad(r["start"], r["habit"])))) for k, r in old.items() for e in ("full", "c25", "c50")})
+    say(f"T3 at the four trusted firms with a weaker edge; {B:,} histories a part, $1,000 at one firm alone, nothing funded at the start\n{HEAD}")
+    for (g, w, part, e), a in z.items():
+        f = figures(a)
+        assert e != "full" or all(abs(f[k] - float(old[g, w, part][k])) < 1e-3 for k in ("average", "typical", "loses")), (g, w, part)
+        say(line(f"{g}, {w}: {old[g, w, part]['start'].split(' | ', 1)[1]}, {part}, {WORDS[e]}", a))
+    V.write(out, "weaker.csv", [dict(firm=g, pick=w, start=old[g, w, p]["start"], habit=old[g, w, p]["habit"], part=p, edge=WORDS[e], **figures(a), **months_row(a), **a_month(a)) for (g, w, p, e), a in z.items()])
+    save(out, "weaker.txt")
+
+
 # ------------------------------------------------------------------------------------------------ the new plan
 def plans66(out):
     """{name: (the firms of the plan, what else setup() needs)}: as it is; new, with Topstep's part alone and with the trusted third firm if one passes; where the offer matters, with and without it"""
@@ -542,4 +560,4 @@ if __name__ == "__main__":
     assert E.OD_K == 0.05
     os.makedirs(sys.argv[4], exist_ok=True)
     B = int(sys.argv[5]) if len(sys.argv) > 5 else 6000 if sys.argv[1] == "accounts" else 2000
-    dict(accounts=accounts, first=first, topstep=topstep, third=third, trusted=lambda *a: third(*a, groups=(("trusted", TRUSTED),)), second=lambda *a: third(*a, groups=(("second", SECOND),)), months=months, gone=gone, road=road, extra=extra)[sys.argv[1]](*sys.argv[2:5], B)
+    dict(accounts=accounts, first=first, topstep=topstep, third=third, trusted=lambda *a: third(*a, groups=(("trusted", TRUSTED),)), second=lambda *a: third(*a, groups=(("second", SECOND),)), months=months, weaker=weaker, gone=gone, road=road, extra=extra)[sys.argv[1]](*sys.argv[2:5], B)

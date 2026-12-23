@@ -1,0 +1,1 @@
+plain Python against the fast version, account types 0::2, worst price of a bar after its best: 30 types, 24,000 accounts, 25,490 payouts, 0 differ

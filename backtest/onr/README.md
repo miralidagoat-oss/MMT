@@ -660,6 +660,10 @@ You asked how the strategy does at all other prop firms and which are the best. 
 futures prop firm whose rules could be read: 44 firms with Lucid and Topstep, 141 plans, 472 account types. Nothing in your plan, the indicator or the forward test changes. All firms on one page, to sort
 and read on a phone: `results_mnq_dec2/results_r65/all_firms.html`.
 
+**Corrected in round 66 (the same day).** At Tradeify and My Funded Futures an evaluation's loss limit never stops following the balance; the tables below let it stop at $100 above the start. So these two firms' rows are a little too good: per $1 of
+fees their accounts up to 50K make 0 to 3% less in 2022-26 (up to 8% less in 2019-22), the bigger ones 2 to 17% (up to 22%). Tradeify's 300K account also costs $399, not $368, and only three can be funded at once. Apex's rows are too low, because its
+fees fell in December (its best account: $12.64 per $1 of fees instead of $10.79). The order of the best firms and the verdict stay. Round 66's page has the corrected numbers: `results_mnq_dec2/results_r66/plan_and_firms.html`.
+
 ### The short answer
 
 - **One of 133 plans beats Lucid as your first purchase on paper: Boxcar's Flex 25K.** It has Lucid Flex's rules, costs $45 instead of $50.30 and allows five payouts an account. Bought first, 10.1% of the histories end with a

@@ -121,7 +121,7 @@ def plans(dd, gd, out, n, first=0, step=1):
                                  f"days {({k: (diary.get(k), v) for k, v in days.items() if diary.get(k) != v})}")
     s = (f"the business in plain Python against the fast version, round 66, setups {first}::{step}: {len(todo)} setups, {2 * n * len(todo):,} histories of 36 months, {cells:,} figures, {bad} histories differ "
          f"(steps seen: {', '.join(f'{k} {v}' for k, v in seen.items())}; a third firm called up for good {over}; a firm gone {gone})")
-    print(s, *lines[:12], sep="\n", flush=True)
+    print(s, *lines, sep="\n", flush=True)
     open(os.path.join(out, f"check_plans_{first}.txt"), "w").write(s + "\n")
     assert not bad
 

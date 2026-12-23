@@ -10,6 +10,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import r65_firms as F  # noqa: E402
 import r65_page as P5  # noqa: E402  (links and warnings of the firms; it reads its folder from sys.argv too)
+import r66_run  # noqa: E402, F401  (puts this round's corrected rules and prices into r65_firms)
 import r66_trust as W  # noqa: E402
 
 D = sys.argv[1]
@@ -40,11 +41,13 @@ def size(n):
 
 def firms():
     M, out = {(r["firm"], r["pick"], r["part"]): r for r in read("months.csv")}, []
+    weak = {r["firm"]: r for r in read("weaker.csv") if (r["pick"], r["part"], r["edge"]) == ("safest", "confirmation", QUARTER)}
     for g in W.FACTS:
         a, b, h = M[g, "safest", "confirmation"], M[g, "safest", "design"], M[g, "highest average", "confirmation"]
         since, year, place, paid, bad, score, n, hidden, us, way, note = W.FACTS[g]
-        out.append(dict(g=g, u=P5.LINK[g], t=W.group(g), yes=sum(W.answers(g)), acc=size(a["start"]), price=P5.price(F.TYPES[a["start"]]), avg=round(float(a["average"])), typ=round(float(a["typical"])),
-                        loss=round(100 * float(a["loses"]), 1), old=[round(float(b["average"])), round(100 * float(b["loses"]), 1)], m=[cell(a, s) for s in STEP],
+        out.append(dict(g=g, u=P5.LINK[g], t=W.group(g), yes=sum(W.answers(g)), acc=size(a["start"]), price=P5.price(F.TYPES[a["start"]]), avg=round(float(a["average"])), mo=round(float(a["average"]) / 36), typ=round(float(a["typical"])),
+                        loss=round(100 * float(a["loses"]), 1), old=[round(float(b["average"])), round(100 * float(b["loses"]), 1)],
+                        weak=[round(float(weak[g]["average"])), round(100 * float(weak[g]["loses"]), 1)] if g in weak else None, m=[cell(a, s) for s in STEP],
                         hi=[size(h["start"]), round(float(h["average"])), round(100 * float(h["loses"]), 1)] if h["start"] != a["start"] else None,
                         since=since, paid=max((x or 0) for x in paid) or None, bad=bad, score="hidden" if hidden else score, n=n, note=note))
     return out
@@ -88,10 +91,10 @@ table.w7{table-layout:auto}
 </tbody></table>
 <h2>The plan, step by step</h2>
 <table class="w7"><thead><tr><th>Step</th><th>What to buy</th><th>When</th></tr></thead><tbody id="steps"></tbody></table>
-<p class="soft" style="margin-top:12px"><small>New are the last two Topstep steps: the static 100K and 150K instead of the monthly 50K and 150K. They cost one payment instead of one every month, their loss limit never follows your profit, and the opening-range trade stays off for good. Nothing changes until step 4.</small></p>
+<p class="soft" style="margin-top:12px"><small>Once five Topstep accounts are open, up to ten may be open at each firm: five funded ones and five evaluations. New are steps 4 and 6: Topstep's static 100K and 150K instead of its monthly 50K and 150K. They cost one payment instead of one every month, their loss limit never follows your profit, and the opening-range trade stays off for good. Nothing changes until step 4. Step 7 is new too, and optional: with a quarter of the edge gone it makes the middle run worse (@Q7@ instead of @Q6@). So take it only if the strategy still does what it should by then.</small></p>
 <h2>The firms you can trust</h2>
-<p class="soft">Five questions, answered from the web on December 23. Trusted means: it pays at least $5 million a month by an outside count, it has at most 3 payout complaints per 1,000 payouts, and at least four of the five answers are yes.</p>
-<table><colgroup><col class="f"><col span="7"></colgroup><thead><tr><th>Firm</th><th class="n">Since</th><th class="n">Paid out a month</th><th class="n">Complaints per 1,000 payouts</th><th class="n">Trustpilot</th><th class="n">Yes</th><th class="n">$1,000 there alone</th><th class="n">Ends with a loss</th></tr></thead><tbody id="trust"></tbody></table>
+<p class="soft">Five questions, answered from the web on December 23. Trusted means: it pays at least $5 million a month by an outside count, it has at most 3 payout complaints per 1,000 payouts, and at least four of the five answers are yes. The last two columns: your $1,000 at that firm alone for three years, Dec 2022 to Nov 2026; "weaker" is with a quarter of the edge gone.</p>
+<table><colgroup><col style="width:21%"><col style="width:10%"><col style="width:12%"><col style="width:13%"><col style="width:10%"><col style="width:7%"><col style="width:14%"><col style="width:13%"></colgroup><thead><tr><th>Firm</th><th class="n">Since</th><th class="n">Paid out a month</th><th class="n">Complaints per 1,000 payouts</th><th class="n">Trustpilot</th><th class="n">Yes</th><th class="n">$1,000 there alone</th><th class="n">Ends with a loss</th></tr></thead><tbody id="trust"></tbody></table>
 <h2>All 44 firms, month by month</h2>
 <p class="soft">Your $1,000 at that firm alone, nothing funded at the start, with the firm's safest account for this strategy. From "First funded" on every column is the average month of the runs that get there; in brackets how many of 100 do. Dec 2022 to Nov 2026.</p>
 <div class="sort" role="group" aria-label="Sort the table"><button data-s="trust">Most trusted</button><button data-s="loss">Fewest losses</button><button data-s="avg">Best average</button><button data-s="pay">Most often paid</button></div>
@@ -112,13 +115,13 @@ s.textContent="month "+r.m.toFixed(1)+", "+r.p+" of 100";const right=r.m>20;if(r
 l.append(i,s);w.append(p,l);$("#road").append(w)}
 for(const s of STEPS)put($("#steps"),["Step","What to buy","When"],[el("td","",s[0]),el("td","",s[1]),el("td","",s[2])],0);
 const LT=["Firm","Since","Paid out a month","Complaints per 1,000 payouts","Trustpilot","Yes","$1,000 there alone","Ends with a loss"];
-for(const d of D.filter(d=>d.t=="trusted").sort((a,b)=>a.loss-b.loss)){const f=el("td");f.append(link(d),el("small","soft",d.acc+", "+d.price));const c=[f,el("td","n",d.since),el("td","n","$"+d.paid+" million"),el("td","n",d.bad.toFixed(2)),el("td","n",d.score.toFixed(1)),el("td","n",d.yes+" of 5"),el("td","n",usd(d.avg)),el("td","n",d.loss.toFixed(1)+"%")];
-c[4].append(el("small","soft","from "+d.n.toLocaleString("en-US")));c[6].append(el("small","soft","2019-22: "+usd(d.old[0])));c[7].append(el("small","soft","2019-22: "+d.old[1].toFixed(1)+"%"));put($("#trust"),LT,c,d.g=="Lucid");
+for(const d of D.filter(d=>d.t=="trusted").sort((a,b)=>b.avg-a.avg)){const f=el("td");f.append(link(d),el("small","soft",d.acc+", "+d.price));const c=[f,el("td","n",d.since),el("td","n","$"+d.paid+" million"),el("td","n",d.bad.toFixed(2)),el("td","n",d.score.toFixed(1)),el("td","n",d.yes+" of 5"),el("td","n",usd(d.avg)),el("td","n",d.loss.toFixed(1)+"%")];
+c[4].append(el("small","soft","from "+d.n.toLocaleString("en-US")));[["2019-22: ",d.old],["weaker: ",d.weak]].forEach(([w,x])=>{c[6].append(el("small","soft",w+usd(x[0])));c[7].append(el("small","soft",w+x[1].toFixed(1)+"%"))});put($("#trust"),LT,c,d.g=="Lucid");
 const n=el("tr","note"),t=el("td","soft",d.note);t.colSpan=8;n.append(t);$("#trust").append(n)}
 const L=["Firm and account","Three years, average","A month, on average","Ends with a loss","First funded","First payout","Own money back","$10,000","$30,000","$100,000"],K={trusted:0,second:1,other:2},IX=[0,1,2,5,6,8];
-const by={trust:(a,b)=>K[a.t]-K[b.t]||b.yes-a.yes||a.loss-b.loss,loss:(a,b)=>a.loss-b.loss,avg:(a,b)=>b.avg-a.avg,pay:(a,b)=>b.m[1][0]-a.m[1][0]};
+const by={trust:(a,b)=>K[a.t]-K[b.t]||b.yes-a.yes||(a.bad??99)-(b.bad??99)||a.loss-b.loss,loss:(a,b)=>a.loss-b.loss,avg:(a,b)=>b.avg-a.avg,pay:(a,b)=>b.m[1][0]-a.m[1][0]};
 const show=k=>{const B=$("#rows");B.textContent="";[...D].sort(by[k]).forEach(d=>{const f=el("td");f.append(link(d)," ");if(d.t!="other")f.append(el("span","tag "+d.t,d.t=="trusted"?"trusted":"second group"));f.append(el("small","soft",d.acc+", "+d.price));if(d.note&&d.t!="trusted")f.append(el("small","soft",d.note));
-const c=[f,el("td","n",usd(d.avg)),el("td","n",usd(Math.round(d.avg/36))),el("td","n",d.loss.toFixed(1)+"%"),...IX.map(i=>{const [p,m]=d.m[i],t=el("td","n",m==null||p<1?"never":m.toFixed(1));if(m!=null&&p>=1)t.append(el("small","soft","("+p+")"));return t})];put(B,L,c,d.g=="Lucid")});
+const c=[f,el("td","n",usd(d.avg)),el("td","n",usd(d.mo)),el("td","n",d.loss.toFixed(1)+"%"),...IX.map(i=>{const [p,m]=d.m[i],t=el("td","n",m==null||p<1?"never":m.toFixed(1));if(m!=null&&p>=1)t.append(el("small","soft","("+p+")"));return t})];put(B,L,c,d.g=="Lucid")});
 document.querySelectorAll(".sort button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s==k))};
 document.querySelectorAll(".sort button").forEach(b=>b.onclick=()=>show(b.dataset.s));show("trust");
 }</script></body></html>
@@ -133,6 +136,7 @@ if __name__ == "__main__":
     G = {(r["plan"], r["who"], r["when"], r["part"], r["edge"]): r for r in read("gone.csv")}
     choice = json.load(open(os.path.join(D, "topstep_choice.json")))["choice"]
     passes = json.load(open(os.path.join(D, "third_passes.json")))
+    assert passes["choice"][0] == "Tradeify | Select 300K" and passes["choice"][2] == 30000
     assert choice == "static 25K, then static 100K, static 150K" and W.TRUSTED == ("Topstep", "Lucid", "Tradeify", "MyFundedFutures"), "the words of the page must change"
     pct = lambda r: 100 * float(r["loses"])                                                                               # noqa: E731
     price = lambda n: P5.price(F.TYPES[n])                                                                                # noqa: E731
@@ -143,12 +147,15 @@ if __name__ == "__main__":
                                 ("$1,000 made", "$1,000", "", 1), ("$5,000 made", "$5,000", "", 1), ("$10,000 made", "$10,000", "", 1), ("$30,000 made", "$30,000", "", 1), ("$50,000 made", "$50,000", "", 1), ("$100,000 made", "$100,000", "", 1)):
         p, m, _ = cell(new, col)
         road.append(dict(n=name, s=sub, m=m, p=p, k=key))
-    steps = [("1. Now", f"Lucid Flex 25K, {price('Lucid | Flex | 25K')}", "One every 7 trading days from your own money, at most 19 ($1,000). After the first payout: whenever the business has $90 or more after 30% is set aside for tax."),
-             ("2. Topstep joins", f"Topstep static 25K, {price('Topstep | static (Labs) | 25K')}", "When five funded Lucid accounts are open at once."),
-             ("3. Bigger at Lucid", f"Lucid Flex 50K, {price('Lucid | Flex | 50K')}", "When five funded Topstep accounts are open and $3,000 is spare."),
+    steps = [("1. Now", f"Lucid Flex 25K, {price('Lucid | Flex | 25K')}", "One every 7 trading days from your own money, at most 19 ($1,000) and at most five open at once. After the first payout: from your payouts, whenever the business has $90 or more after 30% is set aside for tax."),
+             ("2. Topstep joins", f"Topstep static 25K, {price('Topstep | static (Labs) | 25K')}", "When five Lucid accounts are open. Evaluations count as open."),
+             ("3. Bigger at Lucid", f"Lucid Flex 50K, {price('Lucid | Flex | 50K')}", "When five Topstep accounts are open and $3,000 is spare."),
              ("4. Bigger at Topstep", f"Topstep static 100K, {price('Topstep | static (Labs) | 100K')}. New.", "When five Lucid 50K accounts are open and $3,000 is spare."),
              ("5. Biggest at Lucid", f"Lucid Flex 150K, {price('Lucid | Flex | 150K')}", "When five Topstep 100K accounts are open and $5,400 is spare."),
-             ("6. Biggest at Topstep", f"Topstep static 150K, {price('Topstep | static (Labs) | 150K')}. New.", "When five Lucid 150K accounts are open and $5,400 is spare.")]
+             ("6. Biggest at Topstep", f"Topstep static 150K, {price('Topstep | static (Labs) | 150K')}. New.", "When five Lucid 150K accounts are open and $5,400 is spare."),
+             ("7. Later, if you want", f"Tradeify Select 300K, {price('Tradeify | Select 300K | 300K')}, three at most. New.",
+              "Not before month 14, and only with $30,000 spare. Ask its support first, in writing: is a trade from 6:10 PM to 9:30 AM New York time allowed, and a bot that also trades at other firms? "
+              f"It takes the average to {money(float(R[NEW + ' and Tradeify, careful', 'all', FULL]['average']))} if Tradeify closes your accounts after ten payouts, which it may do.")]
     cash = lambda r, y: f'<td class="n" data-l="Year {y}">{money(float(r[f"a month in year {y}: average"]))} <small class="soft">({money(float(r[f"a month in year {y}: typical"]))})</small></td>'      # noqa: E731
     per_month = "\n".join(f'<tr><td data-l="Edge">{w}</td>' + "".join(cash(R[NEW, "all", e], y) for y in (1, 2, 3)) + "</tr>" for w, e in (("The full edge", FULL), ("A quarter gone", QUARTER), ("Half gone", HALF)))
     g = lambda who, when: pct(G[NEW, who, when, "confirmation", FULL])                                                    # noqa: E731
@@ -165,7 +172,7 @@ if __name__ == "__main__":
     s = PAGE
     for k, x in dict(CSS=css, AVG=money(float(new["average"])), AVG0=money(float(now["average"])), TYP=money(float(new["typical"])), TYP0=money(float(now["typical"])), LOSS=f"{pct(new):.1f}", LOSS0=f"{pct(now):.1f}", WORST="$1,000",
                      Q1=cell(q, "first payout")[1], Q1S=cell(q, "first payout")[0], Q2=cell(q, "$10,000")[1], Q2S=cell(q, "$10,000")[0], Q3=cell(q, "$100,000")[1], Q3S=cell(q, "$100,000")[0], QL=f"{pct(q):.0f}",
-                     MONTHS=per_month, WRONG="\n".join(f"<li>{x}</li>" for x in wrong)).items():
+                     Q6=money(float(q["typical"])), Q7=money(float(R[NEW + " and Tradeify, careful", "all", QUARTER]["typical"])), MONTHS=per_month, WRONG="\n".join(f"<li>{x}</li>" for x in wrong)).items():
         s = s.replace(f"@{k}@", str(x))
     dump = lambda x: json.dumps(x, ensure_ascii=False).replace("<", "\\u003c")                                            # noqa: E731
     s = s.replace("@DATA@", dump(firms())).replace("@ROAD@", dump(road)).replace("@STEPS@", dump(steps))

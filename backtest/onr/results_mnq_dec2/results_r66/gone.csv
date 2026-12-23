@@ -1,0 +1,93 @@
+plan,who,when,part,edge,average,typical,loses,worst,best,year1,own,used_up,never,pays
+the plan as it is,,never,design,the full edge,127678.4485,131850.1041,0.196,-896.4485,256549.2156,4661.5464,452.7,0.2505,0.056,1.4455
+the plan as it is,Lucid,month 3,design,the full edge,33387.6132,18595.6392,0.2475,-949.8377,89735.6999,2940.5513,951.2,0.5595,0.088,1.3798
+the plan as it is,Lucid,month 6,design,the full edge,35513.8624,21776.0886,0.2205,-914.183,90983.7207,3112.1886,930.1,0.4985,0.068,1.4126
+the plan as it is,Lucid,month 12,design,the full edge,41914.2393,31676.1579,0.2015,-896.5926,100792.9012,4277.245,930.1,0.4875,0.056,1.4455
+the plan as it is,Lucid,month 24,design,the full edge,78360.69,72020.2555,0.1955,-896.5152,173996.4964,4661.5464,925.6,0.408,0.056,1.4455
+the plan as it is,Topstep,month 3,design,the full edge,82110.004,80762.4764,0.1635,-893.3233,166976.2838,4267.5977,402.4,0.2105,0.056,1.4455
+the plan as it is,Topstep,month 6,design,the full edge,82024.6325,81496.34,0.1695,-893.9765,167516.7324,4278.0706,402.4,0.2185,0.056,1.4455
+the plan as it is,Topstep,month 12,design,the full edge,85308.9527,86431.931,0.185,-894.8518,176008.0179,4485.083,452.7,0.2435,0.056,1.4455
+the plan as it is,Topstep,month 24,design,the full edge,103922.4106,105592.3595,0.192,-896.531,212781.0841,4661.5464,452.7,0.2505,0.056,1.4455
+the new plan,,never,design,the full edge,145077.7385,151052.687,0.199,-897.6487,289000.3512,4529.9462,452.7,0.2535,0.056,1.4455
+the new plan,Lucid,month 3,design,the full edge,44344.2978,25325.7981,0.2495,-949.8377,119897.0814,2485.5358,951.2,0.55,0.088,1.3798
+the new plan,Lucid,month 6,design,the full edge,47860.5275,32272.6157,0.2215,-914.183,122881.0005,2657.3467,929.2,0.477,0.068,1.4126
+the new plan,Lucid,month 12,design,the full edge,54445.2235,44743.4787,0.202,-897.1529,132864.8742,4151.6255,929.2,0.468,0.056,1.4455
+the new plan,Lucid,month 24,design,the full edge,94563.4568,91190.8118,0.1955,-896.846,201880.0719,4529.9462,855.1,0.3935,0.056,1.4455
+the new plan,Topstep,month 3,design,the full edge,82110.004,80762.4764,0.1635,-893.3233,166976.2838,4267.5977,402.4,0.2105,0.056,1.4455
+the new plan,Topstep,month 6,design,the full edge,81922.2267,81470.8414,0.1695,-893.9765,166765.1391,4277.5223,402.4,0.2185,0.056,1.4455
+the new plan,Topstep,month 12,design,the full edge,85357.9312,85628.1512,0.186,-894.9288,176025.545,4376.5781,452.7,0.244,0.056,1.4455
+the new plan,Topstep,month 24,design,the full edge,110777.2027,110391.1049,0.195,-897.5333,227788.8183,4529.9462,452.7,0.253,0.056,1.4455
+Lucid alone,,never,design,the full edge,82359.1849,81305.3226,0.1605,-892.0497,166952.6454,4318.6934,402.4,0.2065,0.056,1.4455
+Lucid alone,Lucid,month 3,design,the full edge,835.7962,177.3,0.3785,-452.7,2943.9134,177.3,251.5,0.0,0.298,0.9198
+Lucid alone,Lucid,month 6,design,the full edge,2292.9683,1489.0788,0.2345,-563.0111,6203.0308,1489.0788,301.8,0.0,0.094,1.3798
+Lucid alone,Lucid,month 12,design,the full edge,6677.0376,4022.5429,0.193,-875.3641,17618.8055,4022.5429,352.1,0.143,0.056,1.4455
+Lucid alone,Lucid,month 24,design,the full edge,36390.1116,26743.9822,0.165,-891.8122,89725.6136,4318.6934,402.4,0.197,0.056,1.4455
+the plan as it is,,never,design,a quarter of the edge gone,57302.3589,18299.7521,0.4005,-914.3481,165381.9675,857.5562,804.8,0.4445,0.092,1.659
+the plan as it is,Lucid,month 3,design,a quarter of the edge gone,14626.2422,1903.1048,0.392,-977.7,52731.9696,832.4736,975.9,0.668,0.1305,1.5112
+the plan as it is,Lucid,month 6,design,a quarter of the edge gone,15668.3529,2028.4551,0.3685,-980.4,52332.3652,918.9892,952.1,0.605,0.1125,1.6097
+the plan as it is,Lucid,month 12,design,a quarter of the edge gone,17936.6573,2866.2545,0.388,-937.5951,59427.9759,591.0704,953.9,0.642,0.092,1.659
+the plan as it is,Lucid,month 24,design,a quarter of the edge gone,35225.5521,11234.9853,0.388,-916.8959,108731.1111,857.5562,955.7,0.614,0.092,1.659
+the plan as it is,Topstep,month 3,design,a quarter of the edge gone,37435.5425,12525.6167,0.3365,-913.5103,106410.2056,1632.8399,653.9,0.386,0.092,1.659
+the plan as it is,Topstep,month 6,design,a quarter of the edge gone,36620.2021,10497.9597,0.354,-914.3601,106134.767,1526.0695,704.2,0.3995,0.092,1.659
+the plan as it is,Topstep,month 12,design,a quarter of the edge gone,37913.7825,9409.7273,0.3695,-914.4814,110660.3556,874.3477,754.5,0.4175,0.092,1.659
+the plan as it is,Topstep,month 24,design,a quarter of the edge gone,46227.3352,11896.9882,0.3845,-914.7713,135356.5899,857.5562,754.5,0.4395,0.092,1.659
+the new plan,,never,design,a quarter of the edge gone,68311.2736,29151.1473,0.405,-914.5396,192191.0309,812.5052,804.8,0.4485,0.092,1.659
+the new plan,Lucid,month 3,design,a quarter of the edge gone,22065.9095,1643.0125,0.393,-977.7,78517.0702,832.4736,975.9,0.652,0.1305,1.5112
+the new plan,Lucid,month 6,design,a quarter of the edge gone,23181.4688,1707.329,0.37,-980.4,80023.6944,918.9892,952.1,0.5875,0.1125,1.6097
+the new plan,Lucid,month 12,design,a quarter of the edge gone,25924.0041,1859.9212,0.3925,-937.5951,85629.7059,564.804,953.0,0.614,0.092,1.659
+the new plan,Lucid,month 24,design,a quarter of the edge gone,44827.9836,15954.6381,0.3915,-916.0242,133076.8711,812.5052,955.7,0.593,0.092,1.659
+the new plan,Topstep,month 3,design,a quarter of the edge gone,37435.5425,12525.6167,0.3365,-913.5103,106410.2056,1632.8399,653.9,0.386,0.092,1.659
+the new plan,Topstep,month 6,design,a quarter of the edge gone,36628.8377,10497.9597,0.354,-914.3601,106134.767,1526.0695,704.2,0.3995,0.092,1.659
+the new plan,Topstep,month 12,design,a quarter of the edge gone,37838.205,9124.1339,0.3715,-914.5427,110741.9357,823.7948,754.5,0.421,0.092,1.659
+the new plan,Topstep,month 24,design,a quarter of the edge gone,51025.3635,14688.0364,0.3875,-914.5513,147687.8093,812.5052,779.65,0.4415,0.092,1.659
+Lucid alone,,never,design,a quarter of the edge gone,37985.6735,13347.7254,0.3345,-913.9111,106519.6971,1763.6301,653.9,0.3805,0.092,1.659
+Lucid alone,Lucid,month 3,design,a quarter of the edge gone,506.2698,147.0759,0.4575,-452.7,2067.3,147.0759,301.8,0.0,0.36,1.0184
+Lucid alone,Lucid,month 6,design,a quarter of the edge gone,1390.5595,682.099,0.34,-905.4,4358.5696,682.099,402.4,0.0,0.1385,1.5112
+Lucid alone,Lucid,month 12,design,a quarter of the edge gone,3490.8307,1656.9402,0.3575,-909.9353,10092.9774,1656.9402,452.7,0.2205,0.092,1.659
+Lucid alone,Lucid,month 24,design,a quarter of the edge gone,16693.3905,5103.5383,0.333,-913.7894,53808.731,1763.6301,653.9,0.358,0.092,1.659
+the plan as it is,,never,confirmation,the full edge,121757.5694,122690.2883,0.1565,-887.6398,243281.4847,5523.8551,402.4,0.1955,0.0375,1.2812
+the plan as it is,Lucid,month 3,confirmation,the full edge,33027.4111,21064.742,0.204,-922.6115,86340.23,4427.3086,951.2,0.563,0.0675,1.2484
+the plan as it is,Lucid,month 6,confirmation,the full edge,35602.571,24859.4277,0.169,-881.6547,89702.7542,4297.491,930.1,0.4965,0.044,1.2812
+the plan as it is,Lucid,month 12,confirmation,the full edge,42011.6976,34557.057,0.172,-880.8292,99318.7705,5300.4433,930.1,0.4885,0.0375,1.2812
+the plan as it is,Lucid,month 24,confirmation,the full edge,79352.6835,74641.9699,0.162,-889.5176,169745.5573,5523.8551,925.6,0.389,0.0375,1.2812
+the plan as it is,Topstep,month 3,confirmation,the full edge,75980.5346,73740.8377,0.127,-879.0,155341.8678,4915.7492,352.1,0.164,0.0375,1.2812
+the plan as it is,Topstep,month 6,confirmation,the full edge,77159.8184,75880.2454,0.133,-879.5588,156769.9468,4851.7396,352.1,0.172,0.0375,1.2812
+the plan as it is,Topstep,month 12,confirmation,the full edge,81389.8029,80819.148,0.146,-882.8643,168089.0853,5279.8307,402.4,0.1865,0.0375,1.2812
+the plan as it is,Topstep,month 24,confirmation,the full edge,99634.7379,99345.0453,0.1545,-886.4192,200930.8438,5523.8551,402.4,0.195,0.0375,1.2812
+the new plan,,never,confirmation,the full edge,139685.7428,140582.1228,0.1595,-889.4436,272263.8383,5375.0052,402.4,0.199,0.0375,1.2812
+the new plan,Lucid,month 3,confirmation,the full edge,46405.5049,32890.3004,0.2045,-922.6115,119226.9312,3641.289,951.2,0.5225,0.0675,1.2484
+the new plan,Lucid,month 6,confirmation,the full edge,50506.5362,40190.5547,0.169,-881.6547,123427.4143,3654.0555,928.3,0.471,0.044,1.2812
+the new plan,Lucid,month 12,confirmation,the full edge,56744.5618,48954.0126,0.1725,-881.1099,133917.7155,5006.919,928.3,0.453,0.0375,1.2812
+the new plan,Lucid,month 24,confirmation,the full edge,96324.9367,92654.0725,0.161,-889.7176,199321.0886,5375.0052,850.6,0.3705,0.0375,1.2812
+the new plan,Topstep,month 3,confirmation,the full edge,75980.5346,73740.8377,0.127,-879.0,155341.8678,4915.7492,352.1,0.164,0.0375,1.2812
+the new plan,Topstep,month 6,confirmation,the full edge,77189.1217,75880.2454,0.133,-879.5588,156792.851,4851.7396,352.1,0.172,0.0375,1.2812
+the new plan,Topstep,month 12,confirmation,the full edge,81345.2248,80203.7203,0.148,-883.1916,169458.1225,5110.7747,402.4,0.1875,0.0375,1.2812
+the new plan,Topstep,month 24,confirmation,the full edge,107168.6714,106542.7348,0.1565,-889.4436,216262.3827,5375.0052,402.4,0.197,0.0375,1.2812
+Lucid alone,,never,confirmation,the full edge,76308.5419,73672.3691,0.1265,-879.0,155507.4724,4954.9776,352.1,0.1625,0.0375,1.2812
+Lucid alone,Lucid,month 3,confirmation,the full edge,1009.5561,397.8093,0.339,-452.7,3380.1526,397.8093,251.5,0.0,0.251,0.9198
+Lucid alone,Lucid,month 6,confirmation,the full edge,2653.3368,1716.096,0.202,-490.0426,7032.535,1716.096,301.8,0.0,0.06,1.2484
+Lucid alone,Lucid,month 12,confirmation,the full edge,7266.182,4674.7568,0.168,-642.6541,19184.6824,4674.7568,352.1,0.108,0.0375,1.2812
+Lucid alone,Lucid,month 24,confirmation,the full edge,36390.9613,26606.8534,0.1305,-879.0,87772.9022,4954.9776,352.1,0.158,0.0375,1.2812
+the plan as it is,,never,confirmation,a quarter of the edge gone,65098.8213,46328.0069,0.295,-905.2662,170521.3586,2390.786,553.3,0.3275,0.06,1.4455
+the plan as it is,Lucid,month 3,confirmation,a quarter of the edge gone,15891.8714,4093.6664,0.32,-977.7,50126.1898,1901.8696,952.1,0.6345,0.1075,1.2812
+the plan as it is,Lucid,month 6,confirmation,a quarter of the edge gone,17549.8293,4332.0033,0.288,-931.9557,54911.4427,1932.6141,952.1,0.582,0.076,1.4126
+the plan as it is,Lucid,month 12,confirmation,a quarter of the edge gone,21108.8289,6772.3849,0.2885,-907.6482,64177.3246,2203.6713,952.1,0.5995,0.06,1.4455
+the plan as it is,Lucid,month 24,confirmation,a quarter of the edge gone,41979.7146,25442.3925,0.2845,-905.9243,113017.6121,2390.786,952.1,0.541,0.06,1.4455
+the plan as it is,Topstep,month 3,confirmation,a quarter of the edge gone,42788.1181,29133.8267,0.2395,-905.1388,108914.9553,3134.7231,503.0,0.2775,0.06,1.4455
+the plan as it is,Topstep,month 6,confirmation,a quarter of the edge gone,42498.4313,27718.9605,0.246,-905.3755,110835.4422,3026.7438,503.0,0.2865,0.06,1.4455
+the plan as it is,Topstep,month 12,confirmation,a quarter of the edge gone,44913.873,28265.1044,0.263,-905.7778,120268.6011,2286.9105,503.0,0.3045,0.06,1.4455
+the plan as it is,Topstep,month 24,confirmation,a quarter of the edge gone,53896.6855,36176.192,0.281,-904.8529,141242.0491,2390.786,553.3,0.322,0.06,1.4455
+the new plan,,never,confirmation,a quarter of the edge gone,77990.526,57146.163,0.2995,-905.3543,203139.5052,2247.5034,553.3,0.332,0.06,1.4455
+the new plan,Lucid,month 3,confirmation,a quarter of the edge gone,22942.0443,3239.0224,0.3205,-977.7,76967.2801,1786.6622,952.1,0.625,0.1075,1.2812
+the new plan,Lucid,month 6,confirmation,a quarter of the edge gone,24822.4131,4107.3898,0.289,-931.9557,80369.8899,1825.7168,951.2,0.5625,0.076,1.4126
+the new plan,Lucid,month 12,confirmation,a quarter of the edge gone,30215.7516,8238.3888,0.2905,-907.6482,92107.477,2105.8097,952.1,0.5765,0.06,1.4455
+the new plan,Lucid,month 24,confirmation,a quarter of the edge gone,53639.9272,36255.6816,0.2905,-905.3833,140578.9446,2247.5034,951.65,0.527,0.06,1.4455
+the new plan,Topstep,month 3,confirmation,a quarter of the edge gone,42788.1181,29133.8267,0.2395,-905.1388,108914.9553,3134.7231,503.0,0.2775,0.06,1.4455
+the new plan,Topstep,month 6,confirmation,a quarter of the edge gone,42497.3916,27757.6226,0.246,-905.3755,110835.4422,3026.7438,503.0,0.2865,0.06,1.4455
+the new plan,Topstep,month 12,confirmation,a quarter of the edge gone,44941.9662,28227.4019,0.264,-905.7169,120232.3985,2104.4384,503.0,0.306,0.06,1.4455
+the new plan,Topstep,month 24,confirmation,a quarter of the edge gone,58809.7878,39651.2416,0.2875,-905.2254,151830.7322,2247.5034,553.3,0.329,0.06,1.4455
+Lucid alone,,never,confirmation,a quarter of the edge gone,42908.0836,29347.7502,0.236,-905.3757,108957.5274,3266.1704,452.7,0.2725,0.06,1.4455
+Lucid alone,Lucid,month 3,confirmation,a quarter of the edge gone,728.4011,177.3,0.3935,-452.7,2712.8304,177.3,251.5,0.0,0.291,0.9198
+Lucid alone,Lucid,month 6,confirmation,a quarter of the edge gone,1851.4915,984.6,0.2775,-575.9736,5271.8565,984.6,352.1,0.0,0.0925,1.3798
+Lucid alone,Lucid,month 12,confirmation,a quarter of the edge gone,4757.2057,2916.0458,0.2705,-885.359,12805.435,2916.0458,402.4,0.163,0.06,1.4455
+Lucid alone,Lucid,month 24,confirmation,a quarter of the edge gone,20877.4787,9825.1663,0.234,-902.9,60838.3408,3266.1704,452.7,0.261,0.06,1.4455

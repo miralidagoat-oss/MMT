@@ -1,0 +1,50 @@
+T3 at the four trusted firms with a weaker edge; 2,000 histories a part, $1,000 at one firm alone, nothing funded at the start
+                                                                                              average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+Lucid, highest average: Flex | 50K, design, the full edge                                      86,026    92,235  32.5%      -970   185,085   4,716   794   44.0%  15.4%     1.8
+Lucid, highest average: Flex | 50K, design, a quarter of the edge gone                         47,634    21,142  44.5%      -970   132,002   2,470   970   54.3%  19.2%     1.9
+Lucid, highest average: Flex | 50K, design, half of the edge gone                              22,585      -900  59.5%      -970    81,436    -364   970   66.5%  23.6%     1.9
+Lucid, highest average: Flex | 50K, confirmation, the full edge                                74,607    74,384  30.4%      -970   164,550   4,727   794   43.2%  14.4%     1.7
+Lucid, highest average: Flex | 50K, confirmation, a quarter of the edge gone                   42,506    20,530  42.1%      -970   118,784   2,716   970   52.4%  18.6%     1.9
+Lucid, highest average: Flex | 50K, confirmation, half of the edge gone                        20,133      -904  60.7%      -970    76,659    -549   970   68.7%  24.1%     1.9
+Topstep, highest average: static (Labs) | 100K, design, the full edge                         162,439    37,667  41.9%      -995   473,823  15,871   995   92.7%  33.8%     1.6
+Topstep, highest average: static (Labs) | 100K, design, a quarter of the edge gone             89,407      -798  50.5%      -995   322,739    -798   995   95.5%  39.7%     1.6
+Topstep, highest average: static (Labs) | 100K, design, half of the edge gone                  44,704      -942  60.5%      -995   172,022    -942   995   98.0%  47.2%     1.7
+Topstep, highest average: static (Labs) | 100K, confirmation, the full edge                   126,386     1,205  49.5%      -995   416,015     571   995   92.5%  40.6%     1.6
+Topstep, highest average: static (Labs) | 100K, confirmation, a quarter of the edge gone       58,499      -982  60.8%      -995   234,874    -982   995   97.4%  49.2%     1.6
+Topstep, highest average: static (Labs) | 100K, confirmation, half of the edge gone            26,212      -995  68.5%      -995    99,817    -995   995   99.2%  55.2%     1.6
+Lucid, safest: Flex | 25K, design, the full edge                                               78,844    78,131  20.1%      -909   165,478   3,905   503   26.1%   8.3%     2.3
+Lucid, safest: Flex | 25K, design, a quarter of the edge gone                                  35,193     7,045  38.7%      -956   104,218   1,219   805   44.0%  12.3%     2.6
+Lucid, safest: Flex | 25K, design, half of the edge gone                                       11,535      -879  64.8%      -956    50,275    -483   956   68.0%  21.4%     2.8
+Lucid, safest: Flex | 25K, confirmation, the full edge                                         72,753    70,423  15.7%      -891   152,193   4,586   453   21.1%   5.5%     2.2
+Lucid, safest: Flex | 25K, confirmation, a quarter of the edge gone                            40,103    22,250  27.8%      -913   106,532   2,706   604   32.9%   8.6%     2.3
+Lucid, safest: Flex | 25K, confirmation, half of the edge gone                                 19,563     3,740  42.5%      -956    67,861     788   855   47.3%  12.8%     2.4
+Topstep, safest: static (Labs) | 25K, design, the full edge                                    31,132    14,652  27.6%      -975    86,155   3,471   975   85.4%  13.1%     2.3
+Topstep, safest: static (Labs) | 25K, design, a quarter of the edge gone                       13,757     1,623  41.9%      -975    50,595     920   975   93.4%  18.6%     2.5
+Topstep, safest: static (Labs) | 25K, design, half of the edge gone                             4,045      -896  61.2%      -975    14,842    -892   975   98.7%  28.9%     2.6
+Topstep, safest: static (Labs) | 25K, confirmation, the full edge                              30,402    17,051  23.3%      -975    84,739   4,998   975   86.9%  11.6%     2.2
+Topstep, safest: static (Labs) | 25K, confirmation, a quarter of the edge gone                 13,944     3,781  35.0%      -975    44,472   1,913   975   94.9%  17.4%     2.3
+Topstep, safest: static (Labs) | 25K, confirmation, half of the edge gone                       5,963       -25  50.1%      -975    20,241    -127   975   98.7%  25.0%     2.4
+Tradeify, safest: Miami static, daily limit | 10K, design, the full edge                       38,716    21,724  10.7%      -193   102,253   2,726   480   15.8%   3.4%     1.2
+Tradeify, safest: Miami static, daily limit | 10K, design, a quarter of the edge gone          27,204     7,516  17.2%      -896    83,609   1,993   560   23.6%   3.2%     1.2
+Tradeify, safest: Miami static, daily limit | 10K, design, half of the edge gone               16,610     3,900  28.5%      -932    57,581   1,379   720   35.4%   6.2%     1.4
+Tradeify, safest: Miami static, daily limit | 10K, confirmation, the full edge                 33,473    14,219  15.4%      -881    94,637   2,790   400   16.7%   1.9%     0.9
+Tradeify, safest: Miami static, daily limit | 10K, confirmation, a quarter of the edge gone    15,882     3,529  30.1%      -920    55,660   1,404   560   27.9%   3.5%     1.0
+Tradeify, safest: Miami static, daily limit | 10K, confirmation, half of the edge gone          4,921       645  47.1%      -934    13,975     -85   720   39.0%   5.2%     1.1
+Tradeify, highest average: Select 40%, Flex payouts | 50K, design, the full edge               86,925      -865  52.6%      -976   249,473    -309   976   68.6%  32.4%     1.7
+Tradeify, highest average: Select 40%, Flex payouts | 50K, design, a quarter of the edge go    41,511      -930  68.3%      -976   165,563    -910   976   79.0%  39.4%     1.7
+Tradeify, highest average: Select 40%, Flex payouts | 50K, design, half of the edge gone       17,011      -957  80.3%      -976    80,759    -945   976   87.2%  45.1%     1.9
+Tradeify, highest average: Select 40%, Flex payouts | 50K, confirmation, the full edge         72,381      -879  54.7%      -976   221,404    -854   976   70.6%  32.5%     1.7
+Tradeify, highest average: Select 40%, Flex payouts | 50K, confirmation, a quarter of the e    35,221      -929  68.5%      -976   145,774    -908   976   80.2%  38.5%     1.8
+Tradeify, highest average: Select 40%, Flex payouts | 50K, confirmation, half of the edge g    12,646      -963  83.6%      -976    57,168    -955   976   89.5%  46.3%     1.8
+MyFundedFutures, safest: Builder | 50K, design, the full edge                                   7,590     8,259  27.0%      -920    15,296   2,026   920    0.0%  21.8%     2.4
+MyFundedFutures, safest: Builder | 50K, design, a quarter of the edge gone                      4,264     4,144  41.0%      -920    11,346     247   920    0.0%  31.5%     2.6
+MyFundedFutures, safest: Builder | 50K, design, half of the edge gone                           1,925      -875  57.5%      -920     7,747    -879   920    0.0%  40.2%     2.6
+MyFundedFutures, safest: Builder | 50K, confirmation, the full edge                             6,384     7,232  32.6%      -920    13,894   1,444   920    0.0%  26.5%     2.4
+MyFundedFutures, safest: Builder | 50K, confirmation, a quarter of the edge gone                3,594     2,937  46.0%      -920    10,336    -400   920    0.0%  36.8%     2.6
+MyFundedFutures, safest: Builder | 50K, confirmation, half of the edge gone                     1,784      -888  57.8%      -920     7,396    -894   920    0.0%  43.8%     2.6
+MyFundedFutures, highest average: Rapid, daily limit | 50K, design, the full edge              26,550      -905  51.9%      -990    87,098   1,279   990   61.8%  26.9%     1.9
+MyFundedFutures, highest average: Rapid, daily limit | 50K, design, a quarter of the edge g    10,963      -953  72.2%      -990    49,057    -921   990   77.8%  36.2%     1.9
+MyFundedFutures, highest average: Rapid, daily limit | 50K, design, half of the edge gone       2,861      -973  86.5%      -990     5,797    -953   990   88.9%  41.6%     1.9
+MyFundedFutures, highest average: Rapid, daily limit | 50K, confirmation, the full edge        22,627      -944  67.2%      -990    91,239    -906   990   73.6%  33.7%     1.9
+MyFundedFutures, highest average: Rapid, daily limit | 50K, confirmation, a quarter of the     10,231      -974  80.7%      -990    45,453    -950   990   84.8%  42.4%     1.9
+MyFundedFutures, highest average: Rapid, daily limit | 50K, confirmation, half of the edge      3,282      -986  90.3%      -990      -788    -981   990   92.0%  48.3%     1.9
