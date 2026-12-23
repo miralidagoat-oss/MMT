@@ -2,8 +2,8 @@
 """Round 66 (PREREG_R66.md): the best firm that can also be trusted, the new plan, and the months.
 
 usage: ONR_OD_K=0.05 python3 -I r66_run.py accounts DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]          (one account of every type that is new or corrected)
-       ONR_OD_K=0.05 python3 -I r66_run.py first|topstep|third|months|gone|road|extra DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]
-       (T0 whose account your own money buys, T1 the accounts at Topstep, T2 a third firm, T3 the months of all firms, T4 a firm disappears, T5 the road map, T6 near misses and earlier call-ups; `topstep` first)"""
+       ONR_OD_K=0.05 python3 -I r66_run.py first|topstep|third|trusted|second|months|gone|road|extra DATA_DIR R59_DATA_DIR OUT_DIR [HISTORIES]
+       (T0 whose account your own money buys, T1 the accounts at Topstep, T2 a third firm (or one group of them), T3 the months of all firms, T4 a firm disappears, T5 the road map, T6 near misses and earlier call-ups; `topstep` first)"""
 import csv
 import json
 import os
@@ -45,7 +45,12 @@ for i, s in enumerate(F.K4):                                     # activation $7
 for n, x in APEX.items():
     assert set(x) <= set(F.TYPES[n]) and all(F.TYPES[n][k] != v or k == "price" for k, v in x.items()), n
     F.TYPES[n].update(x)
-NEW = [n for n in F.TYPES if n not in OLD or n in APEX]
+MOVED = [n for n, x in F.TYPES.items() if F.INFO[n]["firm"] in ("Tradeify", "MyFundedFutures") and "lock" not in x]
+for n in MOVED:                                                  # an evaluation's loss limit never stops following there; a funded account's stops at +$100, and at the first payout
+    F.TYPES[n].update(lock="never", flock=100)
+F.INFO["Tradeify | Select 300K | 300K"]["most"] = 3
+F.TYPES["Tradeify | Select 300K | 300K"]["price"] = 399          # $570 less December's 30%
+NEW = [n for n in F.TYPES if n not in OLD or n in APEX or n in MOVED]
 TRUSTED, SECOND = tuple(g for g in W.TRUSTED if g not in ("Lucid", "Topstep")), W.SECOND
 
 # ------------------------------------------------------------------------------------------------ the business with a calendar: when what happened, and firms that disappear
@@ -299,15 +304,18 @@ def chosen(out, reading):
 CAREFUL, NOON = "careful: called up after 10 payouts in all", "without the overnight trade"
 
 
-def third(dd, gd, out, B):
-    """T2: a third firm on top of T1's choice without the offer"""
+def third(dd, gd, out, B, groups=(("trusted", TRUSTED), ("second", SECOND))):
+    """T2: a third firm on top of T1's choice without the offer; `trusted` and `second` run one group each"""
     prepare(dd, gd, out, B)
     head(B)
     top = chosen(out, NONE_)
     base = {"": setup([V.LUCID, top])}
     say(f"T2, a third firm from month 14 on, bought only from money above $15,000 (or $30,000), on top of Lucid and Topstep ({', '.join(top['levels'])}); against exactly that without a third firm")
-    good, how_to = {}, {}
-    for group, firms in (("trusted", TRUSTED), ("second group", SECOND)):
+    file, how_to = os.path.join(out, "third_passes.json"), {}
+    good = json.load(open(file)) if os.path.exists(file) else {}
+    top_line = list(R.L)
+    for group, firms in groups:
+        R.L[:] = top_line
         makers, need = {}, {}
         for p in firm_plans(firms):
             for h in V.habits(p):
@@ -324,15 +332,16 @@ def third(dd, gd, out, B):
                     n = f"{V.ladder(p)['levels'][0]}{', paid soon' if h == 'soon' else ''}, ${cash:,.0f}"
                     makers[n], need[n], how_to[n] = make, tuple(reads), (p, h, cash)
         say(f"\n==== {group}: {len(firm_plans(firms))} plans, {len(makers)} setups")
-        z, good[group] = judged(base, makers, out, f"third_{group.split()[0]}", lambda n, need=need: need[n])
+        z, good[group] = judged(base, makers, out, f"third_{group}", lambda n, need=need: need[n])
         if group == "trusted":
             score = {n: np.mean([z["design", n, CAREFUL, e][:, 0].mean() for e in TWO]) for n in good[group]}
             best = max(score, key=lambda n: (score[n], how_to[n][2])) if score else None
             say("\nthe trusted third firm: " + (f"{best}" if best else "none passes"))
             for n in sorted(score, key=lambda n: -score[n]):
                 say(f"  {n:90s}{score[n]:10,.0f}")
-    json.dump(dict(good, choice=how_to[best] if best else None), open(os.path.join(out, "third_passes.json"), "w"), indent=0)
-    save(out, "third.txt")
+            good["choice"] = how_to[best] if best else None
+        json.dump(good, open(file, "w"), indent=0)
+        save(out, f"third_{group}.txt")
 
 
 # ------------------------------------------------------------------------------------------------ the months
@@ -524,4 +533,4 @@ if __name__ == "__main__":
     assert E.OD_K == 0.05
     os.makedirs(sys.argv[4], exist_ok=True)
     B = int(sys.argv[5]) if len(sys.argv) > 5 else 6000 if sys.argv[1] == "accounts" else 2000
-    dict(accounts=accounts, first=first, topstep=topstep, third=third, months=months, gone=gone, road=road, extra=extra)[sys.argv[1]](*sys.argv[2:5], B)
+    dict(accounts=accounts, first=first, topstep=topstep, third=third, trusted=lambda *a: third(*a, groups=(("trusted", TRUSTED),)), second=lambda *a: third(*a, groups=(("second", SECOND),)), months=months, gone=gone, road=road, extra=extra)[sys.argv[1]](*sys.argv[2:5], B)

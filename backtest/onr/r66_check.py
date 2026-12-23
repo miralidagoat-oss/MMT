@@ -40,13 +40,15 @@ def same(dd, gd, out):
             assert abs(round(v, 4) - w) < 1e-3 or (np.isnan(v) and np.isnan(w)), (s, p, e, k, v, w)
             n += 1
     alone = {(r["start"], r["habit"], r["part"]): r for r in csv.DictReader(open(os.path.join(Q.R65, "plan_alone.csv"))) if r["reading"] == "as stated"}
+    firms = set()
     for r in csv.DictReader(open(os.path.join(out, "months.csv"))):
         w = alone.get((r["start"], r["habit"], r["part"]))
-        if w and not r["start"].startswith("MyFundedFutures | Rapid |"):      # that plan has other rules since round 65
+        if w and not r["start"].startswith("MyFundedFutures | Rapid |") and r["start"] not in Q.NEW:      # those have other rules or fees since round 65
+            firms.add(r["firm"])
             for k in ("average", "typical", "loses", "worst", "best", "year1", "own", "used_up", "never"):
                 assert abs(float(r[k]) - float(w[k])) < 1e-3, (r["start"], r["part"], k, r[k], w[k])
                 n += 1
-    s = f"the plan as it is, and every firm alone, against round 65's files: {n:,} figures, 0 differ"
+    s = f"the plan as it is, and {len(firms)} firms alone, against round 65's files: {n:,} figures, 0 differ (left out, because their rules or fees were corrected: {', '.join(sorted({r['firm'] for r in csv.DictReader(open(os.path.join(out, 'months.csv')))} - firms))})"
     print(s)
     open(os.path.join(out, "check_same.txt"), "w").write(s + "\n")
 

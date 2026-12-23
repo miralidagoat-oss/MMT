@@ -10,9 +10,9 @@ import sys
 #        payout complaints per 1,000 payouts at PipBack, Trustpilot score, its reviews, what is wrong with that score or "", takes US residents, this way of trading fits its rules, what to know)
 Y, N, Q = True, False, None                                      # yes, no, no page says it clearly (counts as no)
 FACTS = {
-    "Topstep": ("2012", 2012, "Chicago", (97.5, 88.4), 0.51, 3.5, 15517, "", Y, Y, "The longest record: $1.45 billion paid in all. The low score is mostly about outages and rules, not about refused payouts."),
-    "Lucid": ("April 2025", 2025.3, "Delaware", (92.8, 91.1), 0.55, 4.5, 9410, "", Y, Y, "Your firm. Pays as much as Topstep, but is only 20 months old. Since August it has refused payouts for \"coordinated trading\", "
-              "some to couples on one home network."),
+    "Topstep": ("2012", 2012, "Chicago", (97.5, 88.4), 0.51, 3.5, 15517, "", Y, Y, "The longest record: $1.45 billion paid in all, by its own payout feed. The lowest score of the four, and outages late in 2025."),
+    "Lucid": ("April 2025", 2025.3, "Delaware", (92.8, 91.1), 0.55, 4.5, 9410, "", Y, Y, "Your firm. Pays as much as Topstep, by its own payout feed, but is only 20 months old. Since August traders report "
+              "payouts refused for \"coordinated trading\", some of them couples on one home network."),
     "Tradeify": ("2024", 2024.5, "Florida", (42.8, 45.2), 2.21, 4.6, 8532, "", Y, Q, "Payouts can be counted on the blockchain. Its pages say both that a trading day runs from 6 PM and that nothing may be held overnight. A bot may be used there only if it is used nowhere else."),
     "MyFundedFutures": ("2023", 2023.5, "Dallas", (20.0, 35.7), 0.26, 4.9, 23832, "", Y, Y, "The fewest payout complaints and the best score of the big ones. Payouts can be counted on the blockchain. It may move you to a live account when it wants to."),
     "Apex": ("2021", 2021.5, "Austin", (7.0, 17.8), 15.97, 4.2, 22371, "", Y, Y, "30 times as many payout complaints per payout as Topstep or Lucid. No bots."),
@@ -21,12 +21,12 @@ FACTS = {
     "OneUp": ("2017", 2017.5, "Delaware", (None, None), None, 4.7, 2867, "", Y, Y, "Nobody outside counts its payouts, and no page names the partners who pay you."),
     "TradeDay": ("2020", 2020.5, "Chicago", (0.94, None), None, 4.5, 1473, "", Y, Y, "Small. Three refused payouts among its newest reviews."),
     "Bulenox": ("2022", 2022.5, "Delaware", (None, None), None, 4.6, 1876, "", Y, Y, "Nobody outside counts its payouts."),
-    "BluSky": ("2022", 2022.5, "United States", (1.47, None), None, 4.6, 1038, "", Y, Y, "Small. At $10,000 of profit every funded account there closes for a review."),
+    "BluSky": ("2022", 2022.5, "Florida", (1.47, None), None, 4.6, 1038, "", Y, Y, "Small. At $10,000 of profit every funded account there closes for a review."),
     "Alpha Futures": ("2024", 2024.5, "United Kingdom", (0.59, None), None, 4.3, 6409, "", Y, Y, "In July it closed a plan and first called open payouts void. Eight refused payouts among its newest reviews. No bots."),
     "FundedNext": ("2025", 2025.0, "Dubai", (None, 15.4), None, 4.5, 87246, "", Q, Y, "The score is for the whole brand, mostly forex. No page says clearly that it takes US residents."),
     "FTMO Futures": ("August 2026", 2026.7, "Prague", (None, None), None, 4.8, 60649, "", Y, N, "An old, respected forex firm, but its futures accounts are four months old, and it forbids strategies that rely on overnight exposure."),
     "Top One Futures": ("March 2025", 2025.2, "?", (3.01, None), None, 4.8, 5999, "", Y, Y, "Young and still small."),
-    "UProfit": ("?", None, "Florida", (None, None), None, 3.3, 6560, "", Q, Y, "Seven refused payouts among its newest reviews."),
+    "UProfit": ("?", None, "Delaware", (None, None), None, 3.3, 6560, "", Q, Y, "Seven refused payouts among its newest reviews."),
     "Goat Funded Futures": ("2023", 2023.5, "?", (0.47, None), None, None, 188, "hidden", Q, Q, "Ten of about twenty visible reviews report a refused payout."),
     "Blue Guardian": ("?", None, "?", (2.67, None), None, None, 2182, "hidden", Y, Q, "Eight refused and seven late payouts among its newest reviews."),
     "FuturesElite": ("?", None, "?", (3.47, None), None, None, 439, "hidden", Y, Q, "Trustpilot says it put pressure on reviewers."),
@@ -40,7 +40,7 @@ FACTS = {
     "Funded Family One": ("?", None, "?", (0.70, None), None, 2.9, 3, "", Y, N, "Closes accounts for repeated all-or-nothing trades. No bots."),
     "DayTraders": ("?", None, "?", (0.48, None), None, 4.6, 569, "", Y, Q, ""),
     "Legends": ("December 2025", 2025.9, "?", (0.44, None), None, 3.8, 302, "", Y, Q, "Seven refused payouts among its newest reviews."),
-    "Funded Futures Network": ("2022", 2022.5, "United States", (0.13, None), None, 3.3, 590, "", Q, Q, "Eleven unpaid or late payouts among its newest reviews."),
+    "Funded Futures Network": ("2022", 2022.5, "New York", (0.13, None), None, 3.3, 590, "", Q, Q, "Eleven unpaid or late payouts among its newest reviews."),
     "Elite Trader Funding": ("?", None, "?", (0.03, None), None, 3.6, 1192, "", Q, Q, "Ten refused payouts among its newest reviews."),
     "TX3": ("August 2025", 2025.6, "?", (None, None), None, 2.9, 4295, "", Y, N, "About eight unpaid or refused payouts among its newest reviews."),
     "TradersLaunch": ("July 2024", 2024.5, "?", (None, None), None, 4.4, 84, "", Y, Q, ""),

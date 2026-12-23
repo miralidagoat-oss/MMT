@@ -1,10 +1,10 @@
 firm,group,yes,A,B,C,D,E,since,place,paid_month_pipback,paid_month_pickapropfirm,complaints_per_1000,trustpilot,reviews,us,this_trading,note
 MyFundedFutures,trusted,5,yes,yes,yes,yes,yes,2023,Dallas,20.0,35.7,0.26,4.9,23832,yes,yes,The fewest payout complaints and the best score of the big ones. Payouts can be counted on the blockchain. It may move you to a live account when it wants to.
-Topstep,trusted,4,yes,yes,yes,no,yes,2012,Chicago,97.5,88.4,0.51,3.5,15517,yes,yes,"The longest record: $1.45 billion paid in all. The low score is mostly about outages and rules, not about refused payouts."
-Lucid,trusted,4,no,yes,yes,yes,yes,April 2025,Delaware,92.8,91.1,0.55,4.5,9410,yes,yes,"Your firm. Pays as much as Topstep, but is only 20 months old. Since August it has refused payouts for ""coordinated trading"", some to couples on one home network."
+Topstep,trusted,4,yes,yes,yes,no,yes,2012,Chicago,97.5,88.4,0.51,3.5,15517,yes,yes,"The longest record: $1.45 billion paid in all, by its own payout feed. The lowest score of the four, and outages late in 2025."
+Lucid,trusted,4,no,yes,yes,yes,yes,April 2025,Delaware,92.8,91.1,0.55,4.5,9410,yes,yes,"Your firm. Pays as much as Topstep, by its own payout feed, but is only 20 months old. Since August traders report payouts refused for ""coordinated trading"", some of them couples on one home network."
 Tradeify,trusted,4,yes,yes,yes,yes,no,2024,Florida,42.8,45.2,2.21,4.6,8532,yes,unclear,Payouts can be counted on the blockchain. Its pages say both that a trading day runs from 6 PM and that nothing may be held overnight. A bot may be used there only if it is used nowhere else.
 Apex,second,4,yes,yes,no,yes,yes,2021,Austin,7.0,17.8,15.97,4.2,22371,yes,yes,30 times as many payout complaints per payout as Topstep or Lucid. No bots.
-BluSky,second,3,yes,no,no,yes,yes,2022,United States,1.47,,,4.6,1038,yes,yes,"Small. At $10,000 of profit every funded account there closes for a review."
+BluSky,second,3,yes,no,no,yes,yes,2022,Florida,1.47,,,4.6,1038,yes,yes,"Small. At $10,000 of profit every funded account there closes for a review."
 TradeDay,second,3,yes,no,no,yes,yes,2020,Chicago,0.94,,,4.5,1473,yes,yes,Small. Three refused payouts among its newest reviews.
 Alpha Futures,second,3,yes,no,no,yes,yes,2024,United Kingdom,0.59,,,4.3,6409,yes,yes,In July it closed a plan and first called open payouts void. Eight refused payouts among its newest reviews. No bots.
 Take Profit Trader,second,3,yes,no,no,yes,yes,2021,Florida,,,,4.4,11646,yes,yes,"Nobody outside counts its payouts. The Better Business Bureau shows a ""pattern of complaints"" alert."
@@ -15,7 +15,7 @@ FundedNext,other,2,no,yes,no,yes,no,2025,Dubai,,15.4,,4.5,87246,unclear,yes,"The
 Top One Futures,other,2,no,no,no,yes,yes,March 2025,?,3.01,,,4.8,5999,yes,yes,Young and still small.
 E8 Futures,other,1,yes,no,no,no,no,2021,Dallas,1.71,,,hidden,3311,yes,unclear,
 Goat Funded Futures,other,1,yes,no,no,no,no,2023,?,0.47,,,hidden,188,unclear,unclear,Ten of about twenty visible reviews report a refused payout.
-Funded Futures Network,other,1,yes,no,no,no,no,2022,United States,0.13,,,3.3,590,unclear,unclear,Eleven unpaid or late payouts among its newest reviews.
+Funded Futures Network,other,1,yes,no,no,no,no,2022,New York,0.13,,,3.3,590,unclear,unclear,Eleven unpaid or late payouts among its newest reviews.
 FTMO Futures,other,1,no,no,no,yes,no,August 2026,Prague,,,,4.8,60649,yes,no,"An old, respected forex firm, but its futures accounts are four months old, and it forbids strategies that rely on overnight exposure."
 TradersLaunch,other,1,yes,no,no,no,no,July 2024,?,,,,4.4,84,yes,unclear,
 Phoenix,other,1,yes,no,no,no,no,August 2023,?,,,,4.5,266,yes,unclear,
@@ -30,7 +30,7 @@ DayTraders,other,0,no,no,no,no,no,?,?,0.48,,,4.6,569,yes,unclear,
 Legends,other,0,no,no,no,no,no,December 2025,?,0.44,,,3.8,302,yes,unclear,Seven refused payouts among its newest reviews.
 Aqua Futures,other,0,no,no,no,no,no,?,?,0.08,,,hidden,590,yes,no,Its website is reported closed.
 Elite Trader Funding,other,0,no,no,no,no,no,?,?,0.03,,,3.6,1192,unclear,unclear,Ten refused payouts among its newest reviews.
-UProfit,other,0,no,no,no,no,no,?,Florida,,,,3.3,6560,unclear,yes,Seven refused payouts among its newest reviews.
+UProfit,other,0,no,no,no,no,no,?,Delaware,,,,3.3,6560,unclear,yes,Seven refused payouts among its newest reviews.
 The Trading Pit,other,0,no,no,no,no,no,?,?,,,,hidden,1102,yes,unclear,Four refused payouts among its newest reviews.
 FundedHero,other,0,no,no,no,no,no,?,?,,,,hidden,466,unclear,unclear,Nine refused payouts among its newest reviews.
 Shark,other,0,no,no,no,no,no,?,?,,,,hidden,,yes,unclear,Several customers report refused payouts.

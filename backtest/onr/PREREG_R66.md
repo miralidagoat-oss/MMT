@@ -30,6 +30,12 @@ shown too. The figures of the trackers for Topstep and Lucid come from the firms
 - Apex (added Dec 23 while T1 was running, before any run that contains Apex): its activation fee is now $79 (intraday) and $99 (end of day) instead of $89-159, and its 100K intraday evaluation $99 instead of $79. Its sale
   prices change almost every week. Its own choices are picked again on the design half.
 
+- Tradeify (added Dec 23 **after** T0 and the trusted part of T2 had given results, while checking the one account that had passed): four rule pages say that at most **three** Select 300K accounts can be funded at once (five stood
+  in the code), and two that it costs $570 (the homepage says $525); with December's 30% code that is $399 instead of $368. And at Tradeify the loss limit of an **evaluation** never stops following the balance; the code stopped it at
+  $100 above the start. My Funded Futures' pages describe that stop only for funded accounts, so it is taken out of its evaluations too. T0, the trusted part of T2, and these two firms' rows of T3 are run again with that; only the new
+  figures count. For the other firms where that stop was assumed (Apex, Blue Guardian, Boxcar, Bulenox, Elite Trader Funding, Funded Futures Network, FundedNext, Legends, Top One Futures) its effect on their best account is measured
+  (information). Lucid's evaluation does stop at $100 above the start, by its own rules.
+
 ## What stays
 Everything of round 65: the trades, sizes, costs, data, blocks of 20 sessions, design = Dec 2019 - Nov 2022, confirmation = Dec 2022 - Nov 2026, 36 months, 30% tax, own money subtracted and never more than $1,000, one funded
 Lucid 25K on the first day, 2,000 histories a part, both payout habits of every other firm, Topstep's call-up at $40,000, Lucid's accounts closed after the 4th payout.
