@@ -6,6 +6,12 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 64 (Dec 23 2026, for information): what makes more, and what costs the most.** Missed trades cost by far the most: one in ten takes
+  14% off the average 3 years, never being there in the morning takes all of it.
+  - The 7:30 AM orders must be in at 7:30: 35% of those trades fire within 5 minutes. When you are late, up to 15 minutes in the morning and an hour at 3:10 PM,
+    still take the trade, at the market price.
+  - Worth the most later: Topstep's daily limit from its 50K step on (+27%), the evaluation fees off your taxable income (+18%), and a third firm with Lucid's
+    rules, if the edge holds (+42%). A bot pays for itself if it saves you one trade in 38.
 - **Round 63 (Dec 22 2026): your $1,000. One Lucid 25K evaluation every 7 trading days, at most 19 from your own money, and payouts pay first.** 63
   other ways to use it were tested and none passes the rule; you chose payouts first, which missed it by a little.
   - Until the first payout nothing changes. After it, 30% of every payout goes aside for tax and the rest buys the next evaluation whenever it is
@@ -527,6 +533,7 @@ Some things I told you in chat since Dec 14, some website text and two firm rule
 | Place a buy and a sell stop at 7:30 AM every funded day (the first-hour breakout, "IB") | Both sides only when there was no 09:35 drive. On a drive day only the drive's side, and only if it still fits the day's $600 |
 | The funded account takes the drive on every drive day, and the first-hour trade too | On a fresh Lucid 25K at today's range (536 points a day) only **one** trade a day fits: the overnight trade if there is a signal, else the drive, else the first-hour orders |
 | The overnight trade is over the funded $600 budget "on most nights" right now | True for the sessions of Nov 23 to Dec 14, so through the evening of Sunday Dec 13 (range 629-770 points). Wrong on the day I said it (553 points, $553 of risk). The funded chart should show BUY on the evenings of Dec 14, 15 and 16 and SELL on Dec 21. If it doesn't, an input is off (see *Your trading day*) |
+| An entry that is minutes late: skip it | Up to 15 minutes late in the morning (an hour at 3:10 PM) take it at the market price, with the stop and the target measured from your own fill. After half an hour in the morning, skip it (found on Dec 23, see *Round 64*) |
 | Rest the pyramid's second contract as a stop order | Fine, but cancel it if the first contract is stopped. Once it fills, the stop covers both contracts, and the 0.25 ADR trail runs from the first entry on, not from the add |
 
 **Numbers that were off:**
@@ -594,6 +601,8 @@ sessions: 536 points after Dec 21, which is $1,073 on one MNQ.
   500-600 points: about 4 a week.
 - Everything must be closed by 1:45 PM PT (Lucid's rule). On half days there is no drive and no first-hour trade.
 - **Lucid's $600 daily loss limit** (the cheaper choice at checkout) equals this budget, so it costs you nothing.
+- **Late, or missed one?** Up to 15 minutes late in the morning (an hour at 3:10 PM) take it at the market price, with the stop and the target measured
+  from your own fill. The 7:30 AM orders must go in at 7:30: a third of them fire within 5 minutes (*Round 64*).
 - **Reminders for free:** phone alarms at 3:08 PM (Sunday to Thursday: the overnight trade) and, Monday to Friday, 6:28 AM
   (close it at 6:30), 6:33 AM (the drive), 7:28 AM (the first-hour orders), 9:58 AM (cancel the ones that haven't filled by
   10:00) and 12:58 PM (close everything at 1:00).
@@ -604,6 +613,124 @@ far" and "P&L right after your last payout" at 0 on a fresh account.
 
 **Holidays:** Thursday Dec 24 is a half day (futures close at 10:15 AM PT): no drive, no first hour. Friday Dec 25 is
 closed; trading is back Sunday Dec 27 at 3 PM PT. No session on the evening of Dec 31 and none on Jan 1; back Sunday Jan 3.
+
+## Round 64, for information: what makes more, and what costs the most (Dec 23 2026; `r64_levers.py` → `results_mnq_dec2/results_r64/`)
+
+You asked what I recommend for making more money. This takes the plan as it is (round 63: one Lucid 25K every 7 trading days, $1,000 of your own
+money at most, payouts first, Topstep's call-up on) and changes one thing at a time, on the same 2,000 histories of 36 months, so that a difference
+comes from the change and not from luck. After 30% tax, your own money subtracted. Nothing is judged here, and nothing in the plan changes.
+
+| Change, one at a time | Full edge: average | Typical | Loss | A quarter gone: average | Typical | Loss |
+|---|---|---|---|---|---|---|
+| **The plan as it is** | **$121,199** | **$119,737** | **17.8%** | **$60,206** | **$30,920** | **35.9%** |
+| You miss 5% of the trades | $112,468 (−7%) | $110,338 | 18.9% | $53,894 (−10%) | $17,410 | 37.9% |
+| You miss 10% of the trades | $104,811 (−14%) | $100,441 | 20.4% | $51,456 (−15%) | $14,913 | 39.1% |
+| You miss 20% of the trades | $87,281 (−28%) | $77,790 | 25.1% | $42,967 (−29%) | $5,381 | 42.6% |
+| You miss 30% of the trades | $71,605 (−41%) | $57,996 | 27.7% | $34,968 (−42%) | $3,374 | 46.4% |
+| You miss 50% of the trades | $41,903 (−65%) | $14,668 | 37.7% | $20,490 (−66%) | −$870 | 54.4% |
+| Never there at 3:10 PM | $113,216 (−7%) | $113,017 | 17.4% | $61,358 (+2%) | $39,400 | 33.1% |
+| Never there at 6:35 AM | $12,459 (−90%) | −$151 | 50.9% | $5,950 (−90%) | −$878 | 64.3% |
+| Never there at 7:30-10 AM | $52,321 (−57%) | $33,489 | 31.6% | $22,750 (−62%) | −$861 | 51.9% |
+| Never there at all in the morning | $1,151 (−99%) | −$392 | 70.5% | $437 (−99%) | −$573 | 79.3% |
+| You miss 10% of the trades, made up | $106,962 (−12%) | $104,183 | 20.2% | $52,046 (−14%) | $16,057 | 39.0% |
+| You miss 20% of the trades, made up | $92,912 (−23%) | $88,914 | 23.2% | $45,943 (−24%) | $8,377 | 41.2% |
+| You miss 30% of the trades, made up | $76,726 (−37%) | $62,081 | 26.2% | $38,421 (−36%) | $4,121 | 45.3% |
+| Never there at 3:10 PM, made up | $125,707 (+4%) | $126,011 | 15.0% | $64,257 (+7%) | $42,995 | 32.0% |
+| Never there at 6:35 AM, made up | $12,672 (−90%) | −$868 | 56.1% | $6,139 (−90%) | −$882 | 67.5% |
+| Every 6:35 AM trade 5 minutes late | $75,913 (−37%) | $63,184 | 28.2% | $30,804 (−49%) | −$867 | 52.1% |
+| Every 6:35 AM trade 10 minutes late | $81,047 (−33%) | $66,327 | 30.1% | $31,933 (−47%) | −$869 | 54.2% |
+| Every 6:35 AM trade 15 minutes late | $76,055 (−37%) | $57,049 | 32.5% | $29,713 (−51%) | −$868 | 53.1% |
+| Every 6:35 AM trade 30 minutes late | $26,738 (−78%) | −$871 | 55.9% | $7,523 (−88%) | −$890 | 77.6% |
+| Every 6:35 AM trade 60 minutes late | $7,512 (−94%) | −$889 | 77.2% | $697 (−99%) | −$900 | 93.2% |
+| An evaluation costs $71.86 | $98,861 (−18%) | $89,934 | 34.9% | $41,738 (−31%) | −$859 | 58.5% |
+| An evaluation costs $40.24 | $131,539 (+9%) | $129,050 | 9.6% | $68,741 (+14%) | $52,582 | 23.3% |
+| An evaluation costs $35.21 | $136,200 (+12%) | $132,495 | 5.5% | $73,490 (+22%) | $60,359 | 16.0% |
+| An evaluation costs $30.18 | $140,017 (+16%) | $136,196 | 3.2% | $77,822 (+29%) | $66,196 | 10.3% |
+| An evaluation costs $25.15 | $142,736 (+18%) | $137,491 | 1.2% | $81,612 (+36%) | $70,248 | 5.1% |
+| $1,500 of your own money at most | $130,090 (+7%) | $127,750 | 9.0% | $67,108 (+11%) | $48,764 | 23.6% |
+| $2,000 of your own money at most | $133,090 (+10%) | $129,187 | 4.5% | $70,199 (+17%) | $55,657 | 16.9% |
+| $3,000 of your own money at most | $134,245 (+11%) | $129,789 | 2.5% | $72,228 (+20%) | $58,069 | 10.7% |
+| Topstep's daily limit from the 50K step on | $153,887 (+27%) | $149,047 | 17.6% | $73,133 (+21%) | $27,722 | 36.4% |
+| 25% of a payout for tax instead of 30% | $139,196 (+15%) | $141,252 | 16.1% | $71,376 (+19%) | $46,706 | 33.4% |
+| A third firm with Lucid's rules from month 14 on, with $15,000 | $172,706 (+42%) | $164,804 | 19.2% | $80,105 (+33%) | $19,449 | 38.6% |
+| The daily limit, and you miss 10% of the trades | $130,796 (+8%) | $124,735 | 21.1% | $62,833 (+4%) | $10,660 | 39.1% |
+| The daily limit and a third firm | $203,134 (+68%) | $199,028 | 19.2% | $92,359 (+53%) | $16,116 | 40.0% |
+| The daily limit and $2,000 of your own money | $168,868 (+39%) | $161,997 | 4.5% | $85,163 (+41%) | $60,058 | 17.1% |
+| The evaluation fees come off your taxable income | $142,625 (+18%) | $146,615 | 10.8% | $76,824 (+28%) | $53,889 | 20.4% |
+
+In brackets: against the plan. Loss: the share of histories that end with less than was put in. The changes carry a sampling error of 1 to 3
+points, and all of them rest on the same seven years of prices.
+
+- **Missed trades cost the most.** There are three times a day (Pacific): 3:10 PM the overnight trade, 6:35 AM the drive, 7:30-10:00 AM the first
+  hour's orders. Miss one trade in ten at random and the average 3 years lose 14%; one in five, 28%. Without the first hour's orders it
+  is 57%, and whoever is never there in the morning keeps next to nothing (−$392 in the typical history). The 3:10 PM trade
+  matters least (−7% with the full edge, +2% with a quarter gone).
+- **Why so much?** The drive wins 28% of the time, and the best tenth of the drives makes more than twice all the money the drive makes: the other
+  nine tenths lose. Nobody knows in the morning which one it is.
+- **A missed trade doesn't use up the day.** An evaluation that missed its overnight trade can take the next morning's drive, and a funded account can
+  use the risk of the missed trade for the next one ("made up" in the table). That wins back 1 to 6 points. The indicator can't know that you missed it.
+- **The 3:10 PM trade stays, but it is the one to miss when you can't make all three.** Over all years it costs little to leave it out, but the halves of the data
+  disagree (below).
+- **A bot** costs about $65 to $95 a month. One missed trade in twenty costs $8,730 in the average 3 years ($6,312 with a quarter of the
+  edge gone), so a bot pays for itself if it saves you about one trade in 38.
+- **Keep every receipt.** If the evaluation fees come off your taxable income, the average rises by 18% (28% with a quarter gone). The plan
+  puts 30% of every payout aside and deducts nothing. Whether you can deduct them is a question for a tax professional, at the first payout.
+- **Topstep's daily loss limit from its 50K step on** (about month 9): +27% on average, +21% with a quarter gone, though the typical history
+  is a little lower there ($27,722 against $30,920).
+- **A third firm** (here an invented one with Lucid's accounts and rules, from month 14 on and with $15,000 in the business): +42% on average with the
+  full edge, but with a quarter gone the typical history falls from $30,920 to $19,449. Tradeify's own terms make less (round 60).
+- **A cheaper evaluation** is worth more than it looks, because $1,000 then buys more tries: at $40.24 instead of $50.30 9.6% of the histories end with
+  a loss instead of 17.8%, at $35.21 5.5%. On Dec 23 $50.30 (daily limit on, no code) was the lowest price found
+  ([ThePropFirmGuide](https://thepropfirmguide.com/lucid-trading/)); with the public codes it was $51.80 to $54.20
+  ([SpicyFutures](https://spicyfutures.com/lucidflex-promo-code/), [PropFirmTrader](https://propfirmtrader.com/offers/lucid-trading),
+  [DealPropFirm](https://dealpropfirm.com/december-deals), which also says that Lucid has no Christmas sale). Buying ahead in a sale has a limit: Lucid deletes an account
+  that hasn't made or lost at least $1 in a trade for 30 days ([Lucid](https://support.lucidtrading.com/en/articles/11404632-inactivity-policy)).
+- **More of your own money** makes a loss less likely, not smaller: with $2,000 4.5% of the histories end with one instead of 17.8% (a quarter gone: 16.9%
+  instead of 35.9%), but then up to $1,960 is gone instead of $955.
+
+**Does it hold in each half of the data?** Mostly. Only the 3:10 PM trade changes sides, and how much 5 minutes cost is uncertain (2,000 histories a half;
+trades missed at random on the real starts are the average of 20 draws):
+
+| Against the plan's average, full edge | Months from Dec 2019 to Nov 2022 | Months from Dec 2022 to Nov 2026 | The 205 real starts |
+|---|---|---|---|
+| You miss 10% of the trades | −17% | −15% | −22% |
+| Never there at 7:30-10 AM | −59% | −54% | −66% |
+| Never there at 3:10 PM | −34% | +11% | +3% |
+| The same, made up | −25% | +29% | −18% |
+| Every 6:35 AM trade 5 minutes late | −65% | −13% | −40% |
+| 30 minutes late | −70% | −84% | −98% |
+| Topstep's daily limit from the 50K step on | +30% | +22% | +28% |
+
+With a quarter of the edge gone the two halves say the same. The real starts are too few to say anything there (they even make more when trades are missed).
+
+**How late can you be?** (`r64_late.py`, 1-minute Nasdaq futures, Dec 2019 to Nov 2026; one MNQ at today's range of 536 points after costs, average a trade, for the
+7:30 AM orders average a day; the stop and the target are always measured from the price you get):
+
+| Late by | 3:10 PM, funded | 3:10 PM, evaluation | 6:35 AM, funded | 6:35 AM, evaluation | 7:30 AM orders: what already fired is skipped | what already fired is taken at the market price |
+|---|---|---|---|---|---|---|
+| On time | $30 | $27 | $61 | $32 | $31 | $31 |
+| 1 minute | $26 | $29 | $52 | $28 | $21 | $32 |
+| 5 minutes | $25 | $20 | $47 | $23 | $16 | $30 |
+| 15 minutes | $35 | $18 | $51 | $26 | $10 | $20 |
+| 30 minutes | $29 | $17 | $14 | $20 | $8 | $16 |
+| 60 minutes | $23 | $16 | $1 | $22 | $2 | $17 |
+
+- **3:10 PM:** up to an hour late hardly matters (no difference in the table is beyond chance).
+- **6:35 AM:** 1 to 15 minutes late costs the funded drive roughly a fifth, give or take as much; half an hour late leaves $14 of $61, an hour late nothing (both
+  beyond chance). The evaluation's bracket still makes $20 of $32 half an hour late. In the plan a fifth less a trade becomes a third less money, because
+  it grows on itself.
+- **7:30 AM:** 18% of these trades fire in the first minute and 35% in the first five, and they are at least as good as the rest. Orders that go in at 7:35 make half as
+  much. So have them ready at 7:29 and send them at 7:30 (on the days your panel shows them). If a level has already gone, a market order in that direction keeps nearly all of it. The
+  same in 2011-18, years that were never used for a setting: $16 a day at 5 minutes late, $22 with the market order, $24 on time.
+- **Don't wait for the old price.** A limit order at the price of 6:35 fills in 86% of the cases but misses the best days: $25 a trade at 5 minutes late, against
+  $47 at the market price.
+- **So, when you are late:** up to 15 minutes in the morning, up to an hour at 3:10 PM, take it at the market price with the stop and the target measured from your own
+  fill. After half an hour in the morning, skip it. On Dec 17 I said to skip an entry that is minutes late; that was wrong.
+
+**Checks:** 10 histories of each of the 34 ways at three sizes of the edge against a second version of the plan in plain Python, on the untouched data (150,960 figures,
+the day a second and a third firm join included): 0 differ. The plan as it is and Topstep's daily limit give round 63's published figures again. The late morning
+trades were run again on the plan's own 5-minute MNQ bars, the 7:30 AM orders with separate code: 5 minutes late $42 instead of $58 at 6:35 AM, and $14 instead of $29 a day
+at 7:30 AM, $28 with the market order.
 
 ## Round 63: the best way to use your $1,000 (Dec 22 2026; `PREREG_R63.md`, `r63_thousand.py`, `r63_check.py` → `results_mnq_dec2/results_r63/`)
 
@@ -5970,7 +6097,8 @@ before tax). The $98,883 above was too low. What was wrong with it:
 Checked and found right: an independent rewrite of the overnight trade matched the engine on all 636 trades at 0 and
 1 tick (1 tick costs $0.88 a trade at 1 MNQ, charged once; targets get none; stops are not slipped twice); the before-tax
 sum is 0.9 x payouts - every eval and monthly fee + own money, checked on rows; Topstep monthly fees are in. Late
-entries cost nothing: 1 and 5 minutes late, the price moved 0.78 and 1.14 points your way on average over 326 nights.
+entries cost little: 1 and 5 minutes late, the price had moved 0.78 and 1.14 points in the trade's direction on average over 326 nights,
+so away from you, about $2 a contract (corrected Dec 23 2026: this said "your way" and "cost nothing"). The morning trades are different, see round 64.
 Not checkable: real fills (there are no live fill records), and whether the edge holds.
 
 Step by step (3-year median):

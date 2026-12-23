@@ -1,0 +1,106 @@
+edge,change,average_usd,typical_usd,worst_tenth_usd,best_tenth_usd,loses_pct,never_paid_pct,first_payout_month,year1_usd,own_usd,fees_usd,more_on_average_usd,its_error_usd
+the full edge,the plan as it is,121199,119737,-894,245758,17.8,5.0,1.3,5204,402,83172,0,0
+the full edge,you miss 5% of the trades,112468,110338,-896,235011,18.9,5.3,1.4,4778,453,79546,-8730,1285
+the full edge,you miss 10% of the trades,104811,100441,-901,224252,20.4,6.0,1.4,4644,453,76684,-16388,1472
+the full edge,you miss 20% of the trades,87281,77790,-905,200156,25.1,6.7,1.6,3455,553,66203,-33918,1670
+the full edge,you miss 30% of the trades,71605,57996,-908,176336,27.7,7.8,1.6,3006,604,58556,-49593,1739
+the full edge,you miss 50% of the trades,41903,14668,-956,124268,37.7,12.2,2.1,776,805,33700,-79296,1924
+the full edge,never there at 3:10 PM,113216,113017,-896,226102,17.4,5.6,1.5,6087,402,69040,-7983,1791
+the full edge,never there at 6:35 AM,12459,-151,-956,47200,50.9,14.9,2.1,-134,956,15753,-108740,1970
+the full edge,never there at 7:30-10 AM,52321,33489,-916,137707,31.6,9.8,1.9,1346,654,39587,-68877,1640
+the full edge,never there at all in the morning,1151,-392,-956,5588,70.5,28.1,4.9,-385,654,1705,-120048,2066
+the full edge,"you miss 10% of the trades, made up",106962,104183,-900,225952,20.2,6.0,1.4,4716,453,78076,-14237,1484
+the full edge,"you miss 20% of the trades, made up",92912,88914,-904,206636,23.2,6.2,1.5,4208,503,70497,-28286,1703
+the full edge,"you miss 30% of the trades, made up",76726,62081,-909,183653,26.2,7.0,1.5,3127,553,63079,-44472,1823
+the full edge,"never there at 3:10 PM, made up",125707,126011,-886,244375,15.0,4.5,1.4,6561,402,81704,4508,1902
+the full edge,"never there at 6:35 AM, made up",12672,-868,-956,49679,56.1,14.1,1.7,-157,956,13221,-108527,1967
+the full edge,every 6:35 AM trade 5 minutes late,75913,63184,-911,186056,28.2,8.1,1.6,2949,604,75225,-45286,1657
+the full edge,every 6:35 AM trade 10 minutes late,81047,66327,-915,197733,30.1,9.8,1.5,2735,654,74682,-40152,1827
+the full edge,every 6:35 AM trade 15 minutes late,76055,57049,-956,191614,32.5,10.2,1.7,2401,654,70282,-45144,1896
+the full edge,every 6:35 AM trade 30 minutes late,26738,-871,-956,99045,55.9,14.4,1.9,7,956,18102,-94461,1975
+the full edge,every 6:35 AM trade 60 minutes late,7512,-889,-956,24795,77.2,20.5,1.9,-592,956,3892,-113687,1993
+the full edge,an evaluation costs $71.86,98861,89934,-934,235892,34.9,10.2,1.2,3398,790,77593,-22337,1190
+the full edge,an evaluation costs $40.24,131539,129050,3112,247993,9.6,2.7,1.4,5853,282,84426,10340,823
+the full edge,an evaluation costs $35.21,136200,132495,13719,248155,5.5,1.2,1.4,6386,246,84723,15002,962
+the full edge,an evaluation costs $30.18,140017,136196,25415,248018,3.2,0.4,1.4,6661,181,85178,18818,1047
+the full edge,an evaluation costs $25.15,142736,137491,37354,250295,1.2,0.1,1.4,6922,151,85397,21537,1092
+the full edge,"$1,500 of your own money at most",130090,127750,3776,247468,9.0,0.9,1.4,5448,402,84207,8892,781
+the full edge,"$2,000 of your own money at most",133090,129187,14111,247468,4.5,0.1,1.4,5448,402,84207,11891,869
+the full edge,"$3,000 of your own money at most",134245,129789,21017,247468,2.5,0.0,1.4,5448,402,84207,13046,892
+the full edge,Topstep's daily limit from the 50K step on,153887,149047,-895,319017,17.6,5.0,1.3,5064,402,108448,32688,974
+the full edge,25% of a payout for tax instead of 30%,139196,141252,-894,270995,16.1,5.0,1.3,6135,402,85721,17998,581
+the full edge,"a third firm with Lucid's rules from month 14 on, with $15,000",172706,164804,-898,367389,19.2,5.0,1.3,5204,453,122874,51508,1206
+the full edge,"the daily limit, and you miss 10% of the trades",130796,124735,-902,287402,21.1,6.0,1.4,4685,453,99184,9597,1734
+the full edge,the daily limit and a third firm,203134,199028,-898,438352,19.2,5.0,1.3,5064,453,148595,81936,1932
+the full edge,"the daily limit and $2,000 of your own money",168868,161997,15133,321960,4.5,0.1,1.4,5184,402,110275,47669,1325
+the full edge,the evaluation fees come off your taxable income,142625,146615,-217,273261,10.8,5.0,1.3,5204,402,83172,21426,240
+a quarter of the edge gone,the plan as it is,60206,30920,-916,169433,35.9,9.7,1.5,1578,704,66086,0,0
+a quarter of the edge gone,you miss 5% of the trades,53894,17410,-915,155223,37.9,9.7,1.6,1227,754,59421,-6312,1053
+a quarter of the edge gone,you miss 10% of the trades,51456,14913,-916,151960,39.1,9.9,1.6,1260,754,56797,-8749,1215
+a quarter of the edge gone,you miss 20% of the trades,42967,5381,-920,133414,42.6,10.0,1.8,834,905,44583,-17239,1333
+a quarter of the edge gone,you miss 30% of the trades,34968,3374,-956,115175,46.4,11.5,1.9,274,956,34701,-25238,1401
+a quarter of the edge gone,you miss 50% of the trades,20490,-870,-956,76869,54.4,16.9,2.2,-301,956,13499,-39715,1502
+a quarter of the edge gone,never there at 3:10 PM,61358,39400,-914,162600,33.1,9.3,1.6,2319,654,57555,1152,1487
+a quarter of the edge gone,never there at 6:35 AM,5950,-878,-956,22820,64.3,18.6,2.2,-397,956,7537,-54256,1545
+a quarter of the edge gone,never there at 7:30-10 AM,22750,-861,-956,81564,51.9,15.7,2.1,-221,956,13670,-37456,1314
+a quarter of the edge gone,never there at all in the morning,437,-573,-956,2578,79.3,33.1,5.0,-473,805,1459,-59769,1595
+a quarter of the edge gone,"you miss 10% of the trades, made up",52046,16057,-915,156516,39.0,9.4,1.6,1301,754,58594,-8159,1212
+a quarter of the edge gone,"you miss 20% of the trades, made up",45943,8377,-914,138052,41.2,8.9,1.7,1003,805,49453,-14263,1339
+a quarter of the edge gone,"you miss 30% of the trades, made up",38421,4121,-956,124953,45.3,10.5,1.8,497,905,40761,-21784,1412
+a quarter of the edge gone,"never there at 3:10 PM, made up",64257,42995,-913,167333,32.0,8.9,1.5,2509,604,68414,4051,1501
+a quarter of the edge gone,"never there at 6:35 AM, made up",6139,-882,-956,23292,67.5,19.0,1.7,-406,956,5517,-54066,1547
+a quarter of the edge gone,every 6:35 AM trade 5 minutes late,30804,-867,-956,109987,52.1,14.2,1.8,85,956,28938,-29402,1319
+a quarter of the edge gone,every 6:35 AM trade 10 minutes late,31933,-869,-956,117371,54.2,14.4,1.7,-76,956,20434,-28272,1427
+a quarter of the edge gone,every 6:35 AM trade 15 minutes late,29713,-868,-956,111697,53.1,15.0,2.0,-81,956,22791,-30492,1488
+a quarter of the edge gone,every 6:35 AM trade 30 minutes late,7523,-890,-956,23539,77.6,19.7,2.1,-527,956,4365,-52683,1536
+a quarter of the edge gone,every 6:35 AM trade 60 minutes late,697,-900,-956,-867,93.2,28.8,2.2,-879,956,2087,-59509,1569
+a quarter of the edge gone,an evaluation costs $71.86,41738,-859,-934,151340,58.5,17.2,1.4,-323,934,9178,-18468,946
+a quarter of the edge gone,an evaluation costs $40.24,68741,52582,-903,171928,23.3,5.6,1.7,2345,483,72544,8536,701
+a quarter of the edge gone,an evaluation costs $35.21,73490,60359,-911,174280,16.0,3.4,1.7,2762,352,74689,13285,811
+a quarter of the edge gone,an evaluation costs $30.18,77822,66196,-155,175379,10.3,1.6,1.8,3138,272,75469,17616,887
+a quarter of the edge gone,an evaluation costs $25.15,81612,70248,4050,177327,5.1,0.7,1.8,3498,226,76856,21407,924
+a quarter of the edge gone,"$1,500 of your own money at most",67108,48764,-1398,170987,23.6,2.8,1.7,1887,704,71560,6903,602
+a quarter of the edge gone,"$2,000 of your own money at most",70199,55657,-1885,172158,16.9,0.7,1.8,1888,704,72235,9994,691
+a quarter of the edge gone,"$3,000 of your own money at most",72228,58069,-372,173497,10.7,0.1,1.9,1888,704,72252,12022,725
+a quarter of the edge gone,Topstep's daily limit from the 50K step on,73133,27722,-916,211946,36.4,9.7,1.5,1497,704,77229,12927,752
+a quarter of the edge gone,25% of a payout for tax instead of 30%,71376,46706,-915,189380,33.4,9.7,1.5,2005,654,71394,11170,538
+a quarter of the edge gone,"a third firm with Lucid's rules from month 14 on, with $15,000",80105,19449,-916,244034,38.6,9.7,1.5,1578,754,81289,19899,885
+a quarter of the edge gone,"the daily limit, and you miss 10% of the trades",62833,10660,-916,190861,39.1,9.9,1.6,1253,754,63090,2627,1380
+a quarter of the edge gone,the daily limit and a third firm,92359,16116,-916,286705,40.0,9.7,1.5,1497,754,88286,32153,1402
+a quarter of the edge gone,"the daily limit and $2,000 of your own money",85163,60058,-1885,217432,17.1,0.7,1.8,1849,704,88965,24957,1071
+a quarter of the edge gone,the evaluation fees come off your taxable income,76824,53889,-754,196477,20.4,9.7,1.5,1578,704,66086,16619,282
+half of the edge gone,the plan as it is,22708,-876,-956,93698,60.8,14.0,1.8,-216,956,11000,0,0
+half of the edge gone,you miss 5% of the trades,22170,-878,-956,89129,61.0,14.8,1.8,-203,956,9765,-538,749
+half of the edge gone,you miss 10% of the trades,20124,-879,-956,84801,62.1,15.2,1.8,-238,956,8838,-2584,827
+half of the edge gone,you miss 20% of the trades,16589,-882,-956,70350,65.5,15.7,2.0,-394,956,6513,-6118,886
+half of the edge gone,you miss 30% of the trades,13662,-880,-956,57056,67.8,15.6,2.1,-459,956,5597,-9046,938
+half of the edge gone,you miss 50% of the trades,8197,-889,-956,35911,71.6,22.9,2.3,-655,956,3664,-14510,982
+half of the edge gone,never there at 3:10 PM,26116,-868,-956,95719,53.9,14.0,1.9,-139,956,18258,3409,994
+half of the edge gone,never there at 6:35 AM,2684,-887,-956,7704,75.2,23.2,2.4,-540,956,3764,-20024,991
+half of the edge gone,never there at 7:30-10 AM,8217,-886,-956,33644,71.3,20.0,2.2,-535,956,4044,-14490,888
+half of the edge gone,never there at all in the morning,74,-689,-956,564,84.3,38.4,5.2,-553,855,1207,-22633,1001
+half of the edge gone,"you miss 10% of the trades, made up",20805,-876,-956,83864,61.7,13.8,1.9,-181,956,10355,-1903,865
+half of the edge gone,"you miss 20% of the trades, made up",16973,-880,-956,73710,65.0,15.0,1.9,-333,956,7233,-5734,912
+half of the edge gone,"you miss 30% of the trades, made up",15125,-881,-956,61955,66.2,15.8,1.9,-419,956,6128,-7583,965
+half of the edge gone,"never there at 3:10 PM, made up",25157,-869,-956,95730,54.8,13.8,1.7,-82,956,18432,2449,1018
+half of the edge gone,"never there at 6:35 AM, made up",2029,-891,-956,4797,80.2,24.2,2.1,-590,956,3390,-20678,980
+half of the edge gone,every 6:35 AM trade 5 minutes late,8483,-888,-956,32050,76.8,19.3,2.1,-587,956,4053,-14225,891
+half of the edge gone,every 6:35 AM trade 10 minutes late,10025,-886,-956,44776,74.9,20.0,2.1,-529,956,4448,-12683,922
+half of the edge gone,every 6:35 AM trade 15 minutes late,8862,-890,-956,36711,76.8,20.2,2.2,-581,956,4089,-13846,929
+half of the edge gone,every 6:35 AM trade 30 minutes late,1418,-894,-956,433,89.8,24.0,2.3,-818,956,2776,-21290,976
+half of the edge gone,every 6:35 AM trade 60 minutes late,-810,-907,-956,-875,98.8,38.9,2.5,-897,956,1408,-23518,1003
+half of the edge gone,an evaluation costs $71.86,13213,-879,-934,62186,79.1,23.4,1.4,-857,934,3425,-9494,656
+half of the edge gone,an evaluation costs $40.24,28446,2654,-915,100803,46.1,9.2,1.9,331,885,34822,5738,519
+half of the edge gone,an evaluation costs $35.21,31749,5182,-925,103364,36.8,6.1,2.1,776,669,44209,9041,603
+half of the edge gone,an evaluation costs $30.18,35924,10016,-923,109442,25.9,3.2,2.2,1169,483,50806,13216,682
+half of the edge gone,an evaluation costs $25.15,39087,15213,-899,112827,16.4,1.8,2.2,1486,352,53805,16380,731
+half of the edge gone,"$1,500 of your own money at most",26820,822,-1413,99957,49.1,5.3,2.1,-63,1408,33338,4112,414
+half of the edge gone,"$2,000 of your own money at most",29293,3807,-1909,102324,40.4,1.8,2.2,-50,1408,40338,6586,508
+half of the edge gone,"$3,000 of your own money at most",31114,6137,-2887,102368,31.4,0.3,2.3,-50,1408,42349,8406,538
+half of the edge gone,Topstep's daily limit from the 50K step on,27355,-877,-956,111437,61.8,14.0,1.8,-216,956,11265,4647,510
+half of the edge gone,25% of a payout for tax instead of 30%,28704,-871,-956,107657,56.6,14.0,1.8,-101,956,15757,5997,432
+half of the edge gone,"a third firm with Lucid's rules from month 14 on, with $15,000",28431,-879,-956,120435,65.5,14.0,1.8,-216,956,11000,5723,522
+half of the edge gone,"the daily limit, and you miss 10% of the trades",24208,-879,-956,103484,62.5,15.2,1.8,-239,956,8816,1501,961
+half of the edge gone,the daily limit and a third firm,32667,-879,-956,134573,66.4,14.0,1.8,-216,956,11265,9959,868
+half of the edge gone,"the daily limit and $2,000 of your own money",35035,2997,-1909,127056,41.9,1.8,2.2,-51,1408,42254,12328,786
+half of the edge gone,the evaluation fees come off your taxable income,33215,2395,-956,120511,30.9,14.0,1.8,-216,956,11000,10507,265

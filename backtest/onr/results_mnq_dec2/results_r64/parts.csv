@@ -1,0 +1,61 @@
+edge,where,change,average_usd,against_plan_pct,typical_usd,loses_pct,first_payout_month,year1_usd
+the full edge,histories from Dec 2019 to Nov 2022,the plan as it is,127678,0.0,131850,19.6,1.4,4662
+the full edge,histories from Dec 2022 to Nov 2026,the plan as it is,121758,0.0,122690,15.7,1.3,5524
+the full edge,the 205 real starts,the plan as it is,129984,0.0,154021,16.6,1.2,4009
+the full edge,histories from Dec 2019 to Nov 2022,you miss 10% of the trades,106280,-16.8,102033,23.5,1.6,4042
+the full edge,histories from Dec 2022 to Nov 2026,you miss 10% of the trades,102983,-15.4,98593,20.8,1.4,4962
+the full edge,the 205 real starts,you miss 10% of the trades,101266,-22.1,114942,22.8,1.4,2989
+the full edge,histories from Dec 2019 to Nov 2022,you miss 20% of the trades,90618,-29.0,79216,26.4,1.7,3321
+the full edge,histories from Dec 2022 to Nov 2026,you miss 20% of the trades,90298,-25.8,80271,22.2,1.4,4135
+the full edge,the 205 real starts,you miss 20% of the trades,80179,-38.3,83666,26.5,1.6,2259
+the full edge,histories from Dec 2019 to Nov 2022,never there at 3:10 PM,84519,-33.8,77387,25.4,1.6,3675
+the full edge,histories from Dec 2022 to Nov 2026,never there at 3:10 PM,135444,11.2,140272,11.5,1.4,10083
+the full edge,the 205 real starts,never there at 3:10 PM,133506,2.7,135425,8.8,1.6,3042
+the full edge,histories from Dec 2019 to Nov 2022,never there at 7:30-10 AM,51989,-59.3,35185,27.5,2.1,1002
+the full edge,histories from Dec 2022 to Nov 2026,never there at 7:30-10 AM,56477,-53.6,44337,29.6,1.9,1857
+the full edge,the 205 real starts,never there at 7:30-10 AM,44202,-66.0,36562,22.4,2.0,1077
+the full edge,histories from Dec 2019 to Nov 2022,"never there at 3:10 PM, made up",95367,-25.3,90240,20.8,1.5,4054
+the full edge,histories from Dec 2022 to Nov 2026,"never there at 3:10 PM, made up",156748,28.7,159236,10.1,1.2,11884
+the full edge,the 205 real starts,"never there at 3:10 PM, made up",106992,-17.7,94600,16.6,1.4,3450
+the full edge,histories from Dec 2019 to Nov 2022,every 6:35 AM trade 5 minutes late,44877,-64.9,2288,48.0,2.0,348
+the full edge,histories from Dec 2022 to Nov 2026,every 6:35 AM trade 5 minutes late,105543,-13.3,103643,16.9,1.2,5927
+the full edge,the 205 real starts,every 6:35 AM trade 5 minutes late,78348,-39.7,73827,18.0,2.0,3243
+the full edge,histories from Dec 2019 to Nov 2022,every 6:35 AM trade 15 minutes late,64695,-49.3,33825,37.0,1.9,1859
+the full edge,histories from Dec 2022 to Nov 2026,every 6:35 AM trade 15 minutes late,84756,-30.4,73626,28.5,1.5,3207
+the full edge,the 205 real starts,every 6:35 AM trade 15 minutes late,71050,-45.3,71334,30.7,1.8,4047
+the full edge,histories from Dec 2019 to Nov 2022,every 6:35 AM trade 30 minutes late,38586,-69.8,3677,44.8,1.7,1091
+the full edge,histories from Dec 2022 to Nov 2026,every 6:35 AM trade 30 minutes late,18962,-84.4,-880,63.5,2.0,-360
+the full edge,the 205 real starts,every 6:35 AM trade 30 minutes late,2187,-98.3,-881,63.9,1.8,-122
+the full edge,histories from Dec 2019 to Nov 2022,Topstep's daily limit from the 50K step on,166051,30.1,169132,19.8,1.4,4477
+the full edge,histories from Dec 2022 to Nov 2026,Topstep's daily limit from the 50K step on,148335,21.8,142591,15.8,1.3,5367
+the full edge,the 205 real starts,Topstep's daily limit from the 50K step on,166493,28.1,199506,16.6,1.2,3747
+a quarter of the edge gone,histories from Dec 2019 to Nov 2022,the plan as it is,57302,0.0,18300,40.1,1.7,858
+a quarter of the edge gone,histories from Dec 2022 to Nov 2026,the plan as it is,65099,0.0,46328,29.5,1.4,2391
+a quarter of the edge gone,the 205 real starts,the plan as it is,20210,0.0,-878,56.6,1.8,-253
+a quarter of the edge gone,histories from Dec 2019 to Nov 2022,you miss 10% of the trades,50866,-11.2,9097,42.4,1.7,485
+a quarter of the edge gone,histories from Dec 2022 to Nov 2026,you miss 10% of the trades,55215,-15.2,24828,36.1,1.5,1608
+a quarter of the edge gone,the 205 real starts,you miss 10% of the trades,31628,56.5,7376,44.9,1.7,-54
+a quarter of the edge gone,histories from Dec 2019 to Nov 2022,you miss 20% of the trades,42620,-25.6,4447,44.4,1.9,410
+a quarter of the edge gone,histories from Dec 2022 to Nov 2026,you miss 20% of the trades,46349,-28.8,12391,38.3,1.7,1078
+a quarter of the edge gone,the 205 real starts,you miss 20% of the trades,30893,52.9,8879,44.5,1.7,-89
+a quarter of the edge gone,histories from Dec 2019 to Nov 2022,never there at 3:10 PM,37665,-34.3,3454,45.9,1.9,313
+a quarter of the edge gone,histories from Dec 2022 to Nov 2026,never there at 3:10 PM,86447,32.8,79845,21.1,1.6,4558
+a quarter of the edge gone,the 205 real starts,never there at 3:10 PM,38471,90.4,-525,50.2,2.0,-164
+a quarter of the edge gone,histories from Dec 2019 to Nov 2022,never there at 7:30-10 AM,19383,-66.2,-870,55.8,2.4,-326
+a quarter of the edge gone,histories from Dec 2022 to Nov 2026,never there at 7:30-10 AM,27547,-57.7,3627,45.1,2.1,-86
+a quarter of the edge gone,the 205 real starts,never there at 7:30-10 AM,7375,-63.5,-873,56.1,2.3,-182
+a quarter of the edge gone,histories from Dec 2019 to Nov 2022,"never there at 3:10 PM, made up",40395,-29.5,6357,41.6,1.9,544
+a quarter of the edge gone,histories from Dec 2022 to Nov 2026,"never there at 3:10 PM, made up",90863,39.6,83427,20.3,1.4,4830
+a quarter of the edge gone,the 205 real starts,"never there at 3:10 PM, made up",53969,167.0,28953,33.7,2.1,249
+a quarter of the edge gone,histories from Dec 2019 to Nov 2022,every 6:35 AM trade 5 minutes late,14298,-75.0,-886,71.0,2.1,-412
+a quarter of the edge gone,histories from Dec 2022 to Nov 2026,every 6:35 AM trade 5 minutes late,49690,-23.7,16240,38.0,1.6,1506
+a quarter of the edge gone,the 205 real starts,every 6:35 AM trade 5 minutes late,19742,-2.3,4717,45.9,2.2,-210
+a quarter of the edge gone,histories from Dec 2019 to Nov 2022,every 6:35 AM trade 15 minutes late,23747,-58.6,-873,58.2,2.1,-167
+a quarter of the edge gone,histories from Dec 2022 to Nov 2026,every 6:35 AM trade 15 minutes late,35547,-45.4,-287,50.7,1.7,128
+a quarter of the edge gone,the 205 real starts,every 6:35 AM trade 15 minutes late,6100,-69.8,-881,64.9,2.1,-125
+a quarter of the edge gone,histories from Dec 2019 to Nov 2022,every 6:35 AM trade 30 minutes late,12876,-77.5,-880,66.5,1.9,-232
+a quarter of the edge gone,histories from Dec 2022 to Nov 2026,every 6:35 AM trade 30 minutes late,4569,-93.0,-895,83.7,2.2,-818
+a quarter of the edge gone,the 205 real starts,every 6:35 AM trade 30 minutes late,-394,-102.0,-897,88.8,1.7,-590
+a quarter of the edge gone,histories from Dec 2019 to Nov 2022,Topstep's daily limit from the 50K step on,74347,29.7,15455,40.8,1.7,821
+a quarter of the edge gone,histories from Dec 2022 to Nov 2026,Topstep's daily limit from the 50K step on,77532,19.1,44606,31.1,1.4,2316
+a quarter of the edge gone,the 205 real starts,Topstep's daily limit from the 50K step on,35007,73.2,-873,55.1,1.8,-253

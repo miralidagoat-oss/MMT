@@ -1,0 +1,2 @@
+Round 64's check: 34 ways x 3 sizes of the edge x 10 histories of 36 months against a second version in plain Python that knows nothing of the eightfold data; 150,960 figures (money, own money, payouts and fees after every month, first payout, evaluations bought, the day the second and the third firm join), 429 histories end with a loss: 0 histories differ
+the plan as it is and Topstep's daily limit give round 63's published figures again (48 figures)

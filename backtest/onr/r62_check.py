@@ -36,17 +36,21 @@ class Firm:
         return sum(a.kind.split("/")[0] == kind.split("/")[0] for a in self.accounts)
 
 
-def business(D, q, rec, call, limit, months=36, mixed=None, topstep_ladder=None, enough_at=2000.0, open_at_most=5, waits=False, log=None):
+def business(D, q, rec, call, limit, months=36, mixed=None, topstep_ladder=None, enough_at=2000.0, open_at_most=5, waits=False, log=None, third=None, tax=0.30, price25=None):
     """the plan's rules, one session after another; returns (money, own money, payouts, evaluation fees) by month, the month of the
     first payout and the number of evaluations bought; mixed: (sessions between purchases of your own money, of the business).
     Round 63: topstep_ladder: other account types there; enough_at: your own money pays until the business has this much after its first
     payout; open_at_most: accounts of the first firm until the first payout; waits: the flaw that round 63 repaired (your own money is at
     its limit, payouts are there, and nothing is bought); log: a dict that gets the day on which each step comes (the second firm joins, a firm's
-    50K and 150K) and your own money in all up to the first payout"""
+    50K and 150K) and your own money in all up to the first payout.
+    Round 64: third: (day, cash) from which on a third firm with Lucid's accounts and rules is bought by the business; tax: the share of a payout set aside;
+    price25: another price of the Lucid 25K evaluation"""
     log = {} if log is None else log
     first, second, join = q
     T = {n: r.copy() for n, r in M.ALL.items()}
     T["T50n"][M.PERMONTH] = T["T150n"][M.PERMONTH] = 5
+    if price25 is not None:
+        T["L25f"][M.FLAT] = price25
     pocket_buys, pace = O.FIRST[first][0], O.FIRST[first][1]
     pace, pace_business = mixed or (pace, pace)
     lucid_first = first.startswith("L")
@@ -54,6 +58,7 @@ def business(D, q, rec, call, limit, months=36, mixed=None, topstep_ladder=None,
     top = topstep_ladder or [O.FIRST[second][0] if lucid_first else pocket_buys, "T50d", "T150d"]
     A, Z = (Firm(lucid, True), Firm(top, False)) if lucid_first else (Firm(top, True), Firm(lucid, True))
     A.buys = True
+    Y = Firm(["L25f", "L50f", "L150f"], False)                    # the third firm: nothing happens there without `third`
     topstep = Z if lucid_first else A
     home = A if lucid_first else Z
     start = Account("L25f", T["L25f"], -1)
@@ -72,7 +77,7 @@ def business(D, q, rec, call, limit, months=36, mixed=None, topstep_ladder=None,
     def wanted(firm, kind, base):
         """what the business must hold to buy one: its price, the next bills there, and what the step keeps"""
         x = price(kind) + sum(a.rules[M.MONTHLY] for a in firm.accounts if a.stage == "evaluation")
-        if base and kind == "L25f" and firm is A:
+        if base and kind == "L25f" and (firm is A or firm is Y):
             return max(90.0, x)
         return x + (500.0 if base else {"50": 3000.0, "15": 5400.0}[kind[1:3]])
 
@@ -80,7 +85,7 @@ def business(D, q, rec, call, limit, months=36, mixed=None, topstep_ladder=None,
         r, d, mo = int(rec[k]), int(cal[k]), int(mon[k])
         age = d - int(cal[0])
         early = age < 272.5
-        for firm in (A, Z):
+        for firm in (A, Z, Y):
             if not firm.trades:
                 continue
             while d >= firm.shut_until and firm.passed and sum(a.stage == "funded" for a in firm.accounts) < 5:
@@ -125,7 +130,7 @@ def business(D, q, rec, call, limit, months=36, mixed=None, topstep_ladder=None,
             for a in [a for a in firm.accounts if a.stage == "funded"]:
                 s, pay, _ = M.fund_step(tup, a.rules, a.book, r, a.orb)
                 if pay > 0:
-                    money += 0.9 * pay * 0.7
+                    money += 0.9 * pay * (1 - tax)
                     gross += pay
                     firm.lifetime += pay
                     first_day = age if first_day is None else first_day
@@ -170,12 +175,17 @@ def business(D, q, rec, call, limit, months=36, mixed=None, topstep_ladder=None,
                 Z.buys = Z.trades = True
                 Z.places = 10 if ten_places else 5
                 log.setdefault("joins", age)
+        if third and not Y.buys and age >= third[0] and money >= third[1]:
+            Y.buys = Y.trades = True
+            Y.places = 10 if ten_places else 5
+            log.setdefault("third", age)
         if Z.buys and len(Z.accounts) >= 5 and not ten_places:
             ten_places = True
-            A.places = Z.places = 10
+            A.places = Z.places = Y.places = 10
         full = lambda f: f.buys and f.of_kind(f.ladder[f.step]) >= 5                    # noqa: E731
-        can = [full(Z) and Z.step == 0, full(A) and A.step == 1, full(Z) and Z.step == 1, full(A) and A.step == 2]
-        for go, firm, frm, cash in zip(can, (A, Z, A, Z), (0, 0, 1, 1), (3000.0, 3000.0, 5400.0, 5400.0)):
+        can = [full(Z) and Z.step == 0, full(A) and A.step == 1, full(Z) and Z.step == 1, full(A) and A.step == 2,
+               full(Y) and Y.step == 0 and Z.buys and Z.step >= 1, full(Y) and Y.step == 1 and Z.buys and Z.step >= 2]
+        for go, firm, frm, cash in zip(can, (A, Z, A, Z, Y, Y), (0, 0, 1, 1, 0, 1), (3000.0, 3000.0, 5400.0, 5400.0, 3000.0, 5400.0)):
             if go and firm.buys and firm.step == frm and money >= cash:
                 firm.step = frm + 1
                 log.setdefault(firm.ladder[firm.step], age)
@@ -184,12 +194,12 @@ def business(D, q, rec, call, limit, months=36, mixed=None, topstep_ladder=None,
                     for a in firm.accounts:
                         if a.stage == "funded" and a.rules[M.F_ORB] > 0:
                             a.orb = 1
-        if age >= 272.5 and not A.accounts and not Z.accounts:
+        if age >= 272.5 and not A.accounts and not Z.accounts and not Y.accounts:
             could = any(f.buys and any(T[x][M.PERMONTH] - month_buys.get((mo, x), 0) > 0 and money >= wanted(f, x, b)
-                                       for x, b in ((f.ladder[f.step], f.step == 0), (f.ladder[0], True))) for f in (A, Z))
+                                       for x, b in ((f.ladder[f.step], f.step == 0), (f.ladder[0], True))) for f in (A, Z, Y))
             if not could:
-                A.step = Z.step = 0
-                A.buys, A.trades, A.places, Z.buys, Z.trades = True, True, 5, False, False
+                A.step = Z.step = Y.step = 0
+                A.buys, A.trades, A.places, Z.buys, Z.trades, Y.buys, Y.trades = True, True, 5, False, False, False, False
                 pocket_phase, ten_places = True, False
     return table, first_day, count
 
