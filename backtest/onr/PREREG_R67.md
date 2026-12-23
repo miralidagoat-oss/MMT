@@ -26,3 +26,13 @@ Same data, trades, blocks of 20 sessions, 36 months, 2,000 histories a part, tax
 points higher, and an average 3% higher or a loss share 2 points lower) with the full edge and with a quarter of it gone, on the design histories (Dec 2019 - Nov 2022) and then on the confirmation histories (Dec 2022 - Nov 2026).
 **The choice:** the passing setup with the highest average on the design histories (mean of both edges). If none passes, payouts stay as they are.
 The confirmation half has been used before, so a pass means "holds in both halves", not new evidence.
+
+## T2: the smallest payout worth asking for (added Dec 23 2026 after T1's result, before any run of it)
+T1 chose: every account except the two 25K ones keeps its whole maximum loss above the loss limit at a payout. With it a payout can be as small as $500. Lucid closes an account after its fourth payout, so a small one there may waste one
+of four. On top of T1's choice, for one group of accounts at a time, a payout is asked for only when at least this much can be paid (now $500 everywhere):
+- Lucid 25K (cap $1,000): $750, $1,000;
+- Lucid 50K and 150K (caps $2,000, $3,000): 50%, 75% or 100% of the cap;
+- Topstep static 25K (cap $4,000): $1,000, $2,000;
+- Topstep static 100K and 150K (caps $10,000, $12,000): 20% or 40% of the cap.
+Then all groups that have a passing setup together, each with its best one. Same histories and the same rule as T1, against T1's choice. **The choice:** the passing setup (the combination included) with the highest average on the design
+histories. If none passes, $500 stays.
