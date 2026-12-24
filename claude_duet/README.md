@@ -1,5 +1,8 @@
 # Claude duet: hand-off write-up (Dec 9 2026)
 
+> **Out of date since Dec 23 2026.** This page is the state of Dec 9. Since then: 47 more rounds (21 to 67), a new plan, a funded Lucid 25K, and indicator **v2.8** instead of v2.7.6. Start with *Verdict*, *Your trading day*, *Round 67* and
+> *Indicator v2.8* in [`backtest/onr/README.md`](../backtest/onr/README.md); where the two differ, that file is right. How the user wants the work done (below) still holds.
+
 For another Claude (or anyone) picking up this project from the session that ran rounds 10–15. Everything here is in
 the repo; the full detail of every result is in `backtest/onr/README.md` (newest first under *Verdict*).
 
