@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The Pictures page of the website (Dec 22 2026): makes the uploads out of the screenshots and writes site_v43_parts/pictures.csv.
+"""The Pictures page of the website (Dec 22 2026, for site v44 since Dec 23): makes the uploads out of the screenshots and writes site_v44_parts/pictures.csv.
 
 usage: python3 -I site_pictures.py make SHOTS_DIR UPLOAD_DIR
-       python3 -I site_pictures.py list UPLOAD_DIR IDS.json "Dec 22 2026" OUT.csv
+       python3 -I site_pictures.py list UPLOAD_DIR IDS.json "Dec 23 2026" OUT.csv
   SHOTS_DIR   <page>-<view>-<part>.png, two picture dots for each dot of the page (view: computer, dark, phone)
   UPLOAD_DIR  gets <same name>.webp and small-<same name>.webp (the little ones the page shows first), and sizes.json
   IDS.json    {file name: the id it got when it was uploaded}
@@ -43,7 +43,7 @@ def make(src, dst):
 
 
 def listing(dst, ids, taken, out):
-    import site_v43 as S
+    import site_v44 as S
     sizes, ids = json.load(open(os.path.join(dst, "sizes.json"))), json.load(open(ids))
     names, rows = dict(S.TABS), []
     for view in S.VIEWS:

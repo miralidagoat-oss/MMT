@@ -1,0 +1,7 @@
+id,step,title,account,price,buy_when,ask_from_usd,pays_usd,cap_usd,full_from_usd,days
+s1,1,1. Lucid 25K,Lucid 25K,$50.30,"Now: one every 7 trading days, at most five open",1000,500,1000,2000,5 days of $100 or more
+s2,2,2. Topstep static 25K,Topstep static 25K,$75 once,Five Lucid accounts are open and $575 is there,1000,500,4000,8000,5 days of $150 or more
+s3,3,3. Lucid 50K,Lucid 50K,$88.20,"Five Topstep accounts are open and $3,000 stays after buying",3600,1500,2000,4100,5 days of $150 or more
+s4,4,4. Topstep static 100K,Topstep static 100K,$199 once,"Five Lucid 50K are open and $3,000 stays",8000,4000,10000,20000,5 days of $150 or more
+s5,5,5. Lucid 150K,Lucid 150K,$226.10,"Five Topstep 100K are open and $5,400 stays",6850,2250,3000,7600,5 days of $250 or more
+s6,6,6. Topstep static 150K,Topstep static 150K,$279 once,"Five Lucid 150K are open and $5,400 stays",10800,4800,12000,24000,5 days of $150 or more

@@ -1,0 +1,14 @@
+id,kind,change,average,loses_pct,quarter,quarter_loses_pct
+v1,Missing trades,You miss 5% of the trades,−7%,18.9,−10%,37.9
+v2,Missing trades,You miss 10% of the trades,−14%,20.4,−15%,39.1
+v3,Missing trades,You miss 20% of the trades,−28%,25.1,−29%,42.6
+v4,Missing trades,Never there at 3:10 PM,−7%,17.4,+2%,33.1
+v5,Missing trades,Never there at 6:35 AM,−90%,50.9,−90%,64.3
+v6,Missing trades,Never there at 7:30-10 AM,−57%,31.6,−62%,51.9
+v7,Being late,Every 6:35 AM trade 5 minutes late,−37%,28.2,−49%,52.1
+v8,Being late,Every 6:35 AM trade 10 minutes late,−33%,30.1,−47%,54.2
+v9,Being late,Every 6:35 AM trade 30 minutes late,−78%,55.9,−88%,77.6
+v10,Money,An evaluation costs $40.24,+9%,9.6,+14%,23.3
+v11,Money,"$2,000 of your own money at most",+10%,4.5,+17%,16.9
+v12,Money,25% of a payout for tax instead of 30%,+15%,16.1,+19%,33.4
+v13,Money,The evaluation fees come off your taxable income,+18%,10.8,+28%,20.4

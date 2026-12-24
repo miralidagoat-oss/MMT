@@ -861,7 +861,7 @@ for i in 0 1 2; do python3 -I r67_more.py check $FD $RD $O 5 $i 3 & done; wait
 
 ## Indicator v2.8 (Dec 23 2026; `indicators/onr_book.pine`; `pine_check.py`, `pine_panel.py`, `alarm28.py` → `results_mnq_dec2/results_ind28/`)
 
-**The trades are the same as in v2.7.6.** What is new is around them.
+**At Lucid and at Topstep's static 25K the trades are the same as in v2.7.6.** Only Topstep's monthly accounts, which the plan no longer buys, trade differently: the opening-range leg is gone, and the 50K keeps to its $1,000 daily limit. What is new is around the trades.
 
 **New**
 - Topstep's static 50K, 100K and 150K: target, maximum loss, daily limit, contracts and payouts.
@@ -968,7 +968,7 @@ B and C and at least four of the five. The others in the table meet A, D and E, 
 - **What these numbers can't do.** Both trackers earn commissions from the firms. The payouts of Topstep and Lucid come from the firms' own feeds; those of Tradeify and My Funded Futures can be seen on the blockchain. A good record is about the past.
 - **My Funded Futures** is the only one with five times yes, but this strategy makes little there: its safest account reaches $10,000 in 35 of 100 histories and $30,000 never.
 - **Lucid's critics:** [Trader Review](https://www.trader-review.io/reviews/lucid-trading) (Oct 7) read the 250 newest reviews with one or two stars: 73% report a closed account and 28% a lost payout, and since August dozens report a ban for "coordinated
-  trading" when a payout was due. Of the latest 200 reviews 96% are positive. Lucid limits a *household* to 10 evaluations and 5 funded accounts: nobody else in your home should trade there, and nobody else should log in to yours.
+  trading" when a payout was due. Of the latest 200 reviews 96% are positive. Lucid limits a *household* to 10 accounts in all, at most 5 of them funded: nobody else in your home should trade there, and nobody else should log in to yours.
 - **Tradeify's E is open:** its pages say both that a trading day runs from 6 PM to 5 PM and that nothing may be held overnight. Before you ever buy there, ask its support in writing whether a trade from 6:10 PM to 9:30 AM is allowed. A bot is
   allowed there only if you use it at no other firm.
 - **My Funded Futures** writes "no overnight" for its Rapid plan and means the daily close: "All positions must be closed before the daily session close". Its hours run from 6 PM to 4:10 PM, so the overnight trade fits.
@@ -4398,6 +4398,32 @@ ONR_OD_K=0.05 python3 -I r21_evals.py plan MNQ_DIR results_mnq_dec2/results_r21 
 ONR_OD_K=0.05 python3 -I r21_evals.py plan MNQ_DIR results_mnq_dec2/results_r21 now,0.10,0.53,1.0 0.75
 ONR_OD_K=0.05 python3 -I r21_evals.py rawcheck MNQ_DIR results_mnq_dec2/results_r21 now,0.10,1.0,1.0 0.75
 ONR_OD_K=0.05 python3 -I r21_check.py MNQ_DIR NQ1719_DIR results_mnq_dec2/results_r21
+```
+
+## Website v44: the new plan, the indicator with its whole code, and the prop firms (Dec 23 2026; `site_v44.py` → `results_mnq_dec2/results_site_v44/`, `site_v44/`)
+
+You asked for everything to go into the indicator and onto the website. Thirteen tabs now, in this order:
+
+- **Today:** what to do and when, for the plan of Dec 23. New: check first whether your chart is late (TradingView's free plan shows CME futures 10 minutes late), how to trade on time without paying, what being late costs, and every holiday to the end of 2027.
+- **Your plan** (new content): the six steps, when to buy what, from which profit to ask for which payout, the average months, what three years can bring, another limit on your own money, and why the typical three years fell from $283,950 to $175,417.
+- **Indicator** (new): the whole code of v2.8 with a Copy button, how to put it on the chart, every input, every row of the panel, and the alarm's levels for each kind of account.
+- **Prop firms** (new): the 44 firms, which of them can be trusted, and $1,000 at each with its average months.
+- **Scaling study, 5-year test, Topstep, Lucid, Every year, Details, Old plan:** the older pages. Each says at its top that it was made with an older plan. "Old plan" is the plan of Dec 3.
+- **Research:** 18 wrong statements with the right ones beside them, what makes more and what costs most, rounds 64 to 67, and one table of all 67 rounds (47 lines, because rounds that belong together share one).
+- **Pictures:** 190 new pictures of the corrected pages. The ones of Dec 22 still showed the old plan.
+
+`site_v44.py` writes 26 data files (23 new ones; the corrections, the rounds and the pictures are renewed) from the result files of rounds 64 to 67, the audit and the indicator's own code. It stops if a table differs from this README, if an input's or a
+row's name isn't in the indicator, if the code on the page isn't the file, or if v43 no longer rebuilds unchanged. The published descriptions of twelve older data files say now which plan they belong to.
+
+**Checked before and after it went live:**
+- Every tab at 1200, 760 and 400 pixels, light and dark (78 views): no script error, no empty table, no sideways scrolling.
+- The calculator against `account.py`: 12 kinds of account, 8,316 settings, 0 differ. The table of limits on your own money against its file: 378 cells, 0 differ.
+- The Copy button in the real viewer: the clipboard holds `indicators/onr_book.pine` character for character. When the browser refuses, the page selects the code for you; with a damaged data file it refuses to copy.
+- Read back from the site: the three page files and all 100 data files' records are the ones that were tested.
+
+```bash
+cd backtest/onr
+ONR_OD_K=0.05 python3 -I site_v44.py results_mnq_dec2/results_site_v44 site_v44
 ```
 
 ## Website v43: your trading day, how to scale, and every correction (Dec 22 2026; `site_v43.py` → `results_mnq_dec2/results_site_v43/`, `site_v43/`)

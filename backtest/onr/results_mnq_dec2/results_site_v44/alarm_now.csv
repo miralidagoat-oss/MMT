@@ -1,0 +1,56 @@
+id,account,trading_days,typical_usd,yellow_usd,red_usd
+Lucid 25K:20,"Lucid 25K, one funded account",20,804,-1372,-2156
+Lucid 25K:40,"Lucid 25K, one funded account",40,1756,-1535,-2687
+Lucid 25K:60,"Lucid 25K, one funded account",60,2666,-1415,-2911
+Lucid 25K:120,"Lucid 25K, one funded account",120,5527,-388,-2649
+Lucid 25K:250,"Lucid 25K, one funded account",250,11627,2834,-735
+Lucid 50K:20,"Lucid 50K, one funded account",20,1574,-3006,-4806
+Lucid 50K:40,"Lucid 50K, one funded account",40,3360,-3420,-5969
+Lucid 50K:60,"Lucid 50K, one funded account",60,5120,-3356,-6571
+Lucid 50K:120,"Lucid 50K, one funded account",120,10640,-1627,-6373
+Lucid 50K:250,"Lucid 50K, one funded account",250,22432,4125,-3070
+Lucid 100K:20,"Lucid 100K, one funded account",20,2438,-4419,-6851
+Lucid 100K:40,"Lucid 100K, one funded account",40,5156,-4916,-8681
+Lucid 100K:60,"Lucid 100K, one funded account",60,7875,-4710,-9328
+Lucid 100K:120,"Lucid 100K, one funded account",120,16303,-1909,-8829
+Lucid 100K:250,"Lucid 100K, one funded account",250,34296,7320,-3885
+Lucid 150K:20,"Lucid 150K, one funded account",20,3390,-7091,-10844
+Lucid 150K:40,"Lucid 150K, one funded account",40,7400,-8250,-13830
+Lucid 150K:60,"Lucid 150K, one funded account",60,11472,-8306,-15581
+Lucid 150K:120,"Lucid 150K, one funded account",120,23619,-4920,-15275
+Lucid 150K:250,"Lucid 150K, one funded account",250,50031,7543,-9995
+Topstep 50K:20,"Topstep 50K, one funded account",20,1574,-3006,-4806
+Topstep 50K:40,"Topstep 50K, one funded account",40,3360,-3420,-5969
+Topstep 50K:60,"Topstep 50K, one funded account",60,5120,-3356,-6571
+Topstep 50K:120,"Topstep 50K, one funded account",120,10640,-1627,-6373
+Topstep 50K:250,"Topstep 50K, one funded account",250,22432,4125,-3070
+Topstep 100K:20,"Topstep 100K, one funded account",20,2438,-4419,-6851
+Topstep 100K:40,"Topstep 100K, one funded account",40,5156,-4916,-8681
+Topstep 100K:60,"Topstep 100K, one funded account",60,7875,-4710,-9328
+Topstep 100K:120,"Topstep 100K, one funded account",120,16303,-1909,-8829
+Topstep 100K:250,"Topstep 100K, one funded account",250,34296,7320,-3885
+Topstep 150K:20,"Topstep 150K, one funded account",20,3525,-6944,-10768
+Topstep 150K:40,"Topstep 150K, one funded account",40,7657,-8032,-13480
+Topstep 150K:60,"Topstep 150K, one funded account",60,11769,-7985,-15167
+Topstep 150K:120,"Topstep 150K, one funded account",120,24351,-4123,-14355
+Topstep 150K:250,"Topstep 150K, one funded account",250,51311,9386,-7943
+Topstep 25K Static:20,"Topstep 25K Static, one funded account",20,690,-1503,-2272
+Topstep 25K Static:40,"Topstep 25K Static, one funded account",40,1472,-1745,-2967
+Topstep 25K Static:60,"Topstep 25K Static, one funded account",60,2225,-1749,-3303
+Topstep 25K Static:120,"Topstep 25K Static, one funded account",120,4579,-1139,-3281
+Topstep 25K Static:250,"Topstep 25K Static, one funded account",250,9632,1180,-2391
+Topstep 50K Static:20,"Topstep 50K Static, one funded account",20,1327,-2988,-4425
+Topstep 50K Static:40,"Topstep 50K Static, one funded account",40,2906,-3529,-5830
+Topstep 50K Static:60,"Topstep 50K Static, one funded account",60,4401,-3492,-6448
+Topstep 50K Static:120,"Topstep 50K Static, one funded account",120,9188,-2176,-6633
+Topstep 50K Static:250,"Topstep 50K Static, one funded account",250,19403,2128,-4719
+Topstep 100K Static:20,"Topstep 100K Static, one funded account",20,2649,-6092,-9288
+Topstep 100K Static:40,"Topstep 100K Static, one funded account",40,5748,-7282,-11757
+Topstep 100K Static:60,"Topstep 100K Static, one funded account",60,8742,-7404,-13175
+Topstep 100K Static:120,"Topstep 100K Static, one funded account",120,18279,-5096,-14033
+Topstep 100K Static:250,"Topstep 100K Static, one funded account",250,38747,3794,-10382
+Topstep 150K Static:20,"Topstep 150K Static, one funded account",20,4131,-8200,-12235
+Topstep 150K Static:40,"Topstep 150K Static, one funded account",40,9021,-9512,-15680
+Topstep 150K Static:60,"Topstep 150K Static, one funded account",60,13686,-9086,-17697
+Topstep 150K Static:120,"Topstep 150K Static, one funded account",120,28798,-4450,-16771
+Topstep 150K Static:250,"Topstep 150K Static, one funded account",250,60606,10768,-9134

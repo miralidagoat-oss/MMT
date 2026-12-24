@@ -1,0 +1,27 @@
+<section class="onr-page" id="pictures" role="tabpanel" aria-labelledby="tab-pictures" tabindex="-1" hidden>
+<div class="onr-pagehead">
+<h2>Every page as pictures</h2>
+<p>Taken on Dec 23 2026, from the top of each page to the bottom. Click one to see it large. The numbers on the pictures stay as they were that day. The pages themselves are what gets updated, and each heading below opens its page.</p>
+</div>
+<div class="onr-pickrow">
+<label class="onr-field" for="shots-view"><span>As seen on</span>
+<select class="dash-select" id="shots-view">
+<option value="computer" selected>A computer</option>
+<option value="dark">A computer, dark</option>
+<option value="phone">A phone</option>
+</select></label>
+</div>
+<div class="onr-block" id="shots" data-draw="shots" data-source="pictures"></div>
+<dialog class="onr-big" id="shot-big" aria-labelledby="shot-big-h">
+<div class="onr-bigbar">
+<h3 id="shot-big-h" data-draw="shot-name" data-source="pictures">—</h3>
+<div class="onr-bigkeys">
+<button type="button" class="onr-tab" id="shot-prev">Previous</button>
+<button type="button" class="onr-tab" id="shot-next">Next</button>
+<button type="button" class="onr-tab" id="shot-real" aria-pressed="false">Real size</button>
+<button type="button" class="onr-tab" id="shot-close">Close</button>
+</div>
+</div>
+<div class="onr-bigbox" id="shot-box" data-draw="shot-big" data-source="pictures" tabindex="0"></div>
+</dialog>
+</section>

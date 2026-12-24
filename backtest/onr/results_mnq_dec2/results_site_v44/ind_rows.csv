@@ -1,0 +1,17 @@
+id,row,says
+p1,NO NEW PRICES,"Only when no price has come for a long time. Reload the chart, then check your trading platform"
+p2,CHART IS LATE,Only when the chart is behind. Trade by the clock and read the prices on your trading platform
+p3,Account,"The account these numbers are for: firm, size, how much is missing to the target, or how many payouts were taken"
+p4,Cushion / day budget,"How far the account is above its loss limit, and how much today's trades may still risk"
+p5,S&P stretch score,BUY or SELL for 3:10 PM. Final from 1:30 PM on (1:40 on a late chart)
+p6,NQ ADR (14 RTH days),The average daily range in points. Every stop and target is a part of it
+p7,Size and stops now,"Contracts, stops and targets for the next trades, before they come, and which of them still fit into the day"
+p8,Last instruction,What the last signal told you to do
+p9,Open now,"What is open, as the chart sees it"
+p10,Action,"Yellow means: do this now. A payout, a wrong chart, an account to close"
+p11,Today's eval trigger,Evaluations: whether today's one trade is still free
+p12,Next payout,"Funded accounts: the balance to ask at, how much, and how many good days are missing"
+p13,Next step,"What comes next and when, with holidays and half days"
+p14,Live alarm,"Green, yellow or red: your live results against the backtest's"
+p15,Your plan: buy,"What to buy next, its price and the next date"
+p16,Skipped overnight signals,Only when you skip the overnight trade

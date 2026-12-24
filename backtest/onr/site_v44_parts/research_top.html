@@ -1,0 +1,66 @@
+<div class="onr-block" id="research-dec23">
+<h3 id="research-dec23-h">Dec 23: what costs most, every prop firm, and when to take a payout</h3>
+<ul class="onr-list">
+<li><b>Your strategy at 44 prop firms</b> (rounds 65 and 66): Lucid stays first. <a href="#firms">Prop firms</a> has the trust check and the months at every one of them.</li>
+<li><b>A better plan</b> (rounds 66 and 67): Topstep's static 100K and 150K, and a payout from a bigger account only while its whole maximum loss stays in. A typical 3 years went from [[n:old_y3|usd]] to [[n:y3|usd]]. <a href="#plan">Your plan</a> has the steps.</li>
+<li><b>Missed trades cost more than anything you can change</b> (round 64), and a late entry is better than none:</li>
+</ul>
+<h4 id="research-levers-h">What one change makes of the average 3 years</h4>
+<!--T:levers-->
+<p class="onr-muted">One change at a time to the plan as it was until Dec 23, on the same 2,000 histories. That plan made $121,199 on average and ended with a loss in 17.8% of them; with a quarter of the edge gone $60,206 and 35.9%. These tests were for information and changed nothing by themselves.</p>
+</div>
+<div class="onr-block" id="research-check">
+<h3 id="research-check-h">Dec 22: everything checked again</h3>
+<p>The indicator, the backtest and the plan's code came through: no bug that changes a published result. The new money simulator behind the <a href="#scaling">scaling study</a> had two, both fixed the same day. Some of what I told you in chat, some text on this website and two of Topstep's rules were wrong too.</p>
+<!--T:corrections-->
+<p class="onr-muted">Your original 5-minute files were lost when the machine was replaced, so everything new runs on data rebuilt from your 1-minute files. It holds [[c_same_on|count]] of the [[c_all_on|count]] overnight trades of the originals, and the strategy's daily results match closely (a correlation of [[c_corr|raw]]). Uploading the originals again would make it exact.</p>
+</div>
+<div class="onr-block" id="research-web">
+<h3 id="research-web-h">Dec 22: 683 strategies from all over the web. Almost nothing works after costs</h3>
+<p>You asked for everything there is. Strategies from YouTube, books, papers, TradingView scripts, blogs and trading sites were coded by their published rules and default settings, in [[web_families:versions:all|count]] versions (bar sizes, day session or around the clock, exits) on seven markets: Nasdaq, S&amp;P, gold, silver, euro, pound and yen. Every version was also tested as its exact opposite, [[w_tests|count]] tests in all. The rules and the pass mark were fixed first, the choice used 2011 to 2022 only, and 2023 to 2026 was opened once.</p>
+<ul class="onr-list">
+<li><b>As published, [[w_design_pct|pct]] of the versions made money after costs in 2011 to 2022,</b> [[w_test_pct|pct]] in 2023 to 2026, and [[w_both_pct|pct]] in both.</li>
+<li><b>[[web_families:made_money_both:all|count]] of [[web_families:strategies:all|count]] strategies made money in both periods,</b> averaged over their markets and bar sizes. Most of those are long the stock market in one way or another. Only [[web_families:beat_drift_2011_22:all|count]] clearly beat simply holding the same side in the first period, and none of those did it again.</li>
+<li><b>Fewer good results than pure luck would give:</b> [[w_t2|count]] of the tests reached a t of 2, where chance alone gives [[w_t2_luck|count]]. Costs push most strategies below zero.</li>
+</ul>
+<h4 id="research-web-families-h">How many strategies of each kind made money after costs</h4>
+<!--T:web_families-->
+<h4 id="research-web-test-h">The one-time test, on 2023 to 2026</h4>
+<p>Whatever looked best on 2011 to 2022 was run once on the years after. A pass needed a t of 1.65 or more against simply holding the same side, money in both halves, and a correction for the number of tries.</p>
+<!--T:web_routes-->
+<details class="onr-details" id="research-web-tests">
+<summary id="research-web-tests-h">Every rule in that test, one by one</summary>
+<!--T:web_test-->
+<p class="onr-muted">The t is against simply holding the same side. "A year" is after costs, in average daily ranges. A rule can be in two groups. The yearly picks have no row: they change every January.</p>
+</details>
+<p>What was left after a second look:</p>
+<ul class="onr-list">
+<li><b>The opposite of a grid</b> was mostly an assumption about fills. With the most careful fills only the Nasdaq version with wider steps still makes money (a t of [[w_grid_careful|raw]]; [[w_grid_fair|raw]] with middling ones). It follows the move away from the open, like the drive you already trade.</li>
+<li><b>Silver from 18:00 to 19:00 isn't real.</b> It comes from the spot price's first quote after the daily break. On silver futures it is gone (a t of [[w_silver_t|raw]]).</li>
+<li><b>Gold's night range</b> was real enough to test in your accounts: <a href="#research-gold">below</a>.</li>
+<li><b>The rest follow the Nasdaq's trend during the day,</b> long and short alike, plus one that simply buys it every evening. They went into your accounts too, and none was worth adding.</li>
+<li><b>Hundreds of rules at once do work</b> (the portfolio), but that takes some 290 rules on seven markets, far beyond a prop account's contract limits.</li>
+</ul>
+<h4 id="research-web-youtube-h">The eight YouTube strategies that won another site's own test</h4>
+<p>Trader's Second Brain tested the 70 most watched YouTube strategies on about three years and found 8 that held up. Coded by its written rules, on its years and on the thirteen before:</p>
+<!--T:web_youtube-->
+<p class="onr-muted">In average daily ranges a year after costs; PF is gains divided by losses. Opening-range breakouts worked in the last three years and not in the thirteen before. Only gold holds in both.</p>
+<details class="onr-details" id="research-web-all">
+<summary id="research-web-all-h">All 683 strategies, one by one</summary>
+<!--T:web_strategies-->
+<p class="onr-muted">As published, over all their markets and bar sizes. "A trade" is the average result after costs in percent of an average day's range; the t is for the money made after costs, at the strategy's best kind of exit; "Both" says whether that made money in both periods. The names are short forms of the rules as coded.</p>
+</details>
+<p class="onr-muted">Not testable here: order book, footprint and tick methods (no such data), options, single stocks, round-number levels, and anything held through the daily break at 17:00 New York time.</p>
+</div>
+<div class="onr-block" id="research-gold">
+<h3 id="research-gold-h">Dec 22: gold's night range and six Nasdaq rules in your accounts. Nothing changes</h3>
+<p>The hunt's best find (René Balke's gold breakout) buys above or sells below the high and low of 5:05 to 8:05 PM Pacific, one trade a day, with a stop 1% away and an exit at 8:55 AM. It made money in [[g_years_up|count]] of 16 years on spot gold, and nearly the same on real futures since July 2024. In one account that is always full it earns about as much as your book. In the whole plan it loses:</p>
+<!--T:gold_plans-->
+<p>Gold in every other account is a cushion at best: on the reshuffled histories the bad cases get better and the typical one a little worse, and on the real starts both get worse. And it needs all of its edge, which came from picking the best of 683. Of the six Nasdaq rules (Kaufman's efficiency ratio, Choppiness, Keltner, point and figure, DeMark, the long overnight) none is worth adding. The efficiency ratio passed the rule by a hair: [[g_er_real|usd]] more over 3 years on the real starts, [[g_er_resampled|usd]] on 1,000 reshuffled histories. Choppiness made more ([[g_ch_real|usd]] and [[g_ch_resampled|usd]]) but failed, because the plan went broke more often on the real starts: [[g_ch_broke|pct]] against [[g_now_broke|pct]]. It is the first one to look at again if you ever want a fourth funded trade.</p>
+</div>
+<div class="onr-block" id="research-rounds">
+<h3 id="research-rounds-h">Every round so far, in one table</h3>
+<p>Since the first review in November, {{n:n_rounds23|count}} rounds. What changed your trading came from five of them: contracts sized by the daily range and no opposite trades after a drive (1), payouts as big as the firm allows (2), one evaluation every 7 trading days with payouts paying first (63), Topstep's static 100K and 150K (66), and later payouts at the bigger accounts (67). The 5-minute ORB leg (7) only ran in Topstep's monthly accounts, which your plan doesn't buy any more. Everything else made less, or only looked good on the years it was found on.</p>
+<!--T:rounds-->
+<p class="onr-muted">The full write-up of every round is in the README of your repository.</p>
+</div>

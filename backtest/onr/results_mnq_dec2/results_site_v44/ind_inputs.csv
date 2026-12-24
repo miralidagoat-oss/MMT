@@ -1,0 +1,28 @@
+id,group,input,value,note
+i1,1 - This account (set once),Prop firm,Lucid Flex,"Topstep comes later, with step 2 of your plan"
+i2,1 - This account (set once),Phase,FUNDED,"EVAL for an evaluation. One chart shows one account: add the indicator again for another one, or change this input"
+i3,1 - This account (set once),Account size,25K,"At Topstep your plan uses 25K, 100K Static and 150K Static"
+i4,"2 - This account today (update after 1:00 PM PT, before 3:10 PM PT)",P&L now ($ above the start; funded: after payouts),The account's profit now,Every trading day after 1:00 PM and before 3:10 PM. The balance minus the start balance
+i5,"2 - This account today (update after 1:00 PM PT, before 3:10 PM PT)",Highest P&L at the end of a day so far ($),"0, or the highest one so far",Only needed if the account was higher on an earlier day than now. The loss limit follows it
+i6,"2 - This account today (update after 1:00 PM PT, before 3:10 PM PT)",Best day so far ($),0,Only for evaluations: the best day may be at most 40% of the profit
+i7,"2 - This account today (update after 1:00 PM PT, before 3:10 PM PT)",Payouts taken from this account,0,One more after each payout
+i8,"2 - This account today (update after 1:00 PM PT, before 3:10 PM PT)",FUNDED: qualifying days since the last payout,Count them,Days of $100 or more at Lucid 25K. Five are needed
+i9,"2 - This account today (update after 1:00 PM PT, before 3:10 PM PT)",FUNDED: P&L right after the last payout ($),0,After a payout: the profit that was left
+i10,3 - Your plan,The step you are at,Start: no payout yet,After your first payout: 1 Lucid 25K. The same on every chart
+i11,"4 - Live alarm (funded accounts, update at weekends)",Trading days since your first funded account of this size,Count them,At the weekend. Yours started about Dec 17 2026
+i12,"4 - Live alarm (funded accounts, update at weekends)",What one such account's trades made since then ($),Your trades' result,"At the weekend. After commission, without evaluation fees and payouts"
+i13,5 - Leave as they are,LUCID EVAL: consistency rule you bought,40% (standard),50% only if you pay for that add-on
+i14,5 - Leave as they are,Daily loss limit: bought with it,On,"Your $50.30 price has it. It costs you nothing, the plan never risks more in a day"
+i15,5 - Leave as they are,EVAL: bracket width,Wide x1.0 (recommended),Passed most often in every test window
+i16,5 - Leave as they are,EVAL: no overnight trade into Thursdays and first Fridays,On,News at 5:30 AM on those days
+i17,5 - Leave as they are,LUCID FUNDED: payout plan,Close after the 4th payout (recommended),A 5th one would move you to a live account
+i18,5 - Leave as they are,TOPSTEP FUNDED: payout path,Standard (recommended),The one your plan uses
+i19,5 - Leave as they are,"Commission per MNQ, in and out ($)",1.00,Change it only if your platform charges something else
+i20,5 - Leave as they are,FUNDED: contracts per trade,Auto (ADR-normalised),The panel works them out from the daily range
+i21,5 - Leave as they are,FUNDED / LIVE: skip the overnight trade,Off,"If it is on, your funded chart never shows the 3:10 PM trade"
+i22,5 - Leave as they are,S&P 500 for the stretch score,CME_MINI:ES1!,"The S&P 500 futures, as in the backtest"
+i23,6 - Display,Show panel,On,The table with all the numbers
+i24,6 - Display,Show stop / target boxes,On,Where the stop and the target are
+i25,6 - Display,Show trade labels,On,"BUY, SELL and the exits on the chart"
+i26,6 - Display,Show the last 30 trades,On,A list of what the signals made
+i27,6 - Display,Trade list position,As you like,The corner that the list is in

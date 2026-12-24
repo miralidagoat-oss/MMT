@@ -1,0 +1,22 @@
+id,value,unit,note
+m_pay,1.9,raw,"results_r67/road.csv, the plan now, full edge: average month of the histories that get to: first payout"
+m_pay_100,95,count,"results_r67/road.csv, the plan now, full edge: of 100 histories, how many get to: first payout"
+m_ten,12.7,raw,"results_r67/road.csv, the plan now, full edge: average month of the histories that get to: $10,000"
+m_ten_100,83,count,"results_r67/road.csv, the plan now, full edge: of 100 histories, how many get to: $10,000"
+under6,24.4,pct,"results_r67/by_month.csv, the plan now, full edge: share of the histories below what was put in after 6 months"
+under12,22.7,pct,"results_r67/by_month.csv, the plan now, full edge: share of the histories below what was put in after 12 months"
+y3,175417,usd,"results_r67/road.csv, the plan now, 2,000 histories of all sessions, full edge: typical 3 years after tax, own money taken off"
+y3_loses,17.5,pct,the same: share of the histories that end with less than was put in
+y3q,60475,usd,the same with a quarter of the edge gone: typical
+y3q_loses,36.1,pct,the same with a quarter of the edge gone: share that ends with a loss
+mo1,1036,usd,"results_r67/road.txt, the plan now, full edge: an average month in year 1, after tax and fees"
+mo2,5670,usd,"results_r67/road.txt, the plan now, full edge: an average month in year 2, after tax and fees"
+mo3,7594,usd,"results_r67/road.txt, the plan now, full edge: an average month in year 3, after tax and fees"
+old_y3,119737,usd,"results_r67/road.csv, the plan until Dec 23, full edge: typical 3 years"
+late_full,33%,raw,"results_r64/levers.csv, the full edge: what every 6:35 AM trade 10 minutes late takes off the average 3 years of the plan until Dec 23"
+late_quarter,47%,raw,"results_r64/levers.csv, a quarter of the edge gone: what every 6:35 AM trade 10 minutes late takes off the average 3 years of the plan until Dec 23"
+code_lines,1148,count,indicators/onr_book.pine: lines
+code_chars,78425,count,indicators/onr_book.pine: characters
+code_check,3289848141,count,"indicators/onr_book.pine: a check sum over all characters (times 31, plus the character's number, modulo 2^32); the page works it out again"
+n_rounds23,67,count,rounds of research since the first review (README)
+firms,44,count,futures prop firms compared in rounds 65 and 66

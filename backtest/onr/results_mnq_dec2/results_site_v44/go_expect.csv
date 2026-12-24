@@ -1,0 +1,9 @@
+id,what,average_usd,typical_usd,worst_tenth_usd,best_tenth_usd,loses_pct
+full,The edge of 2019 to 2026,171589,175417,-894,328311,17.5
+quarter,A quarter of it gone,89656,60475,-916,238201,36.1
+half,Half of it gone,35342,-877,-956,133668,60.5
+missed,"Full edge, but you miss one trade in ten",150533,156840,-902,302456,20.8
+missed-quarter,"A quarter gone, and you miss one in ten",77690,35546,-916,211955,39.0
+real,"The 205 real starts, one a week from Dec 2019 to Nov 2023",187854,212106,-901,286778,16.6
+before,Built only from Dec 2019 to Nov 2022,180206,190912,-897,346422,19.5
+after,Built only from Dec 2022 to Nov 2026,166979,172514,-889,321900,16.2

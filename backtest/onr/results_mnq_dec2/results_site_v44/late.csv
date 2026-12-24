@@ -1,0 +1,8 @@
+id,late,night_funded_usd,night_eval_usd,drive_funded_usd,drive_eval_usd,orders_skipped_usd,orders_market_usd
+l0,On time,30,27,61,32,31,31
+l1,1 minute late,26,29,52,28,21,32
+l5,5 minutes late,25,20,47,23,16,30
+l10,10 minutes late,37,19,49,25,13,23
+l15,15 minutes late,35,18,51,26,10,20
+l30,30 minutes late,29,17,14,20,8,16
+l60,60 minutes late,23,16,1,22,2,17

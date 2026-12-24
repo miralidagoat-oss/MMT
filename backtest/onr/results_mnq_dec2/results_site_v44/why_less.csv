@@ -1,0 +1,11 @@
+id,change,typical_usd,difference_usd
+w1,"The old calculation: 205 starts, the rules before December",283950,
+w2,Today's contract size,285831,1881
+w3,Topstep sells only 5 Combines a month without its daily loss limit (since Dec 16),226665,-59166
+w4,Your funded account is there from the start,232753,6088
+w5,"2,000 reshuffled histories instead of 205 starts that overlap",189074,-43679
+w6,"Topstep's call-up: after every $40,000 of payouts all funded accounts there close",132570,-56504
+w7,"At most $1,000 of your own money",119977,-12593
+w8,Payouts first: the plan until Dec 23,119737,-241
+w9,Topstep's static 100K and 150K instead of its monthly 50K and 150K (round 66),141077,21340
+w10,The bigger accounts are paid later: the plan now (round 67),175417,34340

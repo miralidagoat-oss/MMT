@@ -1,0 +1,78 @@
+<section class="onr-page" id="indicator" role="tabpanel" aria-labelledby="tab-indicator" tabindex="-1" hidden>
+<div class="onr-pagehead">
+<h2>The indicator, version 2.8</h2>
+<p>In your Lucid accounts and in Topstep's static 25K the trades are the same as in v2.7.6. New are Topstep's static accounts, your new plan, the payout rule, the holidays, contracts and stops before the trade comes, and warnings when the chart runs late. Copy it from here, so that nothing gets lost on the way.</p>
+</div>
+<div class="onr-panel" id="ind-install">
+<h3>Put it on your chart</h3>
+<ol class="onr-list">
+<li><b>Open the right chart:</b> NQ1! or MNQ1!, 5 minutes, with the 24-hour session (ETH), not RTH.</li>
+<li><b>Press "Copy the code"</b> below.</li>
+<li><b>Open the Pine Editor in TradingView,</b> make a new indicator, delete everything in it and paste. Don't paste over the old one: TradingView stores inputs by their place, so the old ones would land in the wrong boxes.</li>
+<li><b>Look at the last line.</b> It has to say "end of ONR Book v2.8". If it is missing, the code isn't complete.</li>
+<li><b>Save it as ONR Book v2.8 and press "Add to chart".</b></li>
+<li><b>Set the inputs</b> for your funded Lucid 25K (<a href="#ind-inputs">below</a>). For an evaluation add the indicator a second time and set Phase to EVAL.</li>
+<li><b>Remove the old ONR Book from the chart.</b> If TradingView says that the chart holds no more indicators, do this first.</li>
+</ol>
+<p><b>One thing I can't test:</b> TradingView's own compiler only runs inside TradingView. If the editor shows a red line, copy its text to me and keep the old version until I have fixed it. In your Lucid accounts its trades are the same.</p>
+</div>
+<div class="onr-block" id="ind-code">
+<h3 id="ind-code-h">The whole code</h3>
+<p><button type="button" class="onr-tab" id="code-copy">Copy the code</button> <span data-draw="code-said" data-source="indicator_code" role="status">—</span></p>
+<pre class="onr-code" id="code-box" data-draw="code" data-source="indicator_code" tabindex="0" aria-labelledby="ind-code-h"></pre>
+<p class="onr-muted">[[n:code_lines|count]] lines, [[n:code_chars|count]] characters. The same file is in your repository: indicators/onr_book.pine.</p>
+</div>
+<div class="onr-block" id="ind-inputs">
+<h3 id="ind-inputs-h">Every input, for your funded Lucid 25K</h3>
+<!--T:ind_inputs-->
+<p class="onr-muted">The values under 5 and 6 are there already when you add the indicator. Only the first three groups matter from day to day. If the second group is out of date, the contracts, the cushion and the payout line are wrong too.</p>
+</div>
+<div class="onr-block" id="ind-rows">
+<h3 id="ind-rows-h">What the panel tells you, row by row</h3>
+<!--T:ind_rows-->
+</div>
+<div class="onr-block" id="ind-late">
+<h3 id="ind-late-h">TradingView's free chart is 10 minutes late</h3>
+<p>CME sells its live prices. TradingView's free plan shows them 10 minutes late, and so does every indicator on it. What a late entry makes of an average trade, at 1 MNQ and today's range:</p>
+<!--T:late-->
+<p class="onr-muted">Per trade, the orders per day, Dec 2019 to Nov 2026, after commission. At 3:10 PM the differences up to 15 minutes are luck. Entered at the market price, with stop and target from your own fill.</p>
+<p><b>What that does to the money:</b> every 6:35 AM trade 10 minutes late takes [[n:late_full|raw]] off the average 3 years of the plan until Dec 23, and [[n:late_quarter|raw]] with a quarter of the edge gone.</p>
+<ul class="onr-list">
+<li><b>Free:</b> trade by the clock and read the prices on your trading platform, which is live. <a href="#today-late">How, trade by trade</a>.</li>
+<li><b>Paid:</b> real-time CME data cost $7 a month for private users, and only with one of TradingView's paid plans. The paid plan alone doesn't fix it. "Data is delayed" in the chart's status line has a button for it.</li>
+</ul>
+</div>
+<div class="onr-grid2">
+<div class="onr-panel" id="ind-old">
+<h3>What was wrong in v2.7.6</h3>
+<ul class="onr-list">
+<li>It didn't know Topstep's static 50K, 100K and 150K.</li>
+<li>It gave Topstep's monthly 50K $1,200 a day, where the daily limit is $1,000.</li>
+<li>Its plan was the one of Dec 1, with other steps and prices.</li>
+<li>It showed a payout as soon as the firm allowed one, at the big accounts too.</li>
+<li>The score row said "BUY tonight" on evenings an evaluation skips, and during the day it still showed the evening before.</li>
+<li>"Next step" ignored holidays, and the live alarm had one line for every size.</li>
+<li>With a "P&amp;L now" above the highest value typed in, the loss limit didn't follow.</li>
+<li>It never said that the chart is late.</li>
+</ul>
+</div>
+<div class="onr-panel" id="ind-checked">
+<h3>How it was checked</h3>
+<ul class="onr-list">
+<li><b>Every trade, seven years:</b> the code itself ran bar by bar in 29 settings. 57,319 trades against the backtest, no day differs.</li>
+<li><b>400 random accounts</b> in the middle of their lives: 2,184 trades, no day differs.</li>
+<li><b>Every row of the panel</b> against a second calculation: 25,917 comparisons, none differs.</li>
+<li><b>The closing times</b> of all 62 short days since Dec 2019.</li>
+<li><b>The grammar,</b> with a second, independent reader of the language.</li>
+<li><b>Not checked:</b> TradingView's own compiler.</li>
+</ul>
+</div>
+</div>
+<details class="onr-details" id="ind-alarm">
+<summary id="ind-alarm-h">The live alarm's levels, for every kind of account</summary>
+<div class="onr-block">
+<p class="onr-muted">What the trades of one funded account make after so many trading days, after commission and before payouts. One time in 20 it is below yellow although nothing is wrong, one time in 100 below red. Yellow: check your fills and the inputs. Red: stop buying and check everything again.</p>
+<!--T:alarm_now-->
+</div>
+</details>
+</section>
