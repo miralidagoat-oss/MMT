@@ -1,0 +1,60 @@
+5. the message's own table: every start day, 252 sessions, one evaluation and then two a month, medians. Its "full" is FULL-ON, its "simple" is SIMPLE+DRIVE
+  today's price level, started 2011-13 (734 starts)
+    FULL                               payout 1    64  payout 2    95  money median   5,983  average   6,173  loss   5%
+    FULL-ON (no funded overnight)      payout 1    53  payout 2    79  money median   6,745  average   8,334  loss   1%
+    SIMPLE                             payout 1    56  payout 2    76  money median   7,286  average   7,372  loss   0%
+    SIMPLE+DRIVE                       payout 1    51  payout 2    83  money median   5,850  average   7,397  loss   4%
+  today's price level, started 2014-20 (1,801 starts)
+    FULL                               payout 1    67  payout 2   103  money median   3,474  average   3,931  loss  11%
+    FULL-ON (no funded overnight)      payout 1    57  payout 2    99  money median   4,803  average   5,104  loss  12%
+    SIMPLE                             payout 1   120  payout 2   158  money median     857  average   2,193  loss  35%
+    SIMPLE+DRIVE                       payout 1    59  payout 2    93  money median   3,760  average   4,362  loss  15%
+  today's price level, started 2021-25 (1,272 starts)
+    FULL                               payout 1    54  payout 2    87  money median   4,113  average   5,102  loss   7%
+    FULL-ON (no funded overnight)      payout 1    57  payout 2    90  money median   4,275  average   5,851  loss   3%
+    SIMPLE                             payout 1    72  payout 2   109  money median   4,048  average   4,913  loss   5%
+    SIMPLE+DRIVE                       payout 1    60  payout 2    92  money median   3,997  average   5,724  loss   8%
+  today's price level, started 2011-25 (3,807 starts)
+    FULL                               payout 1    61  payout 2    95  money median   4,062  average   4,755  loss   9%
+    FULL-ON (no funded overnight)      payout 1    56  payout 2    90  money median   5,001  average   5,976  loss   7%
+    SIMPLE                             payout 1    80  payout 2   113  money median   3,666  average   4,100  loss  18%
+    SIMPLE+DRIVE                       payout 1    58  payout 2    90  money median   4,179  average   5,402  loss  10%
+  every range 536 points, started 2011-13 (734 starts)
+    FULL                               payout 1    68  payout 2   106  money median   4,145  average   4,289  loss   7%
+    FULL-ON (no funded overnight)      payout 1    69  payout 2   103  money median   4,132  average   4,530  loss   4%
+    SIMPLE                             payout 1    48  payout 2    66  money median   8,672  average   9,838  loss   0%
+    SIMPLE+DRIVE                       payout 1    56  payout 2    90  money median   4,047  average   5,645  loss   5%
+  every range 536 points, started 2014-20 (1,801 starts)
+    FULL                               payout 1    67  payout 2   112  money median   3,494  average   4,183  loss  12%
+    FULL-ON (no funded overnight)      payout 1    61  payout 2    91  money median   4,965  average   5,115  loss   7%
+    SIMPLE                             payout 1   102  payout 2   148  money median   1,815  average   2,812  loss  24%
+    SIMPLE+DRIVE                       payout 1    74  payout 2   131  money median   3,004  average   3,354  loss  25%
+  every range 536 points, started 2021-25 (1,272 starts)
+    FULL                               payout 1    54  payout 2    89  money median   4,334  average   5,147  loss   6%
+    FULL-ON (no funded overnight)      payout 1    54  payout 2    82  money median   4,632  average   7,700  loss   2%
+    SIMPLE                             payout 1    71  payout 2   100  money median   6,111  average   6,934  loss   5%
+    SIMPLE+DRIVE                       payout 1    71  payout 2   110  money median   3,558  average   5,285  loss  20%
+  every range 536 points, started 2011-25 (3,807 starts)
+    FULL                               payout 1    62  payout 2   103  money median   3,919  average   4,526  loss   9%
+    FULL-ON (no funded overnight)      payout 1    60  payout 2    90  money median   4,632  average   5,866  loss   5%
+    SIMPLE                             payout 1    75  payout 2   107  money median   4,263  average   5,544  loss  13%
+    SIMPLE+DRIVE                       payout 1    69  payout 2   113  money median   3,274  average   4,441  loss  19%
+  missed trades: the 2,000 histories a half of r68_simple.py, at random
+    Dec 2019 - Nov 2022  FULL                             0% missed  payout 2   102  money median   4,020  average   4,941  loss  10%
+    Dec 2019 - Nov 2022  FULL                            25% missed  payout 2   116  money median   3,545  average   4,505  loss  14%
+    Dec 2019 - Nov 2022  FULL-ON (no funded overnight)    0% missed  payout 2    96  money median   4,898  average   5,854  loss   7%
+    Dec 2019 - Nov 2022  FULL-ON (no funded overnight)   25% missed  payout 2   108  money median   4,131  average   5,143  loss  12%
+    Dec 2019 - Nov 2022  FULL-ON (no funded overnight)   40% missed  payout 2   118  money median   3,581  average   4,879  loss  15%
+    Dec 2019 - Nov 2022  FULL-ON (no funded overnight)   50% missed  payout 2   126  money median   2,987  average   4,411  loss  18%
+    Dec 2019 - Nov 2022  SIMPLE                           0% missed  payout 2   101  money median   3,742  average   5,263  loss  13%
+    Dec 2019 - Nov 2022  SIMPLE                          25% missed  payout 2   120  money median   3,063  average   4,829  loss  18%
+    Dec 2019 - Nov 2022  SIMPLE+DRIVE                     0% missed  payout 2   108  money median   3,061  average   4,242  loss  14%
+    Dec 2022 - Nov 2026  FULL                             0% missed  payout 2    93  money median   4,417  average   5,426  loss  10%
+    Dec 2022 - Nov 2026  FULL                            25% missed  payout 2   102  money median   3,772  average   4,853  loss  12%
+    Dec 2022 - Nov 2026  FULL-ON (no funded overnight)    0% missed  payout 2    83  money median   6,195  average   7,107  loss   5%
+    Dec 2022 - Nov 2026  FULL-ON (no funded overnight)   25% missed  payout 2    97  money median   4,738  average   5,939  loss   9%
+    Dec 2022 - Nov 2026  FULL-ON (no funded overnight)   40% missed  payout 2   109  money median   3,696  average   5,174  loss  15%
+    Dec 2022 - Nov 2026  FULL-ON (no funded overnight)   50% missed  payout 2   119  money median   3,293  average   4,729  loss  18%
+    Dec 2022 - Nov 2026  SIMPLE                           0% missed  payout 2   112  money median   3,208  average   4,743  loss  18%
+    Dec 2022 - Nov 2026  SIMPLE                          25% missed  payout 2   130  money median   2,642  average   4,045  loss  24%
+    Dec 2022 - Nov 2026  SIMPLE+DRIVE                     0% missed  payout 2    84  money median   5,306  average   6,655  loss   7%

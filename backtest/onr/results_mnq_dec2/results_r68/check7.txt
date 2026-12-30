@@ -1,0 +1,21 @@
+7. one contract, prices at today's level, costs in: trades, share won, average $, average in ranges (R)
+  2011-13: 734 sessions, range: median 323, average 355 points; 90% at 500 or less
+    full: overnight, stop 0.5 R      258 trades   52.3% won   +26.92$ (+- 41.02) +0.0382 R
+    full: drive with the add         478 trades   27.0% won   +17.55$ (+- 27.91) +0.0322 R
+    full: first-hour breakout        473 trades   48.0% won   +43.42$ (+- 22.13) +0.0502 R
+    simple: 7:30 order               424 trades   46.9% won   +39.48$ (+- 23.01) +0.0485 R
+    simple: 6:35 trade alone         472 trades   20.3% won   +10.98$ (+- 21.48) +0.0187 R
+  2014-20: 1,801 sessions, range: median 312, average 368 points; 82% at 500 or less
+    full: overnight, stop 0.5 R      550 trades   46.5% won   +24.36$ (+- 35.98) +0.0094 R
+    full: drive with the add        1241 trades   30.5% won   +37.68$ (+- 19.67) +0.0632 R
+    full: first-hour breakout       1158 trades   43.6% won   +13.07$ (+- 15.55) +0.0182 R
+    simple: 7:30 order              1027 trades   43.5% won   +14.60$ (+- 15.43) +0.0181 R
+    simple: 6:35 trade alone        1220 trades   24.3% won   +29.30$ (+- 13.51) +0.0467 R
+  2021-26: 1,523 sessions, range: median 393, average 446 points; 70% at 500 or less
+    full: overnight, stop 0.5 R      502 trades   49.2% won   +12.81$ (+- 36.61) +0.0154 R
+    full: drive with the add        1121 trades   28.3% won   +44.81$ (+- 25.10) +0.0558 R
+    full: first-hour breakout        954 trades   46.5% won   +39.37$ (+- 19.53) +0.0452 R
+    simple: 7:30 order               857 trades   47.1% won   +37.65$ (+- 19.82) +0.0455 R
+    simple: 6:35 trade alone        1106 trades   23.2% won   +22.91$ (+- 15.58) +0.0289 R
+  the 7:30 order only, every range 536 points, 3,807 starts 2011-25: won 45.7%, 6.5 losing days a month, longest losing run before payout 2 (median) 5 trading days with a trade
+    evaluations: 51.9% passed, 72.4% never paid out; at payout 2 (median): session 107, 9 evaluations bought in all, $846 after fees

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Checks of r68_simple.py: (1) FULL against account.py, unscaled prices; (2) the pasted rules written again in plain Python from the session bars;
-(3) every session's range set to one value (today's), 2,000 histories.  usage: ONR_OD_K=0.05 python3 -I r68_check.py DATA_DIR OUT_DIR PART (1, 2, 3 or 4)
-(4) FULL against FULL-ON at actual prices, at today's level and by the size of the range, 1 funded account"""
+(3) every session's range set to one value (today's), 2,000 histories.  usage: ONR_OD_K=0.05 python3 -I r68_check.py DATA_DIR OUT_DIR PART [R59_DATA_DIR] (PART 1, 2, 3a, 3b, 3c, 4, 5, 6, 7)
+(4) FULL against FULL-ON at actual prices, at today's level and by the size of the range, 1 funded account
+(5) the pasted message's own table (its start years, medians) and missed trades; needs R59_DATA_DIR   (6) the whole business in plain Python
+(7) every trade kind by itself in the message's years, and its list of what to prepare for; needs R59_DATA_DIR"""
 import math
 import os
 import sys
@@ -87,7 +89,90 @@ def plain(S, k, half, z, adr, n, room, cap, drive):
     return done if e is None else done + n * (2 * ((c[eod] - e) * s - R.SLIP) - 1)
 
 
-def main(dd, out, part):
+class Plain:
+    """one Lucid 25K account on the pasted rules, written again without r68_simple's code"""
+
+    def __init__(self):
+        self.funded, self.p, self.top, self.best, self.pays, self.q, self.base = False, 0.0, 0.0, 0.0, 0, 0, 0.0
+
+    def day(self, S, D, k, drive):
+        """returns (lost, passed, payout)"""
+        floor = 100.0 if self.pays or self.top >= 1100 else self.top - 1000
+        room, R14 = self.p - floor, D.adr[k]
+        if room < 50:
+            return True, False, 0.0
+        if self.funded:
+            x = plain(S, k, D.half[k], D.scale[k], R14, 1.0, min(600, room - 10), 500.0, drive)
+        else:
+            goal = max(1250, self.best / 0.4) - self.p
+            x = plain(S, k, D.half[k], D.scale[k], R14, 1.0 if R14 > 500 else max(1.0, float(round(1500 / (2 * R14)))), min(600, room - 5),
+                      max(20.0, min(500.0, goal + 15)), drive)
+        self.p += x
+        self.best = max(self.best, x)
+        if self.p <= floor:
+            return True, False, 0.0
+        self.top = max(self.top, self.p)
+        if not self.funded:
+            return False, self.p >= max(1250, self.best / 0.4), 0.0
+        self.q += x >= 100
+        if self.q < 5 or self.p < 1000 or self.p <= self.base:
+            return False, False, 0.0
+        pay = min(1000, max(500, self.p / 2))
+        self.p -= pay
+        self.base, self.q, self.pays = self.p, 0, self.pays + 1
+        return self.pays == 4, False, pay
+
+
+class Book:
+    """the same for the whole book, on account.py's accounts (actual prices)"""
+
+    def __init__(self):
+        self.funded, self.a = False, None
+
+    def day(self, S, D, k, _):
+        if self.a is None:
+            self.a = A.FundedAccount(S, **FKW) if self.funded else A.EvalAccount(S, **KW)
+        if self.funded:
+            ev, amt = self.a.step(S.days[k])
+            return ev is not None, False, amt
+        x = self.a.step(S.days[k])
+        return x in ("fail", "dead"), x == "pass", 0.0
+
+
+def plain_business(new, S, D, rec, drive, gap=10.5):
+    """one account at the start, one more every `gap` sessions, five open at most"""
+    acc, money, bought, passed, pays, when = [], 0.0, 0, 0, 0, []
+    for i, k in enumerate(rec):
+        if i >= gap * bought and len(acc) < 5:
+            acc.append(new())
+            bought, money = bought + 1, money - 50.30
+        keep = []
+        for a in acc:
+            lost, ok, pay = a.day(S, D, int(k), drive)
+            if pay:
+                money, pays = money + 0.9 * pay, pays + 1
+                when.append(i + 1)
+            if ok:
+                passed += 1
+                a = new()
+                a.funded = True
+            if not lost:
+                keep.append(a)
+        acc = keep
+    return [when[0] if when else 9999, when[1] if len(when) > 1 else 9999, money, bought, passed, pays]
+
+
+def ranged(S, rng):
+    """r68_simple.prep with every session's average range set to rng points"""
+    adr = M.Data(None, R.SLIP, S=S).adr
+    old = G.level
+    G.level = lambda _: G.NQ_NOW * adr / rng
+    out = R.prep(S)
+    G.level = old
+    return out
+
+
+def main(dd, out, part, gd=None):
     L = []
 
     def say(s=""):
@@ -170,8 +255,88 @@ def main(dd, out, part):
                 on = q[D1.has[q, 0]]
                 fits = D1.adr[on] * 2 * 0.5 <= 600
                 say(f"      overnight signals {len(on)}, fit the $600 {fits.mean() * 100:.0f}%, then room for the drive too {(D1.adr[on] * 2 * 0.85 <= 600).mean() * 100:.0f}%; one contract: overnight ${D1.leg[on, 0].mean():+.0f}, on the same sessions drive + first hour ${(D1.leg[on, 1] + D1.leg[on, 2]).mean():+.0f}")
+    if part == "5":
+        F, FO, SI, SD = list(R.NAMES)[:4]
+        So, no3 = R.old_sessions(gd, last="2026-11-20"), np.zeros((R.DAYS, 3), bool)
+        say("5. the message's own table: every start day, 252 sessions, one evaluation and then two a month, medians. Its \"full\" is FULL-ON, its \"simple\" is SIMPLE+DRIVE")
+        for lab, rng in (("today's price level", None), ("every range 536 points", 536.0)):
+            D5, X5 = R.prep(So) if rng is None else ranged(So, rng)
+            ko = np.flatnonzero(~np.isnan(D5.adr) & (D5.day >= G.dn("2011-03-01")) & (D5.day <= G.dn("2026-11-20")))
+            year = np.array([int(str(np.datetime64(int(D5.day[k]), "D"))[:4]) for k in ko[:len(ko) - R.DAYS + 1]])
+            for nm, a, b in (("2011-13", 2011, 2013), ("2014-20", 2014, 2020), ("2021-25", 2021, 2025), ("2011-25", 2011, 2025)):
+                ii = np.flatnonzero((year >= a) & (year <= b))
+                say(f"  {lab}, started {nm} ({len(ii):,} starts)")
+                for name in (F, FO, SI, SD):
+                    es, fs, _ = R.NAMES[name]
+                    z = np.array([R.business(X5, ko[i:i + R.DAYS], no3, es, fs, 10.5, 999, True) for i in ii])
+                    say(f"    {name:34s} payout 1 {R.med(z[:, 0]):>5s}  payout 2 {R.med(z[:, 1]):>5s}  money median {np.median(z[:, 2]):7,.0f}  average {z[:, 2].mean():7,.0f}  loss {100 * (z[:, 2] < 0).mean():3.0f}%")
+        say("  missed trades: the 2,000 histories a half of r68_simple.py, at random")
+        D1, X1 = R.prep(S)
+        ok = np.array(ks)
+        for h, (a, b) in R.HALVES.items():
+            H = R.blocks(ok[(D1.day[ok] >= G.dn(a)) & (D1.day[ok] <= G.dn(b))], 2000, R.DAYS, 68)
+            for name, p in ((F, 0.0), (F, 0.25), (FO, 0.0), (FO, 0.25), (FO, 0.4), (FO, 0.5), (SI, 0.0), (SI, 0.25), (SD, 0.0)):
+                es, fs, _ = R.NAMES[name]
+                miss = np.random.default_rng(2).random((2000, R.DAYS, 3)) < p
+                z = np.array([R.business(X1, r, m, es, fs, 10.5, 999, True) for r, m in zip(H, miss)])
+                say(f"    {h}  {name:30s} {100 * p:3.0f}% missed  payout 2 {R.med(z[:, 1]):>5s}  money median {np.median(z[:, 2]):7,.0f}  average {z[:, 2].mean():7,.0f}  loss {100 * (z[:, 2] < 0).mean():3.0f}%")
+    if part == "6":
+        no3, ok, bad, n = np.zeros((R.DAYS, 3), bool), np.array(ks), 0, 0
+        D1, X1 = R.prep(S)
+        for h, (a, b) in R.HALVES.items():
+            H = R.blocks(ok[(D1.day[ok] >= G.dn(a)) & (D1.day[ok] <= G.dn(b))], 2000, R.DAYS, 68)[:40]
+            for new, D2, X2, st, drive in ((Plain, D1, X1, R.SIMPLE, False), (Plain, D1, X1, R.SIMDRIVE, True), (Book, D0, X0, R.FULL, False)):
+                w = 0
+                for rec in H:
+                    u, v = plain_business(new, S, D2, rec, drive), R.business(X2, rec, no3, st, st, 10.5, 999, False)
+                    w += any(abs(p - q) > 1e-6 for p, q in zip(u, (v[0], v[1], v[2], v[3], v[4], v[6])))
+                n, bad = n + len(H), bad + w
+                say(f"6. the business in plain Python, {h}, {('FULL', '', 'SIMPLE', 'SIMPLE+DRIVE')[st]}: {len(H)} histories, {w} differ")
+        say(f"   together {n} histories, {bad} differ")
+    if part == "7":
+        So = R.old_sessions(gd, last="2026-11-20")
+        D7, X7 = R.prep(So)
+        year = np.array([int(str(np.datetime64(int(d), "D"))[:4]) for d in D7.day])
+        ko = np.flatnonzero(~np.isnan(D7.adr) & (D7.day >= G.dn("2011-03-01")) & (D7.day <= G.dn("2026-11-20")))
+        first, only = np.zeros(3, bool), np.array([False, False, True])
+        say("7. one contract, prices at today's level, costs in: trades, share won, average $, average in ranges (R)")
+        for nm, a, b in (("2011-13", 2011, 2013), ("2014-20", 2014, 2020), ("2021-26", 2021, 2026)):
+            q = ko[(year[ko] >= a) & (year[ko] <= b)]
+            A14 = D7.adr[q]
+            say(f"  {nm}: {len(q):,} sessions, range: median {np.median(A14):.0f}, average {A14.mean():.0f} points; {100 * (A14 <= 500).mean():.0f}% at 500 or less")
+            rows = [(t, D7.has[q, j], D7.leg[q, j]) for j, t in enumerate(("full: overnight, stop 0.5 R", "full: drive with the add", "full: first-hour breakout"))]
+            for t, dr, miss in (("simple: 7:30 order", False, first), ("simple: 6:35 trade alone", True, only)):
+                v = np.array([R.simple_day(X7, k, 1.0, 600.0, 500.0, dr, miss) for k in q])
+                rows.append((t, v[:, 0] > 0, v[:, 1]))
+            for t, y, v in rows:
+                u = v[y]
+                say(f"    {t:30s}{y.sum():6d} trades{100 * (u > 0).mean():7.1f}% won{u.mean():+9.2f}$ (+- {2 * u.std() / len(u) ** .5:5.2f}){(u / (2 * A14[y])).mean():+8.4f} R")
+        D8, X8 = ranged(So, 536.0)
+        n = len(ko) - R.DAYS + 1
+        no3 = np.zeros((R.DAYS, 3), bool)
+        day = np.array([R.simple_day(X8, k, 1.0, 600.0, 500.0, False, first)[1] for k in range(D8.K)])
+        one, runs, ev, money, p2s = [], [], [], [], []
+        for i in range(n):
+            rec = ko[i:i + R.DAYS]
+            one.append(R.one_account(X8, rec, no3, R.SIMPLE, R.SIMPLE, True))
+            z = R.business(X8, rec, no3, R.SIMPLE, R.SIMPLE, 10.5, 999, True)
+            p2s.append(z[1])
+            if z[1] < 9999:
+                m = int(z[1])
+                y = R.business(X8, rec[:m], no3[:m], R.SIMPLE, R.SIMPLE, 10.5, 999, True)
+                ev.append(y[3]), money.append(y[2])
+                x = day[rec[:m]]
+                x, w, best = x[x != 0], 0, 0
+                for v in x:
+                    w = w + 1 if v < 0 else 0
+                    best = max(best, w)
+                runs.append(best)
+        one, x = np.array(one), day[ko]
+        done = one[(one[:, 0] >= 0)]
+        say(f"  the 7:30 order only, every range 536 points, {n:,} starts 2011-25: won {100 * (x[x != 0] > 0).mean():.1f}%, {21 * (x < 0).mean():.1f} losing days a month, longest losing run before payout 2 (median) {np.median(runs):.0f} trading days with a trade")
+        say(f"    evaluations: {100 * (done[:, 0] == 1).mean():.1f}% passed, {100 * (done[:, 2] == 0).mean():.1f}% never paid out; at payout 2 (median): session {np.median(p2s):.0f}, {np.median(ev):.0f} evaluations bought in all, ${np.median(money):,.0f} after fees")
     open(os.path.join(out, f"check{part}.txt"), "w").write("\n".join(L) + "\n")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

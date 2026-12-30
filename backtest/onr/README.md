@@ -698,7 +698,24 @@ One Lucid 25K evaluation at the start and two a month after it, 252 sessions, 2,
 - **Open losses:** the book's daily budget already keeps the open loss inside the room to the limit. Counting them changes 4 and 11 of 2,000 histories and the average by $2 and $8.
 - **Not shown:** Topstep, the bigger Lucid accounts and the 36-month plan with the funded overnight trade off. The published plan figures keep it on.
 
-Checks: the whole book against `account.py`, 18,585 account days, 0 differ; the pasted rules written a second time from the session bars, 10,734 settings, 0 differ.
+Checks: the whole book against `account.py`, 18,585 account days, 0 differ; the pasted rules written a second time from the session bars, 10,734 settings, 0 differ; the whole business in plain Python, 240 histories, 0 differ.
+
+### The message's own table and years (Dec 30 2026, information only; `check5.txt`, `check7.txt`)
+
+Every start day with 252 sessions after it, medians, prices at today's level. "Full" is the friend's version (no funded overnight trade), "simple" takes the 06:35 trade as well, as in the message's table. Each cell: message / here.
+
+| Started | Payout 2, full | Payout 2, simple | Money, full | Money, simple | Here: 07:30 order alone |
+|---|---|---|---|---|---|
+| 2011-13 | 164 / 79 | 137 / 83 | $1,500 / $6,745 | $1,644 / $5,850 | 76, $7,286 |
+| 2014-20 | 124 / 99 | 90 / 93 | $3,860 / $4,803 | $5,067 / $3,760 | 158, $857 |
+| 2021-26 (here to Nov 2025) | 99 / 90 | 94 / 92 | $5,225 / $4,275 | $4,092 / $3,997 | 109, $4,048 |
+
+- **2021-26 agrees. 2011-13 does not:** both versions are about twice as fast here. `check7.txt` has every trade kind's average result, so that the friend's Claude can see whether the gap is in the trades or in the account rules.
+- **Every range at 536 points, all start days 2011-25:** the 07:30 order alone reaches payout 2 after 107 sessions, with the 06:35 trade after 113 (the message: 106 and 118). The friend's full version needs 90, this book 103. Average money
+  $5,544 / $4,441 / $5,866 / $4,526, ending with a loss 13% / 19% / 5% / 9%.
+- **Missed trades:** the friend's full version with 1 trade in 4 missed makes $5,143 / $5,939 on average (Dec 2019 - Nov 2022 / Dec 2022 - Nov 2026), with 1 in 2 missed $4,411 / $4,729; the 07:30 order with none missed $5,263 / $4,743.
+  One order a day is the better choice for somebody who would miss more than about a quarter (first half) to a half (second half) of the trades.
+- **The message's list of what to prepare for holds here** (07:30 order alone, range 536): 72% of the evaluations never pay out, 45.7% of the trades win, 6.5 losing days a month, a longest losing run of 5 before payout 2, about $850 left after payout 2.
 
 ## Round 67: when to take a payout, and the plan from now on (Dec 23 2026; `PREREG_R67.md`, `r67_payouts.py`, `r67_check.py` → `results_mnq_dec2/results_r67/`)
 
