@@ -9,7 +9,7 @@ futures, including several Lucid accounts side by side.
 - **Round 69 (Dec 30 2026): a closer stop instead of no trade in a funded Lucid 25K passes. It waits for the user's word; the indicator doesn't have it yet.**
   - The friend's engine puts a stop closer when it no longer fits into the day's money, and trades an account down to a cushion of $50. This book skips such a trade and gives the account up below $200. That explains most of the gap between the two engines.
   - One year at your pace, average money: +12% / +14% (Dec 2019 - Nov 2022 / Dec 2022 - Nov 2026), +10% / +11% with a quarter of the edge gone. Fewer histories end below zero, and payout 2 comes 4 to 9 sessions sooner. The closer stop alone loses money; it needs both parts.
-- **Indicator v2.8.1 (Dec 30 2026): the panel's "Next step" only names trades the account really takes.** No trade has changed. *Indicator v2.8.1* below.
+- **Indicator v2.8.1 and website v45 (Dec 30 2026): the panel's "Next step" only names trades the account really takes, and the website's funded day has no 3:10 PM trade any more.** No trade has changed. *Indicator v2.8.1* and *Website v45* below.
 - **Round 68 (Dec 30 2026): one order a day until the second payout? It misses the rule, but one part of the friend's version holds: Lucid 25K funded accounts do better without the overnight trade.**
   - After 12 months, two evaluations a month: the whole book $4,941 / $5,426 on average (Dec 2019 - Nov 2022 / Dec 2022 - Nov 2026), one order a day $5,263 / $4,743, the whole book without the funded overnight trade $5,854 / $7,107.
   - In the whole three-year plan too: without the overnight trade in funded Lucid 25Ks the average is 6.5% / 12.8% higher, and 15.2% / 9.1% of the histories end with a loss instead of 19.5% / 16.2%.
@@ -4530,6 +4530,24 @@ ONR_OD_K=0.05 python3 -I r21_evals.py plan MNQ_DIR results_mnq_dec2/results_r21 
 ONR_OD_K=0.05 python3 -I r21_evals.py rawcheck MNQ_DIR results_mnq_dec2/results_r21 now,0.10,1.0,1.0 0.75
 ONR_OD_K=0.05 python3 -I r21_check.py MNQ_DIR NQ1719_DIR results_mnq_dec2/results_r21
 ```
+
+## Website v45: a funded Lucid 25K without the 3:10 PM trade (Dec 30 2026; `site_v45.py` → `results_mnq_dec2/results_site_v45/`, `site_v45/`)
+
+- **Today:** the funded Lucid 25K's day without the overnight trade, the distances and signals after Dec 30, the figures of such an account (`funded_day_skip.txt`), the meter after Dec 30, the calculator without the overnight trade at the two 25K accounts, the settings and the phone alarms.
+- **Indicator:** v2.8.1 with its whole code, what was wrong in v2.8, how to put it over v2.8.
+- **Research:** Dec 30 with rounds 68 and 69; every round and every correction. **Your plan:** says that its figures still count the funded overnight trade. **Pictures:** these four pages taken again.
+
+`site_v45.py` starts from the committed v44 and replaces its parts; the tables equal this README's typed ones, the code on the page is the indicator's file.
+
+**Checked:** in the real viewer all 13 pages at three widths, light and dark: nothing empty, no errors; the Copy button gives the file exactly (82,657 characters); the calculator against `account.py` for 12 accounts and 8,316 settings, 0 differ; after publishing the
+three page files and 102 data records were read back, 0 differ.
+
+```bash
+cd backtest/onr
+ONR_OD_K=0.05 python3 -I site_v45.py results_mnq_dec2/results_site_v45 site_v45
+```
+
+(The site's older builders need the indicator and the meter of their day: check their commit out first.)
 
 ## Website v44: the new plan, the indicator with its whole code, and the prop firms (Dec 23 2026; `site_v44.py` → `results_mnq_dec2/results_site_v44/`, `site_v44/`)
 

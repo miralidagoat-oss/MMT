@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The Pictures page of the website (Dec 22 2026, for site v44 since Dec 23): makes the uploads out of the screenshots and writes site_v44_parts/pictures.csv.
+"""The Pictures page of the website (Dec 22 2026, for site v44 since Dec 23, for v45 since Dec 30): makes the uploads out of the screenshots and writes site_v44_parts/pictures.csv.
 
 usage: python3 -I site_pictures.py make SHOTS_DIR UPLOAD_DIR
-       python3 -I site_pictures.py list UPLOAD_DIR IDS.json "Dec 23 2026" OUT.csv
+       python3 -I site_pictures.py list UPLOAD_DIR IDS.json "Dec 23 2026" OUT.csv [OLD.csv]      (OLD.csv: the list before; pages without new pictures keep theirs)
   SHOTS_DIR   <page>-<view>-<part>.png, two picture dots for each dot of the page (view: computer, dark, phone)
   UPLOAD_DIR  gets <same name>.webp and small-<same name>.webp (the little ones the page shows first), and sizes.json
   IDS.json    {file name: the id it got when it was uploaded}
@@ -42,17 +42,22 @@ def make(src, dst):
     print(f"{len(sizes)} pictures, {size(False) / 1e6:.1f} MB, and as many small ones, {size(True) / 1e6:.1f} MB")
 
 
-def listing(dst, ids, taken, out):
+def listing(dst, ids, taken, out, old=None):
     import site_v44 as S
     sizes, ids = json.load(open(os.path.join(dst, "sizes.json"))), json.load(open(ids))
     names, rows = dict(S.TABS), []
+    before = list(csv.DictReader(open(old, encoding="utf-8"))) if old else []
+    kept = 0
     for view in S.VIEWS:
         for page, _ in S.TABS:
             mine = sorted((n for n in sizes if re.fullmatch(rf"{page}-{view}-\d+", n)), key=lambda n: int(n.rsplit("-", 1)[1]))
+            if not mine:
+                keep = [r for r in before if (r["view"], r["page"]) == (view, page)]
+                rows, kept = rows + keep, kept + len(keep)
             for k, n in enumerate(mine, 1):
                 rows.append(dict(id=n, page=page, name=names[page], view=view, part=k, parts=len(mine), picture="/_blob/" + ids[n + ".webp"], small="/_blob/" + ids[f"small-{n}.webp"],
                                  width_px=sizes[n][0], height_px=sizes[n][1], taken=taken))
-    assert len(rows) == len(sizes)
+    assert len(rows) == len(sizes) + kept
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
         w.writeheader()
@@ -61,4 +66,4 @@ def listing(dst, ids, taken, out):
 
 
 if __name__ == "__main__":
-    make(*sys.argv[2:4]) if sys.argv[1] == "make" else listing(*sys.argv[2:6])
+    make(*sys.argv[2:4]) if sys.argv[1] == "make" else listing(*sys.argv[2:7])

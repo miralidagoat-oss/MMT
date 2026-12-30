@@ -31,3 +31,12 @@ Update through 2026-12-21 (meter_update.py on the rebuilt data; constants and st
   2026-12-18   +0.499   meter  0.000   provisional (Yahoo's bars)
   2026-12-21   +0.000   meter  0.007   provisional (Yahoo's bars)
 since 2026-11-23: 21 sessions, +3.78 ADR units (+0.180 a session against +0.065); meter now 0.007 against the stop line 2.203 -> keep going
+
+Update through 2026-12-30 (meter_update.py on the rebuilt data; constants and stop line unchanged; the 21 saved sessions agree with the rebuilt data to 0.0035 units)
+  2026-12-22   +0.362   meter  0.000   provisional (Yahoo's bars)
+  2026-12-23   +0.258   meter  0.000   provisional (Yahoo's bars)
+  2026-12-24   -0.515   meter  0.116   provisional (Yahoo's bars)
+  2026-12-28   +0.181   meter  0.084   provisional (Yahoo's bars)
+  2026-12-29   +0.010   meter  0.089   provisional (Yahoo's bars)
+  2026-12-30   +1.465   meter  0.000   provisional (Yahoo's bars)
+since 2026-11-23: 27 sessions, +5.54 ADR units (+0.205 a session against +0.065); meter now 0.000 against the stop line 2.203 -> keep going

@@ -1,0 +1,193 @@
+id,page,name,view,part,parts,picture,small,width_px,height_px,taken
+today-computer-1,today,Today,computer,1,3,/_blob/b0e7883ae237efbf5f4ff762f6388db9,/_blob/2bba1088860a522248681b07894c4c1c,2380,2752,Dec 30 2026
+today-computer-2,today,Today,computer,2,3,/_blob/78e76864e093de8e150e96d6ef26b1bc,/_blob/4e1d0abb2e5fda97be67044a733b395b,2380,2958,Dec 30 2026
+today-computer-3,today,Today,computer,3,3,/_blob/708a9d18917703c40d95c2aa92e91a71,/_blob/edd1f0312bd5d7e84eaf2a128f38ef0c,2380,3060,Dec 30 2026
+plan-computer-1,plan,Your plan,computer,1,4,/_blob/3f8126b776cee9e69c70c28cc9361f79,/_blob/97279f9f6807b115928375414b0a50db,2380,3064,Dec 30 2026
+plan-computer-2,plan,Your plan,computer,2,4,/_blob/34ffff949910fc13d18a50a37a0732ec,/_blob/a80051a3b7e740585b83535e22f9a269,2380,2880,Dec 30 2026
+plan-computer-3,plan,Your plan,computer,3,4,/_blob/2ddb877eac4d6005469869316441e50c,/_blob/5595dac4c2cb21651c323d3a05653a29,2380,2680,Dec 30 2026
+plan-computer-4,plan,Your plan,computer,4,4,/_blob/e6f43909fcf14f218531738337e08ecf,/_blob/7a5e66efca98827c02071734e25d1078,2380,3310,Dec 30 2026
+indicator-computer-1,indicator,Indicator,computer,1,4,/_blob/c58fbe1767c6a27a2e59d1b7a0c3714e,/_blob/843f671799831be336be7893b0f39933,2380,2536,Dec 30 2026
+indicator-computer-2,indicator,Indicator,computer,2,4,/_blob/2c695a80e4de2517d955f62d8c656f73,/_blob/74102fde77a6b1eef14f4c4f921e822f,2380,2534,Dec 30 2026
+indicator-computer-3,indicator,Indicator,computer,3,4,/_blob/8da27b883fe597e7c6789fe6a039bf60,/_blob/f6d4b0e2b3b2b69ea850fce3e36b1970,2380,2456,Dec 30 2026
+indicator-computer-4,indicator,Indicator,computer,4,4,/_blob/e610ab4deeafe1ba14ac240a0502f0d8,/_blob/c790177ac42ef958ba40c76ea234db7c,2380,2614,Dec 30 2026
+firms-computer-1,firms,Prop firms,computer,1,3,/_blob/f9ec0ba0ac2be7e0a779d15c4dc86ebf,/_blob/9ab72ce197f5cb9f1fae466f2583d539,2380,2662,Dec 23 2026
+firms-computer-2,firms,Prop firms,computer,2,3,/_blob/9464e397087344b6f45ab0be9ae94bb0,/_blob/d66641eea48de4830030c34a9ee39799,2380,2832,Dec 23 2026
+firms-computer-3,firms,Prop firms,computer,3,3,/_blob/ff074352481e4a249a6d0e488e2dc01d,/_blob/354f2dbd91cdcd12e5946bb784641509,2380,2370,Dec 23 2026
+scaling-computer-1,scaling,Scaling study,computer,1,5,/_blob/54b01b1937eb61a69398620b66a570db,/_blob/64e9c6b99d095d152a983083afc49fd3,2380,2514,Dec 23 2026
+scaling-computer-2,scaling,Scaling study,computer,2,5,/_blob/45ac9fe22c244fa90d9f555c9a3d3fb7,/_blob/78dc02ba89d1afd542d2caa7537700f3,2380,2496,Dec 23 2026
+scaling-computer-3,scaling,Scaling study,computer,3,5,/_blob/bf19766a7058463d5d663a66eabdeef1,/_blob/4f4030024bc7b2448cce597b493c8e89,2380,2432,Dec 23 2026
+scaling-computer-4,scaling,Scaling study,computer,4,5,/_blob/65f4821608b69006d41c8320ff13b29c,/_blob/544dc830a6055a9329b6de03472c0e1f,2380,2740,Dec 23 2026
+scaling-computer-5,scaling,Scaling study,computer,5,5,/_blob/d6267108fccf0988ea65479271bc4bc3,/_blob/79a738c46ee5710de8de00a1bad6560a,2380,2546,Dec 23 2026
+research-computer-1,research,Research,computer,1,10,/_blob/89ae20c5d191f216cbd5fc9571182584,/_blob/612595317d1a1cd971710c58431a4073,2380,2646,Dec 30 2026
+research-computer-2,research,Research,computer,2,10,/_blob/c4b3002ce791bee8383232af0e7e2edc,/_blob/4475ca61d3abae6c23eb2eb7d499fade,2380,2786,Dec 30 2026
+research-computer-3,research,Research,computer,3,10,/_blob/21a8614418d0f05497692daef958895a,/_blob/2ea840aa7a3e159a3ddee6b8220552f2,2380,2542,Dec 30 2026
+research-computer-4,research,Research,computer,4,10,/_blob/db34d839a77362f85a238fd559eb5c20,/_blob/c2c649ae251631668ef42dee5c508971,2380,2672,Dec 30 2026
+research-computer-5,research,Research,computer,5,10,/_blob/c50354ca0f2723a910b0aa6df8fb5c42,/_blob/a52aa140abbb00f9a18b87a75861049d,2380,3308,Dec 30 2026
+research-computer-6,research,Research,computer,6,10,/_blob/f68fc0c545b566a96c8cc0ec8785c2d8,/_blob/6f408c835e99b41ff69304bc3b2e3ac4,2380,2352,Dec 30 2026
+research-computer-7,research,Research,computer,7,10,/_blob/a1b4474e9d7159af2d581d669182db9d,/_blob/c91e54fc286bf5d66f1e4036746c3bce,2380,2746,Dec 30 2026
+research-computer-8,research,Research,computer,8,10,/_blob/b4f2fa74700fd2c617879d6d5edf8a37,/_blob/796707084a04c47e53e2e67eb7d04ef4,2380,2766,Dec 30 2026
+research-computer-9,research,Research,computer,9,10,/_blob/3589b75bb53b008183a5e2614b755bf2,/_blob/77ec67787b338ca6e3a0b909f6d3ec66,2380,2592,Dec 30 2026
+research-computer-10,research,Research,computer,10,10,/_blob/752d82f4cac0761c876108f63d215ecc,/_blob/ade05141a7dd1669469c38eb21f7bb4e,2380,2786,Dec 30 2026
+overview-computer-1,overview,5-year test,computer,1,3,/_blob/2995126b352317734e4fcfa28c3d41c1,/_blob/d7c2142fba848d189ca1ff5baf8a4bc4,2380,1944,Dec 23 2026
+overview-computer-2,overview,5-year test,computer,2,3,/_blob/7b4fedb76c3947c89d9d8607521da6a9,/_blob/82691e16efe75797f805d45ddc25fc95,2380,2078,Dec 23 2026
+overview-computer-3,overview,5-year test,computer,3,3,/_blob/d7360c9db3f43ff10a1936a655f497b4,/_blob/3db07de419a7736a5645fb237aadc1fc,2380,2002,Dec 23 2026
+topstep-computer-1,topstep,Topstep,computer,1,6,/_blob/afe05062509ccc03bd51d928ad8e8a14,/_blob/c3576af044c283276e1f1067dce65fa0,2380,2474,Dec 23 2026
+topstep-computer-2,topstep,Topstep,computer,2,6,/_blob/5dfaa40ae24e5da8c8b5d0299d729fec,/_blob/26521372497a64bcb6cbfcd9e90f5cb7,2380,2724,Dec 23 2026
+topstep-computer-3,topstep,Topstep,computer,3,6,/_blob/8d9b4ce90dafb2175db5ff910329334d,/_blob/2cf4f5e1c38c8420e11ddeb469e99532,2380,2258,Dec 23 2026
+topstep-computer-4,topstep,Topstep,computer,4,6,/_blob/a132c2787b62094bd5facc999eafb134,/_blob/99359520811f6085484bc3810535b5ff,2380,2556,Dec 23 2026
+topstep-computer-5,topstep,Topstep,computer,5,6,/_blob/d7c339ebb6d4093742530547a16a336b,/_blob/b33dffcc3a595e4fdc30c3031b694c54,2380,2898,Dec 23 2026
+topstep-computer-6,topstep,Topstep,computer,6,6,/_blob/92b10c7947a4715798a8be9efcf76191,/_blob/2979ab0eda67d847bac8b5ce625fe864,2380,2682,Dec 23 2026
+lucid-computer-1,lucid,Lucid,computer,1,3,/_blob/5688a256e94af620b8d38b299b29b9ab,/_blob/ae3857bf89523aa5ac8c0831ea2a2034,2380,2356,Dec 23 2026
+lucid-computer-2,lucid,Lucid,computer,2,3,/_blob/622be98d476fa4353cb416603df0a22e,/_blob/616cfeae6388c9cb05df93a66a8422f5,2380,2146,Dec 23 2026
+lucid-computer-3,lucid,Lucid,computer,3,3,/_blob/023ce9045e16c51a7527360fa7e03b9c,/_blob/b9a881d4b1d1307f08fc5098137db274,2380,2384,Dec 23 2026
+years-computer-1,years,Every year,computer,1,4,/_blob/aa025a1df72731a0863ba3de691d481b,/_blob/39996b5b70fa587e9c6d634370e6befe,2380,2944,Dec 23 2026
+years-computer-2,years,Every year,computer,2,4,/_blob/1952b0d5ad1d8b6774734eb6008366c8,/_blob/af9813a4f178512ab578ca2c03dcd207,2380,2842,Dec 23 2026
+years-computer-3,years,Every year,computer,3,4,/_blob/235d0d985c848868f2f6a6cdd66fba21,/_blob/243c98cde82fb388dc4c827516b208b3,2380,2564,Dec 23 2026
+years-computer-4,years,Every year,computer,4,4,/_blob/f658e1dc4ea9ce0a01bf13b4ba6dcac8,/_blob/8614f3e526f594ac45520958cccbb52c,2380,3126,Dec 23 2026
+details-computer-1,details,Details,computer,1,4,/_blob/467a661dc2ca5c5b7fe3613a5766b39d,/_blob/cbd6f5f670d22055b235f4e1131f4cb5,2380,2616,Dec 23 2026
+details-computer-2,details,Details,computer,2,4,/_blob/7d301bb730dc9e71a865c76f0306b546,/_blob/fc30da31199159ae503d724c11869d96,2380,2994,Dec 23 2026
+details-computer-3,details,Details,computer,3,4,/_blob/08a55d1202dc0554134ceb736c4a9574,/_blob/63ccfe9fb3095a20f600a6b831342391,2380,2240,Dec 23 2026
+details-computer-4,details,Details,computer,4,4,/_blob/bbc940b4d91bcc51031158d414c5cb9f,/_blob/bf3d3318048e60a23dd6c2ba836ec50c,2380,2614,Dec 23 2026
+oldplan-computer-1,oldplan,Old plan,computer,1,5,/_blob/596ae8c30829420a54f9180e899e92c7,/_blob/3323e14d35530a4778b981e9f5f2b101,2380,2826,Dec 23 2026
+oldplan-computer-2,oldplan,Old plan,computer,2,5,/_blob/42ac64576873da0e674b81eda0e20c89,/_blob/9d1b85cdf0bfb5d0551fe87999b62f52,2380,2724,Dec 23 2026
+oldplan-computer-3,oldplan,Old plan,computer,3,5,/_blob/07ceb90f56c9bebba2c8a74bb91bfac0,/_blob/90bb1e0d22ed1047e1bf195e9505f111,2380,2656,Dec 23 2026
+oldplan-computer-4,oldplan,Old plan,computer,4,5,/_blob/5fd1b2d89bec67438bd7d5db7a118352,/_blob/fdbec8a270223f47078d45d372121d8d,2380,2686,Dec 23 2026
+oldplan-computer-5,oldplan,Old plan,computer,5,5,/_blob/9de0f6a0d733b934ce734884252e3832,/_blob/6ff463f6dd1e0bf145d6b43018c1db64,2380,3112,Dec 23 2026
+today-dark-1,today,Today,dark,1,3,/_blob/4abf8113ab9a7e48db22849c10190f04,/_blob/3e40bf5d95567f2fdfa34ef318ce1cbb,2380,2752,Dec 30 2026
+today-dark-2,today,Today,dark,2,3,/_blob/bd20eb23b9054522357e30e543d03367,/_blob/1369e7d2c8de4f851f8659821b83c235,2380,2958,Dec 30 2026
+today-dark-3,today,Today,dark,3,3,/_blob/a549d1bafb7f2062b06355ff755809f4,/_blob/df5158bffd46c2d4c07725bd82325238,2380,3060,Dec 30 2026
+plan-dark-1,plan,Your plan,dark,1,4,/_blob/20db20068daea66b0d1e36dd46278d98,/_blob/8ed8a9d94225fb5564f914316320b5bb,2380,3064,Dec 30 2026
+plan-dark-2,plan,Your plan,dark,2,4,/_blob/98ef6c522232d18a1133d30aa0607b73,/_blob/df67fa115a97ef08a27270cb2a65535c,2380,2880,Dec 30 2026
+plan-dark-3,plan,Your plan,dark,3,4,/_blob/f051b618c3f092ad4b56b0b7d0304806,/_blob/f8c9ef8fc7f7265a1de7f7451ca3c61c,2380,2680,Dec 30 2026
+plan-dark-4,plan,Your plan,dark,4,4,/_blob/851d23a80b709d37a09a74f4faf6d8b5,/_blob/8081a18f6c289aabb74ff070afa59d3e,2380,3310,Dec 30 2026
+indicator-dark-1,indicator,Indicator,dark,1,4,/_blob/f6520990c3d5622a917492c80ce93554,/_blob/387420e513c3f2549d615c7a207ec9d9,2380,2536,Dec 30 2026
+indicator-dark-2,indicator,Indicator,dark,2,4,/_blob/917a1f375a0cb6cac40e86242e5cae6c,/_blob/63844ab087c5187289f90f530ae2979a,2380,2534,Dec 30 2026
+indicator-dark-3,indicator,Indicator,dark,3,4,/_blob/908c89584699864bd4fe0618eec1ecea,/_blob/e63d6e77be12c9f749c423f989c0fd00,2380,2456,Dec 30 2026
+indicator-dark-4,indicator,Indicator,dark,4,4,/_blob/5b3549bf0553e8ba5ba91577bd44b2c0,/_blob/9e8cc007d3cf4399c127ec3b0e62b186,2380,2614,Dec 30 2026
+firms-dark-1,firms,Prop firms,dark,1,3,/_blob/16a31406cc4123411760f27795c97309,/_blob/898b4d7641b58b86e53d81e580bc0994,2380,2662,Dec 23 2026
+firms-dark-2,firms,Prop firms,dark,2,3,/_blob/11fa20c8debd482b271d7a93ecfefcc8,/_blob/e4dcc353526664e8dc72fb370210d04c,2380,2832,Dec 23 2026
+firms-dark-3,firms,Prop firms,dark,3,3,/_blob/914c40790046fa139009ef2eb9ebf2a1,/_blob/85aa12b01e6a17fbe553fc7e5656ffc9,2380,2370,Dec 23 2026
+scaling-dark-1,scaling,Scaling study,dark,1,5,/_blob/74bcf88227cbcd03353251cb2e463217,/_blob/6ee88bd7e4d2bd8d869c2eee78265ec6,2380,2514,Dec 23 2026
+scaling-dark-2,scaling,Scaling study,dark,2,5,/_blob/b850977c15d668f4e015086047a04396,/_blob/f7530bed36eaea0295e214d1af1b7695,2380,2496,Dec 23 2026
+scaling-dark-3,scaling,Scaling study,dark,3,5,/_blob/7bdff226d4974138287906f9a5ec3f87,/_blob/cf8a8fcd3f5bde43d1513c5895956e4d,2380,2432,Dec 23 2026
+scaling-dark-4,scaling,Scaling study,dark,4,5,/_blob/ba71d1b074000c9135fd06e244068263,/_blob/12e39513131ccf8f146e140c3983d849,2380,2740,Dec 23 2026
+scaling-dark-5,scaling,Scaling study,dark,5,5,/_blob/5104a64c6cf098507d183b2768bb30e3,/_blob/b0805a338a784107d6f0873b3778cebf,2380,2546,Dec 23 2026
+research-dark-1,research,Research,dark,1,10,/_blob/733643b6d3091a329ff7a3e80e4704af,/_blob/b7cbc7c38ab0994b24b272560d6d656c,2380,2646,Dec 30 2026
+research-dark-2,research,Research,dark,2,10,/_blob/9e94024269f4705de259ab9855db54f7,/_blob/621f3c990c44481a94823b5cf9442694,2380,2786,Dec 30 2026
+research-dark-3,research,Research,dark,3,10,/_blob/a69e375bd05a1b912714904736014ebe,/_blob/8963bead84b215e4bd6ac60c72d775fa,2380,2542,Dec 30 2026
+research-dark-4,research,Research,dark,4,10,/_blob/28fdead15be7afc3356261a2f91f4714,/_blob/aa56738a7f794fb4a86a10b36bc94918,2380,2672,Dec 30 2026
+research-dark-5,research,Research,dark,5,10,/_blob/159fdacb668d82c87afadcc129a900c8,/_blob/447894bb32c75261a30e34775fa1ad68,2380,3308,Dec 30 2026
+research-dark-6,research,Research,dark,6,10,/_blob/70a12cb7cb284df35ca96be9462203a4,/_blob/581725eb12c8904457b4f405556478fe,2380,2352,Dec 30 2026
+research-dark-7,research,Research,dark,7,10,/_blob/68fded2ba1a7e8aa0db31ee1cac2b052,/_blob/4b271ddcd14a3eb208014875805aff00,2380,2746,Dec 30 2026
+research-dark-8,research,Research,dark,8,10,/_blob/12e45f4583dddf4f400d553bbd815221,/_blob/a68632128f442fa7a83a342b0b1cfa48,2380,2766,Dec 30 2026
+research-dark-9,research,Research,dark,9,10,/_blob/7d6462dbc81a2a363410f7f06825afcc,/_blob/1c2e70b82ee0d2f4968db4be20c08c4c,2380,2592,Dec 30 2026
+research-dark-10,research,Research,dark,10,10,/_blob/f04bd54aa8fae89a112ae5932b04b0b5,/_blob/b2439fb3139db2dd68b8a3d4ed124c12,2380,2786,Dec 30 2026
+overview-dark-1,overview,5-year test,dark,1,3,/_blob/4528dfd3ebd4827f8e57adaef52a50c6,/_blob/165f7452edb4edf2e6b01b628838c928,2380,1944,Dec 23 2026
+overview-dark-2,overview,5-year test,dark,2,3,/_blob/eb3b9fd3efd9c94179aaacfe8a272b69,/_blob/5609798b5608906a82be2597b3b8f254,2380,2078,Dec 23 2026
+overview-dark-3,overview,5-year test,dark,3,3,/_blob/e98e500563d8e13d4d18c6ee35636303,/_blob/584384e59e4bba14eff7757688cd0932,2380,2002,Dec 23 2026
+topstep-dark-1,topstep,Topstep,dark,1,6,/_blob/8d31007c7d1afa8d6ae5add5ebb68cd7,/_blob/5de26f2a9f613ef66540eff932427ca4,2380,2474,Dec 23 2026
+topstep-dark-2,topstep,Topstep,dark,2,6,/_blob/aa024874b31a49cfb9a914f03e7d2a77,/_blob/ccb182ee2630618e8e7295ab6cb14b91,2380,2724,Dec 23 2026
+topstep-dark-3,topstep,Topstep,dark,3,6,/_blob/287b68a9338366a7625b2f8df9508040,/_blob/81ffbc91471f0632ffa36897bf5e1046,2380,2258,Dec 23 2026
+topstep-dark-4,topstep,Topstep,dark,4,6,/_blob/dcb185a40ab9e9693e0afcdc62ccd899,/_blob/500a72e9811d3127133222a578dd7b71,2380,2556,Dec 23 2026
+topstep-dark-5,topstep,Topstep,dark,5,6,/_blob/96d492b64e8e1d4c4ebafea6ab9dde25,/_blob/66d8ba9e345ed925ece6a918955a3187,2380,2898,Dec 23 2026
+topstep-dark-6,topstep,Topstep,dark,6,6,/_blob/8e488937677d659cd09192827004a34c,/_blob/004aa12b5db7b85987154546542f5843,2380,2682,Dec 23 2026
+lucid-dark-1,lucid,Lucid,dark,1,3,/_blob/492580d7d1cda0917fb06e5c001ecd02,/_blob/0e34d857eea891dd9b410e29234b0ca6,2380,2356,Dec 23 2026
+lucid-dark-2,lucid,Lucid,dark,2,3,/_blob/caf0ecbb5b317669f6b1f5809cbfdf25,/_blob/82da10af73dd39f627fd9f0c2759c557,2380,2146,Dec 23 2026
+lucid-dark-3,lucid,Lucid,dark,3,3,/_blob/a1812ee0e2ae5eba32160f7282280595,/_blob/a1e87ce4850b9458329409590f517171,2380,2384,Dec 23 2026
+years-dark-1,years,Every year,dark,1,4,/_blob/0eec9cd56331e59c305df10d21292cc0,/_blob/14e103086f23bd099e085c6327f7d009,2380,2944,Dec 23 2026
+years-dark-2,years,Every year,dark,2,4,/_blob/9406847b2995c9359247a9a5e19151eb,/_blob/51efdd0db34f5e67817bc9d7ee7bce81,2380,2842,Dec 23 2026
+years-dark-3,years,Every year,dark,3,4,/_blob/e86d88a887e2f38b08a658480d74035a,/_blob/6ffc8747cfc7ceef4b9f6fb6d01b6338,2380,2564,Dec 23 2026
+years-dark-4,years,Every year,dark,4,4,/_blob/8390fe54eb00f92192e4e93cd21ec892,/_blob/93c84d84cb98b4eada72560a3ccca492,2380,3126,Dec 23 2026
+details-dark-1,details,Details,dark,1,4,/_blob/0779536f568c2916e8f8bb576defe627,/_blob/38df224ec5a77b897b06c27daa51d420,2380,2616,Dec 23 2026
+details-dark-2,details,Details,dark,2,4,/_blob/a4427e685a8cb84e3a4037e213854f21,/_blob/c8a7658ab300615c98ff279856e90ecf,2380,2994,Dec 23 2026
+details-dark-3,details,Details,dark,3,4,/_blob/6ddb937d7044b27b91be7d82e58fcb11,/_blob/4dc86b48ee42e12b66120ad01b42307d,2380,2240,Dec 23 2026
+details-dark-4,details,Details,dark,4,4,/_blob/0ff2b376575a0b667dfab0c4be6a8e42,/_blob/ffce39bac13d8a42a0dba54d7e3e46db,2380,2614,Dec 23 2026
+oldplan-dark-1,oldplan,Old plan,dark,1,5,/_blob/96c0d643e279115d6677d83ddcb4ab20,/_blob/ed7210c05e2982a57ff013e9dc23fd8d,2380,2826,Dec 23 2026
+oldplan-dark-2,oldplan,Old plan,dark,2,5,/_blob/d0936568c4a96212983c45a4d48c5e85,/_blob/0a8ddab34b45f1eff48c00f7a17fec2d,2380,2724,Dec 23 2026
+oldplan-dark-3,oldplan,Old plan,dark,3,5,/_blob/3f584512f31e24588d0cca6195b7542a,/_blob/62a435eeede2eb900d768ffd09bb878a,2380,2656,Dec 23 2026
+oldplan-dark-4,oldplan,Old plan,dark,4,5,/_blob/895242ded2dac1dc6d6dce1099547696,/_blob/df4bf02bf985e8b4913d6a24754197dd,2380,2686,Dec 23 2026
+oldplan-dark-5,oldplan,Old plan,dark,5,5,/_blob/3ea3c81ec9b6da7fe8f7de76e5196e38,/_blob/715169a6f753f1d8f24d890bb7b21655,2380,3112,Dec 23 2026
+today-phone-1,today,Today,phone,1,6,/_blob/f5d71f4e8da4e4e0d14ab0a0ca9a9061,/_blob/ff042cc94e775f5b858ecbc768abb142,780,2912,Dec 30 2026
+today-phone-2,today,Today,phone,2,6,/_blob/0823082c9054d55a65871666237c9e7e,/_blob/8b83b0b493d21e58dbf5420ff6d41394,780,2782,Dec 30 2026
+today-phone-3,today,Today,phone,3,6,/_blob/816d6e6d722321638f372da4ba6ce3df,/_blob/34393eaec4c2a93097b58b1e567ecfee,780,2914,Dec 30 2026
+today-phone-4,today,Today,phone,4,6,/_blob/389adbede1ad42836c8e117160c02ec2,/_blob/0e32970877446ff326a841c4cca773d0,780,2766,Dec 30 2026
+today-phone-5,today,Today,phone,5,6,/_blob/005c73163ff6b9dda8c9a3611ade8ec7,/_blob/7fcca681b002249182c8c79cddfce353,780,2916,Dec 30 2026
+today-phone-6,today,Today,phone,6,6,/_blob/fcecb41502384fb89de14754a39c223a,/_blob/9ac74d0b995be11a8740a027bcccba92,780,2792,Dec 30 2026
+plan-phone-1,plan,Your plan,phone,1,7,/_blob/990bffddf8c7c6def42b381646f84635,/_blob/493ac512436825a0b6ffc60e89130294,780,3016,Dec 30 2026
+plan-phone-2,plan,Your plan,phone,2,7,/_blob/5f08f2a1f747a33fccb9e4c97b8009bb,/_blob/c5e0d76ca750731cda5aac084e61935b,780,2842,Dec 30 2026
+plan-phone-3,plan,Your plan,phone,3,7,/_blob/153e1bcebf5545224b3215ab237ade59,/_blob/a43faf18f0aeea756900120cac491424,780,3312,Dec 30 2026
+plan-phone-4,plan,Your plan,phone,4,7,/_blob/8541e0f0398725aa25d29051bca7a89c,/_blob/0be4ba30a90eeb20a8a593d742197b6e,780,2510,Dec 30 2026
+plan-phone-5,plan,Your plan,phone,5,7,/_blob/0e56c4633e63acac4738d719d001ea7c,/_blob/5770b2fc1d6e5fafe946c740deb49780,780,2966,Dec 30 2026
+plan-phone-6,plan,Your plan,phone,6,7,/_blob/3314f644f09a6623cf36e06250a61bdd,/_blob/bcbe402b9fd0e85943e298ed41f8d9cc,780,2950,Dec 30 2026
+plan-phone-7,plan,Your plan,phone,7,7,/_blob/ab684531a9eccce030bac1820375ed51,/_blob/f5fc704953441367a61fd209ce059987,780,2908,Dec 30 2026
+indicator-phone-1,indicator,Indicator,phone,1,7,/_blob/124d9dd574952a24c09f27772ac3885d,/_blob/b6c23d7381e956907a67afd4f7d58352,780,2712,Dec 30 2026
+indicator-phone-2,indicator,Indicator,phone,2,7,/_blob/ee094816cc2c5d9100598be5ac99f22b,/_blob/7fc66dff2df793d694ca656f367bc2cd,780,2650,Dec 30 2026
+indicator-phone-3,indicator,Indicator,phone,3,7,/_blob/db07f3b00a5f7d4c0c47ef55c10cc984,/_blob/8cb696cc7a1c17a666bd03e3f0b7a1d9,780,2680,Dec 30 2026
+indicator-phone-4,indicator,Indicator,phone,4,7,/_blob/df29d68b0c84e9d8b2bc89c806ae16d1,/_blob/a2abf377c8269d51116d7cbf488a0c1e,780,2680,Dec 30 2026
+indicator-phone-5,indicator,Indicator,phone,5,7,/_blob/9b375abd4ee4c711a6a038bc1bd3c71e,/_blob/8f36445827abce8b91c2731b55fb33b9,780,2680,Dec 30 2026
+indicator-phone-6,indicator,Indicator,phone,6,7,/_blob/8ae4a3525f1a88845c72f88c1155fd45,/_blob/121ec5ff6ed49b216cfcf43e4e91a178,780,2682,Dec 30 2026
+indicator-phone-7,indicator,Indicator,phone,7,7,/_blob/ffbea240753c67adda0b66e0531de2e5,/_blob/238b3b50aac8b28b4238ebec5200b94a,780,2680,Dec 30 2026
+firms-phone-1,firms,Prop firms,phone,1,6,/_blob/2d3208abb94455492b10be4d5df8aebd,/_blob/35b9ee93d79e45688cc62b7a5e6d6cf4,780,2360,Dec 23 2026
+firms-phone-2,firms,Prop firms,phone,2,6,/_blob/87caaddaae691789e6df4583847cbf0d,/_blob/6a6164a0f9beeb72cf33a72ec5960642,780,2862,Dec 23 2026
+firms-phone-3,firms,Prop firms,phone,3,6,/_blob/80638b4d1b0afe93293e17e68a58499c,/_blob/a8d860c0153475d95e06cb478fe0d6ce,780,2598,Dec 23 2026
+firms-phone-4,firms,Prop firms,phone,4,6,/_blob/2e1ad17bb6d71e699ff8f2e047af76dc,/_blob/2cefda64c15ce106c50216c15d84b854,780,2496,Dec 23 2026
+firms-phone-5,firms,Prop firms,phone,5,6,/_blob/437c1daef59fb23022b00895d8a477a1,/_blob/35f17a9b95a004d43b498bc2b31e9549,780,3022,Dec 23 2026
+firms-phone-6,firms,Prop firms,phone,6,6,/_blob/cfcdbf3c140ea707693562123790ef8b,/_blob/b143e0f4d869b83fcfb9a32dffd5d8f6,780,2300,Dec 23 2026
+scaling-phone-1,scaling,Scaling study,phone,1,7,/_blob/3768957ee5155867c935d8c886c34b7e,/_blob/00d5196d28a6df9bca9388371e798c73,780,2870,Dec 23 2026
+scaling-phone-2,scaling,Scaling study,phone,2,7,/_blob/b5b6549f4693c73cd24e3f0613359d21,/_blob/91364b762273bf9dd0e5a335e5659e5d,780,3040,Dec 23 2026
+scaling-phone-3,scaling,Scaling study,phone,3,7,/_blob/cd01c623fe3422e784e00ad5321a6aa1,/_blob/1c7302ac8b5238ed385d555219d7beab,780,3174,Dec 23 2026
+scaling-phone-4,scaling,Scaling study,phone,4,7,/_blob/d9e5b604f9a64a83901ff5cb5710ffb9,/_blob/ad995d2473fc9ddc30347960eec6cc19,780,2694,Dec 23 2026
+scaling-phone-5,scaling,Scaling study,phone,5,7,/_blob/cf521b819e16d197fe66b426ebe32a59,/_blob/a52aa8d9e9f8697d944039af8abe5419,780,3310,Dec 23 2026
+scaling-phone-6,scaling,Scaling study,phone,6,7,/_blob/dd79e009693b5dcf0bbf7545b96c41be,/_blob/6ba1a95c00898a3da178645aa4721cd2,780,2542,Dec 23 2026
+scaling-phone-7,scaling,Scaling study,phone,7,7,/_blob/15663a098ade0ae679dda5a5e9c41207,/_blob/46bf441f0f66bd3b1ee9b5ca2efb083d,780,2982,Dec 23 2026
+research-phone-1,research,Research,phone,1,15,/_blob/5a15e47f497e3b700bde9fb8cdd22eff,/_blob/0a53d58f1813c085161d406719e75a31,780,2804,Dec 30 2026
+research-phone-2,research,Research,phone,2,15,/_blob/589db27aadceb5578733df8532252b1e,/_blob/82f953af21ffccf5b316a31e8ae9a450,780,2934,Dec 30 2026
+research-phone-3,research,Research,phone,3,15,/_blob/0a69f10d439b20caaf02afa794a6323d,/_blob/50d17be010c9ef0d7bd152627e194ed8,780,2990,Dec 30 2026
+research-phone-4,research,Research,phone,4,15,/_blob/b02c5848d71f10a28a6187d8b5424d63,/_blob/41bc6c2d94104e78e4152da6812d17b8,780,2768,Dec 30 2026
+research-phone-5,research,Research,phone,5,15,/_blob/59825f3ca05081689365a8f77291c74b,/_blob/fa78efb4bab806c47222231343e55f09,780,2896,Dec 30 2026
+research-phone-6,research,Research,phone,6,15,/_blob/50640427ad99e3c0598bafcfbeada1a8,/_blob/1270c9dee148ae746691c83bcdf0d2eb,780,2940,Dec 30 2026
+research-phone-7,research,Research,phone,7,15,/_blob/e34984dd572132ca00362fd66872c7f5,/_blob/9c6fd8ff92cd56da31c478fe5843ae28,780,2718,Dec 30 2026
+research-phone-8,research,Research,phone,8,15,/_blob/0fb00ee4ff0d7b76e49521b463ebec05,/_blob/15e288b77fb5762ce5a31721b2e079c5,780,3244,Dec 30 2026
+research-phone-9,research,Research,phone,9,15,/_blob/c3ef4c925d9c2849a54575cb18fa0fcc,/_blob/3666db033a4812cd647c826f6b98dd58,780,2428,Dec 30 2026
+research-phone-10,research,Research,phone,10,15,/_blob/a28abbba92599e6688cea64ec6e6534a,/_blob/69f14b5f6793c6ad8822644419d8e881,780,3110,Dec 30 2026
+research-phone-11,research,Research,phone,11,15,/_blob/c5a3f54af34191b882c8966204d5272c,/_blob/5dc3213fd37beb26fbb7f98edac7f438,780,2910,Dec 30 2026
+research-phone-12,research,Research,phone,12,15,/_blob/46ba03f842b2f3a4fddaa88062b2ac9f,/_blob/07e6dedd9ff3b4cbe052c44ed09c8292,780,2926,Dec 30 2026
+research-phone-13,research,Research,phone,13,15,/_blob/3c22a938accf7615aa9d384bd734ed9a,/_blob/041bc3ec0a6f864ce83e226c52dedac7,780,2892,Dec 30 2026
+research-phone-14,research,Research,phone,14,15,/_blob/b1201739218a2b755c20822a018ba468,/_blob/1988584e44cc19bf042fb647e7a162ec,780,2814,Dec 30 2026
+research-phone-15,research,Research,phone,15,15,/_blob/52d04211d7370aa81b07a4871c8a473b,/_blob/8a69de4ed800a1aad203c4f836f684ef,780,2910,Dec 30 2026
+overview-phone-1,overview,5-year test,phone,1,4,/_blob/e4e10da10144e7134ea78b30e809df1b,/_blob/2c69f3353beba809f31f286900244515,780,2056,Dec 23 2026
+overview-phone-2,overview,5-year test,phone,2,4,/_blob/f0c086f01498819f355cf2f76bd3dc48,/_blob/b90a417cb0c6dc66c7b4e5067395ab2e,780,2598,Dec 23 2026
+overview-phone-3,overview,5-year test,phone,3,4,/_blob/09155353b4441c2bc9cfa6a6a2fe87d5,/_blob/5ea18776bca42a2d6a3e4d3216e4bee6,780,2228,Dec 23 2026
+overview-phone-4,overview,5-year test,phone,4,4,/_blob/784c245fbfd941c5c40317582251cd6d,/_blob/c323b811a7e99289002086a46c913728,780,2294,Dec 23 2026
+topstep-phone-1,topstep,Topstep,phone,1,9,/_blob/a257e2c44bfcf2205ff34b56f5820599,/_blob/751ceb26f2f622eac40a8e9e72a21ee1,780,2802,Dec 23 2026
+topstep-phone-2,topstep,Topstep,phone,2,9,/_blob/6d99b9c7f926b06fe7d7a1d881f744c9,/_blob/c7d5d11ecf4d8680e7e8ca77cb5ea17f,780,2998,Dec 23 2026
+topstep-phone-3,topstep,Topstep,phone,3,9,/_blob/688fcdac4098cb6787474d1ccb1886b4,/_blob/cb7112d76120481de95590c46d3b75a8,780,3008,Dec 23 2026
+topstep-phone-4,topstep,Topstep,phone,4,9,/_blob/6a0f1e4a9e19402e437f780b95e49dcd,/_blob/1236e288004c22f46b9c387fc304e542,780,2814,Dec 23 2026
+topstep-phone-5,topstep,Topstep,phone,5,9,/_blob/66eef9b8a4b3752236d873d44b34c65b,/_blob/94805a9257a01ef8bab1eff709eb5d53,780,2900,Dec 23 2026
+topstep-phone-6,topstep,Topstep,phone,6,9,/_blob/9db19e63a1f74ecd312d4af75b3c4702,/_blob/7fb5f9c3fded3373e9f4850817a0adef,780,2874,Dec 23 2026
+topstep-phone-7,topstep,Topstep,phone,7,9,/_blob/839367406ac1f0481be989b1abc9c5c1,/_blob/5317a080cfc4c972e1bf288bbc749731,780,2934,Dec 23 2026
+topstep-phone-8,topstep,Topstep,phone,8,9,/_blob/6b353a3a5e9b2444c6a0502e07a3ddf6,/_blob/c7421227811dd57a67bbf502013b19aa,780,2890,Dec 23 2026
+topstep-phone-9,topstep,Topstep,phone,9,9,/_blob/d5b31a974b7bc942a173d4e53ce8989b,/_blob/8fb1f3925f74da8add2531c452fc010a,780,2918,Dec 23 2026
+lucid-phone-1,lucid,Lucid,phone,1,4,/_blob/74badbb001f542fca75704002663a1a7,/_blob/13205b6131e0158c59517eda7dd38b07,780,2704,Dec 23 2026
+lucid-phone-2,lucid,Lucid,phone,2,4,/_blob/863bce55d425d6e0d99825fc232b341d,/_blob/8c8a124c7810c546d09dd7477732fc4f,780,2516,Dec 23 2026
+lucid-phone-3,lucid,Lucid,phone,3,4,/_blob/c9c30e5292b3ee1f392d2e2d24c481ee,/_blob/dc3a122980fd7cb97387035fac75eb27,780,2704,Dec 23 2026
+lucid-phone-4,lucid,Lucid,phone,4,4,/_blob/11061a28ac9aac855796f9935114c1d2,/_blob/66d9da15f7071fa2951144bf9a2b9955,780,2642,Dec 23 2026
+years-phone-1,years,Every year,phone,1,6,/_blob/5d2158e87ea93211aa62d26d1f3cd707,/_blob/0216f48210648465093360ff1e5bfad6,780,2624,Dec 23 2026
+years-phone-2,years,Every year,phone,2,6,/_blob/a51ff12c26013c90fc0ee336982ed6c0,/_blob/72526df960f2a9026b2035a1ba32f1b9,780,2460,Dec 23 2026
+years-phone-3,years,Every year,phone,3,6,/_blob/1ef5ea2b6b8b29e392c36030b952686b,/_blob/e27ddd1b6d843715a61a5d5a6bb79dd4,780,2842,Dec 23 2026
+years-phone-4,years,Every year,phone,4,6,/_blob/5b117af1d50afc8b8fd56ee582c7196c,/_blob/a499a8095e4863ba68dd938e4a0ed3d2,780,2350,Dec 23 2026
+years-phone-5,years,Every year,phone,5,6,/_blob/3eacc47dff35f313eb19ebb2a79f61d9,/_blob/1a95b7e8088b483bf7bfb91dd70849e9,780,2370,Dec 23 2026
+years-phone-6,years,Every year,phone,6,6,/_blob/e0f3fa7e47a284c824dd07cc0d01318f,/_blob/fc46308fe5de407054b5bf3e6d7abdc0,780,2606,Dec 23 2026
+details-phone-1,details,Details,phone,1,5,/_blob/5c96f359f8357d4ab8db04c5378bdbb5,/_blob/62858e5d251844369a2e1f3157827604,780,2924,Dec 23 2026
+details-phone-2,details,Details,phone,2,5,/_blob/7f7bb736e71235492a66c3ee5c956bfa,/_blob/a2ef9e5f7d785cd2f51ec22ed6bf2296,780,2456,Dec 23 2026
+details-phone-3,details,Details,phone,3,5,/_blob/f41db7fbc051d21e7c5e3813b3b1ed99,/_blob/9a5023d61378d43dc6909cbebc94f15c,780,2916,Dec 23 2026
+details-phone-4,details,Details,phone,4,5,/_blob/4875dd06a1e67246c8c8a82b86045ea3,/_blob/4d9fbc5d8b698ab295192cc1f9e47e91,780,2850,Dec 23 2026
+details-phone-5,details,Details,phone,5,5,/_blob/ea3a31ad1b1ca63353b841e2f4c49565,/_blob/87e984ddc0807b928d68b7fa9f74b0c2,780,2764,Dec 23 2026
+oldplan-phone-1,oldplan,Old plan,phone,1,8,/_blob/dd687b07daf635080ffe0c09c7e8e63e,/_blob/8c98d1d99f3c6f71a11d867c4798897c,780,2798,Dec 23 2026
+oldplan-phone-2,oldplan,Old plan,phone,2,8,/_blob/8cce4fb584975c29ee30da0d48d7649c,/_blob/edf64070df27d892b5dba57d0cbfd331,780,3076,Dec 23 2026
+oldplan-phone-3,oldplan,Old plan,phone,3,8,/_blob/c1d4ad150f3e33f64eb6c70132bd87b1,/_blob/fe54925c6509baf7bdf820c0f3a5d01a,780,2734,Dec 23 2026
+oldplan-phone-4,oldplan,Old plan,phone,4,8,/_blob/97d61ab6bc22041c4c77373e7dbf967d,/_blob/2c197989010acdae0b0695550425264a,780,2834,Dec 23 2026
+oldplan-phone-5,oldplan,Old plan,phone,5,8,/_blob/888545c782f176402b795d94e4b2624e,/_blob/e8119d28e98a8da468fe8ba282b0aae6,780,2750,Dec 23 2026
+oldplan-phone-6,oldplan,Old plan,phone,6,8,/_blob/eee17e1ba1bbb211dec20ec97e1a225b,/_blob/530de6d8fd5697f92c8bd43bcbceda59,780,2988,Dec 23 2026
+oldplan-phone-7,oldplan,Old plan,phone,7,8,/_blob/c6acf542cad9c9f9f5ccabbf1ac0c453,/_blob/2752203caebd531a36cf966fd3fc9ba2,780,2568,Dec 23 2026
+oldplan-phone-8,oldplan,Old plan,phone,8,8,/_blob/6c835ecfe2877d6ad140b6371f014ef6,/_blob/5e81b1b8ee68a1f4497ecee4f455addf,780,2906,Dec 23 2026

@@ -1,0 +1,5 @@
+id,what,early_days,early_usd,early_loses_pct,late_days,late_usd,late_loses_pct
+full,"Your whole book, with the 3:10 PM trade when funded",102,4941,10,93,5426,10
+now,The same without it: what you trade now,96,5854,7,83,7107,5
+one,"One order a day, 7:30 AM",101,5263,13,112,4743,18
+two,One order a day and the 6:35 AM trade,108,4242,14,84,6655,7
