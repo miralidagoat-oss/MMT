@@ -648,6 +648,8 @@ sessions: 536 points after Dec 21, which is $1,073 on one MNQ. v2.8's row "Size 
 | 6:35 AM | The drive, if the first 5 minutes moved at least 0.05 ADR (27 points): stop 0.35 ADR, a second contract at +0.15 ADR with the stop then at the first entry, a trail 0.25 ADR behind the best price, out at 1:00 PM | stop 188 points = $375, add at +80, trail 134 |
 | 7:30-10:00 AM | The first hour's high and low (IB): a stop order one tick outside, stop 0.25 ADR, target 0.5 ADR, out at 1:00 PM. Both sides only if there was no drive, else the drive's side only | stop 134 points = $268, target 268 |
 
+- **A funded Lucid 25K without the overnight trade (*Round 68*, Dec 30 2026; the switch "FUNDED / LIVE: skip the overnight trade" on):** 6:35 AM the drive; 7:30 AM the first-hour orders, above a range of 500 points only on days without a drive; 10:00 AM cancel
+  what hasn't filled; 1:00 PM everything out; nothing at 3:10 PM. At a range of 536 points a drive comes on 75% of the full days and a first-hour trade on another 22%.
 - **The $600 rule decides which of them you take,** in that order: a trade is only taken if its stop still fits what is left
   of the day's $600 (less when the cushion is smaller). Money isn't freed when a trade closes.
 - **At today's range only one a day fits.** Drive + first hour fit once the range is 500 points or less, overnight + first
@@ -928,6 +930,9 @@ for i in 0 1 2; do python3 -I r67_more.py check $FD $RD $O 5 $i 3 & done; wait
 - "Next step" ignored holidays. The live alarm was one line for all sizes.
 - If "P&L now" was above the highest value typed in, the loss limit didn't follow it.
 - It never said that the free chart is late.
+
+**Known, not fixed yet (found Dec 30 2026):** from 3:10 to 4:10 PM PT "Next step" says "Missed the overnight trade? ... you can still take it at the market price" also on accounts that skip it (a funded one with the switch on, an evaluation on a news evening).
+"Last instruction" is right there: "NOT traded" or "SKIPPED". The text only; no trade is affected.
 
 **Not used any more:** the opening-range leg and its inputs, and the second edition with Lucid's 50% add-on (the add-on is an input). The old files are in `indicators/legacy/`.
 
