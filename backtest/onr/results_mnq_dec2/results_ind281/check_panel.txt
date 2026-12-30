@@ -1,0 +1,852 @@
+pine_panel.py on the same file: every line of the panel against a second calculation
+part 0 of 4
+next step                                        574 compared, 0 differ
+score's evening                                  574 compared, 0 differ
+late chart                                       574 compared, 0 differ
+late chart, minutes                              105 compared, 0 differ
+evaluation's trigger                              55 compared, 0 differ
+next step on real sessions                       600 compared, 0 differ
+'missed the drive?' when it took one              98 compared, 0 differ
+it names first-hour orders when it placed some    230 compared, 0 differ
+both orders without a drive, else its side       108 compared, 0 differ
+it names the overnight trade when it took one    164 compared, 0 differ
+'no drive today' when it took none                82 compared, 0 differ
+range                                            375 compared, 0 differ
+score's side                                     375 compared, 0 differ
+score's evening on real bars                     375 compared, 0 differ
+cushion and budget                               375 compared, 0 differ
+the risk used never tops the budget              375 compared, 0 differ
+size                                             375 compared, 0 differ
+what fits into a day                             251 compared, 0 differ
+alarm                                            375 compared, 0 differ
+alarm's colour                                   349 compared, 0 differ
+plan, price and pace                             566 compared, 0 differ
+action, funded                                   219 compared, 0 differ
+next payout, balance                             158 compared, 0 differ
+next payout, days                                158 compared, 0 differ
+next payout, a day                               158 compared, 0 differ
+plan, the next date                              266 compared, 0 differ
+next payout                                       61 compared, 0 differ
+a payout leaves the maximum loss in               45 compared, 0 differ
+size against the simulator                        41 compared, 0 differ
+action, evaluation                                72 compared, 0 differ
+to go                                             72 compared, 0 differ
+warnings                                          17 compared, 0 differ
+warnings, live                                    28 compared, 0 differ
+evaluation's trigger today                         3 compared, 0 differ
+closing time of the real short days               62 compared, 0 differ
+   seen in Next step: 57 kinds of text
+   seen in Today's eval trigger: 4 kinds of text
+   seen in Next step on real sessions: 56 kinds of text
+   seen in What fits: 10 kinds of text
+   seen in Action: 14 kinds of text
+   seen in Account: 15 kinds of text
+   seen in Your plan: buy: 6 kinds of text
+
+Next step
+  #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive, only if there was no overnight trade.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive.
+  #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  #:# ET / #:# AM PT: the drive, if the first # minutes move # ADR or more and there was no overnight trade. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the drive, if the first # minutes move # ADR or more. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the first-hour orders: after a drive only on its side, else a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  GOOD FRIDAY: the market closes at #:# ET / #:# AM PT. Close the overnight trade by #:# ET / #:# AM PT. No other trades.
+  GOOD FRIDAY: the market closes at #:# ET / #:# AM PT. No overnight trade: #:# news in the morning. No other trades either.
+  GOOD FRIDAY: the market closes at #:# ET / #:# AM PT. No overnight trade: this account skips it. No other trades either.
+  Good Friday: the market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Good Friday: the market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: this account skips it. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. Overnight trade out at #:# ET / #:# AM PT, no other trades.
+  Half day: the market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Late with the first-hour orders (a buy stop and a sell stop, one cancels the other)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive, only if there was no overnight trade.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Thu #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Next: Tue #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Tue #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Next: Wed #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Wed #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+  Next: Wed #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: after a drive only on its side, else a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# AM PT: the first-hour orders: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No overnight trade: #:# news in the morning. #:# ET / #:# AM PT: the drive.
+  No overnight trade: it doesn't fit this account now. #:# ET / #:# AM PT: the drive.
+  No overnight trade: this account skips it. #:# ET / #:# AM PT: the drive.
+  The drive, if the first # minutes moved # ADR or more and there was no overnight trade: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# AM PT: the first-hour orders: after a drive only on its side, else a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# AM PT: the first-hour orders: only if you took no drive: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  The market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  The market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  The market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Thu #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+  Update group # of the inputs. Next: Tue #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Tue #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+
+Today's eval trigger
+  Good Friday: no drive
+  free: overnight at #:# ET / #:# PM PT, else the drive at #:# ET / #:# AM PT
+  free: the drive at #:# ET / #:# AM PT. No overnight trade before #:# news
+  half day: only the overnight trade
+
+Next step on real sessions
+  #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive, only if there was no overnight trade.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive.
+  #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  #:# ET / #:# AM PT: the drive, if the first # minutes move # ADR or more. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the first-hour orders: only the buy stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the first-hour orders: only the sell stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  GOOD FRIDAY: the market closes at #:# ET / #:# AM PT. No overnight trade: there is no signal. No other trades either.
+  Good Friday: the market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: #:# news in the morning. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: it doesn't fit this account now. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: there is no signal. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: this account skips it. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. Overnight trade out at #:# ET / #:# AM PT, no other trades.
+  Half day: the market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Half day: the market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Half day: the market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Half day: the market is closed. Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+  Late with the first-hour orders (a buy stop and a sell stop, one cancels the other)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Late with the first-hour orders (only the buy stop, on the drive's side)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Late with the first-hour orders (only the sell stop, on the drive's side)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. #:# ET / #:# AM PT: the first-hour orders: only the buy stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. #:# ET / #:# AM PT: the first-hour orders: only the sell stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. No first-hour orders today: they don't fit into the day's budget. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: after a drive only on its side, else a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: only the buy stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: only the sell stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. No first-hour orders today: they don't fit into the day's budget. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# AM PT: the first-hour orders: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the target is reached. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No first-hour orders today: they don't fit into the day's budget. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No overnight trade: #:# news in the morning. #:# ET / #:# AM PT: the drive.
+  No overnight trade: it doesn't fit this account now. #:# ET / #:# AM PT: the drive.
+  No overnight trade: it doesn't fit this account now. No drive in the morning: it doesn't fit this account now.
+  No overnight trade: there is no signal. #:# ET / #:# AM PT: the drive.
+  No overnight trade: there is no signal. No drive in the morning: it doesn't fit this account now.
+  No overnight trade: this account skips it. #:# ET / #:# AM PT: the drive.
+  No overnight trade: this account skips it. No drive in the morning: it doesn't fit this account now.
+  The drive, if the first # minutes moved # ADR or more and there was no overnight trade: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# AM PT: the first-hour orders: after a drive only on its side, else a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# AM PT: the first-hour orders: only if you took no drive: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Tue #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Tue #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check.
+
+What fits
+  After an overnight trade nothing else fits; without one, the drive and the first hour.
+  After an overnight trade only the first hour fits; without one, the drive and the first hour.
+  All three fit into one day.
+  No trade fits.
+  Only one a day fits: the drive, or without one the first hour.
+  Only one trade a day fits: the first that comes.
+  Only the first hour fits.
+  The drive and the first hour both fit into one day.
+  The overnight trade does not fit: take the drive, or without one the first hour.
+  Two of the three fit into one day.
+
+Action
+  # payouts taken: CLOSE this account now. A #th payout moves you to a live account, and Lucid then closes all your others
+  # payouts taken: Lucid moves you to a live account and closes all your others. Set Phase to LIVE
+  -
+  ASK FOR A PAYOUT OF # NOW
+  ASK FOR A PAYOUT OF # NOW. It is the #th and last: close the account once it is paid
+  ASK FOR A PAYOUT OF # NOW. It is the #th: Lucid then moves you to a live account
+  Cushion below #: stop trading this account
+  Cushion below #: stop trading this account and give it up. Your next evaluation that passes takes its place
+  Cushion below #: this Combine can't trade any more. The next one comes as your plan says
+  No new trades here: the profit target is reached - set Phase to FUNDED once Lucid confirms the pass
+  No new trades here: the profit target is reached - set Phase to FUNDED once Topstep confirms the pass
+  No withdrawal until the live profit reaches # (an earlier one locks the drawdown at # at once)
+  Topstep live account: not modelled. The trades are the FUNDED plan; follow Topstep's own drawdown and payout rules
+  WITHDRAW # (everything above #)
+
+Account
+  LIVE at Topstep: not modelled, it trades the FUNDED plan
+  Lucid Flex #K LIVE | drawdown locked at # | keep a cushion of #
+  Lucid Flex #K LIVE | drawdown trails # until the live profit reaches it | keep a cushion of #
+  Lucid Flex #K evaluation | # to go | best day at most #% of the profit
+  Lucid Flex #K evaluation | target reached | best day at most #% of the profit
+  Lucid Flex #K funded | payouts taken: # of #
+  Lucid Flex #K funded | payouts taken: # of # | since the last one #
+  Topstep #K Combine | # to go | best day at most #% of the profit
+  Topstep #K Combine | target reached | best day at most #% of the profit
+  Topstep #K Static Combine | # to go | best day at most #% of the profit | # days from the purchase
+  Topstep #K Static Combine | target reached | best day at most #% of the profit | # days from the purchase
+  Topstep #K Static funded | payouts taken: #
+  Topstep #K Static funded | payouts taken: # | since the last one #
+  Topstep #K funded | payouts taken: #
+  Topstep #K funded | payouts taken: # | since the last one #
+
+Your plan: buy
+  Lucid Flex #K, #, from your own money: one every # trading days, at most # accounts open and # in all. Next date: #/# (number # of #). After your first payout choose step #.
+  Lucid Flex #K, #, if # is left after buying it, else a Lucid #K: one every # trading days. Topstep #K Static goes on. With # Lucid #K open choose step #.
+  Lucid Flex #K, #: one every # trading days, at most # open. Payouts pay if # is there (#% of each stays aside for tax), else your own money, never more than # in all. With # open choose step #.
+  Topstep #K Static, # once, if # is left after buying it, else a #K Static. Lucid #K goes on: one every # trading days. Keep # in the business and move the rest out every month.
+  Topstep #K Static, # once, if # is left after buying it, else a #K Static. Lucid #K goes on: one every # trading days. With # Topstep #K open and # choose step #.
+  Topstep #K Static, # once, whenever # is there, at most # open. Lucid #K goes on: one every # trading days. With # open at Topstep and # choose step #: from then on # funded accounts and # evaluations at each firm.
+
+part 1 of 4
+next step                                        553 compared, 0 differ
+score's evening                                  553 compared, 0 differ
+late chart                                       553 compared, 0 differ
+late chart, minutes                              110 compared, 0 differ
+evaluation's trigger                              48 compared, 0 differ
+next step on real sessions                       599 compared, 0 differ
+it names first-hour orders when it placed some    250 compared, 0 differ
+both orders without a drive, else its side       117 compared, 0 differ
+it names the overnight trade when it took one    155 compared, 0 differ
+'no drive today' when it took none                84 compared, 0 differ
+'missed the drive?' when it took one              82 compared, 0 differ
+range                                            375 compared, 0 differ
+score's side                                     375 compared, 0 differ
+score's evening on real bars                     375 compared, 0 differ
+cushion and budget                               375 compared, 0 differ
+the risk used never tops the budget              375 compared, 0 differ
+size against the simulator                        43 compared, 0 differ
+size                                             375 compared, 0 differ
+action, evaluation                                71 compared, 0 differ
+to go                                             71 compared, 0 differ
+alarm                                            375 compared, 0 differ
+alarm's colour                                   350 compared, 0 differ
+plan, price and pace                             320 compared, 0 differ
+what fits into a day                             262 compared, 0 differ
+plan, the next date                               55 compared, 0 differ
+action, funded                                   227 compared, 0 differ
+next payout, balance                             148 compared, 0 differ
+next payout, days                                148 compared, 0 differ
+next payout, a day                               148 compared, 0 differ
+next payout                                       79 compared, 0 differ
+a payout leaves the maximum loss in               56 compared, 0 differ
+   seen in Next step: 65 kinds of text
+   seen in Today's eval trigger: 5 kinds of text
+   seen in Next step on real sessions: 52 kinds of text
+   seen in Action: 14 kinds of text
+   seen in Account: 15 kinds of text
+   seen in Your plan: buy: 6 kinds of text
+   seen in What fits: 10 kinds of text
+
+Next step
+  #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive, only if there was no overnight trade.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive.
+  #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  #:# ET / #:# AM PT: the drive, if the first # minutes move # ADR or more and there was no overnight trade. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the drive, if the first # minutes move # ADR or more. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  GOOD FRIDAY: the market closes at #:# ET / #:# AM PT. No overnight trade: there is no signal. No other trades either.
+  Good Friday: the market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Good Friday: the market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: #:# news in the morning. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: it doesn't fit this account now. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: this account skips it. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. Overnight trade out at #:# ET / #:# AM PT, no other trades.
+  Half day: the market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Half day: the market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Half day: the market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Half day: the market is closed. Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+  Half day: the market is closed. Next: Tue #/#, #:# ET / #:# PM PT, overnight check.
+  Half day: the market is closed. Next: Tue #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Half day: the market is closed. Next: Wed #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+  Late with the first-hour orders (a buy stop and a sell stop, one cancels the other)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Late with the first-hour orders (after a drive only on its side, else a buy stop and a sell stop, one cancels the other)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Late with the first-hour orders (only if you took no drive: a buy stop and a sell stop, one cancels the other)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive, only if there was no overnight trade.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Thu #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+  Next: Thu #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Next: Tue #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Tue #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Next: Wed #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Wed #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+  Next: Wed #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# AM PT: the first-hour orders: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No overnight trade: #:# news in the morning. #:# ET / #:# AM PT: the drive.
+  No overnight trade: it doesn't fit this account now. #:# ET / #:# AM PT: the drive.
+  No overnight trade: this account skips it. #:# ET / #:# AM PT: the drive.
+  The drive, if the first # minutes moved # ADR or more and there was no overnight trade: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# AM PT: the first-hour orders: after a drive only on its side, else a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  The market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  The market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  The market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  The market is closed. Next: Tue #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Thu #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+  Update group # of the inputs. Next: Tue #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Tue #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+
+Today's eval trigger
+  Good Friday: no drive
+  free: overnight at #:# ET / #:# PM PT, else the drive at #:# ET / #:# AM PT
+  free: the drive at #:# ET / #:# AM PT. No overnight trade before #:# news
+  half day: only the overnight trade
+  none: a half day, and no overnight trade into it
+
+Next step on real sessions
+  #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive, only if there was no overnight trade.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive.
+  #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  #:# ET / #:# AM PT: the drive, if the first # minutes move # ADR or more and there was no overnight trade. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the drive, if the first # minutes move # ADR or more. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the first-hour orders: only the buy stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the first-hour orders: only the sell stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: it doesn't fit this account now. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: there is no signal. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: this account skips it. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. Overnight trade out at #:# ET / #:# AM PT, no other trades.
+  Late with the first-hour orders (a buy stop and a sell stop, one cancels the other)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Late with the first-hour orders (only the buy stop, on the drive's side)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Late with the first-hour orders (only the sell stop, on the drive's side)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. #:# ET / #:# AM PT: the first-hour orders: only the buy stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. #:# ET / #:# AM PT: the first-hour orders: only the sell stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. No first-hour orders today: they don't fit into the day's budget. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive, only if there was no overnight trade.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: after a drive only on its side, else a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: only the buy stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: only the sell stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. No first-hour orders today: they don't fit into the day's budget. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# AM PT: the first-hour orders: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the target is reached. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No first-hour orders today: they don't fit into the day's budget. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No overnight trade: #:# news in the morning. #:# ET / #:# AM PT: the drive.
+  No overnight trade: it doesn't fit this account now. #:# ET / #:# AM PT: the drive.
+  No overnight trade: it doesn't fit this account now. No drive in the morning: it doesn't fit this account now.
+  No overnight trade: there is no signal. #:# ET / #:# AM PT: the drive.
+  No overnight trade: there is no signal. No drive in the morning: it doesn't fit this account now.
+  No overnight trade: this account skips it. #:# ET / #:# AM PT: the drive.
+  No overnight trade: this account skips it. No drive in the morning: it doesn't fit this account now.
+  The drive, if the first # minutes moved # ADR or more and there was no overnight trade: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# AM PT: the first-hour orders: after a drive only on its side, else a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# AM PT: the first-hour orders: only if you took no drive: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Tue #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Tue #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+
+Action
+  # payouts taken: CLOSE this account now. A #th payout moves you to a live account, and Lucid then closes all your others
+  # payouts taken: Lucid moves you to a live account and closes all your others. Set Phase to LIVE
+  -
+  ASK FOR A PAYOUT OF # NOW
+  ASK FOR A PAYOUT OF # NOW. It is the #th and last: close the account once it is paid
+  Cushion below #: stop trading this account
+  Cushion below #: stop trading this account and give it up. Your next evaluation that passes takes its place
+  Cushion below #: this Combine can't trade any more. The next one comes as your plan says
+  Cushion below #: this evaluation can't trade any more. The next one comes as your plan says
+  No new trades here: the profit target is reached - set Phase to FUNDED once Lucid confirms the pass
+  No new trades here: the profit target is reached - set Phase to FUNDED once Topstep confirms the pass
+  No withdrawal until the live profit reaches # (an earlier one locks the drawdown at # at once)
+  Topstep live account: not modelled. The trades are the FUNDED plan; follow Topstep's own drawdown and payout rules
+  WITHDRAW # (everything above #)
+
+Account
+  LIVE at Topstep: not modelled, it trades the FUNDED plan
+  Lucid Flex #K LIVE | drawdown locked at # | keep a cushion of #
+  Lucid Flex #K LIVE | drawdown trails # until the live profit reaches it | keep a cushion of #
+  Lucid Flex #K evaluation | # to go | best day at most #% of the profit
+  Lucid Flex #K evaluation | target reached | best day at most #% of the profit
+  Lucid Flex #K funded | payouts taken: # of #
+  Lucid Flex #K funded | payouts taken: # of # | since the last one #
+  Topstep #K Combine | # to go | best day at most #% of the profit
+  Topstep #K Combine | target reached | best day at most #% of the profit
+  Topstep #K Static Combine | # to go | best day at most #% of the profit | # days from the purchase
+  Topstep #K Static Combine | target reached | best day at most #% of the profit | # days from the purchase
+  Topstep #K Static funded | payouts taken: #
+  Topstep #K Static funded | payouts taken: # | since the last one #
+  Topstep #K funded | payouts taken: #
+  Topstep #K funded | payouts taken: # | since the last one #
+
+Your plan: buy
+  Lucid Flex #K, #, from your own money: one every # trading days, at most # accounts open and # in all. Next date: #/# (number # of #). After your first payout choose step #.
+  Lucid Flex #K, #, if # is left after buying it, else a Lucid #K: one every # trading days. Topstep #K Static goes on. With # Lucid #K open choose step #.
+  Lucid Flex #K, #: one every # trading days, at most # open. Payouts pay if # is there (#% of each stays aside for tax), else your own money, never more than # in all. With # open choose step #.
+  Topstep #K Static, # once, if # is left after buying it, else a #K Static. Lucid #K goes on: one every # trading days. Keep # in the business and move the rest out every month.
+  Topstep #K Static, # once, if # is left after buying it, else a #K Static. Lucid #K goes on: one every # trading days. With # Topstep #K open and # choose step #.
+  Topstep #K Static, # once, whenever # is there, at most # open. Lucid #K goes on: one every # trading days. With # open at Topstep and # choose step #: from then on # funded accounts and # evaluations at each firm.
+
+What fits
+  After an overnight trade nothing else fits; without one, the drive and the first hour.
+  After an overnight trade only the first hour fits; without one, the drive and the first hour.
+  All three fit into one day.
+  No trade fits.
+  Only one a day fits: the drive, or without one the first hour.
+  Only one trade a day fits: the first that comes.
+  Only the first hour fits.
+  The drive and the first hour both fit into one day.
+  The overnight trade does not fit: take the drive, or without one the first hour.
+  Two of the three fit into one day.
+
+part 2 of 4
+next step                                        560 compared, 0 differ
+score's evening                                  560 compared, 0 differ
+late chart                                       560 compared, 0 differ
+late chart, minutes                               91 compared, 0 differ
+evaluation's trigger                              64 compared, 0 differ
+next step on real sessions                       600 compared, 0 differ
+it names first-hour orders when it placed some    242 compared, 0 differ
+both orders without a drive, else its side       114 compared, 0 differ
+it names the overnight trade when it took one    132 compared, 0 differ
+'missed the drive?' when it took one             107 compared, 0 differ
+'no drive today' when it took none                89 compared, 0 differ
+range                                            375 compared, 0 differ
+score's side                                     375 compared, 0 differ
+score's evening on real bars                     375 compared, 0 differ
+cushion and budget                               375 compared, 0 differ
+the risk used never tops the budget              375 compared, 0 differ
+size                                             375 compared, 0 differ
+what fits into a day                             251 compared, 0 differ
+action, funded                                   222 compared, 0 differ
+next payout                                       53 compared, 0 differ
+alarm                                            375 compared, 0 differ
+alarm's colour                                   365 compared, 0 differ
+plan, the next date                               55 compared, 0 differ
+plan, price and pace                             320 compared, 0 differ
+next payout, balance                             169 compared, 0 differ
+next payout, days                                169 compared, 0 differ
+next payout, a day                               169 compared, 0 differ
+action, evaluation                                79 compared, 0 differ
+to go                                             79 compared, 0 differ
+size against the simulator                        48 compared, 0 differ
+a payout leaves the maximum loss in               41 compared, 0 differ
+   seen in Next step: 57 kinds of text
+   seen in Today's eval trigger: 4 kinds of text
+   seen in Next step on real sessions: 46 kinds of text
+   seen in What fits: 9 kinds of text
+   seen in Action: 13 kinds of text
+   seen in Account: 14 kinds of text
+   seen in Your plan: buy: 6 kinds of text
+
+Next step
+  #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive, only if there was no overnight trade.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive.
+  #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  #:# ET / #:# AM PT: the drive, if the first # minutes move # ADR or more and there was no overnight trade. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the drive, if the first # minutes move # ADR or more. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  GOOD FRIDAY: the market closes at #:# ET / #:# AM PT. No overnight trade: there is no signal. No other trades either.
+  Good Friday: the market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Good Friday: the market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: #:# news in the morning. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: it doesn't fit this account now. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: this account skips it. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. Overnight trade out at #:# ET / #:# AM PT, no other trades.
+  Half day: the market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Half day: the market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Half day: the market is closed. Next: Wed #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+  Late with the first-hour orders (a buy stop and a sell stop, one cancels the other)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive, only if there was no overnight trade.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Thu #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+  Next: Tue #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Tue #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Next: Wed #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Wed #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+  Next: Wed #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# AM PT: the first-hour orders: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No overnight trade: #:# news in the morning. #:# ET / #:# AM PT: the drive.
+  No overnight trade: it doesn't fit this account now. #:# ET / #:# AM PT: the drive.
+  No overnight trade: this account skips it. #:# ET / #:# AM PT: the drive.
+  The drive, if the first # minutes moved # ADR or more and there was no overnight trade: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# AM PT: the first-hour orders: only if you took no drive: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  The market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  The market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  The market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Thu #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Tue #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Tue #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+
+Today's eval trigger
+  Good Friday: no drive
+  free: overnight at #:# ET / #:# PM PT, else the drive at #:# ET / #:# AM PT
+  free: the drive at #:# ET / #:# AM PT. No overnight trade before #:# news
+  none: a half day, and no overnight trade into it
+
+Next step on real sessions
+  #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive, only if there was no overnight trade.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive.
+  #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  #:# ET / #:# AM PT: the drive, if the first # minutes move # ADR or more and there was no overnight trade. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the drive, if the first # minutes move # ADR or more. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the first-hour orders: only the buy stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the first-hour orders: only the sell stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: there is no signal. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: this account skips it. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. Overnight trade out at #:# ET / #:# AM PT, no other trades.
+  Half day: the market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Half day: the market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Half day: the market is closed. Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+  Late with the first-hour orders (a buy stop and a sell stop, one cancels the other)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Late with the first-hour orders (only the buy stop, on the drive's side)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Late with the first-hour orders (only the sell stop, on the drive's side)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. #:# ET / #:# AM PT: the first-hour orders: only the buy stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. #:# ET / #:# AM PT: the first-hour orders: only the sell stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. No first-hour orders today: they don't fit into the day's budget. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive, only if there was no overnight trade.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: after a drive only on its side, else a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: only the buy stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. No first-hour orders today: they don't fit into the day's budget. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# AM PT: the first-hour orders: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No first-hour orders today: they don't fit into the day's budget. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No overnight trade: #:# news in the morning. #:# ET / #:# AM PT: the drive.
+  No overnight trade: it doesn't fit this account now. No drive in the morning: it doesn't fit this account now.
+  No overnight trade: there is no signal. #:# ET / #:# AM PT: the drive.
+  No overnight trade: there is no signal. No drive in the morning: it doesn't fit this account now.
+  No overnight trade: this account skips it. #:# ET / #:# AM PT: the drive.
+  No overnight trade: this account skips it. No drive in the morning: it doesn't fit this account now.
+  The drive, if the first # minutes moved # ADR or more and there was no overnight trade: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# AM PT: the first-hour orders: after a drive only on its side, else a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# AM PT: the first-hour orders: only if you took no drive: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+
+What fits
+  After an overnight trade nothing else fits; without one, the drive and the first hour.
+  After an overnight trade only the first hour fits; without one, the drive and the first hour.
+  All three fit into one day.
+  Only one a day fits: the drive, or without one the first hour.
+  Only one trade a day fits: the first that comes.
+  Only the first hour fits.
+  The drive and the first hour both fit into one day.
+  The overnight trade does not fit: take the drive, or without one the first hour.
+  Two of the three fit into one day.
+
+Action
+  # payouts taken: CLOSE this account now. A #th payout moves you to a live account, and Lucid then closes all your others
+  # payouts taken: Lucid moves you to a live account and closes all your others. Set Phase to LIVE
+  -
+  ASK FOR A PAYOUT OF # NOW
+  ASK FOR A PAYOUT OF # NOW. It is the #th and last: close the account once it is paid
+  Cushion below #: stop trading this account
+  Cushion below #: stop trading this account and give it up. Your next evaluation that passes takes its place
+  Cushion below #: this Combine can't trade any more. The next one comes as your plan says
+  Cushion below #: this evaluation can't trade any more. The next one comes as your plan says
+  No new trades here: the profit target is reached - set Phase to FUNDED once Lucid confirms the pass
+  No new trades here: the profit target is reached - set Phase to FUNDED once Topstep confirms the pass
+  Topstep live account: not modelled. The trades are the FUNDED plan; follow Topstep's own drawdown and payout rules
+  WITHDRAW # (everything above #)
+
+Account
+  LIVE at Topstep: not modelled, it trades the FUNDED plan
+  Lucid Flex #K LIVE | drawdown locked at # | keep a cushion of #
+  Lucid Flex #K evaluation | # to go | best day at most #% of the profit
+  Lucid Flex #K evaluation | target reached | best day at most #% of the profit
+  Lucid Flex #K funded | payouts taken: # of #
+  Lucid Flex #K funded | payouts taken: # of # | since the last one #
+  Topstep #K Combine | # to go | best day at most #% of the profit
+  Topstep #K Combine | target reached | best day at most #% of the profit
+  Topstep #K Static Combine | # to go | best day at most #% of the profit | # days from the purchase
+  Topstep #K Static Combine | target reached | best day at most #% of the profit | # days from the purchase
+  Topstep #K Static funded | payouts taken: #
+  Topstep #K Static funded | payouts taken: # | since the last one #
+  Topstep #K funded | payouts taken: #
+  Topstep #K funded | payouts taken: # | since the last one #
+
+Your plan: buy
+  Lucid Flex #K, #, from your own money: one every # trading days, at most # accounts open and # in all. Next date: #/# (number # of #). After your first payout choose step #.
+  Lucid Flex #K, #, if # is left after buying it, else a Lucid #K: one every # trading days. Topstep #K Static goes on. With # Lucid #K open choose step #.
+  Lucid Flex #K, #: one every # trading days, at most # open. Payouts pay if # is there (#% of each stays aside for tax), else your own money, never more than # in all. With # open choose step #.
+  Topstep #K Static, # once, if # is left after buying it, else a #K Static. Lucid #K goes on: one every # trading days. Keep # in the business and move the rest out every month.
+  Topstep #K Static, # once, if # is left after buying it, else a #K Static. Lucid #K goes on: one every # trading days. With # Topstep #K open and # choose step #.
+  Topstep #K Static, # once, whenever # is there, at most # open. Lucid #K goes on: one every # trading days. With # open at Topstep and # choose step #: from then on # funded accounts and # evaluations at each firm.
+
+part 3 of 4
+next step                                        532 compared, 0 differ
+score's evening                                  532 compared, 0 differ
+late chart                                       532 compared, 0 differ
+late chart, minutes                               98 compared, 0 differ
+evaluation's trigger                              69 compared, 0 differ
+next step on real sessions                       599 compared, 0 differ
+it names the overnight trade when it took one    161 compared, 0 differ
+it names first-hour orders when it placed some    247 compared, 0 differ
+both orders without a drive, else its side       123 compared, 0 differ
+'missed the drive?' when it took one              92 compared, 0 differ
+'no drive today' when it took none                79 compared, 0 differ
+range                                            375 compared, 0 differ
+score's side                                     375 compared, 0 differ
+score's evening on real bars                     375 compared, 0 differ
+cushion and budget                               375 compared, 0 differ
+the risk used never tops the budget              375 compared, 0 differ
+size                                             375 compared, 0 differ
+action, funded                                   217 compared, 0 differ
+next payout, balance                             155 compared, 0 differ
+next payout, days                                155 compared, 0 differ
+next payout, a day                               155 compared, 0 differ
+alarm                                            375 compared, 0 differ
+alarm's colour                                   354 compared, 0 differ
+plan, price and pace                             328 compared, 0 differ
+what fits into a day                             236 compared, 0 differ
+next payout                                       62 compared, 0 differ
+a payout leaves the maximum loss in               34 compared, 0 differ
+action, evaluation                                84 compared, 0 differ
+to go                                             84 compared, 0 differ
+plan, the next date                               47 compared, 0 differ
+size against the simulator                        59 compared, 0 differ
+   seen in Next step: 57 kinds of text
+   seen in Today's eval trigger: 4 kinds of text
+   seen in Next step on real sessions: 50 kinds of text
+   seen in Action: 13 kinds of text
+   seen in Account: 14 kinds of text
+   seen in Your plan: buy: 6 kinds of text
+   seen in What fits: 9 kinds of text
+
+Next step
+  #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive, only if there was no overnight trade.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive.
+  #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  #:# ET / #:# AM PT: the drive, if the first # minutes move # ADR or more and there was no overnight trade. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the drive, if the first # minutes move # ADR or more. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the first-hour orders: only if you took no drive: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: #:# news in the morning. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: it doesn't fit this account now. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: this account skips it. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. Overnight trade out at #:# ET / #:# AM PT, no other trades.
+  Half day: the market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Half day: the market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Half day: the market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Half day: the market is closed. Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+  Late with the first-hour orders (a buy stop and a sell stop, one cancels the other)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive, only if there was no overnight trade.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Tue #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Tue #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Next: Wed #/#, #:# ET / #:# PM PT, overnight check.
+  Next: Wed #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+  Next: Wed #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: after a drive only on its side, else a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# AM PT: the first-hour orders: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No overnight trade: #:# news in the morning. #:# ET / #:# AM PT: the drive.
+  No overnight trade: it doesn't fit this account now. #:# ET / #:# AM PT: the drive.
+  No overnight trade: this account skips it. #:# ET / #:# AM PT: the drive.
+  The drive, if the first # minutes moved # ADR or more and there was no overnight trade: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# AM PT: the first-hour orders: after a drive only on its side, else a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# AM PT: the first-hour orders: only if you took no drive: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  The market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  The market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  The market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Thu #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+  Update group # of the inputs. Next: Tue #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Tue #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check; evaluations skip it (#:# news the next morning).
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+
+Today's eval trigger
+  free: overnight at #:# ET / #:# PM PT, else the drive at #:# ET / #:# AM PT
+  free: the drive at #:# ET / #:# AM PT. No overnight trade before #:# news
+  half day: only the overnight trade
+  none: a half day, and no overnight trade into it
+
+Next step on real sessions
+  #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive, only if there was no overnight trade.
+  #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive.
+  #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  #:# ET / #:# AM PT: the drive, if the first # minutes move # ADR or more. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the first-hour orders: only the buy stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# AM PT: the first-hour orders: only the sell stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Good Friday: the market is closed. Next: Sun #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: there is no signal. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. No overnight trade: this account skips it. No other trades either.
+  HALF DAY: the market closes at #:# ET / #:# AM PT. Overnight trade out at #:# ET / #:# AM PT, no other trades.
+  Half day: the market is closed. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Late with the first-hour orders (a buy stop and a sell stop, one cancels the other)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Late with the first-hour orders (only the buy stop, on the drive's side)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Late with the first-hour orders (only the sell stop, on the drive's side)? If a level has already gone, take that side at the market price. #:# ET / #:# AM PT: cancel the first-hour orders that have not filled. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. #:# ET / #:# AM PT: the first-hour orders: only the buy stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. #:# ET / #:# AM PT: the first-hour orders: only the sell stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the drive? Until #:# ET / #:# AM PT you can still take it at the market price. No first-hour orders today: they don't fit into the day's budget. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. #:# ET / #:# AM PT: the drive, only if there was no overnight trade.
+  Missed the overnight trade? Until #:# ET / #:# PM PT you can still take it at the market price. #:# ET / #:# AM PT: overnight trade out. No drive in the morning: it doesn't fit this account now.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: after a drive only on its side, else a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# AM PT: the first-hour orders: only the buy stop, on the drive's side. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: it doesn't fit this account now. No first-hour orders today: they don't fit into the day's budget. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# AM PT: the first-hour orders: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the first # minutes moved too little. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No drive today: the target is reached. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No first-hour orders today: they don't fit into the day's budget. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  No overnight trade: #:# news in the morning. #:# ET / #:# AM PT: the drive.
+  No overnight trade: it doesn't fit this account now. #:# ET / #:# AM PT: the drive.
+  No overnight trade: it doesn't fit this account now. No drive in the morning: it doesn't fit this account now.
+  No overnight trade: there is no signal. #:# ET / #:# AM PT: the drive.
+  No overnight trade: there is no signal. No drive in the morning: it doesn't fit this account now.
+  No overnight trade: there is no signal. No drive in the morning: the target is reached.
+  No overnight trade: this account skips it. #:# ET / #:# AM PT: the drive.
+  No overnight trade: this account skips it. No drive in the morning: it doesn't fit this account now.
+  The drive, if the first # minutes moved # ADR or more and there was no overnight trade: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# AM PT: the first-hour orders: after a drive only on its side, else a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# AM PT: the first-hour orders: only if you took no drive: a buy stop and a sell stop, one cancels the other. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  The drive, if the first # minutes moved # ADR or more: until #:# ET / #:# AM PT still at the market price. #:# ET / #:# PM PT: everything out. Then update group # of the inputs.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Mon #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Sun #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Thu #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Thu #/#, #:# ET / #:# PM PT, overnight check; this account skips the trade.
+  Update group # of the inputs. Next: Tue #/#, #:# ET / #:# PM PT, overnight check.
+  Update group # of the inputs. Next: Wed #/#, #:# ET / #:# PM PT, overnight check.
+
+Action
+  # payouts taken: CLOSE this account now. A #th payout moves you to a live account, and Lucid then closes all your others
+  # payouts taken: Lucid moves you to a live account and closes all your others. Set Phase to LIVE
+  -
+  ASK FOR A PAYOUT OF # NOW
+  ASK FOR A PAYOUT OF # NOW. It is the #th: Lucid then moves you to a live account
+  Cushion below #: stop trading this account
+  Cushion below #: stop trading this account and give it up. Your next evaluation that passes takes its place
+  Cushion below #: this Combine can't trade any more. The next one comes as your plan says
+  Cushion below #: this evaluation can't trade any more. The next one comes as your plan says
+  No new trades here: the profit target is reached - set Phase to FUNDED once Lucid confirms the pass
+  No new trades here: the profit target is reached - set Phase to FUNDED once Topstep confirms the pass
+  Topstep live account: not modelled. The trades are the FUNDED plan; follow Topstep's own drawdown and payout rules
+  WITHDRAW # (everything above #)
+
+Account
+  LIVE at Topstep: not modelled, it trades the FUNDED plan
+  Lucid Flex #K LIVE | drawdown locked at # | keep a cushion of #
+  Lucid Flex #K evaluation | # to go | best day at most #% of the profit
+  Lucid Flex #K evaluation | target reached | best day at most #% of the profit
+  Lucid Flex #K funded | payouts taken: # of #
+  Lucid Flex #K funded | payouts taken: # of # | since the last one #
+  Topstep #K Combine | # to go | best day at most #% of the profit
+  Topstep #K Combine | target reached | best day at most #% of the profit
+  Topstep #K Static Combine | # to go | best day at most #% of the profit | # days from the purchase
+  Topstep #K Static Combine | target reached | best day at most #% of the profit | # days from the purchase
+  Topstep #K Static funded | payouts taken: #
+  Topstep #K Static funded | payouts taken: # | since the last one #
+  Topstep #K funded | payouts taken: #
+  Topstep #K funded | payouts taken: # | since the last one #
+
+Your plan: buy
+  Lucid Flex #K, #, from your own money: one every # trading days, at most # accounts open and # in all. Next date: #/# (number # of #). After your first payout choose step #.
+  Lucid Flex #K, #, if # is left after buying it, else a Lucid #K: one every # trading days. Topstep #K Static goes on. With # Lucid #K open choose step #.
+  Lucid Flex #K, #: one every # trading days, at most # open. Payouts pay if # is there (#% of each stays aside for tax), else your own money, never more than # in all. With # open choose step #.
+  Topstep #K Static, # once, if # is left after buying it, else a #K Static. Lucid #K goes on: one every # trading days. Keep # in the business and move the rest out every month.
+  Topstep #K Static, # once, if # is left after buying it, else a #K Static. Lucid #K goes on: one every # trading days. With # Topstep #K open and # choose step #.
+  Topstep #K Static, # once, whenever # is there, at most # open. Lucid #K goes on: one every # trading days. With # open at Topstep and # choose step #: from then on # funded accounts and # evaluations at each firm.
+
+What fits
+  After an overnight trade nothing else fits; without one, the drive and the first hour.
+  After an overnight trade only the first hour fits; without one, the drive and the first hour.
+  All three fit into one day.
+  Only one a day fits: the drive, or without one the first hour.
+  Only one trade a day fits: the first that comes.
+  Only the first hour fits.
+  The drive and the first hour both fit into one day.
+  The overnight trade does not fit: take the drive, or without one the first hour.
+  Two of the three fit into one day.
+

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """What a funded Lucid 25K really trades each day under the indicator's risk budget (audit, Dec 22 2026).
 
-usage: ONR_OD_K=0.05 python3 -I funded_day.py DATA_DIR OUT_DIR      (DATA_DIR: rebuild_1m.py's folder, to Nov 20 2026)
+usage: ONR_OD_K=0.05 python3 -I funded_day.py DATA_DIR OUT_DIR [skip]      (DATA_DIR: rebuild_1m.py's folder, to Nov 20 2026)
+skip (Dec 30 2026, round 68): the same accounts without the overnight trade -> funded_day_skip.txt
 One fresh funded account from every session Dec 2019 - May 2026, the plan's settings (ladder_search.CFG["L25f"]: overnight, 09:35 pyramid,
 IB; day budget min($600, cushion - $10); the drive's side of the IB only after a drive), 0.75 tick, $1.00 a contract.
  - trades a day and each leg's share of the profit, by the day's average range (ADR)
@@ -93,18 +94,20 @@ def life(S, cls, k0, kw):
     return ev, pays, days
 
 
-def main(dd, out):
-    assert E.OD_K == 0.05
+def main(dd, out, skip=""):
+    assert E.OD_K == 0.05 and skip in ("", "skip")
     os.makedirs(out, exist_ok=True)
     S = R7.load(dd).S
     kw = {k: v for k, v in LS.CFG["L25f"]["fk"].items() if k != "r7legs"}
     kw["slip"] = 0.1875
+    if skip:
+        kw["legs"] = ("pyr", "ib")
     assert kw["ib_with_drive"] and kw["improved"] and kw["max_pay"] == 4 and kw["payout_max"] and kw["cycle_rule"], kw
     iso = [str(np.datetime64(int(d), "D")) for d in S.days]
     starts = [k for k, s in enumerate(iso) if "2020-01-02" <= s <= "2026-05-29"]
     L = [f"A funded Lucid 25K started on each of {len(starts):,} sessions ({iso[starts[0]]} to {iso[starts[-1]]}); settings {kw}", ""]
     res = {}
-    for nm, cls in (("the rule", A.FundedAccount), ("both IB orders every day, no budget", NoBudget)):
+    for nm, cls in (("the rule", A.FundedAccount), ("both IB orders every day, no budget", NoBudget))[:1 if skip else 2]:
         res[nm] = [life(S, cls, k, kw) for k in starts]
     R = res["the rule"]
     adr = {int(d): S.S[d]["adr"] for d in S.days}
@@ -149,18 +152,19 @@ def main(dd, out):
         L.append(f"{nm}: {len(fin):,} finished accounts; no payout {100 * np.mean(n == 0):.1f}%, at least one {100 * np.mean(n >= 1):.1f}%, all four "
                  f"{100 * np.mean(n == 4):.1f}%; {n.mean():.2f} payouts, ${g.mean():,.0f} an account before the split (${0.9 * g.mean():,.0f} your 90%); "
                  f"median life {np.median(ln):.0f} sessions; ended without a payout after a median {np.median(ln[n == 0]):.0f} sessions")
-    a, b = ({k: sum(p) for k, (e, p, _) in zip(starts, res[nm]) if e != "open"} for nm in res)
-    both = [k for k in a if k in b]
-    df = np.array([b[k] - a[k] for k in both])
-    w = 60
-    blk = [df[i:i + w].mean() for i in range(0, len(df) - w + 1, w)]
-    L.append(f"  no budget minus the rule, per account: {df.mean():+,.0f} $ (blocks of {w} starts: {np.mean(np.array(blk) > 0) * 100:.0f}% above 0, "
-             f"standard error about {np.std(blk, ddof=1) / len(blk) ** 0.5:,.0f})")
+    if not skip:
+        a, b = ({k: sum(p) for k, (e, p, _) in zip(starts, res[nm]) if e != "open"} for nm in res)
+        both = [k for k in a if k in b]
+        df = np.array([b[k] - a[k] for k in both])
+        w = 60
+        blk = [df[i:i + w].mean() for i in range(0, len(df) - w + 1, w)]
+        L.append(f"  no budget minus the rule, per account: {df.mean():+,.0f} $ (blocks of {w} starts: {np.mean(np.array(blk) > 0) * 100:.0f}% above 0, "
+                 f"standard error about {np.std(blk, ddof=1) / len(blk) ** 0.5:,.0f})")
     L.append("check: every account's end balance equals its recorded trades minus its payouts")
     txt = "\n".join(L) + "\n"
-    open(os.path.join(out, "funded_day.txt"), "w").write(txt)
+    open(os.path.join(out, "funded_day_skip.txt" if skip else "funded_day.txt"), "w").write(txt)
     print(txt)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

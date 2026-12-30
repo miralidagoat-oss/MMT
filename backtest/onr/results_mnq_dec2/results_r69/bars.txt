@@ -1,0 +1,28 @@
+  Dec 2019 - Nov 2022, full edge, your pace
+                            pay 1  pay 2  typical  average    loss  get 2 payoutspaid once lives   average against NOW
+  NOW                          51     75    4,444    5,874   13.2%    87%   8.18   43.8%     33
+  CLOSER                       48     70    4,444    5,738   12.2%    88%   7.90   43.0%     23      -2%     -136
+  CLOSER-200                   52     79    3,541    4,732   16.6%    84%   6.68   36.4%     20     -19%   -1,142
+  CLOSER, daily limit          49     72    4,214    5,446   13.8%    86%   7.55   41.0%     22      -7%     -428
+
+  Dec 2019 - Nov 2022, full edge, two a month
+                            pay 1  pay 2  typical  average    loss  get 2 payoutspaid once lives   average against NOW
+  NOW                          59     88    5,260    6,141    7.5%    94%   8.85   40.9%     29
+  CLOSER                       55     86    5,433    6,152    7.0%    93%   8.71   40.6%     21      +0%      +12
+  CLOSER-200                   61     98    4,193    5,032   10.1%    90%   7.35   34.5%     18     -18%   -1,109
+  CLOSER, daily limit          57     90    5,093    5,862    7.8%    93%   8.34   38.8%     20      -5%     -279
+
+  Dec 2022 - Nov 2026, full edge, your pace
+                            pay 1  pay 2  typical  average    loss  get 2 payoutspaid once lives   average against NOW
+  NOW                          46     66    5,212    6,570    9.8%    90%   9.54   48.1%     29
+  CLOSER                       43     63    5,603    6,999    8.6%    92%  10.16   51.2%     29      +7%     +429
+  CLOSER-200                   45     66    4,620    6,171   10.7%    89%   9.05   46.8%     26      -6%     -400
+  CLOSER, daily limit          43     62    5,854    7,224    8.0%    92%  10.40   51.5%     29     +10%     +654
+
+  Dec 2022 - Nov 2026, full edge, two a month
+                            pay 1  pay 2  typical  average    loss  get 2 payoutspaid once lives   average against NOW
+  NOW                          54     82    6,230    7,167    5.9%    95%  10.67   45.6%     27
+  CLOSER                       50     78    6,650    7,514    4.3%    97%  11.22   48.1%     26      +5%     +346
+  CLOSER-200                   53     82    5,838    6,707    5.5%    96%  10.12   44.6%     24      -6%     -460
+  CLOSER, daily limit          50     77    6,903    7,799    3.8%    97%  11.53   48.7%     27      +9%     +632
+

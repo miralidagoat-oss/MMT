@@ -52,7 +52,7 @@ def row(price=0.0, off=0.0, target=0.0, mll=1000.0, monthly=0.0, act=0.0, permon
     five of them: of the first payout, the second and so on, the last for every later one. hold: a payout only while all profit (paid included) is at least this share of its highest close.
     total: the account ends at the close on which all its profit (paid included) has reached this: the trader is called up to a live account; of the profit still in it the share `rest` is paid.
     fdcap: a funded day counts at most this much; dlloff: the funded daily limit ends when the floor has stopped. ftcap: a funded trade's profit is taken at this many dollars (the evaluation's
-    trades have share for that); noon: the account never takes the overnight trade."""
+    trades have share for that); noon: the account never takes the overnight trade (1), or takes it only in the evaluation (2, round 68)."""
     assert ftcap >= NONE or not (fintra or orb or mode == 9)
     f = lambda x, m: -m if x == "static" else NONE if x == "never" else x        # noqa: E731
     fmll = mll if fmll is None else fmll
@@ -281,7 +281,7 @@ def ev(DD, T, st, r, age, slip, comm):
     A = S[r, sADR]
     if not np.isnan(A):
         q, s = -1, 0
-        if S[r, sON] != 0 and T[NOON] == 0 and not (T[ENEWS] > 0 and S[r, sNEWS] != 0):
+        if S[r, sON] != 0 and T[NOON] != 1 and not (T[ENEWS] > 0 and S[r, sNEWS] != 0):
             q, s = 0, int(S[r, sON])
         elif S[r, sOD] != 0 and S[r, sHALF] == 0:
             q, s = 1, int(S[r, sOD])

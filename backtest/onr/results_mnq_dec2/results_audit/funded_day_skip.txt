@@ -1,0 +1,15 @@
+A funded Lucid 25K started on each of 1,657 sessions (2020-01-02 to 2026-05-29); settings {'adr_ref': 350, 'improved': True, 'ib_with_drive': True, 'cycle_rule': True, 'comm': 1.0, 'size': 25, 'payout_max': True, 'max_pay': 4, 'slip': 0.1875, 'legs': ('pyr', 'ib')}
+
+Trades a day and what each leg brought, the rule (ADR in index points):
+  all: 42,380 account-days; 1.24 trades a day (0 on 9%, 1 on 58%, 2 on 33%, 3 on 0%); days with an overnight 0%, drive 68%, IB 56%; +31.9 $ a day (overnight +0.0, drive +16.2, IB +15.7) = overnight 0%, drive 51%, IB 49% of the profit
+  ADR 0-233 (2 or more MNQ): 20,753 account-days; 1.22 trades a day (0 on 9%, 1 on 60%, 2 on 31%, 3 on 0%); days with an overnight 0%, drive 68%, IB 54%; +41.1 $ a day (overnight +0.0, drive +24.0, IB +17.1)
+  ADR 233-353 (1 MNQ from here up; overnight + drive fit): 15,371 account-days; 1.33 trades a day (0 on 6%, 1 on 55%, 2 on 39%, 3 on 0%); days with an overnight 0%, drive 73%, IB 60%; +22.9 $ a day (overnight +0.0, drive +12.2, IB +10.7)
+  ADR 353-400 (overnight + IB or drive + IB fit): 2,469 account-days; 1.18 trades a day (0 on 11%, 1 on 59%, 2 on 29%, 3 on 0%); days with an overnight 0%, drive 62%, IB 56%; +51.8 $ a day (overnight +0.0, drive +17.3, IB +34.5)
+  ADR 400-500 (drive + IB fit): 2,701 account-days; 1.10 trades a day (0 on 17%, 1 on 56%, 2 on 27%, 3 on 0%); days with an overnight 0%, drive 57%, IB 54%; +17.5 $ a day (overnight +0.0, drive +4.7, IB +12.8)
+  ADR 500-600 (one trade a day fits): 506 account-days; 0.72 trades a day (0 on 28%, 1 on 72%, 2 on 0%, 3 on 0%); days with an overnight 0%, drive 36%, IB 36%; +39.0 $ a day (overnight +0.0, drive -34.2, IB +73.2)
+  ADR over 600 (the overnight trade never fits, one of drive / IB does): 580 account-days; 0.72 trades a day (0 on 28%, 1 on 72%, 2 on 0%, 3 on 0%); days with an overnight 0%, drive 34%, IB 38%; -83.4 $ a day (overnight +0.0, drive -67.0, IB -16.4)
+  ADR 500-600, an account's first 20 sessions: 291 account-days; 0.81 trades a day (0 on 19%, 1 on 81%, 2 on 0%, 3 on 0%); days with an overnight 0%, drive 45%, IB 36%; +13.2 $ a day (overnight +0.0, drive -37.4, IB +50.5)
+  a fresh account on each session Dec 2025 - Nov 2026: 253 account-days; 1.25 trades a day (0 on 5%, 1 on 64%, 2 on 30%, 3 on 0%); days with an overnight 0%, drive 77%, IB 48%; +45.4 $ a day (overnight +0.0, drive +28.2, IB +17.1)
+
+the rule: 1,657 finished accounts; no payout 53.2%, at least one 46.8%, all four 10.7%; 0.93 payouts, $783 an account before the split ($705 your 90%); median life 18 sessions; ended without a payout after a median 11 sessions
+check: every account's end balance equals its recorded trades minus its payouts

@@ -472,7 +472,7 @@ SIMPLE = {"math.max": "max", "math.min": "min", "math.abs": "abs", "math.sqrt": 
           "array.get": "R.aget", "array.set": "R.aset", "array.avg": "R.aavg", "color.new": "R.colnew", "box.new": "R.boxnew", "line.new": "R.linenew", "label.new": "R.labelnew", "box.set_right": "R.setright",
           "line.set_x2": "R.setx2", "table.new": "R.tablenew", "table.cell": "R.cell", "table.merge_cells": "R.merge", "table.clear": "R.clear", "alert": "R.alert", "alertcondition": "R.acond",
           "plot": "R.plot", "indicator": "R.indicator", "str.split": "R.split", "str.length": "len", "str.contains": "R.contains", "ticker.modify": "R.modify", "input.string": "R.in_string", "input.float": "R.in_float", "input.int": "R.in_int", "input.bool": "R.in_bool", "input.symbol": "R.in_symbol"}
-VALUES = {"timeframe.isminutes": "True", "timeframe.multiplier": "R.tf", "syminfo.tickerid": "'CHART'", "syminfo.ticker": "R.ticker", "barstate.islast": "R.last", "timenow": "R.now", "format.mintick": "'mintick'",
+VALUES = {"timeframe.isminutes": "True", "timeframe.multiplier": "R.tf", "syminfo.tickerid": "'CHART'", "syminfo.ticker": "R.ticker", "barstate.islast": "R.last", "barstate.isconfirmed": "R.confirmed", "timenow": "R.now", "format.mintick": "'mintick'",
           "alert.freq_once_per_bar_close": "'bar'", "barmerge.lookahead_on": "'on'", "backadjustment.on": "'on'", "dayofweek.sunday": "1", "dayofweek.monday": "2", "dayofweek.tuesday": "3", "dayofweek.wednesday": "4",
           "dayofweek.thursday": "5", "dayofweek.friday": "6", "dayofweek.saturday": "7"}
 WORDS = {"color": "white gray red lime yellow orange aqua navy purple green blue teal silver black maroon olive fuchsia", "size": "tiny small normal large huge auto",
@@ -573,7 +573,7 @@ class Gen:
         if k == "attr":
             n = self.dotted(a)
             if n in VALUES:
-                return "string" if VALUES[n].startswith("'") else "bool" if n in ("timeframe.isminutes", "barstate.islast") else "int"
+                return "string" if VALUES[n].startswith("'") else "bool" if n in ("timeframe.isminutes", "barstate.islast", "barstate.isconfirmed") else "int"
             if n and n.split(".")[0] in WORDS and n.split(".")[1] in WORDS[n.split(".")[0]].split() and self.lookup(n.split(".")[0]) is None:
                 return "color" if n.startswith("color.") else "string"
             t = self.typ(a[1], no)
@@ -968,10 +968,11 @@ class Now:
 
 
 class Runtime:
-    def __init__(self, W, bars, last=True):
+    def __init__(self, W, bars, last=True, running=False):
         self.W, self.b, self.B, self.tf, self.n = W, bars, Now(), bars.tf, len(bars.t)
         self.last, self.now, self.ticker = False, 0, bars.ticker
         self.want_last = last
+        self.running, self.confirmed = running, True      # running: the chart's last bar has not closed yet
         self.secarr, self.i = [], -1
         for k in ("string", "float", "int", "bool", "symbol"):
             setattr(self, "in_" + k, self.once(make_input(W, k)))
@@ -995,6 +996,7 @@ class Runtime:
         B.time_close = b.ms[i] + b.tf * 60000
         self.i = i
         self.last = self.want_last and i == self.n - 1
+        self.confirmed = not (self.running and i == self.n - 1)
         self.now = self.W.now if self.W.now is not None else B.time_close
 
     def secval(self, k):
@@ -1138,8 +1140,9 @@ class Runtime:
 _SRC = {}
 
 
-def run(text, bars, sec, inputs=None, now=None, last=True):
-    """text: the Pine file; bars: Bars of the chart; sec: {symbol: Bars} for the 30-minute requests ('CHART' = the chart's own).
+def run(text, bars, sec, inputs=None, now=None, last=True, running=False):
+    """text: the Pine file; bars: Bars of the chart; sec: {symbol: Bars} for the 30-minute requests ('CHART' = the chart's own);
+    running: the last bar is still forming (barstate.isconfirmed is false on it).
     Returns (World, the last values of all variables)."""
     if text not in _SRC:
         src, g = translate(text)
@@ -1148,7 +1151,7 @@ def run(text, bars, sec, inputs=None, now=None, last=True):
     ns = dict(math=math, nan=nan, isna=isna, tostring=tostring, format_time=format_time)
     exec(code, ns)
     W = World(bars, sec, inputs, bars.tf, now)
-    R = Runtime(W, bars, last)
+    R = Runtime(W, bars, last, running)
     # the 30-minute requests: the function runs on that feed's own bars; with lookahead on, a chart bar sees the value of the
     # 30-minute bar it lies in (the functions give back their value one bar late, so nothing of that bar's own is used)
     for sym, tf, fn, la in g.sec:

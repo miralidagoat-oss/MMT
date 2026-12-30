@@ -6,9 +6,14 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 69 (Dec 30 2026): a closer stop instead of no trade in a funded Lucid 25K passes. It waits for the user's word; the indicator doesn't have it yet.**
+  - The friend's engine puts a stop closer when it no longer fits into the day's money, and trades an account down to a cushion of $50. This book skips such a trade and gives the account up below $200. That explains most of the gap between the two engines.
+  - One year at your pace, average money: +12% / +14% (Dec 2019 - Nov 2022 / Dec 2022 - Nov 2026), +10% / +11% with a quarter of the edge gone. Fewer histories end below zero, and payout 2 comes 4 to 9 sessions sooner. The closer stop alone loses money; it needs both parts.
+- **Indicator v2.8.1 (Dec 30 2026): the panel's "Next step" only names trades the account really takes.** No trade has changed. *Indicator v2.8.1* below.
 - **Round 68 (Dec 30 2026): one order a day until the second payout? It misses the rule, but one part of the friend's version holds: Lucid 25K funded accounts do better without the overnight trade.**
   - After 12 months, two evaluations a month: the whole book $4,941 / $5,426 on average (Dec 2019 - Nov 2022 / Dec 2022 - Nov 2026), one order a day $5,263 / $4,743, the whole book without the funded overnight trade $5,854 / $7,107.
-  - Tested for Lucid's 25K only, at today's index level. The indicator already has the switch ("FUNDED / LIVE: skip the overnight trade"); nothing is changed until the user says so.
+  - In the whole three-year plan too: without the overnight trade in funded Lucid 25Ks the average is 6.5% / 12.8% higher, and 15.2% / 9.1% of the histories end with a loss instead of 19.5% / 16.2%.
+  - The indicator has the switch for it ("FUNDED / LIVE: skip the overnight trade"). It belongs on for a funded 25K, at Lucid and at Topstep, and stays off for the bigger accounts.
 - **Round 67 and indicator v2.8 (Dec 23 2026): round 66's plan is the plan now, the bigger accounts are paid later, and the indicator does both.**
   - A mistake of the plan itself: it took every payout as soon as allowed, which left the big accounts without a cushion. From step 3 on each account now keeps its whole maximum loss after a payout. $171,589 on average in three years instead
     of $140,259, 17.5% of the histories end with a loss. With a quarter of the edge gone $89,656 instead of $71,210, 36.1%.
@@ -628,6 +633,22 @@ optimistic, and Topstep changed its rules. One change after another:
 
 **Checks:** every published figure above comes out again (the last two rows are from rounds 66 and 67, checked there). Six of the plans were run on 40 histories each with the second version in plain Python: 0 of 240 differ.
 
+## A funded Lucid 25K's day since Dec 30 2026 (`today_plan.py`, `funded_day.py` → `results_mnq_dec2/results_audit/today_dec30.txt`, `funded_day_skip.txt`)
+
+The numbers are for the average range after Dec 30: 527 points, $1,054 on one MNQ. The indicator's row "Size and stops now" has the current ones. Times are Pacific.
+
+| Time | What | At a range of 527 points, 1 MNQ |
+|---|---|---|
+| 6:35 AM | The drive, if the price is at least 0.05 of the range away from the 6:30 open: with it, stop 0.35, a second contract at +0.15 with the stop then at the first entry, from 6:40 on a trail 0.25 behind the best price, out at 1:00 PM | needs 26 points; stop 185 points = $369, add at +79, trail 132 |
+| 7:30 AM | The first hour's orders one tick outside its high and low, on both sides, one cancels the other: only without a drive as long as the range is above 500 points; at 500 or less also after a drive, then only on its side | stop 132 points = $264, target 264 |
+| 10:00 AM | Cancel the orders that haven't filled | |
+| 1:00 PM | Everything out | |
+| 3:10 PM | Nothing (*Round 68*) | |
+
+- **In the indicator:** "FUNDED / LIVE: skip the overnight trade" on. An evaluation still takes the 3:10 PM trade.
+- Over the backtest such an account took 1.24 trades a day, and 0.72 with a range of 500-600 points. 47% of them pay at least once, 53% never do, 11% pay all four times. On average $705 is yours, and half are over within 18 sessions.
+- The next section is the day as it was written on Dec 22, with the overnight trade and the range of Dec 21.
+
 ## Your trading day, in Pacific time (Dec 22 2026; `today_plan.py` → `results_mnq_dec2/results_audit/today.txt`)
 
 Checked line by line against the indicator's code (`onr_book.pine`, v2.7.6 and v2.8: the same trades). ADR = the average range of the last 14 full
@@ -676,6 +697,51 @@ day so far" and "FUNDED: P&L right after the last payout" at 0 on a fresh accoun
 **Holidays:** Thursday Dec 24 is a half day (futures close at 10:15 AM PT): no drive, no first hour. Friday Dec 25 is
 closed; trading is back Sunday Dec 27 at 3 PM PT. No session on the evening of Dec 31 and none on Jan 1; back Sunday Jan 3.
 
+## Round 69: a closer stop instead of no trade (Dec 30 2026; `PREREG_R69.md`, `r69_closer.py`, `r69_check.py` → `results_mnq_dec2/results_r69/`)
+
+The friend's Claude asked why its engine is 21 to 25 days faster to the second payout with this book's settings, although the trades agree. The answer turned out to be a rule worth having.
+
+**The rule.** NOW: a funded trade is only taken if its whole stop fits into what is left of the day's $600 (or of the cushion minus $10, if that is less), and an account is given up below a cushion of $200. CLOSER: a stop that doesn't fit is put as close as it has to
+be, and the account is traded down to a cushion of $50. Everything else stays: the add, the trail, the targets, the times, the evaluations.
+
+One new Lucid 25K evaluation at the start, then one every 7 sessions (at most 19, five accounts open), 252 sessions, no funded overnight trade, 1-minute bars, 2,000 histories a half, before tax:
+
+| | Edge | Payout 2 after | Average money | Ends below zero | Average against NOW |
+|---|---|---|---|---|---|
+| Dec 2019 - Nov 2022 | full | 72 → 63 sessions | $6,374 → $7,116 | 11.5% → 8.8% | +12% |
+| | a quarter gone | 88 → 81 | $3,909 → $4,305 | 20.4% → 18.7% | +10% |
+| Dec 2022 - Nov 2026 | full | 65 → 59 | $6,915 → $7,900 | 8.9% → 6.8% | +14% |
+| | a quarter gone | 73 → 69 | $4,845 → $5,354 | 15.3% → 11.8% | +11% |
+
+- **It passes the rule written before the run** (average higher, at most 0.5 points more losing histories, payout 2 not later, in both halves and with both edges). The years had been seen in a first look, so this says "holds in both halves", not "new evidence".
+- **It needs both parts.** The closer stop with the account still given up below $200 loses 5 to 16%. Giving up at $50 without the closer stop changes little (+1 to +8%), because hardly any trade fits then. Below $100 instead of $50 it is +6 to +11%, below $150 about nothing.
+- **Why it works:** an account close to its limit costs nothing more when it is lost, but it can still recover to a payout. Skipping its trades throws that chance away.
+- **Older years, information:** 2011-13 +11%, 2014-19 +22%. **Every range at 536 points:** +40% / +23%, because at that range many trades don't fit.
+- **5-minute bars, information:** −2% / +7%. On them a close stop is often counted as hit although the price touched it before the entry; 1-minute bars are nearer to the truth, but it shows how much a close stop depends on clean fills.
+- **In practice:** after a 6:35 trade at a range of 527 points, $231 of the $600 is left, so the 7:30 order gets a stop of 115 points instead of 132. With a cushion of $300 the drive's stop is 144.5 points instead of 185.
+- **Not part of it:** the bigger accounts, Topstep, the three-year plan. The indicator and the instructions are unchanged until the user says so.
+
+**Checks:** the evaluation, the funded account, the purchases and the payouts were written a second time in plain Python, bar by bar: 480 histories, 0 differ in any payout or dollar.
+
+**What was found on the way: bars of one minute.** The friend's figures come from 1-minute bars, the tables of round 68 from 5-minute ones. On 1-minute bars this engine gives, for its table (payout 2 / money, medians; started 2011-13, 2014-20, 2021-25): the 07:30 order alone 72 / 132 / 105 sessions
+(the friend 73 / 135 / 108) and $8,441 / $1,327 / $4,714 ($7,032 / $1,882 / $5,611); with the 06:35 trade 82 / 84 / 90 (85 / 81 / 92) and $6,348 / $5,125 / $4,669 ($6,145 / $5,435 / $4,735). So those two agree. The full version stays apart, 79 / 88 / 86 against 82 / 74 / 69, and with the closer stop and
+two evaluations a month it is 77 / 78 / 75.
+
+## Indicator v2.8.1 (Dec 30 2026; `indicators/onr_book.pine`; `pine_panel.py`, `pine_check.py` → `results_mnq_dec2/results_ind281/`)
+
+**No trade has changed.** What changed is what the panel says:
+- **"Next step" only names trades this account takes.** Until v2.8 it said "Missed the overnight trade? ... you can still take it" every evening from 3:10 to 4:10 PM PT: also on a funded account that skips the trade, on evenings an evaluation skips, and without a signal. In the morning it said "Missed the drive?" on days
+  without one, and it spoke of the first-hour orders although they no longer fitted into the day's money after a drive. Now it says that there is none, and why.
+- **"Today's eval trigger"** no longer offers the 3:10 PM trade before 08:30 news.
+- The text of "FUNDED / LIVE: skip the overnight trade" says that it belongs on for a funded 25K (*Round 68*). Its default is still off.
+- The inputs are the same ones in the same places as in v2.8.
+
+**Checked on the committed file**
+- 57,319 trades of 29 settings against the backtest, 0 days differ; 400 random accounts, 2,184 trades, 0 days differ.
+- Every row of the panel against a second calculation: 31,445 comparisons, 0 differ. New is a test on 2,398 moments of real sessions with random accounts, on time and 10 minutes late: the whole "Next step", and that it names exactly the trades the indicator's own code took that day.
+- The second parser (pynescript) reads the whole file. **Not checked: TradingView's own compiler.**
+- The test found two slips of the new text before it was finished (the last five minutes before 7:30, and a chart that still ends in the last session). Both are fixed.
+
 ## Round 68: one order a day until the second payout? (Dec 30 2026; `PREREG_R68.md`, `r68_simple.py`, `r68_check.py` → `results_mnq_dec2/results_r68/`)
 
 The user pasted a suggestion from the friend's Claude: until the second payout one 07:30 Pacific breakout order a day, the same in evaluations and funded accounts, instead of this book. Its rules are in the pre-registration.
@@ -698,9 +764,24 @@ One Lucid 25K evaluation at the start and two a month after it, 252 sessions, 2,
 - **At exactly today's range (536 points)** one order a day made more than the whole book in both halves ($6,544 / $5,489 against $4,371 / $4,298), with as many or more losing histories (12% / 17% against 12% / 12%). This was not the judged run. Without the funded overnight trade
   the whole book made $5,028 / $6,534 there with 9% / 6%.
 - **Open losses:** the book's daily budget already keeps the open loss inside the room to the limit. Counting them changes 4 and 11 of 2,000 histories and the average by $2 and $8.
-- **Not shown:** Topstep, the bigger Lucid accounts and the 36-month plan with the funded overnight trade off. The published plan figures keep it on.
+- **Not shown in this table:** Topstep, the bigger Lucid accounts and the 36-month plan; they are below. The published plan figures keep the funded overnight trade on.
 
 Checks: the whole book against `account.py`, 18,585 account days, 0 differ; the pasted rules written a second time from the session bars, 10,734 settings, 0 differ; the whole business in plain Python, 240 histories, 0 differ.
+
+### In the whole plan (Dec 30 2026, information, run after the result above; `r68_plan.py` → `plan.txt`)
+
+Round 67's plan and histories, 36 months, after 30% tax. Funded accounts of the named kind skip the overnight trade, evaluations don't. Average three years against the plan now, and the share of histories that ends with a loss:
+
+| Without it in | 2019-22 | a quarter gone | 2022-26 | a quarter gone | Better everywhere |
+|---|---|---|---|---|---|
+| Lucid 25K | +6.5%, 19.5 → 15.2% | +12.9%, 40.1 → 33.2% | +12.8%, 16.2 → 9.1% | +12.2%, 30.4 → 22.8% | **yes** |
+| Topstep static 25K | +6.7%, 17.2% | +13.0%, 36.5% | +4.9%, 14.4% | +7.5%, 27.0% | yes |
+| both 25K accounts | +11.6%, 14.1% | +23.6%, 31.7% | +15.6%, 8.9% | +17.7%, 21.9% | yes |
+| Lucid 50K and 150K | −5.1%, 19.5% | −7.1%, 39.9% | not run | not run | no |
+| Topstep static 100K and 150K | +1.9%, 19.3% | +1.7%, 39.8% | not run | not run | no |
+| every funded account | +7.2%, 14.1% | +16.0%, 31.5% | +33.0%, 8.8% | +35.2%, 21.7% | yes |
+
+So the switch belongs on for a funded 25K at both firms. For the bigger accounts 2019-22 says no and 2022-26 yes; they keep the trade for now.
 
 ### The message's own table and years (Dec 30 2026, information only; `check5.txt`, `check7.txt`)
 
@@ -931,8 +1012,7 @@ for i in 0 1 2; do python3 -I r67_more.py check $FD $RD $O 5 $i 3 & done; wait
 - If "P&L now" was above the highest value typed in, the loss limit didn't follow it.
 - It never said that the free chart is late.
 
-**Known, not fixed yet (found Dec 30 2026):** from 3:10 to 4:10 PM PT "Next step" says "Missed the overnight trade? ... you can still take it at the market price" also on accounts that skip it (a funded one with the switch on, an evaluation on a news evening).
-"Last instruction" is right there: "NOT traded" or "SKIPPED". The text only; no trade is affected.
+**Found Dec 30 2026 and fixed in v2.8.1:** from 3:10 to 4:10 PM PT "Next step" said "Missed the overnight trade? ... you can still take it at the market price" also on accounts that skip it. The text only; no trade was affected.
 
 **Not used any more:** the opening-range leg and its inputs, and the second edition with Lucid's 50% add-on (the add-on is an input). The old files are in `indicators/legacy/`.
 

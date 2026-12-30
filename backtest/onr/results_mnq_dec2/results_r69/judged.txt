@@ -1,0 +1,108 @@
+Round 69, judged: a funded Lucid 25K without the overnight trade, 1-minute bars, 2,000 histories a half, 252 sessions, prices at today's level
+pay 1 / 2: median session of the first / second payout; loss: histories below zero; paid once: funded accounts with a payout; lives: sessions a funded account is traded
+
+  Dec 2019 - Nov 2022, full edge, your pace
+                            pay 1  pay 2  typical  average    loss  get 2 payoutspaid once lives   average against NOW
+  NOW                          49     72    4,980    6,374   11.5%    89%   8.79   46.4%     35
+  CLOSER                       44     63    6,060    7,116    8.8%    91%   9.56   48.6%     27     +12%     +742
+  CLOSER-200                   50     74    4,113    5,359   14.4%    86%   7.43   38.8%     21     -16%   -1,016
+  ONLY-50                      49     71    5,394    6,506    9.2%    90%   8.95   49.5%     99      +2%     +132
+  CLOSER, daily limit          45     66    5,344    6,500   10.4%    90%   8.83   45.8%     24      +2%     +126
+  CLOSER, below $100           45     65    5,754    6,838   10.0%    90%   9.21   47.1%     26      +7%     +463
+  CLOSER, below $150           47     67    5,279    6,339   11.1%    89%   8.61   44.5%     24      -1%      -36
+  CLOSER, 5 points             44     63    6,027    7,114    8.8%    91%   9.55   48.6%     27     +12%     +740
+  CLOSER, 20 points            44     63    6,078    7,139    8.8%    91%   9.58   48.6%     27     +12%     +765
+
+  Dec 2019 - Nov 2022, full edge, two a month
+                            pay 1  pay 2  typical  average    loss  get 2 payoutspaid once lives   average against NOW
+  NOW                          57     86    5,876    6,719    6.5%    95%   9.54   43.3%     31
+  CLOSER                       50     79    6,849    7,676    4.2%    96%  10.55   46.0%     24     +14%     +958
+  CLOSER-200                   59     92    4,995    5,718    8.6%    92%   8.17   36.6%     19     -15%   -1,000
+  ONLY-50                      56     85    5,722    6,604    6.0%    94%   9.24   46.7%     80      -2%     -115
+  CLOSER, daily limit          52     81    6,308    7,053    5.1%    95%   9.80   43.5%     22      +5%     +334
+  CLOSER, below $100           51     80    6,567    7,402    4.9%    96%  10.20   44.8%     23     +10%     +683
+  CLOSER, below $150           53     83    5,993    6,820    5.5%    95%   9.50   42.3%     22      +2%     +101
+  CLOSER, 5 points             50     79    6,845    7,676    4.2%    96%  10.55   46.0%     24     +14%     +958
+  CLOSER, 20 points            50     78    6,879    7,696    4.2%    96%  10.57   46.1%     24     +15%     +978
+
+  Dec 2019 - Nov 2022, a quarter gone, your pace
+                            pay 1  pay 2  typical  average    loss  get 2 payoutspaid once lives   average against NOW
+  NOW                          58     88    2,644    3,909   20.4%    80%   5.96   39.3%     31
+  CLOSER                       55     81    3,074    4,305   18.7%    81%   6.29   39.3%     21     +10%     +396
+  CLOSER-200                   59     92    2,466    3,527   24.5%    76%   5.31   34.2%     19     -10%     -382
+  ONLY-50                      56     86    2,956    4,101   17.2%    82%   6.20   42.0%    101      +5%     +192
+  CLOSER, daily limit          53     78    3,205    4,433   17.0%    83%   6.45   41.2%     21     +13%     +524
+  CLOSER, below $100           55     83    2,861    4,134   19.4%    81%   6.08   38.3%     21      +6%     +225
+  CLOSER, below $150           58     86    2,644    3,845   21.6%    78%   5.72   36.1%     20      -2%      -64
+  CLOSER, 5 points             55     81    3,071    4,299   18.8%    81%   6.28   39.3%     21     +10%     +390
+  CLOSER, 20 points            55     81    3,079    4,330   18.6%    82%   6.32   39.5%     22     +11%     +421
+
+  Dec 2019 - Nov 2022, a quarter gone, two a month
+                            pay 1  pay 2  typical  average    loss  get 2 payoutspaid once lives   average against NOW
+  NOW                          68    112    3,293    4,131   13.5%    88%   6.56   36.6%     28
+  CLOSER                       62    102    3,866    4,635   11.5%    90%   7.01   37.4%     20     +12%     +504
+  CLOSER-200                   69    118    3,057    3,782   16.2%    85%   5.93   32.5%     17      -8%     -349
+  ONLY-50                      67    109    3,357    4,218   11.6%    88%   6.55   39.6%     79      +2%      +88
+  CLOSER, daily limit          59     98    4,090    4,850    9.9%    91%   7.27   39.1%     19     +17%     +719
+  CLOSER, below $100           63    104    3,731    4,439   12.2%    89%   6.77   36.4%     19      +7%     +309
+  CLOSER, below $150           66    110    3,293    4,116   14.3%    87%   6.36   34.3%     18      -0%      -15
+  CLOSER, 5 points             62    102    3,847    4,626   11.5%    90%   7.00   37.4%     20     +12%     +496
+  CLOSER, 20 points            62    102    3,881    4,654   11.5%    90%   7.03   37.5%     20     +13%     +524
+
+  Dec 2022 - Nov 2026, full edge, your pace
+                            pay 1  pay 2  typical  average    loss  get 2 payoutspaid once lives   average against NOW
+  NOW                          45     65    5,569    6,915    8.9%    91%   9.98   49.9%     31
+  CLOSER                       42     59    6,620    7,900    6.8%    93%  11.32   54.7%     31     +14%     +985
+  CLOSER-200                   44     65    5,209    6,578    9.6%    91%   9.56   48.3%     27      -5%     -337
+  ONLY-50                      45     63    5,862    6,961    8.8%    90%   9.98   53.2%    107      +1%      +46
+  CLOSER, daily limit          42     59    6,733    7,985    6.8%    93%  11.40   54.4%     31     +15%   +1,070
+  CLOSER, below $100           42     60    6,450    7,674    7.2%    93%  11.03   53.7%     30     +11%     +759
+  CLOSER, below $150           42     61    5,961    7,216    8.0%    92%  10.42   51.8%     29      +4%     +301
+  CLOSER, 5 points             42     59    6,616    7,887    6.9%    93%  11.31   54.7%     31     +14%     +972
+  CLOSER, 20 points            42     59    6,609    7,911    6.8%    93%  11.34   54.8%     32     +14%     +996
+
+  Dec 2022 - Nov 2026, full edge, two a month
+                            pay 1  pay 2  typical  average    loss  get 2 payoutspaid once lives   average against NOW
+  NOW                          52     79    6,455    7,435    5.1%    96%  11.03   47.4%     28
+  CLOSER                       48     73    7,575    8,512    3.2%    97%  12.53   51.7%     28     +14%   +1,077
+  CLOSER-200                   52     79    6,274    7,142    4.8%    96%  10.66   45.9%     24      -4%     -293
+  ONLY-50                      51     77    5,991    6,917    5.2%    94%  10.12   51.6%     88      -7%     -518
+  CLOSER, daily limit          49     73    7,584    8,655    3.2%    97%  12.67   51.5%     28     +16%   +1,220
+  CLOSER, below $100           48     75    7,390    8,274    3.6%    97%  12.21   50.8%     27     +11%     +838
+  CLOSER, below $150           49     77    7,117    7,852    3.9%    97%  11.64   49.3%     26      +6%     +417
+  CLOSER, 5 points             48     73    7,553    8,505    3.2%    97%  12.52   51.6%     28     +14%   +1,069
+  CLOSER, 20 points            48     73    7,591    8,521    3.2%    97%  12.54   51.7%     29     +15%   +1,086
+
+  Dec 2022 - Nov 2026, a quarter gone, your pace
+                            pay 1  pay 2  typical  average    loss  get 2 payoutspaid once lives   average against NOW
+  NOW                          50     73    3,615    4,845   15.3%    85%   7.47   44.1%     27
+  CLOSER                       46     69    3,937    5,354   11.8%    88%   8.22   47.5%     27     +11%     +509
+  CLOSER-200                   50     75    3,151    4,404   15.0%    85%   6.92   42.3%     23      -9%     -442
+  ONLY-50                      49     71    4,019    5,235   12.3%    87%   7.95   47.2%     96      +8%     +390
+  CLOSER, daily limit          46     70    4,019    5,400   11.6%    89%   8.23   46.8%     27     +11%     +555
+  CLOSER, below $100           46     70    3,770    5,141   12.3%    88%   7.94   46.4%     26      +6%     +295
+  CLOSER, below $150           48     73    3,494    4,776   13.6%    87%   7.43   44.1%     25      -1%      -69
+  CLOSER, 5 points             46     69    3,937    5,349   11.8%    88%   8.22   47.4%     27     +10%     +504
+  CLOSER, 20 points            46     69    3,937    5,364   11.7%    88%   8.24   47.5%     28     +11%     +519
+
+  Dec 2022 - Nov 2026, a quarter gone, two a month
+                            pay 1  pay 2  typical  average    loss  get 2 payoutspaid once lives   average against NOW
+  NOW                          58     95    4,348    5,258    9.8%    92%   8.38   41.8%     25
+  CLOSER                       55     87    5,049    5,837    6.7%    94%   9.25   45.0%     25     +11%     +578
+  CLOSER-200                   58     95    3,948    4,828   10.3%    92%   7.86   40.2%     21      -8%     -430
+  ONLY-50                      57     91    4,491    5,286    8.6%    92%   8.25   45.0%     77      +1%      +27
+  CLOSER, daily limit          56     87    5,015    5,899    6.8%    94%   9.27   44.5%     25     +12%     +641
+  CLOSER, below $100           56     88    4,866    5,625    7.2%    94%   8.96   44.1%     24      +7%     +366
+  CLOSER, below $150           58     92    4,332    5,230    8.9%    93%   8.40   42.0%     23      -1%      -29
+  CLOSER, 5 points             55     88    5,044    5,835    6.7%    94%   9.25   45.0%     25     +11%     +576
+  CLOSER, 20 points            55     88    5,049    5,853    6.6%    95%   9.27   45.1%     25     +11%     +595
+
+The rule (your pace, both halves, both edges): average higher, losing histories at most 0.5 points more, payout 2 not later
+  CLOSER                  yes yes yes yes   PASSES
+  CLOSER-200              NO  NO  NO  NO    fails
+  ONLY-50                 yes yes yes yes   PASSES
+  CLOSER, daily limit     yes yes yes yes   PASSES
+  CLOSER, below $100      yes yes yes yes   PASSES
+  CLOSER, below $150      NO  NO  yes NO    fails
+  CLOSER, 5 points        yes yes yes yes   PASSES
+  CLOSER, 20 points       yes yes yes yes   PASSES

@@ -1,0 +1,8 @@
+Dec 2019 - Nov 2022, edge 1.00, NOW    : 20 histories of 252 sessions in plain Python, 0 differ
+Dec 2019 - Nov 2022, edge 1.00, CLOSER : 20 histories of 252 sessions in plain Python, 0 differ
+Dec 2019 - Nov 2022, edge 0.75, NOW    : 20 histories of 252 sessions in plain Python, 0 differ
+Dec 2019 - Nov 2022, edge 0.75, CLOSER : 20 histories of 252 sessions in plain Python, 0 differ
+Dec 2022 - Nov 2026, edge 1.00, NOW    : 20 histories of 252 sessions in plain Python, 0 differ
+Dec 2022 - Nov 2026, edge 1.00, CLOSER : 20 histories of 252 sessions in plain Python, 0 differ
+Dec 2022 - Nov 2026, edge 0.75, NOW    : 20 histories of 252 sessions in plain Python, 0 differ
+Dec 2022 - Nov 2026, edge 0.75, CLOSER : 20 histories of 252 sessions in plain Python, 0 differ

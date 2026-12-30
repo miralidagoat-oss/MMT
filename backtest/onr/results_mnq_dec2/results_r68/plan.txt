@@ -1,0 +1,36 @@
+Your $1,000 plan, 36 months, 2,000 histories a part, after 30% tax, own money subtracted. better = the average not lower, the loss share at most 0.5 points higher, and an average 3% higher or a loss share 2 points lower
+Funded accounts without the overnight trade, against the plan now (round 67)
+
+design histories: 6 of 6 setups
+                                                                                              average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+to beat                                                                                       180,206   190,912  19.5%      -897   346,422   4,220   453   25.2%   5.6%     1.4
+to beat, 1/4 gone                                                                              88,740    50,519  40.1%      -914   240,958     766   805   44.8%   9.2%     1.7
+Lucid 25K                                                                                     191,997   202,431  15.2%      -888   353,637   5,361   402   20.3%   4.7%     1.4 | average  +6.5%, loss  -4.4 better
+Lucid 25K, 1/4 gone                                                                           100,154    78,656  33.2%      -910   249,520   1,535   654   38.6%   7.6%     1.7 | average +12.9%, loss  -6.9 better
+Topstep static 25K                                                                            192,278   202,582  17.2%      -894   358,334   5,263   402   22.5%   5.6%     1.4 | average  +6.7%, loss  -2.3 better
+Topstep static 25K, 1/4 gone                                                                  100,304    72,116  36.5%      -914   256,381   1,278   704   41.8%   9.2%     1.7 | average +13.0%, loss  -3.6 better
+both 25K accounts                                                                             201,037   210,502  14.1%      -886   362,627   6,634   352   19.2%   4.7%     1.4 | average +11.6%, loss  -5.4 better
+both 25K accounts, 1/4 gone                                                                   109,680    95,405  31.7%      -909   258,913   1,954   604   36.7%   7.6%     1.7 | average +23.6%, loss  -8.4 better
+Lucid 50K and 150K                                                                            171,078   180,233  19.5%      -897   323,588   4,316   453   25.2%   5.6%     1.4 | average  -5.1%, loss  +0.0 -
+Lucid 50K and 150K, 1/4 gone                                                                   82,441    46,145  39.9%      -914   218,486     780   805   44.8%   9.2%     1.7 | average  -7.1%, loss  -0.3 -
+Topstep static 100K and 150K                                                                  183,569   195,564  19.3%      -897   344,579   4,295   453   24.9%   5.6%     1.4 | average  +1.9%, loss  -0.2 -
+Topstep static 100K and 150K, 1/4 gone                                                         90,215    54,986  39.8%      -914   238,107     776   805   44.6%   9.2%     1.7 | average  +1.7%, loss  -0.3 -
+every funded account                                                                          193,251   202,378  14.1%      -885   338,718   6,564   352   19.0%   4.7%     1.4 | average  +7.2%, loss  -5.4 better
+every funded account, 1/4 gone                                                                102,945    92,782  31.5%      -909   245,216   1,894   604   36.6%   7.6%     1.7 | average +16.0%, loss  -8.6 better
+design: better in every reading and at both edges: Lucid 25K; Topstep static 25K; both 25K accounts; every funded account
+
+confirmation histories: 4 of 6 setups
+                                                                                              average   typical   loss worst 10%  best 10%  year 1   own used up no pay 1st pay
+to beat                                                                                       166,979   172,514  16.2%      -889   321,900   5,108   402   20.0%   3.8%     1.3
+to beat, 1/4 gone                                                                              93,729    74,071  30.4%      -905   238,951   2,112   553   33.7%   6.0%     1.4
+Lucid 25K                                                                                     188,399   191,374   9.1%     5,163   330,789   8,463   302   12.9%   2.9%     1.2 | average +12.8%, loss  -7.1 better
+Lucid 25K, 1/4 gone                                                                           105,206    96,014  22.8%      -900   236,514   3,129   453   26.6%   5.0%     1.4 | average +12.2%, loss  -7.6 better
+Topstep static 25K                                                                            175,091   180,542  14.4%      -886   326,002   6,749   352   18.4%   3.8%     1.3 | average  +4.9%, loss  -1.8 better
+Topstep static 25K, 1/4 gone                                                                  100,733    85,705  27.0%      -904   243,259   2,517   503   30.9%   6.0%     1.4 | average  +7.5%, loss  -3.4 better
+both 25K accounts                                                                             193,040   196,206   8.9%    14,467   333,877  10,420   302   12.6%   2.9%     1.2 | average +15.6%, loss  -7.3 better
+both 25K accounts, 1/4 gone                                                                   110,295   104,163  21.9%      -898   246,040   3,651   453   26.0%   5.0%     1.4 | average +17.7%, loss  -8.4 better
+every funded account                                                                          222,110   231,965   8.8%    27,055   371,210  11,117   302   12.4%   2.9%     1.2 | average +33.0%, loss  -7.4 better
+every funded account, 1/4 gone                                                                126,744   128,684  21.7%      -897   265,000   3,793   453   25.9%   5.0%     1.4 | average +35.2%, loss  -8.7 better
+confirmation: better in every reading and at both edges: Lucid 25K; Topstep static 25K; both 25K accounts; every funded account
+
+pass in both halves and with both edges: Lucid 25K; Topstep static 25K; both 25K accounts; every funded account
