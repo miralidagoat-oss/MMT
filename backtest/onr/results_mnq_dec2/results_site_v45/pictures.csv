@@ -18,7 +18,7 @@ scaling-computer-2,scaling,Scaling study,computer,2,5,/_blob/45ac9fe22c244fa90d9
 scaling-computer-3,scaling,Scaling study,computer,3,5,/_blob/bf19766a7058463d5d663a66eabdeef1,/_blob/4f4030024bc7b2448cce597b493c8e89,2380,2432,Dec 23 2026
 scaling-computer-4,scaling,Scaling study,computer,4,5,/_blob/65f4821608b69006d41c8320ff13b29c,/_blob/544dc830a6055a9329b6de03472c0e1f,2380,2740,Dec 23 2026
 scaling-computer-5,scaling,Scaling study,computer,5,5,/_blob/d6267108fccf0988ea65479271bc4bc3,/_blob/79a738c46ee5710de8de00a1bad6560a,2380,2546,Dec 23 2026
-research-computer-1,research,Research,computer,1,10,/_blob/8fa06dbf5fee25543b0bab8f610dc01b,/_blob/16de2fdd23d33ef95a7f36454a0b93a8,2380,2724,Dec 30 2026
+research-computer-1,research,Research,computer,1,10,/_blob/678d7529777d2c298a54598575ddb5b8,/_blob/e112790cccd87bbe8159519b5a98a159,2380,2724,Dec 30 2026
 research-computer-2,research,Research,computer,2,10,/_blob/2c0f92e9fa05fa82c5f088dd9b3f75bf,/_blob/f3d0409d05fc81c15d6022ea11cce4d8,2380,2766,Dec 30 2026
 research-computer-3,research,Research,computer,3,10,/_blob/e6f7365f1cd58ebf9276ecda4a8495fb,/_blob/a38f2d17b8e0b8adb8003d7a78ac7e54,2380,2562,Dec 30 2026
 research-computer-4,research,Research,computer,4,10,/_blob/db34d839a77362f85a238fd559eb5c20,/_blob/c2c649ae251631668ef42dee5c508971,2380,2672,Dec 30 2026
@@ -72,7 +72,7 @@ scaling-dark-2,scaling,Scaling study,dark,2,5,/_blob/b850977c15d668f4e015086047a
 scaling-dark-3,scaling,Scaling study,dark,3,5,/_blob/7bdff226d4974138287906f9a5ec3f87,/_blob/cf8a8fcd3f5bde43d1513c5895956e4d,2380,2432,Dec 23 2026
 scaling-dark-4,scaling,Scaling study,dark,4,5,/_blob/ba71d1b074000c9135fd06e244068263,/_blob/12e39513131ccf8f146e140c3983d849,2380,2740,Dec 23 2026
 scaling-dark-5,scaling,Scaling study,dark,5,5,/_blob/5104a64c6cf098507d183b2768bb30e3,/_blob/b0805a338a784107d6f0873b3778cebf,2380,2546,Dec 23 2026
-research-dark-1,research,Research,dark,1,10,/_blob/a6a4975a51cde0f73eefcd27617dc1a2,/_blob/1cc07d8aca3f98140e657790f5b202b4,2380,2724,Dec 30 2026
+research-dark-1,research,Research,dark,1,10,/_blob/8d131155b0ef889d5b02dba7146d3fe7,/_blob/ea95e8a78b8ab735e4a8a7d0aeee2a3f,2380,2724,Dec 30 2026
 research-dark-2,research,Research,dark,2,10,/_blob/73b661e2f32aaedcbef1d1d1b4ffb804,/_blob/171337799d0e554a4d59032e703a1445,2380,2766,Dec 30 2026
 research-dark-3,research,Research,dark,3,10,/_blob/0b72cbe02682993e601846160a59bdc3,/_blob/cf66e83d7508230ebf0da8ec0b2c7deb,2380,2562,Dec 30 2026
 research-dark-4,research,Research,dark,4,10,/_blob/5f331675ce0524e104b3cde969a1acf2,/_blob/d8befd6dff7ec12eed2bab5f255138fc,2380,2672,Dec 30 2026
@@ -141,12 +141,12 @@ scaling-phone-5,scaling,Scaling study,phone,5,7,/_blob/cf521b819e16d197fe66b426e
 scaling-phone-6,scaling,Scaling study,phone,6,7,/_blob/dd79e009693b5dcf0bbf7545b96c41be,/_blob/6ba1a95c00898a3da178645aa4721cd2,780,2542,Dec 23 2026
 scaling-phone-7,scaling,Scaling study,phone,7,7,/_blob/15663a098ade0ae679dda5a5e9c41207,/_blob/46bf441f0f66bd3b1ee9b5ca2efb083d,780,2982,Dec 23 2026
 research-phone-1,research,Research,phone,1,15,/_blob/5a15e47f497e3b700bde9fb8cdd22eff,/_blob/0a53d58f1813c085161d406719e75a31,780,2804,Dec 30 2026
-research-phone-2,research,Research,phone,2,15,/_blob/db8def64e2294ff5461394f73812fe4e,/_blob/9e9a18244dc2386bb5779c55ae7801c2,780,2986,Dec 30 2026
+research-phone-2,research,Research,phone,2,15,/_blob/c658427370716d9b5a79fa903bd502d0,/_blob/7715478850d3081ab49a8289f63a6f0f,780,3022,Dec 30 2026
 research-phone-3,research,Research,phone,3,15,/_blob/c4c7832eaf7d1cac80049549d5f4eb39,/_blob/b2b6286b83a887ac363652cf790740b4,780,2760,Dec 30 2026
-research-phone-4,research,Research,phone,4,15,/_blob/961b6a26b8f478d271f346086ea6bdbc,/_blob/7ab09aaebc566408676d3acf3339a4ac,780,3012,Dec 30 2026
-research-phone-5,research,Research,phone,5,15,/_blob/36f499ce34e62e9d79d6d6d98e834a59,/_blob/398759b271ec2e84a4bb36aa93f24f8a,780,2890,Dec 30 2026
-research-phone-6,research,Research,phone,6,15,/_blob/3a67c6765352f2adeb3f61f42bc0cb4d,/_blob/c071a6fdf47f1692f79972ca0c6cd38a,780,2952,Dec 30 2026
-research-phone-7,research,Research,phone,7,15,/_blob/e34984dd572132ca00362fd66872c7f5,/_blob/9c6fd8ff92cd56da31c478fe5843ae28,780,2718,Dec 30 2026
+research-phone-4,research,Research,phone,4,15,/_blob/7bb81815a15c44ffc7a4c58fd2e6e553,/_blob/605c4ebf9e517359e2bd98e224fbfdfe,780,2996,Dec 30 2026
+research-phone-5,research,Research,phone,5,15,/_blob/157b5a7551474712a933928dd263d1b9,/_blob/2eedae68d31f1ab92959455c59dc8177,780,2888,Dec 30 2026
+research-phone-6,research,Research,phone,6,15,/_blob/c1a1961aaafe0bb8304e15bd1ca2a721,/_blob/a3c57c7ba52a13cf082144341a1bdc82,780,2842,Dec 30 2026
+research-phone-7,research,Research,phone,7,15,/_blob/626fbfbdb717e3f7dfbc1e9b5e0ac664,/_blob/600678f029957dd7184e635c8cf254a4,780,2846,Dec 30 2026
 research-phone-8,research,Research,phone,8,15,/_blob/0fb00ee4ff0d7b76e49521b463ebec05,/_blob/15e288b77fb5762ce5a31721b2e079c5,780,3244,Dec 30 2026
 research-phone-9,research,Research,phone,9,15,/_blob/c3ef4c925d9c2849a54575cb18fa0fcc,/_blob/3666db033a4812cd647c826f6b98dd58,780,2428,Dec 30 2026
 research-phone-10,research,Research,phone,10,15,/_blob/5bf1d801bcac8439beaca721756421ff,/_blob/315485f392acf7a1d9e1ec9a9bd7b69d,780,2712,Dec 30 2026

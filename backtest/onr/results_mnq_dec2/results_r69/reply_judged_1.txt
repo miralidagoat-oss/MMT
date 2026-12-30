@@ -1,0 +1,11 @@
+Round 69's histories at your pace (one evaluation every 7 sessions, at most 19 and five open), average money after 252 sessions, full edge, 1-minute bars, every market and stop fill 1 points a side worse
+  Dec 2019 - Nov 2022  trade skipped, given up below $200  $  4,928    +0%   ends below zero 17.2%   payout 2 81
+  Dec 2019 - Nov 2022  closer stop, given up below $200    $  4,120   -16%   ends below zero 19.1%   payout 2 84
+  Dec 2019 - Nov 2022  trade skipped, down to $75          $  5,363    +9%   ends below zero 14.6%   payout 2 80
+  Dec 2019 - Nov 2022  closer stop, down to $75            $  5,432   +10%   ends below zero 12.4%   payout 2 71
+  Dec 2019 - Nov 2022  closer stop, down to $50            $  5,498   +12%   ends below zero 12.4%   payout 2 71
+  Dec 2022 - Nov 2026  trade skipped, given up below $200  $  5,674    +0%   ends below zero 12.6%   payout 2 70
+  Dec 2022 - Nov 2026  closer stop, given up below $200    $  5,377    -5%   ends below zero 11.7%   payout 2 70
+  Dec 2022 - Nov 2026  trade skipped, down to $75          $  6,187    +9%   ends below zero  9.6%   payout 2 68
+  Dec 2022 - Nov 2026  closer stop, down to $75            $  6,402   +13%   ends below zero  8.8%   payout 2 65
+  Dec 2022 - Nov 2026  closer stop, down to $50            $  6,472   +14%   ends below zero  8.9%   payout 2 65

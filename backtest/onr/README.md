@@ -6,9 +6,9 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
-- **Round 69 (Dec 30 2026): a closer stop instead of no trade in a funded Lucid 25K passes. It waits for the user's word; the indicator doesn't have it yet.**
-  - This book skips a trade whose stop no longer fits into the day's money, and gives an account up below a cushion of $200. The friend's rules for its one-order version put the stop closer instead. If its full version does the same (asked, not confirmed), that explains most of the gap between the two engines.
-  - One year at your pace, average money: +12% / +14% (Dec 2019 - Nov 2022 / Dec 2022 - Nov 2026), +10% / +11% with a quarter of the edge gone. Fewer histories end below zero, and payout 2 comes 4 to 9 sessions sooner. The closer stop alone loses money; it needs both parts, and clean fills: on 5-minute bars it is −2% / +7%.
+- **Round 69 (Dec 30 2026): a closer stop instead of no trade in a funded Lucid 25K passes. The user said not now on Dec 30, so the indicator doesn't have it.**
+  - This book skips a trade whose stop no longer fits into the day's money, and gives an account up below a cushion of $200. The friend's rules for its one-order version put the stop closer instead. Its full version does the same, down to a cushion of $75 (confirmed on Dec 30), and that explains most of the gap between the two engines.
+  - One year at your pace, average money: +12% / +14% (Dec 2019 - Nov 2022 / Dec 2022 - Nov 2026), +10% / +11% with a quarter of the edge gone. Fewer histories end below zero, and payout 2 comes 4 to 9 sessions sooner. The closer stop alone loses money; it needs both parts. With every fill 0.5 or 1 point a side worse the gain stays +10 to +17%. The friend's engine finds it too, from 2014 on.
 - **Indicator v2.8.1 and website v45 (Dec 30 2026): the panel's "Next step" only names trades the account really takes, and the website's funded day has no 3:10 PM trade any more.** No trade has changed. *Indicator v2.8.1* and *Website v45* below.
 - **Round 68 (Dec 30 2026): one order a day until the second payout? It misses the rule, but one part of the friend's version holds: Lucid 25K funded accounts do better without the overnight trade.**
   - After 12 months, two evaluations a month: the whole book $4,941 / $5,426 on average (Dec 2019 - Nov 2022 / Dec 2022 - Nov 2026), one order a day $5,263 / $4,743, the whole book without the funded overnight trade $5,854 / $7,107.
@@ -700,7 +700,7 @@ closed; trading is back Sunday Dec 27 at 3 PM PT. No session on the evening of D
 ## Round 69: a closer stop instead of no trade (Dec 30 2026; `PREREG_R69.md`, `r69_closer.py`, `r69_check.py` → `results_mnq_dec2/results_r69/`)
 
 The friend's Claude asked why its engine is 21 to 25 days faster to the second payout with this book's settings, although the trades agree. Its rules for the one-order version say: "If the normal stop would risk more, place it closer from the start."
-That its full version does this too, down to a small cushion, is a guess from the results; it was asked and hasn't confirmed it. The $50 is this book's own level for evaluations. Whoever does it, it turned out to be a rule worth testing.
+Its full version does this too, down to a cushion of $75 (a guess when this was written, confirmed later that day). The $50 is this book's own level for evaluations; $75 comes out the same, see below.
 
 **The rule.** NOW: a funded trade is only taken if its whole stop fits into what is left of the day's $600 (or of the cushion minus $10, if that is less), and an account is given up below a cushion of $200. CLOSER: a stop that doesn't fit is put as close as it has to
 be, and the account is traded down to a cushion of $50. Everything else stays: the add, the trail, the targets, the times, the evaluations.
@@ -718,7 +718,8 @@ One new Lucid 25K evaluation at the start, then one every 7 sessions (at most 19
 - **It needs both parts.** The closer stop with the account still given up below $200 loses 5 to 16%. Giving up at $50 without the closer stop changes little (+1 to +8%), because hardly any trade fits then. Below $100 instead of $50 it is +6 to +11%, below $150 about nothing.
 - **Why it works:** an account close to its limit costs nothing more when it is lost, but it can still recover to a payout. Skipping its trades throws that chance away.
 - **Older years, information:** 2011-13 +11%, 2014-19 +22%. **Every range at 536 points:** +40% / +23%, because at that range many trades don't fit.
-- **5-minute bars, information:** −2% / +7%. On them a close stop is often counted as hit although the price touched it before the entry; 1-minute bars are nearer to the truth, but it shows how much a close stop depends on clean fills.
+- **5-minute bars, information:** −2% / +7%. They count a close stop as hit too often: the first hour's trade with a stop of 60 points is "stopped" in the very bar it is filled in 23.4% of the time, on 1-minute bars 3.2% (the price was there before the entry).
+  This was first read as "it needs clean fills". That was wrong: worse fills hardly change the gain, see below.
 - **In practice:** after a 6:35 trade at a range of 527 points, $231 of the $600 is left, so the 7:30 order gets a stop of 115 points instead of 132. With a cushion of $300 the drive's stop is 144.5 points instead of 185.
 - **Not part of it:** the bigger accounts, Topstep, the three-year plan. The indicator and the instructions are unchanged until the user says so.
 
@@ -741,7 +742,27 @@ The friend's figures come from 1-minute bars, the tables of round 68 from 5-minu
 
 - **The drive counts from 0.05 of the range,** as in the indicator.
 - **The 07:30 order alone, its own list of figures** (the friend / here, 1-minute bars): evaluations pass 58 / 47 / 47% and 57 / 48 / 48%; paid out on average $9,344 / $4,125 / $7,272 and $9,299 / $3,733 / $6,988; days with a payout 12.2 / 5.2 / 8.4 and 12.3 / 4.5 / 7.8.
-- **Not explained:** 49% of its funded accounts started in 2014-20 are paid at least once with the 07:30 order alone, 36% here. And $831 of the median in 2021-25, although the average paid out differs by 4%: payouts come in steps of $450 to $900, so a median jumps. Ten of this engine's rules changed one at a time didn't close either.
+- **First not explained, then found to be counted differently (below):** 49% of its funded accounts started in 2014-20 are paid at least once with the 07:30 order alone, 36% here. Still open: $831 of the median in 2021-25, although the average paid out differs by 4%: payouts come in steps of $450 to $900, so a median jumps. Ten of this engine's rules changed one at a time didn't close either.
+
+### The friend's exact rule, and worse fills (Dec 30 2026, information; `r69_reply.py` → `reply_*.txt`)
+
+Its second message gave the rule word for word: all trades of a day together risk $600, or the cushion minus $10 if that is less; a stop that doesn't fit goes where the trade risks exactly what is left; under $50 left no trade; a funded account is given up below $75.
+Average money after 12 months against skipping the trade and giving up below $200, its start days and its way of counting (started 2011-13 / 2014-20 / 2021-25):
+
+| | The friend's engine | This engine |
+|---|---|---|
+| Closer stop, still given up below $200 | −15 / −4 / −1% | +4 / +2 / +11% |
+| Trade skipped, down to $75 | −7 / −5 / −1% | −4 / +5 / +10% |
+| **Both** | **−2 / +28 / +27%** | **+26 / +32 / +35%** |
+| Both, every fill 0.5 points a side worse | −3 / +23 / +31% | +18 / +43 / +32% |
+
+At your pace, on round 69's own histories (Dec 2019 - Nov 2022 / Dec 2022 - Nov 2026), both together with a cushion of $75: +10% / +14%; every fill 0.5 points a side worse +11% / +16%, 1 point worse +10% / +13%. With $50: +12% / +14%, +11% / +17%, +12% / +14%.
+
+- **Two engines written separately agree since 2014,** real futures included. In 2011-13, the oldest price feed, they don't: −2% there, +26% here.
+- **Funded accounts paid at least once, the 07:30 order alone.** The friend opens one on every start day and follows it to its end; the 36% here only counted what happened inside the 12 months. Counted its way: 75 / 46 / 52% here, 63 / 49 / 53% there. By start year from 2014 to 2020:
+  94 / 33 / 50 / 48 / 32 / 28 / 36% here, 90 / 39 / 62 / 52 / 34 / 24 / 43% there. With a flat $500 target 2014-20 falls to 43% here and 46% there.
+
+**Checks:** the unchanged rule gives round 69's judged averages again ($6,374 and $6,915), and the closer stop down to $50 comes within $5 of round 69's. The share of paid accounts was counted a second time with round 68's own funded account, stepped from plain Python: the same in every year.
 
 ## Indicator v2.8.1 (Dec 30 2026; `indicators/onr_book.pine`; `pine_panel.py`, `pine_check.py` → `results_mnq_dec2/results_ind281/`)
 
