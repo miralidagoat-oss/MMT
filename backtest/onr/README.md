@@ -7,8 +7,8 @@ futures, including several Lucid accounts side by side.
 ## Verdict
 
 - **Round 69 (Dec 30 2026): a closer stop instead of no trade in a funded Lucid 25K passes. It waits for the user's word; the indicator doesn't have it yet.**
-  - The friend's engine puts a stop closer when it no longer fits into the day's money, and trades an account down to a cushion of $50. This book skips such a trade and gives the account up below $200. That explains most of the gap between the two engines.
-  - One year at your pace, average money: +12% / +14% (Dec 2019 - Nov 2022 / Dec 2022 - Nov 2026), +10% / +11% with a quarter of the edge gone. Fewer histories end below zero, and payout 2 comes 4 to 9 sessions sooner. The closer stop alone loses money; it needs both parts.
+  - This book skips a trade whose stop no longer fits into the day's money, and gives an account up below a cushion of $200. The friend's rules for its one-order version put the stop closer instead. If its full version does the same (asked, not confirmed), that explains most of the gap between the two engines.
+  - One year at your pace, average money: +12% / +14% (Dec 2019 - Nov 2022 / Dec 2022 - Nov 2026), +10% / +11% with a quarter of the edge gone. Fewer histories end below zero, and payout 2 comes 4 to 9 sessions sooner. The closer stop alone loses money; it needs both parts, and clean fills: on 5-minute bars it is −2% / +7%.
 - **Indicator v2.8.1 and website v45 (Dec 30 2026): the panel's "Next step" only names trades the account really takes, and the website's funded day has no 3:10 PM trade any more.** No trade has changed. *Indicator v2.8.1* and *Website v45* below.
 - **Round 68 (Dec 30 2026): one order a day until the second payout? It misses the rule, but one part of the friend's version holds: Lucid 25K funded accounts do better without the overnight trade.**
   - After 12 months, two evaluations a month: the whole book $4,941 / $5,426 on average (Dec 2019 - Nov 2022 / Dec 2022 - Nov 2026), one order a day $5,263 / $4,743, the whole book without the funded overnight trade $5,854 / $7,107.
@@ -699,7 +699,8 @@ closed; trading is back Sunday Dec 27 at 3 PM PT. No session on the evening of D
 
 ## Round 69: a closer stop instead of no trade (Dec 30 2026; `PREREG_R69.md`, `r69_closer.py`, `r69_check.py` → `results_mnq_dec2/results_r69/`)
 
-The friend's Claude asked why its engine is 21 to 25 days faster to the second payout with this book's settings, although the trades agree. The answer turned out to be a rule worth having.
+The friend's Claude asked why its engine is 21 to 25 days faster to the second payout with this book's settings, although the trades agree. Its rules for the one-order version say: "If the normal stop would risk more, place it closer from the start."
+That its full version does this too, down to a small cushion, is a guess from the results; it was asked and hasn't confirmed it. The $50 is this book's own level for evaluations. Whoever does it, it turned out to be a rule worth testing.
 
 **The rule.** NOW: a funded trade is only taken if its whole stop fits into what is left of the day's $600 (or of the cushion minus $10, if that is less), and an account is given up below a cushion of $200. CLOSER: a stop that doesn't fit is put as close as it has to
 be, and the account is traded down to a cushion of $50. Everything else stays: the add, the trail, the targets, the times, the evaluations.
@@ -723,9 +724,24 @@ One new Lucid 25K evaluation at the start, then one every 7 sessions (at most 19
 
 **Checks:** the evaluation, the funded account, the purchases and the payouts were written a second time in plain Python, bar by bar: 480 histories, 0 differ in any payout or dollar.
 
-**What was found on the way: bars of one minute.** The friend's figures come from 1-minute bars, the tables of round 68 from 5-minute ones. On 1-minute bars this engine gives, for its table (payout 2 / money, medians; started 2011-13, 2014-20, 2021-25): the 07:30 order alone 72 / 132 / 105 sessions
-(the friend 73 / 135 / 108) and $8,441 / $1,327 / $4,714 ($7,032 / $1,882 / $5,611); with the 06:35 trade 82 / 84 / 90 (85 / 81 / 92) and $6,348 / $5,125 / $4,669 ($6,145 / $5,435 / $4,735). So those two agree. The full version stays apart, 79 / 88 / 86 against 82 / 74 / 69, and with the closer stop and
-two evaluations a month it is 77 / 78 / 75.
+### Why the two engines differ (information; `r69_gap.py` → `gap.txt`)
+
+The friend's figures come from 1-minute bars, the tables of round 68 from 5-minute ones. Its start years and its way of counting (two payouts on a day count once, a passed evaluation waits for a funded place), medians of every start day, started 2011-13 / 2014-20 / 2021-25:
+
+| | Sessions to payout 2 | Money after 12 months |
+|---|---|---|
+| **Full book, no funded overnight:** the friend | 82 / 74 / 69 | $7,140 / $8,980 / $7,206 |
+| here, 5-minute bars | 80 / 108 / 92 | $6,745 / $4,803 / $4,193 |
+| here, 1-minute bars | 80 / 94 / 88 | $6,873 / $5,925 / $4,397 |
+| here, 1-minute bars and the closer stop | 77 / 78 / 77 | $9,404 / $7,881 / $6,889 |
+| **One order and the 06:35 trade:** the friend | 85 / 81 / 92 | $6,145 / $5,435 / $4,735 |
+| here, 1-minute bars | 83 / 88 / 93 | $6,354 / $5,150 / $4,669 |
+| **07:30 order only:** the friend | 73 / 135 / 108 | $7,032 / $1,882 / $5,611 |
+| here, 1-minute bars | 78 / 163 / 115 | $7,645 / $1,317 / $4,780 |
+
+- **The drive counts from 0.05 of the range,** as in the indicator.
+- **The 07:30 order alone, its own list of figures** (the friend / here, 1-minute bars): evaluations pass 58 / 47 / 47% and 57 / 48 / 48%; paid out on average $9,344 / $4,125 / $7,272 and $9,299 / $3,733 / $6,988; days with a payout 12.2 / 5.2 / 8.4 and 12.3 / 4.5 / 7.8.
+- **Not explained:** 49% of its funded accounts started in 2014-20 are paid at least once with the 07:30 order alone, 36% here. And $831 of the median in 2021-25, although the average paid out differs by 4%: payouts come in steps of $450 to $900, so a median jumps. Ten of this engine's rules changed one at a time didn't close either.
 
 ## Indicator v2.8.1 (Dec 30 2026; `indicators/onr_book.pine`; `pine_panel.py`, `pine_check.py` → `results_mnq_dec2/results_ind281/`)
 

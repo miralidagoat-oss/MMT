@@ -1,0 +1,24 @@
+medians of every start day (started 2011-13 / 2014-20 / 2021-25): session of payout 2; money after 252 sessions; then averages
+  the friend, full: 82 / 74 / 69; $7,140 / $8,980 / $7,206; paid once 54 / 55 / 54%
+  the friend, simple with 6:35: 85 / 81 / 92; $6,145 / $5,435 / $4,735
+  the friend, 7:30 order only: 73 / 135 / 108; $7,032 / $1,882 / $5,611; evaluations 58 / 47 / 47%, paid once 63 / 49 / 53%, payout days 12.2 / 5.2 / 8.4, paid out $9,344 / $4,125 / $7,272
+
+bars of 5 minutes; $ a trade, 1 MNQ, 2011-13 / 2014-20 / 2021-26:
+  7:30 order            +39.5 / +14.6 / +37.7
+  6:35 trade            +11.0 / +29.3 / +22.9
+  drive with the add    +17.6 / +37.7 / +44.8
+  first-hour breakout   +43.4 / +13.1 / +39.4
+  full, as here: no trade if it doesn't fit 80 / 108 / 92; $6,745 / $4,803 / $4,193; evaluations pass 48 / 44 / 42%, funded paid once 49 / 38 / 42%, payout days 10.4 / 7.1 / 8.0, paid out $9,434 / $6,288 / $7,063
+  full, a closer stop, down to $50          79 / 95 / 88; $7,777 / $5,480 / $5,825; evaluations pass 48 / 44 / 42%, funded paid once 52 / 43 / 46%, payout days 11.1 / 8.2 / 9.3, paid out $10,696 / $7,329 / $8,269
+  simple with 6:35                          85 / 98 / 98; $5,847 / $3,864 / $3,991; evaluations pass 50 / 45 / 46%, funded paid once 58 / 47 / 45%, payout days 11.2 / 7.4 / 8.0, paid out $9,004 / $5,648 / $6,988
+  7:30 order only                           82 / 193 / 118; $6,736 / $823 / $4,054; evaluations pass 55 / 46 / 45%, funded paid once 64 / 31 / 51%, payout days 10.7 / 4.0 / 7.2, paid out $8,286 / $3,289 / $6,329
+
+bars of 1 minute; $ a trade, 1 MNQ, 2011-13 / 2014-20 / 2021-26:
+  7:30 order            +42.2 / +17.4 / +39.7
+  6:35 trade            +12.3 / +29.9 / +20.8
+  drive with the add    +19.1 / +37.5 / +46.5
+  first-hour breakout   +45.6 / +15.9 / +41.2
+  full, as here: no trade if it doesn't fit 80 / 94 / 88; $6,873 / $5,925 / $4,397; evaluations pass 48 / 44 / 42%, funded paid once 49 / 43 / 45%, payout days 10.5 / 7.9 / 8.4, paid out $9,456 / $7,189 / $7,442
+  full, a closer stop, down to $50          77 / 78 / 77; $9,404 / $7,881 / $6,889; evaluations pass 48 / 44 / 42%, funded paid once 54 / 49 / 51%, payout days 12.4 / 9.7 / 10.7, paid out $12,190 / $9,125 / $9,590
+  simple with 6:35                          83 / 88 / 93; $6,354 / $5,150 / $4,669; evaluations pass 51 / 45 / 48%, funded paid once 58 / 50 / 44%, payout days 12.5 / 8.4 / 8.6, paid out $10,065 / $6,545 / $7,275
+  7:30 order only                           78 / 163 / 115; $7,645 / $1,317 / $4,780; evaluations pass 57 / 48 / 48%, funded paid once 65 / 36 / 52%, payout days 12.3 / 4.5 / 7.8, paid out $9,299 / $3,733 / $6,988

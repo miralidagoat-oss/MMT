@@ -26,3 +26,6 @@ Information: 2011-13 and 2014-19; every range set to 536 points; 5-minute bars.
 ## Judged
 CLOSER passes if, against NOW, in both halves and with both edges, at your pace: the average money is higher, the share of histories that end below zero is at most 0.5 points higher, and the median day of payout 2 is not later.
 If it passes, the user is asked whether it goes into the indicator and the instructions. Nothing changes before that. The bigger accounts and Topstep are not part of this round.
+
+## Correction (added Dec 30 2026, after the runs; nothing above was changed)
+"Why" says as a fact that the friend's accounts take such a trade with a closer stop. That stands only in its rules for the one-order version; for its full version it is a guess from the results. And the $50 isn't the friend's number: it is this book's own level for evaluations. The rule tested and the judgement are as written.
