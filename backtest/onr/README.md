@@ -6,6 +6,9 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 68 (Dec 30 2026): one order a day until the second payout? It misses the rule, but one part of the friend's version holds: Lucid 25K funded accounts do better without the overnight trade.**
+  - After 12 months, two evaluations a month: the whole book $4,941 / $5,426 on average (Dec 2019 - Nov 2022 / Dec 2022 - Nov 2026), one order a day $5,263 / $4,743, the whole book without the funded overnight trade $5,854 / $7,107.
+  - Tested for Lucid's 25K only, at today's index level. The indicator already has the switch ("FUNDED / LIVE: skip the overnight trade"); nothing is changed until the user says so.
 - **Round 67 and indicator v2.8 (Dec 23 2026): round 66's plan is the plan now, the bigger accounts are paid later, and the indicator does both.**
   - A mistake of the plan itself: it took every payout as soon as allowed, which left the big accounts without a cushion. From step 3 on each account now keeps its whole maximum loss after a payout. $171,589 on average in three years instead
     of $140,259, 17.5% of the histories end with a loss. With a quarter of the edge gone $89,656 instead of $71,210, 36.1%.
@@ -670,6 +673,32 @@ day so far" and "FUNDED: P&L right after the last payout" at 0 on a fresh accoun
 
 **Holidays:** Thursday Dec 24 is a half day (futures close at 10:15 AM PT): no drive, no first hour. Friday Dec 25 is
 closed; trading is back Sunday Dec 27 at 3 PM PT. No session on the evening of Dec 31 and none on Jan 1; back Sunday Jan 3.
+
+## Round 68: one order a day until the second payout? (Dec 30 2026; `PREREG_R68.md`, `r68_simple.py`, `r68_check.py` → `results_mnq_dec2/results_r68/`)
+
+The user pasted a suggestion from the friend's Claude: until the second payout one 07:30 Pacific breakout order a day, the same in evaluations and funded accounts, instead of this book. Its rules are in the pre-registration.
+
+One Lucid 25K evaluation at the start and two a month after it, 252 sessions, 2,000 histories a half, prices at today's index level, 90% of payouts kept, before tax. Each cell: Dec 2019 - Nov 2022 / Dec 2022 - Nov 2026.
+
+| | Sessions to payout 1 | to payout 2 | Money, typical | Money, average | End with a loss |
+|---|---|---|---|---|---|
+| The whole book (the indicator as set) | 64 / 58 | 102 / 93 | $4,020 / $4,417 | $4,941 / $5,426 | 10% / 10% |
+| The same, no overnight trade in funded accounts | 62 / 55 | 96 / 83 | $4,898 / $6,195 | $5,854 / $7,107 | 7% / 5% |
+| One order a day, 07:30 | 66 / 77 | 101 / 112 | $3,742 / $3,208 | $5,263 / $4,743 | 13% / 18% |
+| One order a day and the 06:35 trade | 66 / 55 | 108 / 84 | $3,061 / $5,306 | $4,242 / $6,655 | 14% / 7% |
+| Evaluations as now, funded accounts one order a day | 61 / 63 | 99 / 94 | $3,358 / $3,886 | $4,375 / $4,915 | 10% / 9% |
+| The whole book, 1 trade in 4 missed | 72 / 64 | 116 / 102 | $3,545 / $3,772 | $4,505 / $4,853 | 14% / 12% |
+
+- **One order a day misses the rule** (payout 2 at most 10% later, average money at most 10% lower, in both halves): 2022-26 is 20% later and 13% lower. In 2014-19 it made $2,234 against $5,115, in 2011-13 $8,234 against $5,879. It depends more on the years.
+- **Without the funded overnight trade** passes in both halves (+$913 and +$1,681, each many standard errors from zero on the same histories). Why: the trade risks half the average range. At today's level that uses up most of the $600 for the day, and on
+  most of those sessions the drive and the first hour no longer fit. At the actual, lower prices of 2019-22 the overnight trade was worth keeping (−$324 without it), so older rounds were not wrong; the market grew out of the $600.
+  Every session's range set to 400 / 536 / 620 points: 2019-22 −$683 / +$657 / $0, 2022-26 +$1,553 / +$2,236 / $0 without it (above 590 points it never fits anyway).
+- **At exactly today's range (536 points)** one order a day made more than the whole book in both halves ($6,544 / $5,489 against $4,371 / $4,298), with as many or more losing histories (12% / 17% against 12% / 12%). This was not the judged run. Without the funded overnight trade
+  the whole book made $5,028 / $6,534 there with 9% / 6%.
+- **Open losses:** the book's daily budget already keeps the open loss inside the room to the limit. Counting them changes 4 and 11 of 2,000 histories and the average by $2 and $8.
+- **Not shown:** Topstep, the bigger Lucid accounts and the 36-month plan with the funded overnight trade off. The published plan figures keep it on.
+
+Checks: the whole book against `account.py`, 18,585 account days, 0 differ; the pasted rules written a second time from the session bars, 10,734 settings, 0 differ.
 
 ## Round 67: when to take a payout, and the plan from now on (Dec 23 2026; `PREREG_R67.md`, `r67_payouts.py`, `r67_check.py` → `results_mnq_dec2/results_r67/`)
 

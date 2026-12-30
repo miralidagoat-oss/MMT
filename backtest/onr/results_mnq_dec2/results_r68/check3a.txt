@@ -1,0 +1,15 @@
+3. every session's average range set to one value; 2,000 histories a half, two evaluations a month
+  range 400, Dec 2019 - Nov 2022
+    FULL                               payout 1    55  payout 2    86  money median   5,651  average   6,647  loss   7%
+    FULL-ON (no funded overnight)      payout 1    58  payout 2    91  money median   4,906  average   5,964  loss   8%
+    SIMPLE                             payout 1    62  payout 2    90  money median   4,971  average   6,261  loss   9%
+    SIMPLE+DRIVE                       payout 1    62  payout 2   100  money median   3,422  average   4,665  loss  12%
+    MIX-A evals FULL, funded SIMPLE    payout 1    63  payout 2    93  money median   4,107  average   5,112  loss  10%
+    MIX-B evals SIMPLE, funded FULL    payout 1    56  payout 2    85  money median   5,993  average   7,113  loss   5%
+  range 400, Dec 2022 - Nov 2026
+    FULL                               payout 1    59  payout 2    94  money median   4,825  average   5,819  loss   9%
+    FULL-ON (no funded overnight)      payout 1    56  payout 2    85  money median   6,359  average   7,372  loss   6%
+    SIMPLE                             payout 1    73  payout 2   112  money median   3,046  average   4,406  loss  18%
+    SIMPLE+DRIVE                       payout 1    56  payout 2    90  money median   5,048  average   6,460  loss   8%
+    MIX-A evals FULL, funded SIMPLE    payout 1    59  payout 2    88  money median   4,461  average   5,542  loss   8%
+    MIX-B evals SIMPLE, funded FULL    payout 1    70  payout 2   103  money median   4,065  average   5,279  loss  14%

@@ -1,0 +1,132 @@
+Round 68: one order a day against the whole book. Lucid 25K Flex, 252 sessions, prices at today's level, open losses count.
+payout 1 / 2: the median session of the business's first / second payout (never: under half get one); loss: histories that end below zero
+
+A. every real start, Dec 2019 - Nov 2025 (1,538 starts, overlapping)
+                                     payout 1 payout 2  get 1  get 2 money, median  average   loss  evals  passed payouts
+  two evaluations a month
+  FULL                                     57       92   100%    94%         4,518    5,284     8%   24.0   40.7%    8.10
+  FULL-ON (no funded overnight)            56       90   100%    99%         5,093    6,302     2%   24.0   40.6%    9.39
+  SIMPLE                                   74      111   100%    98%         4,134    4,877     5%   23.7   42.7%    9.45
+  SIMPLE+DRIVE                             59       92   100%    97%         3,309    5,169     6%   24.0   45.3%    9.20
+  MIX-A evals FULL, funded SIMPLE          63      102   100%    96%         3,325    3,977     8%   24.0   40.5%    8.16
+  MIX-B evals SIMPLE, funded FULL          84      111    95%    92%         2,953    5,280    10%   23.9   44.8%    8.21
+  FULL, 1 in 4 trades missed               72      111    96%    89%         3,558    4,729    13%   23.9   39.6%    7.60
+  your pace: one every 7 sessions, at most 19
+  FULL                                     49       72    92%    87%         3,897    4,926    13%   19.0   41.0%    7.29
+  FULL-ON (no funded overnight)            49       70    97%    94%         3,952    5,719     6%   19.0   40.7%    8.21
+  SIMPLE                                   71       92    90%    86%         4,378    4,926    14%   19.0   44.0%    9.10
+  SIMPLE+DRIVE                             54       74    95%    88%         3,212    4,595    14%   19.0   44.5%    7.96
+  MIX-A evals FULL, funded SIMPLE          57       83    96%    87%         2,868    3,926    13%   19.0   42.2%    7.65
+  MIX-B evals SIMPLE, funded FULL          80       98    81%    73%         2,568    4,578    27%   19.0   44.2%    6.99
+  FULL, 1 in 4 trades missed               61       88    89%    80%         2,644    4,397    20%   19.0   40.3%    6.82
+
+B. 2,000 histories of Dec 2019 - Nov 2022
+                                     payout 1 payout 2  get 1  get 2 money, median  average   loss  evals  passed payouts
+  two evaluations a month
+  FULL                                     64      102    97%    90%         4,020    4,941    10%   24.0   39.9%    7.51
+  FULL-ON (no funded overnight)            62       96    98%    94%         4,898    5,854     7%   24.0   39.9%    8.54
+  SIMPLE                                   66      101    97%    92%         3,742    5,263    13%   23.9   47.1%    9.24
+  SIMPLE+DRIVE                             66      108    96%    90%         3,061    4,242    14%   24.0   43.8%    7.58
+  MIX-A evals FULL, funded SIMPLE          61       99    97%    93%         3,358    4,375    10%   24.0   39.9%    7.87
+  MIX-B evals SIMPLE, funded FULL          78      113    94%    86%         3,306    4,723    16%   24.0   47.2%    7.31
+  FULL, 1 in 4 trades missed               72      116    95%    88%         3,545    4,505    14%   24.0   40.1%    7.11
+  your pace: one every 7 sessions, at most 19
+  FULL                                     56       82    92%    83%         3,305    4,623    17%   19.0   40.0%    6.80
+  FULL-ON (no funded overnight)            53       78    94%    86%         4,009    5,472    14%   19.0   40.0%    7.74
+  SIMPLE                                   62       84    90%    82%         3,214    5,078    19%   19.0   47.6%    8.59
+  SIMPLE+DRIVE                             59       87    90%    78%         2,189    3,763    22%   19.0   43.8%    6.54
+  MIX-A evals FULL, funded SIMPLE          53       78    94%    86%         2,829    4,230    15%   19.0   40.1%    7.25
+  MIX-B evals SIMPLE, funded FULL          72       94    85%    75%         2,644    4,558    25%   19.0   48.0%    6.77
+  FULL, 1 in 4 trades missed               61       94    89%    79%         2,871    4,386    21%   19.0   40.5%    6.63
+
+B. 2,000 histories of Dec 2022 - Nov 2026
+                                     payout 1 payout 2  get 1  get 2 money, median  average   loss  evals  passed payouts
+  two evaluations a month
+  FULL                                     58       93    98%    93%         4,417    5,426    10%   24.0   44.4%    8.58
+  FULL-ON (no funded overnight)            55       83    99%    96%         6,195    7,107     5%   24.0   44.4%   10.62
+  SIMPLE                                   77      112    94%    88%         3,208    4,743    18%   23.6   43.7%    9.56
+  SIMPLE+DRIVE                             55       84    99%    96%         5,306    6,655     7%   24.0   48.3%   11.14
+  MIX-A evals FULL, funded SIMPLE          63       94    98%    95%         3,886    4,915     9%   23.9   44.4%    9.90
+  MIX-B evals SIMPLE, funded FULL          68      100    96%    90%         4,193    5,506    12%   24.0   44.0%    8.63
+  FULL, 1 in 4 trades missed               64      102    96%    90%         3,772    4,853    12%   24.0   42.6%    7.94
+  your pace: one every 7 sessions, at most 19
+  FULL                                     50       74    92%    85%         3,544    5,036    15%   19.0   44.6%    7.69
+  FULL-ON (no funded overnight)            46       67    96%    89%         5,060    6,742    11%   19.0   44.6%    9.76
+  SIMPLE                                   71       97    88%    81%         2,926    4,932    20%   19.0   45.2%    9.45
+  SIMPLE+DRIVE                             49       71    94%    88%         4,341    6,249    12%   19.0   48.3%   10.14
+  MIX-A evals FULL, funded SIMPLE          56       77    94%    88%         3,658    4,922    12%   19.0   44.7%    9.45
+  MIX-B evals SIMPLE, funded FULL          61       83    88%    81%         3,340    5,204    20%   19.0   44.9%    7.86
+  FULL, 1 in 4 trades missed               57       84    91%    81%         3,048    4,636    19%   19.0   43.2%    7.29
+
+The rule: payout 2 at most 10% later and the average money at most 10% lower than FULL in both halves (two evaluations a month)
+  FULL-ON (no funded overnight)     payout 2 -7%, money +18% (+913 +- 155) | payout 2 -11%, money +31% (+1,681 +- 178): PASSES
+  SIMPLE                            payout 2 -1%, money +7% (+322 +- 277) | payout 2 +20%, money -13% (-684 +- 269): misses
+  SIMPLE+DRIVE                      payout 2 +6%, money -14% (-699 +- 241) | payout 2 -10%, money +23% (+1,229 +- 266): misses
+  MIX-A evals FULL, funded SIMPLE   payout 2 -3%, money -11% (-566 +- 210) | payout 2 +1%, money -9% (-512 +- 218): misses
+  MIX-B evals SIMPLE, funded FULL   payout 2 +10%, money -4% (-218 +- 205) | payout 2 +8%, money +1% (+80 +- 218): misses
+  FULL, 1 in 4 trades missed        payout 2 +13%, money -9% (-436 +- 192) | payout 2 +10%, money -11% (-574 +- 181): misses
+
+C. one evaluation and its funded account (every start with 252 sessions, both halves' histories)
+                                                      half    pass  sessions  funded: get 1   get 2  $ a funded  first payout after
+  FULL                                 Dec 2019 - Nov 2022   40.5%         6          40.9%   21.9%         731                  13
+  FULL                                 Dec 2022 - Nov 2026   44.5%         6          39.7%   20.8%         651                  13
+  FULL-ON (no funded overnight)        Dec 2019 - Nov 2022   40.5%         6          43.4%   26.3%         880                  15
+  FULL-ON (no funded overnight)        Dec 2022 - Nov 2026   44.5%         6          48.3%   28.5%         927                  14
+  SIMPLE                               Dec 2019 - Nov 2022   48.0%         9          48.0%   23.6%         686                  15
+  SIMPLE                               Dec 2022 - Nov 2026   42.9%        11          57.8%   30.0%         733                  21
+  SIMPLE+DRIVE                         Dec 2019 - Nov 2022   45.0%         7          40.7%   20.0%         579                  13
+  SIMPLE+DRIVE                         Dec 2022 - Nov 2026   47.5%         6          51.3%   25.7%         730                  16
+  MIX-A evals FULL, funded SIMPLE      Dec 2019 - Nov 2022   40.5%         6          46.1%   21.1%         627                  13
+  MIX-A evals FULL, funded SIMPLE      Dec 2022 - Nov 2026   44.5%         6          55.5%   29.5%         694                  21
+  MIX-B evals SIMPLE, funded FULL      Dec 2019 - Nov 2022   48.0%         9          34.1%   20.6%         662                  13
+  MIX-B evals SIMPLE, funded FULL      Dec 2022 - Nov 2026   42.9%        11          44.2%   25.6%         751                  12
+  FULL, 1 in 4 trades missed           Dec 2019 - Nov 2022   41.2%         7          41.1%   22.2%         717                  15
+  FULL, 1 in 4 trades missed           Dec 2022 - Nov 2026   40.6%         8          41.2%   20.2%         637                  15
+
+D. closed results only (what the message warns about): FULL's average money against the runs above
+  Dec 2019 - Nov 2022: $4,943 against $4,941; 4 of 2,000 histories differ
+  Dec 2022 - Nov 2026: $5,434 against $5,426; 11 of 2,000 histories differ
+
+E. SIMPLE's own trades, one contract, funded risk (every session)
+  Dec 2019 - Nov 2022 SIMPLE         440 trading days of 762, won 48.4%, average $+42.27 (+- 32.72), days of $100 or more 25.7%, losing days a month 6.3
+  Dec 2019 - Nov 2022 SIMPLE+DRIVE   689 trading days of 762, won 38.8%, average $+33.99 (+- 26.27), days of $100 or more 31.9%, losing days a month 11.6
+  Dec 2022 - Nov 2026 SIMPLE         578 trading days of 1027, won 46.0%, average $+32.85 (+- 22.19), days of $100 or more 22.1%, losing days a month 6.4
+  Dec 2022 - Nov 2026 SIMPLE+DRIVE   926 trading days of 1027, won 37.8%, average $+36.02 (+- 17.99), days of $100 or more 27.8%, losing days a month 11.8
+
+F. information, older years 2011-13 (734 sessions), 2,000 histories
+                                     payout 1 payout 2  get 1  get 2 money, median  average   loss  evals  passed payouts
+  two evaluations a month
+  FULL                                     60       91    98%    94%         4,652    5,879     8%   24.0   43.7%    8.98
+  FULL-ON (no funded overnight)            55       87    98%    95%         4,649    5,758     7%   24.0   43.8%    9.38
+  SIMPLE                                   57       79    99%    98%         7,407    8,234     4%   23.1   53.6%   15.28
+  SIMPLE+DRIVE                             52       82    99%    96%         5,069    6,401     7%   23.9   46.9%   11.48
+  MIX-A evals FULL, funded SIMPLE          59       83    99%    97%         5,511    6,364     5%   23.8   43.8%   12.28
+  MIX-B evals SIMPLE, funded FULL          49       73    99%    98%         7,602    8,933     3%   24.0   53.9%   12.79
+  FULL, 1 in 4 trades missed               65       96    96%    91%         4,486    5,787    12%   24.0   44.7%    9.13
+  your pace: one every 7 sessions, at most 19
+  FULL                                     51       74    93%    85%         3,882    5,435    15%   19.0   44.5%    8.08
+  FULL-ON (no funded overnight)            48       69    96%    89%         3,859    5,355    11%   19.0   44.4%    8.46
+  SIMPLE                                   54       69    97%    94%         7,779    8,503     6%   18.9   55.0%   15.28
+  SIMPLE+DRIVE                             47       68    95%    89%         4,377    6,082    11%   19.0   47.0%   10.57
+  MIX-A evals FULL, funded SIMPLE          53       70    98%    94%         5,577    6,711     6%   19.0   44.8%   12.35
+  MIX-B evals SIMPLE, funded FULL          46       64    96%    90%         6,207    8,170    10%   19.0   54.9%   11.46
+  FULL, 1 in 4 trades missed               59       82    90%    83%         3,700    5,612    17%   19.0   45.9%    8.54
+
+F. information, older years 2014-19 (1521 sessions), 2,000 histories
+                                     payout 1 payout 2  get 1  get 2 money, median  average   loss  evals  passed payouts
+  two evaluations a month
+  FULL                                     63      103    96%    90%         3,867    5,115    12%   24.0   46.3%    7.95
+  FULL-ON (no funded overnight)            57       90    98%    94%         5,220    6,414     8%   24.0   46.3%    9.54
+  SIMPLE                                  111      154    86%    75%         1,098    2,234    34%   23.3   41.3%    5.95
+  SIMPLE+DRIVE                             64       98    98%    92%         3,540    4,893    12%   23.9   44.0%    9.30
+  MIX-A evals FULL, funded SIMPLE          87      122    94%    87%         2,062    2,944    20%   23.5   46.2%    7.13
+  MIX-B evals SIMPLE, funded FULL          96      136    89%    78%         2,393    3,740    25%   24.0   41.3%    6.21
+  FULL, 1 in 4 trades missed               73      113    94%    86%         3,340    4,696    16%   24.0   44.6%    7.56
+  your pace: one every 7 sessions, at most 19
+  FULL                                     58       86    90%    79%         2,747    4,643    21%   19.0   46.3%    6.99
+  FULL-ON (no funded overnight)            53       75    93%    85%         4,162    5,971    15%   19.0   46.4%    8.61
+  SIMPLE                                  103      131    78%    68%         1,175    2,588    33%   18.9   43.0%    6.14
+  SIMPLE+DRIVE                             57       82    92%    85%         3,039    4,769    16%   19.0   44.1%    8.73
+  MIX-A evals FULL, funded SIMPLE          82      106    88%    80%         2,079    3,155    21%   19.0   46.1%    7.09
+  MIX-B evals SIMPLE, funded FULL          84      113    79%    68%         1,597    3,625    33%   19.0   42.4%    5.72
+  FULL, 1 in 4 trades missed               66       92    87%    77%         2,478    4,471    23%   19.0   44.8%    6.90
