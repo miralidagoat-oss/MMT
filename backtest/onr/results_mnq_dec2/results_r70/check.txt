@@ -11,67 +11,83 @@ part 3/4, 1-minute bars: 4,509 trades of 8 accounts (fresh and random) against t
 plain Python against r70_morning.morning, 1-minute bars with slippage: 3,744 trades of random accounts on random sessions, 0 days differ (sum $81,022)
 
 Whole years against plain Python (r70_check.py business), 24 histories in each cell, four parts
-Dec 2019 - Nov 2022, edge 1.00, NOW      : 6 histories of 252 sessions in plain Python (average $8,480), 0 differ
-Dec 2019 - Nov 2022, edge 1.00, MORNING  : 6 histories of 252 sessions in plain Python (average $9,472), 0 differ
-Dec 2019 - Nov 2022, edge 1.00, MORNING-E: 6 histories of 252 sessions in plain Python (average $7,671), 0 differ
-Dec 2019 - Nov 2022, edge 1.00, MORNING-F: 6 histories of 252 sessions in plain Python (average $10,382), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, NOW      : 6 histories of 252 sessions in plain Python (average $4,211), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, MORNING  : 6 histories of 252 sessions in plain Python (average $7,915), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, MORNING-E: 6 histories of 252 sessions in plain Python (average $5,196), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, MORNING-F: 6 histories of 252 sessions in plain Python (average $7,588), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, NOW      : 6 histories of 252 sessions in plain Python (average $7,573), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, MORNING  : 6 histories of 252 sessions in plain Python (average $5,316), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, MORNING-E: 6 histories of 252 sessions in plain Python (average $6,383), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, MORNING-F: 6 histories of 252 sessions in plain Python (average $6,244), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, NOW      : 6 histories of 252 sessions in plain Python (average $4,522), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, MORNING  : 6 histories of 252 sessions in plain Python (average $4,462), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, MORNING-E: 6 histories of 252 sessions in plain Python (average $4,117), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, MORNING-F: 6 histories of 252 sessions in plain Python (average $5,114), 0 differ
-Dec 2019 - Nov 2022, edge 1.00, NOW      : 6 histories of 252 sessions in plain Python (average $5,700), 0 differ
-Dec 2019 - Nov 2022, edge 1.00, MORNING  : 6 histories of 252 sessions in plain Python (average $479), 0 differ
-Dec 2019 - Nov 2022, edge 1.00, MORNING-E: 6 histories of 252 sessions in plain Python (average $3,606), 0 differ
-Dec 2019 - Nov 2022, edge 1.00, MORNING-F: 6 histories of 252 sessions in plain Python (average $719), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, NOW      : 6 histories of 252 sessions in plain Python (average $2,862), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, MORNING  : 6 histories of 252 sessions in plain Python (average $-170), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, MORNING-E: 6 histories of 252 sessions in plain Python (average $3,264), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, MORNING-F: 6 histories of 252 sessions in plain Python (average $369), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, NOW      : 6 histories of 252 sessions in plain Python (average $4,688), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, MORNING  : 6 histories of 252 sessions in plain Python (average $3,935), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, MORNING-E: 6 histories of 252 sessions in plain Python (average $4,698), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, MORNING-F: 6 histories of 252 sessions in plain Python (average $3,412), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, NOW      : 6 histories of 252 sessions in plain Python (average $2,866), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, MORNING  : 6 histories of 252 sessions in plain Python (average $1,933), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, MORNING-E: 6 histories of 252 sessions in plain Python (average $2,088), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, MORNING-F: 6 histories of 252 sessions in plain Python (average $2,664), 0 differ
-Dec 2019 - Nov 2022, edge 1.00, NOW      : 6 histories of 252 sessions in plain Python (average $6,141), 0 differ
-Dec 2019 - Nov 2022, edge 1.00, MORNING  : 6 histories of 252 sessions in plain Python (average $2,345), 0 differ
-Dec 2019 - Nov 2022, edge 1.00, MORNING-E: 6 histories of 252 sessions in plain Python (average $6,738), 0 differ
-Dec 2019 - Nov 2022, edge 1.00, MORNING-F: 6 histories of 252 sessions in plain Python (average $2,644), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, NOW      : 6 histories of 252 sessions in plain Python (average $2,926), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, MORNING  : 6 histories of 252 sessions in plain Python (average $1,682), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, MORNING-E: 6 histories of 252 sessions in plain Python (average $4,993), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, MORNING-F: 6 histories of 252 sessions in plain Python (average $1,355), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, NOW      : 6 histories of 252 sessions in plain Python (average $9,674), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, MORNING  : 6 histories of 252 sessions in plain Python (average $2,830), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, MORNING-E: 6 histories of 252 sessions in plain Python (average $4,644), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, MORNING-F: 6 histories of 252 sessions in plain Python (average $5,537), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, NOW      : 6 histories of 252 sessions in plain Python (average $6,433), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, MORNING  : 6 histories of 252 sessions in plain Python (average $1,852), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, MORNING-E: 6 histories of 252 sessions in plain Python (average $2,134), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, MORNING-F: 6 histories of 252 sessions in plain Python (average $4,008), 0 differ
-Dec 2019 - Nov 2022, edge 1.00, NOW      : 6 histories of 252 sessions in plain Python (average $5,728), 0 differ
-Dec 2019 - Nov 2022, edge 1.00, MORNING  : 6 histories of 252 sessions in plain Python (average $5,628), 0 differ
-Dec 2019 - Nov 2022, edge 1.00, MORNING-E: 6 histories of 252 sessions in plain Python (average $5,410), 0 differ
-Dec 2019 - Nov 2022, edge 1.00, MORNING-F: 6 histories of 252 sessions in plain Python (average $5,984), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, NOW      : 6 histories of 252 sessions in plain Python (average $1,532), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, MORNING  : 6 histories of 252 sessions in plain Python (average $2,894), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, MORNING-E: 6 histories of 252 sessions in plain Python (average $2,063), 0 differ
-Dec 2019 - Nov 2022, edge 0.75, MORNING-F: 6 histories of 252 sessions in plain Python (average $3,105), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, NOW      : 6 histories of 252 sessions in plain Python (average $6,558), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, MORNING  : 6 histories of 252 sessions in plain Python (average $3,505), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, MORNING-E: 6 histories of 252 sessions in plain Python (average $6,128), 0 differ
-Dec 2022 - Nov 2026, edge 1.00, MORNING-F: 6 histories of 252 sessions in plain Python (average $1,619), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, NOW      : 6 histories of 252 sessions in plain Python (average $4,375), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, MORNING  : 6 histories of 252 sessions in plain Python (average $1,693), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, MORNING-E: 6 histories of 252 sessions in plain Python (average $4,021), 0 differ
-Dec 2022 - Nov 2026, edge 0.75, MORNING-F: 6 histories of 252 sessions in plain Python (average $1,350), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, NOW                : 6 histories of 252 sessions in plain Python (average $8,480), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, MORNING            : 6 histories of 252 sessions in plain Python (average $9,472), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, MORNING-E          : 6 histories of 252 sessions in plain Python (average $7,671), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, MORNING-F          : 6 histories of 252 sessions in plain Python (average $10,382), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $7,131), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, NOW                : 6 histories of 252 sessions in plain Python (average $4,211), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, MORNING            : 6 histories of 252 sessions in plain Python (average $7,915), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, MORNING-E          : 6 histories of 252 sessions in plain Python (average $5,196), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, MORNING-F          : 6 histories of 252 sessions in plain Python (average $7,588), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $4,533), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, NOW                : 6 histories of 252 sessions in plain Python (average $7,573), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, MORNING            : 6 histories of 252 sessions in plain Python (average $5,316), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, MORNING-E          : 6 histories of 252 sessions in plain Python (average $6,383), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, MORNING-F          : 6 histories of 252 sessions in plain Python (average $6,244), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $7,422), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, NOW                : 6 histories of 252 sessions in plain Python (average $4,522), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, MORNING            : 6 histories of 252 sessions in plain Python (average $4,462), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, MORNING-E          : 6 histories of 252 sessions in plain Python (average $4,117), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, MORNING-F          : 6 histories of 252 sessions in plain Python (average $5,114), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $5,051), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, NOW                : 6 histories of 252 sessions in plain Python (average $5,700), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, MORNING            : 6 histories of 252 sessions in plain Python (average $479), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, MORNING-E          : 6 histories of 252 sessions in plain Python (average $3,606), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, MORNING-F          : 6 histories of 252 sessions in plain Python (average $719), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $3,819), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, NOW                : 6 histories of 252 sessions in plain Python (average $2,862), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, MORNING            : 6 histories of 252 sessions in plain Python (average $-170), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, MORNING-E          : 6 histories of 252 sessions in plain Python (average $3,264), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, MORNING-F          : 6 histories of 252 sessions in plain Python (average $369), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $2,301), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, NOW                : 6 histories of 252 sessions in plain Python (average $4,688), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, MORNING            : 6 histories of 252 sessions in plain Python (average $3,935), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, MORNING-E          : 6 histories of 252 sessions in plain Python (average $4,698), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, MORNING-F          : 6 histories of 252 sessions in plain Python (average $3,412), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $5,666), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, NOW                : 6 histories of 252 sessions in plain Python (average $2,866), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, MORNING            : 6 histories of 252 sessions in plain Python (average $1,933), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, MORNING-E          : 6 histories of 252 sessions in plain Python (average $2,088), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, MORNING-F          : 6 histories of 252 sessions in plain Python (average $2,664), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $3,267), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, NOW                : 6 histories of 252 sessions in plain Python (average $6,141), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, MORNING            : 6 histories of 252 sessions in plain Python (average $2,345), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, MORNING-E          : 6 histories of 252 sessions in plain Python (average $6,738), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, MORNING-F          : 6 histories of 252 sessions in plain Python (average $2,644), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $5,754), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, NOW                : 6 histories of 252 sessions in plain Python (average $2,926), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, MORNING            : 6 histories of 252 sessions in plain Python (average $1,682), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, MORNING-E          : 6 histories of 252 sessions in plain Python (average $4,993), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, MORNING-F          : 6 histories of 252 sessions in plain Python (average $1,355), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $4,068), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, NOW                : 6 histories of 252 sessions in plain Python (average $9,674), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, MORNING            : 6 histories of 252 sessions in plain Python (average $2,830), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, MORNING-E          : 6 histories of 252 sessions in plain Python (average $4,644), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, MORNING-F          : 6 histories of 252 sessions in plain Python (average $5,537), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $8,025), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, NOW                : 6 histories of 252 sessions in plain Python (average $6,433), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, MORNING            : 6 histories of 252 sessions in plain Python (average $1,852), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, MORNING-E          : 6 histories of 252 sessions in plain Python (average $2,134), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, MORNING-F          : 6 histories of 252 sessions in plain Python (average $4,008), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $6,376), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, NOW                : 6 histories of 252 sessions in plain Python (average $5,728), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, MORNING            : 6 histories of 252 sessions in plain Python (average $5,628), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, MORNING-E          : 6 histories of 252 sessions in plain Python (average $5,410), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, MORNING-F          : 6 histories of 252 sessions in plain Python (average $5,984), 0 differ
+Dec 2019 - Nov 2022, edge 1.00, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $5,032), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, NOW                : 6 histories of 252 sessions in plain Python (average $1,532), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, MORNING            : 6 histories of 252 sessions in plain Python (average $2,894), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, MORNING-E          : 6 histories of 252 sessions in plain Python (average $2,063), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, MORNING-F          : 6 histories of 252 sessions in plain Python (average $3,105), 0 differ
+Dec 2019 - Nov 2022, edge 0.75, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $1,807), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, NOW                : 6 histories of 252 sessions in plain Python (average $6,558), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, MORNING            : 6 histories of 252 sessions in plain Python (average $3,505), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, MORNING-E          : 6 histories of 252 sessions in plain Python (average $6,128), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, MORNING-F          : 6 histories of 252 sessions in plain Python (average $1,619), 0 differ
+Dec 2022 - Nov 2026, edge 1.00, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $3,990), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, NOW                : 6 histories of 252 sessions in plain Python (average $4,375), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, MORNING            : 6 histories of 252 sessions in plain Python (average $1,693), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, MORNING-E          : 6 histories of 252 sessions in plain Python (average $4,021), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, MORNING-F          : 6 histories of 252 sessions in plain Python (average $1,350), 0 differ
+Dec 2022 - Nov 2026, edge 0.75, NOW without 3:10 PM: 6 histories of 252 sessions in plain Python (average $3,371), 0 differ

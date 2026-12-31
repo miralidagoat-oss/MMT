@@ -169,19 +169,22 @@ def business(gd, out, part, B=24):
         H = R.blocks(ix, 2000, R.DAYS, 69)[100:100 + B][q::n]
         for cut in (0.0, 0.25):
             c = C.cost_of(D, cut)
-            for w, (e, f, rule) in A.WAYS.items():
+            for w, (e, f, rule) in {**A.WAYS, "NOW without 3:10 PM": (0, 0, "whole")}.items():
                 bad, money = 0, 0.0
+                XX = X[:3] + (np.zeros_like(X[3]),) + X[4:] if w.endswith("PM") else X
                 for rec in H:
                     for k in rec:
                         if k not in made:
                             made[k] = Z.Session(S, D, int(k))
+                            made[k].score = made[k].sig
+                        made[k].sig = 0 if w.endswith("PM") else made[k].score
                     u = years([made[k] for k in rec], [c[k] - 1.0 for k in rec], e, f)
-                    v = A.business(X, rec, e, f, np.array(A.RULES[rule], np.int64), A.CLOSER, c, 7.0, 19)
+                    v = A.business(XX, rec, e, f, np.array(A.RULES[rule], np.int64), A.CLOSER, c, 7.0, 19)
                     differ = any(abs(a - b) > 1e-6 for a, b in zip(u, v[:6]))
                     bad, money = bad + differ, money + u[2]
                     if differ and bad < 2:
                         L.append(f"   DIFF {u} {list(v[:6])}")
-                L.append(f"{h}, edge {1 - cut:.2f}, {w:9s}: {len(H)} histories of {R.DAYS} sessions in plain Python (average ${money / len(H):,.0f}), {bad} differ")
+                L.append(f"{h}, edge {1 - cut:.2f}, {w:19s}: {len(H)} histories of {R.DAYS} sessions in plain Python (average ${money / len(H):,.0f}), {bad} differ")
     open(out, "w").write("\n".join(L) + "\n")
     print("\n".join(L))
 

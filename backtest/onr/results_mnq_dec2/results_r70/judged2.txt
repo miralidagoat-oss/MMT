@@ -7,6 +7,7 @@ Dec 2022 - Nov 2026, the full edge, 1027 sessions, 2,000 histories, 1-minute bar
   MORNING, no 6:35 trade         69     89    3,468    5,413   17.8%   19.0   48.0%  12.3     54.0%   10.17     -32%   -2,499 (+-173)
   MORNING, no 7:30 order         97    125    1,605    3,759   32.3%   18.9   44.8%  10.7     39.4%    6.28     -52%   -4,153 (+-151)
   MORNING, stop stays put        41     67    2,914    4,098   13.1%   19.0   46.7%   5.5     42.3%    7.07     -48%   -3,814 (+-136)
+  NOW without 3:10 PM            43     60    6,445    7,960    8.2%   19.0   43.6%   7.3     55.3%   11.38      +1%      +48 (+-80)
   judged MORNING: average higher NO, losing histories at most 0.5 points more NO, payout 2 not later NO -> fails here
   judged MORNING-E: average higher yes, losing histories at most 0.5 points more yes, payout 2 not later yes -> passes here
   judged MORNING-F: average higher NO, losing histories at most 0.5 points more NO, payout 2 not later NO -> fails here

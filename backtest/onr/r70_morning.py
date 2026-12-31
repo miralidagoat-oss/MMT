@@ -419,6 +419,9 @@ def main(gd, out, part, B=2000):
         W = np.array(RULES[rule], np.int64)
         res[w] = np.array([business(X, rec, e, f, W, CLOSER, cost, 7.0, 19) for rec in H])
         L.append(f"  {w:26s}" + line(res[w], None if w == "NOW" else res["NOW"]))
+    never = X[:3] + (np.zeros_like(X[3]),) + X[4:]                       # information: somebody who never takes the 3:10 PM trade, so every evaluation trades the drive
+    z = np.array([business(never, rec, 0, 0, np.array(RULES["whole"], np.int64), CLOSER, cost, 7.0, 19) for rec in H])
+    L.append(f"  {'NOW without 3:10 PM':26s}" + line(z, res["NOW"]))
     if kind == "judged":
         a = res["NOW"]
         for w in list(WAYS)[1:]:

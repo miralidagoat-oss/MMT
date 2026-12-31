@@ -746,6 +746,8 @@ The user pasted the friend's new indicator and asked how it differs. Its code is
 - **Older years (information):** everywhere +1% in 2011-13 and -32% in 2014-19; only in evaluations +13% and -7%; only in funded accounts -9% and -33%.
 - **One funded day with the whole $1,000 of room, Dec 2019 - Nov 2026:** $55 against $32 on average. The difference is $22.5 with a standard error of $8.5 (2014-19: $25.6 and $7.4; 2011-13: $9.0 and $9.5).
 - **Other settings:** with the friend's commission of $1.34 -38% and -25%, on 5-minute bars -32% and -14%.
+- **Without the 3:10 PM trade (information):** somebody who never takes it, so that every evaluation trades 6:35 AM only, still makes more with this book than with Morning v1: $5,641 / $3,297 / $7,960 / $5,795 in the four judged cells, $6,570 in 2011-13 (about the same) and $6,814 in 2014-19. The 3:10 PM trade
+  itself was worth 21 to 24% in Dec 2019 - Nov 2022 and nothing since Dec 2022.
 - **Counted the friend's way** (*Round 69*; every start day, 2011-13 / 2014-20 / 2021-25), payout 2 and median money: this book 77 / 77 / 77 and $9,404 / $7,924 / $6,893, Morning v1 83 / 90 / 94 and $5,929 / $5,395 / $4,481. The friend's engine had 82 / 74 / 69 and $7,140 / $8,980 / $7,206 against 85 / 81 / 92 and $6,145 / $5,435 / $4,735 for the same two plans on Dec 30.
 
 **Moving the stop by hand (information).** Both plans need somebody who moves a stop to the entry. In the friend's plan that moment comes on 87 to 89% of the 6:35 trades, half of the time within 5 to 8 minutes, 9 times of 10 within 48 to 86.
@@ -777,7 +779,7 @@ The user pasted the friend's new indicator and asked how it differs. Its code is
 
 **Checks**
 - The friend's own code, run bar by bar (`pine_run.py`, which now also reads what that file uses), against its rules written a second time in plain Python: 29,250 trades on 5-minute bars and 17,284 on 1-minute bars, fresh and random accounts, 0 days differ. Twelve rules changed one at a time: every change is noticed.
-- The fast version against plain Python: 3,744 trades with slippage, late stops and the three trails, 0 days differ. Whole years of evaluations, funded accounts and payouts: 384, 0 differ, for all four ways.
+- The fast version against plain Python: 3,744 trades with slippage, late stops and the three trails, 0 days differ. Whole years of evaluations, funded accounts and payouts: 480, 0 differ, for all four ways and for this book without 3:10 PM.
 - A mistake of mine on the way: the first run of the late stops had the same result for 0 to 10 minutes in the newer years, because a "not yet" marker was smaller than the bar numbers there. Fixed, and the delay is part of the plain check since then.
 - Both plans in one person's accounts would never have held opposite positions (Nov 2018 - Nov 2026), so Lucid's rule against hedging across accounts isn't touched.
 

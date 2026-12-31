@@ -4,6 +4,7 @@ Dec 2022 - Nov 2026, a quarter of the edge gone, 1027 sessions, 2,000 histories,
   MORNING                        53     79    2,537    4,178   17.2%   19.0   44.6%   8.0     47.5%    7.61     -22%   -1,180 (+-116)
   MORNING-E                      48     69    4,582    6,302   12.2%   19.0   44.8%   8.0     48.4%    9.31     +18%     +945 (+-101)
   MORNING-F                      54     80    2,413    3,823   17.1%   19.0   41.4%   7.3     47.2%    7.09     -29%   -1,534 (+-96)
+  NOW without 3:10 PM            48     69    4,142    5,795   12.6%   19.0   41.7%   7.4     49.2%    8.73      +8%     +438 (+-69)
   judged MORNING: average higher NO, losing histories at most 0.5 points more NO, payout 2 not later NO -> fails here
   judged MORNING-E: average higher yes, losing histories at most 0.5 points more yes, payout 2 not later yes -> passes here
   judged MORNING-F: average higher NO, losing histories at most 0.5 points more NO, payout 2 not later NO -> fails here
