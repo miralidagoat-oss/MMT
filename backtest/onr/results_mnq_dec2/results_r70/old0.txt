@@ -1,0 +1,10 @@
+2011-13, the full edge, 734 sessions, 2,000 histories, 1-minute bars, $1.00 a contract
+                              pay 1  pay 2  typical  average    loss  evals  passed  days paid once payouts   average against NOW
+  NOW                            45     64    4,928    6,498    8.8%   19.0   44.6%   8.2     54.8%   10.01
+  MORNING                        45     64    4,722    6,534    8.2%   19.0   48.2%   6.9     58.7%   11.23      +1%      +35 (+-148)
+  MORNING-E                      43     62    5,233    7,315    8.2%   19.0   48.6%   6.9     55.3%   11.06     +13%     +817 (+-109)
+  MORNING-F                      48     67    4,397    5,937    8.3%   19.0   44.8%   8.2     56.8%   10.26      -9%     -561 (+-121)
+  MORNING, no 6:35 trade         52     67    8,741    9,362    4.3%   18.9   57.6%  10.4     66.5%   16.66     +44%   +2,864 (+-173)
+  MORNING, no 7:30 order        107    135    1,397    3,180   34.8%   18.8   41.1%  11.6     43.4%    5.88     -51%   -3,318 (+-142)
+  MORNING, stop stays put        44     70    2,548    3,869   14.6%   19.0   43.3%   5.3     44.6%    6.98     -40%   -2,629 (+-144)
+

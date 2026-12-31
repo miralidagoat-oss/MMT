@@ -1,0 +1,23 @@
+Dec 2019 - Nov 2022, the full edge, 2,000 histories, 1-minute bars: the friend's plan with the stop moved to the entry by hand
+                              pay 1  pay 2  typical  average    loss  evals  passed  days paid once payouts   average against NOW
+  NOW                            44     63    6,085    7,142    8.8%   19.0   40.5%   7.0     48.6%    9.59
+  as in its code                 55     82    2,542    4,462   18.9%   19.0   46.1%   7.9     42.9%    7.40     -38%   -2,679 (+-135)
+  at once, only when ahead       55     80    2,590    4,521   18.2%   19.0   46.1%   7.9     43.0%    7.46     -37%   -2,620 (+-136)
+  1 minute late                  55     81    2,515    4,416   18.6%   19.0   46.2%   7.9     42.6%    7.32     -38%   -2,726 (+-135)
+  2 minutes late                 55     81    2,580    4,445   18.4%   19.0   45.1%   7.7     43.3%    7.29     -38%   -2,697 (+-135)
+  5 minutes late                 60     91    1,668    3,339   24.7%   19.0   41.5%   7.1     39.2%    5.84     -53%   -3,802 (+-128)
+  10 minutes late                72    117      746    1,938   36.7%   19.0   38.7%   6.7     30.8%    3.95     -73%   -5,204 (+-122)
+  never moved                    53     89    1,426    2,393   25.7%   19.0   37.1%   5.4     36.9%    4.60     -66%   -4,749 (+-131)
+  no trail after that            56     83    2,462    4,402   19.4%   19.0   46.1%   7.9     42.2%    7.28     -38%   -2,739 (+-135)
+  trail only as alerted          55     82    2,517    4,450   18.9%   19.0   46.1%   7.9     42.9%    7.39     -38%   -2,691 (+-135)
+  this book, both stops moved to the first entry by hand after the second contract is in (the trail runs on the platform)
+  at once, only when ahead       44     63    6,085    7,142    8.8%   19.0   40.5%   7.0     48.6%    9.59      +0%       +0 (+-0)
+  1 minute late                  44     64    6,024    7,120    8.8%   19.0   40.5%   7.0     48.6%    9.56      -0%      -21 (+-8)
+  2 minutes late                 44     64    5,843    6,964    9.2%   19.0   40.5%   7.0     48.1%    9.39      -2%     -178 (+-17)
+  5 minutes late                 47     66    5,325    6,508   10.6%   19.0   40.5%   7.0     45.4%    8.84      -9%     -633 (+-36)
+  10 minutes late                48     68    4,872    6,101   12.2%   19.0   40.5%   7.0     43.7%    8.35     -15%   -1,041 (+-43)
+  never moved                    50     75    4,068    5,306   14.8%   19.0   40.5%   7.0     39.4%    7.41     -26%   -1,835 (+-59)
+  the 6:35 trade alone, 1 MNQ, as in its code: 558 trades, $+31.2 each (+-12.5), 24% won, 59% even, 18% lost
+  the 6:35 trade alone, 1 MNQ, never moved: 558 trades, $+31.4 each (+-18.8), 52% won, 1% even, 47% lost
+  the price is 0.1 of the range ahead: on 87% of the days, half of those within 6 minutes, 9 of 10 within 48 minutes
+

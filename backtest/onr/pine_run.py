@@ -28,7 +28,7 @@ class PineError(Exception):
 # ------------------------------------------------------------------------------------------------ text -> tokens
 TOK = re.compile(r"""\s*(?:(?P<num>\d+\.\d*(?:[eE][+-]?\d+)?|\.\d+|\d+(?:[eE][+-]?\d+)?)|(?P<str>"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(?P<col>\#[0-9A-Fa-f]{8}|\#[0-9A-Fa-f]{6})
                  |(?P<name>[A-Za-z_]\w*)|(?P<op>=>|:=|\+=|-=|\*=|/=|==|!=|<=|>=|[-+*/%<>?:()\[\],.=]))""", re.X)
-TYPES = {"int", "float", "bool", "string", "color", "line", "label", "box", "table", "array_float", "array_int", "array_string", "array_color"}
+TYPES = {"int", "float", "bool", "string", "color", "line", "label", "box", "table", "array_float", "array_int", "array_string", "array_color", "array_bool"}
 
 
 def cut_comment(s):
@@ -385,10 +385,19 @@ def tostring(x, fmt=None):
     return ("-" if x < 0 and float(s) != 0 else "") + s
 
 
+def local(ms, tz):
+    """minutes since 1970 on that time zone's clock"""
+    return ny_minutes(ms) - {"America/New_York": 0, "America/Los_Angeles": 180}[tz]
+
+
 def format_time(ms, fmt, tz):
-    m = ny_minutes(ms)
-    y, mo, d, _ = _DAY[m // 1440]
-    return fmt.replace("yyyy", f"{y:04d}").replace("MM", f"{mo:02d}").replace("dd", f"{d:02d}").replace("HH", f"{m % 1440 // 60:02d}").replace("mm", f"{m % 60:02d}")
+    m = local(ms, tz)
+    y, mo, d, w = _DAY[m // 1440]
+    h, mi = m % 1440 // 60, m % 60
+    if "EEE" in fmt or "MMM" in fmt:
+        a, b = ("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")[w - 1], ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")[mo - 1]
+        return {"EEE h:mm a": f"{a} {h % 12 or 12}:{mi:02d} {'PM' if h > 11 else 'AM'}", "MMM d": f"{b} {d}"}[fmt]
+    return fmt.replace("yyyy", f"{y:04d}").replace("MM", f"{mo:02d}").replace("dd", f"{d:02d}").replace("HH", f"{h:02d}").replace("mm", f"{mi:02d}")
 
 
 class Obj:
@@ -447,7 +456,7 @@ def make_input(W, kind):
             if n in v:
                 raise PineError(f"input {v.get('title')}: {n} twice")
         v.update(k)
-        t = v["title"]
+        t = v["title"] if "inline" not in v else f"{v['group']}/{v['title']}"        # inputs in one line share their names from group to group
         if t in W.meta:
             raise PineError(f"two inputs are called {t!r}")
         W.meta[t] = dict(v, kind=kind)
@@ -472,10 +481,10 @@ SIMPLE = {"math.max": "max", "math.min": "min", "math.abs": "abs", "math.sqrt": 
           "array.get": "R.aget", "array.set": "R.aset", "array.avg": "R.aavg", "color.new": "R.colnew", "box.new": "R.boxnew", "line.new": "R.linenew", "label.new": "R.labelnew", "box.set_right": "R.setright",
           "line.set_x2": "R.setx2", "table.new": "R.tablenew", "table.cell": "R.cell", "table.merge_cells": "R.merge", "table.clear": "R.clear", "alert": "R.alert", "alertcondition": "R.acond",
           "plot": "R.plot", "indicator": "R.indicator", "str.split": "R.split", "str.length": "len", "str.contains": "R.contains", "ticker.modify": "R.modify", "input.string": "R.in_string", "input.float": "R.in_float", "input.int": "R.in_int", "input.bool": "R.in_bool", "input.symbol": "R.in_symbol"}
-VALUES = {"timeframe.isminutes": "True", "timeframe.multiplier": "R.tf", "syminfo.tickerid": "'CHART'", "syminfo.ticker": "R.ticker", "barstate.islast": "R.last", "barstate.isconfirmed": "R.confirmed", "timenow": "R.now", "format.mintick": "'mintick'",
+VALUES = {"timeframe.isminutes": "True", "timeframe.multiplier": "R.tf", "syminfo.tickerid": "'CHART'", "syminfo.ticker": "R.ticker", "barstate.islast": "R.last", "barstate.isconfirmed": "R.confirmed", "timenow": "R.now", "barstate.isfirst": "(i == 0)", "format.mintick": "'mintick'",
           "alert.freq_once_per_bar_close": "'bar'", "barmerge.lookahead_on": "'on'", "backadjustment.on": "'on'", "dayofweek.sunday": "1", "dayofweek.monday": "2", "dayofweek.tuesday": "3", "dayofweek.wednesday": "4",
           "dayofweek.thursday": "5", "dayofweek.friday": "6", "dayofweek.saturday": "7"}
-WORDS = {"color": "white gray red lime yellow orange aqua navy purple green blue teal silver black maroon olive fuchsia", "size": "tiny small normal large huge auto",
+WORDS = {"display": "none pane all status_line price_scale data_window", "color": "white gray red lime yellow orange aqua navy purple green blue teal silver black maroon olive fuchsia", "size": "tiny small normal large huge auto",
          "position": "top_right top_left top_center middle_left middle_center middle_right bottom_left bottom_center bottom_right",
          "label": "style_label_up style_label_down style_none", "plot": "style_linebr style_line", "text": "align_left align_center align_right align_top align_bottom"}
 
@@ -573,7 +582,7 @@ class Gen:
         if k == "attr":
             n = self.dotted(a)
             if n in VALUES:
-                return "string" if VALUES[n].startswith("'") else "bool" if n in ("timeframe.isminutes", "barstate.islast", "barstate.isconfirmed") else "int"
+                return "string" if VALUES[n].startswith("'") else "bool" if n in ("timeframe.isminutes", "barstate.islast", "barstate.isconfirmed", "barstate.isfirst") else "int"
             if n and n.split(".")[0] in WORDS and n.split(".")[1] in WORDS[n.split(".")[0]].split() and self.lookup(n.split(".")[0]) is None:
                 return "color" if n.startswith("color.") else "string"
             t = self.typ(a[1], no)
@@ -931,8 +940,10 @@ def translate(text):
     src += [f"        h__{n}[0] = v_{n}" for n in hist]
     src.append("    return {" + ", ".join(f"'{n}': v_{n}" for n in gl) + "}")
     for i, x in enumerate(src):                                    # every closed trade, not only the last 30
-        if x.startswith("    def f_f_log("):
+        if x.startswith("    def f_f_log(") and len(g.funcs["f_log"]["args"]) > 1:
             src[i] = x + "\n        TRADES.append((" + ", ".join("v_" + a for a, _ in g.funcs["f_log"]["args"][1:]) + "))"
+        if x.startswith("    def f_f_done("):                      # the friend's indicator (round 70): every account's closed trade
+            src[i] = x + "\n        TRADES.append((B.time, v_k, v_tKind[v_k], v_tSide[v_k], v_tN[v_k], v_tEnt[v_k], v_tStp[v_k], v_tTgt[v_k], v_px, v_why, v_tBe[v_k]))"
     return "\n".join(src), g
 
 
@@ -983,7 +994,7 @@ class Runtime:
         store = {}
 
         def g(*a, **k):
-            t = k.get("title", a[1] if len(a) > 1 else None)
+            t = (k.get("title", a[1] if len(a) > 1 else None), k.get("group"))
             if t not in store:
                 store[t] = f(*a, **k)
             return store[t]
@@ -1058,27 +1069,27 @@ class Runtime:
 
     @staticmethod
     def hour(t, tz):
-        return ny_minutes(t) % 1440 // 60
+        return local(t, tz) % 1440 // 60
 
     @staticmethod
     def minute(t, tz):
-        return ny_minutes(t) % 60
+        return local(t, tz) % 60
 
     @staticmethod
     def year(t, tz):
-        return _DAY[ny_minutes(t) // 1440][0]
+        return _DAY[local(t, tz) // 1440][0]
 
     @staticmethod
     def month(t, tz):
-        return _DAY[ny_minutes(t) // 1440][1]
+        return _DAY[local(t, tz) // 1440][1]
 
     @staticmethod
     def dayofmonth(t, tz):
-        return _DAY[ny_minutes(t) // 1440][2]
+        return _DAY[local(t, tz) // 1440][2]
 
     @staticmethod
     def dayofweek(t, tz):
-        return _DAY[ny_minutes(t) // 1440][3]
+        return _DAY[local(t, tz) // 1440][3]
 
     # drawing: kept as data
     def colnew(self, c, t):
@@ -1189,6 +1200,7 @@ def translate_function(text, fn):
     for a, b in zip(heads, heads[1:]):
         funs += L[a:b]
     gl = [x for x in L[1:heads[0]]]
+    gl += [f"    v_{q[4]} = {q[5][1]!r}" for q in g.tree if q[0] == "decl" and not q[2] and q[5][0] in ("str", "num", "bool")]           # constants the function reads
     return compile("\n".join(["def only(R, B, ST, N):"] + gl + ["    out = []"] + funs + ["    for i in range(N):", "        R.step(i)", f"        out.append(f_{fn}())", "    return out"]), fn, "exec")
 
 

@@ -1,0 +1,13 @@
+Dec 2019 - Nov 2022, the full edge, 776 sessions, 2,000 histories, 1-minute bars, $1.00 a contract
+                              pay 1  pay 2  typical  average    loss  evals  passed  days paid once payouts   average against NOW
+  NOW                            44     63    6,085    7,142    8.8%   19.0   40.5%   7.0     48.6%    9.59
+  MORNING                        55     82    2,542    4,462   18.9%   19.0   46.1%   7.9     42.9%    7.40     -38%   -2,679 (+-135)
+  MORNING-E                      54     77    4,430    6,087   16.7%   19.0   46.0%   7.9     39.3%    8.50     -15%   -1,055 (+-121)
+  MORNING-F                      47     71    2,980    4,525   14.1%   19.0   40.5%   7.0     47.8%    7.31     -37%   -2,616 (+-113)
+  MORNING, no 6:35 trade         60     80    3,436    5,432   17.1%   19.0   48.5%  10.7     49.4%    9.09     -24%   -1,709 (+-160)
+  MORNING, no 7:30 order         96    134    1,204    3,765   37.0%   19.0   42.4%  13.3     37.8%    6.11     -47%   -3,377 (+-150)
+  MORNING, stop stays put        53     89    1,426    2,393   25.7%   19.0   37.1%   5.4     36.9%    4.60     -66%   -4,749 (+-131)
+  judged MORNING: average higher NO, losing histories at most 0.5 points more NO, payout 2 not later NO -> fails here
+  judged MORNING-E: average higher NO, losing histories at most 0.5 points more NO, payout 2 not later NO -> fails here
+  judged MORNING-F: average higher NO, losing histories at most 0.5 points more NO, payout 2 not later NO -> fails here
+

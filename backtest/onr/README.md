@@ -6,6 +6,9 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 70 (Dec 31 2026): the friend's new indicator, "ONR Morning v1", for Lucid 25Ks. Its code does what it says, and the plan is simpler, but it makes 22 to 38% less than this book. It misses the rule, nothing changes.**
+  - One year at your pace, average money: $4,462 against $7,142 (Dec 2019 - Nov 2022) and $5,954 against $7,912 (Dec 2022 - Nov 2026). The difference comes from the funded accounts: this book's second contract and its open end catch the big days, the friend's $500 target doesn't. In the evaluations the two are about equal (-15% and +15%).
+  - The friend's own engine had the same order on Dec 30. Six mistakes in its code or its instructions, none of them in a trade on a 1-minute or 5-minute chart. *Round 70* below.
 - **A data error of mine, found on Dec 30 2026 by comparing the user's chart with my numbers:** Yahoo's Nasdaq bars change to the next futures contract in the middle of the session of Dec 14. That day looked 229 points smaller than it was, and the average range came out 16 points too small in everything written from Dec 15 on: 553 points after Dec 21, not 536, and 544 after Dec 30, not 527.
   - The indicator on the chart was right all along. The backtests end on Nov 20 and aren't touched. *A data error on Dec 14* below.
 - **Indicator v2.9 (Dec 30 2026): the closer stop of round 69 is in, on the user's word ("Add it"), for a funded Lucid 25K only.** A funded 25K, at Lucid and at Topstep, now skips the 3:10 PM trade without a switch. No other account's trades have changed. *Indicator v2.9* below.
@@ -714,6 +717,77 @@ sessions: 536 points after Dec 21, which is $1,073 on one MNQ. **Corrected Dec 3
 
 **Holidays:** Thursday Dec 24 is a half day (futures close at 10:15 AM PT): no drive, no first hour. Friday Dec 25 is
 closed; trading is back Sunday Dec 27 at 3 PM PT. No session on the evening of Dec 31 and none on Jan 1; back Sunday Jan 3.
+
+## Round 70: the friend's "ONR Morning v1" for Lucid 25Ks (Dec 31 2026; `PREREG_R70.md`, `r70_morning.py`, `r70_check.py`, `r70_flaws.py` → `results_mnq_dec2/results_r70/`)
+
+The user pasted the friend's new indicator and asked how it differs. Its code isn't in this repository, because it isn't ours. It is the simple plan that the friend's Claude suggested on Dec 30 (*Round 68*, "simple with 6:35"), now for up to six accounts on one panel.
+
+| | This book (v2.9) | ONR Morning v1 |
+|---|---|---|
+| Evaluation | one trade a day: 3:10 PM, else 6:35 AM | the same trades as the funded account, nothing at 3:10 PM |
+| 6:35 AM | stop 0.35, a second contract at +0.15 with both stops then at the first entry, trail 0.25, no target | one contract, stop 0.5, to the entry once 0.1 ahead, then a trail of 0.5, take-profit $500 |
+| 7:30 AM | without a 6:35 trade orders on both sides, else on its side; stop 0.25, target 0.5 | one order, only when flat and the 6:35 trade didn't reach its take-profit; without a signal on the side of the middle where the price is; stop 0.25, target 0.5 but at most $500 |
+| Two trades at once | yes | never |
+| Risk a day | $600, or the room minus $10 | the same (evaluations minus $5) |
+| Given up below | $50 of room (evaluations $50) | $75 (evaluations $50) |
+
+(Stops in average ranges. Both measure the range the same way: 543.54 points after Dec 30.)
+
+**The result (judged; one evaluation every 7 sessions, at most 19, 252 sessions, 1-minute bars, 2,000 histories a cell, before tax)**
+
+| Average money / histories below zero / payout 2 after | 2019-22, full edge | 2019-22, a quarter gone | 2022-26, full edge | 2022-26, a quarter gone |
+|---|---|---|---|---|
+| This book | $7,142 / 8.8% / 63 | $4,331 / 18.6% / 81 | $7,912 / 6.8% / 59 | $5,358 / 11.7% / 69 |
+| Morning v1 everywhere | $4,462 / 18.9% / 82 | $2,755 / 27.8% / 97 | $5,954 / 11.5% / 68 | $4,178 / 17.2% / 79 |
+| ... only in evaluations | $6,087 / 16.7% / 77 | $3,636 / 26.2% / 97 | $9,060 / 6.6% / 57 | $6,302 / 12.2% / 69 |
+| ... only in funded accounts | $4,525 / 14.1% / 71 | $2,918 / 21.2% / 86 | $5,322 / 11.8% / 71 | $3,823 / 17.1% / 80 |
+
+- **None of the three passes** (it takes all four cells). Everywhere: 0 of 4. Only in funded accounts: 0 of 4. Only in evaluations: 2 of 4, both in 2022-26. Which years the friend's rules were chosen on is one of the questions to its Claude.
+- **Older years (information):** everywhere +1% in 2011-13 and -32% in 2014-19; only in evaluations +13% and -7%; only in funded accounts -9% and -33%.
+- **One funded day with the whole $1,000 of room, Dec 2019 - Nov 2026:** $55 against $32 on average. The difference is $22.5 with a standard error of $8.5 (2014-19: $25.6 and $7.4; 2011-13: $9.0 and $9.5).
+- **Other settings:** with the friend's commission of $1.34 -38% and -25%, on 5-minute bars -32% and -14%.
+- **Counted the friend's way** (*Round 69*; every start day, 2011-13 / 2014-20 / 2021-25), payout 2 and median money: this book 77 / 77 / 77 and $9,404 / $7,924 / $6,893, Morning v1 83 / 90 / 94 and $5,929 / $5,395 / $4,481. The friend's engine had 82 / 74 / 69 and $7,140 / $8,980 / $7,206 against 85 / 81 / 92 and $6,145 / $5,435 / $4,735 for the same two plans on Dec 30.
+
+**Moving the stop by hand (information).** Both plans need somebody who moves a stop to the entry. In the friend's plan that moment comes on 87 to 89% of the 6:35 trades, half of the time within 5 to 8 minutes, 9 times of 10 within 48 to 86.
+
+| Average money, stop moved ... | 2019-22 | 2022-26 | 2011-13 | 2014-19 |
+|---|---|---|---|---|
+| Morning v1, at once | $4,521 | $5,832 | $6,099 | $5,424 |
+| ... 1 or 2 minutes late | $4,416 / $4,445 | $6,733 / $6,472 | $5,896 / $5,636 | $5,385 / $4,927 |
+| ... 5 or 10 minutes late | $3,339 / $1,938 | $5,236 / $5,439 | $4,750 / $5,316 | $4,422 / $4,365 |
+| ... never | $2,393 | $4,098 | $3,869 | $3,653 |
+| This book, at once | $7,142 | $7,911 | $6,498 | $7,978 |
+| ... 5 or 10 minutes late | $6,508 / $6,101 | $7,675 / $7,411 | $6,285 / $6,246 | $7,866 / $7,729 |
+| ... never | $5,306 | $6,782 | $5,603 | $7,256 |
+
+- "A minute or two late is fine", as the friend's header says, holds. Ten minutes doesn't. This book loses less, because its trail runs on the platform without anybody.
+- The friend's trail after the stop has been moved makes no difference (within 2% in all four periods), whether it runs all the time, only when an alert names it, or never. It could go.
+- Neither of its two trades carries the plan in every period: without the 6:35 trade it makes +22% / -9% / +43% / -39%, without the 7:30 order -16% / -37% / -51% / +33% (2019-22 / 2022-26 / 2011-13 / 2014-19).
+
+**Mistakes found in it, each one confirmed by running its code** (`r70_flaws.py`; 1-minute and 5-minute bars since Nov 2018)
+1. **A lost alert.** If the price gets 0.1 of the range ahead in the last bar before 7:30, the 7:30 alert ("still in, no order") replaces "MOVE THE STOP TO YOUR ENTRY". On a 5-minute chart 18 of 1,268 times (two more at 1:00 PM, where it doesn't matter), on a 1-minute chart 1 of 1,269.
+2. **The words and the code differ.** If the price is already back behind the entry, the text says to leave the stop where it is; the code gets out at the next bar's open. On a 1-minute chart 19 of 1,497 trades, on a 5-minute chart 117 of 1,498. In money it makes no difference.
+3. **Good Friday isn't in its calendar.** On the evening of Mar 25 2027 the panel says "tomorrow 6:35 AM", and CME is closed that day. Its half days are the same as here, 183 from 2011 to 2031.
+4. **Charts of 2, 3 and 4 minutes give other trades.** 6:35 isn't the end of a bar there, so the signal comes at 6:36: another one on 407 of 1,961 days. On a 4-minute chart the bar with the 6:30 open is missed: 853 days and 37% less money. Only 1 and 5 minutes work.
+5. **A balance typed between the two trades counts the loss twice.** The tooltip says to update it "after the trade has closed". For an account with $700 of room, whose 6:35 trade lost and which had a 7:30 order, the order disappeared on 6 of 22 days. It should say: after 1:00 PM.
+6. **No warning on a late chart.** With TradingView's free data the 6:35 signal arrives at 6:45 and looks as if it were on time.
+- The text as pasted has 3,989 hard spaces (from the app it was copied out of). TradingView may refuse them; the file itself is probably clean.
+
+**Worth taking from it:** all accounts on one panel, each with its own size, stop, target and room. Here every account needs its own copy of the indicator.
+
+**Checks**
+- The friend's own code, run bar by bar (`pine_run.py`, which now also reads what that file uses), against its rules written a second time in plain Python: 29,250 trades on 5-minute bars and 17,284 on 1-minute bars, fresh and random accounts, 0 days differ. Twelve rules changed one at a time: every change is noticed.
+- The fast version against plain Python: 3,744 trades with slippage, late stops and the three trails, 0 days differ. Whole years of evaluations, funded accounts and payouts: 384, 0 differ, for all four ways.
+- A mistake of mine on the way: the first run of the late stops had the same result for 0 to 10 minutes in the newer years, because a "not yet" marker was smaller than the bar numbers there. Fixed, and the delay is part of the plain check since then.
+- Both plans in one person's accounts would never have held opposite positions (Nov 2018 - Nov 2026), so Lucid's rule against hedging across accounts isn't touched.
+
+```bash
+ONR_OD_K=0.05 python3 -I r70_morning.py R59_DATA_DIR OUT.txt judged0        # judged0-3, old0-1, comm0-1, bars0-1, late0-3, friend, days
+ONR_OD_K=0.05 python3 -I r70_check.py pine DATA_DIR FRIENDS_FILE.pine OUT.txt 0/4        # with R59_DATA_DIR: 1-minute bars
+ONR_OD_K=0.05 python3 -I r70_check.py fast R59_DATA_DIR OUT.txt
+ONR_OD_K=0.05 python3 -I r70_check.py business R59_DATA_DIR OUT.txt 0/4
+ONR_OD_K=0.05 python3 -I r70_flaws.py chart R59_DATA_DIR FRIENDS_FILE.pine OUT_DIR 5 0/4        # then: frames OUT_DIR, rest R59_DATA_DIR FRIENDS_FILE.pine OUT_DIR DATA_DIR
+```
 
 ## Round 69: a closer stop instead of no trade (Dec 30 2026; `PREREG_R69.md`, `r69_closer.py`, `r69_check.py` → `results_mnq_dec2/results_r69/`)
 

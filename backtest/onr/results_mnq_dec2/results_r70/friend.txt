@@ -1,0 +1,5 @@
+counted the friend's way, every start day, 2011-13 / 2014-20 / 2021-25, 1-minute bars: median session of payout 2; median money after 252 sessions; average money; evaluations that pass; funded accounts paid within the 12 months
+  this book, closer stop of 10 points (r69_gap's row) 77 / 78 / 77; $9,404 / $7,881 / $6,889; $10,982 / $7,918 / $8,383; 48 / 44 / 42%; 54 / 49 / 51%
+  this book since v2.9 (19 points)                    77 / 77 / 77; $9,404 / $7,924 / $6,893; $10,771 / $7,920 / $8,385; 48 / 44 / 42%; 54 / 51 / 51%
+  ONR Morning v1                                      83 / 90 / 94; $5,929 / $5,395 / $4,481; $8,762 / $5,652 / $5,356; 51 / 46 / 48%; 58 / 50 / 45%
+  ONR Morning v1 without the 6:35 trade               77 / 163 / 115; $7,556 / $1,322 / $4,919; $8,176 / $2,545 / $5,821; 56 / 48 / 48%; 67 / 36 / 52%

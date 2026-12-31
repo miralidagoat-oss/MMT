@@ -1,0 +1,16 @@
+one full day of a funded Lucid 25K with all of its $1,000 of room, 1 MNQ, 1-minute bars: average result, its standard error, how much a day varies, days that lose $300 or more, days that win $100 or more
+  2011-13              this book       708 days: $ +38.7 (+-12.6), varies by $335, 6% lose $300 or more, 31% win $100 or more, best $2,100
+  2011-13              ONR Morning v1  708 days: $ +29.7 (+-9.3), varies by $247, 8% lose $300 or more, 29% win $100 or more, best $499
+  2011-13              the difference: $+9.0 a day (+-9.5), t = 0.9
+  2014-19              this book       1471 days: $ +46.2 (+-10.1), varies by $388, 7% lose $300 or more, 30% win $100 or more, best $2,847
+  2014-19              ONR Morning v1  1471 days: $ +20.5 (+-6.0), varies by $229, 6% lose $300 or more, 25% win $100 or more, best $499
+  2014-19              the difference: $+25.6 a day (+-7.4), t = 3.5
+  Dec 2019 - Nov 2022  this book       751 days: $ +59.7 (+-18.4), varies by $505, 17% lose $300 or more, 32% win $100 or more, best $3,513
+  Dec 2019 - Nov 2022  ONR Morning v1  751 days: $ +33.4 (+-12.1), varies by $331, 18% lose $300 or more, 33% win $100 or more, best $499
+  Dec 2019 - Nov 2022  the difference: $+26.3 a day (+-14.5), t = 1.8
+  Dec 2022 - Nov 2026  this book       989 days: $ +51.3 (+-13.0), varies by $409, 8% lose $300 or more, 32% win $100 or more, best $2,651
+  Dec 2022 - Nov 2026  ONR Morning v1  989 days: $ +31.6 (+-8.4), varies by $264, 9% lose $300 or more, 29% win $100 or more, best $499
+  Dec 2022 - Nov 2026  the difference: $+19.7 a day (+-10.1), t = 1.9
+  Dec 2019 - Nov 2026  this book       1740 days: $ +54.9 (+-10.9), varies by $453, 12% lose $300 or more, 32% win $100 or more, best $3,513
+  Dec 2019 - Nov 2026  ONR Morning v1  1740 days: $ +32.4 (+-7.1), varies by $295, 13% lose $300 or more, 30% win $100 or more, best $499
+  Dec 2019 - Nov 2026  the difference: $+22.5 a day (+-8.5), t = 2.6

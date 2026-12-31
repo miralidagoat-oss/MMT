@@ -1,0 +1,39 @@
+1-minute chart, part 0/4: the stop has to go to the entry 312 times, 1 without its alert: 2019-12-19T10:29
+   6:35 trades 359, out at the entry 237, 9 of them behind it (-6.0 points on average, worst -20.7)
+1-minute chart, part 1/4: the stop has to go to the entry 309 times, 0 without its alert: 
+   6:35 trades 380, out at the entry 231, 0 of them behind it (0.0 points on average, worst 0.0)
+1-minute chart, part 2/4: the stop has to go to the entry 317 times, 0 without its alert: 
+   6:35 trades 374, out at the entry 253, 3 of them behind it (-10.9 points on average, worst -18.1)
+1-minute chart, part 3/4: the stop has to go to the entry 331 times, 0 without its alert: 
+   6:35 trades 384, out at the entry 242, 7 of them behind it (-5.5 points on average, worst -8.7)
+5-minute chart, part 0/4: the stop has to go to the entry 311 times, 5 without its alert: 2019-06-12T10:25 2019-10-07T10:25 2019-11-06T10:25 2019-12-19T10:25 2020-10-14T10:25
+   6:35 trades 359, out at the entry 233, 23 of them behind it (-8.4 points on average, worst -39.4)
+5-minute chart, part 1/4: the stop has to go to the entry 310 times, 3 without its alert: 2021-06-15T10:25 2022-04-11T10:25 2022-08-31T10:25
+   6:35 trades 381, out at the entry 226, 32 of them behind it (-17.8 points on average, worst -79.3)
+5-minute chart, part 2/4: the stop has to go to the entry 317 times, 5 without its alert: 2023-01-30T10:25 2024-05-21T10:25 2024-06-10T10:25 2024-08-12T10:25 2024-10-07T10:25
+   6:35 trades 374, out at the entry 246, 24 of them behind it (-13.3 points on average, worst -36.7)
+5-minute chart, part 3/4: the stop has to go to the entry 330 times, 7 without its alert: 2024-12-09T10:25 2025-01-24T10:25 2025-04-17T10:25 2025-10-22T10:25 2026-07-01T15:55 2026-08-07T15:55 2026-10-07T10:25
+   6:35 trades 384, out at the entry 233, 38 of them behind it (-22.7 points on average, worst -149.5)
+1961 days with a trade on one of the charts, a fresh funded account every day
+1-minute chart: total $44,476; 0% of the days end more than $20 differently from the 1-minute chart; another 6:35 signal on 0 days
+2-minute chart: total $46,393; 29% of the days end more than $20 differently from the 1-minute chart; another 6:35 signal on 407 days
+3-minute chart: total $46,232; 30% of the days end more than $20 differently from the 1-minute chart; another 6:35 signal on 407 days
+4-minute chart: total $27,898; 43% of the days end more than $20 differently from the 1-minute chart; another 6:35 signal on 853 days
+5-minute chart: total $45,179; 5% of the days end more than $20 differently from the 1-minute chart; another 6:35 signal on 0 days
+The panel's next trade (New York time), the chart in a new session
+   Thursday Dec 31, evening    Next trade: Monday 6:35 AM
+   Martin Luther King Day      Next trade: tomorrow 6:35 AM
+   evening before Good Friday  Next trade: tomorrow 6:35 AM
+   Good Friday, closed all day Next trade: 6:35 AM
+   Juneteenth, observed        Next trade: Monday 6:35 AM
+   July 4, observed            Next trade: tomorrow 6:35 AM
+   day after Thanksgiving      Next trade: Monday 6:35 AM
+   Christmas, observed         Next trade: Monday 6:35 AM
+   a normal Friday             Next trade: 6:35 AM
+   half days 2011-2031: 183 there, 183 here, 0 differ
+The 6:35 bar on a chart that is on time and on one that is 10 minutes late
+   Wed 6:35 AM: 6:35 TRADE: SELL, the same on every account | TAKE IT: SELL 1 MNQ now
+   Wed 6:45 AM: 6:35 TRADE: SELL, the same on every account | IN: SELL 1 MNQ from 28047.75
+An account with $700 of room: the balance typed after the 6:35 trade, before 7:30
+   22 of 1635 days have a lost 6:35 trade and a filled 7:30 order; with the new balance the order is gone on 6: 2022-01-21 (loss $341, stop 84.75 points), 2024-08-23 (loss $369, stop 92.00 points), 2026-06-04 (loss $366, stop 91.00 points), 2026-06-10 (loss $500, stop 49.00 points), 2026-06-11 (loss $527, stop 35.75 points), 2026-07-24 (loss $418, stop 90.25 points)
+Both plans in one person's accounts, 1992 full days since Nov 26 2018: 501 without a 6:35 trade; the side the friend doesn't order fills on 132, both sides on 49; opposite positions at the same time on 0
