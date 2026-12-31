@@ -40,3 +40,21 @@ Update through 2026-12-30 (meter_update.py on the rebuilt data; constants and st
   2026-12-29   +0.010   meter  0.089   provisional (Yahoo's bars)
   2026-12-30   +1.465   meter  0.000   provisional (Yahoo's bars)
 since 2026-11-23: 27 sessions, +5.54 ADR units (+0.205 a session against +0.065); meter now 0.000 against the stop line 2.203 -> keep going
+
+Corrected in the evening of Dec 30 2026: Yahoo's NQ=F had changed to the March contract in the middle of the session of Dec 14 (283 points higher), so that day's range was 533.75 points instead of 762.75 and
+a buy at the first hour's high was filled that never was one. The sessions from Dec 14 on are computed again with that session whole in one contract (append_yahoo.py contract); the rows above are what was said before.
+
+Update through 2026-12-30 (meter_update.py on the rebuilt data; constants and stop line unchanged; the 15 saved sessions agree with the rebuilt data to 0.0035 units)
+  2026-12-14   -0.042   meter  0.321   provisional (Yahoo's bars)
+  2026-12-15   +0.199   meter  0.286   provisional (Yahoo's bars)
+  2026-12-16   -0.753   meter  0.452   provisional (Yahoo's bars)
+  2026-12-17   +3.093   meter  0.000   provisional (Yahoo's bars)
+  2026-12-18   +0.499   meter  0.000   provisional (Yahoo's bars)
+  2026-12-21   +0.000   meter  0.007   provisional (Yahoo's bars)
+  2026-12-22   +0.340   meter  0.000   provisional (Yahoo's bars)
+  2026-12-23   +0.250   meter  0.000   provisional (Yahoo's bars)
+  2026-12-24   -0.511   meter  0.115   provisional (Yahoo's bars)
+  2026-12-28   +0.176   meter  0.085   provisional (Yahoo's bars)
+  2026-12-29   +0.002   meter  0.091   provisional (Yahoo's bars)
+  2026-12-30   +1.415   meter  0.000   provisional (Yahoo's bars)
+since 2026-11-23: 27 sessions, +5.62 ADR units (+0.208 a session against +0.065); meter now 0.000 against the stop line 2.203 -> keep going

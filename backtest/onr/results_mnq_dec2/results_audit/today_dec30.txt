@@ -1,18 +1,19 @@
-after the session of 2026-12-30: the average range of the last 14 full sessions is 527.18 points ($1,054 at 1 MNQ)
-contracts a leg on a funded 25K: max(1, round(350 / 527)) = 1
-risk a trade: overnight $527, drive $369, first hour (IB) $264
-in points: overnight stop 264; drive stop 185, second contract at +79, trail 132; IB stop 132, target 264; the drive needs a first 5 minutes of 26
-  overnight + drive: $896 -> does not fit a $600 day
-  overnight + first hour (IB): $791 -> does not fit a $600 day
-  drive + first hour (IB): $633 -> does not fit a $600 day
-  overnight + drive + first hour (IB): $1,160 -> does not fit a $600 day
+after the session of 2026-12-30: the average range of the last 14 full sessions is 543.54 points ($1,087 at 1 MNQ)
+contracts a leg on a funded 25K: max(1, round(350 / 544)) = 1
+risk a trade: overnight $544, drive $380, first hour (IB) $272
+in points: overnight stop 272; drive stop 190, second contract at +82, trail 136; IB stop 136, target 272; the drive needs a first 5 minutes of 27
+  overnight + drive: $924 -> does not fit a $600 day
+  overnight + first hour (IB): $815 -> does not fit a $600 day
+  drive + first hour (IB): $652 -> does not fit a $600 day
+  overnight + drive + first hour (IB): $1,196 -> does not fit a $600 day
 largest range (whole points, 1 contract a leg) at which they fit $600: overnight alone 600, drive alone 857, drive + IB 500, overnight + IB 400, overnight + drive 352, all three 272
 under 233.3 points a leg is 2 contracts or more, and the sums rise with them
 overnight signals (score of the S&P's session, at least 0.7187 in size to trade; the trade enters that evening, a Friday's on Sunday):
   2026-12-18: score -0.606 -> none
-  2026-12-21: score -0.842 -> SELL; range 536, risk $536 -> fits a fresh funded 25K; made +823.50 at 1 MNQ (out at 09:30)
+  2026-12-21: score -0.842 -> SELL; range 553, risk $553 -> fits a fresh funded 25K; made +823.50 at 1 MNQ (out at 09:30)
   2026-12-22: score -0.479 -> none
-  2026-12-23: score -0.727 -> SELL; range 532, risk $532 -> fits a fresh funded 25K; made -116.00 at 1 MNQ (out at 09:30)
-  2026-12-28: score -0.817 -> SELL; range 518, risk $518 -> fits a fresh funded 25K; made +182.00 at 1 MNQ (out at 09:30)
+  2026-12-23: score -0.727 -> SELL; range 548, risk $548 -> fits a fresh funded 25K; made -116.00 at 1 MNQ (out at 09:30)
+  2026-12-28: score -0.817 -> SELL; range 535, risk $535 -> fits a fresh funded 25K; made +182.00 at 1 MNQ (out at 09:30)
   2026-12-29: score -0.448 -> none
   2026-12-30: score +0.016 -> none
+(corrected in the evening of Dec 30: the session of Dec 14 is one contract now; before, the average range read 527.18)

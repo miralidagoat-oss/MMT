@@ -6,6 +6,8 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **A data error of mine, found on Dec 30 2026 by comparing the user's chart with my numbers:** Yahoo's Nasdaq bars change to the next futures contract in the middle of the session of Dec 14. That day looked 229 points smaller than it was, and the average range came out 16 points too small in everything written from Dec 15 on: 553 points after Dec 21, not 536, and 544 after Dec 30, not 527.
+  - The indicator on the chart was right all along. The backtests end on Nov 20 and aren't touched. *A data error on Dec 14* below.
 - **Indicator v2.9 (Dec 30 2026): the closer stop of round 69 is in, on the user's word ("Add it"), for a funded Lucid 25K only.** A funded 25K, at Lucid and at Topstep, now skips the 3:10 PM trade without a switch. No other account's trades have changed. *Indicator v2.9* below.
   - Every trade, every row of the panel and every instruction was checked against a second calculation: 61,829 trades of 31 settings and 42,483 comparisons of the panel, 0 differ.
 - **Round 69 (Dec 30 2026): a closer stop instead of no trade in a funded Lucid 25K passes. In the indicator since v2.9.**
@@ -90,13 +92,13 @@ futures, including several Lucid accounts side by side.
     (2017-19), where 1.05 was needed.
   - Funded accounts: the drive was weaker in pullbacks in all four periods, but not clearly (t +1.18, where 2.0 was
     needed). On your MNQ file it still made money in them.
-- **The broken-meter (updated Dec 21 2026): 0.3% of the way to its stop line, so keep going.**
+- **The broken-meter (updated Dec 30 2026): at 0 of 2.203, so keep going.**
   - It watches the book's daily result and updates after every session. Its stop line is set so a working strategy
     trips it only once every 5 years.
   - If the edge were gone, it would most likely trip within about 8 months (median 177 sessions). If the strategy had
     turned into a loser, within about 4 months (median 87).
-  - Since Nov 20 the book made +3.78 ADR units in 21 sessions (+0.180 a session, against +0.065 in the backtest). Dec 17
-    alone was +3.17 of that.
+  - Since Nov 20 the book made +5.62 ADR units in 27 sessions (+0.208 a session, against +0.065 in the backtest). Dec 17
+    alone was +3.09 of that.
 - **Round 56 (Dec 14 2026): sorting ONR's trades by signal strength changes nothing.**
   - Only the overnight trade's edge grows with its signal. The strong third beats the weak third in all four periods
     (t +2.52); the drive and the IB don't.
@@ -563,8 +565,8 @@ Some things I told you in chat since Dec 14, some website text and two firm rule
 | What I said | What is right |
 |---|---|
 | Place a buy and a sell stop at 7:30 AM every funded day (the first-hour breakout, "IB") | Both sides only when there was no 09:35 drive. On a drive day only the drive's side, and only if it still fits the day's $600 |
-| The funded account takes the drive on every drive day, and the first-hour trade too | On a fresh Lucid 25K at today's range (536 points a day) only **one** trade a day fits: the overnight trade if there is a signal, else the drive, else the first-hour orders |
-| The overnight trade is over the funded $600 budget "on most nights" right now | True for the sessions of Nov 23 to Dec 14, so through the evening of Sunday Dec 13 (range 629-770 points). Wrong on the day I said it (553 points, $553 of risk). The funded chart should show BUY on the evenings of Dec 14, 15 and 16 and SELL on Dec 21. If it doesn't, an input is off (see *Your trading day*) |
+| The funded account takes the drive on every drive day, and the first-hour trade too | On a fresh Lucid 25K at today's range (553 points a day; written as 536 until Dec 30) only **one** trade a day fits: the overnight trade if there is a signal, else the drive, else the first-hour orders |
+| The overnight trade is over the funded $600 budget "on most nights" right now | True for the sessions of Nov 23 to Dec 14, so through the evening of Sunday Dec 13 (range 629-770 points). Wrong on the day I said it (569 points, $569 of risk; written as 553 until Dec 30). The funded chart should show BUY on the evenings of Dec 14, 15 and 16 and SELL on Dec 21. If it doesn't, an input is off (see *Your trading day*) |
 | An entry that is minutes late: skip it | Up to 15 minutes late in the morning (an hour at 3:10 PM) take it at the market price, with the stop and the target measured from your own fill. After half an hour in the morning, skip it (found on Dec 23, see *Round 64*) |
 | Rest the pyramid's second contract as a stop order | Fine, but cancel it if the first contract is stopped. Once it fills, the stop covers both contracts, and the 0.25 ADR trail runs from the first entry on, not from the add |
 
@@ -577,7 +579,7 @@ Some things I told you in chat since Dec 14, some website text and two firm rule
 | The plan's worst tenth after 3 years: about $124,000 (more in older sections) | Far too rosy. The 205 starts overlap, so they are really one seven-year path. On 2,000 histories reshuffled in blocks of 20 real sessions: typical 3 years $186,987, worst tenth **$23,248**, broke 4.8% |
 | Topstep's 5 funded accounts and 5 Combines make $69,077 a year (the website's front page) | Since Dec 16 it can't be bought like that any more: see *Topstep's new rules* |
 | Topstep's call-up to a live account can't be declined | Since Dec 17 you choose between Live, a final payout to a brokerage and a final payout in cash. All funded accounts there still close at once |
-| The broken-meter "has been drifting down" | I hadn't run it. It stood at 0.505 on Dec 16, fell to 0 on Dec 17 and is at 0.007 of 2.203 now |
+| The broken-meter "has been drifting down" | I hadn't run it. It stood at 0.452 on Dec 16, fell to 0 on Dec 17 and has stayed near it |
 | A day like Dec 17's drive | One as big comes once a year (7 in 7 years), 80% as big 2.9 times a year, half as big 11.4 times a year. Those 11 days make 182% of the drive's profit; all other drives together lose |
 | The 3-year figures of rounds 60 to 62 as first written (the morning of Dec 22, also on the first Scaling page) | Each random history stopped 7 trading days before its 36 months were over (770 days instead of 777), so they were mostly 1 to 3% too low, at most 8%. Rerun in full: every verdict is the same. Year 1, year 2, the ten years and the 205 real starts weren't touched |
 | Round 60: with a $1,000 limit on your own money, a typical 3 years make $114,855 and 23.9% of the histories end with a loss | $119,977 and 21.8%. Once your own money was used up, the simulated business bought nothing until it had $2,000, even with a payout in hand. Every figure for a limit up to $3,000 is rerun; the advice is the same (round 63) |
@@ -635,21 +637,31 @@ optimistic, and Topstep changed its rules. One change after another:
 
 **Checks:** every published figure above comes out again (the last two rows are from rounds 66 and 67, checked there). Six of the plans were run on 40 histories each with the second version in plain Python: 0 of 240 differ.
 
+## A data error on Dec 14 2026 (found Dec 30 2026; `append_yahoo.py contract`, `range_check.py` → `results_mnq_dec2/results_audit/range_check.txt`)
+
+The user sent a screenshot of the chart with v2.9. The trades were the same as mine, but its +$530 and its last trailing stop of 27,763.24 only fit an average range of 531 points on Dec 30, and I had 514.
+
+- **The cause:** the bars after the user's files come from Yahoo's NQ=F. That symbol changed from the December to the March contract between 11:15 and 11:30 New York time on Dec 14, 283 points higher, in a bar in which the market fell. The day's range came out at 533.75 points; in one contract it was 762.75.
+- **What was wrong because of it:** the average range of the sessions after it, by 16 points: 536 → 553 after Dec 21, 527 → 544 after Dec 30, and every stop, trigger and risk that I gave from it, 3% too small. The broken-meter's Dec 14 had a first-hour trade that never happened: +5.54 → +5.62 ADR units since Nov 23.
+- **What wasn't:** the indicator on the user's chart, the S&P 500 scores (that series was joined correctly), and every backtest and plan, which end on Nov 20. The runs "at today's range" of 536 points (rounds 64, 68 and 69) were for information and weren't rerun.
+- **The repair:** the whole session of Dec 14 comes from the March contract's own bars now. `append_yahoo.py contract` does this for every such session and then compares each new day's range with the index's.
+- **The same check for every day since 2010:** in the 5-minute file (1,761 days since Dec 2019) only Dec 14 was too small by more than 10%; Mar 9 2020 and Jul 21 2025 are larger than the index's day. In the 1-minute history 22 of 3,990 days are off, 9 of them on quarterly expiry Fridays and none in 2021 to 2024; I haven't looked into them one by one.
+
 ## A funded Lucid 25K's day since Dec 30 2026 (`today_plan.py`, `funded_day.py`, `funded_day_closer.py` → `results_mnq_dec2/results_audit/today_dec30.txt`, `funded_day_skip.txt`, `funded_day_closer.txt`)
 
-The numbers are for the average range after Dec 30: 527 points, $1,054 on one MNQ. The indicator's row "Size and stops now" has the current ones. Times are Pacific.
+The numbers are for the average range after Dec 30: 544 points, $1,087 on one MNQ (corrected in the evening of Dec 30; 527 before). The indicator's row "Size and stops now" has the current ones. Times are Pacific.
 
-| Time | What | At a range of 527 points, 1 MNQ |
+| Time | What | At a range of 544 points, 1 MNQ |
 |---|---|---|
-| 6:35 AM | The drive, if the price is at least 0.05 of the range away from the 6:30 open: with it, stop 0.35, a second contract at +0.15 with the stop then at the first entry, from 6:40 on a trail 0.25 behind the best price, out at 1:00 PM | needs 26.5 points; stop 185 points = $369, add at +79, trail 132 |
-| 7:30 AM | The first hour's orders one tick outside its high and low. Without a drive on both sides, one cancels the other; after a drive only on its side | stop 132 points = $264, target 264; after a drive stop 115 points = $230 |
+| 6:35 AM | The drive, if the price is at least 0.05 of the range away from the 6:30 open: with it, stop 0.35, a second contract at +0.15 with the stop then at the first entry, from 6:40 on a trail 0.25 behind the best price, out at 1:00 PM | needs 27.25 points; stop 190 points = $380, add at +82, trail 136 |
+| 7:30 AM | The first hour's orders one tick outside its high and low. Without a drive on both sides, one cancels the other; after a drive only on its side | stop 136 points = $272, target 272; after a drive stop 109 points = $219 |
 | 10:00 AM | Cancel the orders that haven't filled | |
 | 1:00 PM | Everything out | |
 | 3:10 PM | Nothing (*Round 68*) | |
 
-- **The closer stop (*Round 69*):** a stop that doesn't fit into what is left of the day's $600 goes as close as it has to, 19 points at least. After a drive at this range $231 is left, so the 7:30 order's stop is 115 points instead of 132. The day's money is the cushion minus $10 once the cushion is under $610.
+- **The closer stop (*Round 69*):** a stop that doesn't fit into what is left of the day's $600 goes as close as it has to, 19 points at least. After a drive at this range $220 is left, so the 7:30 order's stop is 109 points instead of 136. The day's money is the cushion minus $10 once the cushion is under $610.
 - **The account is traded down to a cushion of $50,** not $200. Below it: stop, the next evaluation that passes takes its place.
-- **A day can cost the whole $600.** Without the closer stop most days risked one trade, $369 at this range.
+- **A day can cost the whole $600.** Without the closer stop most days risked one trade, $380 at this range.
 - **In the indicator (v2.9):** set Phase to FUNDED, the rest is automatic. An evaluation still takes the 3:10 PM trade.
 - Over the backtest such an account took 1.21 trades a day, and 1.27 with a range of 500-600 points. 53% of them pay at least once, 47% never do, 16% pay all four times. On average $931 is yours, and half are over within 25 sessions.
   Without the closer stop, on the same 1-minute bars: 1.20 and 0.62 trades a day, 47% paid at least once, 12% all four times, $754, 20 sessions (`funded_day_closer.py`; 134 of the accounts checked in plain Python, 0 differ).
@@ -659,7 +671,7 @@ The numbers are for the average range after Dec 30: 527 points, $1,054 on one MN
 ## Your trading day, in Pacific time (Dec 22 2026; `today_plan.py` → `results_mnq_dec2/results_audit/today.txt`)
 
 Checked line by line against the indicator's code (`onr_book.pine`, v2.7.6 and v2.8: the same trades). ADR = the average range of the last 14 full
-sessions: 536 points after Dec 21, which is $1,073 on one MNQ. The row "Size and stops now" shows these distances for the account on the chart.
+sessions: 536 points after Dec 21, which is $1,073 on one MNQ. **Corrected Dec 30 2026: it was 553 points; every distance and risk in this section is 3% too small** (*A data error on Dec 14*). The row "Size and stops now" shows these distances for the account on the chart.
 
 **An evaluation (Lucid 25K), at most one trade a day:**
 
@@ -726,7 +738,7 @@ One new Lucid 25K evaluation at the start, then one every 7 sessions (at most 19
 - **Older years, information:** 2011-13 +11%, 2014-19 +22%. **Every range at 536 points:** +40% / +23%, because at that range many trades don't fit.
 - **5-minute bars, information:** −2% / +7%. They count a close stop as hit too often: the first hour's trade with a stop of 60 points is "stopped" in the very bar it is filled in 23.4% of the time, on 1-minute bars 3.2% (the price was there before the entry).
   This was first read as "it needs clean fills". That was wrong: worse fills hardly change the gain, see below.
-- **In practice:** after a 6:35 trade at a range of 527 points, $231 of the $600 is left, so the 7:30 order gets a stop of 115 points instead of 132. With a cushion of $300 the drive's stop is 144.5 points instead of 185.
+- **In practice:** after a 6:35 trade at a range of 544 points, $220 of the $600 is left, so the 7:30 order gets a stop of 109 points instead of 136. With a cushion of $300 the drive's stop is 144.5 points instead of 190.
 - **Not part of it:** the bigger accounts, Topstep, the three-year plan. The user said not now first and "Add it" later on Dec 30: it is in the indicator since v2.9, for a funded Lucid 25K only.
 - **The smallest stop is 19 points in the indicator,** 10 in the test. With a cushion of $50 one MNQ still gets 19.5, so nothing is lost: +12% / +11% / +14% / +11% in the four cells above, the same as with 10, 20 or 30 points (`r69_least.py` → `least.txt`).
 
@@ -782,7 +794,7 @@ At your pace, on round 69's own histories (Dec 2019 - Nov 2022 / Dec 2022 - Nov 
 **What the panel says differently**
 - "Next step", "Last instruction", "Size and stops now" and "Open now" are the first rows, and every one has exact points, also for the first hour after a drive. Times are Pacific, in the list of trades too.
 - An order on a bar that has not closed yet says "WAIT until this bar has closed, it can still change". Before, the drive's BUY or SELL showed from 6:30 on as if it were final.
-- The drive's trigger is shown in full ticks: 26.50 points where 0.05 of the range is 26.36. Until v2.8.1 it said 26.25, which is too little.
+- The drive's trigger is shown in full ticks, rounded up: 26.50 points where 0.05 of the range is 26.36. Until v2.8.1 it was rounded to the nearest tick (26.25 there), which can be a tick too small.
 - "Last instruction" starts empty at 3:00 PM PT. Until v2.8.1 it still showed the day before, with its prices.
 - On a late chart the panel no longer names 7:30 orders on an evaluation, or trades on half days.
 - An evaluation's "day's money" is the sum its stop really uses (up to $5 more than shown before, once the cushion is under $610).
@@ -3358,10 +3370,9 @@ tell "as backtested" from "no edge" with 90% confidence either way:
 | the edge is gone (every day lower by the average day) | 177 (about 8 months) | 405 |
 | the strategy has turned into a loser (every day lower by twice the average day) | 87 (about 4 months) | 154 |
 
-**Now (Nov 23 to Dec 21, 21 sessions; Dec 11 to 21 from Yahoo's bars, provisional; `meter_update.py`):**
-- The book made +3.78 ADR units: +0.180 a session, against +0.065 in the backtest. +3.17 of it came on Dec 17.
-- The meter stood at 0.375 on Dec 14 and 0.505 on Dec 16, fell to 0 on Dec 17 and is at 0.007 now, 0.3% of the way to the
-  line, so keep going.
+**Now (Nov 23 to Dec 30, 27 sessions; from Dec 11 on Yahoo's bars, provisional; `meter_update.py`):**
+- The book made +5.62 ADR units: +0.208 a session, against +0.065 in the backtest. +3.09 of it came on Dec 17.
+- The meter stood at 0.321 on Dec 14 and 0.452 on Dec 16, fell to 0 on Dec 17 and is at 0 again after Dec 30, so keep going. (Until the evening of Dec 30 the session of Dec 14 had two contracts in it: 0.375, 0.505 and +5.54 were said before.)
 - The evaluation's 16 trades to Dec 14 lost $2,219. The three since then made +$1,227 (Dec 15 to 17; no trade on Dec 18
   and 21).
 
@@ -4600,9 +4611,15 @@ ONR_OD_K=0.05 python3 -I r21_evals.py rawcheck MNQ_DIR results_mnq_dec2/results_
 ONR_OD_K=0.05 python3 -I r21_check.py MNQ_DIR NQ1719_DIR results_mnq_dec2/results_r21
 ```
 
+## Website v47: the numbers with Dec 14 in one contract (Dec 30 2026, night; `site_v47.py` → `results_mnq_dec2/results_site_v47/`, `site_v47/`)
+
+- **Today:** the range after Dec 30 (544 points), every distance and risk that follows from it, the risk of the last signals, the strategy's result since Nov 23 (+5.62), the calculator's default, and pictures of the page taken again. It says that the indicator's panel is right when the two differ.
+- **Research:** the data error under the corrections, and four corrections that quoted a number from it. **Indicator:** one sentence about the old rounding.
+- **Checked:** 39 page views in the real viewer without an error, the calculator 11,088 settings, 0 differ, and 3 files and 102 records read back after publishing, 0 differ.
+
 ## Website v46: the closer stop and indicator v2.9 (Dec 30 2026, evening; `site_v46.py` → `results_mnq_dec2/results_site_v46/`, `site_v46/`)
 
-- **Today:** up to two trades a day on the funded Lucid 25K, with the first hour's stop after a drive; the drive's trigger in full ticks (26.5 points); the figures of such an account (`funded_day_closer.txt`); the calculator with the closer stop; which inputs to check.
+- **Today:** up to two trades a day on the funded Lucid 25K, with the first hour's stop after a drive; the drive's trigger in full ticks; the figures of such an account (`funded_day_closer.txt`); the calculator with the closer stop; which inputs to check.
 - **Indicator:** v2.9 with its whole code, how to put it over v2.8 or v2.8.1, its inputs and rows, what was wrong in v2.8.1, the alarm's levels of the two 25K accounts.
 - **Research:** the closer stop is in, and what it costs; round 69; four corrections. **Your plan:** says that its figures count neither of Dec 30's changes. **Pictures:** these four pages taken again.
 
