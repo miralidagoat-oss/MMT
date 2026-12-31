@@ -794,7 +794,7 @@ At your pace, on round 69's own histories (Dec 2019 - Nov 2022 / Dec 2022 - Nov 
 - 61,829 trades of 31 settings against the backtest, 0 days differ, 48 orders with a closer stop among them (its paths walked bar by bar in plain Python, `r69_check.py`); 800 random accounts, 4,197 trades, 0 days differ, 507 orders with a closer stop among them.
 - The panel against a second calculation: 42,483 comparisons, 0 differ. New: "Last instruction", its alert and "Open now" word for word after 3:10 PM, 6:35 and 7:30 AM of real sessions, also with the bar still forming. "Next step" at 2,400 moments of real sessions names exactly the trades the code itself took that day.
 - Sixteen mistakes planted one at a time (a wrong smallest stop, a forgotten commission, the overnight trade back in, two missing words, a wrong minute ...): every one is noticed (`pine_mistakes.py`).
-- Every name exists before it is used, nothing is left over, and the second parser (pynescript) reads the whole file. **Not checked: TradingView's own compiler.**
+- Every name exists before it is used, nothing is left over, and the second parser (pynescript) reads the whole file. **TradingView's own compiler takes it too:** the user saved it there without an error.
 
 ## Indicator v2.8.1 (Dec 30 2026; `indicators/onr_book.pine`; `pine_panel.py`, `pine_check.py` → `results_mnq_dec2/results_ind281/`)
 
