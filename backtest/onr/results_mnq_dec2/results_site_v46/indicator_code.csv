@@ -1,0 +1,1231 @@
+id,code
+1,|//@version=6
+2,"|indicator(""ONR Book v2.9 - Lucid Flex / Topstep (overnight reversion, opening drive, first hour)"", shorttitle = ""ONR Book"", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)"
+3,|
+4,|// =====================================================================================================================
+5,"|// ONR BOOK v2.9 (2026-12-30). Chart: NQ1! or MNQ1!, 5 minutes (1 to 5 work), 24-hour session (ETH). Contracts are MNQ."
+6,"|// Times here are New York (ET), Pacific (PT) in brackets; the panel shows Pacific. ADR = average range of the last 14 full"
+7,"|// days, in points."
+8,|//
+9,|// INPUTS. Group 1: which account this chart shows. Group 2: that account today; update it after 1:00 PM PT and before
+10,"|// 3:10 PM PT, because sizes, stops and payouts come from it. Group 3: the step of your plan. Group 4: the live alarm"
+11,|// (at weekends). Groups 5 and 6 can stay as they are.
+12,|//
+13,"|// EVALUATION (Topstep: Combine): at most one trade a day, stop and target from the panel."
+14,"|//   18:10 (3:10 PM)  overnight, if the S&P stretch score is 0.72 or more (BUY) or -0.72 or less (SELL). Out at 09:30"
+15,|//                    (6:30 AM). Not into Thursdays and not into the first Friday of a month (08:30 news).
+16,"|//   09:35 (6:35 AM)  drive, only without an overnight trade: with the first 5 minutes if they moved 0.05 ADR or more."
+17,|//                    Out at 16:00 (1:00 PM).
+18,"|// FUNDED: in this order, while the day's money lasts ($600 per $1,000 of maximum loss, never more than the daily loss"
+19,"|// limit, less when the cushion is small). It is not freed when a trade closes."
+20,"|//   18:10 (3:10 PM)  overnight: stop 0.5 ADR, no target, out at 09:30 (6:30 AM). A funded 25K never takes it: those"
+21,"|//                    accounts made more without it (README, round 68)."
+22,"|//   09:35 (6:35 AM)  drive: stop 0.35 ADR; the same size again at +0.15 ADR, the stop then at the first entry; the stop"
+23,|//                    trails 0.25 ADR behind the best price; out at 16:00 (1:00 PM).
+24,"|//   10:30 (7:30 AM)  first hour: stop orders one tick outside its high and low until 13:00 (10:00 AM); stop 0.25 ADR,"
+25,"|//                    target 0.5 ADR, out at 16:00 (1:00 PM). Both sides without a drive, else only the drive's side."
+26,"|//   CLOSER STOP: on a funded Lucid 25K a stop that no longer fits into the day's money goes as close as it has to, 19"
+27,"|//   points at least, and the account is traded down to a cushion of $50 (round 69). Every other account skips such a"
+28,"|//   trade and stops below a cushion of $200 per $1,000 of maximum loss."
+29,|// A signal counts once its 5-minute bar has closed; until then it can still change. Half days: only the overnight trade.
+30,"|// Late? Up to an hour at 3:10 PM and up to 15 minutes at 6:35 AM still take the trade at the market price, with the same"
+31,"|// distances to stop and target. Have the 7:30 AM orders ready before 7:30; if a level has already gone, take that side at"
+32,|// the market price. On TradingView's free plan CME prices are 10 minutes late: the panel then says CHART IS LATE.
+33,|// The panel changes only when a new price or a new input arrives: on a closed market reload the chart to refresh it.
+34,|//
+35,"|// YOUR PLAN (backtest/onr/README.md, rounds 63 to 69). ""Open"" counts evaluations and funded accounts together."
+36,"|//   Lucid: one evaluation every 7 trading days until Sep 20 2027, then one as soon as a place is free. Your own money pays"
+37,"|//   until the first payout, never more than $1,000 in all. After it 30% of every payout goes aside for tax, and the rest"
+38,|//   pays whenever $90 of it is there. At most 5 open.
+39,"|//   2 Topstep 25K Static ($75) when 5 Lucid are open. 3 Lucid 50K ($88.20) when 5 Topstep are open, and from then on 5"
+40,|//   funded accounts and 5 evaluations at each firm. 4 Topstep 100K Static ($199) when 5 Lucid 50K are open. 5 Lucid 150K
+41,|//   ($226.10) when 5 Topstep 100K are open. 6 Topstep 150K Static ($279) when 5 Lucid 150K are open. Steps 3 and 4 need
+42,"|//   $3,000 left after buying, steps 5 and 6 $5,400."
+43,"|//   Payouts: a 25K account as soon as it may (5 qualifying days, $1,000). The bigger ones wait until the whole maximum"
+44,"|//   loss can stay in: Lucid 50K at $3,600, 150K at $6,850; Topstep 100K at $8,000, 150K at $10,800. Close a Lucid"
+45,|//   account after its 4th payout.
+46,"|// BACKTEST of the plan: 2,000 histories of 36 months, reshuffled from Dec 2019 - Nov 2026, after costs and 30% tax:"
+47,"|//   average $171,589, typical $175,417, 17.5% end with a loss (at most $1,000). With a quarter of the edge gone $89,656,"
+48,"|//   $60,475 and 36.1%. With the overnight trade on funded 25Ks and without the closer stop: both changes made more and"
+49,"|//   are not counted here. Simulated, not a promise."
+50,|//
+51,"|// NEW IN v2.9: the closer stop; a funded 25K skips the 3:10 PM trade by itself, without a switch; every instruction gives"
+52,|//   the exact points; the panel shows Pacific time and starts with what to do next; an order on a bar that has not closed
+53,|//   yet says WAIT; the drive's trigger is shown in full ticks; an instruction disappears when the next session begins at
+54,|//   3:00 PM PT; new alarm levels for the 25K accounts. The trades of all other accounts are the same as in v2.8.
+55,|// =====================================================================================================================
+56,|
+57,|// ---------- inputs
+58,"|grp1 = ""1 - This account (set once)"""
+59,"|firm = input.string(""Lucid Flex"", ""Prop firm"", options = [""Lucid Flex"", ""Topstep""], group = grp1)"
+60,"|phase = input.string(""EVAL"", ""Phase"", options = [""EVAL"", ""FUNDED"", ""LIVE""], group = grp1, tooltip = ""EVAL: an evaluation (Topstep: a Combine). FUNDED: the account after it (Topstep: an Express Funded Account). LIVE: only if Lucid has moved you to a live account."")"
+61,"|acctSize = input.string(""25K"", ""Account size"", options = [""25K"", ""50K"", ""100K"", ""150K"", ""50K Static"", ""100K Static"", ""150K Static""], group = grp1, tooltip = ""Lucid: 25K, 50K, 100K or 150K. Topstep in your plan: 25K (always static), 100K Static and 150K Static. Topstep's 50K, 100K and 150K without 'Static' are the monthly Combines. Target, maximum loss, daily limit, payouts and sizes follow from it."")"
+62,"|grp2 = ""2 - This account today (update after 1:00 PM PT, before 3:10 PM PT)"""
+63,"|pnlNow = input.float(0.0, ""P&L now ($ above the start; funded: after payouts)"", group = grp2, tooltip = ""The balance minus the start balance. A Topstep funded account starts at $0, so there it is the balance."")"
+64,"|peakEod = input.float(0.0, ""Highest P&L at the end of a day so far ($)"", minval = 0.0, group = grp2, tooltip = ""Only needed if the account was higher on an earlier day than it is now. The maximum loss follows it."")"
+65,"|bestDay = input.float(0.0, ""Best day so far ($)"", minval = 0.0, group = grp2, tooltip = ""EVAL: the best day since the start, for the consistency rule. FUNDED: only for Topstep's Consistency payouts, since the last payout."")"
+66,"|nPay = input.int(0, ""Payouts taken from this account"", minval = 0, maxval = 99, group = grp2)"
+67,"|qDays = input.int(0, ""FUNDED: qualifying days since the last payout"", minval = 0, group = grp2, tooltip = ""Lucid: days of at least $100 / $150 / $200 / $250 at 25K / 50K / 100K / 150K. Topstep: days of at least $150. Five are needed."")"
+68,"|pnlAfterPay = input.float(0.0, ""FUNDED: P&L right after the last payout ($)"", group = grp2, tooltip = ""0 before the first payout. The account must be above it for the next one."")"
+69,"|grp3 = ""3 - Your plan"""
+70,"|planStep = input.string(""Start: no payout yet"", ""The step you are at"", options = [""Start: no payout yet"", ""1 Lucid 25K"", ""2 Topstep 25K Static"", ""3 Lucid 50K"", ""4 Topstep 100K Static"", ""5 Lucid 150K"", ""6 Topstep 150K Static""], group = grp3, tooltip = ""The panel's row 'Your plan: buy' then says what to buy, for how much, and when the next step comes. It is the same on every chart, whatever account the chart shows."")"
+71,"|grp4 = ""4 - Live alarm (funded accounts, update at weekends)"""
+72,"|liveDays = input.int(0, ""Trading days since your first funded account of this size"", minval = 0, group = grp4)"
+73,"|livePnl = input.float(0.0, ""What one such account's trades made since then ($)"", group = grp4, tooltip = ""The trades of one funded account, without fees and payouts. When it is lost or closed, go on counting with the next one of the same size. The levels come from the backtest of such an account, Nov 2021 - Nov 2026: yellow = only 5 in 100 are lower, red = only 1 in 100."")"
+74,"|grp5 = ""5 - Leave as they are"""
+75,"|consOpt = input.string(""40% (standard)"", ""LUCID EVAL: consistency rule you bought"", options = [""40% (standard)"", ""50% (paid add-on)""], group = grp5, tooltip = ""Choose 50% only if you paid for that add-on."")"
+76,"|dllOn = input.bool(true, ""Daily loss limit: bought with it"", group = grp5, tooltip = ""It changes only Topstep's monthly 50K: $1,000 a day instead of $1,200. Lucid's limits equal this plan's own budget for a day. Static accounts always have one, and the indicator knows it."")"
+77,"|widthOpt = input.string(""Wide x1.0 (recommended)"", ""EVAL: bracket width"", options = [""Wide x1.0 (recommended)"", ""Medium x0.75"", ""Tight x0.5""], group = grp5, tooltip = ""Stop and target together, in ADRs. Wide passed most often in every test window."")"
+78,"|newsSkip = input.bool(true, ""EVAL: no overnight trade into Thursdays and first Fridays"", group = grp5, tooltip = ""08:30 ET news: jobless claims on Thursdays, the jobs report on the first Friday of a month. The 09:35 drive can still trade."")"
+79,"|payPlan = input.string(""Close after the 4th payout (recommended)"", ""LUCID FUNDED: payout plan"", options = [""Close after the 4th payout (recommended)"", ""Take the 5th payout (Lucid moves you live)""], group = grp5, tooltip = ""The 5th payout moves you to a live account, and Lucid then closes all your other accounts."")"
+80,"|tsPath = input.string(""Standard (recommended)"", ""TOPSTEP FUNDED: payout path"", options = [""Standard (recommended)"", ""Consistency""], group = grp5, tooltip = ""Standard: 5 winning days of $150 or more. Consistency: 3 traded days and no day above 40% of the profit since the last payout. Standard made clearly more."")"
+81,"|commIn = input.float(1.00, ""Commission per MNQ, in and out ($)"", minval = 0.0, step = 0.01, group = grp5)"
+82,"|fundSize = input.string(""Auto (ADR-normalised)"", ""FUNDED: contracts per trade"", options = [""Auto (ADR-normalised)"", ""Fixed 1 MNQ""], group = grp5, tooltip = ""Auto = 350 / ADR contracts per $1,000 of maximum loss, rounded, at least 1."")"
+83,"|skipBig = input.bool(false, ""50K and bigger, and LIVE: skip the overnight trade"", group = grp5, tooltip = ""Off in your plan. A funded 25K never takes the overnight trade, whatever stands here: those accounts made more without it (README, round 68)."")"
+84,"|sigSym = input.symbol(""CME_MINI:ES1!"", ""S&P 500 for the stretch score"", group = grp5, tooltip = ""S&P 500 futures, back-adjusted at each roll, as in the backtest."")"
+85,"|grp6 = ""6 - Display"""
+86,"|showPanel = input.bool(true, ""Show panel"", group = grp6)"
+87,"|showBoxes = input.bool(true, ""Show stop / target boxes"", group = grp6, tooltip = ""Red = entry to stop, green = entry to target, gray line = entry. The drive's moving stop is the orange line."")"
+88,"|showLevels = input.bool(true, ""Show trade labels"", group = grp6)"
+89,"|showLog = input.bool(true, ""Show the last 30 trades"", group = grp6)"
+90,"|logPos = input.string(""Bottom left"", ""Trade list position"", options = [""Bottom left"", ""Bottom right"", ""Top left"", ""Middle left""], group = grp6)"
+91,"|// the newest input stands last, so that TradingView keeps the ones above when this code replaces an older one"
+92,"|closerOn = input.bool(true, ""FUNDED Lucid 25K: closer stop when the normal one doesn't fit"", group = grp5, tooltip = ""On in your plan (README, round 69). A stop that is too big for what is left of the day's money goes closer, 19 points at least, instead of skipping the trade, and the account is traded down to a cushion of $50. Off: such a trade is skipped, and the account is given up below $200."")"
+93,|
+94,|// ---------- constants (fixed from research; S&P 500 2011-2026)
+95,|float PV = 2.0
+96,|float TK = 0.25
+97,"|float COMM = commIn   // $ per MNQ, in and out"
+98,|float THR = 0.7187
+99,|float ADRREF = 350.0  // funded Auto size = round(ADRREF x M / ADR) MNQ
+100,"|string TZ = ""America/New_York"""
+101,"|string PT = ""America/Los_Angeles"""
+102,"|// The firm's rules by size: Lucid Flex and Topstep (their help pages, Dec 2026). M scales every $ limit of the plan."
+103,"|bool TS = firm == ""Topstep"""
+104,"|bool STATICSZ = acctSize == ""50K Static"" or acctSize == ""100K Static"" or acctSize == ""150K Static"""
+105,"|bool TSLAB = TS and (STATICSZ or acctSize == ""25K"")   // Topstep's static accounts: the max loss never trails, a fixed daily limit"
+106,"|bool TSCONS = TS and tsPath == ""Consistency"""
+107,"|int SZ = acctSize == ""25K"" ? 25 : acctSize == ""50K"" or acctSize == ""50K Static"" ? 50 : acctSize == ""100K"" or acctSize == ""100K Static"" ? 100 : 150"
+108,"|f_by(float a, float b, float c, float d) =>"
+109,|    SZ == 25 ? a : SZ == 50 ? b : SZ == 100 ? c : d
+110,"|float TARGET = TSLAB ? f_by(2000.0, 4000.0, 8000.0, 12000.0) : f_by(1250.0, 3000.0, 6000.0, 9000.0)"
+111,"|float MLL = TSLAB ? f_by(1000.0, 2000.0, 4000.0, 6000.0) : f_by(1000.0, 2000.0, 3000.0, 4500.0)"
+112,"|float DLL = TSLAB ? f_by(500.0, 1000.0, 2000.0, 3000.0) : not dllOn ? 1000000.0 : TS ? f_by(1000.0, 1000.0, 2000.0, 3000.0) : f_by(600.0, 1200.0, 1800.0, 2700.0)"
+113,"|float QDAY = TS ? 150.0 : f_by(100.0, 150.0, 200.0, 250.0)"
+114,"|float PAYCAP = TSLAB ? f_by(4000.0, 8000.0, 10000.0, 12000.0) : TSCONS ? f_by(3000.0, 3000.0, 4000.0, 6000.0) : TS ? f_by(2000.0, 2000.0, 3000.0, 5000.0) : f_by(1000.0, 2000.0, 2500.0, 3000.0)"
+115,"|int EVALMAX = TSLAB ? int(f_by(20.0, 40.0, 100.0, 150.0)) : TS ? int(f_by(50.0, 50.0, 100.0, 150.0)) : int(f_by(20.0, 40.0, 60.0, 100.0))"
+116,"|int FUNDMAX = TS ? int(f_by(6.0, 6.0, 10.0, 10.0)) : int(f_by(10.0, 20.0, 30.0, 40.0))   // Topstep: fits its Scaling Plan from the first day"
+117,"|float LOCK = TS ? 0.0 : 100.0   // where the max loss stops trailing, and where it stands after a payout: Topstep $0, Lucid +$100"
+118,|float M = MLL / 1000.0
+119,"|float DAYCAP = math.min(600.0 * M, DLL)   // the day's budget: $600 per $1,000 of max loss, never more than the daily limit"
+120,"|float CONS = TS ? 0.5 : (consOpt == ""50% (paid add-on)"" ? 0.5 : 0.4)   // the plan keeps the eval's best day <= CONS x the profit"
+121,|float PASSCONS = TS ? 0.55 : CONS                                     // the firm's own best-day rule (Topstep 55%)
+122,|float TPCAP = TARGET * CONS                                    // eval target cap per day
+123,"|float SPAN = widthOpt == ""Tight x0.5"" ? 0.5 : (widthOpt == ""Medium x0.75"" ? 0.75 : 1.0)   // eval bracket width (stop + target) in ADRs"
+124,"|int PAYMAX = TS ? 1000000 : (payPlan == ""Take the 5th payout (Lucid moves you live)"" ? 5 : 4)   // Lucid: payouts before a funded account is closed"
+125,|// Payouts (README round 67): the 25K accounts and Topstep's monthly ones as soon as the firm allows; the others keep the
+126,|// whole max loss in the account and ask for at least 75% (Lucid) or 40% (Topstep) of the cap
+127,|bool WAITS = SZ != 25 and (TSLAB or not TS)
+128,|float KEEP = WAITS ? MLL : 0.0
+129,|float MINPAY = not WAITS ? 500.0 : TS ? 0.4 * PAYCAP : 0.75 * PAYCAP
+130,"|float PAYFROM = math.max(1000.0, math.max(2.0 * MINPAY, LOCK + KEEP + MINPAY))   // the smallest P&L with a payout worth asking for"
+131,|f_usd(float x) =>
+132,"|    math.abs(x) < 0.5 ? ""$0"" : (x < 0 ? ""-$"" : ""$"") + str.tostring(math.abs(x), ""#"")"
+133,|f_pts(float x) =>
+134,"|    str.tostring(x, format.mintick)"
+135,|
+136,|// ---------- trade log (last 30 closed trades)
+137,|type Trade
+138,|    int t
+139,|    int tx
+140,|    string nm
+141,|    int sd
+142,|    float ent
+143,|    float ex
+144,|    float usd
+145,|    float r
+146,|    string why
+147,|var array<Trade> LOG = array.new<Trade>()
+148,"|f_log(array<Trade> lg, int t0, int tx, string nm, int sd, float ent, float ex, float usd, float r, string why) =>"
+149,"|    array.push(lg, Trade.new(t0, tx, nm, sd, ent, ex, usd, r, why))"
+150,|    if array.size(lg) > 30
+151,|        array.shift(lg)
+152,|    0
+153,|
+154,|// ---------- session clock: minutes since 18:00 ET
+155,|int tfMin = timeframe.isminutes ? timeframe.multiplier : 0
+156,"|int sStart = ((hour(time, TZ) * 60 + minute(time, TZ)) - 1080 + 1440) % 1440"
+157,|int sEnd = sStart + tfMin
+158,|bool newDay = na(sStart[1]) or sStart < sStart[1]
+159,|f_hit(int m) =>
+160,|    sEnd >= m and (newDay or sEnd[1] < m)
+161,|bool evON = f_hit(10)
+162,|bool evONx = f_hit(930)
+163,|bool evOD = f_hit(935)
+164,|bool evIB = f_hit(990)
+165,|bool evIBend = f_hit(1140)
+166,|bool evEOD = f_hit(1320)
+167,|bool evEarly = f_hit(1135)
+168,|bool evGF = f_hit(905)   // 09:05: Good Friday warning (that session halts at 09:15)
+169,|bool isRth = sStart >= 930 and sStart < 1320
+170,|var int onBars = 0
+171,|if sStart < 900
+172,|    onBars += 1
+173,|
+174,"|// ---------- US holiday half-sessions and early closes, by rule: CME equity futures stop at 13:00 ET on MLK, Presidents,"
+175,"|// Memorial, Juneteenth, Independence and Labor Day and Thanksgiving, at 13:15 ET the day after it, on Christmas Eve and July 3."
+176,"|f_nthDow(int y, int m, int dw, int nth) =>"
+177,"|    int d1 = dayofweek(timestamp(TZ, y, m, 1, 12, 0), TZ)"
+178,|    1 + (dw - d1 + 7) % 7 + 7 * (nth - 1)
+179,"|f_lastDow(int y, int m, int dw) =>"
+180,"|    int tl = (m == 12 ? timestamp(TZ, y + 1, 1, 1, 12, 0) : timestamp(TZ, y, m + 1, 1, 12, 0)) - 86400000"
+181,"|    dayofmonth(tl, TZ) - (dayofweek(tl, TZ) - dw + 7) % 7"
+182,"|f_obs(int y, int m, int d) =>"
+183,"|    int w = dayofweek(timestamp(TZ, y, m, d, 12, 0), TZ)"
+184,|    w == dayofweek.saturday ? d - 1 : (w == dayofweek.sunday ? d + 1 : d)
+185,"|// f_shortEnd: the minute of the day at which a short day ends, 0 = a full day"
+186,|f_shortEnd(int t) =>
+187,"|    int y = year(t, TZ)"
+188,"|    int m = month(t, TZ)"
+189,"|    int d = dayofmonth(t, TZ)"
+190,"|    int w = dayofweek(t, TZ)"
+191,|    bool wk = w != dayofweek.saturday and w != dayofweek.sunday
+192,"|    int tg = f_nthDow(y, 11, dayofweek.thursday, 4)"
+193,"|    bool hol = (m == 1 and d == f_nthDow(y, 1, dayofweek.monday, 3)) or (m == 2 and d == f_nthDow(y, 2, dayofweek.monday, 3)) or (m == 5 and d == f_lastDow(y, 5, dayofweek.monday)) or (m == 6 and y >= 2022 and d == f_obs(y, 6, 19)) or (m == 7 and d == f_obs(y, 7, 4)) or (m == 9 and d == f_nthDow(y, 9, dayofweek.monday, 1)) or (m == 11 and d == tg)"
+194,"|    bool early = (m == 11 and d == tg + 1) or (m == 12 and d == 24 and wk and f_obs(y, 12, 25) != 24) or (m == 7 and d == 3 and wk and f_obs(y, 7, 4) != 3)"
+195,|    hol ? 780 : early ? 795 : 0
+196,|f_halfDay(int t) =>
+197,|    f_shortEnd(t) > 0
+198,"|// Good Friday = Easter Sunday - 2 days (Gregorian computus). CME equity futures are closed then, except when the jobs"
+199,"|// report falls on it (2021, 2023 and 2026 in your file): that session halts at 09:15 ET, before the 09:30 exit."
+200,|f_goodFri(int t) =>
+201,"|    int y = year(t, TZ)"
+202,|    int a = y % 19
+203,|    int b = math.floor(y / 100.0)
+204,|    int c = y % 100
+205,|    int h = (19 * a + b - math.floor(b / 4.0) - math.floor((b - math.floor((b + 8) / 25.0) + 1) / 3.0) + 15) % 30
+206,|    int lw = (32 + 2 * (b % 4) + 2 * math.floor(c / 4.0) - h - c % 4) % 7
+207,|    int mq = math.floor((a + 11 * h + 22 * lw) / 451.0)
+208,|    int q = h + lw - 7 * mq + 114
+209,"|    int gf = timestamp(TZ, y, math.floor(q / 31.0), q % 31 + 1, 12, 0) - 2 * 86400000"
+210,"|    month(t, TZ) == month(gf, TZ) and dayofmonth(t, TZ) == dayofmonth(gf, TZ)"
+211,|var bool halfDay = false
+212,|var bool goodFri = false
+213,|if newDay
+214,|    // the session's calendar day = the day 6 hours after the 18:00 open (same rule as the research)
+215,|    int t6 = time + 6 * 3600000
+216,|    halfDay := f_halfDay(t6)
+217,|    goodFri := f_goodFri(t6)
+218,|
+219,|// ---------- NQ RTH range and ADR14
+220,|var float rHi = na
+221,|var float rLo = na
+222,|var float rOpen = na
+223,|var float ibH = na
+224,|var float ibL = na
+225,|var int rthN = 0
+226,|var array<float> rngs = array.new<float>()
+227,|bool rthFirst = isRth and not isRth[1]
+228,|bool rthDone = not isRth and isRth[1]
+229,|if rthFirst
+230,|    rHi := high
+231,|    rLo := low
+232,|    rOpen := open
+233,|    ibH := high
+234,|    ibL := low
+235,|    rthN := 1
+236,|else if isRth
+237,"|    rHi := math.max(rHi, high)"
+238,"|    rLo := math.min(rLo, low)"
+239,|    rthN += 1
+240,|    if sStart < 990
+241,"|        ibH := math.max(ibH, high)"
+242,"|        ibL := math.min(ibL, low)"
+243,|if rthDone and not na(rHi) and rthN * tfMin >= 385
+244,"|    array.push(rngs, rHi - rLo)"
+245,|    if array.size(rngs) > 14
+246,|        array.shift(rngs)
+247,"|// Same ADR from 30-minute bars: that feed's history reaches far before the chart's first bar, so trading (and the"
+248,|// trade list) starts on the first chart day instead of after 14 warm-up sessions. 30-min bars tile 09:30-16:00 exactly.
+249,|f_adr30() =>
+250,"|    int s0 = ((hour(time, TZ) * 60 + minute(time, TZ)) - 1080 + 1440) % 1440"
+251,|    bool inR = s0 >= 930 and s0 < 1320
+252,|    var float hi = na
+253,|    var float lo = na
+254,|    var bool was = false
+255,|    var int nb = 0
+256,|    var array<float> rr = array.new<float>()
+257,|    if inR and not was
+258,|        hi := high
+259,|        lo := low
+260,|        nb := 1
+261,|    else if inR
+262,"|        hi := math.max(hi, high)"
+263,"|        lo := math.min(lo, low)"
+264,|        nb := nb + 1
+265,|    if was and not inR and not na(hi) and nb >= 13
+266,"|        array.push(rr, hi - lo)"
+267,|        if array.size(rr) > 14
+268,|            array.shift(rr)
+269,|    was := inR
+270,|    float a = array.size(rr) >= 14 ? array.avg(rr) : na
+271,|    a[1]
+272,"|float adr30 = request.security(syminfo.tickerid, ""30"", f_adr30(), lookahead = barmerge.lookahead_on)"
+273,|float adr = not na(adr30) ? adr30 : (array.size(rngs) >= 14 ? array.avg(rngs) : na)
+274,|
+275,"|// ---------- S&P stretch score: day sessions (09:30-16:00) built from 30-minute bars, features exactly as in the research,"
+276,"|// full sessions only, fixed z constants. After a half session the last full session's score stays in force for the next"
+277,"|// evening, as in the backtests."
+278,"|f_mean(array<float> a, int k0, int k1) =>"
+279,|    float s = 0.0
+280,|    for i = k0 to k1
+281,"|        s := s + array.get(a, i)"
+282,|    s / (k1 - k0 + 1)
+283,"|f_hi(array<float> a, int k0, int k1) =>"
+284,"|    float m = array.get(a, k0)"
+285,|    for i = k0 to k1
+286,"|        m := math.max(m, array.get(a, i))"
+287,|    m
+288,"|f_clv(array<float> c, array<float> h, array<float> l, int k0, int k1) =>"
+289,|    float s = 0.0
+290,|    for i = k0 to k1
+291,"|        float rg = array.get(h, i) - array.get(l, i)"
+292,"|        s := s + (rg > 0 ? (array.get(c, i) - array.get(l, i)) / rg : 0.5)"
+293,|    s / (k1 - k0 + 1)
+294,|f_score() =>
+295,"|    int s0 = ((hour(time, TZ) * 60 + minute(time, TZ)) - 1080 + 1440) % 1440"
+296,|    bool inR = s0 >= 930 and s0 < 1320
+297,|    var int prevS = -1
+298,|    var float onl = na
+299,|    var float onlR = na
+300,|    var float ro = na
+301,|    var float rh = na
+302,|    var float rl = na
+303,|    var float rc = na
+304,|    var int nb = 0
+305,|    var bool was = false
+306,|    var array<float> aC = array.new<float>()
+307,|    var array<float> aH = array.new<float>()
+308,|    var array<float> aL = array.new<float>()
+309,|    var array<float> aO = array.new<float>()
+310,|    var array<float> aN = array.new<float>()
+311,|    var float sc = na
+312,|    if prevS < 0 or s0 < prevS
+313,|        onl := low
+314,|    else if s0 < 930
+315,"|        onl := na(onl) ? low : math.min(onl, low)"
+316,|    if inR and not was
+317,|        ro := open
+318,|        rh := high
+319,|        rl := low
+320,|        nb := 1
+321,|        onlR := onl
+322,|    else if inR
+323,"|        rh := math.max(rh, high)"
+324,"|        rl := math.min(rl, low)"
+325,|        nb := nb + 1
+326,|    if inR
+327,|        rc := close
+328,|    if was and not inR and nb >= 13
+329,"|        array.push(aC, rc)"
+330,"|        array.push(aH, rh)"
+331,"|        array.push(aL, rl)"
+332,"|        array.push(aO, ro)"
+333,"|        array.push(aN, onlR)"
+334,|        if array.size(aC) > 70
+335,|            array.shift(aC)
+336,|            array.shift(aH)
+337,|            array.shift(aL)
+338,|            array.shift(aO)
+339,|            array.shift(aN)
+340,|        int n = array.size(aC)
+341,|        if n >= 61
+342,|            float rs = 0.0
+343,|            for i = n - 14 to n - 1
+344,"|                rs := rs + array.get(aH, i) - array.get(aL, i)"
+345,|            float a = rs / 14.0
+346,"|            float c0 = array.get(aC, n - 1)"
+347,|            int up = 0
+348,|            for i = n - 5 to n - 1
+349,"|                if array.get(aC, i) > array.get(aC, i - 1)"
+350,|                    up := up + 1
+351,"|            float z = (-(c0 - f_mean(aC, n - 5, n - 1)) / a + 0.144803) / 0.992304"
+352,"|            z := z + (-(c0 - f_mean(aC, n - 10, n - 1)) / a + 0.366907) / 1.472484"
+353,"|            z := z + (-(c0 - f_mean(aC, n - 20, n - 1)) / a + 0.866958) / 2.110144"
+354,"|            z := z + (-(c0 - array.get(aC, n - 4)) / (a * math.sqrt(3.0)) + 0.126071) / 0.907152"
+355,"|            z := z + (-(c0 - array.get(aC, n - 6)) / (a * math.sqrt(5.0)) + 0.176010) / 0.876653"
+356,"|            z := z + (-(c0 - array.get(aC, n - 11)) / (a * math.sqrt(10.0)) + 0.283615) / 0.855161"
+357,"|            z := z + (-(c0 - f_hi(aC, n - 10, n - 1)) / a - 1.168381) / 1.361280"
+358,"|            z := z + (-(c0 - f_hi(aC, n - 20, n - 1)) / a - 1.551989) / 1.655467"
+359,"|            z := z + (-(c0 - f_hi(aC, n - 60, n - 1)) / a - 2.324757) / 2.348382"
+360,"|            z := z + (-(f_clv(aC, aH, aL, n - 3, n - 1) - 0.5) + 0.054304) / 0.178694"
+361,"|            z := z + (-(f_clv(aC, aH, aL, n - 5, n - 1) - 0.5) + 0.054296) / 0.137704"
+362,|            z := z + (-(up / 5.0 - 0.5) + 0.045908) / 0.216550
+363,"|            z := z + (-(array.get(aO, n - 1) - array.get(aC, n - 2)) / a + 0.064120) / 0.675399"
+364,"|            z := z + ((array.get(aN, n - 1) < array.get(aL, n - 2) ? 1.0 : 0.0) - 0.355450) / 0.478650"
+365,|            sc := z / 14.0
+366,|    was := inR
+367,|    prevS := s0
+368,|    sc[1]
+369,"|// back-adjusted, so a continuous future's roll gap never enters the 60-session features"
+370,"|float score = request.security(ticker.modify(sigSym, backadjustment = backadjustment.on), ""30"", f_score(), lookahead = barmerge.lookahead_on)"
+371,|int sigSide = na(score) ? 0 : (score >= THR ? 1 : (score <= -THR ? -1 : 0))
+372,|
+373,|// ---------- account math (from your inputs)
+374,"|bool isEval = phase == ""EVAL"""
+375,"|bool isLive = phase == ""LIVE"""
+376,"|bool isFunded = phase == ""FUNDED"""
+377,"|string FTAG = isLive ? ""LIVE"" : ""FUNDED"""
+378,"|// a Lucid live account's drawdown trails from $0 and locks at +$100 once live profit reaches the max loss, or at its first payout"
+379,"|float peak = math.max(peakEod, pnlNow)   // the highest end of a day (the inputs are updated when the day is over)"
+380,|bool liveLocked = isLive and not TS and (nPay > 0 or peak >= MLL)
+381,"|// eval / funded: the trailing max loss stops at LOCK (Lucid +$100, Topstep $0) once the end-of-day peak is the max loss"
+382,"|// above it, or after a payout. Topstep's static accounts: it never trails, and stands at $0 after the first payout."
+383,|float floorLvl = TSLAB ? (nPay > 0 and not isEval ? 0.0 : -MLL) : isLive and not TS ? (liveLocked ? 100.0 : peak - MLL) : ((nPay > 0 and not isEval) or peak >= MLL + LOCK ? LOCK : peak - MLL)
+384,|float cushion = pnlNow - floorLvl
+385,"|float room = math.min(DAYCAP, cushion - 10.0 * M)"
+386,|// the eval has passed once the profit reaches the target with the best day inside the firm's rule: no new trades from then on
+387,"|float evalNeed = math.max(TARGET, bestDay / PASSCONS) - pnlNow"
+388,|bool evalDone = isEval and evalNeed <= 0.0
+389,"|string DONETXT = ""the profit target is reached - set Phase to FUNDED once "" + (TS ? ""Topstep"" : ""Lucid"") + "" confirms the pass"""
+390,"|// the drive needs 0.05 ADR in its first 5 minutes; prices move in ticks, so the panel shows the next full tick"
+391,"|string TRIG = na(adr) ? ""-"" : f_pts(math.ceil(0.05 * adr / TK - 0.000001) * TK)"
+392,"|bool fundAuto = fundSize == ""Auto (ADR-normalised)"""
+393,"|int nF = fundAuto and not na(adr) ? int(math.max(1, math.min(FUNDMAX, math.round(ADRREF * M / adr)))) : 1"
+394,"|// a funded 25K never takes the overnight trade (README round 68), the others only skip it by the input"
+395,|bool skipON = not isEval and ((isFunded and SZ == 25) or skipBig)
+396,"|// a funded Lucid 25K: a stop that doesn't fit goes closer, and the account is traded down to a cushion of $50 (round 69)"
+397,|bool CLOSER = closerOn and isFunded and not TS and SZ == 25
+398,|float GIVEUP = (CLOSER ? 50.0 : 200.0) * M
+399,|float MINSTOP = 19.0   // points; a cushion of $50 still gives 19.5
+400,"|// the stop of a funded trade in points when `used` dollars of the day's money are gone: its normal distance if that fits, else"
+401,"|// on a CLOSER account what is left, commission included; 0 = no trade"
+402,"|f_stop(float normal, float used) =>"
+403,|    float left = room - used
+404,|    float fit = (left - nF * COMM) / (nF * PV)
+405,|    na(adr) or cushion < GIVEUP ? 0.0 : normal * PV * nF <= left ? normal : CLOSER and fit >= MINSTOP ? fit : 0.0
+406,|// why a funded trade of that size is not taken
+407,"|f_why(float normal, float used) =>"
+408,"|    cushion < GIVEUP ? ""the cushion is below "" + f_usd(GIVEUP) : ""its stop of "" + f_usd(normal * PV * nF) + "" doesn't fit into the "" + f_usd(math.max(room - used, 0.0)) + "" left of the day's money"""
+409,|f_bracket(float a) =>
+410,"|    float sl = math.min(DAYCAP, cushion - 5.0 * M)"
+411,"|    float need = math.max(TARGET, bestDay / CONS)"
+412,"|    float tp = math.max(20.0 * M, math.min(TPCAP, math.max(need - pnlNow, 0.0) + 15.0 * M))"
+413,"|    int n = int(math.max(1.0, math.min(EVALMAX, math.round((sl + tp) / (SPAN * a * PV)))))"
+414,"|    // the stop distance leaves room for the round-turn commission, so a full stop-out costs at most $sl"
+415,"|    [n, (sl - n * COMM) / (n * PV), tp / (n * PV)]"
+416,|
+417,|// ---------- trade state (what the plan says to hold; estimated with bar highs/lows)
+418,|var float usedRisk = 0.0
+419,|var bool evalUsedToday = false
+420,|var float ibReserve = 0.0
+421,"|// this session so far, for the panel's next step: the 09:35 bar has closed, the drive was taken, the first hour's orders were placed"
+422,|var bool odSeen = false
+423,|var bool odTaken = false
+424,|var bool ibPlaced = false
+425,|// eval single trade
+426,|var int eSide = 0
+427,|var int eN = 0
+428,|var float eEnt = na
+429,|var float eStp = na
+430,|var float eTgt = na
+431,|var int eExit = 0
+432,"|var string eName = """""
+433,|// funded overnight
+434,|var int oSide = 0
+435,|var int oN = 1
+436,|var float oEnt = na
+437,|var float oStp = na
+438,"|// funded drive (pN contracts an entry, pNu entries)"
+439,|var int pSide = 0
+440,|var int pN = 1
+441,|var float pE1 = na
+442,|var float pE2 = na
+443,|var int pNu = 0
+444,|var float pStp = na
+445,|var float pBest = na
+446,|var float pA = na
+447,"|var float pSd = na      // the drive's first stop in points, and its risk in $"
+448,|var float pRisk = 0.0
+449,|// funded first hour (IB)
+450,|var bool ibArmed = false
+451,"|var float ibSd = na     // its stop in points, fixed when the orders are placed"
+452,|var float ibBuy = na
+453,|var float ibSell = na
+454,|var int iSide = 0
+455,|var int iN = 1
+456,|var float iEnt = na
+457,|var float iStp = na
+458,|var float iTgt = na
+459,|var int odToday = 0   // today's 09:35 drive direction (0 = none); the IB order only trades with it
+460,"|var string lastMsg = ""-"""
+461,|var int t0Chart = time
+462,|var int eT = 0
+463,|var int oT = 0
+464,|var int pT = 0
+465,|var int iT = 0
+466,|bool buyNow = false
+467,|bool sellNow = false
+468,|
+469,|// ---------- chart drawing: TradingView position-tool colours
+470,"|color C_TPF = color.new(#089981, 80)   // target zone fill"
+471,"|color C_TPE = color.new(#089981, 40)   // target zone edge"
+472,"|color C_SLF = color.new(#F23645, 80)   // stop zone fill"
+473,"|color C_SLE = color.new(#F23645, 40)   // stop zone edge"
+474,"|color C_ENTRY = color.new(#B2B5BE, 0)  // entry line"
+475,"|color C_BUY = color.new(#2962FF, 0)"
+476,"|color C_SELL = color.new(#E91E63, 0)"
+477,"|color C_WIN = color.new(#089981, 0)"
+478,"|color C_LOSS = color.new(#F23645, 0)"
+479,"|// this bar's labels: slot 0 = below the bar (long entries and adds, short exits), slot 1 = above it (short entries and"
+480,"|// adds, long exits). Marks are collected while the bar is processed and drawn once at its end, one label per slot, so"
+481,|// two trades acting on the same bar (the drive and the first-hour trade at 16:00) never hide each other's label.
+482,"|array<string> MK_TXT = array.from("""", """")"
+483,"|array<string> MK_TIP = array.from("""", """")"
+484,"|array<color> MK_COL = array.from(color.gray, color.gray)"
+485,"|array<int> MK_NX = array.from(0, 0)          // exits in the slot"
+486,"|array<float> MK_USD = array.from(0.0, 0.0)   // their $ total"
+487,"|f_mark(int slot, string txt, string tip, color c) =>"
+488,"|    bool first = array.get(MK_TXT, slot) == """""
+489,"|    array.set(MK_TXT, slot, first ? txt : array.get(MK_TXT, slot) + ""\n"" + txt)"
+490,"|    array.set(MK_TIP, slot, first ? tip : array.get(MK_TIP, slot) + ""\n"" + tip)"
+491,|    if first
+492,"|        array.set(MK_COL, slot, c)"
+493,|    0
+494,|// entry: a compact BUY / SELL label with the contracts; exit: the trade's result in $ after commission
+495,"|f_entryLbl(int side, int n, string tip) =>"
+496,"|    f_mark(side == 1 ? 0 : 1, (side == 1 ? ""BUY "" : ""SELL "") + str.tostring(n), tip, side == 1 ? C_BUY : C_SELL)"
+497,"|f_exitLbl(float usd, int side, string tip) =>"
+498,|    int slot = side == 1 ? 1 : 0
+499,"|    array.set(MK_NX, slot, array.get(MK_NX, slot) + 1)"
+500,"|    array.set(MK_USD, slot, array.get(MK_USD, slot) + usd)"
+501,"|    string sgn = usd >= 0 ? ""+$"" : ""-$"""
+502,"|    f_mark(slot, sgn + str.tostring(math.abs(usd), ""#""), tip + "" | "" + sgn + str.tostring(math.abs(usd), ""#.##"") + "" after commission"", usd >= 0 ? C_WIN : C_LOSS)"
+503,"|// a zone between two prices, from this bar (the entry) to the next; f_extend moves its right edge while the trade is open"
+504,"|f_zone(float p1, float p2, color zFill, color zEdge) =>"
+505,|    box bx = na
+506,|    if showBoxes
+507,"|        bx := box.new(bar_index, math.max(p1, p2), bar_index + 1, math.min(p1, p2), border_color = zEdge, border_width = 1, bgcolor = zFill)"
+508,|    bx
+509,|f_entryLine(float e) =>
+510,|    line ln = na
+511,|    if showBoxes
+512,"|        ln := line.new(bar_index, e, bar_index + 1, e, color = C_ENTRY, width = 1)"
+513,|    ln
+514,|f_extend(box b) =>
+515,|    if not na(b)
+516,"|        box.set_right(b, bar_index)"
+517,|    0
+518,|f_extendLine(line ln) =>
+519,|    if not na(ln)
+520,"|        line.set_x2(ln, bar_index)"
+521,|    0
+522,|// the drawings of the open trades
+523,|var box eSL = na
+524,|var box eTP = na
+525,|var line eLn = na
+526,|var box oSL = na
+527,|var line oLn = na
+528,|var box pSL = na
+529,|var line pLn = na
+530,|var box iSL = na
+531,|var box iTP = na
+532,|var line iLn = na
+533,|
+534,|// a session that ended before its exit time (half day / data gap) leaves nothing open: flat at its last price
+535,|if newDay and not na(close[1])
+536,|    if eSide != 0
+537,"|        f_log(LOG, eT, time_close[1], ""EVAL "" + eName + "" x"" + str.tostring(eN), eSide, eEnt, close[1], (close[1] - eEnt) * eSide * eN * PV - eN * COMM, (close[1] - eEnt) * eSide / math.abs(eEnt - eStp), ""session end"")"
+538,|        eSide := 0
+539,|    if oSide != 0
+540,"|        f_log(LOG, oT, time_close[1], ""Overnight x"" + str.tostring(oN), oSide, oEnt, close[1], ((close[1] - oEnt) * oSide * PV - COMM) * oN, (close[1] - oEnt) * oSide / math.abs(oEnt - oStp), ""session end"")"
+541,|        oSide := 0
+542,|    if pSide != 0
+543,|        float pUsd3 = (((close[1] - pE1) * pSide + (pNu == 2 ? (close[1] - pE2) * pSide : 0.0)) * PV - pNu * COMM) * pN
+544,"|        f_log(LOG, pT, time_close[1], ""Drive x"" + str.tostring(pNu * pN), pSide, pE1, close[1], pUsd3, pUsd3 / (pSd * PV * pN), ""session end"")"
+545,|        pSide := 0
+546,|    if iSide != 0
+547,"|        f_log(LOG, iT, time_close[1], ""First hour x"" + str.tostring(iN), iSide, iEnt, close[1], ((close[1] - iEnt) * iSide * PV - COMM) * iN, (close[1] - iEnt) * iSide / math.abs(iEnt - iStp), ""session end"")"
+548,|        iSide := 0
+549,|if newDay
+550,"|    lastMsg := ""none since 3:00 PM PT"""
+551,|    usedRisk := 0.0
+552,|    evalUsedToday := false
+553,|    ibArmed := false
+554,|    ibReserve := 0.0
+555,|    pRisk := 0.0
+556,|    odToday := 0
+557,|    odSeen := false
+558,|    odTaken := false
+559,|    ibPlaced := false
+560,|
+561,|// ---- 1) manage open trades on this bar (entries were made at an earlier bar's close)
+562,"|// the boxes of open trades reach this bar first, so a trade that exits on this bar ends here"
+563,|if eSide != 0
+564,|    f_extend(eSL)
+565,|    f_extend(eTP)
+566,|    f_extendLine(eLn)
+567,|if oSide != 0
+568,|    f_extend(oSL)
+569,|    f_extendLine(oLn)
+570,|if pSide != 0
+571,|    f_extend(pSL)
+572,|    f_extendLine(pLn)
+573,|if iSide != 0
+574,|    f_extend(iSL)
+575,|    f_extend(iTP)
+576,|    f_extendLine(iLn)
+577,|if eSide != 0
+578,|    bool stopHit = eSide == 1 ? low <= eStp : high >= eStp
+579,|    bool tgtHit = eSide == 1 ? high >= eTgt + TK : low <= eTgt - TK
+580,|    if stopHit or tgtHit
+581,|        float px = stopHit ? ((eSide == 1 and open <= eStp) or (eSide == -1 and open >= eStp) ? open : eStp) : eTgt
+582,"|        f_exitLbl((px - eEnt) * eSide * eN * PV - eN * COMM, eSide, ""Eval "" + eName + "" "" + str.tostring(eN) + "" MNQ: "" + (stopHit ? ""stop"" : ""target"") + "" at "" + f_pts(px))"
+583,"|        f_log(LOG, eT, time, ""EVAL "" + eName + "" x"" + str.tostring(eN), eSide, eEnt, px, (px - eEnt) * eSide * eN * PV - eN * COMM, (px - eEnt) * eSide / math.abs(eEnt - eStp), stopHit ? ""stop"" : ""target"")"
+584,|        eSide := 0
+585,|if oSide != 0
+586,|    bool oHit = oSide == 1 ? low <= oStp : high >= oStp
+587,|    if oHit
+588,|        float opx = (oSide == 1 and open <= oStp) or (oSide == -1 and open >= oStp) ? open : oStp
+589,"|        f_exitLbl(((opx - oEnt) * oSide * PV - COMM) * oN, oSide, (isLive ? ""Live"" : ""Funded"") + "" overnight "" + str.tostring(oN) + "" MNQ: stop at "" + f_pts(opx))"
+590,"|        f_log(LOG, oT, time, ""Overnight x"" + str.tostring(oN), oSide, oEnt, opx, ((opx - oEnt) * oSide * PV - COMM) * oN, (opx - oEnt) * oSide / math.abs(oEnt - oStp), ""stop"")"
+591,|        oSide := 0
+592,|if pSide != 0
+593,|    bool pHit = pSide == 1 ? low <= pStp : high >= pStp
+594,|    if pHit
+595,|        float ppx = (pSide == 1 and open <= pStp) or (pSide == -1 and open >= pStp) ? open : pStp
+596,|        float pUsd = (((ppx - pE1) * pSide + (pNu == 2 ? (ppx - pE2) * pSide : 0.0)) * PV - pNu * COMM) * pN
+597,"|        f_exitLbl(pUsd, pSide, ""Drive "" + str.tostring(pNu * pN) + "" MNQ: stop / trail at "" + f_pts(ppx))"
+598,"|        f_log(LOG, pT, time, ""Drive x"" + str.tostring(pNu * pN), pSide, pE1, ppx, pUsd, pUsd / (pSd * PV * pN), ""stop/trail"")"
+599,"|        alert(""ONR: the drive is stopped out at "" + f_pts(pStp) + "" ("" + str.tostring(pNu * pN) + "" MNQ). Cancel its order for the second contract if it has not filled."", alert.freq_once_per_bar_close)"
+600,|        pSide := 0
+601,|    else
+602,|        float fav = pSide == 1 ? high : low
+603,|        if (fav - pBest) * pSide > 0
+604,|            pBest := fav
+605,|        if pNu < 2 and (pBest - pE1) * pSide >= 0.15 * pA
+606,|            float lvl = pE1 + pSide * 0.15 * pA
+607,|            // the add is a stop order: if this bar opened beyond its level it filled at the open
+608,|            pE2 := (pSide == 1 and open > lvl) or (pSide == -1 and open < lvl) ? open : lvl
+609,|            pNu := 2
+610,|            if (pE1 - pStp) * pSide > 0
+611,|                pStp := pE1
+612,|            if pSide == 1
+613,|                buyNow := true
+614,|            else
+615,|                sellNow := true
+616,"|            string addMsg = ""Drive: "" + str.tostring(pN) + "" more MNQ at "" + f_pts(pE2) + "". Move both stops to the first entry, "" + f_pts(pE1) + "", unless the trail is closer"""
+617,"|            f_mark(pSide == 1 ? 0 : 1, ""ADD "" + str.tostring(pN), addMsg, pSide == 1 ? C_BUY : C_SELL)"
+618,"|            alert(""ONR: "" + addMsg, alert.freq_once_per_bar_close)"
+619,|        float ts = pBest - pSide * 0.25 * pA
+620,|        if (ts - pStp) * pSide > 0
+621,|            pStp := ts
+622,|if iSide != 0
+623,|    bool iStop = iSide == 1 ? low <= iStp : high >= iStp
+624,|    bool iTg = iSide == 1 ? high >= iTgt + TK : low <= iTgt - TK
+625,|    if iStop or iTg
+626,|        float ipx = iStop ? ((iSide == 1 and open <= iStp) or (iSide == -1 and open >= iStp) ? open : iStp) : iTgt
+627,"|        f_exitLbl(((ipx - iEnt) * iSide * PV - COMM) * iN, iSide, ""First hour "" + str.tostring(iN) + "" MNQ: "" + (iStop ? ""stop"" : ""target"") + "" at "" + f_pts(ipx))"
+628,"|        f_log(LOG, iT, time, ""First hour x"" + str.tostring(iN), iSide, iEnt, ipx, ((ipx - iEnt) * iSide * PV - COMM) * iN, (ipx - iEnt) * iSide / math.abs(iEnt - iStp), iStop ? ""stop"" : ""target"")"
+629,|        iSide := 0
+630,|if ibArmed and not evIB
+631,|    bool hu = not na(ibBuy) and high >= ibBuy
+632,|    bool hd = not na(ibSell) and low <= ibSell
+633,|    if hu and hd
+634,|        ibArmed := false
+635,|        usedRisk := usedRisk - ibReserve
+636,|        ibReserve := 0.0
+637,"|        lastMsg := ""7:30 orders: both were touched in one bar, so this trade is not tracked here. Keep the one that filled first: stop "" + f_pts(ibSd) + "" points, target "" + f_pts(0.5 * adr) + "" points from its fill, out at 1:00 PM PT"""
+638,"|        alert(""ONR "" + FTAG + "": "" + lastMsg, alert.freq_once_per_bar_close)"
+639,|    else if hu or hd
+640,|        iSide := hu ? 1 : -1
+641,"|        iEnt := hu ? math.max(ibBuy, open) : math.min(ibSell, open)"
+642,|        iStp := iEnt - iSide * ibSd
+643,|        iTgt := iEnt + iSide * 0.5 * adr
+644,|        ibArmed := false
+645,|        ibReserve := 0.0
+646,|        if iSide == 1
+647,|            buyNow := true
+648,|        else
+649,|            sellNow := true
+650,"|        iSL := f_zone(iEnt, iStp, C_SLF, C_SLE)"
+651,"|        iTP := f_zone(iEnt, iTgt, C_TPF, C_TPE)"
+652,|        iLn := f_entryLine(iEnt)
+653,"|        string fillMsg = ""First hour filled: "" + (iSide == 1 ? ""BUY "" : ""SELL "") + str.tostring(iN) + "" MNQ at "" + f_pts(iEnt) + "". Stop "" + f_pts(iStp) + "" ("" + f_pts(ibSd) + "" points), target "" + f_pts(iTgt) + "". Out at 1:00 PM PT"""
+654,"|        f_entryLbl(iSide, iN, fillMsg)"
+655,"|        alert(""ONR "" + FTAG + "": "" + fillMsg + "". Cancel the other order if there is one"", alert.freq_once_per_bar_close)"
+656,|        iT := time
+657,|        if (iSide == 1 and iEnt - low >= ibSd) or (iSide == -1 and high - iEnt >= ibSd)
+658,"|            f_exitLbl(((iStp - iEnt) * iSide * PV - COMM) * iN, iSide, ""First hour "" + str.tostring(iN) + "" MNQ: stopped inside its fill bar at "" + f_pts(iStp))"
+659,"|            f_log(LOG, iT, time, ""First hour x"" + str.tostring(iN), iSide, iEnt, iStp, ((iStp - iEnt) * iSide * PV - COMM) * iN, -1.0, ""stop (fill bar)"")"
+660,|            iSide := 0
+661,|
+662,|// ---- 2) clock events (decisions at bar close)
+663,|if evONx
+664,|    bool hadON = (eSide != 0 and eExit == 930) or oSide != 0
+665,|    if eSide != 0 and eExit == 930
+666,"|        f_exitLbl((close - eEnt) * eSide * eN * PV - eN * COMM, eSide, ""Eval "" + eName + "" "" + str.tostring(eN) + "" MNQ: out at 6:30 AM PT at "" + f_pts(close))"
+667,"|        f_log(LOG, eT, time_close, ""EVAL "" + eName + "" x"" + str.tostring(eN), eSide, eEnt, close, (close - eEnt) * eSide * eN * PV - eN * COMM, (close - eEnt) * eSide / math.abs(eEnt - eStp), ""time exit"")"
+668,|        eSide := 0
+669,|    if oSide != 0
+670,"|        f_exitLbl(((close - oEnt) * oSide * PV - COMM) * oN, oSide, (isLive ? ""Live"" : ""Funded"") + "" overnight "" + str.tostring(oN) + "" MNQ: out at 6:30 AM PT at "" + f_pts(close))"
+671,"|        f_log(LOG, oT, time_close, ""Overnight x"" + str.tostring(oN), oSide, oEnt, close, ((close - oEnt) * oSide * PV - COMM) * oN, (close - oEnt) * oSide / math.abs(oEnt - oStp), ""time exit"")"
+672,|        oSide := 0
+673,|    if hadON
+674,"|        alert(""ONR: 6:30 AM PT - close the overnight trade at the market price."", alert.freq_once_per_bar_close)"
+675,|if evIBend and ibArmed
+676,|    ibArmed := false
+677,|    usedRisk := usedRisk - ibReserve
+678,|    ibReserve := 0.0
+679,"|    alert(""ONR: 10:00 AM PT - cancel the 7:30 orders that have not filled."", alert.freq_once_per_bar_close)"
+680,|if evEOD
+681,|    bool hadPos = eSide != 0 or pSide != 0 or iSide != 0
+682,|    if eSide != 0
+683,"|        f_exitLbl((close - eEnt) * eSide * eN * PV - eN * COMM, eSide, ""Eval "" + eName + "" "" + str.tostring(eN) + "" MNQ: out at 1:00 PM PT at "" + f_pts(close))"
+684,"|        f_log(LOG, eT, time_close, ""EVAL "" + eName + "" x"" + str.tostring(eN), eSide, eEnt, close, (close - eEnt) * eSide * eN * PV - eN * COMM, (close - eEnt) * eSide / math.abs(eEnt - eStp), ""time exit"")"
+685,|        eSide := 0
+686,|    if pSide != 0
+687,|        float pUsd2 = (((close - pE1) * pSide + (pNu == 2 ? (close - pE2) * pSide : 0.0)) * PV - pNu * COMM) * pN
+688,"|        f_exitLbl(pUsd2, pSide, ""Drive "" + str.tostring(pNu * pN) + "" MNQ: out at 1:00 PM PT at "" + f_pts(close))"
+689,"|        f_log(LOG, pT, time_close, ""Drive x"" + str.tostring(pNu * pN), pSide, pE1, close, pUsd2, pUsd2 / (pSd * PV * pN), ""time exit"")"
+690,|        pSide := 0
+691,|    if iSide != 0
+692,"|        f_exitLbl(((close - iEnt) * iSide * PV - COMM) * iN, iSide, ""First hour "" + str.tostring(iN) + "" MNQ: out at 1:00 PM PT at "" + f_pts(close))"
+693,"|        f_log(LOG, iT, time_close, ""First hour x"" + str.tostring(iN), iSide, iEnt, close, ((close - iEnt) * iSide * PV - COMM) * iN, (close - iEnt) * iSide / math.abs(iEnt - iStp), ""time exit"")"
+694,|        iSide := 0
+695,|    if hadPos
+696,"|        alert(""ONR: 1:00 PM PT - close everything at the market price. Then update group 2 of the inputs."", alert.freq_once_per_bar_close)"
+697,|if halfDay and evEarly and (eSide != 0 or oSide != 0 or pSide != 0 or iSide != 0)
+698,"|    alert(""ONR: HALF DAY - the market closes at 10:00 or 10:15 AM PT. Close everything now."", alert.freq_once_per_bar_close)"
+699,|if goodFri and evGF and (eSide != 0 or oSide != 0)
+700,"|    lastMsg := ""GOOD FRIDAY: the market stops at 6:15 AM PT. Close the overnight trade now"""
+701,"|    alert(""ONR: "" + lastMsg, alert.freq_once_per_bar_close)"
+702,|
+703,|// an evaluation's instruction: one bracket at the market
+704,"|f_evalMsg(string trade, int side, int n, float slp, float tpp, float px, string leave) =>"
+705,"|    trade + "": "" + (side == 1 ? ""BUY "" : ""SELL "") + str.tostring(n) + "" MNQ at the market. Stop "" + f_pts(slp) + "" points, target "" + f_pts(tpp) + "" points from your fill (on this chart "" + f_pts(px - side * slp) + "" and "" + f_pts(px + side * tpp) + ""). Out at "" + leave"
+706,|
+707,|// 18:10 overnight reversion (eval trigger 1 / funded leg 1)
+708,|if evON and not na(adr) and sigSide != 0
+709,"|    string sideTxt = sigSide == 1 ? ""BUY"" : ""SELL"""
+710,|    // the session this overnight trade belongs to = the calendar day 6 hours after the 18:00 open (same rule as the research)
+711,|    int sessT = time + 6 * 3600000
+712,"|    bool newsNight = newsSkip and (dayofweek(sessT, TZ) == dayofweek.thursday or (dayofweek(sessT, TZ) == dayofweek.friday and dayofmonth(sessT, TZ) <= 7))"
+713,|    if isEval and newsNight and not evalDone
+714,"|        lastMsg := ""3:10 PM signal "" + sideTxt + "": skipped, news at 5:30 AM PT tomorrow. The 6:35 AM drive can still trade"""
+715,"|        f_mark(sigSide == 1 ? 0 : 1, ""news skip"", lastMsg, color.gray)"
+716,"|        alert(""ONR EVAL: "" + lastMsg, alert.freq_once_per_bar_close)"
+717,|    else if isEval
+718,|        if evalDone
+719,"|            lastMsg := ""3:10 PM signal "" + sideTxt + "": not taken, "" + DONETXT"
+720,|        else if cushion >= 50.0 * M
+721,"|            [n, slp, tpp] = f_bracket(adr)"
+722,|            eSide := sigSide
+723,|            eN := n
+724,|            eEnt := close
+725,|            eStp := close - sigSide * slp
+726,|            eTgt := close + sigSide * tpp
+727,|            eExit := 930
+728,"|            eName := ""overnight"""
+729,|            eT := time_close
+730,|            evalUsedToday := true
+731,|            if sigSide == 1
+732,|                buyNow := true
+733,|            else
+734,|                sellNow := true
+735,"|            lastMsg := f_evalMsg(""3:10 PM overnight"", sigSide, n, slp, tpp, close, ""6:30 AM PT"")"
+736,"|            eSL := f_zone(close, eStp, C_SLF, C_SLE)"
+737,"|            eTP := f_zone(close, eTgt, C_TPF, C_TPE)"
+738,|            eLn := f_entryLine(close)
+739,"|            f_entryLbl(sigSide, n, lastMsg)"
+740,"|            alert(""ONR EVAL: "" + lastMsg, alert.freq_once_per_bar_close)"
+741,|        else
+742,"|            lastMsg := ""3:10 PM signal "" + sideTxt + "": not taken, the cushion is below "" + f_usd(50.0 * M)"
+743,|    else if skipON
+744,"|        lastMsg := ""3:10 PM signal "" + sideTxt + "": not for this account, "" + (isFunded and SZ == 25 ? ""a funded 25K skips it"" : ""your input skips it"")"
+745,"|        f_mark(sigSide == 1 ? 0 : 1, ""skipped"", lastMsg, color.gray)"
+746,|    else
+747,"|        float sdO = f_stop(0.5 * adr, usedRisk)"
+748,|        if sdO > 0.0
+749,|            oSide := sigSide
+750,|            oN := nF
+751,|            oEnt := close
+752,|            oStp := close - sigSide * sdO
+753,|            oT := time_close
+754,|            usedRisk := usedRisk + sdO * PV * nF
+755,|            if sigSide == 1
+756,|                buyNow := true
+757,|            else
+758,|                sellNow := true
+759,"|            lastMsg := ""3:10 PM overnight: "" + sideTxt + "" "" + str.tostring(nF) + "" MNQ at the market. Stop "" + f_pts(sdO) + "" points from your fill (on this chart "" + f_pts(oStp) + ""), no target. Out at 6:30 AM PT"""
+760,"|            oSL := f_zone(close, oStp, C_SLF, C_SLE)"
+761,|            oLn := f_entryLine(close)
+762,"|            f_entryLbl(sigSide, nF, lastMsg)"
+763,"|            alert(""ONR "" + FTAG + "": "" + lastMsg, alert.freq_once_per_bar_close)"
+764,|        else
+765,"|            lastMsg := ""3:10 PM signal "" + sideTxt + "": not taken, "" + f_why(0.5 * adr, usedRisk)"
+766,|
+767,|// 09:35 opening drive (eval trigger 2 / funded leg 2). Not on half days: the market closes at 13:00 or 13:15 ET.
+768,|if evOD and halfDay
+769,"|    lastMsg := ""HALF DAY: no 6:35 AM and no 7:30 AM trade today"""
+770,|if evOD and not halfDay and not na(adr) and not na(rOpen)
+771,|    float d5 = (close - rOpen) / adr
+772,|    int odSide = math.abs(d5) >= 0.05 ? (d5 > 0 ? 1 : -1) : 0
+773,|    odToday := odSide
+774,|    if odSide != 0
+775,"|        string sTxt = odSide == 1 ? ""BUY"" : ""SELL"""
+776,|        if isEval
+777,|            if not evalUsedToday and eSide == 0 and not evalDone and cushion >= 50.0 * M
+778,"|                [n, slp, tpp] = f_bracket(adr)"
+779,|                eSide := odSide
+780,|                eN := n
+781,|                eEnt := close
+782,|                eStp := close - odSide * slp
+783,|                eTgt := close + odSide * tpp
+784,|                eExit := 1320
+785,"|                eName := ""drive"""
+786,|                eT := time_close
+787,|                evalUsedToday := true
+788,|                if odSide == 1
+789,|                    buyNow := true
+790,|                else
+791,|                    sellNow := true
+792,"|                lastMsg := f_evalMsg(""6:35 AM drive"", odSide, n, slp, tpp, close, ""1:00 PM PT"")"
+793,"|                eSL := f_zone(close, eStp, C_SLF, C_SLE)"
+794,"|                eTP := f_zone(close, eTgt, C_TPF, C_TPE)"
+795,|                eLn := f_entryLine(close)
+796,"|                f_entryLbl(odSide, n, lastMsg)"
+797,"|                alert(""ONR EVAL: "" + lastMsg, alert.freq_once_per_bar_close)"
+798,|            else if not evalUsedToday and eSide == 0
+799,"|                lastMsg := ""6:35 AM drive "" + sTxt + "": not taken, "" + (evalDone ? DONETXT : ""the cushion is below "" + f_usd(50.0 * M))"
+800,|        else
+801,"|            float sdD = f_stop(0.35 * adr, usedRisk)"
+802,|            if sdD > 0.0
+803,|                pSide := odSide
+804,|                pN := nF
+805,|                pE1 := close
+806,|                pA := adr
+807,|                pSd := sdD
+808,|                pRisk := sdD * PV * nF
+809,|                pNu := 1
+810,|                pStp := close - odSide * sdD
+811,|                pBest := close
+812,|                pT := time_close
+813,|                usedRisk := usedRisk + pRisk
+814,|                if odSide == 1
+815,|                    buyNow := true
+816,|                else
+817,|                    sellNow := true
+818,"|                lastMsg := ""6:35 AM drive: "" + sTxt + "" "" + str.tostring(nF) + "" MNQ at the market. Stop "" + f_pts(sdD) + "" points from your fill (on this chart "" + f_pts(pStp) + ""). Order for "" + str.tostring(nF) + "" more at +"" + f_pts(0.15 * adr) + "" points ("" + f_pts(close + odSide * 0.15 * adr) + ""); when it fills, both stops go to your first entry. From 6:40 AM on the stop follows "" + f_pts(0.25 * adr) + "" points behind the best price and never moves back. Out at 1:00 PM PT"""
+819,"|                pSL := f_zone(close, pStp, C_SLF, C_SLE)"
+820,|                pLn := f_entryLine(close)
+821,"|                f_entryLbl(odSide, nF, lastMsg)"
+822,"|                alert(""ONR "" + FTAG + "": "" + lastMsg, alert.freq_once_per_bar_close)"
+823,|            else
+824,"|                lastMsg := ""6:35 AM drive "" + sTxt + "": not taken, "" + f_why(0.35 * adr, usedRisk)"
+825,|
+826,|if evOD
+827,|    odSeen := barstate.isconfirmed
+828,"|    odTaken := isEval ? eSide != 0 and eName == ""drive"" : pSide != 0"
+829,|
+830,|// 10:30 first-hour orders (funded leg 3; its risk is reserved while the orders are live). On a 09:35-drive day only the
+831,|// drive's side is placed: no position ever opposes the drive or an eval's 09:35 trade on another account (Lucid's hedging
+832,|// rule). Backtest: first-hour trades against the drive were the weakest group.
+833,|if evIB and not isEval and not halfDay and not na(adr) and not na(ibH)
+834,"|    float sdI = f_stop(0.25 * adr, usedRisk)"
+835,|    if sdI > 0.0
+836,|        ibBuy := odToday >= 0 ? ibH + TK : na
+837,|        ibSell := odToday <= 0 ? ibL - TK : na
+838,|        ibArmed := true
+839,|        iN := nF
+840,|        ibSd := sdI
+841,|        ibReserve := sdI * PV * nF
+842,|        usedRisk := usedRisk + ibReserve
+843,"|        lastMsg := ""7:30 AM first hour, "" + str.tostring(nF) + "" MNQ: "" + (odToday == 0 ? ""buy stop "" + f_pts(ibBuy) + "" and sell stop "" + f_pts(ibSell) + "", one cancels the other"" : odToday == 1 ? ""only a buy stop "" + f_pts(ibBuy) + "", the drive's side"" : ""only a sell stop "" + f_pts(ibSell) + "", the drive's side"") + "". Stop "" + f_pts(sdI) + "" points, target "" + f_pts(0.5 * adr) + "" points from the fill. Cancel at 10:00 AM PT, out at 1:00 PM PT"""
+844,"|        alert(""ONR "" + FTAG + "": "" + lastMsg, alert.freq_once_per_bar_close)"
+845,|    else
+846,"|        lastMsg := ""7:30 AM first hour: no orders, "" + f_why(0.25 * adr, usedRisk)"
+847,|
+848,|if evIB
+849,|    ibPlaced := ibArmed
+850,|// this bar gives an order but has not closed yet: it can still change
+851,|bool forming = not barstate.isconfirmed and (((evON or evOD) and (buyNow or sellNow)) or (evIB and ibArmed))
+852,|
+853,|// ---------- this bar's labels (collected above): at most one below and one above the bar
+854,|if showLevels
+855,|    for slot = 0 to 1
+856,"|        string mt = array.get(MK_TXT, slot)"
+857,"|        if mt != """""
+858,"|            color mc = array.get(MK_NX, slot) > 0 ? (array.get(MK_USD, slot) >= 0 ? C_WIN : C_LOSS) : array.get(MK_COL, slot)"
+859,"|            label.new(bar_index, slot == 0 ? low : high, mt, style = slot == 0 ? label.style_label_up : label.style_label_down, color = mc, textcolor = color.white, size = size.small, tooltip = array.get(MK_TIP, slot))"
+860,|
+861,|// ---------- lines the boxes do not show: the drive's moving stop and the first-hour orders waiting to fill
+862,"|plot(pSide != 0 ? pStp : na, ""Drive's stop (moves)"", color.orange, 2, plot.style_linebr)"
+863,"|plot(ibArmed ? ibBuy : na, ""First hour: buy stop order"", color.purple, 1, plot.style_linebr)"
+864,"|plot(ibArmed ? ibSell : na, ""First hour: sell stop order"", color.purple, 1, plot.style_linebr)"
+865,"|alertcondition(buyNow, ""ONR BUY"", ""ONR: BUY signal - check the alert message / panel for size, stop and target"")"
+866,"|alertcondition(sellNow, ""ONR SELL"", ""ONR: SELL signal - check the alert message / panel for size, stop and target"")"
+867,|
+868,"|// ---------- live alarm levels of one funded account that is always replaced: the middle, the lowest 5% (yellow) and the"
+869,"|// lowest 1% (red) of 20,000 reshuffled paths after 20, 40, 60, 120 and 250 trading days (Nov 2021 - Nov 2026, blocks of 10"
+870,"|// sessions, commission and 0.75 tick a fill; backtest/onr/alarm28.py, the 25K accounts under their new rules alarm29.py)"
+871,|f_bands() =>
+872,"|    array<float> lv = array.from(854.0, 1825.0, 2824.0, 5800.0, 12226.0, -1269.0, -1348.0, -1159.0, -13.0, 3586.0, -2000.0, -2450.0, -2663.0, -2144.0, 163.0)"
+873,|    if TSLAB and SZ == 25
+874,"|        lv := array.from(705.0, 1557.0, 2417.0, 5016.0, 10631.0, -1251.0, -1389.0, -1336.0, -426.0, 2421.0, -1847.0, -2360.0, -2672.0, -2510.0, -718.0)"
+875,|    else if TSLAB and SZ == 50
+876,"|        lv := array.from(1327.0, 2906.0, 4401.0, 9188.0, 19403.0, -2988.0, -3529.0, -3492.0, -2176.0, 2128.0, -4425.0, -5830.0, -6448.0, -6633.0, -4719.0)"
+877,|    else if TSLAB and SZ == 100
+878,"|        lv := array.from(2649.0, 5748.0, 8742.0, 18279.0, 38747.0, -6092.0, -7282.0, -7404.0, -5096.0, 3794.0, -9288.0, -11757.0, -13175.0, -14033.0, -10382.0)"
+879,|    else if TSLAB
+880,"|        lv := array.from(4131.0, 9021.0, 13686.0, 28798.0, 60606.0, -8200.0, -9512.0, -9086.0, -4450.0, 10768.0, -12235.0, -15680.0, -17697.0, -16771.0, -9134.0)"
+881,|    else if SZ == 50
+882,"|        lv := array.from(1574.0, 3360.0, 5120.0, 10640.0, 22432.0, -3006.0, -3420.0, -3356.0, -1627.0, 4125.0, -4806.0, -5969.0, -6571.0, -6373.0, -3070.0)"
+883,|    else if SZ == 100
+884,"|        lv := array.from(2438.0, 5156.0, 7875.0, 16303.0, 34296.0, -4419.0, -4916.0, -4710.0, -1909.0, 7320.0, -6851.0, -8681.0, -9328.0, -8829.0, -3885.0)"
+885,|    else if SZ == 150 and TS
+886,"|        lv := array.from(3525.0, 7657.0, 11769.0, 24351.0, 51311.0, -6944.0, -8032.0, -7985.0, -4123.0, 9386.0, -10768.0, -13480.0, -15167.0, -14355.0, -7943.0)"
+887,|    else if SZ == 150
+888,"|        lv := array.from(3390.0, 7400.0, 11472.0, 23619.0, 50031.0, -7091.0, -8250.0, -8306.0, -4920.0, 7543.0, -10844.0, -13830.0, -15581.0, -15275.0, -9995.0)"
+889,|    lv
+890,"|// row = 0 the middle, 1 yellow, 2 red; before day 20 the middle grows in a straight line and the other two stand still"
+891,"|f_level(array<float> lv, int row, float d) =>"
+892,"|    array<float> dayX = array.from(20.0, 40.0, 60.0, 120.0, 250.0)"
+893,"|    float out = array.get(lv, 5 * row)"
+894,|    if d >= 250.0
+895,"|        out := array.get(lv, 5 * row + 4)"
+896,|    else if d > 20.0
+897,|        for k = 0 to 3
+898,"|            float x0 = array.get(dayX, k)"
+899,"|            float x1 = array.get(dayX, k + 1)"
+900,|            if d >= x0 and d <= x1
+901,"|                out := array.get(lv, 5 * row + k) + (array.get(lv, 5 * row + k + 1) - array.get(lv, 5 * row + k)) * (d - x0) / (x1 - x0)"
+902,|    else if row == 0
+903,|        out := out * d / 20.0
+904,|    out
+905,|
+906,"|// ---------- the exchange calendar by rule, for the panel: days without a session (weekends, Christmas, New Year's Day, Good"
+907,"|// Friday unless the jobs report falls on it), days with 08:30 news, and the next evening with a session"
+908,|f_closedDay(int t) =>
+909,"|    int d = dayofmonth(t, TZ)"
+910,"|    int w = dayofweek(t, TZ)"
+911,"|    int mo = month(t, TZ)"
+912,|    bool wkEnd = w == dayofweek.saturday or w == dayofweek.sunday
+913,"|    bool xmas = mo == 12 and d == f_obs(year(t, TZ), 12, 25)"
+914,|    bool newYear = mo == 1 and (d == 1 or (d == 2 and w == dayofweek.monday))
+915,|    wkEnd or xmas or newYear or (f_goodFri(t) and d > 7)
+916,|f_newsDay(int t) =>
+917,"|    int w = dayofweek(t, TZ)"
+918,"|    w == dayofweek.thursday or (w == dayofweek.friday and dayofmonth(t, TZ) <= 7)"
+919,|f_noon(int t) =>
+920,"|    timestamp(TZ, year(t, TZ), month(t, TZ), dayofmonth(t, TZ), 12, 0)"
+921,|f_nextEntry(int t) =>
+922,|    int out = 0
+923,|    for k = 0 to 10
+924,|        int a = f_noon(t) + k * 86400000
+925,"|        int e = timestamp(TZ, year(a, TZ), month(a, TZ), dayofmonth(a, TZ), 18, 10)"
+926,|        if out == 0 and e > t and not f_closedDay(a + 86400000)
+927,|            out := e
+928,|    out
+929,"|// the market trades at this moment (18:00 to 17:00, shorter on half days and on a Good Friday with the jobs report)"
+930,|f_open(int t) =>
+931,"|    int m = hour(t, TZ) * 60 + minute(t, TZ)"
+932,|    int d = f_noon(t) + (m >= 1080 ? 86400000 : 0)
+933,|    int halt = f_goodFri(d) ? 555 : f_halfDay(d) ? f_shortEnd(d) : 1020
+934,|    not f_closedDay(d) and (m >= 1080 or m < halt)
+935,"|// minutes without a new price while the market trades, from the end of this chart's last bar or, if that came later, from"
+936,|// the session's open at 18:00; 2 or more = the chart is behind (free CME data: 10 minutes)
+937,|f_late() =>
+938,"|    int open18 = f_noon(timenow) + 21600000 - (hour(timenow, TZ) >= 18 ? 0 : 86400000)"
+939,"|    f_open(timenow) and f_open(timenow - 120000) ? int(math.max(0, math.floor((timenow - math.max(time_close, open18)) / 60000.0))) : 0"
+940,|f_day(int e) =>
+941,"|    int w = dayofweek(e, TZ)"
+942,"|    string dayTxt = w == dayofweek.sunday ? ""Sun"" : w == dayofweek.monday ? ""Mon"" : w == dayofweek.tuesday ? ""Tue"" : w == dayofweek.wednesday ? ""Wed"" : w == dayofweek.thursday ? ""Thu"" : ""Fri"""
+943,"|    dayTxt + "" "" + str.tostring(month(e, TZ)) + ""/"" + str.tostring(dayofmonth(e, TZ))"
+944,"|// the next 09:35 (6:35 AM PT) with a full session: no drive on closed days, half days and Good Friday"
+945,|f_nextDrive(int t) =>
+946,|    int out = 0
+947,|    for k = 0 to 10
+948,|        int a = f_noon(t) + k * 86400000
+949,"|        int e = timestamp(TZ, year(a, TZ), month(a, TZ), dayofmonth(a, TZ), 9, 35)"
+950,|        if out == 0 and e > t and not f_closedDay(a) and not f_goodFri(a) and not f_halfDay(a)
+951,|            out := e
+952,|    out
+953,|
+954,|// ---------- next step on the clock (Pacific): only the trades this account really takes in this session
+955,|f_nextStep() =>
+956,"|    int m = hour(timenow, TZ) * 60 + minute(timenow, TZ)"
+957,|    int sess = f_noon(timenow) + (m >= 1080 ? 86400000 : 0)   // the session's day: from 18:00 on it is the next calendar day
+958,|    int e = f_nextEntry(timenow)
+959,"|    string nextTxt = skipON ? ""Next: "" + f_day(f_nextDrive(timenow)) + "", 6:35 AM PT, the drive."" : ""Next: "" + f_day(e) + "", 3:10 PM PT, overnight check"" + (isEval and newsSkip and f_newsDay(e + 21600000) ? ""; evaluations skip it (news at 5:30 AM the next morning)."" : ""."")"
+960,|    bool alive = not na(adr) and (isEval ? not evalDone and cushion >= 50.0 * M : cushion >= GIVEUP)
+961,"|    // why there is no overnight trade and no drive in this session, by the rules of the entries above ("""": there is one)"
+962,"|    string noFit = evalDone ? ""the target is reached"" : ""it doesn't fit this account now"""
+963,"|    string noON = skipON ? ""this account skips it"" : sigSide == 0 ? ""there is no signal"" : isEval and newsSkip and f_newsDay(sess) ? ""news at 5:30 AM"" : not alive or (not isEval and f_stop(0.5 * adr, 0.0) == 0.0) ? noFit : """""
+964,"|    bool on = noON == """""
+965,"|    string onlyIf = isEval and on ? "" and there was no overnight trade"" : """""
+966,"|    // what the chart shows of this session (a late one can still end in the last session): the 09:35 bar, the drive, and the"
+967,"|    // money used, without the first hour's orders and a drive that is still forming, and with an overnight trade not on the chart yet"
+968,"|    bool same = math.abs(f_noon(time) + (hour(time, TZ) >= 18 ? 86400000 : 0) - sess) < 43200000"
+969,|    bool seen = same and odSeen
+970,|    bool took = same and odTaken
+971,"|    float used = math.max(same ? usedRisk - ibReserve - (took and not seen ? pRisk : 0.0) : 0.0, on and not isEval ? 0.5 * adr * PV * nF : 0.0)"
+972,"|    float sdD = f_stop(0.35 * adr, used)"
+973,"|    string noOD = not alive or (not isEval and not (took and seen) and sdD == 0.0) ? noFit : seen and odToday == 0 ? ""the first 5 minutes moved too little"" : """""
+974,"|    // the first hour's stop: as placed, or what it would be now, and what it would be after a drive that can still come"
+975,"|    float sdI = same and ibPlaced ? ibSd : f_stop(0.25 * adr, used)"
+976,"|    float sdA = noOD == """" ? f_stop(0.25 * adr, used + sdD * PV * nF) : sdI"
+977,"|    string stopTxt = "", stop "" + f_pts(sdI) + "" points, target "" + f_pts(0.5 * adr) + "" points"""
+978,"|    string two = ""a buy stop and a sell stop one tick outside the high and low since 6:30, one cancels the other"""
+979,|    string orders = two + stopTxt
+980,|    if seen and odToday != 0
+981,"|        orders := ""only a "" + (odToday == 1 ? ""buy stop one tick above the high"" : ""sell stop one tick below the low"") + "" since 6:30, the drive's side"" + stopTxt"
+982,|    else if not seen
+983,"|        orders := sdA == 0.0 ? ""only if you took no drive: "" + two + stopTxt : ""after a drive only on its side"" + (sdA < sdI ? "" with a stop of "" + f_pts(sdA) + "" points"" : """") + "", else "" + two + stopTxt"
+984,"|    string s = """""
+985,|    if f_closedDay(sess)
+986,"|        s := ""The market is closed. "" + nextTxt"
+987,|    else if m >= 1080 and m < 1090
+988,|        s := nextTxt
+989,|    else if f_goodFri(sess)
+990,"|        s := m >= 1090 or m < 555 ? ""GOOD FRIDAY: the market closes at 6:15 AM PT. "" + (on ? ""Close the overnight trade by 6:05 AM PT. No other trades."" : ""No trades. "" + nextTxt) : ""Good Friday: the market is closed. "" + nextTxt"
+991,|    else if f_halfDay(sess)
+992,"|        s := m >= 1090 or m < f_shortEnd(sess) ? ""HALF DAY: the market closes at "" + (f_shortEnd(sess) == 795 ? ""10:15 AM PT. "" : ""10:00 AM PT. "") + (on ? ""Overnight trade out at 6:30 AM PT, no other trades."" : ""No trades. "" + nextTxt) : ""Half day: the market is closed. "" + nextTxt"
+993,|    else if m >= 1090 or m < 570
+994,|        if skipON
+995,"|            s := noOD != """" ? ""No drive in the morning: "" + noOD + ""."" : ""Nothing to do until 6:35 AM PT: the drive, if the first 5 minutes move "" + TRIG + "" points or more."""
+996,|        else
+997,"|            s := on and m >= 1090 and m < 1150 ? ""The overnight trade: "" + (sigSide == 1 ? ""BUY"" : ""SELL"") + "". Not in yet? Until 4:10 PM PT still at the market price. "" : """""
+998,"|            s := s + (on ? ""6:30 AM PT: overnight trade out. "" : ""No overnight trade: "" + noON + "". "")"
+999,"|            s := s + (noOD != """" ? ""No drive in the morning: "" + noOD + ""."" : ""6:35 AM PT: the drive"" + (isEval and on ? "", only if there was no overnight trade."" : "".""))"
+1000,|    else if m >= 960
+1001,"|        s := ""Update group 2 of the inputs. "" + nextTxt"
+1002,|    else
+1003,"|        // 09:30 to 16:00: the drive, then the first hour's orders, then out"
+1004,"|        if noOD != """""
+1005,"|            s := m < 630 ? ""No drive today: "" + noOD + "". "" : """""
+1006,|        else if m < 575
+1007,"|            s := ""6:35 AM PT: the drive, if the first 5 minutes move "" + TRIG + "" points or more"" + onlyIf + "". """
+1008,|        else if m < 590
+1009,"|            s := seen and took ? ""The drive: "" + (odToday == 1 ? ""BUY"" : ""SELL"") + "". Not in yet? Until 6:50 AM PT still at the market price. "" : ""The drive, if the first 5 minutes moved "" + TRIG + "" points or more"" + onlyIf + "": until 6:50 AM PT still at the market price. """
+1010,"|        if not isEval and (m >= 575 or noOD != """") and m < 780"
+1011,|            if sdI == 0.0
+1012,"|                s := s + ""No first-hour orders today: they don't fit into the day's money. """
+1013,|            else if m < 630
+1014,"|                s := s + ""7:30 AM PT: "" + orders + "". """
+1015,|            else
+1016,"|                s := s + (m < 645 ? ""The 7:30 orders: "" + orders + "". If a level has already gone, take that side at the market price. "" : """") + ""10:00 AM PT: cancel the 7:30 orders that have not filled. """
+1017,"|        s := s + ""1:00 PM PT: everything out. Then update group 2 of the inputs."""
+1018,|    s
+1019,|
+1020,"|// ---------- your plan: what to buy next (backtest/onr/README.md, rounds 63 to 69; prices of Dec 2026)"
+1021,|f_planDate() =>
+1022,"|    array<int> ds = array.from(20261222, 20270104, 20270113, 20270122, 20270202, 20270211, 20270222, 20270303, 20270312, 20270323, 20270402, 20270413, 20270422, 20270503, 20270512, 20270521, 20270601, 20270610, 20270621)"
+1023,"|    int today = year(timenow, TZ) * 10000 + month(timenow, TZ) * 100 + dayofmonth(timenow, TZ)"
+1024,"|    string s = """""
+1025,|    for k = 0 to array.size(ds) - 1
+1026,"|        int d = array.get(ds, k)"
+1027,"|        if s == """" and d >= today"
+1028,"|            s := str.tostring(math.floor(d / 100.0) % 100) + ""/"" + str.tostring(d % 100) + "" (number "" + str.tostring(k + 1) + "" of 19)"""
+1029,"|    s == """" ? ""none, all 19 are over"" : s"
+1030,|f_plan() =>
+1031,"|    string pace = timenow < timestamp(TZ, 2027, 9, 21, 0, 0) ? ""one every 7 trading days"" : ""one as soon as a place is free"""
+1032,"|    string s = ""Lucid Flex 25K, $50.30, from your own money: one every 7 trading days, at most 5 accounts open and $1,000 in all. Next date: "" + f_planDate() + "". After your first payout choose step 1."""
+1033,"|    if planStep == ""1 Lucid 25K"""
+1034,"|        s := ""Lucid Flex 25K, $50.30: "" + pace + "", at most 5 open. Payouts pay if $90 is there (30% of each stays aside for tax), else your own money, never more than $1,000 in all. With 5 open choose step 2."""
+1035,"|    else if planStep == ""2 Topstep 25K Static"""
+1036,"|        s := ""Topstep 25K Static, $75 once, whenever $575 is there, at most 5 open. Lucid 25K goes on: "" + pace + "". With 5 open at Topstep and $3,000 choose step 3: from then on 5 funded accounts and 5 evaluations at each firm."""
+1037,"|    else if planStep == ""3 Lucid 50K"""
+1038,"|        s := ""Lucid Flex 50K, $88.20, if $3,000 is left after buying it, else a Lucid 25K: "" + pace + "". Topstep 25K Static goes on. With 5 Lucid 50K open choose step 4."""
+1039,"|    else if planStep == ""4 Topstep 100K Static"""
+1040,"|        s := ""Topstep 100K Static, $199 once, if $3,000 is left after buying it, else a 25K Static. Lucid 50K goes on: "" + pace + "". With 5 Topstep 100K open and $5,400 choose step 5."""
+1041,"|    else if planStep == ""5 Lucid 150K"""
+1042,"|        s := ""Lucid Flex 150K, $226.10, if $5,400 is left after buying it, else a Lucid 25K: "" + pace + "". Topstep 100K Static goes on. With 5 Lucid 150K open choose step 6."""
+1043,"|    else if planStep == ""6 Topstep 150K Static"""
+1044,"|        s := ""Topstep 150K Static, $279 once, if $5,400 is left after buying it, else a 25K Static. Lucid 150K goes on: "" + pace + "". Keep $20,000 in the business and move the rest out every month."""
+1045,|    s
+1046,|
+1047,|// ---------- panel
+1048,"|// breaks a long text into lines, so that the panel stays narrow"
+1049,|f_wrap(string txt) =>
+1050,"|    array<string> words = str.split(txt, "" "")"
+1051,"|    string out = array.get(words, 0)"
+1052,|    int n = str.length(out)
+1053,|    if array.size(words) > 1
+1054,|        for k = 1 to array.size(words) - 1
+1055,"|            string x = array.get(words, k)"
+1056,|            int len = str.length(x)
+1057,|            if n + 1 + len > 74
+1058,"|                out := out + ""\n"" + x"
+1059,|                n := len
+1060,|            else
+1061,"|                out := out + "" "" + x"
+1062,|                n := n + 1 + len
+1063,|    out
+1064,"|var table T = table.new(position.top_right, 2, 14, border_width = 1)"
+1065,"|f_row(int r, string head, string txt, color headCol, color txtCol, color back) =>"
+1066,"|    table.cell(T, 0, r, head, text_color = headCol, text_halign = text.align_left, text_size = size.small, bgcolor = back)"
+1067,"|    table.cell(T, 1, r, f_wrap(txt), text_color = txtCol, text_halign = text.align_left, text_size = size.small, bgcolor = back)"
+1068,|    0
+1069,|if showPanel and barstate.islast
+1070,"|    table.clear(T, 0, 0, 1, 13)"
+1071,|    color wh = color.white
+1072,|    color ye = color.yellow
+1073,"|    color bk = color.new(color.gray, 40)"
+1074,"|    color nv = color.new(color.navy, 0)"
+1075,|    int nx = f_nextEntry(time)   // the evening after the chart's last bar: the one its score counts for
+1076,|    int late = f_late()
+1077,|    bool nxSkip = isEval and newsSkip and f_newsDay(nx + 21600000)
+1078,|    float sincePay = pnlNow - pnlAfterPay
+1079,"|    // a payout is due: 5 qualifying days (Topstep Consistency: 3 traded days, none above 40% of the profit since the last"
+1080,"|    // payout), the account up since the last payout, and enough in it (PAYFROM)"
+1081,|    bool payDays = TSCONS ? (qDays >= 3 and bestDay <= 0.4 * sincePay) : qDays >= 5
+1082,|    bool payDue = isFunded and nPay < PAYMAX and payDays and pnlNow >= PAYFROM and sincePay > 0.0
+1083,"|    float payAmt = math.floor(math.min(PAYCAP, math.min(0.5 * pnlNow, pnlNow - LOCK - KEEP)))"
+1084,"|    string who = (TS ? ""Topstep "" : ""Lucid Flex "") + acctSize + (TS and SZ == 25 ? "" Static"" : """")"
+1085,"|    string acctTxt = who + "" funded | payouts taken: "" + str.tostring(nPay) + (TS ? """" : "" of "" + str.tostring(PAYMAX)) + (nPay > 0 ? "" | since the last one "" + f_usd(sincePay) : """")"
+1086,|    if isEval
+1087,"|        acctTxt := who + (TS ? "" Combine"" : "" evaluation"") + "" | "" + (evalDone ? ""target reached"" : f_usd(evalNeed) + "" to go"") + "" | best day at most "" + str.tostring(100.0 * PASSCONS, ""#"") + ""% of the profit"" + (TSLAB ? "" | 90 days from the purchase"" : """")"
+1088,|    else if isLive
+1089,"|        acctTxt := TS ? ""LIVE at Topstep: not modelled, it trades the FUNDED plan"" : who + "" LIVE | drawdown "" + (liveLocked ? ""locked at +$100"" : ""trails "" + f_usd(MLL) + "" until the live profit reaches it"") + "" | keep a cushion of "" + f_usd(MLL)"
+1090,"|    // the score counts for the next evening from 16:30 on, and on half days all day (the last full day's score stays)"
+1091,|    bool scoreFinal = halfDay or goodFri or sStart >= 1350 or sStart < 10
+1092,"|    string sigTxt = ""warming up"""
+1093,|    if skipON
+1094,"|        sigTxt := ""not used: this account skips the 3:10 PM trade"""
+1095,|    else if not na(score)
+1096,"|        string word = sigSide == 1 ? ""BUY"" : sigSide == -1 ? ""SELL"" : ""no overnight trade"""
+1097,"|        sigTxt := str.tostring(score, ""#.##"") + "": "" + word"
+1098,|        if not scoreFinal
+1099,"|            sigTxt := sigTxt + "" was the last evening's signal. The next score is final at 1:30 PM PT."""
+1100,|        else
+1101,"|            sigTxt := sigTxt + "" on "" + f_day(nx) + "", 3:10 PM PT"" + (sigSide == 0 ? "" (needs 0.72 or -0.72)"" : nxSkip ? "", but evaluations skip it (news at 5:30 AM the next morning)"" : """")"
+1102,"|    string sizeTxt = ""-"""
+1103,|    if not na(adr) and isEval and not evalDone and cushion >= 50.0 * M
+1104,"|        [nE, slE, tpE] = f_bracket(adr)"
+1105,"|        sizeTxt := str.tostring(nE) + "" MNQ, stop "" + f_pts(slE) + "" points ("" + f_usd(slE * nE * PV + nE * COMM) + ""), target "" + f_pts(tpE) + "" points ("" + f_usd(tpE * nE * PV) + ""), counted from your fill. The drive needs "" + TRIG + "" points in its first 5 minutes."""
+1106,|    else if not na(adr) and not isEval and cushion >= GIVEUP
+1107,|        float riskA = adr * PV * nF
+1108,"|        string trig = ""Drive: if the first 5 minutes move "" + TRIG + "" or more, stop """
+1109,"|        string addTr = "", add "" + str.tostring(nF) + "" at +"" + f_pts(0.15 * adr) + "", trail "" + f_pts(0.25 * adr) + "". """
+1110,"|        sizeTxt := str.tostring(nF) + "" MNQ a trade, points from your fill. """
+1111,|        if CLOSER
+1112,"|            float sdD = f_stop(0.35 * adr, 0.0)                  // the stops as they fit today: the drive, the first hour without and after a drive"
+1113,"|            float sdI = f_stop(0.25 * adr, 0.0)"
+1114,"|            float sdA = f_stop(0.25 * adr, sdD * PV * nF)"
+1115,"|            sizeTxt := sizeTxt + (sdD > 0.0 ? trig + f_pts(sdD) + "" ("" + f_usd(sdD * PV * nF) + "")"" + addTr : ""No drive: its stop doesn't fit. "")"
+1116,"|            sizeTxt := sizeTxt + (sdI > 0.0 ? ""First hour: stop "" + f_pts(sdI) + "" ("" + f_usd(sdI * PV * nF) + ""), target "" + f_pts(0.5 * adr) + (sdD == 0.0 or sdA == sdI ? ""."" : sdA > 0.0 ? ""; after a drive the stop is "" + f_pts(sdA) + "" ("" + f_usd(sdA * PV * nF) + "")."" : ""; none after a drive."") : ""No first hour: its stop doesn't fit."")"
+1117,|        else
+1118,"|            float x = room / riskA   // the day's money in ADRs of risk: the three stops are 0.5, 0.35 and 0.25"
+1119,"|            string fits = x >= 1.1 ? ""All three fit into one day."" : x >= 0.85 ? ""Two of the three fit into one day."" : x >= 0.75 ? ""After an overnight trade only the first hour fits; without one, the drive and the first hour."" : x >= 0.6 ? ""After an overnight trade nothing else fits; without one, the drive and the first hour."" : x >= 0.5 ? ""Only one trade a day fits: the first that comes."" : x >= 0.35 ? ""The overnight trade does not fit: take the drive, or without one the first hour."" : x >= 0.25 ? ""Only the first hour fits."" : ""No trade fits."""
+1120,|            if skipON
+1121,"|                fits := x >= 0.6 ? ""The drive and the first hour both fit into one day."" : x >= 0.35 ? ""Only one a day fits: the drive, or without one the first hour."" : x >= 0.25 ? ""Only the first hour fits."" : ""No trade fits."""
+1122,"|            sizeTxt := sizeTxt + (skipON ? """" : ""Overnight: stop "" + f_pts(0.5 * adr) + "" ("" + f_usd(0.5 * riskA) + ""). "") + trig + f_pts(0.35 * adr) + "" ("" + f_usd(0.35 * riskA) + "")"" + addTr + ""First hour: stop "" + f_pts(0.25 * adr) + "" ("" + f_usd(0.25 * riskA) + ""), target "" + f_pts(0.5 * adr) + "". "" + fits"
+1123,"|    string openTxt = (eSide != 0 ? eName + "" "" + str.tostring(eN) + "" MNQ, stop "" + f_pts(eStp) + "", target "" + f_pts(eTgt) : """") + (oSide != 0 ? ""overnight "" + str.tostring(oN) + "" MNQ, stop "" + f_pts(oStp) : """") + (pSide != 0 ? ""drive "" + str.tostring(pNu * pN) + "" MNQ, stop "" + f_pts(pStp) : """")"
+1124,|    if iSide != 0 or ibArmed
+1125,"|        openTxt := openTxt + (openTxt == """" ? """" : "" | "") + (iSide != 0 ? ""first hour "" + str.tostring(iN) + "" MNQ, stop "" + f_pts(iStp) + "", target "" + f_pts(iTgt) : ""7:30 orders waiting"")"
+1126,"|    string warn = ""-"""
+1127,|    if tfMin == 0 or tfMin > 5
+1128,"|        warn := ""Use a 5-minute chart (1 to 5 minutes work)"""
+1129,"|    else if not str.contains(syminfo.ticker, ""NQ"")"
+1130,"|        warn := ""Wrong chart: open NQ1! or MNQ1! (Nasdaq-100 futures, CME)"""
+1131,|    else if onBars == 0
+1132,"|        warn := ""No overnight bars: switch this chart to the 24-hour session (ETH)"""
+1133,|    else if STATICSZ and not TS
+1134,"|        warn := ""Lucid has no Static accounts: choose 25K, 50K, 100K or 150K"""
+1135,|    else if TS and isLive
+1136,"|        warn := ""Topstep live account: not modelled. The trades are the FUNDED plan; follow Topstep's own drawdown and payout rules"""
+1137,|    else if evalDone
+1138,"|        warn := ""No new trades here: "" + DONETXT"
+1139,|    else if isEval and cushion < 50.0 * M
+1140,"|        warn := ""Cushion below "" + f_usd(50.0 * M) + "": this "" + (TS ? ""Combine"" : ""evaluation"") + "" can't trade any more. The next one comes as your plan says"""
+1141,|    else if isFunded and nPay >= PAYMAX
+1142,"|        warn := PAYMAX == 4 ? ""4 payouts taken: CLOSE this account now. A 5th payout moves you to a live account, and Lucid then closes all your others"" : ""5 payouts taken: Lucid moves you to a live account and closes all your others. Set Phase to LIVE"""
+1143,|    else if not isEval and cushion < GIVEUP
+1144,"|        warn := ""Cushion below "" + f_usd(GIVEUP) + "": stop trading this account"" + (isLive ? """" : "" and give it up. Your next evaluation that passes takes its place"")"
+1145,|    else if payDue
+1146,"|        warn := ""ASK FOR A PAYOUT OF "" + f_usd(payAmt) + "" NOW"" + (nPay == PAYMAX - 1 ? (PAYMAX == 4 ? "". It is the 4th and last: close the account once it is paid"" : "". It is the 5th: Lucid then moves you to a live account"") : """")"
+1147,|    else if isLive and liveLocked and pnlNow > MLL + 100.0
+1148,"|        warn := ""WITHDRAW "" + f_usd(pnlNow - MLL - 100.0) + "" (everything above "" + f_usd(MLL + 100.0) + "")"""
+1149,|    else if isLive and not liveLocked
+1150,"|        warn := ""No withdrawal until the live profit reaches "" + f_usd(MLL) + "" (an earlier one locks the drawdown at +$100 at once)"""
+1151,"|    string dueTxt = ""-"""
+1152,|    // 08:30 news in the session of the evaluation's next chance: from 16:00 on that is the next one
+1153,"|    int nowMin = hour(timenow, TZ) * 60 + minute(timenow, TZ)"
+1154,|    bool trigNews = newsSkip and f_newsDay(nowMin >= 960 and nowMin < 1090 ? f_nextEntry(timenow) + 21600000 : f_noon(timenow) + (nowMin >= 1080 ? 86400000 : 0))
+1155,|    if isEval
+1156,"|        dueTxt := evalDone ? ""none: the target is reached"" : evalUsedToday ? ""used (one trade a day)"" : goodFri ? ""Good Friday: no drive"" : halfDay ? (trigNews ? ""none: a half day, and no overnight trade into it"" : ""half day: only the overnight trade"") : trigNews ? ""free: the drive at 6:35 AM PT. No overnight trade before 5:30 AM news"" : ""free: overnight at 3:10 PM PT, else the drive at 6:35 AM PT"""
+1157,|    else if isFunded and nPay >= PAYMAX
+1158,"|        dueTxt := ""none: close this account"""
+1159,|    else if isFunded
+1160,"|        dueTxt := payDue ? ""now: "" + f_usd(payAmt) + "", "" + f_usd(pnlNow - payAmt) + "" stays in"" : ""from a P&L of "" + f_usd(math.max(PAYFROM, pnlAfterPay + 1.0)) + "" (now "" + f_usd(pnlNow) + "") with "" + (TSCONS ? ""3 traded days (now "" + str.tostring(qDays) + "") and no day above 40% of the profit since the last payout"" : ""5 days of "" + f_usd(QDAY) + "" or more (now "" + str.tostring(qDays) + "")"")"
+1161,"|    float lvY = f_level(f_bands(), 1, liveDays)"
+1162,"|    float lvR = f_level(f_bands(), 2, liveDays)"
+1163,"|    string alarmHead = ""Live alarm"""
+1164,"|    string alarmTxt = ""for funded accounts: enter the days and the P&L in group 4 of the inputs"""
+1165,|    color alarmCol = wh
+1166,|    if liveDays > 0
+1167,"|        alarmHead := livePnl < lvR ? ""Live alarm: RED - STOP"" : livePnl < lvY ? ""Live alarm: YELLOW"" : ""Live alarm: GREEN"""
+1168,"|        alarmTxt := ""day "" + str.tostring(liveDays) + "": "" + f_usd(livePnl) + "". Typical "" + f_usd(f_level(f_bands(), 0, liveDays)) + "", yellow below "" + f_usd(lvY) + "", red below "" + f_usd(lvR) + (liveDays < 20 ? "" (levels of day 20)"" : """")"
+1169,|        alarmCol := livePnl < lvR ? color.red : livePnl < lvY ? ye : color.lime
+1170,"|    // on a late chart the drive's side has to be read off the trading platform (no drive on half days, closed days and Good Friday)"
+1171,|    int sessNow = f_noon(timenow) + (nowMin >= 1080 ? 86400000 : 0)
+1172,"|    string driveTxt = na(adr) or f_closedDay(sessNow) or f_halfDay(sessNow) or f_goodFri(sessNow) ? """" : "" The drive at 6:35 AM PT: the price against the 6:30 open, "" + TRIG + "" points or more up = BUY, as much down = SELL."""
+1173,"|    f_row(0, ""ONR Book v2.9"", ""Backtest of your plan: typically $175,417 in 3 years after tax, 17.5% end with a loss. A quarter of the edge gone: $60,475 and 36.1%. The changes of Dec 30 made more and are not counted. Not a promise."", wh, ye, nv)"
+1174,|    if late > 30
+1175,"|        f_row(1, ""NO NEW PRICES"", ""No new price for at least "" + str.tostring(late) + "" minutes. Reload the chart. If that changes nothing, the exchange has probably stopped early today: check your trading platform and open no new trade."", color.orange, color.orange, bk)"
+1176,|    else if late >= 2
+1177,"|        f_row(1, ""CHART IS LATE"", ""This chart is at least "" + str.tostring(late) + "" minutes behind (free CME data on TradingView runs 10 minutes late). Trade by the clock and read the prices on your trading platform."" + driveTxt, color.orange, color.orange, bk)"
+1178,"|    f_row(2, ""Next step"", f_nextStep(), wh, halfDay or goodFri ? color.orange : color.aqua, bk)"
+1179,"|    f_row(3, ""Last instruction"", (forming ? ""WAIT until this bar has closed, it can still change. "" : """") + lastMsg, wh, forming ? color.orange : wh, bk)"
+1180,"|    f_row(4, ""Size and stops now"", sizeTxt, wh, wh, bk)"
+1181,"|    f_row(5, ""Open now"", openTxt == """" ? ""flat"" : (forming ? ""if this bar closes like this: "" : """") + openTxt, wh, wh, bk)"
+1182,"|    f_row(6, ""Action"", warn, wh, warn == ""-"" ? wh : ye, bk)"
+1183,"|    f_row(7, ""Account"", acctTxt, wh, wh, bk)"
+1184,"|    f_row(8, ""Cushion / day's money"", f_usd(cushion) + "" / "" + f_usd(math.max(isEval ? math.min(DAYCAP, cushion - 5.0 * M) : room, 0.0)) + (isEval ? """" : "" | used today "" + f_usd(usedRisk)), wh, wh, bk)"
+1185,"|    f_row(9, isEval ? ""Today's eval trigger"" : ""Next payout"", dueTxt, wh, payDue ? ye : wh, bk)"
+1186,"|    f_row(10, ""S&P stretch score"", sigTxt, wh, scoreFinal and sigSide != 0 and not skipON ? ye : wh, bk)"
+1187,"|    f_row(11, ""NQ ADR (14 RTH days)"", na(adr) ? ""warming up (needs 14 sessions)"" : str.tostring(adr, ""#.##"") + "" points"", wh, wh, bk)"
+1188,"|    f_row(12, alarmHead, alarmTxt, alarmCol, alarmCol, bk)"
+1189,"|    f_row(13, ""Your plan: buy"", f_plan(), wh, wh, bk)"
+1190,|
+1191,"|// ---------- last 30 trades (simulated on this chart's bars: fills estimated from bar highs/lows, commission input included)"
+1192,"|var table TL = table.new(logPos == ""Bottom right"" ? position.bottom_right : logPos == ""Top left"" ? position.top_left : logPos == ""Middle left"" ? position.middle_left : position.bottom_left, 7, 33, border_width = 1)"
+1193,|if showLog and barstate.islast
+1194,"|    table.clear(TL, 0, 0, 6, 32)"
+1195,"|    color hb = color.new(color.navy, 0)"
+1196,"|    color rb = color.new(color.gray, 40)"
+1197,"|    table.cell(TL, 0, 0, ""Last 30 trades ("" + (TS ? ""Topstep "" : ""Lucid "") + phase + "", "" + acctSize + "") - simulated on this chart's bars, $"" + str.tostring(COMM, ""#.##"") + ""/MNQ commission in | sizes = your CURRENT inputs | R = result / stop"", bgcolor = hb, text_color = color.yellow, text_size = size.tiny)"
+1198,"|    table.merge_cells(TL, 0, 0, 6, 0)"
+1199,"|    table.cell(TL, 0, 1, ""Entered (PT)"", bgcolor = hb, text_color = color.white, text_size = size.tiny)"
+1200,"|    table.cell(TL, 1, 1, ""Trade"", bgcolor = hb, text_color = color.white, text_size = size.tiny)"
+1201,"|    table.cell(TL, 2, 1, ""Side"", bgcolor = hb, text_color = color.white, text_size = size.tiny)"
+1202,"|    table.cell(TL, 3, 1, ""Entry -> Exit"", bgcolor = hb, text_color = color.white, text_size = size.tiny)"
+1203,"|    table.cell(TL, 4, 1, ""$"", bgcolor = hb, text_color = color.white, text_size = size.tiny)"
+1204,"|    table.cell(TL, 5, 1, ""R"", bgcolor = hb, text_color = color.white, text_size = size.tiny)"
+1205,"|    table.cell(TL, 6, 1, ""Exit (PT)"", bgcolor = hb, text_color = color.white, text_size = size.tiny)"
+1206,|    int nT = array.size(LOG)
+1207,|    int wins = 0
+1208,|    float net = 0.0
+1209,|    float sumR = 0.0
+1210,|    if nT > 0
+1211,|        for k = 0 to nT - 1
+1212,"|            Trade tr = array.get(LOG, nT - 1 - k)"
+1213,|            int row = 2 + k
+1214,|            color fc = tr.usd > 0 ? color.lime : (tr.usd < 0 ? color.red : color.white)
+1215,"|            table.cell(TL, 0, row, str.format_time(tr.t, ""MM-dd HH:mm"", PT), bgcolor = rb, text_color = color.white, text_size = size.tiny)"
+1216,"|            table.cell(TL, 1, row, tr.nm, bgcolor = rb, text_color = color.white, text_size = size.tiny)"
+1217,"|            table.cell(TL, 2, row, tr.sd == 1 ? ""BUY"" : ""SELL"", bgcolor = rb, text_color = tr.sd == 1 ? color.lime : color.red, text_size = size.tiny)"
+1218,"|            table.cell(TL, 3, row, str.tostring(tr.ent, format.mintick) + "" -> "" + str.tostring(tr.ex, format.mintick), bgcolor = rb, text_color = color.white, text_size = size.tiny)"
+1219,"|            table.cell(TL, 4, row, (tr.usd >= 0 ? ""+"" : """") + str.tostring(tr.usd, ""#""), bgcolor = rb, text_color = fc, text_size = size.tiny)"
+1220,"|            table.cell(TL, 5, row, str.tostring(tr.r, ""#.##""), bgcolor = rb, text_color = fc, text_size = size.tiny)"
+1221,"|            table.cell(TL, 6, row, tr.why + "" "" + str.format_time(tr.tx, ""HH:mm"", PT), bgcolor = rb, text_color = color.white, text_size = size.tiny)"
+1222,|            if tr.usd > 0
+1223,|                wins := wins + 1
+1224,|            net := net + tr.usd
+1225,|            sumR := sumR + tr.r
+1226,"|    string more = nT >= 30 ? """" : ("" | chart history starts "" + str.format_time(t0Chart, ""yyyy-MM-dd"", PT) + (tfMin > 0 and tfMin < 5 ? "" - 5-min bars load "" + str.tostring(5.0 / tfMin, ""#.#"") + ""x more days"" : "" (TradingView bar limit)""))"
+1227,"|    string summ = nT == 0 ? ""no closed trades on the loaded history yet"" + more : (str.tostring(nT) + "" trades | won "" + str.tostring(wins) + "" ("" + str.tostring(100.0 * wins / nT, ""#"") + ""%) | net $"" + str.tostring(net, ""#"") + "" | avg R "" + str.tostring(sumR / nT, ""#.##"") + more)"
+1228,"|    table.cell(TL, 0, 32, summ, bgcolor = hb, text_color = net >= 0 ? color.lime : color.red, text_size = size.tiny)"
+1229,"|    table.merge_cells(TL, 0, 32, 6, 32)"
+1230,"|// ========== end of ONR Book v2.9. If this line is missing, the code was not copied completely =========="

@@ -1,0 +1,16 @@
+id,row,says
+p1,NO NEW PRICES,"Only when no price has come for a long time. Reload the chart, then check your trading platform"
+p2,CHART IS LATE,Only when the chart is behind. Trade by the clock and read the prices on your trading platform. It says how far the price has to move for the drive
+p3,Next step,"What this account does next and when, with the exact stops, holidays and half days. It only names trades the account really takes"
+p4,Last instruction,"What the last signal of this session told you to do, word for word. WAIT means that the 5 minutes aren't over yet"
+p5,Size and stops now,"Contracts, stops and targets of the next trades in points and dollars, before they come. Also the first hour's stop after a drive"
+p6,Open now,"What is open, as the chart sees it"
+p7,Action,"Yellow means: do this now. A payout, a wrong chart, an account to close"
+p8,Account,"The account these numbers are for: firm, size, how much is missing to the target, or how many payouts were taken"
+p9,Cushion / day's money,"How far the account is above its loss limit, how much all of today's stops may cost, and how much of that is used"
+p10,Today's eval trigger,"Evaluations: whether today's one trade is still free, and which one"
+p11,Next payout,"Funded accounts: the balance to ask at, how much, and how many good days are missing"
+p12,S&P stretch score,BUY or SELL for 3:10 PM. Final from 1:30 PM on (1:40 on a late chart). A funded 25K doesn't use it
+p13,NQ ADR (14 RTH days),The average daily range in points. Every stop and target is a part of it
+p14,Live alarm,"Green, yellow or red: your live results against the backtest's"
+p15,Your plan: buy,"What to buy next, its price and the next date"

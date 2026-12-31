@@ -792,7 +792,7 @@ At your pace, on round 69's own histories (Dec 2019 - Nov 2022 / Dec 2022 - Nov 
 
 **Checked on the committed file**
 - 61,829 trades of 31 settings against the backtest, 0 days differ, 48 orders with a closer stop among them (its paths walked bar by bar in plain Python, `r69_check.py`); 800 random accounts, 4,197 trades, 0 days differ, 507 orders with a closer stop among them.
-- The panel against a second calculation: 42,483 comparisons, 0 differ. New: "Last instruction", its alert and "Open now" word for word after 3:10 PM, 6:35 and 7:30 AM of real sessions, also with the bar still forming.
+- The panel against a second calculation: 42,483 comparisons, 0 differ. New: "Last instruction", its alert and "Open now" word for word after 3:10 PM, 6:35 and 7:30 AM of real sessions, also with the bar still forming. "Next step" at 2,400 moments of real sessions names exactly the trades the code itself took that day.
 - Sixteen mistakes planted one at a time (a wrong smallest stop, a forgotten commission, the overnight trade back in, two missing words, a wrong minute ...): every one is noticed (`pine_mistakes.py`).
 - Every name exists before it is used, nothing is left over, and the second parser (pynescript) reads the whole file. **Not checked: TradingView's own compiler.**
 
@@ -4598,6 +4598,20 @@ ONR_OD_K=0.05 python3 -I r21_evals.py plan MNQ_DIR results_mnq_dec2/results_r21 
 ONR_OD_K=0.05 python3 -I r21_evals.py plan MNQ_DIR results_mnq_dec2/results_r21 now,0.10,0.53,1.0 0.75
 ONR_OD_K=0.05 python3 -I r21_evals.py rawcheck MNQ_DIR results_mnq_dec2/results_r21 now,0.10,1.0,1.0 0.75
 ONR_OD_K=0.05 python3 -I r21_check.py MNQ_DIR NQ1719_DIR results_mnq_dec2/results_r21
+```
+
+## Website v46: the closer stop and indicator v2.9 (Dec 30 2026, evening; `site_v46.py` → `results_mnq_dec2/results_site_v46/`, `site_v46/`)
+
+- **Today:** up to two trades a day on the funded Lucid 25K, with the first hour's stop after a drive; the drive's trigger in full ticks (26.5 points); the figures of such an account (`funded_day_closer.txt`); the calculator with the closer stop; which inputs to check.
+- **Indicator:** v2.9 with its whole code, how to put it over v2.8 or v2.8.1, its inputs and rows, what was wrong in v2.8.1, the alarm's levels of the two 25K accounts.
+- **Research:** the closer stop is in, and what it costs; round 69; four corrections. **Your plan:** says that its figures count neither of Dec 30's changes. **Pictures:** these four pages taken again.
+
+**Checked:** in the real viewer all 13 pages at three widths, light and dark: nothing empty, no errors; the Copy button gives the file exactly (82,726 characters); the calculator against `account.py` and round 69's rule for 12 accounts and 11,088 settings, 0 differ; after publishing the
+three page files and 102 data records were read back, 0 differ.
+
+```bash
+cd backtest/onr
+ONR_OD_K=0.05 python3 -I site_v46.py results_mnq_dec2/results_site_v46 site_v46
 ```
 
 ## Website v45: a funded Lucid 25K without the 3:10 PM trade (Dec 30 2026; `site_v45.py` → `results_mnq_dec2/results_site_v45/`, `site_v45/`)
