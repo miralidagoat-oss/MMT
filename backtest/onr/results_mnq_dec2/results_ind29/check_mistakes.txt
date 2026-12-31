@@ -1,0 +1,18 @@
+pine_mistakes.py on the committed indicators/onr_book.pine v2.9: one mistake planted at a time, and what the check says
+NOTICED  smallest stop 10 points instead of 19             24 days' trades,   19 texts differ
+NOTICED  the drive's stop always the normal one             2 days' trades,   42 texts differ
+NOTICED  the buy order a tick inside the first hour        23 days' trades,  127 texts differ
+NOTICED  the drive's trigger rounded to the nearest tick    0 days' trades,   79 texts differ
+NOTICED  commission forgotten in the closer stop           10 days' trades,  101 texts differ
+NOTICED  the drive's money not counted                     41 days' trades,  135 texts differ
+NOTICED  no WAIT on a bar that has not closed               0 days' trades,  144 texts differ
+NOTICED  the account given up below $200                   12 days' trades,   51 texts differ
+NOTICED  a funded 25K takes the overnight trade            85 days' trades,  244 texts differ
+NOTICED  two words missing in an instruction                0 days' trades,  200 texts differ
+NOTICED  yesterday's instruction stays                      0 days' trades,  214 texts differ
+NOTICED  the first hour's stop always the normal one        8 days' trades,    0 texts differ
+NOTICED  the closer stop at Topstep too                     2 days' trades,    1 texts differ
+NOTICED  the drive named until 6:55 instead of 6:50         0 days' trades,    8 texts differ
+NOTICED  the late chart names a drive on half days          0 days' trades,    1 texts differ
+NOTICED  the normal stop inside the fill bar                1 days' trades,    0 texts differ
+16 planted, 16 noticed

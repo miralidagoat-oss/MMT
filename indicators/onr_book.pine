@@ -1,9 +1,10 @@
 //@version=6
-indicator("ONR Book v2.8.1 - Lucid Flex / Topstep (overnight reversion, opening drive, first hour)", shorttitle = "ONR Book", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
+indicator("ONR Book v2.9 - Lucid Flex / Topstep (overnight reversion, opening drive, first hour)", shorttitle = "ONR Book", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
 
 // =====================================================================================================================
-// ONR BOOK v2.8.1 (2026-12-30). Chart: NQ1! or MNQ1!, 5 minutes (1 to 5 work), 24-hour session (ETH). Contracts are MNQ.
-// Times are New York (ET), Pacific (PT) in brackets. ADR = average range of the last 14 full days, in points.
+// ONR BOOK v2.9 (2026-12-30). Chart: NQ1! or MNQ1!, 5 minutes (1 to 5 work), 24-hour session (ETH). Contracts are MNQ.
+// Times here are New York (ET), Pacific (PT) in brackets; the panel shows Pacific. ADR = average range of the last 14 full
+// days, in points.
 //
 // INPUTS. Group 1: which account this chart shows. Group 2: that account today; update it after 1:00 PM PT and before
 // 3:10 PM PT, because sizes, stops and payouts come from it. Group 3: the step of your plan. Group 4: the live alarm
@@ -14,21 +15,24 @@ indicator("ONR Book v2.8.1 - Lucid Flex / Topstep (overnight reversion, opening 
 //                    (6:30 AM). Not into Thursdays and not into the first Friday of a month (08:30 news).
 //   09:35 (6:35 AM)  drive, only without an overnight trade: with the first 5 minutes if they moved 0.05 ADR or more.
 //                    Out at 16:00 (1:00 PM).
-// FUNDED: in this order, each trade only if its stop still fits into the day's budget ($600 per $1,000 of maximum loss,
-// never more than the daily loss limit, less when the cushion is small).
-//   18:10 (3:10 PM)  overnight: stop 0.5 ADR, no target, out at 09:30 (6:30 AM). Not on a funded 25K: turn on "FUNDED /
-//                    LIVE: skip the overnight trade" there (group 5). Those accounts made more without it (Round 68).
+// FUNDED: in this order, while the day's money lasts ($600 per $1,000 of maximum loss, never more than the daily loss
+// limit, less when the cushion is small). It is not freed when a trade closes.
+//   18:10 (3:10 PM)  overnight: stop 0.5 ADR, no target, out at 09:30 (6:30 AM). A funded 25K never takes it: those
+//                    accounts made more without it (README, round 68).
 //   09:35 (6:35 AM)  drive: stop 0.35 ADR; the same size again at +0.15 ADR, the stop then at the first entry; the stop
 //                    trails 0.25 ADR behind the best price; out at 16:00 (1:00 PM).
-//   10:30 (7:30 AM)  first hour (IB): stop orders one tick outside its high and low until 13:00 (10:00 AM); stop 0.25 ADR,
+//   10:30 (7:30 AM)  first hour: stop orders one tick outside its high and low until 13:00 (10:00 AM); stop 0.25 ADR,
 //                    target 0.5 ADR, out at 16:00 (1:00 PM). Both sides without a drive, else only the drive's side.
+//   CLOSER STOP: on a funded Lucid 25K a stop that no longer fits into the day's money goes as close as it has to, 19
+//   points at least, and the account is traded down to a cushion of $50 (round 69). Every other account skips such a
+//   trade and stops below a cushion of $200 per $1,000 of maximum loss.
 // A signal counts once its 5-minute bar has closed; until then it can still change. Half days: only the overnight trade.
 // Late? Up to an hour at 3:10 PM and up to 15 minutes at 6:35 AM still take the trade at the market price, with the same
 // distances to stop and target. Have the 7:30 AM orders ready before 7:30; if a level has already gone, take that side at
 // the market price. On TradingView's free plan CME prices are 10 minutes late: the panel then says CHART IS LATE.
 // The panel changes only when a new price or a new input arrives: on a closed market reload the chart to refresh it.
 //
-// YOUR PLAN (backtest/onr/README.md, rounds 63 to 67). "Open" counts evaluations and funded accounts together.
+// YOUR PLAN (backtest/onr/README.md, rounds 63 to 69). "Open" counts evaluations and funded accounts together.
 //   Lucid: one evaluation every 7 trading days until Sep 20 2027, then one as soon as a place is free. Your own money pays
 //   until the first payout, never more than $1,000 in all. After it 30% of every payout goes aside for tax, and the rest
 //   pays whenever $90 of it is there. At most 5 open.
@@ -41,15 +45,13 @@ indicator("ONR Book v2.8.1 - Lucid Flex / Topstep (overnight reversion, opening 
 //   account after its 4th payout.
 // BACKTEST of the plan: 2,000 histories of 36 months, reshuffled from Dec 2019 - Nov 2026, after costs and 30% tax:
 //   average $171,589, typical $175,417, 17.5% end with a loss (at most $1,000). With a quarter of the edge gone $89,656,
-//   $60,475 and 36.1%. Simulated, not a promise.
+//   $60,475 and 36.1%. With the overnight trade on funded 25Ks and without the closer stop: both changes made more and
+//   are not counted here. Simulated, not a promise.
 //
-// NEW IN v2.8.1: "Next step" and "Today's eval trigger" only name trades this account takes. Until v2.8 they also spoke of the
-//   3:10 PM trade on accounts that skip it and on evenings without a signal, of a drive that had no signal, and of first-hour
-//   orders that no longer fit after a drive. No trade has changed.
-// NEW IN v2.8: Topstep's static 50K, 100K and 150K; the new plan and what to buy next; when to take a payout and how
-//   much; the next trade's size and stops before it comes; Christmas, New Year's Day and Good Friday in the next step;
-//   the score says for which evening it counts; alarm levels for every account type; Topstep's daily loss limit.
-//   GONE: the 5-minute opening-range trade (the new plan never uses it). The other trades are the same as in v2.7.6.
+// NEW IN v2.9: the closer stop; a funded 25K skips the 3:10 PM trade by itself, without a switch; every instruction gives
+//   the exact points; the panel shows Pacific time and starts with what to do next; an order on a bar that has not closed
+//   yet says WAIT; the drive's trigger is shown in full ticks; an instruction disappears when the next session begins at
+//   3:00 PM PT; new alarm levels for the 25K accounts. The trades of all other accounts are the same as in v2.8.
 // =====================================================================================================================
 
 // ---------- inputs
@@ -78,7 +80,7 @@ payPlan = input.string("Close after the 4th payout (recommended)", "LUCID FUNDED
 tsPath = input.string("Standard (recommended)", "TOPSTEP FUNDED: payout path", options = ["Standard (recommended)", "Consistency"], group = grp5, tooltip = "Standard: 5 winning days of $150 or more. Consistency: 3 traded days and no day above 40% of the profit since the last payout. Standard made clearly more.")
 commIn = input.float(1.00, "Commission per MNQ, in and out ($)", minval = 0.0, step = 0.01, group = grp5)
 fundSize = input.string("Auto (ADR-normalised)", "FUNDED: contracts per trade", options = ["Auto (ADR-normalised)", "Fixed 1 MNQ"], group = grp5, tooltip = "Auto = 350 / ADR contracts per $1,000 of maximum loss, rounded, at least 1.")
-skipON = input.bool(false, "FUNDED / LIVE: skip the overnight trade", group = grp5, tooltip = "ON for a funded 25K, at Lucid and at Topstep: at today's range the trade uses up most of the day's money, and these accounts made more without it (Round 68). Off for the bigger ones. On: the account doesn't take it, and the panel follows what it would have made.")
+skipBig = input.bool(false, "50K and bigger, and LIVE: skip the overnight trade", group = grp5, tooltip = "Off in your plan. A funded 25K never takes the overnight trade, whatever stands here: those accounts made more without it (README, round 68).")
 sigSym = input.symbol("CME_MINI:ES1!", "S&P 500 for the stretch score", group = grp5, tooltip = "S&P 500 futures, back-adjusted at each roll, as in the backtest.")
 grp6 = "6 - Display"
 showPanel = input.bool(true, "Show panel", group = grp6)
@@ -86,6 +88,8 @@ showBoxes = input.bool(true, "Show stop / target boxes", group = grp6, tooltip =
 showLevels = input.bool(true, "Show trade labels", group = grp6)
 showLog = input.bool(true, "Show the last 30 trades", group = grp6)
 logPos = input.string("Bottom left", "Trade list position", options = ["Bottom left", "Bottom right", "Top left", "Middle left"], group = grp6)
+// the newest input stands last, so that TradingView keeps the ones above when this code replaces an older one
+closerOn = input.bool(true, "FUNDED Lucid 25K: closer stop when the normal one doesn't fit", group = grp5, tooltip = "On in your plan (README, round 69). A stop that is too big for what is left of the day's money goes closer, 19 points at least, instead of skipping the trade, and the account is traded down to a cushion of $50. Off: such a trade is skipped, and the account is given up below $200.")
 
 // ---------- constants (fixed from research; S&P 500 2011-2026)
 float PV = 2.0
@@ -94,6 +98,7 @@ float COMM = commIn   // $ per MNQ, in and out
 float THR = 0.7187
 float ADRREF = 350.0  // funded Auto size = round(ADRREF x M / ADR) MNQ
 string TZ = "America/New_York"
+string PT = "America/Los_Angeles"
 // The firm's rules by size: Lucid Flex and Topstep (their help pages, Dec 2026). M scales every $ limit of the plan.
 bool TS = firm == "Topstep"
 bool STATICSZ = acctSize == "50K Static" or acctSize == "100K Static" or acctSize == "150K Static"
@@ -123,6 +128,10 @@ bool WAITS = SZ != 25 and (TSLAB or not TS)
 float KEEP = WAITS ? MLL : 0.0
 float MINPAY = not WAITS ? 500.0 : TS ? 0.4 * PAYCAP : 0.75 * PAYCAP
 float PAYFROM = math.max(1000.0, math.max(2.0 * MINPAY, LOCK + KEEP + MINPAY))   // the smallest P&L with a payout worth asking for
+f_usd(float x) =>
+    math.abs(x) < 0.5 ? "$0" : (x < 0 ? "-$" : "$") + str.tostring(math.abs(x), "#")
+f_pts(float x) =>
+    str.tostring(x, format.mintick)
 
 // ---------- trade log (last 30 closed trades)
 type Trade
@@ -378,8 +387,25 @@ float room = math.min(DAYCAP, cushion - 10.0 * M)
 float evalNeed = math.max(TARGET, bestDay / PASSCONS) - pnlNow
 bool evalDone = isEval and evalNeed <= 0.0
 string DONETXT = "the profit target is reached - set Phase to FUNDED once " + (TS ? "Topstep" : "Lucid") + " confirms the pass"
+// the drive needs 0.05 ADR in its first 5 minutes; prices move in ticks, so the panel shows the next full tick
+string TRIG = na(adr) ? "-" : f_pts(math.ceil(0.05 * adr / TK - 0.000001) * TK)
 bool fundAuto = fundSize == "Auto (ADR-normalised)"
 int nF = fundAuto and not na(adr) ? int(math.max(1, math.min(FUNDMAX, math.round(ADRREF * M / adr)))) : 1
+// a funded 25K never takes the overnight trade (README round 68), the others only skip it by the input
+bool skipON = not isEval and ((isFunded and SZ == 25) or skipBig)
+// a funded Lucid 25K: a stop that doesn't fit goes closer, and the account is traded down to a cushion of $50 (round 69)
+bool CLOSER = closerOn and isFunded and not TS and SZ == 25
+float GIVEUP = (CLOSER ? 50.0 : 200.0) * M
+float MINSTOP = 19.0   // points; a cushion of $50 still gives 19.5
+// the stop of a funded trade in points when `used` dollars of the day's money are gone: its normal distance if that fits, else
+// on a CLOSER account what is left, commission included; 0 = no trade
+f_stop(float normal, float used) =>
+    float left = room - used
+    float fit = (left - nF * COMM) / (nF * PV)
+    na(adr) or cushion < GIVEUP ? 0.0 : normal * PV * nF <= left ? normal : CLOSER and fit >= MINSTOP ? fit : 0.0
+// why a funded trade of that size is not taken
+f_why(float normal, float used) =>
+    cushion < GIVEUP ? "the cushion is below " + f_usd(GIVEUP) : "its stop of " + f_usd(normal * PV * nF) + " doesn't fit into the " + f_usd(math.max(room - used, 0.0)) + " left of the day's money"
 f_bracket(float a) =>
     float sl = math.min(DAYCAP, cushion - 5.0 * M)
     float need = math.max(TARGET, bestDay / CONS)
@@ -409,7 +435,7 @@ var int oSide = 0
 var int oN = 1
 var float oEnt = na
 var float oStp = na
-// funded pyramid (pN contracts per unit, pNu units)
+// funded drive (pN contracts an entry, pNu entries)
 var int pSide = 0
 var int pN = 1
 var float pE1 = na
@@ -418,8 +444,11 @@ var int pNu = 0
 var float pStp = na
 var float pBest = na
 var float pA = na
-// funded IB
+var float pSd = na      // the drive's first stop in points, and its risk in $
+var float pRisk = 0.0
+// funded first hour (IB)
 var bool ibArmed = false
+var float ibSd = na     // its stop in points, fixed when the orders are placed
 var float ibBuy = na
 var float ibSell = na
 var int iSide = 0
@@ -428,14 +457,6 @@ var float iEnt = na
 var float iStp = na
 var float iTgt = na
 var int odToday = 0   // today's 09:35 drive direction (0 = none); the IB order only trades with it
-// a skipped overnight signal on a funded / live account, followed as if traded (nothing at the broker)
-var int vSide = 0
-var int vN = 1
-var float vEnt = na
-var float vStp = na
-var int skipN = 0
-var int skipWin = 0
-var float skipUsd = 0.0
 var string lastMsg = "-"
 var int t0Chart = time
 var int eT = 0
@@ -457,7 +478,7 @@ color C_WIN = color.new(#089981, 0)
 color C_LOSS = color.new(#F23645, 0)
 // this bar's labels: slot 0 = below the bar (long entries and adds, short exits), slot 1 = above it (short entries and
 // adds, long exits). Marks are collected while the bar is processed and drawn once at its end, one label per slot, so
-// two trades acting on the same bar (the pyramid and the IB trade at 16:00) never hide each other's label.
+// two trades acting on the same bar (the drive and the first-hour trade at 16:00) never hide each other's label.
 array<string> MK_TXT = array.from("", "")
 array<string> MK_TIP = array.from("", "")
 array<color> MK_COL = array.from(color.gray, color.gray)
@@ -520,22 +541,18 @@ if newDay and not na(close[1])
         oSide := 0
     if pSide != 0
         float pUsd3 = (((close[1] - pE1) * pSide + (pNu == 2 ? (close[1] - pE2) * pSide : 0.0)) * PV - pNu * COMM) * pN
-        f_log(LOG, pT, time_close[1], "Pyramid " + str.tostring(pNu * pN) + " MNQ", pSide, pE1, close[1], pUsd3, pUsd3 / (0.35 * pA * PV * pN), "session end")
+        f_log(LOG, pT, time_close[1], "Drive x" + str.tostring(pNu * pN), pSide, pE1, close[1], pUsd3, pUsd3 / (pSd * PV * pN), "session end")
         pSide := 0
     if iSide != 0
-        f_log(LOG, iT, time_close[1], "IB breakout x" + str.tostring(iN), iSide, iEnt, close[1], ((close[1] - iEnt) * iSide * PV - COMM) * iN, (close[1] - iEnt) * iSide / math.abs(iEnt - iStp), "session end")
+        f_log(LOG, iT, time_close[1], "First hour x" + str.tostring(iN), iSide, iEnt, close[1], ((close[1] - iEnt) * iSide * PV - COMM) * iN, (close[1] - iEnt) * iSide / math.abs(iEnt - iStp), "session end")
         iSide := 0
-    if vSide != 0
-        float vUsd3 = ((close[1] - vEnt) * vSide * PV - COMM) * vN
-        skipN += 1
-        skipWin += vUsd3 > 0 ? 1 : 0
-        skipUsd += vUsd3
-        vSide := 0
 if newDay
+    lastMsg := "none since 3:00 PM PT"
     usedRisk := 0.0
     evalUsedToday := false
     ibArmed := false
     ibReserve := 0.0
+    pRisk := 0.0
     odToday := 0
     odSeen := false
     odTaken := false
@@ -562,23 +579,14 @@ if eSide != 0
     bool tgtHit = eSide == 1 ? high >= eTgt + TK : low <= eTgt - TK
     if stopHit or tgtHit
         float px = stopHit ? ((eSide == 1 and open <= eStp) or (eSide == -1 and open >= eStp) ? open : eStp) : eTgt
-        f_exitLbl((px - eEnt) * eSide * eN * PV - eN * COMM, eSide, "Eval " + eName + " " + str.tostring(eN) + " MNQ: " + (stopHit ? "stop" : "target") + " at " + str.tostring(px, format.mintick))
+        f_exitLbl((px - eEnt) * eSide * eN * PV - eN * COMM, eSide, "Eval " + eName + " " + str.tostring(eN) + " MNQ: " + (stopHit ? "stop" : "target") + " at " + f_pts(px))
         f_log(LOG, eT, time, "EVAL " + eName + " x" + str.tostring(eN), eSide, eEnt, px, (px - eEnt) * eSide * eN * PV - eN * COMM, (px - eEnt) * eSide / math.abs(eEnt - eStp), stopHit ? "stop" : "target")
         eSide := 0
-if vSide != 0
-    bool vHit = vSide == 1 ? low <= vStp : high >= vStp
-    if vHit
-        float vpx = (vSide == 1 and open <= vStp) or (vSide == -1 and open >= vStp) ? open : vStp
-        float vUsd = ((vpx - vEnt) * vSide * PV - COMM) * vN
-        skipN += 1
-        skipWin += vUsd > 0 ? 1 : 0
-        skipUsd += vUsd
-        vSide := 0
 if oSide != 0
     bool oHit = oSide == 1 ? low <= oStp : high >= oStp
     if oHit
         float opx = (oSide == 1 and open <= oStp) or (oSide == -1 and open >= oStp) ? open : oStp
-        f_exitLbl(((opx - oEnt) * oSide * PV - COMM) * oN, oSide, (isLive ? "Live" : "Funded") + " overnight " + str.tostring(oN) + " MNQ: stop at " + str.tostring(opx, format.mintick))
+        f_exitLbl(((opx - oEnt) * oSide * PV - COMM) * oN, oSide, (isLive ? "Live" : "Funded") + " overnight " + str.tostring(oN) + " MNQ: stop at " + f_pts(opx))
         f_log(LOG, oT, time, "Overnight x" + str.tostring(oN), oSide, oEnt, opx, ((opx - oEnt) * oSide * PV - COMM) * oN, (opx - oEnt) * oSide / math.abs(oEnt - oStp), "stop")
         oSide := 0
 if pSide != 0
@@ -586,9 +594,9 @@ if pSide != 0
     if pHit
         float ppx = (pSide == 1 and open <= pStp) or (pSide == -1 and open >= pStp) ? open : pStp
         float pUsd = (((ppx - pE1) * pSide + (pNu == 2 ? (ppx - pE2) * pSide : 0.0)) * PV - pNu * COMM) * pN
-        f_exitLbl(pUsd, pSide, "Pyramid " + str.tostring(pNu * pN) + " MNQ: stop / trail at " + str.tostring(ppx, format.mintick))
-        f_log(LOG, pT, time, "Pyramid " + str.tostring(pNu * pN) + " MNQ", pSide, pE1, ppx, pUsd, pUsd / (0.35 * pA * PV * pN), "stop/trail")
-        alert("ONR: pyramid stopped at " + str.tostring(pStp, format.mintick) + " (" + str.tostring(pNu * pN) + " MNQ). Flat.", alert.freq_once_per_bar_close)
+        f_exitLbl(pUsd, pSide, "Drive " + str.tostring(pNu * pN) + " MNQ: stop / trail at " + f_pts(ppx))
+        f_log(LOG, pT, time, "Drive x" + str.tostring(pNu * pN), pSide, pE1, ppx, pUsd, pUsd / (pSd * PV * pN), "stop/trail")
+        alert("ONR: the drive is stopped out at " + f_pts(pStp) + " (" + str.tostring(pNu * pN) + " MNQ). Cancel its order for the second contract if it has not filled.", alert.freq_once_per_bar_close)
         pSide := 0
     else
         float fav = pSide == 1 ? high : low
@@ -605,8 +613,9 @@ if pSide != 0
                 buyNow := true
             else
                 sellNow := true
-            f_mark(pSide == 1 ? 0 : 1, "ADD " + str.tostring(pN), "Pyramid add: " + str.tostring(pN) + " MNQ at " + str.tostring(pE2, format.mintick) + ", stop to breakeven " + str.tostring(pE1, format.mintick), pSide == 1 ? C_BUY : C_SELL)
-            alert("ONR: ADD " + str.tostring(pN) + " MNQ at " + str.tostring(pE2, format.mintick) + " and move the stop to breakeven " + str.tostring(pE1, format.mintick), alert.freq_once_per_bar_close)
+            string addMsg = "Drive: " + str.tostring(pN) + " more MNQ at " + f_pts(pE2) + ". Move both stops to the first entry, " + f_pts(pE1) + ", unless the trail is closer"
+            f_mark(pSide == 1 ? 0 : 1, "ADD " + str.tostring(pN), addMsg, pSide == 1 ? C_BUY : C_SELL)
+            alert("ONR: " + addMsg, alert.freq_once_per_bar_close)
         float ts = pBest - pSide * 0.25 * pA
         if (ts - pStp) * pSide > 0
             pStp := ts
@@ -615,8 +624,8 @@ if iSide != 0
     bool iTg = iSide == 1 ? high >= iTgt + TK : low <= iTgt - TK
     if iStop or iTg
         float ipx = iStop ? ((iSide == 1 and open <= iStp) or (iSide == -1 and open >= iStp) ? open : iStp) : iTgt
-        f_exitLbl(((ipx - iEnt) * iSide * PV - COMM) * iN, iSide, "IB breakout " + str.tostring(iN) + " MNQ: " + (iStop ? "stop" : "target") + " at " + str.tostring(ipx, format.mintick))
-        f_log(LOG, iT, time, "IB breakout x" + str.tostring(iN), iSide, iEnt, ipx, ((ipx - iEnt) * iSide * PV - COMM) * iN, (ipx - iEnt) * iSide / math.abs(iEnt - iStp), iStop ? "stop" : "target")
+        f_exitLbl(((ipx - iEnt) * iSide * PV - COMM) * iN, iSide, "First hour " + str.tostring(iN) + " MNQ: " + (iStop ? "stop" : "target") + " at " + f_pts(ipx))
+        f_log(LOG, iT, time, "First hour x" + str.tostring(iN), iSide, iEnt, ipx, ((ipx - iEnt) * iSide * PV - COMM) * iN, (ipx - iEnt) * iSide / math.abs(iEnt - iStp), iStop ? "stop" : "target")
         iSide := 0
 if ibArmed and not evIB
     bool hu = not na(ibBuy) and high >= ibBuy
@@ -625,12 +634,12 @@ if ibArmed and not evIB
         ibArmed := false
         usedRisk := usedRisk - ibReserve
         ibReserve := 0.0
-        lastMsg := "IB: both stop orders touched in one bar - not tracked here; the OCO kept whichever filled first: manage it with stop 0.25 / target 0.5 ADR"
-        alert("ONR: IB - both stop orders touched in one bar. Your OCO kept whichever filled first: manage it with stop 0.25 ADR (" + str.tostring(0.25 * adr, format.mintick) + " pts), target 0.5 ADR, exit 16:00.", alert.freq_once_per_bar_close)
+        lastMsg := "7:30 orders: both were touched in one bar, so this trade is not tracked here. Keep the one that filled first: stop " + f_pts(ibSd) + " points, target " + f_pts(0.5 * adr) + " points from its fill, out at 1:00 PM PT"
+        alert("ONR " + FTAG + ": " + lastMsg, alert.freq_once_per_bar_close)
     else if hu or hd
         iSide := hu ? 1 : -1
         iEnt := hu ? math.max(ibBuy, open) : math.min(ibSell, open)
-        iStp := iEnt - iSide * 0.25 * adr
+        iStp := iEnt - iSide * ibSd
         iTgt := iEnt + iSide * 0.5 * adr
         ibArmed := false
         ibReserve := 0.0
@@ -641,60 +650,59 @@ if ibArmed and not evIB
         iSL := f_zone(iEnt, iStp, C_SLF, C_SLE)
         iTP := f_zone(iEnt, iTgt, C_TPF, C_TPE)
         iLn := f_entryLine(iEnt)
-        f_entryLbl(iSide, iN, "IB breakout " + (iSide == 1 ? "BUY " : "SELL ") + str.tostring(iN) + " MNQ @ " + str.tostring(iEnt, format.mintick) + " | stop " + str.tostring(iStp, format.mintick) + " | target " + str.tostring(iTgt, format.mintick) + " | exit 16:00 ET")
-        alert("ONR: IB breakout filled " + (iSide == 1 ? "BUY " : "SELL ") + str.tostring(iN) + " MNQ @ " + str.tostring(iEnt, format.mintick) + " | stop " + str.tostring(iStp, format.mintick) + " | target " + str.tostring(iTgt, format.mintick) + " | exit 16:00 | cancel the other side", alert.freq_once_per_bar_close)
+        string fillMsg = "First hour filled: " + (iSide == 1 ? "BUY " : "SELL ") + str.tostring(iN) + " MNQ at " + f_pts(iEnt) + ". Stop " + f_pts(iStp) + " (" + f_pts(ibSd) + " points), target " + f_pts(iTgt) + ". Out at 1:00 PM PT"
+        f_entryLbl(iSide, iN, fillMsg)
+        alert("ONR " + FTAG + ": " + fillMsg + ". Cancel the other order if there is one", alert.freq_once_per_bar_close)
         iT := time
-        if (iSide == 1 and iEnt - low >= 0.25 * adr) or (iSide == -1 and high - iEnt >= 0.25 * adr)
-            f_exitLbl(((iStp - iEnt) * iSide * PV - COMM) * iN, iSide, "IB breakout " + str.tostring(iN) + " MNQ: stopped inside its fill bar at " + str.tostring(iStp, format.mintick))
-            f_log(LOG, iT, time, "IB breakout x" + str.tostring(iN), iSide, iEnt, iStp, ((iStp - iEnt) * iSide * PV - COMM) * iN, -1.0, "stop (fill bar)")
+        if (iSide == 1 and iEnt - low >= ibSd) or (iSide == -1 and high - iEnt >= ibSd)
+            f_exitLbl(((iStp - iEnt) * iSide * PV - COMM) * iN, iSide, "First hour " + str.tostring(iN) + " MNQ: stopped inside its fill bar at " + f_pts(iStp))
+            f_log(LOG, iT, time, "First hour x" + str.tostring(iN), iSide, iEnt, iStp, ((iStp - iEnt) * iSide * PV - COMM) * iN, -1.0, "stop (fill bar)")
             iSide := 0
 
 // ---- 2) clock events (decisions at bar close)
 if evONx
     bool hadON = (eSide != 0 and eExit == 930) or oSide != 0
     if eSide != 0 and eExit == 930
-        f_exitLbl((close - eEnt) * eSide * eN * PV - eN * COMM, eSide, "Eval " + eName + " " + str.tostring(eN) + " MNQ: time exit 09:30 at " + str.tostring(close, format.mintick))
+        f_exitLbl((close - eEnt) * eSide * eN * PV - eN * COMM, eSide, "Eval " + eName + " " + str.tostring(eN) + " MNQ: out at 6:30 AM PT at " + f_pts(close))
         f_log(LOG, eT, time_close, "EVAL " + eName + " x" + str.tostring(eN), eSide, eEnt, close, (close - eEnt) * eSide * eN * PV - eN * COMM, (close - eEnt) * eSide / math.abs(eEnt - eStp), "time exit")
         eSide := 0
     if oSide != 0
-        f_exitLbl(((close - oEnt) * oSide * PV - COMM) * oN, oSide, (isLive ? "Live" : "Funded") + " overnight " + str.tostring(oN) + " MNQ: time exit 09:30 at " + str.tostring(close, format.mintick))
+        f_exitLbl(((close - oEnt) * oSide * PV - COMM) * oN, oSide, (isLive ? "Live" : "Funded") + " overnight " + str.tostring(oN) + " MNQ: out at 6:30 AM PT at " + f_pts(close))
         f_log(LOG, oT, time_close, "Overnight x" + str.tostring(oN), oSide, oEnt, close, ((close - oEnt) * oSide * PV - COMM) * oN, (close - oEnt) * oSide / math.abs(oEnt - oStp), "time exit")
         oSide := 0
     if hadON
-        alert("ONR: 09:30 - close the overnight position at market.", alert.freq_once_per_bar_close)
-    if vSide != 0
-        float vUsd2 = ((close - vEnt) * vSide * PV - COMM) * vN
-        skipN += 1
-        skipWin += vUsd2 > 0 ? 1 : 0
-        skipUsd += vUsd2
-        vSide := 0
+        alert("ONR: 6:30 AM PT - close the overnight trade at the market price.", alert.freq_once_per_bar_close)
 if evIBend and ibArmed
     ibArmed := false
     usedRisk := usedRisk - ibReserve
     ibReserve := 0.0
-    alert("ONR: 13:00 - cancel unfilled IB stop orders.", alert.freq_once_per_bar_close)
+    alert("ONR: 10:00 AM PT - cancel the 7:30 orders that have not filled.", alert.freq_once_per_bar_close)
 if evEOD
     bool hadPos = eSide != 0 or pSide != 0 or iSide != 0
     if eSide != 0
-        f_exitLbl((close - eEnt) * eSide * eN * PV - eN * COMM, eSide, "Eval " + eName + " " + str.tostring(eN) + " MNQ: time exit 16:00 at " + str.tostring(close, format.mintick))
+        f_exitLbl((close - eEnt) * eSide * eN * PV - eN * COMM, eSide, "Eval " + eName + " " + str.tostring(eN) + " MNQ: out at 1:00 PM PT at " + f_pts(close))
         f_log(LOG, eT, time_close, "EVAL " + eName + " x" + str.tostring(eN), eSide, eEnt, close, (close - eEnt) * eSide * eN * PV - eN * COMM, (close - eEnt) * eSide / math.abs(eEnt - eStp), "time exit")
         eSide := 0
     if pSide != 0
         float pUsd2 = (((close - pE1) * pSide + (pNu == 2 ? (close - pE2) * pSide : 0.0)) * PV - pNu * COMM) * pN
-        f_exitLbl(pUsd2, pSide, "Pyramid " + str.tostring(pNu * pN) + " MNQ: time exit 16:00 at " + str.tostring(close, format.mintick))
-        f_log(LOG, pT, time_close, "Pyramid " + str.tostring(pNu * pN) + " MNQ", pSide, pE1, close, pUsd2, pUsd2 / (0.35 * pA * PV * pN), "time exit")
+        f_exitLbl(pUsd2, pSide, "Drive " + str.tostring(pNu * pN) + " MNQ: out at 1:00 PM PT at " + f_pts(close))
+        f_log(LOG, pT, time_close, "Drive x" + str.tostring(pNu * pN), pSide, pE1, close, pUsd2, pUsd2 / (pSd * PV * pN), "time exit")
         pSide := 0
     if iSide != 0
-        f_exitLbl(((close - iEnt) * iSide * PV - COMM) * iN, iSide, "IB breakout " + str.tostring(iN) + " MNQ: time exit 16:00 at " + str.tostring(close, format.mintick))
-        f_log(LOG, iT, time_close, "IB breakout x" + str.tostring(iN), iSide, iEnt, close, ((close - iEnt) * iSide * PV - COMM) * iN, (close - iEnt) * iSide / math.abs(iEnt - iStp), "time exit")
+        f_exitLbl(((close - iEnt) * iSide * PV - COMM) * iN, iSide, "First hour " + str.tostring(iN) + " MNQ: out at 1:00 PM PT at " + f_pts(close))
+        f_log(LOG, iT, time_close, "First hour x" + str.tostring(iN), iSide, iEnt, close, ((close - iEnt) * iSide * PV - COMM) * iN, (close - iEnt) * iSide / math.abs(iEnt - iStp), "time exit")
         iSide := 0
     if hadPos
-        alert("ONR: 16:00 - close everything at market. Then update the account inputs.", alert.freq_once_per_bar_close)
+        alert("ONR: 1:00 PM PT - close everything at the market price. Then update group 2 of the inputs.", alert.freq_once_per_bar_close)
 if halfDay and evEarly and (eSide != 0 or oSide != 0 or pSide != 0 or iSide != 0)
-    alert("ONR: HALF DAY - the market closes early (13:00 or 13:15 ET). Close everything now (12:55 ET / 9:55 AM PT).", alert.freq_once_per_bar_close)
+    alert("ONR: HALF DAY - the market closes at 10:00 or 10:15 AM PT. Close everything now.", alert.freq_once_per_bar_close)
 if goodFri and evGF and (eSide != 0 or oSide != 0)
-    lastMsg := "GOOD FRIDAY (CME halts at 09:15 ET): close the overnight trade now"
-    alert("ONR: GOOD FRIDAY - the market halts at 09:15 ET. Close the overnight position now (09:05 ET / 6:05 AM PT).", alert.freq_once_per_bar_close)
+    lastMsg := "GOOD FRIDAY: the market stops at 6:15 AM PT. Close the overnight trade now"
+    alert("ONR: " + lastMsg, alert.freq_once_per_bar_close)
+
+// an evaluation's instruction: one bracket at the market
+f_evalMsg(string trade, int side, int n, float slp, float tpp, float px, string leave) =>
+    trade + ": " + (side == 1 ? "BUY " : "SELL ") + str.tostring(n) + " MNQ at the market. Stop " + f_pts(slp) + " points, target " + f_pts(tpp) + " points from your fill (on this chart " + f_pts(px - side * slp) + " and " + f_pts(px + side * tpp) + "). Out at " + leave
 
 // 18:10 overnight reversion (eval trigger 1 / funded leg 1)
 if evON and not na(adr) and sigSide != 0
@@ -703,12 +711,12 @@ if evON and not na(adr) and sigSide != 0
     int sessT = time + 6 * 3600000
     bool newsNight = newsSkip and (dayofweek(sessT, TZ) == dayofweek.thursday or (dayofweek(sessT, TZ) == dayofweek.friday and dayofmonth(sessT, TZ) <= 7))
     if isEval and newsNight and not evalDone
-        lastMsg := "OVERNIGHT " + sideTxt + " signal SKIPPED (08:30 news tomorrow) - the 09:35 drive can still trade"
-        f_mark(sigSide == 1 ? 0 : 1, "news skip", "Overnight " + sideTxt + " signal skipped: 08:30 news tomorrow. The 09:35 opening drive can still trade.", color.gray)
-        alert("ONR EVAL: overnight " + sideTxt + " signal skipped - 08:30 news tomorrow. No trade tonight; the 09:35 opening drive can still trade.", alert.freq_once_per_bar_close)
+        lastMsg := "3:10 PM signal " + sideTxt + ": skipped, news at 5:30 AM PT tomorrow. The 6:35 AM drive can still trade"
+        f_mark(sigSide == 1 ? 0 : 1, "news skip", lastMsg, color.gray)
+        alert("ONR EVAL: " + lastMsg, alert.freq_once_per_bar_close)
     else if isEval
         if evalDone
-            lastMsg := "OVERNIGHT " + sideTxt + " signal NOT traded: " + DONETXT
+            lastMsg := "3:10 PM signal " + sideTxt + ": not taken, " + DONETXT
         else if cushion >= 50.0 * M
             [n, slp, tpp] = f_bracket(adr)
             eSide := sigSide
@@ -717,54 +725,48 @@ if evON and not na(adr) and sigSide != 0
             eStp := close - sigSide * slp
             eTgt := close + sigSide * tpp
             eExit := 930
-            eName := "ON"
+            eName := "overnight"
             eT := time_close
             evalUsedToday := true
             if sigSide == 1
                 buyNow := true
             else
                 sellNow := true
-            lastMsg := "OVERNIGHT " + sideTxt + " " + str.tostring(n) + " MNQ, stop " + str.tostring(eStp, format.mintick) + ", target " + str.tostring(eTgt, format.mintick) + ", exit 09:30"
+            lastMsg := f_evalMsg("3:10 PM overnight", sigSide, n, slp, tpp, close, "6:30 AM PT")
             eSL := f_zone(close, eStp, C_SLF, C_SLE)
             eTP := f_zone(close, eTgt, C_TPF, C_TPE)
             eLn := f_entryLine(close)
-            f_entryLbl(sigSide, n, "Eval overnight " + sideTxt + " " + str.tostring(n) + " MNQ @ " + str.tostring(close, format.mintick) + " | stop " + str.tostring(eStp, format.mintick) + " | target " + str.tostring(eTgt, format.mintick) + " | exit 09:30 ET")
-            alert("ONR EVAL: OVERNIGHT " + sideTxt + " " + str.tostring(n) + " MNQ @ ~" + str.tostring(close, format.mintick) + " | stop " + str.tostring(eStp, format.mintick) + " | target " + str.tostring(eTgt, format.mintick) + " | exit 09:30 ET", alert.freq_once_per_bar_close)
+            f_entryLbl(sigSide, n, lastMsg)
+            alert("ONR EVAL: " + lastMsg, alert.freq_once_per_bar_close)
         else
-            lastMsg := "OVERNIGHT " + sideTxt + " signal NOT traded: eval cushion below $" + str.tostring(50.0 * M, "#")
+            lastMsg := "3:10 PM signal " + sideTxt + ": not taken, the cushion is below " + f_usd(50.0 * M)
     else if skipON
-        // this funded / live account skips the overnight trade; the signal is followed as if traded, for the panel
-        lastMsg := "OVERNIGHT " + sideTxt + " signal NOT traded: this account skips the overnight trade (setting FUNDED / LIVE: skip the overnight trade)"
-        f_mark(sigSide == 1 ? 0 : 1, "ON skip", "Overnight " + sideTxt + " signal not traded: this " + (isLive ? "live" : "funded") + " account skips the overnight trade (setting). The panel follows what it would have made.", color.gray)
-        if vSide == 0
-            vSide := sigSide
-            vN := nF
-            vEnt := close
-            vStp := close - sigSide * 0.5 * adr
+        lastMsg := "3:10 PM signal " + sideTxt + ": not for this account, " + (isFunded and SZ == 25 ? "a funded 25K skips it" : "your input skips it")
+        f_mark(sigSide == 1 ? 0 : 1, "skipped", lastMsg, color.gray)
     else
-        float rk = 0.5 * adr * PV * nF
-        if cushion >= 200.0 * M and usedRisk + rk <= room
+        float sdO = f_stop(0.5 * adr, usedRisk)
+        if sdO > 0.0
             oSide := sigSide
             oN := nF
             oEnt := close
-            oStp := close - sigSide * 0.5 * adr
+            oStp := close - sigSide * sdO
             oT := time_close
-            usedRisk := usedRisk + rk
+            usedRisk := usedRisk + sdO * PV * nF
             if sigSide == 1
                 buyNow := true
             else
                 sellNow := true
-            lastMsg := "OVERNIGHT " + sideTxt + " " + str.tostring(nF) + " MNQ, stop " + str.tostring(oStp, format.mintick) + ", exit 09:30"
+            lastMsg := "3:10 PM overnight: " + sideTxt + " " + str.tostring(nF) + " MNQ at the market. Stop " + f_pts(sdO) + " points from your fill (on this chart " + f_pts(oStp) + "), no target. Out at 6:30 AM PT"
             oSL := f_zone(close, oStp, C_SLF, C_SLE)
             oLn := f_entryLine(close)
-            f_entryLbl(sigSide, nF, (isLive ? "Live" : "Funded") + " overnight " + sideTxt + " " + str.tostring(nF) + " MNQ @ " + str.tostring(close, format.mintick) + " | stop " + str.tostring(oStp, format.mintick) + " | no target | exit 09:30 ET")
-            alert("ONR " + FTAG + ": OVERNIGHT " + sideTxt + " " + str.tostring(nF) + " MNQ @ ~" + str.tostring(close, format.mintick) + " | stop " + str.tostring(oStp, format.mintick) + " | no target | exit 09:30 ET", alert.freq_once_per_bar_close)
+            f_entryLbl(sigSide, nF, lastMsg)
+            alert("ONR " + FTAG + ": " + lastMsg, alert.freq_once_per_bar_close)
         else
-            lastMsg := "OVERNIGHT " + sideTxt + " signal NOT traded: " + (cushion < 200.0 * M ? "cushion below $" + str.tostring(200.0 * M, "#") : "risk $" + str.tostring(rk, "#") + " > day budget left $" + str.tostring(math.max(room - usedRisk, 0.0), "#"))
+            lastMsg := "3:10 PM signal " + sideTxt + ": not taken, " + f_why(0.5 * adr, usedRisk)
 
-// 09:35 opening drive (eval trigger 2 / funded leg 2 = pyramid). Not on half days: the market closes at 13:00 or 13:15 ET.
+// 09:35 opening drive (eval trigger 2 / funded leg 2). Not on half days: the market closes at 13:00 or 13:15 ET.
 if evOD and halfDay
-    lastMsg := "HALF DAY: no 09:35 / 10:30 entries today"
+    lastMsg := "HALF DAY: no 6:35 AM and no 7:30 AM trade today"
 if evOD and not halfDay and not na(adr) and not na(rOpen)
     float d5 = (close - rOpen) / adr
     int odSide = math.abs(d5) >= 0.05 ? (d5 > 0 ? 1 : -1) : 0
@@ -780,69 +782,73 @@ if evOD and not halfDay and not na(adr) and not na(rOpen)
                 eStp := close - odSide * slp
                 eTgt := close + odSide * tpp
                 eExit := 1320
-                eName := "OD"
+                eName := "drive"
                 eT := time_close
                 evalUsedToday := true
                 if odSide == 1
                     buyNow := true
                 else
                     sellNow := true
-                lastMsg := "OPENING DRIVE " + sTxt + " " + str.tostring(n) + " MNQ, stop " + str.tostring(eStp, format.mintick) + ", target " + str.tostring(eTgt, format.mintick) + ", exit 16:00"
+                lastMsg := f_evalMsg("6:35 AM drive", odSide, n, slp, tpp, close, "1:00 PM PT")
                 eSL := f_zone(close, eStp, C_SLF, C_SLE)
                 eTP := f_zone(close, eTgt, C_TPF, C_TPE)
                 eLn := f_entryLine(close)
-                f_entryLbl(odSide, n, "Eval opening drive " + sTxt + " " + str.tostring(n) + " MNQ @ " + str.tostring(close, format.mintick) + " | stop " + str.tostring(eStp, format.mintick) + " | target " + str.tostring(eTgt, format.mintick) + " | exit 16:00 ET")
-                alert("ONR EVAL: OPENING DRIVE " + sTxt + " " + str.tostring(n) + " MNQ @ ~" + str.tostring(close, format.mintick) + " | stop " + str.tostring(eStp, format.mintick) + " | target " + str.tostring(eTgt, format.mintick) + " | exit 16:00 ET", alert.freq_once_per_bar_close)
+                f_entryLbl(odSide, n, lastMsg)
+                alert("ONR EVAL: " + lastMsg, alert.freq_once_per_bar_close)
             else if not evalUsedToday and eSide == 0
-                lastMsg := "OPENING DRIVE " + sTxt + " signal NOT traded: " + (evalDone ? DONETXT : "eval cushion below $" + str.tostring(50.0 * M, "#"))
+                lastMsg := "6:35 AM drive " + sTxt + ": not taken, " + (evalDone ? DONETXT : "the cushion is below " + f_usd(50.0 * M))
         else
-            float rk2 = 0.35 * adr * PV * nF
-            if cushion >= 200.0 * M and usedRisk + rk2 <= room
+            float sdD = f_stop(0.35 * adr, usedRisk)
+            if sdD > 0.0
                 pSide := odSide
                 pN := nF
                 pE1 := close
                 pA := adr
+                pSd := sdD
+                pRisk := sdD * PV * nF
                 pNu := 1
-                pStp := close - odSide * 0.35 * adr
+                pStp := close - odSide * sdD
                 pBest := close
                 pT := time_close
-                usedRisk := usedRisk + rk2
+                usedRisk := usedRisk + pRisk
                 if odSide == 1
                     buyNow := true
                 else
                     sellNow := true
-                lastMsg := "PYRAMID " + sTxt + " " + str.tostring(nF) + " MNQ, stop " + str.tostring(pStp, format.mintick) + ", add " + str.tostring(nF) + " at " + str.tostring(close + odSide * 0.15 * adr, format.mintick) + ", trail 0.25 ADR, exit 16:00"
+                lastMsg := "6:35 AM drive: " + sTxt + " " + str.tostring(nF) + " MNQ at the market. Stop " + f_pts(sdD) + " points from your fill (on this chart " + f_pts(pStp) + "). Order for " + str.tostring(nF) + " more at +" + f_pts(0.15 * adr) + " points (" + f_pts(close + odSide * 0.15 * adr) + "); when it fills, both stops go to your first entry. From 6:40 AM on the stop follows " + f_pts(0.25 * adr) + " points behind the best price and never moves back. Out at 1:00 PM PT"
                 pSL := f_zone(close, pStp, C_SLF, C_SLE)
                 pLn := f_entryLine(close)
-                f_entryLbl(odSide, nF, "Pyramid " + sTxt + " " + str.tostring(nF) + " MNQ @ " + str.tostring(close, format.mintick) + " | stop " + str.tostring(pStp, format.mintick) + " | add " + str.tostring(nF) + " at " + str.tostring(close + odSide * 0.15 * adr, format.mintick) + " | trail 0.25 ADR | exit 16:00 ET")
-                alert("ONR " + FTAG + ": OPENING-DRIVE PYRAMID " + sTxt + " " + str.tostring(nF) + " MNQ @ ~" + str.tostring(close, format.mintick) + " | stop " + str.tostring(pStp, format.mintick) + " | add " + str.tostring(nF) + " MNQ at " + str.tostring(close + odSide * 0.15 * adr, format.mintick) + " then stop -> breakeven | trail 0.25 ADR (" + str.tostring(0.25 * adr, format.mintick) + " pts) | exit 16:00", alert.freq_once_per_bar_close)
+                f_entryLbl(odSide, nF, lastMsg)
+                alert("ONR " + FTAG + ": " + lastMsg, alert.freq_once_per_bar_close)
             else
-                lastMsg := "PYRAMID " + sTxt + " signal NOT traded: " + (cushion < 200.0 * M ? "cushion below $" + str.tostring(200.0 * M, "#") : "risk $" + str.tostring(rk2, "#") + " > day budget left $" + str.tostring(math.max(room - usedRisk, 0.0), "#"))
+                lastMsg := "6:35 AM drive " + sTxt + ": not taken, " + f_why(0.35 * adr, usedRisk)
 
 if evOD
     odSeen := barstate.isconfirmed
-    odTaken := isEval ? eSide != 0 and eName == "OD" : pSide != 0
+    odTaken := isEval ? eSide != 0 and eName == "drive" : pSide != 0
 
-// 10:30 IB breakout orders (funded leg 3; its risk is reserved while the orders are live). On a 09:35-drive day only the
-// drive's side is placed: no position ever opposes the pyramid or an eval's 09:35 trade on another account (Lucid's
-// hedging rule). Backtest: against-drive IB trades were the weakest group.
+// 10:30 first-hour orders (funded leg 3; its risk is reserved while the orders are live). On a 09:35-drive day only the
+// drive's side is placed: no position ever opposes the drive or an eval's 09:35 trade on another account (Lucid's hedging
+// rule). Backtest: first-hour trades against the drive were the weakest group.
 if evIB and not isEval and not halfDay and not na(adr) and not na(ibH)
-    float rk3 = 0.25 * adr * PV * nF
-    if cushion >= 200.0 * M and usedRisk + rk3 <= room
+    float sdI = f_stop(0.25 * adr, usedRisk)
+    if sdI > 0.0
         ibBuy := odToday >= 0 ? ibH + TK : na
         ibSell := odToday <= 0 ? ibL - TK : na
         ibArmed := true
         iN := nF
-        ibReserve := rk3
-        usedRisk := usedRisk + rk3
-        string ibTxt = odToday == 0 ? "OCO buy stop " + str.tostring(ibBuy, format.mintick) + " / sell stop " + str.tostring(ibSell, format.mintick) : (odToday == 1 ? "buy stop " + str.tostring(ibBuy, format.mintick) + " only (with the 09:35 drive)" : "sell stop " + str.tostring(ibSell, format.mintick) + " only (with the 09:35 drive)")
-        lastMsg := "IB " + str.tostring(nF) + " MNQ until 13:00: " + ibTxt
-        alert("ONR " + FTAG + ": IB BREAKOUT " + str.tostring(nF) + " MNQ | " + ibTxt + " | stop 0.25 ADR (" + str.tostring(0.25 * adr, format.mintick) + " pts) | target 0.5 ADR (" + str.tostring(0.5 * adr, format.mintick) + " pts) | cancel at 13:00 | exit 16:00", alert.freq_once_per_bar_close)
+        ibSd := sdI
+        ibReserve := sdI * PV * nF
+        usedRisk := usedRisk + ibReserve
+        lastMsg := "7:30 AM first hour, " + str.tostring(nF) + " MNQ: " + (odToday == 0 ? "buy stop " + f_pts(ibBuy) + " and sell stop " + f_pts(ibSell) + ", one cancels the other" : odToday == 1 ? "only a buy stop " + f_pts(ibBuy) + ", the drive's side" : "only a sell stop " + f_pts(ibSell) + ", the drive's side") + ". Stop " + f_pts(sdI) + " points, target " + f_pts(0.5 * adr) + " points from the fill. Cancel at 10:00 AM PT, out at 1:00 PM PT"
+        alert("ONR " + FTAG + ": " + lastMsg, alert.freq_once_per_bar_close)
     else
-        lastMsg := "IB breakout NOT placed: " + (cushion < 200.0 * M ? "cushion below $" + str.tostring(200.0 * M, "#") : "risk $" + str.tostring(rk3, "#") + " > day budget left $" + str.tostring(math.max(room - usedRisk, 0.0), "#"))
+        lastMsg := "7:30 AM first hour: no orders, " + f_why(0.25 * adr, usedRisk)
 
 if evIB
     ibPlaced := ibArmed
+// this bar gives an order but has not closed yet: it can still change
+bool forming = not barstate.isconfirmed and (((evON or evOD) and (buyNow or sellNow)) or (evIB and ibArmed))
 
 // ---------- this bar's labels (collected above): at most one below and one above the bar
 if showLevels
@@ -852,20 +858,20 @@ if showLevels
             color mc = array.get(MK_NX, slot) > 0 ? (array.get(MK_USD, slot) >= 0 ? C_WIN : C_LOSS) : array.get(MK_COL, slot)
             label.new(bar_index, slot == 0 ? low : high, mt, style = slot == 0 ? label.style_label_up : label.style_label_down, color = mc, textcolor = color.white, size = size.small, tooltip = array.get(MK_TIP, slot))
 
-// ---------- lines the boxes do not show: the pyramid's moving stop and the IB stop orders waiting to fill
-plot(pSide != 0 ? pStp : na, "Pyramid stop (moves)", color.orange, 2, plot.style_linebr)
-plot(ibArmed ? ibBuy : na, "IB buy stop order", color.purple, 1, plot.style_linebr)
-plot(ibArmed ? ibSell : na, "IB sell stop order", color.purple, 1, plot.style_linebr)
+// ---------- lines the boxes do not show: the drive's moving stop and the first-hour orders waiting to fill
+plot(pSide != 0 ? pStp : na, "Drive's stop (moves)", color.orange, 2, plot.style_linebr)
+plot(ibArmed ? ibBuy : na, "First hour: buy stop order", color.purple, 1, plot.style_linebr)
+plot(ibArmed ? ibSell : na, "First hour: sell stop order", color.purple, 1, plot.style_linebr)
 alertcondition(buyNow, "ONR BUY", "ONR: BUY signal - check the alert message / panel for size, stop and target")
 alertcondition(sellNow, "ONR SELL", "ONR: SELL signal - check the alert message / panel for size, stop and target")
 
 // ---------- live alarm levels of one funded account that is always replaced: the middle, the lowest 5% (yellow) and the
 // lowest 1% (red) of 20,000 reshuffled paths after 20, 40, 60, 120 and 250 trading days (Nov 2021 - Nov 2026, blocks of 10
-// sessions, commission and 0.75 tick a fill; backtest/onr/alarm28.py)
+// sessions, commission and 0.75 tick a fill; backtest/onr/alarm28.py, the 25K accounts under their new rules alarm29.py)
 f_bands() =>
-    array<float> lv = array.from(804.0, 1756.0, 2666.0, 5527.0, 11627.0, -1372.0, -1535.0, -1415.0, -388.0, 2834.0, -2156.0, -2687.0, -2911.0, -2649.0, -735.0)
+    array<float> lv = array.from(854.0, 1825.0, 2824.0, 5800.0, 12226.0, -1269.0, -1348.0, -1159.0, -13.0, 3586.0, -2000.0, -2450.0, -2663.0, -2144.0, 163.0)
     if TSLAB and SZ == 25
-        lv := array.from(690.0, 1472.0, 2225.0, 4579.0, 9632.0, -1503.0, -1745.0, -1749.0, -1139.0, 1180.0, -2272.0, -2967.0, -3303.0, -3281.0, -2391.0)
+        lv := array.from(705.0, 1557.0, 2417.0, 5016.0, 10631.0, -1251.0, -1389.0, -1336.0, -426.0, 2421.0, -1847.0, -2360.0, -2672.0, -2510.0, -718.0)
     else if TSLAB and SZ == 50
         lv := array.from(1327.0, 2906.0, 4401.0, 9188.0, 19403.0, -2988.0, -3529.0, -3492.0, -2176.0, 2128.0, -4425.0, -5830.0, -6448.0, -6633.0, -4719.0)
     else if TSLAB and SZ == 100
@@ -931,23 +937,30 @@ f_open(int t) =>
 f_late() =>
     int open18 = f_noon(timenow) + 21600000 - (hour(timenow, TZ) >= 18 ? 0 : 86400000)
     f_open(timenow) and f_open(timenow - 120000) ? int(math.max(0, math.floor((timenow - math.max(time_close, open18)) / 60000.0))) : 0
-f_when(int e) =>
+f_day(int e) =>
     int w = dayofweek(e, TZ)
     string dayTxt = w == dayofweek.sunday ? "Sun" : w == dayofweek.monday ? "Mon" : w == dayofweek.tuesday ? "Tue" : w == dayofweek.wednesday ? "Wed" : w == dayofweek.thursday ? "Thu" : "Fri"
-    dayTxt + " " + str.tostring(month(e, TZ)) + "/" + str.tostring(dayofmonth(e, TZ)) + ", 18:10 ET / 3:10 PM PT"
+    dayTxt + " " + str.tostring(month(e, TZ)) + "/" + str.tostring(dayofmonth(e, TZ))
+// the next 09:35 (6:35 AM PT) with a full session: no drive on closed days, half days and Good Friday
+f_nextDrive(int t) =>
+    int out = 0
+    for k = 0 to 10
+        int a = f_noon(t) + k * 86400000
+        int e = timestamp(TZ, year(a, TZ), month(a, TZ), dayofmonth(a, TZ), 9, 35)
+        if out == 0 and e > t and not f_closedDay(a) and not f_goodFri(a) and not f_halfDay(a)
+            out := e
+    out
 
-// ---------- next step on the clock (ET and PT): only the trades this account really takes in this session
+// ---------- next step on the clock (Pacific): only the trades this account really takes in this session
 f_nextStep() =>
     int m = hour(timenow, TZ) * 60 + minute(timenow, TZ)
     int sess = f_noon(timenow) + (m >= 1080 ? 86400000 : 0)   // the session's day: from 18:00 on it is the next calendar day
     int e = f_nextEntry(timenow)
-    bool skip = skipON and not isEval
-    string nextTxt = "Next: " + f_when(e) + ", overnight check" + (isEval and newsSkip and f_newsDay(e + 21600000) ? "; evaluations skip it (08:30 news the next morning)." : skip ? "; this account skips the trade." : ".")
-    float unit = adr * PV * nF                                // one ADR in $ at this account's size
-    bool alive = not na(adr) and (isEval ? not evalDone and cushion >= 50.0 * M : cushion >= 200.0 * M)
+    string nextTxt = skipON ? "Next: " + f_day(f_nextDrive(timenow)) + ", 6:35 AM PT, the drive." : "Next: " + f_day(e) + ", 3:10 PM PT, overnight check" + (isEval and newsSkip and f_newsDay(e + 21600000) ? "; evaluations skip it (news at 5:30 AM the next morning)." : ".")
+    bool alive = not na(adr) and (isEval ? not evalDone and cushion >= 50.0 * M : cushion >= GIVEUP)
     // why there is no overnight trade and no drive in this session, by the rules of the entries above ("": there is one)
     string noFit = evalDone ? "the target is reached" : "it doesn't fit this account now"
-    string noON = sigSide == 0 ? "there is no signal" : isEval and newsSkip and f_newsDay(sess) ? "08:30 news in the morning" : skip ? "this account skips it" : not alive or (not isEval and 0.5 * unit > room) ? noFit : ""
+    string noON = skipON ? "this account skips it" : sigSide == 0 ? "there is no signal" : isEval and newsSkip and f_newsDay(sess) ? "news at 5:30 AM" : not alive or (not isEval and f_stop(0.5 * adr, 0.0) == 0.0) ? noFit : ""
     bool on = noON == ""
     string onlyIf = isEval and on ? " and there was no overnight trade" : ""
     // what the chart shows of this session (a late one can still end in the last session): the 09:35 bar, the drive, and the
@@ -955,26 +968,35 @@ f_nextStep() =>
     bool same = math.abs(f_noon(time) + (hour(time, TZ) >= 18 ? 86400000 : 0) - sess) < 43200000
     bool seen = same and odSeen
     bool took = same and odTaken
-    float used = math.max(same ? usedRisk - ibReserve - (took and not seen ? 0.35 * unit : 0.0) : 0.0, on and not isEval ? 0.5 * unit : 0.0)
-    string noOD = not alive or (not isEval and not took and used + 0.35 * unit > room) ? noFit : seen and odToday == 0 ? "the first 5 minutes moved too little" : ""
-    // the first hour's orders: placed, or their stop still fits
-    bool ibOk = not isEval and ((same and ibPlaced) or (alive and used + 0.25 * unit <= room))
-    bool bothFit = used + 0.6 * unit <= room or noOD != ""
-    string orders = seen ? (odToday == 0 ? "a buy stop and a sell stop, one cancels the other" : odToday == 1 ? "only the buy stop, on the drive's side" : "only the sell stop, on the drive's side") : bothFit ? "after a drive only on its side, else a buy stop and a sell stop, one cancels the other" : "only if you took no drive: a buy stop and a sell stop, one cancels the other"
+    float used = math.max(same ? usedRisk - ibReserve - (took and not seen ? pRisk : 0.0) : 0.0, on and not isEval ? 0.5 * adr * PV * nF : 0.0)
+    float sdD = f_stop(0.35 * adr, used)
+    string noOD = not alive or (not isEval and not (took and seen) and sdD == 0.0) ? noFit : seen and odToday == 0 ? "the first 5 minutes moved too little" : ""
+    // the first hour's stop: as placed, or what it would be now, and what it would be after a drive that can still come
+    float sdI = same and ibPlaced ? ibSd : f_stop(0.25 * adr, used)
+    float sdA = noOD == "" ? f_stop(0.25 * adr, used + sdD * PV * nF) : sdI
+    string stopTxt = ", stop " + f_pts(sdI) + " points, target " + f_pts(0.5 * adr) + " points"
+    string two = "a buy stop and a sell stop one tick outside the high and low since 6:30, one cancels the other"
+    string orders = two + stopTxt
+    if seen and odToday != 0
+        orders := "only a " + (odToday == 1 ? "buy stop one tick above the high" : "sell stop one tick below the low") + " since 6:30, the drive's side" + stopTxt
+    else if not seen
+        orders := sdA == 0.0 ? "only if you took no drive: " + two + stopTxt : "after a drive only on its side" + (sdA < sdI ? " with a stop of " + f_pts(sdA) + " points" : "") + ", else " + two + stopTxt
     string s = ""
     if f_closedDay(sess)
         s := "The market is closed. " + nextTxt
     else if m >= 1080 and m < 1090
         s := nextTxt
     else if f_goodFri(sess)
-        s := m >= 1090 or m < 555 ? "GOOD FRIDAY: the market closes at 09:15 ET / 6:15 AM PT. " + (on ? "Close the overnight trade by 09:05 ET / 6:05 AM PT. No other trades." : "No overnight trade: " + noON + ". No other trades either.") : "Good Friday: the market is closed. " + nextTxt
+        s := m >= 1090 or m < 555 ? "GOOD FRIDAY: the market closes at 6:15 AM PT. " + (on ? "Close the overnight trade by 6:05 AM PT. No other trades." : "No trades. " + nextTxt) : "Good Friday: the market is closed. " + nextTxt
     else if f_halfDay(sess)
-        string endTxt = f_shortEnd(sess) == 795 ? "13:15 ET / 10:15 AM PT" : "13:00 ET / 10:00 AM PT"
-        s := m >= 1090 or m < f_shortEnd(sess) ? "HALF DAY: the market closes at " + endTxt + ". " + (on ? "Overnight trade out at 09:30 ET / 6:30 AM PT, no other trades." : "No overnight trade: " + noON + ". No other trades either.") : "Half day: the market is closed. " + nextTxt
+        s := m >= 1090 or m < f_shortEnd(sess) ? "HALF DAY: the market closes at " + (f_shortEnd(sess) == 795 ? "10:15 AM PT. " : "10:00 AM PT. ") + (on ? "Overnight trade out at 6:30 AM PT, no other trades." : "No trades. " + nextTxt) : "Half day: the market is closed. " + nextTxt
     else if m >= 1090 or m < 570
-        s := on and m >= 1090 and m < 1150 ? "Missed the overnight trade? Until 19:10 ET / 4:10 PM PT you can still take it at the market price. " : ""
-        s := s + (on ? "09:30 ET / 6:30 AM PT: overnight trade out. " : "No overnight trade: " + noON + ". ")
-        s := s + (noOD != "" ? "No drive in the morning: " + noOD + "." : "09:35 ET / 6:35 AM PT: the drive" + (isEval and on ? ", only if there was no overnight trade." : "."))
+        if skipON
+            s := noOD != "" ? "No drive in the morning: " + noOD + "." : "Nothing to do until 6:35 AM PT: the drive, if the first 5 minutes move " + TRIG + " points or more."
+        else
+            s := on and m >= 1090 and m < 1150 ? "The overnight trade: " + (sigSide == 1 ? "BUY" : "SELL") + ". Not in yet? Until 4:10 PM PT still at the market price. " : ""
+            s := s + (on ? "6:30 AM PT: overnight trade out. " : "No overnight trade: " + noON + ". ")
+            s := s + (noOD != "" ? "No drive in the morning: " + noOD + "." : "6:35 AM PT: the drive" + (isEval and on ? ", only if there was no overnight trade." : "."))
     else if m >= 960
         s := "Update group 2 of the inputs. " + nextTxt
     else
@@ -982,20 +1004,20 @@ f_nextStep() =>
         if noOD != ""
             s := m < 630 ? "No drive today: " + noOD + ". " : ""
         else if m < 575
-            s := "09:35 ET / 6:35 AM PT: the drive, if the first 5 minutes move 0.05 ADR or more" + onlyIf + ". "
+            s := "6:35 AM PT: the drive, if the first 5 minutes move " + TRIG + " points or more" + onlyIf + ". "
         else if m < 590
-            s := seen and took ? "Missed the drive? Until 09:50 ET / 6:50 AM PT you can still take it at the market price. " : "The drive, if the first 5 minutes moved 0.05 ADR or more" + onlyIf + ": until 09:50 ET / 6:50 AM PT still at the market price. "
-        if not isEval and m >= 575 and m < 780
-            if not ibOk
-                s := s + "No first-hour orders today: they don't fit into the day's budget. "
+            s := seen and took ? "The drive: " + (odToday == 1 ? "BUY" : "SELL") + ". Not in yet? Until 6:50 AM PT still at the market price. " : "The drive, if the first 5 minutes moved " + TRIG + " points or more" + onlyIf + ": until 6:50 AM PT still at the market price. "
+        if not isEval and (m >= 575 or noOD != "") and m < 780
+            if sdI == 0.0
+                s := s + "No first-hour orders today: they don't fit into the day's money. "
             else if m < 630
-                s := s + "10:30 ET / 7:30 AM PT: the first-hour orders: " + orders + ". "
+                s := s + "7:30 AM PT: " + orders + ". "
             else
-                s := s + (m < 645 ? "Late with the first-hour orders (" + orders + ")? If a level has already gone, take that side at the market price. " : "") + "13:00 ET / 10:00 AM PT: cancel the first-hour orders that have not filled. "
-        s := s + "16:00 ET / 1:00 PM PT: everything out. Then update group 2 of the inputs."
+                s := s + (m < 645 ? "The 7:30 orders: " + orders + ". If a level has already gone, take that side at the market price. " : "") + "10:00 AM PT: cancel the 7:30 orders that have not filled. "
+        s := s + "1:00 PM PT: everything out. Then update group 2 of the inputs."
     s
 
-// ---------- your plan: what to buy next (backtest/onr/README.md, rounds 63 to 67; prices of Dec 2026)
+// ---------- your plan: what to buy next (backtest/onr/README.md, rounds 63 to 69; prices of Dec 2026)
 f_planDate() =>
     array<int> ds = array.from(20261222, 20270104, 20270113, 20270122, 20270202, 20270211, 20270222, 20270303, 20270312, 20270323, 20270402, 20270413, 20270422, 20270503, 20270512, 20270521, 20270601, 20270610, 20270621)
     int today = year(timenow, TZ) * 10000 + month(timenow, TZ) * 100 + dayofmonth(timenow, TZ)
@@ -1023,10 +1045,6 @@ f_plan() =>
     s
 
 // ---------- panel
-f_usd(float x) =>
-    math.abs(x) < 0.5 ? "$0" : (x < 0 ? "-$" : "$") + str.tostring(math.abs(x), "#")
-f_pts(float x) =>
-    str.tostring(x, format.mintick)
 // breaks a long text into lines, so that the panel stays narrow
 f_wrap(string txt) =>
     array<string> words = str.split(txt, " ")
@@ -1043,13 +1061,13 @@ f_wrap(string txt) =>
                 out := out + " " + x
                 n := n + 1 + len
     out
-var table T = table.new(position.top_right, 2, 15, border_width = 1)
+var table T = table.new(position.top_right, 2, 14, border_width = 1)
 f_row(int r, string head, string txt, color headCol, color txtCol, color back) =>
     table.cell(T, 0, r, head, text_color = headCol, text_halign = text.align_left, text_size = size.small, bgcolor = back)
     table.cell(T, 1, r, f_wrap(txt), text_color = txtCol, text_halign = text.align_left, text_size = size.small, bgcolor = back)
     0
 if showPanel and barstate.islast
-    table.clear(T, 0, 0, 1, 14)
+    table.clear(T, 0, 0, 1, 13)
     color wh = color.white
     color ye = color.yellow
     color bk = color.new(color.gray, 40)
@@ -1072,25 +1090,39 @@ if showPanel and barstate.islast
     // the score counts for the next evening from 16:30 on, and on half days all day (the last full day's score stays)
     bool scoreFinal = halfDay or goodFri or sStart >= 1350 or sStart < 10
     string sigTxt = "warming up"
-    if not na(score)
+    if skipON
+        sigTxt := "not used: this account skips the 3:10 PM trade"
+    else if not na(score)
         string word = sigSide == 1 ? "BUY" : sigSide == -1 ? "SELL" : "no overnight trade"
         sigTxt := str.tostring(score, "#.##") + ": " + word
         if not scoreFinal
-            sigTxt := sigTxt + " was the last evening's signal. The next score is final at 16:30 ET / 1:30 PM PT."
+            sigTxt := sigTxt + " was the last evening's signal. The next score is final at 1:30 PM PT."
         else
-            sigTxt := sigTxt + " on " + f_when(nx) + (sigSide == 0 ? " (needs 0.72 or -0.72)" : nxSkip ? ", but evaluations skip it (08:30 news the next morning)" : skipON and not isEval ? ", but this account skips it (setting)" : "")
+            sigTxt := sigTxt + " on " + f_day(nx) + ", 3:10 PM PT" + (sigSide == 0 ? " (needs 0.72 or -0.72)" : nxSkip ? ", but evaluations skip it (news at 5:30 AM the next morning)" : "")
     string sizeTxt = "-"
     if not na(adr) and isEval and not evalDone and cushion >= 50.0 * M
         [nE, slE, tpE] = f_bracket(adr)
-        sizeTxt := str.tostring(nE) + " MNQ, stop " + f_pts(slE) + " points (" + f_usd(slE * nE * PV + nE * COMM) + "), target " + f_pts(tpE) + " points (" + f_usd(tpE * nE * PV) + "), counted from your fill. The drive needs " + f_pts(0.05 * adr) + " points in its first 5 minutes."
-    else if not na(adr) and not isEval and cushion >= 200.0 * M
+        sizeTxt := str.tostring(nE) + " MNQ, stop " + f_pts(slE) + " points (" + f_usd(slE * nE * PV + nE * COMM) + "), target " + f_pts(tpE) + " points (" + f_usd(tpE * nE * PV) + "), counted from your fill. The drive needs " + TRIG + " points in its first 5 minutes."
+    else if not na(adr) and not isEval and cushion >= GIVEUP
         float riskA = adr * PV * nF
-        float x = room / riskA   // the day's budget in ADRs of risk: the three stops are 0.5, 0.35 and 0.25
-        string fits = x >= 1.1 ? "All three fit into one day." : x >= 0.85 ? "Two of the three fit into one day." : x >= 0.75 ? "After an overnight trade only the first hour fits; without one, the drive and the first hour." : x >= 0.6 ? "After an overnight trade nothing else fits; without one, the drive and the first hour." : x >= 0.5 ? "Only one trade a day fits: the first that comes." : x >= 0.35 ? "The overnight trade does not fit: take the drive, or without one the first hour." : x >= 0.25 ? "Only the first hour fits." : "No trade fits."
-        if skipON
-            fits := x >= 0.6 ? "The drive and the first hour both fit into one day." : x >= 0.35 ? "Only one a day fits: the drive, or without one the first hour." : x >= 0.25 ? "Only the first hour fits." : "No trade fits."
-        sizeTxt := str.tostring(nF) + " MNQ a trade, points from your fill. " + (skipON ? "" : "Overnight: stop " + f_pts(0.5 * adr) + " (" + f_usd(0.5 * riskA) + "). ") + "Drive: if the first 5 minutes move " + f_pts(0.05 * adr) + " or more, stop " + f_pts(0.35 * adr) + " (" + f_usd(0.35 * riskA) + "), add at +" + f_pts(0.15 * adr) + ", trail " + f_pts(0.25 * adr) + ". First hour: stop " + f_pts(0.25 * adr) + " (" + f_usd(0.25 * riskA) + "), target " + f_pts(0.5 * adr) + ". " + fits
-    string openTxt = (eSide != 0 ? eName + " " + str.tostring(eN) + " | " : "") + (oSide != 0 ? "ON " + str.tostring(oN) + " | " : "") + (pSide != 0 ? "PYR " + str.tostring(pNu * pN) + " stop " + f_pts(pStp) + " | " : "") + (iSide != 0 ? "IB " + str.tostring(iN) + " | " : "") + (ibArmed ? "IB orders live" : "")
+        string trig = "Drive: if the first 5 minutes move " + TRIG + " or more, stop "
+        string addTr = ", add " + str.tostring(nF) + " at +" + f_pts(0.15 * adr) + ", trail " + f_pts(0.25 * adr) + ". "
+        sizeTxt := str.tostring(nF) + " MNQ a trade, points from your fill. "
+        if CLOSER
+            float sdD = f_stop(0.35 * adr, 0.0)                  // the stops as they fit today: the drive, the first hour without and after a drive
+            float sdI = f_stop(0.25 * adr, 0.0)
+            float sdA = f_stop(0.25 * adr, sdD * PV * nF)
+            sizeTxt := sizeTxt + (sdD > 0.0 ? trig + f_pts(sdD) + " (" + f_usd(sdD * PV * nF) + ")" + addTr : "No drive: its stop doesn't fit. ")
+            sizeTxt := sizeTxt + (sdI > 0.0 ? "First hour: stop " + f_pts(sdI) + " (" + f_usd(sdI * PV * nF) + "), target " + f_pts(0.5 * adr) + (sdD == 0.0 or sdA == sdI ? "." : sdA > 0.0 ? "; after a drive the stop is " + f_pts(sdA) + " (" + f_usd(sdA * PV * nF) + ")." : "; none after a drive.") : "No first hour: its stop doesn't fit.")
+        else
+            float x = room / riskA   // the day's money in ADRs of risk: the three stops are 0.5, 0.35 and 0.25
+            string fits = x >= 1.1 ? "All three fit into one day." : x >= 0.85 ? "Two of the three fit into one day." : x >= 0.75 ? "After an overnight trade only the first hour fits; without one, the drive and the first hour." : x >= 0.6 ? "After an overnight trade nothing else fits; without one, the drive and the first hour." : x >= 0.5 ? "Only one trade a day fits: the first that comes." : x >= 0.35 ? "The overnight trade does not fit: take the drive, or without one the first hour." : x >= 0.25 ? "Only the first hour fits." : "No trade fits."
+            if skipON
+                fits := x >= 0.6 ? "The drive and the first hour both fit into one day." : x >= 0.35 ? "Only one a day fits: the drive, or without one the first hour." : x >= 0.25 ? "Only the first hour fits." : "No trade fits."
+            sizeTxt := sizeTxt + (skipON ? "" : "Overnight: stop " + f_pts(0.5 * adr) + " (" + f_usd(0.5 * riskA) + "). ") + trig + f_pts(0.35 * adr) + " (" + f_usd(0.35 * riskA) + ")" + addTr + "First hour: stop " + f_pts(0.25 * adr) + " (" + f_usd(0.25 * riskA) + "), target " + f_pts(0.5 * adr) + ". " + fits
+    string openTxt = (eSide != 0 ? eName + " " + str.tostring(eN) + " MNQ, stop " + f_pts(eStp) + ", target " + f_pts(eTgt) : "") + (oSide != 0 ? "overnight " + str.tostring(oN) + " MNQ, stop " + f_pts(oStp) : "") + (pSide != 0 ? "drive " + str.tostring(pNu * pN) + " MNQ, stop " + f_pts(pStp) : "")
+    if iSide != 0 or ibArmed
+        openTxt := openTxt + (openTxt == "" ? "" : " | ") + (iSide != 0 ? "first hour " + str.tostring(iN) + " MNQ, stop " + f_pts(iStp) + ", target " + f_pts(iTgt) : "7:30 orders waiting")
     string warn = "-"
     if tfMin == 0 or tfMin > 5
         warn := "Use a 5-minute chart (1 to 5 minutes work)"
@@ -1108,8 +1140,8 @@ if showPanel and barstate.islast
         warn := "Cushion below " + f_usd(50.0 * M) + ": this " + (TS ? "Combine" : "evaluation") + " can't trade any more. The next one comes as your plan says"
     else if isFunded and nPay >= PAYMAX
         warn := PAYMAX == 4 ? "4 payouts taken: CLOSE this account now. A 5th payout moves you to a live account, and Lucid then closes all your others" : "5 payouts taken: Lucid moves you to a live account and closes all your others. Set Phase to LIVE"
-    else if not isEval and cushion < 200.0 * M
-        warn := "Cushion below " + f_usd(200.0 * M) + ": stop trading this account" + (isLive ? "" : " and give it up. Your next evaluation that passes takes its place")
+    else if not isEval and cushion < GIVEUP
+        warn := "Cushion below " + f_usd(GIVEUP) + ": stop trading this account" + (isLive ? "" : " and give it up. Your next evaluation that passes takes its place")
     else if payDue
         warn := "ASK FOR A PAYOUT OF " + f_usd(payAmt) + " NOW" + (nPay == PAYMAX - 1 ? (PAYMAX == 4 ? ". It is the 4th and last: close the account once it is paid" : ". It is the 5th: Lucid then moves you to a live account") : "")
     else if isLive and liveLocked and pnlNow > MLL + 100.0
@@ -1121,7 +1153,7 @@ if showPanel and barstate.islast
     int nowMin = hour(timenow, TZ) * 60 + minute(timenow, TZ)
     bool trigNews = newsSkip and f_newsDay(nowMin >= 960 and nowMin < 1090 ? f_nextEntry(timenow) + 21600000 : f_noon(timenow) + (nowMin >= 1080 ? 86400000 : 0))
     if isEval
-        dueTxt := evalDone ? "none: the target is reached" : evalUsedToday ? "used (one trade a day)" : goodFri ? "Good Friday: no drive" : halfDay ? (trigNews ? "none: a half day, and no overnight trade into it" : "half day: only the overnight trade") : trigNews ? "free: the drive at 09:35 ET / 6:35 AM PT. No overnight trade before 08:30 news" : "free: overnight at 18:10 ET / 3:10 PM PT, else the drive at 09:35 ET / 6:35 AM PT"
+        dueTxt := evalDone ? "none: the target is reached" : evalUsedToday ? "used (one trade a day)" : goodFri ? "Good Friday: no drive" : halfDay ? (trigNews ? "none: a half day, and no overnight trade into it" : "half day: only the overnight trade") : trigNews ? "free: the drive at 6:35 AM PT. No overnight trade before 5:30 AM news" : "free: overnight at 3:10 PM PT, else the drive at 6:35 AM PT"
     else if isFunded and nPay >= PAYMAX
         dueTxt := "none: close this account"
     else if isFunded
@@ -1135,25 +1167,26 @@ if showPanel and barstate.islast
         alarmHead := livePnl < lvR ? "Live alarm: RED - STOP" : livePnl < lvY ? "Live alarm: YELLOW" : "Live alarm: GREEN"
         alarmTxt := "day " + str.tostring(liveDays) + ": " + f_usd(livePnl) + ". Typical " + f_usd(f_level(f_bands(), 0, liveDays)) + ", yellow below " + f_usd(lvY) + ", red below " + f_usd(lvR) + (liveDays < 20 ? " (levels of day 20)" : "")
         alarmCol := livePnl < lvR ? color.red : livePnl < lvY ? ye : color.lime
-    f_row(0, "ONR Book v2.8.1", "Backtest of your plan: typically $175,417 in 3 years after tax, 17.5% end with a loss. A quarter of the edge gone: $60,475 and 36.1%. Not a promise.", wh, ye, nv)
+    // on a late chart the drive's side has to be read off the trading platform (no drive on half days, closed days and Good Friday)
+    int sessNow = f_noon(timenow) + (nowMin >= 1080 ? 86400000 : 0)
+    string driveTxt = na(adr) or f_closedDay(sessNow) or f_halfDay(sessNow) or f_goodFri(sessNow) ? "" : " The drive at 6:35 AM PT: the price against the 6:30 open, " + TRIG + " points or more up = BUY, as much down = SELL."
+    f_row(0, "ONR Book v2.9", "Backtest of your plan: typically $175,417 in 3 years after tax, 17.5% end with a loss. A quarter of the edge gone: $60,475 and 36.1%. The changes of Dec 30 made more and are not counted. Not a promise.", wh, ye, nv)
     if late > 30
         f_row(1, "NO NEW PRICES", "No new price for at least " + str.tostring(late) + " minutes. Reload the chart. If that changes nothing, the exchange has probably stopped early today: check your trading platform and open no new trade.", color.orange, color.orange, bk)
     else if late >= 2
-        f_row(1, "CHART IS LATE", "This chart is at least " + str.tostring(late) + " minutes behind (free CME data on TradingView runs 10 minutes late). Trade by the clock with the sizes below and read the prices on your trading platform. 6:35 AM PT: price against the 6:30 open, up by the drive's trigger = BUY, down by it = SELL. 7:30 AM PT: orders one tick outside the high and low since 6:30.", color.orange, color.orange, bk)
-    f_row(2, "Account", acctTxt, wh, wh, bk)
-    f_row(3, "Cushion / day budget", f_usd(cushion) + " / " + f_usd(math.max(room, 0.0)) + (isEval ? "" : " | used today " + f_usd(usedRisk)), wh, wh, bk)
-    f_row(4, "S&P stretch score", sigTxt, wh, scoreFinal and sigSide != 0 ? ye : wh, bk)
-    f_row(5, "NQ ADR (14 RTH days)", na(adr) ? "warming up (needs 14 sessions)" : str.tostring(adr, "#.##") + " points", wh, wh, bk)
-    f_row(6, "Size and stops now", sizeTxt, wh, wh, bk)
-    f_row(7, "Last instruction", lastMsg, wh, wh, bk)
-    f_row(8, "Open now", openTxt == "" ? "flat" : openTxt, wh, wh, bk)
-    f_row(9, "Action", warn, wh, warn == "-" ? wh : ye, bk)
-    f_row(10, isEval ? "Today's eval trigger" : "Next payout", dueTxt, wh, payDue ? ye : wh, bk)
-    f_row(11, "Next step", f_nextStep(), wh, halfDay or goodFri ? color.orange : color.aqua, bk)
+        f_row(1, "CHART IS LATE", "This chart is at least " + str.tostring(late) + " minutes behind (free CME data on TradingView runs 10 minutes late). Trade by the clock and read the prices on your trading platform." + driveTxt, color.orange, color.orange, bk)
+    f_row(2, "Next step", f_nextStep(), wh, halfDay or goodFri ? color.orange : color.aqua, bk)
+    f_row(3, "Last instruction", (forming ? "WAIT until this bar has closed, it can still change. " : "") + lastMsg, wh, forming ? color.orange : wh, bk)
+    f_row(4, "Size and stops now", sizeTxt, wh, wh, bk)
+    f_row(5, "Open now", openTxt == "" ? "flat" : (forming ? "if this bar closes like this: " : "") + openTxt, wh, wh, bk)
+    f_row(6, "Action", warn, wh, warn == "-" ? wh : ye, bk)
+    f_row(7, "Account", acctTxt, wh, wh, bk)
+    f_row(8, "Cushion / day's money", f_usd(cushion) + " / " + f_usd(math.max(isEval ? math.min(DAYCAP, cushion - 5.0 * M) : room, 0.0)) + (isEval ? "" : " | used today " + f_usd(usedRisk)), wh, wh, bk)
+    f_row(9, isEval ? "Today's eval trigger" : "Next payout", dueTxt, wh, payDue ? ye : wh, bk)
+    f_row(10, "S&P stretch score", sigTxt, wh, scoreFinal and sigSide != 0 and not skipON ? ye : wh, bk)
+    f_row(11, "NQ ADR (14 RTH days)", na(adr) ? "warming up (needs 14 sessions)" : str.tostring(adr, "#.##") + " points", wh, wh, bk)
     f_row(12, alarmHead, alarmTxt, alarmCol, alarmCol, bk)
     f_row(13, "Your plan: buy", f_plan(), wh, wh, bk)
-    if skipON and not isEval
-        f_row(14, "Skipped overnight signals", str.tostring(skipN) + " on this chart's history, " + str.tostring(skipWin) + " would have won; together they would have made " + f_usd(skipUsd) + " after commission" + (vSide != 0 ? " | one is followed now (stop " + f_pts(vStp) + ", out at 09:30)" : ""), wh, wh, bk)
 
 // ---------- last 30 trades (simulated on this chart's bars: fills estimated from bar highs/lows, commission input included)
 var table TL = table.new(logPos == "Bottom right" ? position.bottom_right : logPos == "Top left" ? position.top_left : logPos == "Middle left" ? position.middle_left : position.bottom_left, 7, 33, border_width = 1)
@@ -1163,13 +1196,13 @@ if showLog and barstate.islast
     color rb = color.new(color.gray, 40)
     table.cell(TL, 0, 0, "Last 30 trades (" + (TS ? "Topstep " : "Lucid ") + phase + ", " + acctSize + ") - simulated on this chart's bars, $" + str.tostring(COMM, "#.##") + "/MNQ commission in | sizes = your CURRENT inputs | R = result / stop", bgcolor = hb, text_color = color.yellow, text_size = size.tiny)
     table.merge_cells(TL, 0, 0, 6, 0)
-    table.cell(TL, 0, 1, "Entered (ET)", bgcolor = hb, text_color = color.white, text_size = size.tiny)
+    table.cell(TL, 0, 1, "Entered (PT)", bgcolor = hb, text_color = color.white, text_size = size.tiny)
     table.cell(TL, 1, 1, "Trade", bgcolor = hb, text_color = color.white, text_size = size.tiny)
     table.cell(TL, 2, 1, "Side", bgcolor = hb, text_color = color.white, text_size = size.tiny)
     table.cell(TL, 3, 1, "Entry -> Exit", bgcolor = hb, text_color = color.white, text_size = size.tiny)
     table.cell(TL, 4, 1, "$", bgcolor = hb, text_color = color.white, text_size = size.tiny)
     table.cell(TL, 5, 1, "R", bgcolor = hb, text_color = color.white, text_size = size.tiny)
-    table.cell(TL, 6, 1, "Exit (ET)", bgcolor = hb, text_color = color.white, text_size = size.tiny)
+    table.cell(TL, 6, 1, "Exit (PT)", bgcolor = hb, text_color = color.white, text_size = size.tiny)
     int nT = array.size(LOG)
     int wins = 0
     float net = 0.0
@@ -1179,19 +1212,19 @@ if showLog and barstate.islast
             Trade tr = array.get(LOG, nT - 1 - k)
             int row = 2 + k
             color fc = tr.usd > 0 ? color.lime : (tr.usd < 0 ? color.red : color.white)
-            table.cell(TL, 0, row, str.format_time(tr.t, "MM-dd HH:mm", TZ), bgcolor = rb, text_color = color.white, text_size = size.tiny)
+            table.cell(TL, 0, row, str.format_time(tr.t, "MM-dd HH:mm", PT), bgcolor = rb, text_color = color.white, text_size = size.tiny)
             table.cell(TL, 1, row, tr.nm, bgcolor = rb, text_color = color.white, text_size = size.tiny)
             table.cell(TL, 2, row, tr.sd == 1 ? "BUY" : "SELL", bgcolor = rb, text_color = tr.sd == 1 ? color.lime : color.red, text_size = size.tiny)
             table.cell(TL, 3, row, str.tostring(tr.ent, format.mintick) + " -> " + str.tostring(tr.ex, format.mintick), bgcolor = rb, text_color = color.white, text_size = size.tiny)
             table.cell(TL, 4, row, (tr.usd >= 0 ? "+" : "") + str.tostring(tr.usd, "#"), bgcolor = rb, text_color = fc, text_size = size.tiny)
             table.cell(TL, 5, row, str.tostring(tr.r, "#.##"), bgcolor = rb, text_color = fc, text_size = size.tiny)
-            table.cell(TL, 6, row, tr.why + " " + str.format_time(tr.tx, "HH:mm", TZ), bgcolor = rb, text_color = color.white, text_size = size.tiny)
+            table.cell(TL, 6, row, tr.why + " " + str.format_time(tr.tx, "HH:mm", PT), bgcolor = rb, text_color = color.white, text_size = size.tiny)
             if tr.usd > 0
                 wins := wins + 1
             net := net + tr.usd
             sumR := sumR + tr.r
-    string more = nT >= 30 ? "" : (" | chart history starts " + str.format_time(t0Chart, "yyyy-MM-dd", TZ) + (tfMin > 0 and tfMin < 5 ? " - 5-min bars load " + str.tostring(5.0 / tfMin, "#.#") + "x more days" : " (TradingView bar limit)"))
+    string more = nT >= 30 ? "" : (" | chart history starts " + str.format_time(t0Chart, "yyyy-MM-dd", PT) + (tfMin > 0 and tfMin < 5 ? " - 5-min bars load " + str.tostring(5.0 / tfMin, "#.#") + "x more days" : " (TradingView bar limit)"))
     string summ = nT == 0 ? "no closed trades on the loaded history yet" + more : (str.tostring(nT) + " trades | won " + str.tostring(wins) + " (" + str.tostring(100.0 * wins / nT, "#") + "%) | net $" + str.tostring(net, "#") + " | avg R " + str.tostring(sumR / nT, "#.##") + more)
     table.cell(TL, 0, 32, summ, bgcolor = hb, text_color = net >= 0 ? color.lime : color.red, text_size = size.tiny)
     table.merge_cells(TL, 0, 32, 6, 32)
-// ========== end of ONR Book v2.8.1. If this line is missing, the code was not copied completely ==========
+// ========== end of ONR Book v2.9. If this line is missing, the code was not copied completely ==========

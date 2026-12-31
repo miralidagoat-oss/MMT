@@ -30,3 +30,5 @@ If it passes, the user is asked whether it goes into the indicator and the instr
 ## Correction (added Dec 30 2026, after the runs; nothing above was changed)
 "Why" says as a fact that the friend's accounts take such a trade with a closer stop. That stands only in its rules for the one-order version; for its full version it is a guess from the results. And the $50 isn't the friend's number: it is this book's own level for evaluations. The rule tested and the judgement are as written.
 Later the same day the friend confirmed it: its full version places the stop closer too, and gives a funded account up below $75.
+
+**Later on Dec 30 2026:** the user first said not now, asked whether the closer stop makes it better, and then said "Add it". It is in the indicator since v2.9, for a funded Lucid 25K only, with 19 points as the smallest stop (`r69_least.py`).

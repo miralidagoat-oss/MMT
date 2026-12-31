@@ -1,0 +1,27 @@
+Dec 2019 - Nov 2022, full edge, one evaluation every 7 sessions, 2,000 histories of a year, 1-minute bars
+  skipped, down to $200         average $ 6,374 (+0%), below zero 11.5%, payout 2 after 72 sessions
+  closer, 10 points at least    average $ 7,116 (+12%), below zero  8.8%, payout 2 after 63 sessions
+  closer, 19 points at least    average $ 7,142 (+12%), below zero  8.8%, payout 2 after 63 sessions
+  closer, 20 points at least    average $ 7,139 (+12%), below zero  8.8%, payout 2 after 63 sessions
+  closer, 30 points at least    average $ 7,084 (+11%), below zero  9.2%, payout 2 after 64 sessions
+
+Dec 2019 - Nov 2022, a quarter gone, one evaluation every 7 sessions, 2,000 histories of a year, 1-minute bars
+  skipped, down to $200         average $ 3,909 (+0%), below zero 20.4%, payout 2 after 88 sessions
+  closer, 10 points at least    average $ 4,305 (+10%), below zero 18.7%, payout 2 after 81 sessions
+  closer, 19 points at least    average $ 4,331 (+11%), below zero 18.6%, payout 2 after 81 sessions
+  closer, 20 points at least    average $ 4,330 (+11%), below zero 18.6%, payout 2 after 81 sessions
+  closer, 30 points at least    average $ 4,406 (+13%), below zero 18.1%, payout 2 after 81 sessions
+
+Dec 2022 - Nov 2026, full edge, one evaluation every 7 sessions, 2,000 histories of a year, 1-minute bars
+  skipped, down to $200         average $ 6,915 (+0%), below zero  8.9%, payout 2 after 65 sessions
+  closer, 10 points at least    average $ 7,900 (+14%), below zero  6.8%, payout 2 after 59 sessions
+  closer, 19 points at least    average $ 7,912 (+14%), below zero  6.8%, payout 2 after 59 sessions
+  closer, 20 points at least    average $ 7,911 (+14%), below zero  6.8%, payout 2 after 59 sessions
+  closer, 30 points at least    average $ 7,911 (+14%), below zero  6.5%, payout 2 after 58 sessions
+
+Dec 2022 - Nov 2026, a quarter gone, one evaluation every 7 sessions, 2,000 histories of a year, 1-minute bars
+  skipped, down to $200         average $ 4,845 (+0%), below zero 15.3%, payout 2 after 73 sessions
+  closer, 10 points at least    average $ 5,354 (+11%), below zero 11.8%, payout 2 after 69 sessions
+  closer, 19 points at least    average $ 5,358 (+11%), below zero 11.7%, payout 2 after 69 sessions
+  closer, 20 points at least    average $ 5,364 (+11%), below zero 11.7%, payout 2 after 69 sessions
+  closer, 30 points at least    average $ 5,364 (+11%), below zero 11.3%, payout 2 after 69 sessions

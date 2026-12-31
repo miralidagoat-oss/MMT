@@ -5,6 +5,7 @@ usage: ONR_OD_K=0.05 python3 -I pine_panel.py DATA_DIR PINE_FILE OUT_FILE [q/n]
   sessions real sessions with random accounts at random minutes: the whole 'Next step', and that it only names trades the indicator itself takes that day (v2.8.1)
   clock    every row that depends on the calendar: 'Next step', the evening the score counts for, the late-chart warning (also in the first minutes after the market opens); at many moments of Dec 2026 - Dec 2029 (invented bars on
            the exchange's real opening hours, typed in below by date) and at the real shortened sessions of 2020-26
+  instructions  'Last instruction' and its alert, word for word, after 18:10, 09:35 and 10:30 of real sessions (v2.9)
   account  random accounts of every kind on random real evenings: score, range, size, stops, what fits into a day, cushion, budget, payout, warnings, alarm levels, the plan's row
 Every expected text or number comes from this file, r60_sim.py or a results file, never from the Pine code."""
 import csv
@@ -69,75 +70,107 @@ def news(e):
     return d.weekday() == 3 or d.weekday() == 4 and d.day <= 7
 
 
-def when(e):
-    return f"{WD[e.weekday()]} {e.month}/{e.day}, 18:10 ET / 3:10 PM PT"
+def day(e):
+    return f"{WD[e.weekday()]} {e.month}/{e.day}"
 
 
-def facts(ph, A, n, cushion, cap, m, side, skip, news_, od, done=False):
-    """what an account takes in a session, worked out from the rules. A: average range, n: contracts, cap: the day's budget, m: maximum loss / 1000,
-    od: the drive's side, 0 without a signal, None as long as the chart does not have the closed 09:35 bar"""
+def next_drive(t):
+    """the next 9:35 of a full session"""
+    d = t.date()
+    while True:
+        e = datetime(d.year, d.month, d.day, 9, 35)
+        if e > t and not shut(d) and not half_day(d) and d not in JOBS_GF:
+            return e
+        d += timedelta(days=1)
+
+
+def stops(A, n, cushion, cap, m, closer):
+    """f(share of the range, $ used) -> the stop in points, 0 if the trade is not taken: the normal one if it fits into the day's money, else (closer) what is left with the commission taken off"""
+    def f(share, used):
+        left = min(cap, cushion - 10.0 * m) - used
+        if cushion < (50.0 if closer else 200.0) * m:
+            return 0.0
+        if share * A * 2.0 * n <= left + 1e-9:
+            return share * A
+        p = (left - n) / (2.0 * n)
+        return p if closer and p >= 19.0 else 0.0
+    return f
+
+
+def facts(ph, A, n, cushion, cap, m, side, skip, news_, od, done=False, closer=False):
+    """what an account takes in a session, worked out from the rules. A: average range, n: contracts, cap: the day's budget, m: maximum loss / 1000, skip: never the overnight trade,
+    od: the drive's side, 0 without a signal, None as long as the chart does not have the closed 09:35 bar, closer: round 69's stop"""
     ev = ph == "EVAL"
-    alive = not done and cushion >= (50.0 if ev else 200.0) * m
-    room, one = min(cap, cushion - 10.0 * m), A * 2.0 * n
-    fits = lambda *legs: ev or sum(legs) * one <= room + 1e-9                                                              # noqa: E731
-    f = dict(ev=ev, alive=alive, done=done)
-    f["why_on"] = ("there is no signal" if side == 0 else "08:30 news in the morning" if ev and news_ else "this account skips it" if skip and not ev else
-                   "" if alive and fits(0.5) else "the target is reached" if done else "it doesn't fit this account now")
-    before = (0.5,) if not f["why_on"] and not ev else ()
-    f["why_od"] = ("" if alive and fits(*before, 0.35) else "the target is reached" if done else "it doesn't fit this account now") or ("the first 5 minutes moved too little" if od == 0 else "")
+    alive = not done and cushion >= (50.0 if ev or closer else 200.0) * m
+    stop = stops(A, n, cushion, cap, m, closer)
+    nofit = "the target is reached" if done else "it doesn't fit this account now"
+    f = dict(ev=ev, alive=alive, done=done, od=od, A=A, side=side)
+    f["why_on"] = ("this account skips it" if skip and not ev else "there is no signal" if side == 0 else "news at 5:30 AM" if ev and news_ else "" if alive and (ev or stop(0.5, 0.0) > 0) else nofit)
+    used = 0.5 * A * 2.0 * n if not f["why_on"] and not ev else 0.0
+    f["drive"] = stop(0.35, used)
+    f["why_od"] = nofit if not alive or not ev and f["drive"] == 0 else "the first 5 minutes moved too little" if od == 0 else ""
     f["took_od"] = bool(od) and not f["why_od"] and not (ev and not f["why_on"])
-    legs = before + ((0.35,) if f["took_od"] else ())
-    f["ib"] = not ev and alive and fits(*legs, 0.25)
-    f["both"] = bool(f["why_od"]) or fits(*before, 0.6)
-    f["od"] = od
+    money = f["drive"] * 2.0 * n
+    f["hour"] = stop(0.25, used + (money if f["took_od"] else 0.0))
+    f["after"] = f["hour"] if od is not None or f["why_od"] else stop(0.25, used + money)
     return f
 
 
 def next_step(t, f, skip=False):
     """the panel's 'Next step' at New York time t for an account with these facts()"""
     d, m, ev = sess(t), t.hour * 60 + t.minute, f["ev"]
+    skip = skip and not ev
     e = next_evening(t)
-    nxt = f"Next: {when(e)}, overnight check" + ("; evaluations skip it (08:30 news the next morning)." if ev and news(e) else "; this account skips the trade." if skip and not ev else ".")
+    nxt = f"Next: {day(next_drive(t))}, 6:35 AM PT, the drive." if skip else f"Next: {day(e)}, 3:10 PM PT, overnight check" + ("; evaluations skip it (news at 5:30 AM the next morning)." if ev and news(e) else ".")
     evening = m >= 1080
     on, od = not f["why_on"], not f["why_od"]
+    trigger_ = f"{ticks_up(f['A'])} points or more"
     if shut(d):
         return "The market is closed. " + nxt
     if evening and m < 1090:
         return nxt
-    none = f"No overnight trade: {f['why_on']}. "
     if d in JOBS_GF:
         if not (evening or m < 555):
             return "Good Friday: the market is closed. " + nxt
-        return "GOOD FRIDAY: the market closes at 09:15 ET / 6:15 AM PT. " + ("Close the overnight trade by 09:05 ET / 6:05 AM PT. No other trades." if on else none + "No other trades either.")
+        return "GOOD FRIDAY: the market closes at 6:15 AM PT. " + ("Close the overnight trade by 6:05 AM PT. No other trades." if on else "No trades. " + nxt)
     if half_day(d):
-        end = "13:15 ET / 10:15 AM PT" if halt(d) == 795 else "13:00 ET / 10:00 AM PT"
         if not (evening or m < halt(d)):
             return "Half day: the market is closed. " + nxt
-        return f"HALF DAY: the market closes at {end}. " + ("Overnight trade out at 09:30 ET / 6:30 AM PT, no other trades." if on else none + "No other trades either.")
+        return f"HALF DAY: the market closes at {'10:15' if halt(d) == 795 else '10:00'} AM PT. " + ("Overnight trade out at 6:30 AM PT, no other trades." if on else "No trades. " + nxt)
     if m >= 960 and not evening:
         return "Update group 2 of the inputs. " + nxt
+    way = {1: "BUY", -1: "SELL"}
     if evening or m < 570:
-        out = "Missed the overnight trade? Until 19:10 ET / 4:10 PM PT you can still take it at the market price. " if on and evening and m < 1150 else ""
-        out += "09:30 ET / 6:30 AM PT: overnight trade out. " if on else none
-        return out + ("09:35 ET / 6:35 AM PT: the drive" + (", only if there was no overnight trade." if ev and on else ".") if od else f"No drive in the morning: {f['why_od']}.")
+        if skip:
+            return f"Nothing to do until 6:35 AM PT: the drive, if the first 5 minutes move {trigger_}." if od else f"No drive in the morning: {f['why_od']}."
+        out = f"The overnight trade: {way[f['side']]}. Not in yet? Until 4:10 PM PT still at the market price. " if on and evening and m < 1150 else ""
+        out += "6:30 AM PT: overnight trade out. " if on else f"No overnight trade: {f['why_on']}. "
+        return out + ("6:35 AM PT: the drive" + (", only if there was no overnight trade." if ev and on else ".") if od else f"No drive in the morning: {f['why_od']}.")
     out, only = "", " and there was no overnight trade" if ev and on else ""
     if not od:
         out = f"No drive today: {f['why_od']}. " if m < 630 else ""
     elif m < 575:
-        out = f"09:35 ET / 6:35 AM PT: the drive, if the first 5 minutes move 0.05 ADR or more{only}. "
+        out = f"6:35 AM PT: the drive, if the first 5 minutes move {trigger_}{only}. "
     elif m < 590:
-        out = ("Missed the drive? Until 09:50 ET / 6:50 AM PT you can still take it at the market price. " if f["took_od"] else
-               f"The drive, if the first 5 minutes moved 0.05 ADR or more{only}: until 09:50 ET / 6:50 AM PT still at the market price. ")
-    if not ev and 575 <= m < 780:
-        two = "a buy stop and a sell stop, one cancels the other"
-        orders = {0: two, 1: "only the buy stop, on the drive's side", -1: "only the sell stop, on the drive's side"}[f["od"]] if f["od"] is not None else f"after a drive only on its side, else {two}" if f["both"] else f"only if you took no drive: {two}"
-        if not f["ib"]:
-            out += "No first-hour orders today: they don't fit into the day's budget. "
-        elif m < 630:
-            out += f"10:30 ET / 7:30 AM PT: the first-hour orders: {orders}. "
+        out = f"The drive: {way[f['od']]}. Not in yet? Until 6:50 AM PT still at the market price. " if f["took_od"] else f"The drive, if the first 5 minutes moved {trigger_}{only}: until 6:50 AM PT still at the market price. "
+    if not ev and (m >= 575 or not od) and m < 780:
+        tail = f", stop {tick(f['hour'])} points, target {tick(0.5 * f['A'])} points"
+        two = "a buy stop and a sell stop one tick outside the high and low since 6:30, one cancels the other" + tail
+        if f["od"]:
+            orders = "only a " + ("buy stop one tick above the high" if f["od"] > 0 else "sell stop one tick below the low") + " since 6:30, the drive's side" + tail
+        elif f["od"] == 0:
+            orders = two
+        elif f["after"] == 0:
+            orders = "only if you took no drive: " + two
         else:
-            out += (f"Late with the first-hour orders ({orders})? If a level has already gone, take that side at the market price. " if m < 645 else "") + "13:00 ET / 10:00 AM PT: cancel the first-hour orders that have not filled. "
-    return out + "16:00 ET / 1:00 PM PT: everything out. Then update group 2 of the inputs."
+            orders = "after a drive only on its side" + (f" with a stop of {tick(f['after'])} points" if f["after"] < f["hour"] else "") + ", else " + two
+        if f["hour"] == 0:
+            out += "No first-hour orders today: they don't fit into the day's money. "
+        elif m < 630:
+            out += f"7:30 AM PT: {orders}. "
+        else:
+            out += (f"The 7:30 orders: {orders}. If a level has already gone, take that side at the market price. " if m < 645 else "") + "10:00 AM PT: cancel the 7:30 orders that have not filled. "
+    return out + "1:00 PM PT: everything out. Then update group 2 of the inputs."
 
 
 def seen(last, running, t):
@@ -176,8 +209,8 @@ def trigger(t, half=None):
         return "Good Friday: no drive"
     if d in SHORT:
         return "none: a half day, and no overnight trade into it" if news_ else "half day: only the overnight trade"
-    return ("free: the drive at 09:35 ET / 6:35 AM PT. No overnight trade before 08:30 news" if news_ else
-            "free: overnight at 18:10 ET / 3:10 PM PT, else the drive at 09:35 ET / 6:35 AM PT")
+    return ("free: the drive at 6:35 AM PT. No overnight trade before 5:30 AM news" if news_ else
+            "free: overnight at 3:10 PM PT, else the drive at 6:35 AM PT")
 
 
 def panel(W):
@@ -240,19 +273,23 @@ def clock(text, folder, sec, q, n, K):
                 one_time(text, bars(t), sec, t, ph, skip, 0, K, D0, on)
 
 
+NOT_USED = "not used: this account skips the 3:10 PM trade"
+
+
 def one_time(text, b, sec, t, ph, skip, late, K, D0, on=None, size="25K"):
     now = P.to_ms(int((t - E0).total_seconds() // 60)) + 30000
     s = next(x for x in P._META if "skip the overnight trade" in x)
+    by_input, skip, closer = skip, ph == "FUNDED" and (skip or size == "25K"), ph == "FUNDED" and size == "25K"
     end, final_ = t - timedelta(minutes=late), E0 + timedelta(minutes=int(b.t[-1]))
     running = final_ + timedelta(minutes=5) > end
-    W = P.run(text, b, sec, {"Phase": ph, s: skip, "Account size": size}, now=now, running=running)
+    W = P.run(text, b, sec, {"Phase": ph, s: by_input, "Account size": size}, now=now, running=running)
     p = panel(W)
     where = f"{t} {ph} {size} skip={skip} late={late}"
     # a fresh account; the session's signal (after the data the last score stands, a BUY), its range (the last 14 full days before it); these made-up bars never have a drive
     g, (m_, most) = (sess(t) - date(1970, 1, 1)).days, FUND[size]
     A = D0.S.adr.get(g, D0.S.adr[max(D0.S.adr)])
     news_ = news(datetime.combine(sess(t) - timedelta(days=1), datetime.min.time()) + timedelta(hours=18, minutes=10))
-    f = facts(ph, A, max(1, min(most, int(np.floor(350.0 * m_ / A + 0.5)))), 1000.0 * m_, 600.0 * m_, m_, on.get(sess(t), 0) if on else 1, skip, news_, 0 if seen(final_, running, t) else None)
+    f = facts(ph, A, max(1, min(most, int(np.floor(350.0 * m_ / A + 0.5)))), 1000.0 * m_, 600.0 * m_, m_, on.get(sess(t), 0) if on else 1, skip, news_, 0 if seen(final_, running, t) else None, closer=closer)
     K.same("next step", p["Next step"][0], next_step(t, f, skip), where)
     K.saw("Next step", p["Next step"][0])
     if ph == "EVAL" and p["Today's eval trigger"][0] != "used (one trade a day)" and not shut(sess(t)):
@@ -265,12 +302,14 @@ def one_time(text, b, sec, t, ph, skip, late, K, D0, on=None, size="25K"):
     e = next_evening(last)
     got = p["S&P stretch score"][0]
     side = on[(e + timedelta(days=1)).date()] if on and final else 1 if not on else None
-    word = {1: "BUY", -1: "SELL", 0: "no overnight trade", None: got.split(": ")[1].split(" was")[0]}[side]
-    if final:
-        want = f": {word} on {when(e)}" + (" (needs 0.72 or -0.72)" if side == 0 else ", but evaluations skip it (08:30 news the next morning)" if ph == "EVAL" and news(e) else ", but this account skips it (setting)" if skip else "")
+    word = {1: "BUY", -1: "SELL", 0: "no overnight trade", None: got.split(": ")[1].split(" was")[0]}[side] if not skip else ""
+    if skip:
+        want, got = NOT_USED, "x" + got
+    elif final:
+        want = f": {word} on {day(e)}, 3:10 PM PT" + (" (needs 0.72 or -0.72)" if side == 0 else ", but evaluations skip it (news at 5:30 AM the next morning)" if ph == "EVAL" and news(e) else "")
     else:
-        want = f": {word} was the last evening's signal. The next score is final at 16:30 ET / 1:30 PM PT."
-    K.same("score's evening", got[got.index(":"):], want, where)
+        want = f": {word} was the last evening's signal. The next score is final at 1:30 PM PT."
+    K.same("score's evening", got[1:] if skip else got[got.index(":"):], want, where)
     # late data: only while the market has been open for 2 minutes, from 2 minutes after the last bar's end; after a break the clock starts at 18:00, when trading does
     now_ = t + timedelta(seconds=30)
     is_open = lambda x: not shut(sess(x)) and (x.hour >= 18 or x.hour * 60 + x.minute < halt(sess(x)))                    # noqa: E731
@@ -278,6 +317,10 @@ def one_time(text, b, sec, t, ph, skip, late, K, D0, on=None, size="25K"):
     gone = int((now_ - max(last + timedelta(minutes=5), opened)).total_seconds() // 60)
     want = is_open(now_) and is_open(now_ - timedelta(minutes=2)) and gone >= 2
     K.same("late chart", ("CHART IS LATE" in p, "NO NEW PRICES" in p), (want and gone <= 30, want and gone > 30), where)
+    if want and gone <= 30:
+        d_ = sess(now_)
+        K.same("late chart, word for word", p["CHART IS LATE"][0], f"This chart is at least {gone} minutes behind (free CME data on TradingView runs 10 minutes late). Trade by the clock and read the prices on your trading platform." +
+               ("" if shut(d_) or half_day(d_) or d_ in JOBS_GF else f" The drive at 6:35 AM PT: the price against the 6:30 open, {ticks_up(A)} points or more up = BUY, as much down = SELL."), where)
     if want:
         K.same("late chart, minutes", int(re.search(r"at least (\d+) minutes", p["CHART IS LATE" if gone <= 30 else "NO NEW PRICES"][0])[1]), gone, where)
         if not late:
@@ -309,11 +352,12 @@ def sessions(text, nq, sec, folder, q, n, K, B=2400):
     S = C.settings(meta)
     name = lambda k: next(t for t in meta if t.startswith(k))                                                              # noqa: E731
     pn, hi, be, pa, sk = name("P&L now"), name("Highest"), name("Best day"), name("Payouts taken"), next(t for t in meta if "skip the overnight trade" in t)
+    cl = next(t for t in meta if "closer stop" in t)
     for it in range(B):
         if it % n != q:
             continue
-        nm, inp, T = S[int(rng.integers(len(S)))]
         ph = ("EVAL", "FUNDED", "FUNDED", "LIVE")[int(rng.integers(4))]
+        nm, inp, T = S[int(rng.integers(len(S)))] if ph != "FUNDED" or rng.random() < 0.5 else S[0]
         k = int(rng.integers(40, len(days) - 2))
         mll, target = T[M.E_MLL], T[M.E_TARGET]
         peak = float(round(rng.uniform(0, 1.1 * target if ph == "EVAL" else 3 * mll), 2)) if rng.random() < 0.6 else 0.0
@@ -323,13 +367,19 @@ def sessions(text, nq, sec, folder, q, n, K, B=2400):
         day = date(1970, 1, 1) + timedelta(days=days[k])
         if day == date(2025, 1, 9) or D0.w[k, 1] <= D0.w[k, 0] or (D0.w[k, 3] <= D0.w[k, 2] and not half_day(day) and day not in JOBS_GF):   # that day the exchange stopped at 09:30, which no calendar knew; or bars are missing
             continue
-        x = {**inp, "Phase": ph, pn: pnl, hi: peak, be: best, pa: npay, sk: skip}
+        lucid25 = ph == "FUNDED" and nm == "Lucid 25K"
+        off = lucid25 and rng.random() < 0.15
+        if lucid25 and rng.random() < 0.5:                                                                  # a thin cushion, where the closer stop works
+            pnl = round((100.0 if npay else max(peak - 1000.0, -1000.0) if peak < 1100 else 100.0) + float(rng.uniform(40, 650)), 2)
+            peak = max(peak, pnl)
+        x = {**inp, "Phase": ph, pn: pnl, hi: peak, be: best, pa: npay, sk: skip, cl: not off}
+        skip, closer = ph != "EVAL" and (skip or ph == "FUNDED" and T[M.F_MLL] == 1000.0), lucid25 and not off
         i0 = max(0, int(first[k]) - 300)
         W = P.run(text, nq.cut(i0, int(first[k + 1]) + 1), sec, x)
         mine = [tr for tr in W.trades if C.day_of(tr[0] - 300000) == days[k]]
-        did_on = any(tr[2].startswith(("Overnight", "EVAL ON")) for tr in mine)
-        did_od = any(tr[2].startswith(("Pyramid", "EVAL OD")) for tr in mine)
-        did_ib = any("IB BREAKOUT" in a and C.day_of(ms) == days[k] for ms, a in W.alerts)
+        did_on = any(tr[2].startswith(("Overnight", "EVAL overnight")) for tr in mine)
+        did_od = any(tr[2].startswith(("Drive", "EVAL drive")) for tr in mine)
+        did_ib = any(": 7:30 AM first hour, " in a and C.day_of(ms) == days[k] for ms, a in W.alerts)
         # the moment
         m = int(rng.choice([rng.integers(1090, 1150), rng.integers(1150, 1440), rng.integers(0, 570), rng.integers(570, 592), rng.integers(592, 630), rng.integers(630, 646), rng.integers(646, 1020)], p=[0.1, 0.05, 0.1, 0.3, 0.1, 0.25, 0.1]))
         base = (days[k] - (1 if m >= 1080 else 0)) * 1440 + m
@@ -349,8 +399,8 @@ def sessions(text, nq, sec, folder, q, n, K, B=2400):
         A = float(D0.adr[k])
         n_ = 1 if ph == "EVAL" else int(max(1, min(T[M.F_MAXN], np.floor(T[M.F_REF] / A + 0.5))))
         knows = seen(final_, running, t)
-        f = facts(ph, A, n_, cushion, cap, m_, int(D0.on[k]), skip, bool(D0.news[k]), int(D0.od[k]) if knows else None, done)
-        where = f"{nm} {ph} pnl={pnl} peak={peak} best={best} npay={npay} skip={skip} {t} late={late} | {txt}"
+        f = facts(ph, A, n_, cushion, cap, m_, int(D0.on[k]), skip, bool(D0.news[k]), int(D0.od[k]) if knows else None, done, closer)
+        where = f"{nm} {ph} pnl={pnl} peak={peak} best={best} npay={npay} skip={skip} closer={closer} {t} late={late} | {txt}"
         K.same("next step on real sessions", txt, next_step(t, f, skip), where)
         K.saw("Next step on real sessions", txt)
         # what the indicator did
@@ -358,14 +408,123 @@ def sessions(text, nq, sec, folder, q, n, K, B=2400):
         if m >= 1090 or m < 570:
             K.same("it names the overnight trade when it took one", "overnight trade out" in txt.lower() or "Close the overnight trade" in txt, did_on, where)
         if full and 575 <= m < 590 and knows:
-            K.same("'missed the drive?' when it took one", "Missed the drive?" in txt, did_od, where)
+            K.same("'the drive: BUY / SELL' when it took one", "The drive: BUY" in txt or "The drive: SELL" in txt, did_od, where)
         if full and 575 <= m < 780 and ph != "EVAL" and knows:
             K.same("it names first-hour orders when it placed some", "first-hour orders today: they don't fit" not in txt, did_ib, where)
             two, side = "one cancels the other" in txt, D0.od[k]
             if did_ib and m < 645:
-                K.same("both orders without a drive, else its side", (two, "only the buy stop" in txt, "only the sell stop" in txt), (side == 0, side > 0, side < 0), where)
+                K.same("both orders without a drive, else its side", (two, "only a buy stop" in txt, "only a sell stop" in txt), (side == 0, side > 0, side < 0), where)
+                a = next(a for ms, a in W.alerts if ": 7:30 AM first hour, " in a and C.day_of(ms) == days[k])
+                K.same("the same stop in the next step and in the order's alert", re.search(r", stop ([\d.]+) points", txt)[1], re.search(r"Stop ([\d.]+) points", a)[1], where + a)
         if full and 570 <= m < 960 and txt.startswith("No drive today") and knows:
             K.same("'no drive today' when it took none", did_od, False, where)
+
+
+def instructions(text, nq, sec, folder, q, n, K, B=1000):
+    """'Last instruction' and its alert, word for word, right after 18:10, 09:35 and 10:30 on real sessions with random accounts; without a signal no alert comes"""
+    rng = np.random.default_rng(7300 + q)
+    D0 = M.Data(folder, 0.0)
+    days = [int(d) for d in D0.S.days]
+    first = np.searchsorted(nq.t, [d * 1440 - 360 for d in days])
+    meta = P._META
+    S = C.settings(meta)
+    name = lambda k: next(t for t in meta if t.startswith(k))                                                              # noqa: E731
+    pn, hi, be, pa, sk = name("P&L now"), name("Highest"), name("Best day"), name("Payouts taken"), next(t for t in meta if "skip the overnight trade" in t)
+    way = {1: "BUY", -1: "SELL"}
+    for it in range(B):
+        if it % n != q:
+            continue
+        ph = ("EVAL", "FUNDED", "FUNDED", "LIVE")[int(rng.integers(4))]
+        nm, inp, T = S[int(rng.integers(len(S)))] if ph != "FUNDED" or rng.random() < 0.4 else S[0]
+        k = int(rng.integers(40, len(days) - 2))
+        d_ = date(1970, 1, 1) + timedelta(days=days[k])
+        i1, i2, i3 = (int(np.searchsorted(nq.t, days[k] * 1440 + z)) for z in (-355, 570, 625))
+        if d_ == date(2025, 1, 9) or d_ in JOBS_GF or any(int(nq.t[i]) != days[k] * 1440 + z for i, z in ((i1, -355), (i2, 570), (i3, 625))) or int(nq.t[i3]) - int(nq.t[i2]) != 5 * (i3 - i2):
+            continue
+        mll, target = T[M.E_MLL], T[M.E_TARGET]
+        peak = float(round(rng.uniform(0, 1.05 * target if ph == "EVAL" else 3 * mll), 2)) if rng.random() < 0.6 else 0.0
+        pnl = float(round(rng.uniform(peak - 1.02 * mll, peak), 2)) if rng.random() < 0.7 else peak
+        best, npay = float(round(rng.uniform(0, max(peak, 1.0)), 2)), int(rng.integers(0, 3)) if ph != "EVAL" else 0
+        closer = ph == "FUNDED" and nm == "Lucid 25K"
+        if closer and rng.random() < 0.6:
+            pnl = round((100.0 if npay else max(peak - 1000.0, -1000.0) if peak < 1100 else 100.0) + float(rng.uniform(40, 650)), 2)
+            peak = max(peak, pnl)
+        by_input = bool(rng.random() < 0.3)
+        own = ph == "FUNDED" and T[M.F_MLL] == 1000.0
+        x = {**inp, "Phase": ph, pn: pnl, hi: peak, be: best, pa: npay, sk: by_input}
+        cushion, cap, m, done = book(nm, T, ph, pnl, peak, best, npay)
+        A, ev = float(D0.adr[k]), ph == "EVAL"
+        c1, c2 = nq.c[i1], nq.c[i2]
+        top, low = max(nq.h[i2:i3 + 1]), min(nq.l[i2:i3 + 1])
+        side, od, half = int(D0.on[k]), int(D0.od[k]), half_day(d_)
+        end = f"the profit target is reached - set Phase to FUNDED once {'Topstep' if nm.startswith('Topstep') else 'Lucid'} confirms the pass"
+        if ev:
+            share = 0.5 if nm.startswith("Topstep") else 0.4
+            sl, tp = min(cap, cushion - 5.0 * m), max(20.0 * m, min(target * share, max(max(target, best / share) - pnl, 0.0) + 15.0 * m))
+            n_ = int(max(1.0, min(T[M.E_MAXN], np.floor((sl + tp) / (A * 2.0) + 0.5))))
+            a, b_ = (sl - n_) / (n_ * 2.0), tp / (n_ * 2.0)
+            bracket = lambda what, s_, px, out: (f"{what}: {way[s_]} {n_} MNQ at the market. Stop {tick(a)} points, target {tick(b_)} points from your fill "                          # noqa: E731
+                                                 f"(on this chart {tick(px - s_ * a)} and {tick(px + s_ * b_)}). Out at {out} AM PT" if out == "6:30" else
+                                                 f"{what}: {way[s_]} {n_} MNQ at the market. Stop {tick(a)} points, target {tick(b_)} points from your fill (on this chart {tick(px - s_ * a)} and {tick(px + s_ * b_)}). Out at {out} PM PT")
+        else:
+            n_ = int(max(1, min(T[M.F_MAXN], np.floor(T[M.F_REF] / A + 0.5))))
+        stop = stops(A, n_, cushion, cap, m, closer)
+        give = (50.0 if ev or closer else 200.0) * m
+        why = lambda z, used: f"the cushion is below {usd(give)}" if cushion < give else f"its stop of {usd(z * A * 2.0 * n_)} doesn't fit into the {usd(max(min(cap, cushion - 10.0 * m) - used, 0.0))} left of the day's money"   # noqa: E731
+        want, used, took, held = {}, 0.0, False, {i1: "flat", i2: "flat"}    # moment: (text, does an alert come); what is open after it
+        if side:
+            sig = f"3:10 PM signal {way[side]}: "
+            if ev and D0.news[k] and not done:
+                want[i1] = sig + "skipped, news at 5:30 AM PT tomorrow. The 6:35 AM drive can still trade", True
+            elif ev and done:
+                want[i1] = sig + "not taken, " + end, False
+            elif ev and cushion >= give:
+                want[i1], took = (bracket("3:10 PM overnight", side, c1, "6:30"), True), True
+                held[i1] = f"overnight {n_} MNQ, stop {tick(c1 - side * a)}, target {tick(c1 + side * b_)}"
+            elif not ev and (by_input or own):
+                want[i1] = sig + "not for this account, " + ("a funded 25K skips it" if own else "your input skips it"), False
+            elif not ev and stop(0.5, 0.0):
+                used = 0.5 * A * 2.0 * n_
+                want[i1] = f"3:10 PM overnight: {way[side]} {n_} MNQ at the market. Stop {tick(0.5 * A)} points from your fill (on this chart {tick(c1 - side * 0.5 * A)}), no target. Out at 6:30 AM PT", True
+                held[i1] = f"overnight {n_} MNQ, stop {tick(c1 - side * 0.5 * A)}"
+            else:
+                want[i1] = sig + "not taken, " + why(0.5, 0.0), False
+        if half:
+            want[i2] = "HALF DAY: no 6:35 AM and no 7:30 AM trade today", False
+        elif od and ev and not took:
+            held[i2] = f"drive {n_} MNQ, stop {tick(c2 - od * a)}, target {tick(c2 + od * b_)}" if cushion >= give and not done else "flat"
+            want[i2] = (bracket("6:35 AM drive", od, c2, "1:00"), True) if cushion >= give and not done else (f"6:35 AM drive {way[od]}: not taken, " + (end if done else f"the cushion is below {usd(give)}"), False)
+        elif od and not ev:
+            a = stop(0.35, used)
+            held[i2] = f"drive {n_} MNQ, stop {tick(c2 - od * a)}" if a else "flat"
+            want[i2] = (f"6:35 AM drive: {way[od]} {n_} MNQ at the market. Stop {tick(a)} points from your fill (on this chart {tick(c2 - od * a)}). Order for {n_} more at +{tick(0.15 * A)} points ({tick(c2 + od * 0.15 * A)}); "
+                        f"when it fills, both stops go to your first entry. From 6:40 AM on the stop follows {tick(0.25 * A)} points behind the best price and never moves back. Out at 1:00 PM PT", True) if a else (f"6:35 AM drive {way[od]}: not taken, " + why(0.35, used), False)
+            used += a * 2.0 * n_
+        if not half and not ev:
+            a, up, down = stop(0.25, used), tick(top + 0.25), tick(low - 0.25)
+            order = {0: f"buy stop {up} and sell stop {down}, one cancels the other", 1: f"only a buy stop {up}, the drive's side", -1: f"only a sell stop {down}, the drive's side"}[od]
+            want[i3] = (f"7:30 AM first hour, {n_} MNQ: {order}. Stop {tick(a)} points, target {tick(0.5 * A)} points from the fill. Cancel at 10:00 AM PT, out at 1:00 PM PT", True) if a else ("7:30 AM first hour: no orders, " + why(0.25, used), False)
+        said, i0, early = "none since 3:00 PM PT", max(0, int(first[k]) - 300), (i1, i2, i3)[int(rng.integers(3))]
+        W = P.run(text, nq.cut(i0, i3 + 1), sec, x)
+        for i in (i1, i2, i3):
+            where = f"{nm} {ph} pnl={pnl} peak={peak} best={best} npay={npay} skip={by_input} {d_} bar {int(nq.t[i]) % 1440}"
+            pan = panel(P.run(text, nq.cut(i0, i + 1), sec, x, now=nq.ms[i] + 300000))
+            got, open_ = pan["Last instruction"][0], pan["Open now"][0]
+            said = want[i][0] if i in want else said
+            orders = i in want and want[i][1] and i == i3
+            if i != i3:
+                K.same("open now, word for word", open_, held[i], where)
+            else:
+                K.same("open now: the 7:30 orders", "7:30 orders waiting" in open_, orders, where)
+            if i == early:                                                # the same moment with the bar still forming
+                pan = panel(P.run(text, nq.cut(i0, i + 1), sec, x, now=nq.ms[i] + 240000, running=True))
+                wait = i in want and want[i][1] and " signal " not in want[i][0]     # an order is given
+                K.same("a bar that is still forming", pan["Last instruction"], (("WAIT until this bar has closed, it can still change. " if wait else "") + said, "color.orange" if wait else "color.white"), where)
+                K.same("a bar that is still forming, open now", pan["Open now"][0], ("if this bar closes like this: " if wait and open_ != "flat" else "") + open_, where)
+            K.same("last instruction, word for word", got, said, where)
+            K.saw("Last instruction", got)
+            a = [z for ms, z in W.alerts if ms == nq.ms[i] and " signal " in z or ms == nq.ms[i] and any(v in z for v in ("3:10 PM overnight", "6:35 AM drive:", "7:30 AM first hour, "))]
+            K.same("its alert", a, [f"ONR {ph}: {want[i][0]}"] if i in want and want[i][1] else [], where)
 
 
 def closings(text, nq, sec, K):
@@ -381,7 +540,7 @@ def closings(text, nq, sec, K):
         a = int(np.searchsorted(nq.t, int(d) * 1440 + end - 120))
         W = P.run(text, nq.cut(max(0, a - 300), a), sec, {"Phase": "FUNDED"}, now=P.to_ms(int(d) * 1440 + end - 120))
         got = panel(W)["Next step"][0]
-        K.same("closing time of the real short days", re.search(r"closes at (\d\d:\d\d) ET", got)[1], f"{end // 60:02d}:{end % 60:02d}", str(when_))
+        K.same("closing time of the real short days", re.search(r"closes at (\d+:\d\d) AM PT", got)[1], f"{end // 60 - 3}:{end % 60:02d}", str(when_))
 
 
 # ------------------------------------------------------------------------------------------------ the accounts
@@ -393,9 +552,17 @@ def tick(x):
     return f"{np.floor(x / 0.25 + 0.5) * 0.25:.2f}"
 
 
+def ticks_up(A):
+    """the smallest move in ticks that is 0.05 of the range or more"""
+    k = int(0.05 * A / 0.25)
+    while k * 0.25 / A < 0.05 - 1e-12:
+        k += 1
+    return f"{k * 0.25:.2f}"
+
+
 def bands():
     out = {}
-    for r in csv.DictReader(open(os.path.join(HERE, "results_mnq_dec2", "results_ind28", "alarm_bands.csv"))):
+    for r in csv.DictReader(open(os.path.join(HERE, "results_mnq_dec2", "results_ind29", "alarm_bands.csv"))):
         out.setdefault(r["account"], []).append([float(r[x]) for x in ("trading_days", "middle", "yellow", "red")])
     return out
 
@@ -440,14 +607,14 @@ def account(text, nq, sec, folder, q, n, K, B=1500):
     meta = P._META
     name = lambda k: next(t for t in meta if t.startswith(k))                                                              # noqa: E731
     I = {k: name(k) for k in ("P&L now", "Highest", "Best day", "Payouts taken", "FUNDED: qualifying", "FUNDED: P&L right", "The step", "Trading days", "What one", "LUCID EVAL: cons", "LUCID FUNDED", "TOPSTEP FUNDED")}   # noqa: E741
-    skip_ = next(t for t in meta if "skip the overnight trade" in t)
+    skip_, close_ = next(t for t in meta if "skip the overnight trade" in t), next(t for t in meta if "closer stop" in t)
     S = C.settings(meta)
     al = bands()
     steps = meta[I["The step"]]["options"]
     for it in range(B):
         if it % n != q:
             continue
-        nm, inp, T = S[int(rng.integers(len(S)))]
+        nm, inp, T = S[int(rng.integers(len(S)))] if rng.random() < 0.7 else S[0]
         ph = ("EVAL", "FUNDED", "FUNDED", "FUNDED", "LIVE")[int(rng.integers(5))]
         k = int(rng.integers(40, len(days) - 2))
         # the chart ends between 16:30 and 18:05 on the day before session k, or over the weekend before it
@@ -468,25 +635,35 @@ def account(text, nq, sec, folder, q, n, K, B=1500):
         cons = "50% (paid add-on)" if not ts and rng.random() < 0.3 else "40% (standard)"
         five = bool(not ts and rng.random() < 0.3)
         path = "Consistency" if ts and rng.random() < 0.3 else "Standard (recommended)"
-        skip = bool(rng.random() < 0.25)
+        by_input, close_on = bool(rng.random() < 0.25), bool(rng.random() < 0.85)
+        skip, closer = ph != "EVAL" and (by_input or ph == "FUNDED" and size == 25), ph == "FUNDED" and nm == "Lucid 25K" and close_on
+        if closer and rng.random() < 0.5:                            # a thin cushion
+            pnl = round((100.0 if npay else max(peak - 1000.0, -1000.0) if peak < 1100 else 100.0) + float(rng.uniform(30, 650)), 2)
+            peak = max(peak, pnl)
         step = steps[int(rng.integers(len(steps)))]
         ld = int(rng.choice([0, 1, 7, 19, 20, 33, 40, 59, 60, 100, 120, 200, 250, 400]))
         lp = float(rng.integers(-20000, 60000)) if rng.random() < 0.5 else float(rng.integers(-3000, 3000))
         x = {**inp, "Phase": ph, I["P&L now"]: pnl, I["Highest"]: peak, I["Best day"]: best, I["Payouts taken"]: npay, I["FUNDED: qualifying"]: qd, I["FUNDED: P&L right"]: after, I["The step"]: step,
-             I["Trading days"]: ld, I["What one"]: lp, I["LUCID EVAL: cons"]: cons, I["TOPSTEP FUNDED"]: path, skip_: skip}
+             I["Trading days"]: ld, I["What one"]: lp, I["LUCID EVAL: cons"]: cons, I["TOPSTEP FUNDED"]: path, skip_: by_input, close_: close_on}
         if five:
             x[I["LUCID FUNDED"]] = next(o for o in meta[I["LUCID FUNDED"]]["options"] if o.startswith("Take"))
         W = P.run(text, b, sec, x, now=ms)
         p = panel(W)
-        where = f"{nm} {ph} pnl={pnl} peak={peak} best={best} npay={npay} qd={qd} after={after} cons={cons[:3]} five={five} path={path[:4]} skip={skip} {np.datetime64(days[k], 'D')}"
+        where = f"{nm} {ph} pnl={pnl} peak={peak} best={best} npay={npay} qd={qd} after={after} cons={cons[:3]} five={five} path={path[:4]} skip={skip} closer={closer} {np.datetime64(days[k], 'D')}"
         adr, on = D0.adr[k], int(D0.on[k])
         K.same("range", p["NQ ADR (14 RTH days)"][0], f"{np.floor(adr * 100 + 0.5) / 100:.2f}".rstrip("0").rstrip(".") + " points", where)
         sc = p["S&P stretch score"][0]
-        K.same("score's side", sc.split(": ")[1].split(" ")[0], {1: "BUY", -1: "SELL", 0: "no"}[on], where)
-        if sess(E0 + timedelta(minutes=int(b.t[-1]))) == date(2025, 1, 9) and k == days.index((date(2025, 1, 10) - date(1970, 1, 1)).days):   # the exchange stopped at 09:30 that day, which no calendar knew
-            K.same("score's evening on real bars", "was the last evening's signal" in sc, True, where)
+        if skip:
+            K.same("score, not used", sc, NOT_USED, where)
         else:
-            K.same("score's evening on real bars", re.search(r" on (\w+ \d+/\d+)", sc)[1], (lambda e: f"{WD[e.weekday()]} {e.month}/{e.day}")(E0 + timedelta(days=days[k] - 1)), where)
+            K.same("score's side", sc.split(": ")[1].split(" ")[0], {1: "BUY", -1: "SELL", 0: "no"}[on], where)
+        last = E0 + timedelta(minutes=int(b.t[-1]))
+        lm, ld_ = last.hour * 60 + last.minute, sess(last)
+        final = half_day(ld_) or ld_ in JOBS_GF or 990 <= lm < 1020 or 1080 <= lm < 1090            # not on Jan 9 2025, when the exchange stopped at 09:30, nor where bars are missing after 16:30
+        if not skip and final:
+            K.same("score's evening on real bars", re.search(r" on (\w+ \d+/\d+)", sc)[1], day(E0 + timedelta(days=days[k] - 1)), where)
+        elif not skip:
+            K.same("score's evening on real bars", sc.split(" was ")[-1], "the last evening's signal. The next score is final at 1:30 PM PT.", where)
         # the loss limit, the cushion, the day's money
         pk = max(peak, pnl)
         lock = 0.0 if ts else 100.0
@@ -500,8 +677,8 @@ def account(text, nq, sec, folder, q, n, K, B=1500):
         cap = min(600.0 * m, dll)
         cush = pnl - floor
         room = min(cap, cush - 10.0 * m)
-        left, _, used = p["Cushion / day budget"][0].partition(" | used today $")
-        K.same("cushion and budget", left, f"{usd(cush)} / {usd(max(room, 0.0))}", where)
+        left, _, used = p["Cushion / day's money"][0].partition(" | used today $")
+        K.same("cushion and budget", left, f"{usd(cush)} / {usd(max(min(cap, cush - 5.0 * m) if ph == 'EVAL' else room, 0.0))}", where)
         K.same("the risk used never tops the budget", (used == "") == (ph == "EVAL") and float(used or 0) <= max(room, 0.0) + 0.5, True, where)
         share = 0.5 if ts else 0.5 if cons[0] == "5" else 0.4
         passes = 0.55 if ts else share
@@ -520,15 +697,27 @@ def account(text, nq, sec, folder, q, n, K, B=1500):
                 if cons[0] == "4" or ts:                             # the simulator's own arithmetic, where it knows the account
                     y = M.eval_bracket(T, adr, cush, best, pnl, 1.0)
                     K.same("size against the simulator", (n_, round((sl - n_) / (n_ * 2.0), 6), round(tp / (n_ * 2.0), 6)), (int(y[0]), round(float(y[1]), 6), round(float(y[2]), 6)), where)
-                K.same("size", row, f"{n_} MNQ, stop {tick((sl - n_) / (n_ * 2.0))} points ({usd(sl)}), target {tick(tp / (n_ * 2.0))} points ({usd(tp)}), counted from your fill. The drive needs {tick(0.05 * adr)} points in its first 5 minutes.", where)
-        elif cush < 200.0 * m:
+                K.same("size", row, f"{n_} MNQ, stop {tick((sl - n_) / (n_ * 2.0))} points ({usd(sl)}), target {tick(tp / (n_ * 2.0))} points ({usd(tp)}), counted from your fill. The drive needs {ticks_up(adr)} points in its first 5 minutes.", where)
+        elif cush < (50.0 if closer else 200.0) * m:
             K.same("size", row, "-", where)
+        elif closer:                                                 # the stops as they fit today, the first hour's also after a drive
+            n_ = int(max(1, min(10, np.floor(350.0 / adr + 0.5))))
+            stop = stops(adr, n_, cush, cap, m, True)
+            a = stop(0.35, 0.0)
+            h, z = stop(0.25, 0.0), stop(0.25, a * 2.0 * n_)
+            money = lambda x: usd(x * 2.0 * n_)                                                                         # noqa: E731
+            want = f"{n_} MNQ a trade, points from your fill. "
+            want += f"Drive: if the first 5 minutes move {ticks_up(adr)} or more, stop {tick(a)} ({money(a)}), add {n_} at +{tick(0.15 * adr)}, trail {tick(0.25 * adr)}. " if a else "No drive: its stop doesn't fit. "
+            want += (f"First hour: stop {tick(h)} ({money(h)}), target {tick(0.5 * adr)}" + ("." if not a or z == h else f"; after a drive the stop is {tick(z)} ({money(z)})." if z else "; none after a drive.")) if h else "No first hour: its stop doesn't fit."
+            K.same("size with the closer stop", row, want, where)
+            K.saw("Size with the closer stop", row)
+            K.same("a day's stops never cost more than the day's money", (a + z) * 2.0 * n_ <= room + 1e-6, True, where)
         else:
             most = {25: 6, 50: 6, 100: 10, 150: 10}[size] if ts else {25: 10, 50: 20, 100: 30, 150: 40}[size]
             n_ = int(max(1, min(most, np.floor(350.0 * m / adr + 0.5))))
             A = adr * 2.0 * n_
             want = f"{n_} MNQ a trade, points from your fill. " + ("" if skip else f"Overnight: stop {tick(0.5 * adr)} ({usd(0.5 * A)}). ")
-            want += f"Drive: if the first 5 minutes move {tick(0.05 * adr)} or more, stop {tick(0.35 * adr)} ({usd(0.35 * A)}), add at +{tick(0.15 * adr)}, trail {tick(0.25 * adr)}. First hour: stop {tick(0.25 * adr)} ({usd(0.25 * A)}), target {tick(0.5 * adr)}. "
+            want += f"Drive: if the first 5 minutes move {ticks_up(adr)} or more, stop {tick(0.35 * adr)} ({usd(0.35 * A)}), add {n_} at +{tick(0.15 * adr)}, trail {tick(0.25 * adr)}. First hour: stop {tick(0.25 * adr)} ({usd(0.25 * A)}), target {tick(0.5 * adr)}. "
             K.same("size", row[:len(want)], want, where)
             says = row[len(want):]
             K.saw("What fits", says)
@@ -545,12 +734,12 @@ def account(text, nq, sec, folder, q, n, K, B=1500):
         act = p["Action"][0]
         K.saw("Action", act)
         if ph == "FUNDED":
-            low = cush < 200.0 * m
+            low = cush < (50.0 if closer else 200.0) * m
             if npay >= most_pay:
                 want = ("4 payouts taken: CLOSE this account now. A 5th payout moves you to a live account, and Lucid then closes all your others" if not five else
                         "5 payouts taken: Lucid moves you to a live account and closes all your others. Set Phase to LIVE")
             elif low:
-                want = f"Cushion below {usd(200.0 * m)}: stop trading this account and give it up. Your next evaluation that passes takes its place"
+                want = f"Cushion below {usd((50.0 if closer else 200.0) * m)}: stop trading this account and give it up. Your next evaluation that passes takes its place"
             elif due:
                 want = f"ASK FOR A PAYOUT OF {usd(np.floor(amt))} NOW" + ((". It is the 4th and last: close the account once it is paid" if not five else ". It is the 5th: Lucid then moves you to a live account") if npay == most_pay - 1 else "")
             else:
@@ -671,6 +860,7 @@ def main():
     K = Count()
     clock(text, folder, sec, q, n, K)
     sessions(text, nq, sec, folder, q, n, K)
+    instructions(text, nq, sec, folder, q, n, K)
     account(text, nq, sec, folder, q, n, K)
     if q == 0:
         dates(text, sec, K)

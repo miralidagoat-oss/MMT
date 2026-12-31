@@ -1,0 +1,13 @@
+One fresh funded Lucid 25K from each of 1,657 sessions (2020-01-02 to 2026-05-29), 1-minute bars, prices of the day; the smallest stop 19 points
+
+before: no overnight trade, a trade that does not fit is skipped, given up below $200
+  all: 46,352 account-days; 1.20 trades a day; 0% of the days with a closer stop; +33.1 $ a day; 5% of the days lose $300 or more, worst day -511 $
+  ADR 500-600: 1,937 account-days; 0.62 trades a day; 0% with a closer stop; +11.3 $ a day; 0% of the days lose $300 or more, 0% $450 or more, worst day -293 $
+  the rule: 1,657 finished accounts (0 still open); no payout 52.6%, at least one 47.4%, all four 12.1%; 0.99 payouts, $837 an account before the split ($754 your 90%); median life 20 sessions
+
+now: no overnight trade, the closer stop, down to a cushion of $50
+  all: 55,523 account-days; 1.21 trades a day; 8% of the days with a closer stop; +34.9 $ a day; 5% of the days lose $300 or more, worst day -511 $
+  ADR 500-600: 1,600 account-days; 1.27 trades a day; 47% with a closer stop; +34.9 $ a day; 14% of the days lose $300 or more, 2% $450 or more, worst day -485 $
+  the rule: 1,657 finished accounts (0 still open); no payout 46.8%, at least one 53.2%, all four 16.2%; 1.22 payouts, $1035 an account before the split ($931 your 90%); median life 25 sessions
+
+check: 134 of these accounts with the plain Python of r69_check.py: 0 differ in payouts or money
