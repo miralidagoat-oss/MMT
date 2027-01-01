@@ -1,0 +1,57 @@
+pine_busy.py on the committed indicators/onr_book.pine v3.0
+
+BUSY DAY off, against v2.9's own code
+part 0/4: 339 runs of v2.9 and of this file with BUSY DAY off (9 of them the whole history): trades, alerts, labels, boxes and both tables, 0 differ
+part 1/4: 339 runs of v2.9 and of this file with BUSY DAY off (9 of them the whole history): trades, alerts, labels, boxes and both tables, 0 differ
+part 2/4: 339 runs of v2.9 and of this file with BUSY DAY off (9 of them the whole history): trades, alerts, labels, boxes and both tables, 0 differ
+part 3/4: 339 runs of v2.9 and of this file with BUSY DAY off (9 of them the whole history): trades, alerts, labels, boxes and both tables, 0 differ
+
+BUSY DAY on, against a second calculation in plain Python
+part 0/4, 5-minute bars: 58 accounts, 6,056 funded and 44 evaluation trades, 17,332 alerts, 0 days differ (13 days with holes left out)
+part 1/4, 5-minute bars: 57 accounts, 4,590 funded and 58 evaluation trades, 13,246 alerts, 0 days differ (8 days with holes left out)
+part 2/4, 5-minute bars: 57 accounts, 2,364 funded and 1,485 evaluation trades, 6,980 alerts, 0 days differ (8 days with holes left out)
+part 3/4, 5-minute bars: 57 accounts, 4,396 funded and 41 evaluation trades, 12,420 alerts, 0 days differ (8 days with holes left out)
+part 0/4, 1-minute bars: 43 accounts, 1,207 funded and 453 evaluation trades, 3,475 alerts, 0 days differ (0 days with holes left out)
+part 1/4, 1-minute bars: 43 accounts, 1,355 funded and 450 evaluation trades, 3,876 alerts, 0 days differ (3 days with holes left out)
+part 2/4, 1-minute bars: 43 accounts, 1,320 funded and 445 evaluation trades, 3,799 alerts, 0 days differ (4 days with holes left out)
+part 3/4, 1-minute bars: 43 accounts, 1,365 funded and 443 evaluation trades, 3,888 alerts, 0 days differ (6 days with holes left out)
+all eight parts: 22,653 funded and 3,419 evaluation trades, 65,016 alerts, 0 days differ
+
+BUSY DAY off, pine_check.py years: each setting's trades by the indicator's own code against the backtest, Dec 2019 - Dec 2026
+Lucid 100K, evaluation                                      1432 trades, 0 days differ, sum $167,136.50
+Lucid 100K, funded                                          2656 trades, 0 days differ, sum $271,238.24
+Lucid 150K, evaluation                                      1432 trades, 0 days differ, sum $277,609.00
+Lucid 150K, funded                                          2681 trades, 0 days differ, sum $396,532.27
+Lucid 25K, evaluation                                       1432 trades, 0 days differ, sum $58,213.00
+Lucid 25K, funded                                           2402 trades, 0 days differ, sum $85,084.30; 64 orders with a closer stop
+Lucid 25K, funded, closer stop off                          2368 trades, 0 days differ, sum $84,106.38
+Lucid 50K, evaluation                                       1432 trades, 0 days differ, sum $103,256.50
+Lucid 50K, funded                                           2658 trades, 0 days differ, sum $177,797.15
+Lucid 50K, funded, overnight skipped                        2403 trades, 0 days differ, sum $170,083.62
+Topstep monthly 100K, daily limit, evaluation               1432 trades, 0 days differ, sum $163,470.50
+Topstep monthly 100K, daily limit, funded                   2661 trades, 0 days differ, sum $270,221.44
+Topstep monthly 100K, evaluation                            1432 trades, 0 days differ, sum $163,470.50
+Topstep monthly 100K, funded                                2661 trades, 0 days differ, sum $270,221.44
+Topstep monthly 150K, daily limit, evaluation               1432 trades, 0 days differ, sum $252,789.50
+Topstep monthly 150K, daily limit, funded                   2695 trades, 0 days differ, sum $387,991.32
+Topstep monthly 150K, evaluation                            1432 trades, 0 days differ, sum $252,789.50
+Topstep monthly 150K, funded                                2695 trades, 0 days differ, sum $387,991.32
+Topstep monthly 50K, daily limit, evaluation                1432 trades, 0 days differ, sum $103,715.50
+Topstep monthly 50K, daily limit, funded                    2357 trades, 0 days differ, sum $155,269.46
+Topstep monthly 50K, evaluation                             1432 trades, 0 days differ, sum $110,645.50
+Topstep monthly 50K, funded                                 2663 trades, 0 days differ, sum $174,344.12
+Topstep monthly 50K, funded, overnight skipped              2403 trades, 0 days differ, sum $167,382.96
+Topstep static 100K, evaluation                             1432 trades, 0 days differ, sum $188,095.00
+Topstep static 100K, funded                                 2330 trades, 0 days differ, sum $308,058.25
+Topstep static 150K, evaluation                             1432 trades, 0 days differ, sum $240,615.00
+Topstep static 150K, funded                                 2396 trades, 0 days differ, sum $444,774.98
+Topstep static 25K, evaluation                              1432 trades, 0 days differ, sum $55,744.50
+Topstep static 25K, funded                                  2240 trades, 0 days differ, sum $76,935.38
+Topstep static 50K, evaluation                              1432 trades, 0 days differ, sum $84,312.00
+Topstep static 50K, funded                                  2357 trades, 0 days differ, sum $155,269.46
+31 settings, 62,674 trades, 0 days differ
+
+BUSY DAY off, pine_check.py states: random accounts in the middle of their lives
+EVAL: 266 accounts, 1,252 trades compared, 0 days differ
+FUNDED: 236 accounts, 1,019 trades compared, 0 days differ
+FUNDED, closer stop: 298 accounts, 1,908 trades compared, 0 days differ; 471 orders with a closer stop

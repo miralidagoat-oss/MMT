@@ -1,0 +1,11 @@
+2011-13, the full edge, 2,000 histories: TRAIL-AND-TARGET cancelled at 8:15, a 6:35 stop that has to go closer ...
+                                              pay 1  pay 2  typical  average    loss  passed paid once payouts   average against MORNING-ALONE
+  keeps the trail of 0.25 (as tested)                   50     71    3,644    5,248   11.7%   43.8%     54.1%    9.27    +42%  +1,563 (+-136)
+  trails at its own distance                            51     71    3,535    5,170   12.1%   43.8%     53.4%    9.15    +40%  +1,485 (+-135)
+  stays where it is (BUSY DAY in v3.0)                  50     71    3,606    5,177   11.6%   43.7%     53.8%    9.14    +40%  +1,492 (+-135)
+  is no trade                                           50     70    3,901    5,478   11.2%   43.6%     54.5%    9.58    +49%  +1,794 (+-140)
+  keeps the trail of 0.25 (as tested), worst case       51     72    3,422    4,962   12.3%   43.8%     52.9%    8.92    +35%  +1,277 (+-134)
+  trails at its own distance, worst case                52     73    3,318    4,802   12.8%   43.8%     51.8%    8.67    +30%  +1,117 (+-132)
+  stays where it is (BUSY DAY in v3.0), worst case      51     72    3,389    4,902   12.2%   43.6%     52.5%    8.80    +33%  +1,218 (+-134)
+  is no trade, worst case                               51     71    3,655    5,214   11.8%   43.6%     53.3%    9.25    +41%  +1,529 (+-138)
+

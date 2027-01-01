@@ -6,8 +6,10 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Indicator v3.0 (Dec 31 2026): round 71's two orders are in, on the user's word, as a switch: BUSY DAY.** It is on when the file is new. On a funded Lucid 25K the panel then shows one trade at 6:35 AM, one order at 7:30 AM, when to cancel it, and nothing else. Switched off, every trade and every instruction is the same as in v2.9.
+  - One year at your pace made $6,202 and $6,671 on average with it (Dec 2019 - Nov 2022, Dec 2022 - Nov 2026), the normal plan $7,142 and $7,912: untick it on days on which somebody can follow the market until 1:00 PM. *Indicator v3.0* below.
 - **Round 71 (Dec 31 2026): for days on which nobody can look between 7:35 AM and 3:10 PM there is something better than ONR Morning v1: two orders in the morning, then nothing.** 6:35 AM one contract with a trailing stop of 0.25 of the range, 7:30 AM one stop order with a stop of 0.25 and a target of 0.5, cancelled at a last look before 10:00.
-  - One year at your pace, average money: $5,541 and $6,194 (Dec 2019 - Nov 2022, Dec 2022 - Nov 2026). Morning v1 left alone after 7:35 makes $3,316 and $5,030, watched until 8:15 $4,908 and $6,123. This book with somebody there until 1:00 PM still makes the most, $7,142 and $7,912. *Round 71* below; nothing of it is in the indicator yet.
+  - One year at your pace, average money: $5,541 and $6,194 (Dec 2019 - Nov 2022, Dec 2022 - Nov 2026). Morning v1 left alone after 7:35 makes $3,316 and $5,030, watched until 8:15 $4,908 and $6,123. This book with somebody there until 1:00 PM still makes the most, $7,142 and $7,912. *Round 71* below; in the indicator since v3.0.
 - **Round 70 (Dec 31 2026): the friend's new indicator, "ONR Morning v1", for Lucid 25Ks. Its code does what it says, and the plan is simpler, but it makes 22 to 38% less than this book. It misses the rule, nothing changes.**
   - One year at your pace, average money: $4,462 against $7,142 (Dec 2019 - Nov 2022) and $5,954 against $7,912 (Dec 2022 - Nov 2026). The difference comes from the funded accounts: this book's second contract and its open end catch the big days, the friend's $500 target doesn't. In the evaluations the two are about equal (-15% and +15%).
   - Every year since 2011, one funded account that starts every day fresh: 15 of 16 years made money, $6,947 on average, 2015 lost $7,098. This book's plan, counted the same way, made money in all 16, $12,457 on average. *Every year of ONR Morning v1* below, and on the website (v48) with every trade.
@@ -696,6 +698,7 @@ sessions: 536 points after Dec 21, which is $1,073 on one MNQ. **Corrected Dec 3
 
 - **A funded Lucid 25K since Dec 30 2026 (*Round 68* and *Round 69*, the section above):** 6:35 AM the drive; 7:30 AM the first-hour orders, after a drive with a closer stop when the range is above 500 points; 10:00 AM cancel
   what hasn't filled; 1:00 PM everything out; nothing at 3:10 PM. At a range of 536 points a drive comes on 75% of the full days and a first-hour trade on another 22%.
+- **The same account with BUSY DAY on (since v3.0, *Indicator v3.0* below):** 6:35 AM the drive with a trailing stop of 0.25 ADR and no second contract; 7:30 AM one order on one side; at the last look, 8:15 AM, cancel it if it hasn't filled; then nothing, Lucid closes the rest at 1:45 PM.
 - **The $600 rule decides which of them you take,** in that order: a trade is only taken if its stop still fits what is left
   of the day's $600 (less when the cushion is smaller). Money isn't freed when a trade closes.
 - **At today's range only one a day fits.** Drive + first hour fit once the range is 500 points or less, overnight + first
@@ -720,6 +723,38 @@ sessions: 536 points after Dec 21, which is $1,073 on one MNQ. **Corrected Dec 3
 
 **Holidays:** Thursday Dec 24 is a half day (futures close at 10:15 AM PT): no drive, no first hour. Friday Dec 25 is
 closed; trading is back Sunday Dec 27 at 3 PM PT. No session on the evening of Dec 31 and none on Jan 1; back Sunday Jan 3.
+
+## Indicator v3.0 (Dec 31 2026; `indicators/onr_book.pine`; `pine_busy.py`, `pine_panel.py`, `pine_check.py`, `alarm30.py` → `results_mnq_dec2/results_ind30/`)
+
+One indicator for both plans. The new switch **BUSY DAY** stands at the end of group 1 and is on; "your last look (PT)" below it is 8:15 AM and can be 7:45 to 10:00. It works on Lucid's 25K accounts, evaluation and funded; on every other account the panel says so and shows the normal plan.
+
+**A funded Lucid 25K on a busy day**
+
+| Time (PT) | What the panel says | At a range of 539 points, 1 MNQ |
+|---|---|---|
+| 6:35 AM | Trade 1: if the first 5 minutes moved 0.05 ADR or more, that way at the market with a **trailing** stop of 0.25 ADR. No target, no second contract | the first 5 minutes 27.00 points; stop 134.75 points (539 ticks), $270 |
+| 7:30 AM | Order 2: one stop order a tick outside the first hour, on trade 1's side; without one a buy if the price is in the upper half of the first hour, else a sell. Stop 0.25 ADR, target 0.5 ADR | stop 134.75 points, $270; target 269.75 points (1079 ticks) |
+| 8:15 AM | Cancel order 2 if it hasn't filled. Then nothing | |
+| 1:45 PM | Lucid closes what is still open | |
+
+- **On an almost empty account,** when 0.25 ADR no longer fits into the day's money, the panel asks for a NORMAL stop that stays where it is, as close as it has to be, 19 points or more (*Round 71*, the table about it). The 7:30 order after such a trade is left out, or gets what is left.
+- **An evaluation** trades as always, 3:10 PM, else 6:35 AM. Its morning trade is left alone until Lucid closes it, as round 71 tested it, not closed at 1:00 PM.
+- **Distances are in points and in ticks,** because an order ticket asks for one or the other.
+- **The 7:30 order's side is only named once that bar has closed.** Before, the panel says how to choose it.
+- **The list of the last 30 trades, the lines on the chart and the live alarm** follow the switch. The alarm has levels of its own for busy days (`alarm30.py`, made like v2.9's: after 20 trading days $542 is the middle, yellow below -$1,000, red below -$1,542). Whoever changes the switch from day to day gets levels that fit only roughly.
+- **The switch off is v2.9:** the same trades, alerts, lines and instructions.
+- The two new inputs are the last in the code, so TradingView keeps the settings of v2.9.
+
+**Checked on the committed file**
+- **Off, against v2.9's own code:** 1,356 runs, 36 of them through the whole history, every kind of account: trades, alerts, labels, boxes and both tables, 0 differ. The older checks again: 62,674 trades of 31 settings and 4,179 trades of 800 random accounts against the backtest, 42,483 comparisons of the panel, 0 differ.
+- **On, against a second calculation in plain Python:** 22,653 funded and 3,419 evaluation trades with their 65,016 alerts, word for word, on 5-minute and on 1-minute bars, fresh and half-empty accounts, all six last looks: 0 days differ.
+- **The panel on busy days:** 71,649 comparisons at 6,000 random moments since 2019, late charts and bars that are still forming among them, 0 differ.
+- **22 mistakes planted one at a time** (the trail forgotten, the wrong half of the first hour, a last look five minutes late, ticks counted as points ...): every one is noticed.
+- The second parser (pynescript) reads the whole file. **Not checked: TradingView's own compiler.** It took v2.9; this file is 6% longer and uses nothing that v2.9 doesn't use.
+
+```bash
+ONR_OD_K=0.05 python3 -I pine_busy.py trades DATA_DIR ../../indicators/onr_book.pine OUT.txt 0/4       # also: off (with the old file at the end), texts, mistakes
+```
 
 ## Round 71: a plan with nothing to do between 7:35 AM and 3:10 PM (Dec 31 2026; `PREREG_R71.md`, `r71_free.py`, `r71_more.py`, `r71_check.py` → `results_mnq_dec2/results_r71/`)
 
@@ -766,6 +801,18 @@ Evaluations stay as they are: 3:10 PM, else 6:35 AM, one bracket, left alone.
 | (Morning v1, somebody there until 8:15) | $5,137 | $5,636 | $4,908 | $6,123 | $3,088 | $4,286 |
 | (Morning v1, left alone) | $3,685 | $3,345 | $3,316 | $5,030 | $2,479 | $3,965 |
 
+**What an almost empty account does at 6:35 (information, added with the indicator's v3.0; `low0-5`).** A platform's trailing stop has one distance. As judged, a stop that had to go closer stayed there until the price had run far enough and then followed 0.25 behind, which takes a second order. Average money / below zero, the 7:30 order cancelled at 8:15:
+
+| When 0.25 of the range doesn't fit, the 6:35 stop is ... | 2011-13 | 2014-19 | 2019-22 | 2022-26 | 2019-22, a quarter gone | 2022-26, a quarter gone |
+|---|---|---|---|---|---|---|
+| closer at first, then 0.25 behind the best price (as judged; two orders, one after the other) | $5,248 / 11.7% | $7,147 / 9.9% | $5,877 / 9.4% | $6,631 / 9.4% | $3,830 / 16.4% | $4,625 / 16.7% |
+| **closer, and it stays there (BUSY DAY in v3.0)** | $5,177 / 11.6% | $6,704 / 11.1% | $6,202 / 8.4% | $6,671 / 8.9% | $4,058 / 15.8% | $4,607 / 16.2% |
+| closer, and it trails at that distance | $5,170 / 12.1% | $7,165 / 9.7% | $5,534 / 10.5% | $6,446 / 10.0% | $3,475 / 19.1% | $4,448 / 17.4% |
+| no 6:35 trade then | $5,478 / 11.2% | $6,609 / 10.6% | $5,249 / 11.6% | $6,402 / 10.1% | $3,385 / 19.3% | $4,453 / 16.2% |
+
+- The worst case inside a minute, the same rows: $4,962 / $6,663 / $5,818 / $6,405 / $3,824 / $4,441; $4,902 / $6,320 / $6,132 / $6,454 / $4,018 / $4,467; $4,802 / $6,375 / $5,222 / $5,957 / $3,337 / $4,135; $5,214 / $6,185 / $5,191 / $6,171 / $3,335 / $4,264.
+- **v3.0 has the plain fixed stop:** one order, nothing to change later, and in the six columns between 6% less and 6% more than the judged rule. A trailing stop at the closer distance is the weakest of these three in five of the six columns, in the worst case too. It was chosen after looking at this table, and most of its differences are small.
+
 **Every year, one funded 25K that starts every day fresh** (1 MNQ, every day at today's Nasdaq level, after costs; 2026 until Nov 20)
 
 | Year | Two orders | This book by the platform | Morning v1, left alone | Morning v1, somebody there | This book, somebody there |
@@ -803,15 +850,15 @@ to $4,498 in the worst case, and two orders ($4,817, untouched by either) became
 
 **Checks**
 - The new engine gives this book's funded day (12,354 random accounts), its evaluation (4,118 days) and 800 whole years each of this book and Morning v1 again, 0 differ.
-- `r71_check.py` plays every order minute by minute in plain Python, as a platform would, and keeps the accounts, purchases and payouts a second time: 27,839 account days of four plans and 960 whole years, 0 differ, two of the other times of cancelling among them. The 6:35 signal again from the raw minutes: 0 of 4,058 days differ.
+- `r71_check.py` plays every order minute by minute in plain Python, as a platform would, and keeps the accounts, purchases and payouts a second time: 27,839 account days of four plans and 1,280 whole years, 0 differ, two of the other times of cancelling and the exact plan of v3.0 (in the worst case too) among them. The 6:35 signal again from the raw minutes: 0 of 4,058 days differ.
 
 ```bash
-ONR_OD_K=0.05 python3 -I r71_free.py R59_DATA_DIR OUT.txt judged0        # judged0-3, old0-1, cancel0-5, days, same
+ONR_OD_K=0.05 python3 -I r71_free.py R59_DATA_DIR OUT.txt judged0        # judged0-3, old0-1, cancel0-5, low0-5, days, same
 ONR_OD_K=0.05 python3 -I r71_check.py R59_DATA_DIR OUT.txt 0/4
 ONR_OD_K=0.05 python3 -I r71_more.py R59_DATA_DIR WORK_DIR 0/4          # four parts, then: r71_more.py sum WORK_DIR OUT.txt
 ```
 
-Nothing of this is in the indicator, on the website or in the forward test.
+It is in the indicator since v3.0 (BUSY DAY), not on the website and not in the forward test.
 
 ## Every year of ONR Morning v1 (Dec 31 2026; `r70_years.py`, `r70_tables.py`, `r70_flaws.py` → `results_mnq_dec2/results_r70/years/`)
 

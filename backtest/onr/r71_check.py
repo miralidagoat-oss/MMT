@@ -18,7 +18,7 @@ TICK, DOLLARS, FEE, SLIP = 0.25, 2.0, 1.0, R.SLIP
 NINE35, TEN30, ONE_PM, LAST = 935, 990, 1139, 1359                                    # minutes after 18:00 New York: 6:35, 7:30, the last one before 10:00 AM, and 1:39 PM Pacific
 
 
-CANCEL = {"TRAIL-AND-TARGET, cancelled at 8:15": 1034, "TRAIL-AND-TARGET, never cancelled": LAST}      # the last minute in which the 7:30 order can fill
+CANCEL = {"TRAIL-AND-TARGET, cancelled at 8:15": 1034, "BUSY DAY": 1034, "TRAIL-AND-TARGET, never cancelled": LAST}      # the last minute in which the 7:30 order can fill
 
 
 class Position:
@@ -112,7 +112,8 @@ def funded(plan, day, A, side, room, fee, worst):
         d = fit((0.35 if plan == "BOOK-PLATFORM" else 0.25) * A, room)
         if d is not None:
             spent = d * DOLLARS
-            pos.append(Position(side, E, E - side * d, NINE35 - 1, trail=0.25 * A, even=0.15 * A if plan == "BOOK-PLATFORM" else None))
+            closer = plan == "BUSY DAY" and d < 0.25 * A - 1e-9                            # then a normal stop that stays where it is
+            pos.append(Position(side, E, E - side * d, NINE35 - 1, trail=None if closer else 0.25 * A, even=0.15 * A if plan == "BOOK-PLATFORM" else None))
             if plan == "BOOK-PLATFORM":
                 level = E + side * 0.15 * A
                 made = []
@@ -364,11 +365,11 @@ def main(gd, out, part, B=40):
             L.append(f"part {part} {plan}{', worst case' if worst else ''}: {n} days of random funded accounts, {bad} differ")
     cells = [(h, ix, cut) for h, ix in C.halves(D, R.HALVES).items() for cut in (0.0, 0.25)]
     for plan in ("TRAIL-AND-TARGET", "BOOK-PLATFORM", *CANCEL):
-        for worst in (False, True) if plan not in CANCEL else (False,):
+        for worst in (False, True) if plan not in CANCEL or plan == "BUSY DAY" else (False,):
             n = bad = 0
             for h, ix, cut in cells:
                 fees = C.cost_of(D, cut)
-                P = F.plan(**F.PLANS[plan][1], tick=int(worst)) if plan not in CANCEL else F.plan(**F.TWO, until3=CANCEL[plan] - NINE35)
+                P = F.plan(**F.PLANS[plan][1], tick=int(worst)) if plan not in CANCEL else F.plan(**F.TWO, until3=CANCEL[plan] - NINE35, one=2 if plan == "BUSY DAY" else 0, tick=int(worst))
                 for rec in R.blocks(ix, 2000, R.DAYS, 69)[q * B // parts:(q + 1) * B // parts]:
                     a = year(W, rec, plan, fees, worst)
                     b = F.business(X, rec, F.FREE_E, P, fees, 7.0, 19, SLIP, 0)

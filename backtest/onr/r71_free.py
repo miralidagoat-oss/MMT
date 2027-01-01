@@ -9,7 +9,8 @@ usage: ONR_OD_K=0.05 python3 -I r71_free.py R59_DATA_DIR OUT_FILE PART [HISTORIE
   judged0-3        one of the four judged cells each (first half full edge, a quarter gone, second half the same)
   old0, old1       information: 2011-13, 2014-19, the years the candidate was chosen on
   days             information: a funded account that starts every day fresh, by year
-  cancel0-5        information: when the 7:30 order is cancelled (the four periods, then the judged halves with a quarter of the edge gone)"""
+  cancel0-5        information: when the 7:30 order is cancelled (the four periods, then the judged halves with a quarter of the edge gone)
+  low0-5           information: what an almost empty account does at 6:35"""
 import os
 import sys
 
@@ -30,7 +31,7 @@ OLD = Q.OLD
 T25 = M.TYPES["L25f"]
 
 # one funded day, distances in average ranges, times in minutes after 9:35 New York
-NAMES = ("t635", "n1", "s1", "tr1", "go1", "be1", "tg1", "add", "s2", "tr2", "go2", "link", "until2", "both", "look", "t730", "s3", "tg3", "tr3", "go3", "until3", "out", "flat", "tick", "late")
+NAMES = ("t635", "n1", "s1", "tr1", "go1", "be1", "tg1", "add", "s2", "tr2", "go2", "link", "until2", "both", "look", "t730", "s3", "tg3", "tr3", "go3", "until3", "out", "flat", "tick", "late", "one")
 #   t635    the 6:35 trade (0 no, 1 yes)           n1  its contracts         s1  its first stop          tr1  its trail (0 none)   go1  profit from which the trail runs    be1  profit at which its stop goes to the entry by itself (0 never)
 #   tg1     its take-profit (0 none)               add a second contract at this profit (0 none)        s2, tr2, go2  the same for it, s2 from its own entry
 #   link    1: the second order is gone when the first contract is out    until2  the second order's expiry    both  1: when the second contract is in, both stops go to the first entry at once (as the book does)
@@ -38,8 +39,9 @@ NAMES = ("t635", "n1", "s1", "tr1", "go1", "be1", "tg1", "add", "s2", "tr2", "go
 #   t730    the 7:30 order: 0 none, 1 one side (the 6:35 trade's, else the half of the first hour the price is in), 2 the 6:35 trade's side, else both (one cancels the other)
 #   s3, tg3, tr3, go3  its stop, target, trail       until3  last minute an order may fill    out  the minute everything is closed (385 = 1:00 PM, 425 = 1:40 PM)     flat  1: no 7:30 order while the 6:35 trade is open
 #   tick    0: a stop that moves by itself does so at the end of each minute. 1: the worst case, in every minute the price first goes as far ahead as it does, the stop follows at once, and then it comes back
+#   one     1: the 6:35 trade's trail is its first stop, also when that had to go closer (a plain trailing stop knows only one distance). 2: a stop that had to go closer stays where it is. 3: then no 6:35 trade
 #   late    the 6:35 trade so many minutes late, at the market price, its stop measured from there
-BASE = dict(t635=1, n1=1, s1=0.35, tr1=0.25, go1=0, be1=0, tg1=0, add=0.15, s2=0.15, tr2=0.25, go2=0.10, link=1, until2=999, both=1, look=0, t730=2, s3=0.25, tg3=0.5, tr3=0, go3=0, until3=-1, out=385, flat=0, tick=0, late=0)
+BASE = dict(t635=1, n1=1, s1=0.35, tr1=0.25, go1=0, be1=0, tg1=0, add=0.15, s2=0.15, tr2=0.25, go2=0.10, link=1, until2=999, both=1, look=0, t730=2, s3=0.25, tg3=0.5, tr3=0, go3=0, until3=-1, out=385, flat=0, tick=0, late=0, one=0)
 
 
 def plan(**k):
@@ -47,9 +49,9 @@ def plan(**k):
     return np.array([float({**BASE, **k}[n]) for n in NAMES])
 
 
-def load(gd, last="2026-11-20"):
-    """r69_closer's signals and prices, with the minutes until 16:40 New York: the same tuple, its windows now parts of one long row of minutes"""
-    D, X = C.load(gd, 1)
+def load(gd, last="2026-11-20", now=True):
+    """r69_closer's signals and prices, with the minutes until 16:40 New York: the same tuple, its windows now parts of one long row of minutes. now: at today's price level"""
+    D, X = C.load(gd, 1) if now else R.prep(C.sessions(gd, 1), now=False)
     z = np.load(os.path.join(gd, "NQ.npz"))
     q = z["days"] <= G.dn(last)
     assert (z["days"][q] == D.day).all()
@@ -103,10 +105,11 @@ def funded_day(X, r, P, room, least, cost, path, slip):
     if P[0] > 0 and side != 0 and has[r, 1]:
         n, sd = P[1], P[2] * A
         if n * sd * PV > room:
-            sd = (room - n * COMM) / (n * PV)
+            sd = (room - n * COMM) / (n * PV) if P[25] != 3 else 0.0
         if sd >= least:
             trades += 1
             room -= n * sd * PV
+            trail = min(P[3] * A, sd) if P[25] == 1 else 1e9 if P[25] == 2 and sd < P[2] * A - 1e-9 else P[3] * A
             i0 = a0 + int(P[24])
             E0 = (e[r, 1] if P[24] == 0 else o[i0] + e[r, 1] - o[a0]) + side * slip
             s1, s2, best, e2, x1, x2 = E0 - side * sd, np.nan, E0, np.nan, np.nan, np.nan
@@ -121,7 +124,7 @@ def funded_day(X, r, P, room, least, cost, path, slip):
                     if first and P[5] > 0 and u2 >= P[5] * A:
                         s1 = max(s1, E0) if side == 1 else min(s1, E0)
                     if first and P[3] > 0 and u2 >= P[4] * A:
-                        t = b2 - side * P[3] * A
+                        t = b2 - side * trail
                         s1 = max(s1, t) if side == 1 else min(s1, t)
                     if second and P[9] > 0 and (b2 - lvl) * side >= P[10] * A:
                         t = b2 - side * P[9] * A
@@ -162,7 +165,7 @@ def funded_day(X, r, P, room, least, cost, path, slip):
                 if P[5] > 0 and up >= P[5] * A:
                     s1 = max(s1, E0) if side == 1 else min(s1, E0)
                 if P[3] > 0 and up >= P[4] * A:
-                    t = best - side * P[3] * A
+                    t = best - side * trail
                     s1 = max(s1, t) if side == 1 else min(s1, t)
                 if second and P[9] > 0 and (best - lvl) * side >= P[10] * A:
                     t = best - side * P[9] * A
@@ -476,6 +479,8 @@ MORE = {"ONE-NUMBER, 7:30 order never cancelled": (FREE_E, dict(ONE, until3=999)
         "ONE-NUMBER, no 3:10 PM trade": (NO310, ONE, 0),
         **{"TRAIL-AND-TARGET, " + n: (v, dict(TWO, **k), 0) for n, v, k in (("7:30 order never cancelled", FREE_E, dict(until3=999)), ("closed by hand at 1:00 PM", FREE_E, dict(out=385)), ("both sides at 7:30", FREE_E, dict(t730=2)), ("no 3:10 PM trade", NO310, {}),
                                                                             ("6:35 trade 1 minute late", FREE_E, dict(late=1)), ("5 minutes late", FREE_E, dict(late=5)), ("15 minutes late", FREE_E, dict(late=15)))}, **{f"ONE-NUMBER, trail {x}": (FREE_E, dict(ONE, s1=x, tr1=x, s3=x, tr3=x), 0) for x in (.15, .2, .3, .35)}}
+# the plan as the indicator trades it since v3.0 (BUSY DAY): the 7:30 order cancelled at 8:15, and a 6:35 stop that has to go closer is a normal one that stays where it is
+BUSY = dict(TWO, until3=99, one=2)
 # added after the judged run, when it turned out that an order may not be able to cancel itself on a prop firm's account: somebody cancels it at a last look before 10:00
 LOOKS = {"cancelled at 7:45": 69, "cancelled at 8:00": 84, "cancelled at 8:15": 99, "cancelled at 8:30": 114, "cancelled at 9:00": 144, "cancels itself at 10:00": -1, "cancelled at 11:00": 264, "never cancelled": 999}
 JUDGED = ("ONE-NUMBER", "BOOK-PLATFORM", "BOOK-PLAIN", "TRAIL-AND-TARGET", "MORNING-ALONE")
@@ -587,6 +592,21 @@ def cancel(gd, out, q, B):
     print("\n".join(L))
 
 
+def low(gd, out, q, B):
+    """information: what an almost empty account does when 0.25 of the range doesn't fit at 6:35 (a plain trailing stop has one distance only); the 7:30 order cancelled at 8:15"""
+    D, X, _ = load(gd)
+    parts = {**OLD, **HALVES}
+    h, cut = (list(parts)[q], 0.0) if q < 4 else (list(HALVES)[q - 4], 0.25)
+    H, cost = R.blocks(C.halves(D, parts)[h], B, DAYS, 69), C.cost_of(D, cut)
+    z0 = run(X, H, cost, PLANS["MORNING-ALONE"])
+    L = [f"{h}, {'the full edge' if not cut else 'a quarter of the edge gone'}, {B:,} histories: TRAIL-AND-TARGET cancelled at 8:15, a 6:35 stop that has to go closer ...", HEAD.replace("against MORNING", "against MORNING-ALONE")]
+    for tick in (0, 1):
+        for nm, o in (("keeps the trail of 0.25 (as tested)", 0), ("trails at its own distance", 1), ("stays where it is (BUSY DAY in v3.0)", 2), ("is no trade", 3)):
+            L.append(f"  {nm + (', worst case' if tick else ''):49s}" + line(run(X, H, cost, (FREE_E, dict(BUSY, one=o), 0), tick), z0))
+    open(out, "w").write("\n".join(L) + "\n\n")
+    print("\n".join(L))
+
+
 def days(gd, out):
     """a funded account that starts every day fresh, by year, every plan; and when its trades end"""
     D, X, _ = load(gd)
@@ -628,6 +648,8 @@ if __name__ == "__main__":
     gd_, out_, part_ = sys.argv[1:4]
     if part_ in ("same", "days"):
         {"same": same, "days": days}[part_](gd_, out_)
+    elif part_.startswith("low"):
+        low(gd_, out_, int(part_[-1]), int(sys.argv[4]) if len(sys.argv) > 4 else 2000)
     elif part_.startswith("cancel"):
         cancel(gd_, out_, int(part_[-1]), int(sys.argv[4]) if len(sys.argv) > 4 else 2000)
     else:

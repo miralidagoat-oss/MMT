@@ -26,6 +26,11 @@ STATIC = {25: M.TYPES["T25"], 50: M.NEW["T50s"], 100: M.NEW["T100s"], 150: M.NEW
 DAILY = {50: M.NEW["T50d"], 100: M.topstep(0.0, 129.0, 6000.0, 3000.0, 100, 10, 6000.0, 0.0, dll=2000.0), 150: M.NEW["T150d"]}
 
 
+def normal(text):
+    """the file with BUSY DAY off from the start: these checks are about the normal plan (busy days: pine_busy.py)"""
+    return text.replace("busyOn = input.bool(true,", "busyOn = input.bool(false,")
+
+
 def settings(meta):
     """(name, inputs, row of the simulator); the newer sizes only if the file knows them"""
     size = meta["Account size"]["options"]
@@ -160,7 +165,7 @@ def compare(W, D, days, T, phase, skip=False, only=None, st=None, closer=False, 
 def main():
     folder, pine, mode, out = sys.argv[1:5]
     a, b = (int(x) for x in sys.argv[5].split("/")) if len(sys.argv) > 5 else (0, 1)
-    text = open(pine, encoding="utf-8").read()
+    text = normal(open(pine, encoding="utf-8").read())
     nq, sec = feeds(folder)
     D0 = M.Data(folder, 0.0)
     D, days = D0.tup(), [int(d) for d in D0.S.days]

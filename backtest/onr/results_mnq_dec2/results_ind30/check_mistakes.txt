@@ -1,0 +1,23 @@
+pine_busy.py mistakes on the committed indicators/onr_book.pine v3.0: one mistake planted at a time, and what the check says
+NOTICED  no trail on busy days                                       193 texts and  1244 days differ
+NOTICED  both sides at 7:30 on busy days                            the panel has no number: 7:30 AM first hour, 2 MNQ: buy stop 18252.75 and sell stop N
+NOTICED  the order is cancelled at 10:00                             161 texts and   899 days differ
+NOTICED  busy days on a live account too                             136 texts and     0 days differ
+NOTICED  the side named before 7:30 is over                           13 texts and     0 days differ
+NOTICED  a wrong alarm level                                         292 texts and     0 days differ
+NOTICED  a stop that went closer trails too                           12 texts and     3 days differ
+NOTICED  the wrong half of the first hour                            143 texts and   454 days differ
+NOTICED  everything out at 1:00 PM                                     1 texts and   232 days differ
+NOTICED  ticks counted as points                                    1187 texts and  1811 days differ
+NOTICED  the next step ends at 1:00 PM                                21 texts and     0 days differ
+NOTICED  the closest stop after a drive forgotten in the panel       308 texts and     0 days differ
+NOTICED  the second contract on busy days                             69 texts and   775 days differ
+NOTICED  the last look five minutes late                               6 texts and     5 days differ
+NOTICED  Lucid closes at 1:40 PM                                       0 texts and   215 days differ
+NOTICED  TRAILING and NORMAL swapped                                 143 texts and  1357 days differ
+NOTICED  the last look in the wrong clock                             81 texts and     0 days differ
+NOTICED  the drive's old stop on busy days                           660 texts and  1353 days differ
+NOTICED  the last look at 8:30 is 8:15                                30 texts and   940 days differ
+NOTICED  busy days at Topstep too                                     24 texts and     0 days differ
+NOTICED  no message when the order is cancelled                       83 texts and   909 days differ
+NOTICED  order 2 not mentioned before 6:35                            36 texts and     0 days differ

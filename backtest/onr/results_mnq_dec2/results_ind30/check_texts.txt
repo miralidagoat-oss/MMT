@@ -1,0 +1,16 @@
+pine_busy.py texts on the committed indicators/onr_book.pine v3.0: every line of the panel on busy days at random moments against a second calculation, 71,649 comparisons, 0 differ
+
+next step                                                      5273 compared, 0 differ
+last instruction                                               5273 compared, 0 differ
+size and stops now                                             5273 compared, 0 differ
+action                                                         5273 compared, 0 differ
+first row                                                      5273 compared, 0 differ
+the list's title                                               5273 compared, 0 differ
+every other row as without the switch                         26760 compared, 0 differ
+used today                                                     3970 compared, 0 differ
+another account: only the action row speaks of it               697 compared, 0 differ
+another account: the action row                                 697 compared, 0 differ
+another account: the list of trades                             697 compared, 0 differ
+open now                                                       2848 compared, 0 differ
+live alarm                                                     2171 compared, 0 differ
+live alarm's color                                             2171 compared, 0 differ

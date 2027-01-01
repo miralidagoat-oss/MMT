@@ -36,7 +36,7 @@ MISTAKES = [
 
 def main(folder, pine, out, part):
     q, n = map(int, part.split("/"))
-    good = open(pine, encoding="utf-8").read()
+    good = C.normal(open(pine, encoding="utf-8").read())
     nq, sec = C.feeds(folder)
     D0 = M.Data(folder, 0.0)
     D, days, made = D0.tup(), [int(d) for d in D0.S.days], C.Days(D0)
