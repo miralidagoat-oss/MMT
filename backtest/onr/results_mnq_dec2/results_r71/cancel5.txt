@@ -1,0 +1,15 @@
+Dec 2022 - Nov 2026, a quarter of the edge gone, 2,000 histories: TRAIL-AND-TARGET, its 7:30 order ...
+                                              pay 1  pay 2  typical  average    loss  passed paid once payouts   average against MORNING-ALONE
+  MORNING-ALONE                                  48     74    2,515    3,965   17.5%   45.6%     43.9%    6.94     +0%      +0 (+-0)
+  cancelled at 7:45                              56     81    2,864    4,533   16.5%   41.8%     48.4%    7.83    +14%    +569 (+-116)
+  cancelled at 8:00                              55     80    2,896    4,498   17.1%   41.6%     48.0%    7.72    +13%    +534 (+-116)
+  cancelled at 8:15                              54     78    3,132    4,625   16.7%   41.5%     47.5%    7.87    +17%    +660 (+-119)
+  cancelled at 8:30                              51     76    3,311    4,748   15.5%   41.5%     48.1%    8.06    +20%    +784 (+-116)
+  cancelled at 9:00                              52     77    3,058    4,498   15.9%   41.5%     46.4%    7.70    +13%    +533 (+-114)
+  cancels itself at 10:00                        51     77    2,914    4,312   16.1%   41.5%     45.4%    7.45     +9%    +347 (+-112)
+  cancelled at 11:00                             52     78    2,727    4,058   17.4%   41.5%     44.2%    7.12     +2%     +93 (+-111)
+  never cancelled                                53     83    2,349    3,663   18.4%   41.4%     42.5%    6.57     -8%    -302 (+-108)
+  (Morning v1, somebody there until 8:15)        57     84    2,486    4,286   19.5%   45.3%     45.6%    7.59     +8%    +321 (+-109)
+  both sides, never cancelled                    53     81    2,422    3,740   17.9%   41.4%     42.3%    6.69     -6%    -225 (+-110)
+  no 7:30 order                                  75    101    1,769    3,677   25.4%   42.3%     43.6%    6.85     -7%    -288 (+-117)
+

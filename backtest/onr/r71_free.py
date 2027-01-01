@@ -7,7 +7,9 @@ entry order with an expiry time. What is still open at 1:45 PM Pacific is closed
 usage: ONR_OD_K=0.05 python3 -I r71_free.py R59_DATA_DIR OUT_FILE PART [HISTORIES]
   same             the new engine gives this book's and ONR Morning v1's published days and years again
   judged0-3        one of the four judged cells each (first half full edge, a quarter gone, second half the same)
-  old0, old1       information: 2011-13, 2014-19, the years the candidate was chosen on"""
+  old0, old1       information: 2011-13, 2014-19, the years the candidate was chosen on
+  days             information: a funded account that starts every day fresh, by year
+  cancel0-5        information: when the 7:30 order is cancelled (the four periods, then the judged halves with a quarter of the edge gone)"""
 import os
 import sys
 
@@ -28,7 +30,7 @@ OLD = Q.OLD
 T25 = M.TYPES["L25f"]
 
 # one funded day, distances in average ranges, times in minutes after 9:35 New York
-NAMES = ("t635", "n1", "s1", "tr1", "go1", "be1", "tg1", "add", "s2", "tr2", "go2", "link", "until2", "both", "look", "t730", "s3", "tg3", "tr3", "go3", "until3", "out", "flat", "tick")
+NAMES = ("t635", "n1", "s1", "tr1", "go1", "be1", "tg1", "add", "s2", "tr2", "go2", "link", "until2", "both", "look", "t730", "s3", "tg3", "tr3", "go3", "until3", "out", "flat", "tick", "late")
 #   t635    the 6:35 trade (0 no, 1 yes)           n1  its contracts         s1  its first stop          tr1  its trail (0 none)   go1  profit from which the trail runs    be1  profit at which its stop goes to the entry by itself (0 never)
 #   tg1     its take-profit (0 none)               add a second contract at this profit (0 none)        s2, tr2, go2  the same for it, s2 from its own entry
 #   link    1: the second order is gone when the first contract is out    until2  the second order's expiry    both  1: when the second contract is in, both stops go to the first entry at once (as the book does)
@@ -36,7 +38,8 @@ NAMES = ("t635", "n1", "s1", "tr1", "go1", "be1", "tg1", "add", "s2", "tr2", "go
 #   t730    the 7:30 order: 0 none, 1 one side (the 6:35 trade's, else the half of the first hour the price is in), 2 the 6:35 trade's side, else both (one cancels the other)
 #   s3, tg3, tr3, go3  its stop, target, trail       until3  last minute an order may fill    out  the minute everything is closed (385 = 1:00 PM, 425 = 1:40 PM)     flat  1: no 7:30 order while the 6:35 trade is open
 #   tick    0: a stop that moves by itself does so at the end of each minute. 1: the worst case, in every minute the price first goes as far ahead as it does, the stop follows at once, and then it comes back
-BASE = dict(t635=1, n1=1, s1=0.35, tr1=0.25, go1=0, be1=0, tg1=0, add=0.15, s2=0.15, tr2=0.25, go2=0.10, link=1, until2=999, both=1, look=0, t730=2, s3=0.25, tg3=0.5, tr3=0, go3=0, until3=-1, out=385, flat=0, tick=0)
+#   late    the 6:35 trade so many minutes late, at the market price, its stop measured from there
+BASE = dict(t635=1, n1=1, s1=0.35, tr1=0.25, go1=0, be1=0, tg1=0, add=0.15, s2=0.15, tr2=0.25, go2=0.10, link=1, until2=999, both=1, look=0, t730=2, s3=0.25, tg3=0.5, tr3=0, go3=0, until3=-1, out=385, flat=0, tick=0, late=0)
 
 
 def plan(**k):
@@ -104,12 +107,13 @@ def funded_day(X, r, P, room, least, cost, path, slip):
         if sd >= least:
             trades += 1
             room -= n * sd * PV
-            E0 = e[r, 1] + side * slip
+            i0 = a0 + int(P[24])
+            E0 = (e[r, 1] if P[24] == 0 else o[i0] + e[r, 1] - o[a0]) + side * slip
             s1, s2, best, e2, x1, x2 = E0 - side * sd, np.nan, E0, np.nan, np.nan, np.nan
             lvl, tgt = E0 + side * P[7] * A, E0 + side * P[6] * A
-            first, second, waiting = True, False, P[7] > 0
+            first, second, waiting, alone = True, False, P[7] > 0, False
             alive_until = b0
-            for j in range(a0, b0):
+            for j in range(i0, b0):
                 q = j - a0
                 if P[23] > 0:                                                 # the worst case: this minute's best price first
                     b2 = max(best, h[j]) if side == 1 else min(best, l[j])
@@ -138,12 +142,14 @@ def funded_day(X, r, P, room, least, cost, path, slip):
                     waiting = False
                 if waiting and q > P[12]:
                     waiting = False
-                if waiting and (first or P[11] == 0) and ((h[j] >= lvl) if side == 1 else (l[j] <= lvl)) and (first or was or j > a0):
-                    e2, second, waiting = (o[j] if (o[j] - lvl) * side > 0 else lvl) + side * slip, True, False
+                if waiting and (first or P[11] == 0) and ((h[j] >= lvl) if side == 1 else (l[j] <= lvl)):
+                    e2, second, waiting, alone = (o[j] if (o[j] - lvl) * side > 0 else lvl) + side * slip, True, False, not first
                     s2 = lvl - side * P[8] * A
                     if P[13] > 0:
                         s1 = max(s1, E0) if side == 1 else min(s1, E0)
                         s2 = max(s2, E0) if side == 1 else min(s2, E0)
+                    if P[23] > 0 and ((l[j] <= s2) if side == 1 else (h[j] >= s2)):      # the worst case: filled on the way out, stopped on the way back
+                        x2, second = s2 - side * slip, False
                 x = l[j] if side == 1 else h[j]
                 path[q] += n * (((x if first else x1) - E0) * side * PV - cost) + ((((x if second else x2) - e2) * side * PV - cost) if not np.isnan(e2) else 0.0)
                 up = (best - E0) * side
@@ -170,7 +176,7 @@ def funded_day(X, r, P, room, least, cost, path, slip):
             for j in range(alive_until, b0):
                 path[j - a0] += v
             day += v
-            if P[11] == 0 and P[7] > 0 and np.isnan(e2):                     # a second order that may fill alone later needs its own share of the day's money
+            if alone:                                                        # the second contract came in after the first one was out: its risk comes on top
                 room -= P[8] * A * PV
     if P[15] > 0 and k < 9999 and (P[22] == 0 or alive_until <= a0 + k - 1):
         sd = P[16] * A
@@ -302,10 +308,11 @@ def evaluation(X, st, r, V, cost, slip):
 
 @njit(cache=True)
 def business(X, rec, V, P, cost, gap, most, slip, am=0):
-    """am: 0 these plans, 1 ONR Morning v1 as in its code, 2 the same with two looks, no cancelling and closed by Lucid, 3 as 1 in the worst case. As r70_morning.business: payout 1 and 2 (session), money, evaluations, passed, payouts, funded accounts paid at least once, trading days in funded accounts, lost evaluations, sessions of the passed ones"""
+    """am: 0 these plans, 1 ONR Morning v1 as in its code, 2 the same with two looks, no cancelling and closed by Lucid, 3 as 1 in the worst case, 4 as in its code until 8:15, then nobody (its order is cancelled then, Lucid closes the rest). As r70_morning.business: payout 1 and 2 (session), money, evaluations, passed, payouts, funded accounts paid at least once, trading days in funded accounts, lost evaluations, sessions of the passed ones"""
     st, state, got, age, path = np.zeros((5, 5)), np.zeros(5, np.int64), np.zeros(5), np.zeros(5), np.zeros(1500)
     out = np.array([9999.0, 9999.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
     due = 0.0
+    am_out, am_until, am_hand = (425, 999, 1) if am == 2 else (425, 99, 100) if am == 4 else (385, -1, 0)
     for k in range(len(rec)):
         r = rec[k]
         if k >= due and out[3] < most:
@@ -319,7 +326,7 @@ def business(X, rec, V, P, cost, gap, most, slip, am=0):
         for i in range(5):
             if state[i] == 1:
                 age[i] += 1
-                x = evaluation(X, st[i], r, V, cost[r], slip) if am == 0 else am_eval(X, st[i], r, cost[r], path, slip, 425 if am == 2 else 385, 999 if am == 2 else -1, am == 2, am == 3)
+                x = evaluation(X, st[i], r, V, cost[r], slip) if am == 0 else am_eval(X, st[i], r, cost[r], path, slip, am_out, am_until, am_hand, am == 3)
                 if x == -1:
                     state[i] = 0
                     out[8] += 1
@@ -329,7 +336,7 @@ def business(X, rec, V, P, cost, gap, most, slip, am=0):
                     out[9] += age[i]
             elif state[i] == 2:
                 out[7] += 1
-                x, amt = fund(X, st[i], r, P, cost[r], path, slip) if am == 0 else am_fund(X, st[i], r, cost[r], path, slip, 425 if am == 2 else 385, 999 if am == 2 else -1, am == 2, am == 3)
+                x, amt = fund(X, st[i], r, P, cost[r], path, slip) if am == 0 else am_fund(X, st[i], r, cost[r], path, slip, am_out, am_until, am_hand, am == 3)
                 if amt > 0:
                     out[5] += 1
                     out[2] += 0.9 * amt
@@ -345,7 +352,7 @@ def business(X, rec, V, P, cost, gap, most, slip, am=0):
 # ------------------------------------------------------------------------------------------------ ONR Morning v1 with the same two looks
 @njit(cache=True)
 def am_day(X, r, lim, goal, size, cost, path, slip, out, until, hand, tick):
-    """r70_morning.morning (its rules "whole") with hand 1: the stop goes to the entry only at 7:30, if the price has been 0.1 ahead by then and is ahead now; out, until: as in funded_day. hand 0: at once, as in its code; tick 1: in the worst case inside a minute, as in funded_day"""
+    """r70_morning.morning (its rules "whole") with hand 1: the stop goes to the entry only at 7:30, if the price has been 0.1 ahead by then and is ahead now; out, until: as in funded_day. hand 0: at once, as in its code; hand 2 or more: at once during the first so many minutes after 6:35, then nobody is there; tick 1: in the worst case inside a minute, as in funded_day"""
     adr, half, news, on, od, w, e, leg, has, o, h, l, c, cmin, cmax, worst, ib = X
     a0, b0 = w[r, 2], w[r, 2] + out
     A, day, over, free, k = adr[r], 0.0, False, a0, 0
@@ -374,9 +381,10 @@ def am_day(X, r, lim, goal, size, cost, path, slip, out, until, hand, tick):
                 best = max(best, h[j]) if side == 1 else min(best, l[j])
                 if (best - E0) * side >= trig - 0.000001:
                     seen = True
-                if seen and not be and (hand == 0 or j - a0 == LOOK - 1 and (c[j] - E0) * side > 0):
+                there = hand == 0 or hand > 1 and j - a0 < hand
+                if seen and not be and (there or hand == 1 and j - a0 == LOOK - 1 and (c[j] - E0) * side > 0):
                     be, stp = True, E0
-                if be and hand == 0:
+                if be and there:
                     t = best - side * 0.5 * A
                     stp = max(stp, t) if side == 1 else min(stp, t)
                 path[j - a0] += (((l[j] if side == 1 else h[j]) - E0) * side * PV - cost) * n
@@ -461,10 +469,15 @@ PLANS = {"MORNING": (NOW_E, {}, 1), "BOOK": (NOW_E, {}, 0),
          "BOOK-PLATFORM": (FREE_E, dict(LEFT, look=1, be1=.15), 0),
          "BOOK-PLAIN": (FREE_E, dict(LEFT, look=1, s1=.25, s2=.25, go2=0), 0),
          "TRAIL-AND-TARGET": (FREE_E, dict(LEFT, add=0, s1=.25, tr1=.25, t730=1), 0)}
-ONE = PLANS["ONE-NUMBER"][1]
+ONE, TWO = PLANS["ONE-NUMBER"][1], PLANS["TRAIL-AND-TARGET"][1]
+NO310 = np.array((0, 1, 0, 425, -1), float)
 MORE = {"ONE-NUMBER, 7:30 order never cancelled": (FREE_E, dict(ONE, until3=999), 0), "ONE-NUMBER, closed by hand at 1:00 PM": (FREE_E, dict(ONE, out=385), 0), "ONE-NUMBER, both sides at 7:30": (FREE_E, dict(ONE, t730=2), 0),
         "ONE-NUMBER, only 6:35": (FREE_E, dict(ONE, t730=0), 0), "ONE-NUMBER, only 7:30": (FREE_E, dict(ONE, t635=0), 0),
-        "ONE-NUMBER, no 3:10 PM trade": (np.array((0, 1, 0, 425, -1), float), ONE, 0), **{f"ONE-NUMBER, trail {x}": (FREE_E, dict(ONE, s1=x, tr1=x, s3=x, tr3=x), 0) for x in (.15, .2, .3, .35)}}
+        "ONE-NUMBER, no 3:10 PM trade": (NO310, ONE, 0),
+        **{"TRAIL-AND-TARGET, " + n: (v, dict(TWO, **k), 0) for n, v, k in (("7:30 order never cancelled", FREE_E, dict(until3=999)), ("closed by hand at 1:00 PM", FREE_E, dict(out=385)), ("both sides at 7:30", FREE_E, dict(t730=2)), ("no 3:10 PM trade", NO310, {}),
+                                                                            ("6:35 trade 1 minute late", FREE_E, dict(late=1)), ("5 minutes late", FREE_E, dict(late=5)), ("15 minutes late", FREE_E, dict(late=15)))}, **{f"ONE-NUMBER, trail {x}": (FREE_E, dict(ONE, s1=x, tr1=x, s3=x, tr3=x), 0) for x in (.15, .2, .3, .35)}}
+# added after the judged run, when it turned out that an order may not be able to cancel itself on a prop firm's account: somebody cancels it at a last look before 10:00
+LOOKS = {"cancelled at 7:45": 69, "cancelled at 8:00": 84, "cancelled at 8:15": 99, "cancelled at 8:30": 114, "cancelled at 9:00": 144, "cancels itself at 10:00": -1, "cancelled at 11:00": 264, "never cancelled": 999}
 JUDGED = ("ONE-NUMBER", "BOOK-PLATFORM", "BOOK-PLAIN", "TRAIL-AND-TARGET", "MORNING-ALONE")
 CELLS = [(h, cut) for h in HALVES for cut in (0.0, 0.25)]
 
@@ -557,9 +570,65 @@ def same(gd, out):
     print("\n".join(L))
 
 
+def cancel(gd, out, q, B):
+    """information: when the 7:30 order is cancelled, one of the four periods, or a judged half with a quarter of the edge gone"""
+    D, X, _ = load(gd)
+    parts = {**OLD, **HALVES}
+    h, cut = (list(parts)[q], 0.0) if q < 4 else (list(HALVES)[q - 4], 0.25)
+    H, cost = R.blocks(C.halves(D, parts)[h], B, DAYS, 69), C.cost_of(D, cut)
+    z0 = run(X, H, cost, PLANS["MORNING-ALONE"])
+    L = [f"{h}, {'the full edge' if not cut else 'a quarter of the edge gone'}, {B:,} histories: TRAIL-AND-TARGET, its 7:30 order ...", HEAD.replace("against MORNING", "against MORNING-ALONE"), f"  {'MORNING-ALONE':42s}" + line(z0, z0)]
+    for nm, u in LOOKS.items():
+        L.append(f"  {nm:42s}" + line(run(X, H, cost, (FREE_E, dict(TWO, until3=u), 0)), z0))
+    L.append(f"  {'(Morning v1, somebody there until 8:15)':42s}" + line(run(X, H, cost, (NOW_E, {}, 4)), z0))
+    L.append(f"  {'both sides, never cancelled':42s}" + line(run(X, H, cost, (FREE_E, dict(TWO, t730=2, until3=999), 0)), z0))
+    L.append(f"  {'no 7:30 order':42s}" + line(run(X, H, cost, (FREE_E, dict(TWO, t730=0), 0)), z0))
+    open(out, "w").write("\n".join(L) + "\n\n")
+    print("\n".join(L))
+
+
+def days(gd, out):
+    """a funded account that starts every day fresh, by year, every plan; and when its trades end"""
+    D, X, _ = load(gd)
+    cost, path = C.cost_of(D, 0.0), np.zeros(1500)
+    ok = [r for r in np.flatnonzero(~np.isnan(D.adr) & (D.day >= G.dn("2011-01-03"))) if not X[1][r] and X[5][r, 3] > X[5][r, 2]]
+    year = np.array([int(str(np.datetime64(int(D.day[r]), "D"))[:4]) for r in ok])
+    names = ("TRAIL-AND-TARGET", "BOOK-PLATFORM", "ONE-NUMBER", "MORNING-ALONE", "MORNING", "BOOK")
+    V = {}
+    for w in names:
+        for tick in (0, 1):
+            v = np.zeros(len(ok))
+            for i, r in enumerate(ok):
+                am = PLANS[w][2]
+                if am:
+                    v[i] = am_day(X, r, 600.0, 500.0, 1.0, cost[r], path, SLIP, 425 if am == 2 else 385, 999 if am == 2 else -1, int(am == 2), tick)[0]
+                else:
+                    v[i] = funded_day(X, r, plan(**PLANS[w][1], tick=tick), 600.0, 19.0, cost[r], path, SLIP)[0]
+            V[w, tick] = v
+    L = [f"one funded Lucid 25K that starts every day fresh, {len(ok)} days from Jan 2011 to Nov 20 2026, prices at today's level, after costs; the money of each year", "  " + f"{'year':6s}" + "".join(f"{w:>18s}" for w in names) + "   and TRAIL-AND-TARGET, MORNING in the worst case"]
+    for y in sorted(set(year)):
+        q = year == y
+        L.append("  " + f"{y:<6d}" + "".join(f"{V[w, 0][q].sum():18,.0f}" for w in names) + f"{V['TRAIL-AND-TARGET', 1][q].sum():18,.0f}{V['MORNING', 1][q].sum():12,.0f}")
+    L.append("  " + f"{'all':6s}" + "".join(f"{V[w, 0].sum():18,.0f}" for w in names) + f"{V['TRAIL-AND-TARGET', 1].sum():18,.0f}{V['MORNING', 1].sum():12,.0f}")
+    L.append("  " + f"{'up':6s}" + "".join(f"{sum(V[w, 0][year == y].sum() > 0 for y in set(year)):15d} of {len(set(year))}" for w in names))
+    a, n = V["TRAIL-AND-TARGET", 0], np.array([funded_day(X, r, plan(**TWO), 600.0, 19.0, cost[r], path, SLIP)[2] for r in ok])
+    L.append(f"  TRAIL-AND-TARGET: {n.mean():.2f} trades a day ({100 * (n == 0).mean():.0f}% of the days none, {100 * (n == 1).mean():.0f}% one, {100 * (n == 2).mean():.0f}% two); {100 * (a > 15).mean():.0f}% of the days won, {100 * (abs(a) <= 15).mean():.0f}% about even, {100 * (a < -15).mean():.0f}% lost; "
+             f"worst day {a.min():,.0f}, best {a.max():,.0f}; $100 or more on {100 * (a >= 100).mean():.0f}%, $300 or more lost on {100 * (a <= -300).mean():.0f}%")
+    run_, top, drop = 0.0, 0.0, 0.0
+    for x in a:
+        run_ += x
+        top = max(top, run_)
+        drop = max(drop, top - run_)
+    L.append(f"  its deepest drop {drop:,.0f}")
+    open(out, "w").write("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
 if __name__ == "__main__":
     gd_, out_, part_ = sys.argv[1:4]
-    if part_ == "same":
-        same(gd_, out_)
+    if part_ in ("same", "days"):
+        {"same": same, "days": days}[part_](gd_, out_)
+    elif part_.startswith("cancel"):
+        cancel(gd_, out_, int(part_[-1]), int(sys.argv[4]) if len(sys.argv) > 4 else 2000)
     else:
         cell(gd_, out_, part_, int(sys.argv[4]) if len(sys.argv) > 4 else 2000)

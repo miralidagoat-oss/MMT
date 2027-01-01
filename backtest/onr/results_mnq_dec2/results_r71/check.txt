@@ -1,0 +1,53 @@
+signals again from the raw minutes, 4058 days since March 2011: the 6:35 signal differs on 0; the average range on 72, 2011-09-06 to 2016-07-22, by at most 18.5% (a day with holes in the old price feed counts there or not)
+part 0/4 TRAIL-AND-TARGET: 993 days of random funded accounts, 0 differ
+part 0/4 TRAIL-AND-TARGET, worst case: 993 days of random funded accounts, 0 differ
+part 0/4 BOOK-PLATFORM: 993 days of random funded accounts, 0 differ
+part 0/4 BOOK-PLATFORM, worst case: 993 days of random funded accounts, 0 differ
+part 0/4 ONE-NUMBER: 993 days of random funded accounts, 0 differ
+part 0/4 ONE-NUMBER, worst case: 993 days of random funded accounts, 0 differ
+part 0/4 MORNING-ALONE: 993 days of random funded accounts, 0 differ
+part 0/4 TRAIL-AND-TARGET: 40 whole years in the four judged cells, 0 differ
+part 0/4 TRAIL-AND-TARGET, worst case: 40 whole years in the four judged cells, 0 differ
+part 0/4 BOOK-PLATFORM: 40 whole years in the four judged cells, 0 differ
+part 0/4 BOOK-PLATFORM, worst case: 40 whole years in the four judged cells, 0 differ
+part 0/4 TRAIL-AND-TARGET, cancelled at 8:15: 40 whole years in the four judged cells, 0 differ
+part 0/4 TRAIL-AND-TARGET, never cancelled: 40 whole years in the four judged cells, 0 differ
+part 1/4 TRAIL-AND-TARGET: 997 days of random funded accounts, 0 differ
+part 1/4 TRAIL-AND-TARGET, worst case: 997 days of random funded accounts, 0 differ
+part 1/4 BOOK-PLATFORM: 997 days of random funded accounts, 0 differ
+part 1/4 BOOK-PLATFORM, worst case: 997 days of random funded accounts, 0 differ
+part 1/4 ONE-NUMBER: 997 days of random funded accounts, 0 differ
+part 1/4 ONE-NUMBER, worst case: 997 days of random funded accounts, 0 differ
+part 1/4 MORNING-ALONE: 997 days of random funded accounts, 0 differ
+part 1/4 TRAIL-AND-TARGET: 40 whole years in the four judged cells, 0 differ
+part 1/4 TRAIL-AND-TARGET, worst case: 40 whole years in the four judged cells, 0 differ
+part 1/4 BOOK-PLATFORM: 40 whole years in the four judged cells, 0 differ
+part 1/4 BOOK-PLATFORM, worst case: 40 whole years in the four judged cells, 0 differ
+part 1/4 TRAIL-AND-TARGET, cancelled at 8:15: 40 whole years in the four judged cells, 0 differ
+part 1/4 TRAIL-AND-TARGET, never cancelled: 40 whole years in the four judged cells, 0 differ
+part 2/4 TRAIL-AND-TARGET: 992 days of random funded accounts, 0 differ
+part 2/4 TRAIL-AND-TARGET, worst case: 992 days of random funded accounts, 0 differ
+part 2/4 BOOK-PLATFORM: 992 days of random funded accounts, 0 differ
+part 2/4 BOOK-PLATFORM, worst case: 992 days of random funded accounts, 0 differ
+part 2/4 ONE-NUMBER: 992 days of random funded accounts, 0 differ
+part 2/4 ONE-NUMBER, worst case: 992 days of random funded accounts, 0 differ
+part 2/4 MORNING-ALONE: 992 days of random funded accounts, 0 differ
+part 2/4 TRAIL-AND-TARGET: 40 whole years in the four judged cells, 0 differ
+part 2/4 TRAIL-AND-TARGET, worst case: 40 whole years in the four judged cells, 0 differ
+part 2/4 BOOK-PLATFORM: 40 whole years in the four judged cells, 0 differ
+part 2/4 BOOK-PLATFORM, worst case: 40 whole years in the four judged cells, 0 differ
+part 2/4 TRAIL-AND-TARGET, cancelled at 8:15: 40 whole years in the four judged cells, 0 differ
+part 2/4 TRAIL-AND-TARGET, never cancelled: 40 whole years in the four judged cells, 0 differ
+part 3/4 TRAIL-AND-TARGET: 995 days of random funded accounts, 0 differ
+part 3/4 TRAIL-AND-TARGET, worst case: 995 days of random funded accounts, 0 differ
+part 3/4 BOOK-PLATFORM: 995 days of random funded accounts, 0 differ
+part 3/4 BOOK-PLATFORM, worst case: 995 days of random funded accounts, 0 differ
+part 3/4 ONE-NUMBER: 995 days of random funded accounts, 0 differ
+part 3/4 ONE-NUMBER, worst case: 995 days of random funded accounts, 0 differ
+part 3/4 MORNING-ALONE: 995 days of random funded accounts, 0 differ
+part 3/4 TRAIL-AND-TARGET: 40 whole years in the four judged cells, 0 differ
+part 3/4 TRAIL-AND-TARGET, worst case: 40 whole years in the four judged cells, 0 differ
+part 3/4 BOOK-PLATFORM: 40 whole years in the four judged cells, 0 differ
+part 3/4 BOOK-PLATFORM, worst case: 40 whole years in the four judged cells, 0 differ
+part 3/4 TRAIL-AND-TARGET, cancelled at 8:15: 40 whole years in the four judged cells, 0 differ
+part 3/4 TRAIL-AND-TARGET, never cancelled: 40 whole years in the four judged cells, 0 differ

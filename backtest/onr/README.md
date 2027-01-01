@@ -6,6 +6,8 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Round 71 (Dec 31 2026): for days on which nobody can look between 7:35 AM and 3:10 PM there is something better than ONR Morning v1: two orders in the morning, then nothing.** 6:35 AM one contract with a trailing stop of 0.25 of the range, 7:30 AM one stop order with a stop of 0.25 and a target of 0.5, cancelled at a last look before 10:00.
+  - One year at your pace, average money: $5,541 and $6,194 (Dec 2019 - Nov 2022, Dec 2022 - Nov 2026). Morning v1 left alone after 7:35 makes $3,316 and $5,030, watched until 8:15 $4,908 and $6,123. This book with somebody there until 1:00 PM still makes the most, $7,142 and $7,912. *Round 71* below; nothing of it is in the indicator yet.
 - **Round 70 (Dec 31 2026): the friend's new indicator, "ONR Morning v1", for Lucid 25Ks. Its code does what it says, and the plan is simpler, but it makes 22 to 38% less than this book. It misses the rule, nothing changes.**
   - One year at your pace, average money: $4,462 against $7,142 (Dec 2019 - Nov 2022) and $5,954 against $7,912 (Dec 2022 - Nov 2026). The difference comes from the funded accounts: this book's second contract and its open end catch the big days, the friend's $500 target doesn't. In the evaluations the two are about equal (-15% and +15%).
   - Every year since 2011, one funded account that starts every day fresh: 15 of 16 years made money, $6,947 on average, 2015 lost $7,098. This book's plan, counted the same way, made money in all 16, $12,457 on average. *Every year of ONR Morning v1* below, and on the website (v48) with every trade.
@@ -718,6 +720,98 @@ sessions: 536 points after Dec 21, which is $1,073 on one MNQ. **Corrected Dec 3
 
 **Holidays:** Thursday Dec 24 is a half day (futures close at 10:15 AM PT): no drive, no first hour. Friday Dec 25 is
 closed; trading is back Sunday Dec 27 at 3 PM PT. No session on the evening of Dec 31 and none on Jan 1; back Sunday Jan 3.
+
+## Round 71: a plan with nothing to do between 7:35 AM and 3:10 PM (Dec 31 2026; `PREREG_R71.md`, `r71_free.py`, `r71_more.py`, `r71_check.py` → `results_mnq_dec2/results_r71/`)
+
+The user asked for something better than ONR Morning v1 for days on which nobody can look at the market. Morning v1 needs somebody: the stop goes to the entry when the price is 0.1 of the range ahead, an order is cancelled at 10:00 AM, and everything is closed at 1:00 PM Pacific.
+
+**The plan that came out (TRAIL-AND-TARGET).** On a funded Lucid 25K, one contract each:
+1. **6:35 AM:** the same signal as always (the first five minutes moved 0.05 of the range or more), at the market, with a **trailing stop of 0.25 of the range**. No second contract, no target.
+2. **7:30 AM:** one stop order a tick outside the first hour, on the 6:35 trade's side, without one on the side of the half of the first hour the price is in. **Stop 0.25, target 0.5.** It is placed whether or not the first trade is still open.
+3. **A last look before 10:00 AM** (8:00 is early enough): an order that hasn't filled is cancelled. After that nothing. Lucid closes what is open at 1:45 PM.
+
+Evaluations stay as they are: 3:10 PM, else 6:35 AM, one bracket, left alone.
+
+**The result (judged; one evaluation every 7 sessions, at most 19, 252 sessions, 2,000 histories a cell, before tax)**
+
+| Average money / histories below zero | 2019-22, full edge | 2019-22, a quarter gone | 2022-26, full edge | 2022-26, a quarter gone | Worst case inside a minute, the four averages |
+|---|---|---|---|---|---|
+| Morning v1, somebody there until 1:00 PM | $4,462 / 18.9% | $2,755 / 27.8% | $5,954 / 11.5% | $4,178 / 17.2% | $2,248 / $1,203 / $3,189 / $1,887 |
+| Morning v1, left alone after 7:35 | $3,316 / 21.2% | $2,479 / 27.4% | $5,030 / 12.6% | $3,965 / 17.5% | $3,316 / $2,479 / $5,030 / $3,965 |
+| **Two orders, then nothing (TRAIL-AND-TARGET)** | $5,541 / 10.6% | $3,620 / 17.7% | $6,194 / 9.2% | $4,312 / 16.1% | $5,494 / $3,608 / $6,009 / $4,156 |
+| This book, its stops moved by the platform (BOOK-PLATFORM) | $5,840 / 11.9% | $3,376 / 25.1% | $7,342 / 8.6% | $5,037 / 15.2% | $4,791 / $2,537 / $6,394 / $4,270 |
+| This book with plain trailing stops (BOOK-PLAIN) | $4,350 / 20.9% | $2,926 / 30.1% | $6,334 / 10.8% | $4,545 / 17.2% | $4,214 / $2,800 / $6,160 / $4,388 |
+| The candidate: every stop trails (ONE-NUMBER) | $5,233 / 10.4% | $3,010 / 20.8% | $6,260 / 10.1% | $4,190 / 17.8% | $5,086 / $2,885 / $5,918 / $3,899 |
+| This book, somebody there until 1:00 PM | $7,142 / 8.8% | $4,331 / 18.6% | $7,912 / 6.8% | $5,358 / 11.7% | $6,607 / $3,913 / $7,406 / $5,001 |
+
+- **Two plans pass the rule in all four cells: two orders, and this book run by the platform.** The rule then takes the one with the higher average in the worst case inside a minute: two orders, $4,817 against $4,498. In the normal way of counting this book is ahead, $5,399 against $4,917, but it needs up to four linked orders a day.
+- **The candidate itself fails,** by a hair: in the last cell 0.6 points more of its histories end below zero than Morning v1's, 0.5 was the limit.
+- **Against Morning v1 left alone** two orders make +67% / +46% / +23% / +9% (the four cells), in the older years +68% and +114%. Against Morning v1 with somebody there until 1:00 PM: +24% / +31% / +4% / +3%.
+- **The fairest comparison** (added later, in the next table): Morning v1 watched from 6:35 to 8:15 and then left alone, against two orders whose second one is cancelled at 8:15 if it hasn't filled. Two orders make +20% / +24% / +8% / +8%, in the older years +2% and +27%, and fewer of their histories end below zero in every period (11.7% against 13.2%, 9.9% against 14.8%, 9.4% against 19.5%, 9.4% against 11.3%).
+- **It doesn't replace this book.** With somebody there until 1:00 PM the book makes more; two orders make -22% / -16% / -22% / -20% against it. The two can be mixed day by day, a day doesn't know what was traded the day before.
+- **More tuning doesn't help:** 498 more settings, each time chosen on three of the four periods and looked at on the fourth, were on average 1% ahead of two orders there or 9% behind them, depending on how they are chosen (`more_settings.txt`).
+
+**When to cancel the 7:30 order (information, added after the judged run).** The test assumed that it cancels itself at 10:00. On a prop firm's account that may not work, see below. It doesn't have to:
+
+| The 7:30 order is cancelled ... | 2011-13 | 2014-19 | 2019-22 | 2022-26 | 2019-22, a quarter gone | 2022-26, a quarter gone |
+|---|---|---|---|---|---|---|
+| at 7:45 | $3,960 | $6,223 | $6,531 | $6,521 | $4,367 | $4,533 |
+| at 8:00 | $4,628 | $7,378 | $5,564 | $6,427 | $3,533 | $4,498 |
+| at 8:15 | $5,248 | $7,147 | $5,877 | $6,631 | $3,830 | $4,625 |
+| at 8:30 | $5,230 | $6,998 | $5,337 | $6,762 | $3,557 | $4,748 |
+| at 9:00 | $6,127 | $6,978 | $5,259 | $6,489 | $3,446 | $4,498 |
+| at 10:00, as tested | $6,206 | $7,169 | $5,541 | $6,194 | $3,620 | $4,312 |
+| never | $6,085 | $6,475 | $5,232 | $5,451 | $3,368 | $3,663 |
+| (no 7:30 order at all) | $3,900 | $7,366 | $4,795 | $5,327 | $2,736 | $3,677 |
+| (Morning v1, somebody there until 8:15) | $5,137 | $5,636 | $4,908 | $6,123 | $3,088 | $4,286 |
+| (Morning v1, left alone) | $3,685 | $3,345 | $3,316 | $5,030 | $2,479 | $3,965 |
+
+**Every year, one funded 25K that starts every day fresh** (1 MNQ, every day at today's Nasdaq level, after costs; 2026 until Nov 20)
+
+| Year | Two orders | This book by the platform | Morning v1, left alone | Morning v1, somebody there | This book, somebody there |
+|---|---|---|---|---|---|
+| 2011 | $11,850 | $11,478 | $9,008 | $8,033 | $12,641 |
+| 2012 | $9,708 | $13,689 | $6,499 | $7,891 | $12,119 |
+| 2013 | $6,643 | $8,122 | $7,481 | $7,468 | $7,891 |
+| 2014 | $15,063 | $22,173 | $8,877 | $9,039 | $23,593 |
+| 2015 | −$300 | $873 | −$7,593 | −$7,098 | $1,153 |
+| 2016 | $10,017 | $13,798 | $3,388 | $6,127 | $12,487 |
+| 2017 | $6,936 | $10,984 | $7,438 | $6,517 | $9,450 |
+| 2018 | $7,086 | $12,467 | $6,591 | $10,949 | $11,709 |
+| 2019 | $9,131 | $12,570 | $6,288 | $5,801 | $13,188 |
+| 2020 | $7,127 | $3,144 | $9,990 | $6,271 | $4,550 |
+| 2021 | $8,163 | $14,387 | $6,971 | $4,776 | $14,553 |
+| 2022 | $13,970 | $22,007 | $10,909 | $13,506 | $25,455 |
+| 2023 | $6,592 | $7,038 | $754 | $685 | $8,434 |
+| 2024 | $9,067 | $14,117 | $13,360 | $8,997 | $15,157 |
+| 2025 | $9,725 | $12,164 | $10,623 | $9,513 | $10,589 |
+| 2026 | $9,848 | $13,567 | $6,934 | $11,459 | $13,165 |
+| **All** | $140,627 | $192,578 | $107,519 | $109,934 | $196,135 |
+
+**More information (2011-13 / 2014-19 / 2019-22 / 2022-26)**
+- **Late at 6:35,** at the market, the stop measured from the own fill: 1 minute -13% / -24% / -1% / +5%, 5 minutes -19% / -18% / +5% / +8%, 15 minutes +14% / -38% / +13% / +6%. It can cost up to a third; the periods don't agree.
+- **No 3:10 PM trade** in the evaluations: +10% / -15% / -17% / +8%.
+- **A platform that moves the stop to the entry by itself 0.1 ahead isn't a good idea.** In the worst case inside a minute Morning v1 falls to $2,248 / $1,203 / $3,189 / $1,887. By hand after the alert, as its author means it, the stop moves at the end of a minute, which is what round 70 counted.
+
+**What runs without anybody**
+- Lucid: "Any open positions will be automatically closed by Lucid Trading at 4:45 PM EST" and "Holding a position past this time does not result in a failed account" ([Lucid](https://support.lucidtrading.com/en/articles/11404729-allowed-trading-times), Aug 26 2026). The test closes at 1:40 PM Pacific, the last minute of the data.
+- Tradovate's own trailing stops, stops and targets run on its servers, with the computer off; scheduled cancels do on live accounts, not on "demo and prop-firm accounts" ([CrossTrade](https://crosstrade.io/docs/tradovate/order-types-and-exits), a third party). Nothing from Tradovate itself was found about it.
+- From TradingView's order panel there is no trailing stop on Tradovate ([TradingView](https://in.tradingview.com/support/solutions/43000703849)); it has to be placed in Tradovate.
+
+**Two mistakes of mine, found by checking, and what they changed.** The first judged run took money for the second contract's risk from the 7:30 order on the wrong days, and its worst case forgot that a second contract can be filled and stopped in the same minute. With both repaired this book run by the platform went from $4,963 over $4,906
+to $4,498 in the worst case, and two orders ($4,817, untouched by either) became the winner. Which plans pass didn't change.
+
+**Checks**
+- The new engine gives this book's funded day (12,354 random accounts), its evaluation (4,118 days) and 800 whole years each of this book and Morning v1 again, 0 differ.
+- `r71_check.py` plays every order minute by minute in plain Python, as a platform would, and keeps the accounts, purchases and payouts a second time: 27,839 account days of four plans and 960 whole years, 0 differ, two of the other times of cancelling among them. The 6:35 signal again from the raw minutes: 0 of 4,058 days differ.
+
+```bash
+ONR_OD_K=0.05 python3 -I r71_free.py R59_DATA_DIR OUT.txt judged0        # judged0-3, old0-1, cancel0-5, days, same
+ONR_OD_K=0.05 python3 -I r71_check.py R59_DATA_DIR OUT.txt 0/4
+ONR_OD_K=0.05 python3 -I r71_more.py R59_DATA_DIR WORK_DIR 0/4          # four parts, then: r71_more.py sum WORK_DIR OUT.txt
+```
+
+Nothing of this is in the indicator, on the website or in the forward test.
 
 ## Every year of ONR Morning v1 (Dec 31 2026; `r70_years.py`, `r70_tables.py`, `r70_flaws.py` → `results_mnq_dec2/results_r70/years/`)
 

@@ -1,0 +1,68 @@
+Dec 2019 - Nov 2022, the full edge, 776 sessions, 2,000 histories, 1-minute bars
+  a stop that moves by itself does so at the end of each minute (as in every round before)
+                                              pay 1  pay 2  typical  average    loss  passed paid once payouts   average against MORNING
+  MORNING                                        55     82    2,542    4,462   18.9%   46.1%     42.9%    7.40     +0%      +0 (+-0)
+  BOOK                                           44     63    6,085    7,142    8.8%   40.5%     48.6%    9.59    +60%  +2,679 (+-135)
+  MORNING-ALONE                                  50     85    2,102    3,316   21.2%   38.3%     40.6%    5.65    -26%  -1,147 (+-101)
+  ONE-NUMBER                                     48     71    3,675    5,233   10.4%   40.2%     52.7%    8.17    +17%    +771 (+-124)
+  BOOK-PLATFORM                                  47     68    4,570    5,840   11.9%   40.0%     43.0%    8.06    +31%  +1,378 (+-134)
+  BOOK-PLAIN                                     56     86    3,131    4,350   20.9%   40.0%     34.0%    6.26     -3%    -112 (+-131)
+  TRAIL-AND-TARGET                               45     68    4,219    5,541   10.6%   39.9%     50.6%    8.41    +24%  +1,078 (+-122)
+  ONE-NUMBER, 7:30 order never cancelled         48     71    3,649    5,042   11.7%   40.1%     51.0%    7.92    +13%    +580 (+-122)
+  ONE-NUMBER, closed by hand at 1:00 PM          48     73    3,448    4,923   11.3%   40.2%     52.3%    7.86    +10%    +461 (+-121)
+  ONE-NUMBER, both sides at 7:30                 47     69    3,944    5,449   10.4%   40.1%     51.9%    8.34    +22%    +987 (+-126)
+  ONE-NUMBER, only 6:35                          58     81    3,226    4,795   13.0%   40.6%     51.8%    7.98     +7%    +333 (+-136)
+  ONE-NUMBER, only 7:30                          73    103    2,033    3,837   23.4%   39.9%     43.6%    6.60    -14%    -625 (+-134)
+  ONE-NUMBER, no 3:10 PM trade                   53     78    3,239    4,774   13.5%   38.7%     51.5%    7.58     +7%    +311 (+-123)
+  TRAIL-AND-TARGET, 7:30 order never cancelled     46     70    3,860    5,232   12.4%   40.0%     47.5%    7.97    +17%    +769 (+-122)
+  TRAIL-AND-TARGET, closed by hand at 1:00 PM     45     67    4,434    5,686   10.2%   40.0%     51.6%    8.58    +27%  +1,223 (+-121)
+  TRAIL-AND-TARGET, both sides at 7:30           44     67    4,294    5,506   10.6%   40.0%     50.6%    8.35    +23%  +1,044 (+-121)
+  TRAIL-AND-TARGET, no 3:10 PM trade             49     77    3,237    4,595   15.3%   38.6%     46.8%    7.28     +3%    +133 (+-116)
+  TRAIL-AND-TARGET, 6:35 trade 1 minute late     49     72    4,025    5,470   14.0%   39.9%     48.3%    8.11    +23%  +1,008 (+-126)
+  TRAIL-AND-TARGET, 5 minutes late               48     70    4,192    5,806   12.8%   40.1%     48.4%    8.39    +30%  +1,344 (+-130)
+  TRAIL-AND-TARGET, 15 minutes late              44     65    4,814    6,254   10.1%   40.0%     52.4%    9.11    +40%  +1,791 (+-137)
+  ONE-NUMBER, trail 0.15                         64     88    2,608    4,248   17.5%   40.3%     51.2%    8.13     -5%    -214 (+-138)
+  ONE-NUMBER, trail 0.2                          55     76    3,518    5,252   14.2%   40.2%     48.0%    8.42    +18%    +790 (+-131)
+  ONE-NUMBER, trail 0.3                          48     70    4,112    5,706   10.4%   40.1%     50.2%    8.38    +28%  +1,244 (+-135)
+  ONE-NUMBER, trail 0.35                         55     82    2,868    4,437   19.9%   40.0%     41.3%    6.65     -1%     -25 (+-131)
+  the worst case inside each minute
+                                              pay 1  pay 2  typical  average    loss  passed paid once payouts   average against MORNING
+  MORNING                                        77    117      637    2,248   37.9%   38.4%     34.0%    4.44     +0%      +0 (+-0)
+  BOOK                                           45     65    5,342    6,607    9.8%   40.4%     47.4%    8.96   +194%  +4,359 (+-124)
+  MORNING-ALONE                                  50     85    2,102    3,316   21.2%   38.3%     40.6%    5.65    +47%  +1,068 (+-89)
+  ONE-NUMBER                                     49     72    3,538    5,086   11.5%   40.2%     52.0%    7.97   +126%  +2,838 (+-116)
+  BOOK-PLATFORM                                  50     77    3,544    4,791   17.7%   40.1%     38.9%    6.83   +113%  +2,543 (+-116)
+  BOOK-PLAIN                                     58     87    2,918    4,214   21.8%   40.0%     33.6%    6.11    +87%  +1,966 (+-116)
+  TRAIL-AND-TARGET                               46     68    4,147    5,494   10.8%   40.0%     50.4%    8.36   +144%  +3,246 (+-114)
+  ONE-NUMBER, 7:30 order never cancelled         49     72    3,528    4,900   12.5%   40.1%     50.3%    7.73   +118%  +2,652 (+-114)
+  ONE-NUMBER, closed by hand at 1:00 PM          50     74    3,318    4,778   12.3%   40.2%     51.4%    7.66   +113%  +2,530 (+-113)
+  ONE-NUMBER, both sides at 7:30                 48     70    3,864    5,361   10.8%   40.1%     51.8%    8.24   +138%  +3,113 (+-119)
+  ONE-NUMBER, only 6:35                          59     83    3,023    4,612   14.5%   40.5%     50.4%    7.72   +105%  +2,364 (+-124)
+  ONE-NUMBER, only 7:30                          73    104    1,870    3,600   24.1%   39.9%     43.3%    6.38    +60%  +1,352 (+-118)
+  ONE-NUMBER, no 3:10 PM trade                   53     80    3,101    4,629   14.3%   38.6%     50.8%    7.39   +106%  +2,381 (+-116)
+  TRAIL-AND-TARGET, 7:30 order never cancelled     46     71    3,796    5,184   12.7%   40.1%     47.4%    7.92   +131%  +2,936 (+-115)
+  TRAIL-AND-TARGET, closed by hand at 1:00 PM     45     67    4,358    5,620   10.3%   40.0%     51.4%    8.50   +150%  +3,372 (+-113)
+  TRAIL-AND-TARGET, both sides at 7:30           44     67    4,223    5,444   10.8%   39.9%     50.5%    8.28   +142%  +3,196 (+-111)
+  TRAIL-AND-TARGET, no 3:10 PM trade             50     78    3,175    4,536   15.7%   38.6%     46.6%    7.20   +102%  +2,288 (+-106)
+  TRAIL-AND-TARGET, 6:35 trade 1 minute late     49     73    3,960    5,401   14.4%   39.9%     48.1%    8.03   +140%  +3,153 (+-114)
+  TRAIL-AND-TARGET, 5 minutes late               48     70    4,115    5,752   12.9%   40.0%     48.2%    8.32   +156%  +3,504 (+-121)
+  TRAIL-AND-TARGET, 15 minutes late              45     66    4,560    5,994   11.1%   40.1%     51.5%    8.80   +167%  +3,746 (+-125)
+  ONE-NUMBER, trail 0.15                         87    122      921    2,532   34.0%   40.4%     36.6%    5.34    +13%    +284 (+-116)
+  ONE-NUMBER, trail 0.2                          56     80    3,208    4,780   16.2%   40.0%     47.0%    7.88   +113%  +2,532 (+-121)
+  ONE-NUMBER, trail 0.3                          48     70    4,116    5,692   10.6%   40.1%     50.1%    8.36   +153%  +3,444 (+-125)
+  ONE-NUMBER, trail 0.35                         55     83    2,644    4,324   20.8%   40.0%     40.8%    6.52    +92%  +2,076 (+-117)
+  every fill of a stop or a market order 0.5 points worse
+                                              pay 1  pay 2  typical  average    loss  passed paid once payouts   average against MORNING
+  MORNING                                        56     84    2,380    4,224   20.0%   45.0%     42.2%    7.07     +0%      +0 (+-0)
+  BOOK                                           46     68    4,914    6,048   11.1%   39.3%     45.4%    8.34    +43%  +1,824 (+-126)
+  ONE-NUMBER                                     50     74    3,178    4,580   11.8%   39.0%     50.6%    7.34     +8%    +356 (+-116)
+  BOOK-PLATFORM                                  49     74    3,999    5,055   14.4%   38.9%     40.8%    7.17    +20%    +831 (+-126)
+  BOOK-PLAIN                                     59     91    2,644    3,756   23.7%   38.8%     32.0%    5.56    -11%    -468 (+-124)
+  TRAIL-AND-TARGET                               46     70    3,775    5,014   11.7%   38.8%     49.2%    7.77    +19%    +790 (+-116)
+  MORNING-ALONE                                  51     87    2,020    3,221   22.2%   37.6%     40.5%    5.53    -24%  -1,003 (+-100)
+  judged ONE-NUMBER: average higher yes, losing histories at most 0.5 points more yes, average higher in the worst case yes -> passes here
+  judged BOOK-PLATFORM: average higher yes, losing histories at most 0.5 points more yes, average higher in the worst case yes -> passes here
+  judged BOOK-PLAIN: average higher NO, losing histories at most 0.5 points more NO, average higher in the worst case yes -> fails here
+  judged TRAIL-AND-TARGET: average higher yes, losing histories at most 0.5 points more yes, average higher in the worst case yes -> passes here
+  judged MORNING-ALONE: average higher NO, losing histories at most 0.5 points more NO, average higher in the worst case yes -> fails here
+

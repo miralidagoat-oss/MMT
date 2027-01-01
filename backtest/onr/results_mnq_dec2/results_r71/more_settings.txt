@@ -1,0 +1,12 @@
+498 settings of the funded day in the four periods (2011-13, 2014-19, the two judged halves), 300 histories each, the worst case inside each minute; information
+  chosen by the mean of the other three, 2011-13 left out: {'look': 1, 'add': 0.25, 's1': 0.35, 'tr1': 0.25, 'be1': 0.15, 's2': 0.25, 'tr2': 0.25, 'go2': 0, 't730': 2}: $5,241 there (-9% against TRAIL-AND-TARGET's $5,777), 9.0% below zero (5.7%)
+  chosen by the mean of the other three, 2014-19 left out: {'add': 0, 't730': 1, 's1': 0.35, 'tr1': 0.25, 'be1': 0.15, 's3': 0.25, 'tr3': 0.25, 'tg3': 0}: $7,592 there (+16% against TRAIL-AND-TARGET's $6,530), 9.0% below zero (9.0%)
+  chosen by the mean of the other three, 2019-22 left out: {'add': 0, 't730': 1, 's1': 0.35, 'tr1': 0.25, 'be1': 0.15, 's3': 0.25, 'tr3': 0.25, 'tg3': 0}: $5,163 there (-8% against TRAIL-AND-TARGET's $5,630), 12.7% below zero (9.0%)
+  chosen by the mean of the other three, 2022-26 left out: {'add': 0, 't730': 1, 's1': 0.35, 'tr1': 0.25, 'be1': 0.15, 's3': 0.25, 'tr3': 0.25, 'tg3': 0}: $6,438 there (+5% against TRAIL-AND-TARGET's $6,117), 8.3% below zero (11.0%)
+  on average +1.0% in the period left out
+  chosen by the worst of the other three, 2011-13 left out: {'look': 1, 'add': 0.25, 's1': 0.35, 'tr1': 0.25, 'be1': 0.2, 's2': 0.25, 'tr2': 0.25, 'go2': 0, 't730': 1}: $5,268 there (-9% against TRAIL-AND-TARGET's $5,777), 12.3% below zero (5.7%)
+  chosen by the worst of the other three, 2014-19 left out: {'add': 0, 't730': 1, 's1': 0.35, 'tr1': 0.25, 'be1': 0.15, 's3': 0.3, 'tr3': 0.3, 'tg3': 0}: $7,161 there (+10% against TRAIL-AND-TARGET's $6,530), 10.3% below zero (9.0%)
+  chosen by the worst of the other three, 2019-22 left out: {'add': 0, 't730': 1, 's1': 0.25, 'tr1': 0.25, 's3': 0.2, 'tg3': 1.0}: $3,829 there (-32% against TRAIL-AND-TARGET's $5,630), 22.3% below zero (9.0%)
+  chosen by the worst of the other three, 2022-26 left out: {'add': 0, 't730': 1, 's1': 0.3, 'tr1': 0.3, 'tg1': 1.0, 'be1': 0, 's3': 0.25, 'tr3': 0.25, 'tg3': 0}: $5,795 there (-5% against TRAIL-AND-TARGET's $6,117), 11.7% below zero (11.0%)
+  on average -9.1% in the period left out
+  BOOK-PLATFORM against TRAIL-AND-TARGET here: +6% / +5% / -10% / +7%; ONE-NUMBER: +25% / +16% / -11% / -2%
