@@ -1,0 +1,7 @@
+id,period,book_usd,book_loss_pct,am_usd,am_loss_pct,difference,only_evals,only_funded
+judged0,Dec 2019 to Nov 2022,7142,8.8,4462,18.9,−38%,−15%,−37%
+judged1,"the same, a quarter gone",4331,18.6,2755,27.8,−36%,−16%,−33%
+judged2,Dec 2022 to Nov 2026,7912,6.8,5954,11.5,−25%,+15%,−33%
+judged3,"the same, a quarter gone",5358,11.7,4178,17.2,−22%,+18%,−29%
+old1,2014 to Nov 2019,7978,9.8,5426,13.6,−32%,−7%,−33%
+old0,Mar 2011 to 2013,6498,8.8,6534,8.2,+1%,+13%,−9%

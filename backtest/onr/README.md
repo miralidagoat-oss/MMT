@@ -8,6 +8,7 @@ futures, including several Lucid accounts side by side.
 
 - **Round 70 (Dec 31 2026): the friend's new indicator, "ONR Morning v1", for Lucid 25Ks. Its code does what it says, and the plan is simpler, but it makes 22 to 38% less than this book. It misses the rule, nothing changes.**
   - One year at your pace, average money: $4,462 against $7,142 (Dec 2019 - Nov 2022) and $5,954 against $7,912 (Dec 2022 - Nov 2026). The difference comes from the funded accounts: this book's second contract and its open end catch the big days, the friend's $500 target doesn't. In the evaluations the two are about equal (-15% and +15%).
+  - Every year since 2011, one funded account that starts every day fresh: 15 of 16 years made money, $6,947 on average, 2015 lost $7,098. This book's plan, counted the same way, made money in all 16, $12,457 on average. *Every year of ONR Morning v1* below, and on the website (v48) with every trade.
   - The friend's own engine had the same order on Dec 30. Six mistakes in its code or its instructions; on a 1-minute or 5-minute chart only one of them can change a trade, a balance typed in between 6:35 and 7:30. *Round 70* below.
 - **A data error of mine, found on Dec 30 2026 by comparing the user's chart with my numbers:** Yahoo's Nasdaq bars change to the next futures contract in the middle of the session of Dec 14. That day looked 229 points smaller than it was, and the average range came out 16 points too small in everything written from Dec 15 on: 553 points after Dec 21, not 536, and 544 after Dec 30, not 527.
   - The indicator on the chart was right all along. The backtests end on Nov 20 and aren't touched. *A data error on Dec 14* below.
@@ -717,6 +718,79 @@ sessions: 536 points after Dec 21, which is $1,073 on one MNQ. **Corrected Dec 3
 
 **Holidays:** Thursday Dec 24 is a half day (futures close at 10:15 AM PT): no drive, no first hour. Friday Dec 25 is
 closed; trading is back Sunday Dec 27 at 3 PM PT. No session on the evening of Dec 31 and none on Jan 1; back Sunday Jan 3.
+
+## Every year of ONR Morning v1 (Dec 31 2026; `r70_years.py`, `r70_tables.py`, `r70_flaws.py` → `results_mnq_dec2/results_r70/years/`)
+
+The user asked for all years and all backtested data of the friend's indicator on the website, without mistakes. Every full trading day from Jan 3 2011 to Dec 31 2026 was run with its rules: 3,983 days, 4,451 trades.
+
+**How the money is counted:** one funded Lucid 25K that starts every day fresh, 1 MNQ, as the indicator draws its trades. Every day is replayed with the Nasdaq at 28,200 that morning, because a move of 1% was worth $46 on one MNQ in 2011 and $562 in 2026. 0.75 tick lost on every market and stop fill, $1.00 a contract. "Your plan" is this book's funded Lucid 25K (v2.9) counted the same way. Even: within $15 of nothing, as the indicator counts.
+
+| Year | Days | Trades | Won / even / lost | 6:35 trade | 7:30 order | In all | An evaluation instead | Deepest drop | Your plan |
+|---|---|---|---|---|---|---|---|---|---|
+| 2011 | 251 | 270 | 86 / 101 / 83 | $1,591 | $6,442 | **$8,033** | $10,129 | $3,494 | $12,641 |
+| 2012 | 247 | 266 | 79 / 109 / 78 | $2,390 | $5,501 | **$7,891** | $11,640 | $2,005 | $12,119 |
+| 2013 | 249 | 277 | 85 / 114 / 78 | $4,306 | $3,161 | **$7,468** | $18,635 | $2,115 | $7,891 |
+| 2014 | 248 | 274 | 87 / 103 / 84 | $9,546 | −$506 | **$9,039** | $12,598 | $1,770 | $23,593 |
+| 2015 | 250 | 267 | 60 / 103 / 104 | −$4,053 | −$3,046 | **−$7,098** | −$9,959 | $9,508 | $1,153 |
+| 2016 | 251 | 261 | 80 / 100 / 81 | $4,802 | $1,325 | **$6,127** | $10,078 | $1,283 | $12,487 |
+| 2017 | 245 | 282 | 86 / 121 / 75 | $4,185 | $2,333 | **$6,517** | $15,734 | $1,235 | $9,450 |
+| 2018 | 248 | 288 | 91 / 110 / 87 | $10,749 | $200 | **$10,949** | $10,290 | $2,750 | $11,709 |
+| 2019 | 249 | 264 | 74 / 115 / 75 | $3,829 | $1,972 | **$5,801** | $13,307 | $2,670 | $13,188 |
+| 2020 | 251 | 288 | 88 / 104 / 96 | $7,348 | −$1,077 | **$6,271** | $6,809 | $4,325 | $4,550 |
+| 2021 | 251 | 292 | 86 / 114 / 92 | $1,802 | $2,973 | **$4,776** | $1,619 | $2,370 | $14,553 |
+| 2022 | 250 | 281 | 95 / 115 / 71 | $7,871 | $5,635 | **$13,506** | $12,139 | $1,720 | $25,455 |
+| 2023 | 248 | 277 | 69 / 122 / 86 | −$321 | $1,007 | **$685** | $2,460 | $3,129 | $8,434 |
+| 2024 | 249 | 290 | 86 / 129 / 75 | $2,548 | $6,449 | **$8,997** | $17,200 | $2,786 | $15,157 |
+| 2025 | 247 | 294 | 93 / 119 / 82 | $4,079 | $5,434 | **$9,513** | $13,278 | $2,206 | $10,589 |
+| 2026 | 249 | 280 | 94 / 118 / 68 | $7,144 | $5,526 | **$12,670** | $17,257 | $2,379 | $16,348 |
+| **All** | 3,983 | 4,451 | 1,339 / 1,797 / 1,315 | $67,814 | $43,330 | **$111,144** | $163,213 | $9,508 | $199,318 |
+
+- **15 of 16 years made money,** $6,947 on average; 2015 lost $7,098. This book made money in all 16, $12,457 on average, and more than the friend's plan in every year but 2020.
+- **Trades:** 30.1% won, 40.4% ended about even, 29.5% lost; $25 on average. Most lost ones in a row: 13, most won ones: 12 (even ones left out).
+- **Days:** 33% made money, 28% made $100 or more, 10% lost $300 or more. Worst day −$600, best day $499. 70% of 192 months made money.
+- **The longest dry stretch:** $9,508 down from 2015-01-16 to 2015-12-28, made up on 2017-07-05. This book's deepest drop is as deep, $9,558.
+- **At a range of 500 to 600 points, as now:** $49 a day on average over 350 days, 10.6% of them lose $300 or more.
+
+**Evaluations and funded accounts, by the year they were started in.** One of each started on every session; "a year of buying" is one evaluation every 7 sessions, at most 19, over 252 sessions, 90% of the payouts, before tax. 2026: starts until Oct 26, the last one of which everything is decided.
+
+| Started in | Evaluations that pass | Funded that pay at least once | To you from a funded one | A year of buying, average | Such years below zero | Your plan: evaluations pass | Funded that pay | To you | A year, average | Below zero |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2011 | 48.4% | 51.2% | $553 | $2,159 | 20.5% | 54.3% | 52.3% | $832 | $8,536 | 1.9% |
+| 2012 | 49.4% | 52.9% | $704 | $4,466 | 0.0% | 38.2% | 55.6% | $864 | $4,670 | 2.3% |
+| 2013 | 54.7% | 72.1% | $1,409 | $12,831 | 0.0% | 50.0% | 66.3% | $1,289 | $15,257 | 0.0% |
+| 2014 | 52.1% | 78.6% | $1,220 | $6,462 | 26.1% | 56.0% | 68.1% | $1,769 | $15,889 | 0.0% |
+| 2015 | 25.5% | 6.9% | $62 | −$285 | 74.5% | 48.3% | 46.7% | $756 | $3,660 | 17.8% |
+| 2016 | 50.4% | 77.1% | $748 | $6,208 | 0.0% | 51.2% | 64.3% | $720 | $3,036 | 5.0% |
+| 2017 | 54.4% | 74.2% | $1,199 | $8,372 | 0.0% | 42.1% | 62.7% | $1,057 | $8,460 | 1.2% |
+| 2018 | 44.2% | 58.1% | $977 | $7,027 | 8.5% | 48.1% | 38.8% | $950 | $7,946 | 10.9% |
+| 2019 | 49.2% | 52.3% | $713 | $7,473 | 0.0% | 34.9% | 58.5% | $903 | $5,304 | 0.0% |
+| 2020 | 53.3% | 51.0% | $663 | $3,288 | 14.3% | 43.2% | 43.6% | $818 | $9,725 | 3.1% |
+| 2021 | 37.5% | 45.9% | $648 | $2,617 | 2.7% | 33.2% | 54.8% | $1,476 | $10,743 | 0.0% |
+| 2022 | 50.0% | 46.9% | $590 | $3,389 | 7.4% | 42.2% | 45.3% | $903 | $6,312 | 13.2% |
+| 2023 | 34.1% | 30.2% | $361 | $2,652 | 36.8% | 31.4% | 44.6% | $878 | $3,893 | 1.2% |
+| 2024 | 58.7% | 66.8% | $1,114 | $10,250 | 0.8% | 52.1% | 64.9% | $1,262 | $13,800 | 0.4% |
+| 2025 | 51.2% | 43.8% | $582 | $4,343 | 10.1% | 48.8% | 46.9% | $610 | $3,684 | 3.5% |
+| 2026 | 56.6% | 71.7% | $1,286 | – | – | 46.7% | 63.2% | $1,166 | – | – |
+| **All** | 48.0% | 54.8% | $796 | $5,414 | 13.4% | 45.0% | 54.7% | $1,014 | $8,054 | 4.0% |
+
+- By accounts the friend's plan was ahead in 3 of 15 start years (2016, 2019, 2025), this book in 12.
+
+**A fixed copy.** The six mistakes of *Round 70* are corrected in a copy of the indicator, "ONR Morning v1 fixed". It is on the website, not in this repository, because the indicator isn't ours. Nothing else was changed: it makes the same trades as v1. The friend's Claude says that its v1.1 fixes the same six; that version hasn't been seen here.
+
+**Checks**
+- The friend's own code ran bar by bar over all 16 years: 4,201 trades against the rules in plain Python, none differs in side, contracts, prices, minute or ending. (At the data's own prices, without scaling.)
+- Every day of the table twice, in plain Python and in the fast version: 3,983 days, 0 differ. 360 evaluations, 360 funded accounts and 120 years of buying in plain Python: 0 differ.
+- The fixed copy: 46,534 trades of random accounts and the same 4,201 trades, 0 differ. Each mistake tried again, 58 checks, none fails. The words on its panel for 7,164 random accounts at 6:35 and 7:30 AM against a second calculation: 0 differ. Seven mistakes planted in the panel: all noticed.
+- Its holidays, half days and weekends from 2011 to 2031 against this book's calendar: 7,667 days, 0 differ.
+- **Caught on the way:** the 1-minute file is back-adjusted. Its old prices are a constant factor above the real ones, 21% in 2011 and nothing since September 2026. Moves in percent are right, so nothing at today's price level changes, but the prices of old trades would have been wrong. So the list of all trades has none; the last 60 trades come from the 5-minute file, whose prices are real.
+- Nov 23 to Dec 31 2026 runs on 5-minute bars, everything before on 1-minute bars. Until Nov 23 2018 the prices are a price feed's, then the Nasdaq future's. Dec 31 from Yahoo: the same bars as the March contract's, its range 3.1% above the index's.
+
+```bash
+ONR_OD_K=0.05 python3 -I r70_years.py trades R59_DATA_DIR DATA_DIR WORK_DIR 0/4       # four parts, then the same with accounts; code ... FRIENDS_FILE.pine and again are the checks
+ONR_OD_K=0.05 python3 -I r70_years.py tables R59_DATA_DIR DATA_DIR WORK_DIR 4 results_mnq_dec2/results_r70/years INDEX_DAILY.json INDEX_LAST.json
+ONR_OD_K=0.05 python3 -I r70_flaws.py fixed R59_DATA_DIR FIXED_FILE.pine OUT_DIR DATA_DIR 0/4
+ONR_OD_K=0.05 python3 -I r70_flaws.py panel DATA_DIR FIXED_FILE.pine OUT_DIR 0/4
+```
 
 ## Round 70: the friend's "ONR Morning v1" for Lucid 25Ks (Dec 31 2026; `PREREG_R70.md`, `r70_morning.py`, `r70_check.py`, `r70_flaws.py` → `results_mnq_dec2/results_r70/`)
 
@@ -4685,6 +4759,22 @@ ONR_OD_K=0.05 python3 -I r21_evals.py plan MNQ_DIR results_mnq_dec2/results_r21 
 ONR_OD_K=0.05 python3 -I r21_evals.py plan MNQ_DIR results_mnq_dec2/results_r21 now,0.10,0.53,1.0 0.75
 ONR_OD_K=0.05 python3 -I r21_evals.py rawcheck MNQ_DIR results_mnq_dec2/results_r21 now,0.10,1.0,1.0 0.75
 ONR_OD_K=0.05 python3 -I r21_check.py MNQ_DIR NQ1719_DIR results_mnq_dec2/results_r21
+```
+
+## Website v48: every year of the friend's ONR Morning v1 (Dec 31 2026, night; `site_v48.py` → `results_mnq_dec2/results_site_v48/`, `site_v48/`)
+
+- **New tab, ONR Morning:** what it does each day; every year as a chart and a table; the running total; evaluations, funded accounts and a year of buying by start year; all 192 months; a year to pick, with its days, its months and every trade; how its trades ended; weekdays, sides and ranges; round 70 against your plan, also with a late stop; the six mistakes; the fixed copy's whole code with a Copy button; the last 60 trades with prices; the checks. Your plan stands beside it wherever there is money.
+- **Only on the private website:** the fixed copy's code and the prices of the last 60 trades (`am_code.csv`, `am_recent.csv`). `site_v48.py` writes them into a folder outside this repository.
+- **Research:** round 70. **Indicator:** TradingView took v2.9 without an error when you saved it on Dec 30. **Pictures:** all 13 pages taken again, because every page shows the new tab.
+- **A packed page:** one stored document holds at most 262,144 bytes, and the page is 288,763. `pack()` in `site_v48.py` leaves out what nobody sees, such as line breaks between blocks: 258,363 bytes. In a browser both files give the same page, 3,239 elements and 271,558 characters (`site_v48_same.js`); on v47, 24 page views with and without packing had all 24,195 elements in the same place. The next big page needs room first.
+
+**Checked:** the numbers on the new page against the result files and this README while it is built; 42 page views in the real viewer at three widths, light and dark: no error, nothing empty, nothing wider than the screen; each of the 16 years picked: rows, sums, headings and charts, 0 differ; the last 60 trades
+against the list that the indicator itself keeps, 0 differ; both Copy buttons give the files exactly (82,726 and 46,333 characters); 216 pictures, none broken; after publishing the three page files and 115 data records were read back, 0 differ.
+
+```bash
+cd backtest/onr
+ONR_OD_K=0.05 python3 -I site_v48.py results_mnq_dec2/results_site_v48 site_v48 WORK_DIR FIXED_FILE.pine PRIVATE_DIR     # WORK_DIR as in r70_years.py
+node site_v48_same.js site_v48
 ```
 
 ## Website v47: the numbers with Dec 14 in one contract (Dec 30 2026, night; `site_v47.py` → `results_mnq_dec2/results_site_v47/`, `site_v47/`)

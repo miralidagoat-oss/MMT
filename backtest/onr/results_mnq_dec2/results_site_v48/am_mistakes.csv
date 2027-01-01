@@ -1,0 +1,7 @@
+id,wrong,often,now
+m1,"An alert could get lost: when the stop had to move just before 7:30, the 7:30 message replaced ""MOVE THE STOP TO YOUR ENTRY""","18 of 1,268 times on a 5-minute chart, 1 of 1,269 on a 1-minute chart","Both messages are shown, in the alert and in the panel's top line"
+m2,"Words and code said different things: with the price already back behind your entry, the text said leave the stop, the code got out","117 of 1,498 trades on a 5-minute chart, 19 of 1,497 on a 1-minute chart",The text says what the code and this backtest do: close the trade at the market price
+m3,Good Friday was a normal trading day,"Once a year, next on March 26 2027",It is a closed day
+m4,"It also ran on 2, 3 and 4 minute charts, with other trades","Another 6:35 signal on 407 of 1,961 days, on a 4-minute chart on 853",Only 1 and 5 minutes work. On any other chart it says so and shows no trades
+m5,A balance typed in between the two trades counted the morning's loss twice,With $700 of room the 7:30 order disappeared on 6 of 22 such days,Its settings say when to type: after 1:00 PM
+m6,It didn't notice a late chart,"All the time with TradingView's free data, which is 10 minutes late",The top line and the alerts say how many minutes

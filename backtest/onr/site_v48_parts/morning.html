@@ -1,0 +1,203 @@
+<section class="onr-page" id="morning" role="tabpanel" aria-labelledby="tab-morning" tabindex="-1" hidden>
+<div class="onr-pagehead">
+<h2>ONR Morning v1, your friend's indicator</h2>
+<p>Its own rules on every full trading day from January 3 2011 to December 31 2026. It made money in [[a:years_up|count]] of [[a:years|count]] years. Your own plan made more in [[a:years_behind|count]] of them, so this page changes nothing for you: you still trade what is on <a href="#today">Today</a>. All times are Pacific.</p>
+</div>
+<div class="onr-tiles" id="am-figures" aria-label="ONR Morning v1 in six numbers">
+<div class="onr-tile">
+<span class="onr-tile-label">What its trades made, 16 years</span>
+<span class="onr-tile-value">{{a:total|usd}}</span>
+<span class="onr-tile-sub">{{a:a_year|usd}} in an average year. Your plan: {{a:book_a_year|usd}}</span>
+</div>
+<div class="onr-tile">
+<span class="onr-tile-label">Best year, {{a:best_year|raw}}</span>
+<span class="onr-tile-value">{{a:best_year_usd|usd}}</span>
+<span class="onr-tile-sub">Worst year, {{a:worst_year|raw}}: {{a:worst_year_usd|usd}}. Your plan's worst: {{a:book_worst_year_usd|usd}}</span>
+</div>
+<div class="onr-tile">
+<span class="onr-tile-label">Trades</span>
+<span class="onr-tile-value">{{a:trades|count}}</span>
+<span class="onr-tile-sub">{{a:won_pct|pctf}} won, {{a:even_pct|pctf}} ended about even, {{a:lost_pct|pctf}} lost</span>
+</div>
+<div class="onr-tile">
+<span class="onr-tile-label">Evaluations that pass</span>
+<span class="onr-tile-value">{{a:acc_pass_pct|pctf}}</span>
+<span class="onr-tile-sub">Typically after {{a:acc_pass_days|count}} sessions. Your plan: {{a:book_pass_pct|pctf}}</span>
+</div>
+<div class="onr-tile">
+<span class="onr-tile-label">Funded accounts that pay at least once</span>
+<span class="onr-tile-value">{{a:acc_paid_pct|pctf}}</span>
+<span class="onr-tile-sub">{{a:acc_yours_usd|usd}} to you from an average one. Your plan: {{a:book_paid_pct|pctf}} and {{a:book_yours_usd|usd}}</span>
+</div>
+<div class="onr-tile">
+<span class="onr-tile-label">A year of buying evaluations</span>
+<span class="onr-tile-value">{{a:acc_year_usd|usd}}</span>
+<span class="onr-tile-sub">On average, before tax. {{a:acc_year_loss_pct|pctf}} of such years lose money. Your plan: {{a:book_year_usd|usd}} and {{a:book_year_loss_pct|pctf}}</span>
+</div>
+</div>
+<div class="onr-grid2">
+<div class="onr-panel" id="am-day">
+<h3>What it does each day</h3>
+<p>Evaluations and funded accounts take the same trades. With 1 MNQ at the average range after Dec 31, [[a:t_range|count]] points:</p>
+<ol class="onr-list">
+<li><b>6:35 AM:</b> if the first five minutes moved [[a:t_trigger|count]] points or more, one market order in that direction. Stop [[a:t_stop6|count]] points ([[a:t_stop6_usd|usd]]), take-profit [[a:t_target|count]] points ($500).</li>
+<li><b>[[a:t_even6|count]] points ahead:</b> the stop goes to your entry.</li>
+<li><b>7:30 AM:</b> if no trade is open and the first one didn't reach its take-profit, one stop order a tick outside the first hour's high or low. Stop [[a:t_stop7|count]] points ([[a:t_stop7_usd|usd]]), take-profit [[a:t_target|count]].</li>
+<li><b>10:00 AM:</b> cancel that order if it hasn't filled.</li>
+<li><b>1:00 PM:</b> close what is open. Nothing in the afternoon.</li>
+</ol>
+<p>It never has two trades open, and a day risks $600 at most.</p>
+</div>
+<div class="onr-panel" id="am-read">
+<h3>How to read the money on this page</h3>
+<ul class="onr-list">
+<li><b>One account that starts every day fresh:</b> a funded Lucid 25K with 1 MNQ. The indicator draws its trades the same way. Accounts that can be lost are in <a href="#am-accounts-h">their own table</a>.</li>
+<li><b>Every year at today's prices.</b> A move of 1% was worth [[a:pct_2011|usd]] on one MNQ in 2011 and [[a:pct_2026|usd]] in 2026. So every day is replayed as if the Nasdaq had been at 28,200 that morning.</li>
+<li><b>Real costs:</b> market and stop orders fill 0.75 tick worse, and each contract costs $1.</li>
+<li><b>"Your plan"</b> is your funded Lucid 25K with ONR Book v2.9, counted the same way.</li>
+<li><b>All of it is a backtest,</b> not live trading.</li>
+</ul>
+</div>
+</div>
+<div class="onr-block" id="am-every">
+<h3 id="am-years-h">Every year, 2011 to 2026</h3>
+<figure class="onr-fig" id="fig-am-years">
+<h4>What one funded account's trades made, by year</h4>
+<div class="onr-legend" aria-hidden="true">
+<span class="onr-key"><i class="onr-box-key" data-series-swatch="0"></i>ONR Morning v1</span>
+<span class="onr-key"><i class="onr-box-key" data-series-swatch="1"></i>Your plan</span>
+</div>
+<div class="onr-chart" id="chart-am-years" data-draw="chart-am-years" data-source="am_years"></div>
+</figure>
+<!--T:am_years-->
+<p class="onr-muted">Even: within $15 of nothing, as the indicator counts it; mostly trades stopped at the entry. "As an evaluation": an evaluation that starts every day fresh. It trades more than 1 MNQ when the range is 500 points or less. Deepest drop: the largest fall of the running total from its high, within the year or over all years.</p>
+<figure class="onr-fig" id="fig-am-run">
+<h4>Running total since January 2011</h4>
+<div class="onr-legend" aria-hidden="true">
+<span class="onr-key"><i class="onr-box-key" data-series-swatch="0"></i>ONR Morning v1</span>
+<span class="onr-key"><i class="onr-box-key" data-series-swatch="1"></i>Your plan</span>
+</div>
+<div class="onr-chart onr-tall" id="chart-am-run" data-draw="chart-am-run" data-source="am_days"></div>
+</figure>
+<p><b>Its worst stretch:</b> the running total fell [[a:drop_usd|usd]] from [[a:drop_from|date]] to [[a:drop_to|date]] and was back on [[a:drop_back|date]]. Your plan's deepest fall is as big, [[a:book_drop_usd|usd]].</p>
+</div>
+<div class="onr-block" id="am-accounts">
+<h3 id="am-accounts-h">Whole accounts, by the year they started</h3>
+<p>One evaluation and one funded account were started on every session and followed to their end. "A year of buying" is your pace: one evaluation every 7 sessions, at most 19, five accounts open, 252 sessions, 90% of the payouts.</p>
+<div class="onr-grid2">
+<figure class="onr-fig" id="fig-am-pass">
+<h4>Evaluations that pass</h4>
+<div class="onr-chart" id="chart-am-pass" data-draw="chart-am-pass" data-source="am_accounts"></div>
+</figure>
+<figure class="onr-fig" id="fig-am-paid">
+<h4>Funded accounts that pay at least once</h4>
+<div class="onr-chart" id="chart-am-paid" data-draw="chart-am-paid" data-source="am_accounts"></div>
+</figure>
+</div>
+<!--T:am_accounts-->
+<p class="onr-muted">Averages, before tax. 2026 counts starts until Oct 26, because later accounts aren't all over yet, and no full year has passed since.</p>
+</div>
+<div class="onr-block" id="am-month">
+<h3 id="am-months-h">Every month</h3>
+<figure class="onr-fig" id="fig-am-heat">
+<h4>What one funded account's trades made, by month</h4>
+<div class="onr-legend" aria-hidden="true">
+<span class="onr-key"><i class="onr-box-key" data-series-swatch="0"></i>Profit, stronger is bigger</span>
+<span class="onr-key"><i class="onr-box-key onr-bad-bg"></i>Loss, stronger is bigger</span>
+</div>
+<div class="onr-chart" id="chart-am-heat" data-draw="chart-am-heat" data-source="am_months"></div>
+</figure>
+<p>[[a:months_up_pct|pct]] of the [[a:months|count]] months made money. Best month: [[a:best_month_usd|usd]] in {{a:best_month_name|raw}}. Worst: [[a:worst_month_usd|usd]] in {{a:worst_month_name|raw}}.</p>
+<details class="onr-details" id="am-months-list">
+<summary>Every month's numbers</summary>
+<!--T:am_months-->
+</details>
+</div>
+<div class="onr-block" id="am-pick-year">
+<h3 id="am-pick-h">Pick a year: every day and every trade</h3>
+<label class="onr-pick" for="am-pick">Year <select class="dash-select" id="am-pick">@YEARS@</select></label>
+<figure class="onr-fig" id="fig-am-pick-days">
+<h4><span data-draw="am-year">—</span>, day by day</h4>
+<div class="onr-legend" aria-hidden="true">
+<span class="onr-key"><i class="onr-box-key" data-series-swatch="0"></i>ONR Morning v1</span>
+<span class="onr-key"><i class="onr-box-key" data-series-swatch="1"></i>Your plan</span>
+</div>
+<div class="onr-chart onr-tall" id="chart-am-pick-days" data-draw="chart-am-pick-days" data-source="am_days"></div>
+</figure>
+<figure class="onr-fig" id="fig-am-pick-months">
+<h4><span data-draw="am-year">—</span>, month by month</h4>
+<div class="onr-chart" id="chart-am-pick-months" data-draw="chart-am-pick-months" data-source="am_months"></div>
+</figure>
+<h4 id="am-trades-h">Every trade of <span data-draw="am-year">—</span></h4>
+<div class="onr-tablewrap onr-scroll">
+<table class="onr-table" data-source="am_trades" data-row-key="id" aria-labelledby="am-trades-h">
+<thead><tr><th data-field="date">Date</th><th data-field="trade">Trade</th><th data-field="side">Side</th><th data-field="funded_usd">Funded, 1 MNQ</th><th data-field="ended" class="onr-left">How it ended</th><th data-field="time_in">In</th><th data-field="time_out">Out</th><th data-field="eval_usd">Evaluation</th><th data-field="eval_mnq">MNQ</th><th data-field="eval_ended" class="onr-left">How it ended</th></tr></thead>
+<tbody data-draw="am-pick-rows"></tbody>
+</table>
+</div>
+<p class="onr-muted">Times are when the minute ended. From Nov 23 2026 on they are in steps of 5 minutes.</p>
+</div>
+<div class="onr-block" id="am-kinds">
+<h3 id="am-types-h">How its trades ended</h3>
+<!--T:am_types-->
+<h3 id="am-splits-h">On which days it makes its money</h3>
+<!--T:am_splits-->
+<ul class="onr-list">
+<li><b>Streaks:</b> at most [[a:lost_row|count]] lost trades in a row and [[a:won_row|count]] won ones, the even ones left out.</li>
+<li><b>Days:</b> [[a:days_up_pct|pct]] made money, [[a:days_100_pct|pct]] made the $100 that Lucid counts, [[a:days_bad_pct|pct]] lost $300 or more. The worst day lost $600, the best made $499.</li>
+<li><b>Don't pick days or sides by this table.</b> The differences between weekdays, and between buying and selling, are small enough to be luck.</li>
+</ul>
+</div>
+<div class="onr-block" id="am-against">
+<h3 id="am-compare-h">Against your plan</h3>
+<p>One year at your pace, on average before tax, on 2,000 reshuffled histories of each period (round 70). "A quarter gone" means with a quarter of both plans' edge taken away.</p>
+<!--T:am_compare-->
+<ul class="onr-list">
+<li><b>The funded accounts make the difference.</b> Your second contract and your open end catch the big days; its take-profit stops at $500. An average funded day since Dec 2019 made $55 with your plan and $32 with this one.</li>
+<li><b>In evaluations the two are about even.</b></li>
+<li><b>You don't need the 3:10 PM trade to stay ahead.</b> Without it your plan made [[a:no310_early|usd]] in the first period and [[a:no310_late|usd]] in the second.</li>
+<li><b>Your friend's Claude found the same order</b> with its own test on Dec 30.</li>
+</ul>
+<h4 id="am-late-h">If you move the stop to your entry late</h4>
+<!--T:am_late-->
+<p class="onr-muted">The same average year. Yours loses less, because its trailing stop runs on the platform by itself.</p>
+</div>
+<div class="onr-block" id="am-fixed">
+<h3 id="am-mistakes-h">Six mistakes in v1, and a copy without them</h3>
+<!--T:am_mistakes-->
+<div class="onr-panel" id="am-install">
+<h4>The fixed copy</h4>
+<p>It makes the same trades as v1; only these six things changed. It isn't your plan. If you want to look at it, put it on a second chart:</p>
+<ol class="onr-list">
+<li><b>Open NQ1! or MNQ1!,</b> 1 or 5 minutes, with the 24-hour session (ETH).</li>
+<li><b>Press "Copy the code",</b> make a new indicator in the Pine Editor, delete everything in it and paste.</li>
+<li><b>Look at the last line.</b> It has to say "end of ONR Morning v1 fixed".</li>
+<li><b>Save it and press "Add to chart".</b></li>
+<li><b>Type in the accounts</b> in its settings: type, balance, max loss level and, for evaluations, the best day.</li>
+</ol>
+<p><b>Two things I can't promise:</b> TradingView's own compiler only runs inside TradingView, so if it shows a red line, send me its text. And your friend's Claude says that its own v1.1 fixes the same six. I haven't seen that version.</p>
+</div>
+<p><button type="button" class="onr-tab" id="am-code-copy">Copy the code</button> <span data-draw="am-code-said" data-source="am_code" role="status">—</span></p>
+<pre class="onr-code" id="am-code-box" data-draw="am-code" data-source="am_code" tabindex="0" aria-label="The fixed copy's code"></pre>
+<p class="onr-muted">[[a:code_lines|count]] lines, [[a:code_chars|count]] characters.</p>
+</div>
+<details class="onr-details" id="am-last">
+<summary id="am-recent-h">The last 60 trades with the prices on your chart</summary>
+<div class="onr-block">
+<p class="onr-muted">For comparing with the indicator's own list: a fresh account, real Nasdaq futures prices on a 5-minute chart, no slippage, $1.34 commission. MNQ can be a tick or two off.</p>
+<!--T:am_recent-->
+</div>
+</details>
+<div class="onr-panel" id="am-checked">
+<h3>How this was checked</h3>
+<ul class="onr-list">
+<li><b>Every trade since 2011:</b> the indicator's own code ran bar by bar. 4,201 trades against a second calculation of its rules, none differs in side, price, minute or ending.</li>
+<li><b>Random accounts:</b> 46,534 trades, no day differs. The fixed copy gives the same.</li>
+<li><b>Its panel:</b> 7,164 random accounts at 6:35 and 7:30 AM, every word and number against a second calculation. None differs.</li>
+<li><b>The six fixes:</b> each mistake tried again, 58 checks. None failed.</li>
+<li><b>Whole accounts:</b> 360 evaluations, 360 funded accounts and 120 years of buying calculated twice. None differs.</li>
+<li><b>19 mistakes planted on purpose,</b> one at a time: every one was noticed.</li>
+<li><b>Prices:</b> a price feed until Nov 23 2018, then Nasdaq futures, in 1-minute bars until Nov 20 2026 and 5-minute bars after that.</li>
+</ul>
+</div>
+</section>

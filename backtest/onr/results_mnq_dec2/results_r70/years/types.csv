@@ -1,0 +1,11 @@
+id,trade,ended,trades,share_pct,average_usd,total_usd
+6:35 take-profit,6:35 AM,take-profit,386,13.6,499.0,192614.0
+6:35 stop that followed,6:35 AM,stop that followed,134,4.7,93.11,12476.48
+6:35 closed at 1:00 PM,6:35 AM,closed at 1:00 PM,171,6.0,108.46,18547.08
+6:35 stop at the entry,6:35 AM,stop at the entry,1753,61.7,-1.79,-3137.01
+6:35 stop,6:35 AM,stop,398,14.0,-383.63,-152686.59
+6:35 all,6:35 AM,all of them,2842,100.0,23.86,67813.95
+7:30 take-profit,7:30 AM,take-profit,437,27.2,367.42,160561.5
+7:30 closed at 1:00 PM,7:30 AM,closed at 1:00 PM,387,24.1,90.63,35073.03
+7:30 stop,7:30 AM,stop,785,48.8,-194.02,-152304.46
+7:30 all,7:30 AM,all of them,1609,100.0,26.93,43330.07

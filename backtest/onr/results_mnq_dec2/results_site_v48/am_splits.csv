@@ -1,0 +1,15 @@
+id,kind,label,days,trades,won_pct,even_pct,lost_pct,trade_usd,day_usd,bad_days_pct,total_usd
+Day of the week: Monday,Day of the week,Monday,749,827,30.6,44.3,25.2,31,34,8.9,25646
+Day of the week: Tuesday,Day of the week,Tuesday,822,895,29.9,40.3,29.7,31,33,8.4,27418
+Day of the week: Wednesday,Day of the week,Wednesday,819,919,28.8,39.3,31.9,18,21,9.0,16923
+Day of the week: Thursday,Day of the week,Thursday,804,913,29.6,38.4,32.0,20,23,10.8,18344
+Day of the week: Friday,Day of the week,Friday,789,897,31.5,39.9,28.5,25,29,10.8,22812
+Direction: Bought,Direction,Bought,,2313,32.1,40.2,27.7,30,,,68344
+Direction: Sold,Direction,Sold,,2138,27.9,40.6,31.5,20,,,42800
+Average day range at the time: under 300 points,Average day range at the time,under 300 points,1394,1573,28.9,42.3,28.7,23,26,0.9,35898
+Average day range at the time: 300 to 400,Average day range at the time,300 to 400,1166,1293,29.5,39.8,30.8,22,24,10.4,28146
+Average day range at the time: 400 to 500,Average day range at the time,400 to 500,570,643,27.4,42.1,30.5,18,20,10.9,11576
+"Average day range at the time: 500 to 600, as now",Average day range at the time,"500 to 600, as now",350,387,33.6,38.2,28.2,45,49,10.6,17268
+Average day range at the time: over 600,Average day range at the time,over 600,503,555,35.5,35.7,28.8,33,36,29.8,18255
+Kind of day: with a 6:35 trade,Kind of day,with a 6:35 trade,2842,3623,26.6,49.0,24.4,24,30,11.6,86599
+Kind of day: without one,Kind of day,without one,1141,828,45.4,2.7,51.9,30,22,4.6,24545

@@ -1,0 +1,7 @@
+id,late,am_early_usd,am_late_usd,book_early_usd,book_late_usd
+l0,at once,4521,5832,7142,7911
+l1,1 minute late,4416,6733,7120,7881
+l2,2 minutes late,4445,6472,6964,7808
+l3,5 minutes late,3339,5236,6508,7675
+l4,10 minutes late,1938,5439,6101,7411
+l5,never,2393,4098,5306,6782

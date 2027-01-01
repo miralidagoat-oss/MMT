@@ -1,0 +1,13 @@
+ONR Morning v1, every year (r70_years.py)
+part 0/4: 996 days 2011-01-03 to 2026-12-29, 2130 trades in two ways, 0 days differ from the fast version
+part 1/4: 996 days 2011-01-04 to 2026-12-30, 2156 trades in two ways, 0 days differ from the fast version
+part 2/4: 996 days 2011-01-05 to 2026-12-31, 2185 trades in two ways, 0 days differ from the fast version
+part 3/4: 995 days 2011-01-06 to 2026-12-28, 2181 trades in two ways, 0 days differ from the fast version
+part 0/4: 1113 of 4201 trades at the file's own prices against the friend's own code, 0 differ
+part 1/4: 1164 of 4201 trades at the file's own prices against the friend's own code, 0 differ
+part 2/4: 1261 of 4201 trades at the file's own prices against the friend's own code, 0 differ
+part 3/4: 663 of 4201 trades at the file's own prices against the friend's own code, 0 differ
+part 0/4: 96 evaluations, 96 funded accounts and 32 years of buying in plain Python, 0 differ
+part 1/4: 88 evaluations, 88 funded accounts and 24 years of buying in plain Python, 0 differ
+part 2/4: 88 evaluations, 88 funded accounts and 32 years of buying in plain Python, 0 differ
+part 3/4: 88 evaluations, 88 funded accounts and 32 years of buying in plain Python, 0 differ

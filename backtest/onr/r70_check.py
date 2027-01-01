@@ -20,10 +20,11 @@ FEE = 1.34                                         # what the friend's code take
 lower, upper = lambda x: math.floor(x * 4 + 4e-6) / 4, lambda x: math.ceil(x * 4 - 4e-6) / 4                               # noqa: E731
 
 
-def plain_day(s, room, pnl, best, ev, slip, fee, deep=None, late=None, trail=0):
+def plain_day(s, room, pnl, best, ev, slip, fee, deep=None, late=None, trail=0, when=None):
     """[(6:35 or 7:30, side, contracts, entry, exit, why)] and the day's $: the rules of the header of the friend's file, for one account. s: r69_check.Session; fee: $ a contract that the day pays;
-    deep: a list that takes the day's worst open result of every bar; late: somebody moves the stop to the entry by hand, so many minutes after the price got there and only while it is ahead of the entry (None: as the friend's code does it); trail: 0 every bar, 1 never, 2 at 7:30 and 10:00 only"""
-    deep = [] if deep is None else deep
+    deep: a list that takes the day's worst open result of every bar; late: somebody moves the stop to the entry by hand, so many minutes after the price got there and only while it is ahead of the entry (None: as the friend's code does it); trail: 0 every bar, 1 never, 2 at 7:30 and 10:00 only;
+    when: a list that takes each trade's (minute in, minute out, stop and target in points, its stop had been moved to the entry, its stop had followed past the entry), minutes since 18:00 New York time at the end of the bar"""
+    deep, when = [] if deep is None else deep, [] if when is None else when
     need = max(1250.0, best / 0.4)
     if s.half or math.isnan(s.R) or s.i935 is None or room < (50 if ev else 75) or ev and pnl >= need:
         return [], 0.0
@@ -36,8 +37,9 @@ def plain_day(s, room, pnl, best, ev, slip, fee, deep=None, late=None, trail=0):
         n = max(1, min(size, math.floor(left / (20 + FEE))))
         return n, lower(min(share * s.R, (left - n * FEE) / (2 * n))), upper(want / (2 * n))
 
-    def book(what, side, n, one, px, why):
+    def book(what, side, n, one, px, why, t0, t1, stop, take, moved=False, past=False):
         trades.append((what, side, n, one, px, why))
+        when.append((t0, t1, stop, take, moved, past))
         return n * (2 * (px - one) * side - fee)
 
     if s.move:
@@ -54,7 +56,7 @@ def plain_day(s, room, pnl, best, ev, slip, fee, deep=None, late=None, trail=0):
                 elif (good - (one + side * take)) * side >= 0.25:
                     end, more = (one + side * take, "target"), False
                 if end:
-                    flat = s.m[j] <= 990
+                    flat, out = s.m[j] <= 990, s.m[j]
                     break
                 top = side * max(side * top, side * good)
                 there = (top - one) * side >= upper(0.1 * s.R) - 1e-6
@@ -64,8 +66,8 @@ def plain_day(s, room, pnl, best, ev, slip, fee, deep=None, late=None, trail=0):
                     line = side * max(side * line, side * one, *([side * (top - side * 0.5 * s.R)] if trail == 0 or trail == 2 and s.m[j] in (990, 1140) else []))
                 deep.append(n * (2 * (bad - one) * side - fee))
             if not end:
-                end, flat = (s.c[bars[-1]] - side * slip, "close"), False
-            made += book("6:35", side, n, one, *end)
+                end, flat, out = (s.c[bars[-1]] - side * slip, "close"), False, s.m[bars[-1]]
+            made += book("6:35", side, n, one, *end, 935, out, stop, take, safe, (line - one) * side > 1e-6)
             deep.append(made)
     if not (flat and more) or s.top is None:
         return trades, made
@@ -86,19 +88,19 @@ def plain_day(s, room, pnl, best, ev, slip, fee, deep=None, late=None, trail=0):
         if one is None:
             if s.m[j] > 1140 or (good - level) * side < 0:
                 continue
-            one = side * max(side * level, side * s.o[j]) + side * slip
+            one, into = side * max(side * level, side * s.o[j]) + side * slip, s.m[j]
             if (bad - (one - side * stop)) * side <= 0:
-                return trades, made + book("7:30", side, n, one, one - side * (stop + slip), "stop")
+                return trades, made + book("7:30", side, n, one, one - side * (stop + slip), "stop", into, into, stop, take)
             deep.append(made + n * (2 * (bad - one) * side - fee))
             continue
         line = one - side * stop
         if (bad - line) * side <= 0:
-            return trades, made + book("7:30", side, n, one, (s.o[j] if (s.o[j] - line) * side <= 0 else line) - side * slip, "stop")
+            return trades, made + book("7:30", side, n, one, (s.o[j] if (s.o[j] - line) * side <= 0 else line) - side * slip, "stop", into, s.m[j], stop, take)
         if (good - (one + side * take)) * side >= 0.25:
-            return trades, made + book("7:30", side, n, one, one + side * take, "target")
+            return trades, made + book("7:30", side, n, one, one + side * take, "target", into, s.m[j], stop, take)
         deep.append(made + n * (2 * (bad - one) * side - fee))
     if one is not None:
-        made += book("7:30", side, n, one, s.c[bars[-1]] - side * slip, "close")
+        made += book("7:30", side, n, one, s.c[bars[-1]] - side * slip, "close", into, s.m[bars[-1]], stop, take)
     return trades, made
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Pictures page of the website (Dec 22 2026, for site v44 since Dec 23, for v45 and v46 since Dec 30): makes the uploads out of the screenshots and writes site_v44_parts/pictures.csv.
+"""The Pictures page of the website (Dec 22 2026, for site v44 since Dec 23, for v45 and v46 since Dec 30, for v48 since Dec 31): makes the uploads out of the screenshots and writes site_v44_parts/pictures.csv.
 
 usage: python3 -I site_pictures.py make SHOTS_DIR UPLOAD_DIR
        python3 -I site_pictures.py list UPLOAD_DIR IDS.json "Dec 23 2026" OUT.csv [OLD.csv]      (OLD.csv: the list before; pages without new pictures keep theirs)
@@ -43,7 +43,8 @@ def make(src, dst):
 
 
 def listing(dst, ids, taken, out, old=None):
-    import site_v44 as S
+    import site_v48
+    S = site_v48.V44                                       # the pages, the new one among them
     sizes, ids = json.load(open(os.path.join(dst, "sizes.json"))), json.load(open(ids))
     names, rows = dict(S.TABS), []
     before = list(csv.DictReader(open(old, encoding="utf-8"))) if old else []

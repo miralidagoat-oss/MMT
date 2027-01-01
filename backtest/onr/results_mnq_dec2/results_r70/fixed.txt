@@ -1,0 +1,82 @@
+The fixed copy of ONR Morning v1 (r70_flaws.py fixed and panel, r70_check.py pine, r70_years.py code): the same trades as v1, and every mistake tried again
+part 0/4, 5-minute bars: 7,723 trades of 16 accounts (fresh and random) against the fixed copy's code, 0 days differ
+part 1/4, 5-minute bars: 7,857 trades of 16 accounts (fresh and random) against the fixed copy's code, 0 days differ
+part 2/4, 5-minute bars: 6,857 trades of 16 accounts (fresh and random) against the fixed copy's code, 0 days differ
+part 3/4, 5-minute bars: 6,813 trades of 16 accounts (fresh and random) against the fixed copy's code, 0 days differ
+part 0/4, 1-minute bars: 4,303 trades of 8 accounts (fresh and random) against the fixed copy's code, 0 days differ
+part 1/4, 1-minute bars: 4,536 trades of 8 accounts (fresh and random) against the fixed copy's code, 0 days differ
+part 2/4, 1-minute bars: 3,936 trades of 8 accounts (fresh and random) against the fixed copy's code, 0 days differ
+part 3/4, 1-minute bars: 4,509 trades of 8 accounts (fresh and random) against the fixed copy's code, 0 days differ
+part 0/4: 1113 of 4201 trades at the prices of the day against the fixed copy's code, 0 differ
+part 1/4: 1164 of 4201 trades at the prices of the day against the fixed copy's code, 0 differ
+part 2/4: 1261 of 4201 trades at the prices of the day against the fixed copy's code, 0 differ
+part 3/4: 663 of 4201 trades at the prices of the day against the fixed copy's code, 0 differ
+
+ok   1-minute chart, part 0/4: the stop goes to the entry 312 times, the alert says so every time; on 1 bars together with the 7:30 or 10:00 message
+ok      the words after it are the new ones, 1439 alerts
+ok      2019-12-19T10:29: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 10317.75\nStill in the 6:35 trade: no 7:30 order today'
+ok   5-minute chart, part 0/4: the stop goes to the entry 311 times, the alert says so every time; on 5 bars together with the 7:30 or 10:00 message
+ok      the words after it are the new ones, 1435 alerts
+ok      2019-12-19T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 10317.75\nStill in the 6:35 trade: no 7:30 order today'
+ok      2019-11-06T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 9823.50\nStill in the 6:35 trade: no 7:30 order today'
+ok      2019-06-12T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 8991.25\nStill in the 6:35 trade: no 7:30 order today'
+ok      2020-10-14T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 14568.25\nStill in the 6:35 trade: no 7:30 order today'
+ok      2019-10-07T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 9293.50\nStill in the 6:35 trade: no 7:30 order today'
+ok   7667 days 2011 to 2031: 2433 without trades (weekends, holidays, half days, 21 Good Fridays), 0 differ from this book's calendar
+ok      2027-03-25T19:00: Next trade: Monday 6:35 AM
+ok      2027-03-26T08:00: Next trade: Monday 6:35 AM
+ok      2026-12-31T19:00: Next trade: Monday 6:35 AM
+ok      2027-01-04T08:00: Next trade: 6:35 AM
+ok   2-minute chart: 0 trades, 0 alerts, the panel says: Use a 1 or 5 minute chart. On this one no trades are shown
+ok   3-minute chart: 0 trades, 0 alerts, the panel says: Use a 1 or 5 minute chart. On this one no trades are shown
+ok   4-minute chart: 0 trades, 0 alerts, the panel says: Use a 1 or 5 minute chart. On this one no trades are shown
+ok   10-minute chart: 0 trades, 0 alerts, the panel says: Use a 1 or 5 minute chart. On this one no trades are shown
+ok   15-minute chart: 0 trades, 0 alerts, the panel says: Use a 1 or 5 minute chart. On this one no trades are shown
+ok   30-minute chart: 0 trades, 0 alerts, the panel says: Use a 1 or 5 minute chart. On this one no trades are shown
+ok   2 seconds after 6:35 the bar arrives: '6:35 TRADE: SELL, the same on every account'; the alert ends with 'Funded 1: SELL 1 MNQ now, stop 28313.00 (265.25 pts), target 27797.75 '
+ok   65 seconds after 6:35 the bar arrives: '6:35 TRADE: SELL, the same on every account'; the alert ends with 'Funded 1: SELL 1 MNQ now, stop 28313.00 (265.25 pts), target 27797.75 '
+ok   125 seconds after 6:35 the bar arrives: 'THE CHART IS LATE, at least 2 minutes. Look at the live price before you act\n6:35 TRADE: SELL, the same on every account'; the alert ends with 'THIS CHART IS 2 MINUTES LATE. Look at the live price before you act'
+ok   603 seconds after 6:35 the bar arrives: 'THE CHART IS LATE, at least 10 minutes. Look at the live price before you act\n6:35 TRADE: SELL, the same on every account'; the alert ends with 'THIS CHART IS 10 MINUTES LATE. Look at the live price before you act'
+ok      2026-12-30T09:37, prices 0 minutes old: '6:35 TRADE: SELL, the same on every account'
+ok      2026-12-30T11:02, prices 0 minutes old: 'MOVE THE STOP TO YOUR ENTRY, 28047.75'
+ok      2026-12-30T11:02, prices 10 minutes old: 'THE CHART IS LATE, at least 7 minutes. Look at the live price before you act'
+ok      2026-12-30T17:30, prices 0 minutes old: 'Done for today. Type the new balances in the settings'
+ok      2026-12-31T20:00, prices 0 minutes old: 'Done for today. Type the new balances in the settings'
+ok      2027-01-01T10:00, prices 0 minutes old: 'Done for today. Type the new balances in the settings'
+ok      2026-11-27T12:00, prices 0 minutes old: 'Half day: no trades today'
+ok   the six accounts' tooltips say when to type the balances
+part 0/4: 0 of 33 checks failed
+ok   1-minute chart, part 1/4: the stop goes to the entry 309 times, the alert says so every time; on 0 bars together with the 7:30 or 10:00 message
+ok      the words after it are the new ones, 1453 alerts
+ok   5-minute chart, part 1/4: the stop goes to the entry 310 times, the alert says so every time; on 3 bars together with the 7:30 or 10:00 message
+ok      the words after it are the new ones, 1453 alerts
+ok      2021-06-15T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 17011.50\nStill in the 6:35 trade: no 7:30 order today'
+ok      2022-04-11T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 17026.50\nStill in the 6:35 trade: no 7:30 order today'
+ok      2022-08-31T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 14924.50\nStill in the 6:35 trade: no 7:30 order today'
+part 1/4: 0 of 7 checks failed
+ok   1-minute chart, part 2/4: the stop goes to the entry 317 times, the alert says so every time; on 0 bars together with the 7:30 or 10:00 message
+ok      the words after it are the new ones, 1457 alerts
+ok   5-minute chart, part 2/4: the stop goes to the entry 317 times, the alert says so every time; on 5 bars together with the 7:30 or 10:00 message
+ok      the words after it are the new ones, 1459 alerts
+ok      2023-01-30T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 14286.25\nStill in the 6:35 trade: no 7:30 order today'
+ok      2024-08-12T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 20496.25\nStill in the 6:35 trade: no 7:30 order today'
+ok      2024-10-07T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 21858.50\nStill in the 6:35 trade: no 7:30 order today'
+ok      2024-05-21T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 20824.25\nStill in the 6:35 trade: no 7:30 order today'
+ok      2024-06-10T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 21163.00\nStill in the 6:35 trade: no 7:30 order today'
+part 2/4: 0 of 9 checks failed
+ok   1-minute chart, part 3/4: the stop goes to the entry 331 times, the alert says so every time; on 0 bars together with the 7:30 or 10:00 message
+ok      the words after it are the new ones, 1449 alerts
+ok   5-minute chart, part 3/4: the stop goes to the entry 328 times, the alert says so every time; on 5 bars together with the 7:30 or 10:00 message
+ok      the words after it are the new ones, 1442 alerts
+ok      2024-12-09T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 23419.00\nStill in the 6:35 trade: no 7:30 order today'
+ok      2025-01-24T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 23566.00\nStill in the 6:35 trade: no 7:30 order today'
+ok      2025-04-17T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 19502.00\nStill in the 6:35 trade: no 7:30 order today'
+ok      2025-10-22T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 26145.00\nStill in the 6:35 trade: no 7:30 order today'
+ok      2026-10-07T10:25: the top line has both: 'MOVE THE STOP TO YOUR ENTRY, 31256.25\nStill in the 6:35 trade: no 7:30 order today'
+part 3/4: 0 of 9 checks failed
+
+part 0/4: 1800 accounts on the panel at 6:35 and 7:30, 0 differ; {'TAKE': 591, 'Done': 126, 'IN': 175, 'Nothing': 251, 'ORDER': 541, 'NO': 108, 'PASSED': 8}
+part 1/4: 1788 accounts on the panel at 6:35 and 7:30, 0 differ; {'Nothing': 166, 'ORDER': 499, 'TAKE': 663, 'Done': 149, 'NO': 130, 'IN': 181}
+part 2/4: 1776 accounts on the panel at 6:35 and 7:30, 0 differ; {'Nothing': 219, 'ORDER': 558, 'TAKE': 605, 'Done': 154, 'NO': 122, 'IN': 112, 'PASSED': 6}
+part 3/4: 1800 accounts on the panel at 6:35 and 7:30, 0 differ; {'TAKE': 621, 'IN': 156, 'Done': 169, 'NO': 110, 'ORDER': 517, 'Nothing': 221, 'PASSED': 6}
+Seven mistakes planted in the panel, one at a time: all noticed

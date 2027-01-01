@@ -481,7 +481,7 @@ SIMPLE = {"math.max": "max", "math.min": "min", "math.abs": "abs", "math.sqrt": 
           "array.get": "R.aget", "array.set": "R.aset", "array.avg": "R.aavg", "color.new": "R.colnew", "box.new": "R.boxnew", "line.new": "R.linenew", "label.new": "R.labelnew", "box.set_right": "R.setright",
           "line.set_x2": "R.setx2", "table.new": "R.tablenew", "table.cell": "R.cell", "table.merge_cells": "R.merge", "table.clear": "R.clear", "alert": "R.alert", "alertcondition": "R.acond",
           "plot": "R.plot", "indicator": "R.indicator", "str.split": "R.split", "str.length": "len", "str.contains": "R.contains", "ticker.modify": "R.modify", "input.string": "R.in_string", "input.float": "R.in_float", "input.int": "R.in_int", "input.bool": "R.in_bool", "input.symbol": "R.in_symbol"}
-VALUES = {"timeframe.isminutes": "True", "timeframe.multiplier": "R.tf", "syminfo.tickerid": "'CHART'", "syminfo.ticker": "R.ticker", "barstate.islast": "R.last", "barstate.isconfirmed": "R.confirmed", "timenow": "R.now", "barstate.isfirst": "(i == 0)", "format.mintick": "'mintick'",
+VALUES = {"timeframe.isminutes": "True", "timeframe.multiplier": "R.tf", "syminfo.tickerid": "'CHART'", "syminfo.ticker": "R.ticker", "barstate.islast": "R.last", "barstate.isconfirmed": "R.confirmed", "timenow": "R.now", "barstate.isfirst": "(i == 0)", "barstate.isrealtime": "R.realtime", "format.mintick": "'mintick'",
           "alert.freq_once_per_bar_close": "'bar'", "barmerge.lookahead_on": "'on'", "backadjustment.on": "'on'", "dayofweek.sunday": "1", "dayofweek.monday": "2", "dayofweek.tuesday": "3", "dayofweek.wednesday": "4",
           "dayofweek.thursday": "5", "dayofweek.friday": "6", "dayofweek.saturday": "7"}
 WORDS = {"display": "none pane all status_line price_scale data_window", "color": "white gray red lime yellow orange aqua navy purple green blue teal silver black maroon olive fuchsia", "size": "tiny small normal large huge auto",
@@ -582,7 +582,7 @@ class Gen:
         if k == "attr":
             n = self.dotted(a)
             if n in VALUES:
-                return "string" if VALUES[n].startswith("'") else "bool" if n in ("timeframe.isminutes", "barstate.islast", "barstate.isconfirmed", "barstate.isfirst") else "int"
+                return "string" if VALUES[n].startswith("'") else "bool" if n in ("timeframe.isminutes", "barstate.islast", "barstate.isconfirmed", "barstate.isfirst", "barstate.isrealtime") else "int"
             if n and n.split(".")[0] in WORDS and n.split(".")[1] in WORDS[n.split(".")[0]].split() and self.lookup(n.split(".")[0]) is None:
                 return "color" if n.startswith("color.") else "string"
             t = self.typ(a[1], no)
@@ -984,6 +984,7 @@ class Runtime:
         self.last, self.now, self.ticker = False, 0, bars.ticker
         self.want_last = last
         self.running, self.confirmed = running, True      # running: the chart's last bar has not closed yet
+        self.realtime = False                             # the last bar of a run with a clock (now) is a live one
         self.secarr, self.i = [], -1
         for k in ("string", "float", "int", "bool", "symbol"):
             setattr(self, "in_" + k, self.once(make_input(W, k)))
@@ -1008,6 +1009,7 @@ class Runtime:
         self.i = i
         self.last = self.want_last and i == self.n - 1
         self.confirmed = not (self.running and i == self.n - 1)
+        self.realtime = i == self.n - 1 and self.W.now is not None
         self.now = self.W.now if self.W.now is not None else B.time_close
 
     def secval(self, k):
