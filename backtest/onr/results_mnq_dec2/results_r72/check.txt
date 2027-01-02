@@ -1,0 +1,5 @@
+part 0/4: 990 days order by order, four results each, 0 differ
+part 1/4: 990 days order by order, four results each, 0 differ
+part 2/4: 989 days order by order, four results each, 0 differ
+part 3/4: 989 days order by order, four results each, 0 differ
+3958 sessions; 70 printed lines of numbers made again with plain loops, 0 differ

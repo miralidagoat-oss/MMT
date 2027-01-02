@@ -1,0 +1,128 @@
+part 0/4 2011-13, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 0/4 2011-13, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 0/4 2011-13, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 0/4 2011-13, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 0/4 2014-19, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 0/4 2014-19, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 0/4 2014-19, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 0/4 2014-19, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 0/4 Dec 2019 - Nov 2022, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 0/4 Dec 2019 - Nov 2022, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 0/4 Dec 2019 - Nov 2022, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 0/4 Dec 2019 - Nov 2022, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 0/4 Dec 2022 - Nov 2026, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 0/4 Dec 2022 - Nov 2026, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 0/4 Dec 2022 - Nov 2026, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 0/4 Dec 2022 - Nov 2026, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 1/4 2011-13, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 1/4 2011-13, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 1/4 2011-13, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 1/4 2011-13, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 1/4 2014-19, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 1/4 2014-19, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 1/4 2014-19, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 1/4 2014-19, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 1/4 Dec 2019 - Nov 2022, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 1/4 Dec 2019 - Nov 2022, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 1/4 Dec 2019 - Nov 2022, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 1/4 Dec 2019 - Nov 2022, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 1/4 Dec 2022 - Nov 2026, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 1/4 Dec 2022 - Nov 2026, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 1/4 Dec 2022 - Nov 2026, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 1/4 Dec 2022 - Nov 2026, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 2/4 2011-13, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 2/4 2011-13, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 2/4 2011-13, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 2/4 2011-13, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 2/4 2014-19, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 2/4 2014-19, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 2/4 2014-19, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 2/4 2014-19, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 2/4 Dec 2019 - Nov 2022, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 2/4 Dec 2019 - Nov 2022, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 2/4 Dec 2019 - Nov 2022, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 2/4 Dec 2019 - Nov 2022, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 2/4 Dec 2022 - Nov 2026, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 2/4 Dec 2022 - Nov 2026, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 2/4 Dec 2022 - Nov 2026, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 2/4 Dec 2022 - Nov 2026, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 3/4 2011-13, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 3/4 2011-13, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 3/4 2011-13, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 3/4 2011-13, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 3/4 2014-19, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 3/4 2014-19, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 3/4 2014-19, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 3/4 2014-19, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 3/4 Dec 2019 - Nov 2022, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 3/4 Dec 2019 - Nov 2022, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 3/4 Dec 2019 - Nov 2022, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 3/4 Dec 2019 - Nov 2022, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 3/4 Dec 2022 - Nov 2026, normal plan, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 3/4 Dec 2022 - Nov 2026, BUSY DAY, rest above VXN 26: 8 whole years in plain Python, 0 differ
+part 3/4 Dec 2022 - Nov 2026, normal plan, trades always: 8 whole years in plain Python, 0 differ
+part 3/4 Dec 2022 - Nov 2026, BUSY DAY, trades always: 8 whole years in plain Python, 0 differ
+part 0/4 2011-13, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 0/4 2011-13, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 0/4 2011-13, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 0/4 2011-13, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 0/4 2014-19, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 0/4 2014-19, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 0/4 2014-19, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 0/4 2014-19, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 0/4 Dec 2019 - Nov 2022, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 0/4 Dec 2019 - Nov 2022, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 0/4 Dec 2019 - Nov 2022, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 0/4 Dec 2019 - Nov 2022, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 0/4 Dec 2022 - Nov 2026, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 0/4 Dec 2022 - Nov 2026, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 0/4 Dec 2022 - Nov 2026, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 0/4 Dec 2022 - Nov 2026, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 2011-13, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 2011-13, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 2011-13, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 2011-13, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 2014-19, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 2014-19, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 2014-19, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 2014-19, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 Dec 2019 - Nov 2022, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 Dec 2019 - Nov 2022, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 Dec 2019 - Nov 2022, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 Dec 2019 - Nov 2022, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 Dec 2022 - Nov 2026, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 Dec 2022 - Nov 2026, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 Dec 2022 - Nov 2026, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 1/4 Dec 2022 - Nov 2026, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 2011-13, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 2011-13, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 2011-13, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 2011-13, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 2014-19, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 2014-19, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 2014-19, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 2014-19, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 Dec 2019 - Nov 2022, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 Dec 2019 - Nov 2022, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 Dec 2019 - Nov 2022, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 Dec 2019 - Nov 2022, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 Dec 2022 - Nov 2026, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 Dec 2022 - Nov 2026, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 Dec 2022 - Nov 2026, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 2/4 Dec 2022 - Nov 2026, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 2011-13, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 2011-13, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 2011-13, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 2011-13, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 2014-19, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 2014-19, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 2014-19, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 2014-19, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 Dec 2019 - Nov 2022, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 Dec 2019 - Nov 2022, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 Dec 2019 - Nov 2022, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 Dec 2019 - Nov 2022, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 Dec 2022 - Nov 2026, normal plan, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 Dec 2022 - Nov 2026, BUSY DAY, rest above VXN 26: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 Dec 2022 - Nov 2026, normal plan, trades always: 8 whole years in the real order in plain Python, 0 differ
+part 3/4 Dec 2022 - Nov 2026, BUSY DAY, trades always: 8 whole years in the real order in plain Python, 0 differ

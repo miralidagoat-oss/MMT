@@ -6,6 +6,9 @@ futures, including several Lucid accounts side by side.
 
 ## Verdict
 
+- **Rounds 72 and 73 (Jan 2 2027, the day after the US and Israel resumed their strikes on Iran): in wild markets the evaluations do as well as ever, a funded day is worth about half as much, size-free, and a war by itself makes no clear difference.** No rule changes.
+  - Real wild years still made money: a year started in 2020 $9,725 with the normal plan and $6,798 with BUSY DAY, one started in 2022 $6,312 and $4,828; all starts $8,119 and $5,710.
+  - A rest for funded accounts while VXN is above 26 passed its test, and it is **not** recommended: the test shuffled the market in blocks of 20 sessions, real wild stretches last up to 121, and in the real order of the days little of the gain is left.
 - **Indicator v3.0 (Dec 31 2026): round 71's two orders are in, on the user's word, as a switch: BUSY DAY.** It is on when the file is new. On a funded Lucid 25K the panel then shows one trade at 6:35 AM, one order at 7:30 AM, when to cancel it, and nothing else. Switched off, every trade and every instruction is the same as in v2.9.
   - One year at your pace made $6,202 and $6,671 on average with it (Dec 2019 - Nov 2022, Dec 2022 - Nov 2026), the normal plan $7,142 and $7,912: untick it on days on which somebody can follow the market until 1:00 PM. *Indicator v3.0* below.
 - **Round 71 (Dec 31 2026): for days on which nobody can look between 7:35 AM and 3:10 PM there is something better than ONR Morning v1: two orders in the morning, then nothing.** 6:35 AM one contract with a trailing stop of 0.25 of the range, 7:30 AM one stop order with a stop of 0.25 and a target of 0.5, cancelled at a last look before 10:00.
@@ -723,6 +726,99 @@ sessions: 536 points after Dec 21, which is $1,073 on one MNQ. **Corrected Dec 3
 
 **Holidays:** Thursday Dec 24 is a half day (futures close at 10:15 AM PT): no drive, no first hour. Friday Dec 25 is
 closed; trading is back Sunday Dec 27 at 3 PM PT. No session on the evening of Dec 31 and none on Jan 1; back Sunday Jan 3.
+
+## Round 73: should a funded account rest while the market is wild? (Jan 2 2027; `PREREG_R73.md`, `r73_pause.py`, `r72_check.py` → `results_mnq_dec2/results_r73/`)
+
+**No.** Round 72 below showed a funded day worth half as much in the wildest fifth of sessions, so a rest was tested with rules of its own: a funded Lucid 25K doesn't trade if VXN's last close is above a limit, the evaluations go on, and one tiny trade every 20 sessions keeps the account open (Lucid closes one without a trade for 30 days).
+
+**It passed the rule that was written down before**
+- One period left out at a time, the limit was 26 every time. There the rest made more money in all four periods: +11.4%, +10.7%, +4.2%, +17.2% with the normal plan, +14.8%, +14.7%, +14.2%, +12.9% with BUSY DAY, with as many losing histories as before (+0.4 and -0.1 points).
+- With a quarter of the edge gone +27% and +30%.
+- The same rest at 100 wrong times made -8.3% on average and +12.6% at best, the real one +13.7%. Even when every wrong time may choose its best limit of the eight, none of the 100 is better.
+
+**Why it isn't recommended all the same.** I found it while looking at single years afterwards: in 2022 VXN closed above 26 before 229 of 250 sessions, in 2020 before 211 of 251. The histories are made of blocks of 20 sessions, so in them a wild stretch is over soon and the resting accounts are soon back in better days. The longest real stretches with every close above 26 lasted 121, 90 and 75 sessions.
+
+| The days come in ... | Rest above 26, normal plan / BUSY DAY | above 28 | above 40 |
+|---|---|---|---|
+| blocks of 20 sessions (as judged) | +19.0% / +22.1% | +4.6% / +9.1% | +5.7% / +4.0% |
+| blocks of 60 | +12.5% / +17.8% | -4.0% / +8.1% | +5.9% / +4.8% |
+| blocks of 120 | +10.3% / +13.8% | -4.7% / +6.6% | +5.6% / +6.9% |
+| blocks of 250 | +5.5% / +8.2% | -12.6% / -0.4% | +7.2% / +12.8% |
+| **their real order, a year from every start day** | +4.3% / +6.3% | -13.5% / -0.2% | +6.9% / +12.4% |
+
+- The longer the blocks, the smaller the gain, and in the real order +4% and +6% are left, which depend on the limit: at 28 the same rest loses money with the normal plan. A rule that is good at 26 and bad at 28 isn't one to trust.
+- **The mistake is mine, in the test's rules,** not in the code: a rest had to be judged on stretches as long as the real ones. It matters only for rules that wait for other times; round 71 and the rounds before it compare plans on the same days.
+- **A real panic is another matter.** After VXN closes above 40 (60 sessions since 2011, 42 of them in 2020) a fresh funded day lost $164 with the normal plan and $138 with BUSY DAY, at a range of 1,051 points, where a quarter of it is half a 25K's maximum loss. Resting above 40 is ahead in every version of the test. That is mostly one crash, so it is a precaution, not a result.
+
+**Checks:** without a rest the engine gives round 71's years again. 1,024 whole years in plain Python, half of them in the real order of the days, with and without the rest: 0 differ.
+
+```bash
+ONR_OD_K=0.05 python3 -I r73_pause.py R59_DATA_DIR VOL_DIR WORK_DIR grid0          # grid0-3; then shift0-3 26, free0-3, real, long0-3, judge
+```
+
+## Round 72: does the plan work in wild markets and in wars? (Jan 2 2027, information; `PREREG_R72.md`, `r72_wild.py`, `r72_check.py` → `results_mnq_dec2/results_r72/`)
+
+The user asked it on the day after the US and Israel resumed their strikes on Iran ([NPR](https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran), [Axios](https://www.axios.com/2027/01/01/us-strikes-iran-major-combat)). The groups, the list of wars and what would count as a difference were written down before the first result.
+
+**By volatility: VXN, the Nasdaq-100's implied volatility, at the last close before the session.** A funded Lucid 25K and an evaluation that start every day fresh, 3,958 full sessions from Jan 2011 to Nov 20 2026, today's price level, after costs:
+
+| VXN's last close | Sessions | Range at today's prices | A funded day, normal plan | ... BUSY DAY | The same in ranges (normal / BUSY DAY) | Evaluation trades won | An evaluation trade |
+|---|---|---|---|---|---|---|---|
+| under 15.9 (calmest fifth) | 788 | 241 | $37 | $24 | 0.050 / 0.031 | 53% of 600 | $27 |
+| 15.9 to 18.4 (2nd) | 795 | 301 | $43 | $26 | 0.062 / 0.039 | 58% of 611 | $49 |
+| 18.4 to 21.2 (3rd) | 788 | 347 | $56 | $38 | 0.083 / 0.055 | 55% of 608 | $33 |
+| 21.2 to 26.7 (4th) | 795 | 436 | $80 | $57 | 0.096 / 0.068 | 57% of 639 | $45 |
+| over 26.7 (wildest fifth) | 792 | 646 | $31 | $12 | 0.030 / 0.016 | 60% of 633 | $60 |
+| **all** | 3958 | 394 | $50 | $31 | 0.064 / 0.042 | 57% of 3091 | $43 |
+
+- **Evaluations:** no clear difference (+1.0 standard errors, better if anything). They size their contracts by the range and always risk the same dollars.
+- **Funded accounts: worse in the wildest fifth,** by 0.043 and 0.033 ranges a day (-2.6 and -2.7 standard errors), in each of the three periods since 2011. In dollars the difference is not clear, because the moves are bigger too.
+- **It is the 6:35 trade that fades** (0.014 ranges a day instead of 0.049 with the normal plan, 0.005 instead of 0.028 with BUSY DAY), the 7:30 trade doesn't clearly (`why.txt`). The small account adds to it: a stop of a quarter of the range costs $121 on one MNQ in the calmest fifth and $323 in the wildest, out of $1,000.
+- With every market and stop fill 2 points worse the wildest fifth still makes $16 and $2 a day.
+- By VIX (normal plan / BUSY DAY a day): VIX under 15 $38 / $24, evaluations 55%; 15 to 20 $65 / $45, evaluations 56%; 20 to 30 $54 / $38, evaluations 59%; 30 and more $5 / -$31, evaluations 62%.
+
+**Accounts, 252 sessions made only of sessions of one group** (average money / below zero, before tax)
+
+| A year made only of ... | Normal plan | BUSY DAY | ... with a quarter of the edge gone | Evaluations passed | Funded accounts paid once |
+|---|---|---|---|---|---|
+| calmest fifth | $6,681 / 9.7% | $6,378 / 9.2% | $4,494 / 18.1%, $4,297 / 16.9% | 43.0% | 52.0% / 59.5% |
+| 2nd | $8,485 / 8.5% | $7,116 / 10.9% | $6,114 / 14.3%, $4,978 / 16.3% | 44.2% | 55.7% / 57.9% |
+| 3rd | $7,875 / 8.6% | $6,163 / 12.7% | $5,790 / 14.3%, $4,425 / 18.1% | 44.0% | 54.3% / 54.7% |
+| 4th | $10,885 / 3.4% | $10,387 / 3.8% | $7,904 / 7.8%, $7,772 / 7.9% | 43.6% | 63.1% / 65.4% |
+| wildest fifth | $4,081 / 17.2% | $2,941 / 19.1% | $2,050 / 32.8%, $1,711 / 29.8% | 47.1% | 34.1% / 35.5% |
+| all sessions | $7,572 / 9.4% | $6,430 / 9.7% | $5,327 / 16.7%, $4,545 / 15.7% | 44.5% | 52.2% / 53.6% |
+
+Such a year is harder than any real one. A year started on a real day, in the real order, made with the normal plan and with BUSY DAY: 2020 $9,725 and $6,798, 2021 $10,743 and $8,609, 2022 $6,312 and $4,828; the average of all starts since 2011 is $8,119 and $5,710.
+
+**Wars.** All military attacks since 2011 in two tables of LPL Research ([Mar 4 2026](https://www.investing.com/analysis/iran-escalation-how-markets-have-reacted-to-geopolitical-events-200676076)), with the tables' dates:
+
+| Attack | First session | VXN before | Normal plan: first day / 20 days | BUSY DAY: first day / 20 days | Evaluation trades, 20 days |
+|---|---|---|---|---|---|
+| Crimea | 2014-02-20 | 16.3 | -$53 / $1,454 | -$135 / $768 | $1,842 |
+| Bombing of Syria | 2017-04-07 | 12.7 | $0 / -$178 | $0 / $14 | $1,443 |
+| North Korea missile crisis | 2017-07-28 | 15.9 | -$227 / $867 | -$227 / $454 | $1,403 |
+| Saudi Aramco drone strike | 2019-09-16 | 18.1 | $15 / $1,406 | $50 / $1,148 | $2,676 |
+| Iranian general killed | 2020-01-03 | 16.0 | -$285 / -$500 | $13 / $566 | $1,940 |
+| Russia / Ukraine | 2022-02-17 | 29.4 | $682 / $4,010 | $682 / $2,365 | $4,008 |
+| Israel-Hamas war | 2023-10-09 | 21.4 | -$119 / -$1,612 | -$119 / -$1,230 | -$653 |
+| Iran attacks Israel | 2024-04-15 | 20.4 | $194 / $1,053 | $194 / $851 | -$497 |
+| US and Israel attack Iran | 2025-06-23 | 22.2 | -$295 / $1,342 | -$136 / $873 | $1,427 |
+| Iran's leader killed, the war | 2026-03-02 | 24.5 | $33 / -$2,003 | $169 / -$1,640 | $304 |
+
+- **No clear difference anywhere:** the average first day, first 5 and first 20 days lie between the 18th and the 91st percentile of ten random windows, for both plans and the evaluations. The evaluations made money in 8 of the 10.
+- **The daily geopolitical risk index** (Caldara and Iacoviello, 7-day average up to the day before): the fifth with the most war news isn't clearly different either (-1.1 and -1.3 standard errors; evaluations 0.0).
+- **The one hard war was the last one.** From Mar 2 to Apr 7 2026, 26 sessions, a funded account that starts every day fresh lost $1,940 with the normal plan and $1,811 with BUSY DAY, as bad as the worst 3 to 5% of all such stretches since Dec 2022. The evaluations won 15 of 24 in the same weeks and made $2,420.
+
+**Now:** VXN closed at 23.60 on Dec 31, VIX at 17.69, the day before the strikes: in the fourth group, the best one so far. The average range of 539 points is higher than on 83% of the sessions.
+
+**Checks:** all 3,958 days again order by order with the older checking engines, four results each, 0 differ; the groups, wars and weeks again from the raw files with plain loops, 70 printed lines, 0 differ.
+
+Data: VXN and VIX from [Cboe](https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv), the risk index downloaded from https://www.matteoiacoviello.com/gpr.htm on January 2, 2027. None of it is committed.
+
+```bash
+ONR_OD_K=0.05 python3 -I r72_wild.py R59_DATA_DIR VOL_DIR GPR_CSV OUT.txt days          # days, wars, why, years0-5, pause0-3 (the first look at a rest)
+ONR_OD_K=0.05 python3 -I r72_check.py days R59_DATA_DIR VOL_DIR GPR_CSV WORK_DIR 0/4    # then groups, years 0/4, real 0/4
+```
 
 ## Indicator v3.0 (Dec 31 2026; `indicators/onr_book.pine`; `pine_busy.py`, `pine_panel.py`, `pine_check.py`, `alarm30.py` → `results_mnq_dec2/results_ind30/`)
 

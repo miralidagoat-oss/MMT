@@ -1,0 +1,37 @@
+the first look at a rest for funded accounts, added after round 72's result; round 73 is its proper test
+  2011-13, full edge, normal plan, trades always                             0.0% of the sessions: average   6,498 (    +0 +-0), typical   4,928, below zero  8.8%, 10.01 payouts
+  2011-13, full edge, normal plan, funded accounts pause above VXN 26.7     12.9% of the sessions: average   7,443 (  +944 +-77), typical   5,797, below zero  8.2%, 11.10 payouts
+  2011-13, full edge, normal plan, pause at VIX 30 and more                 10.5% of the sessions: average   7,175 (  +677 +-71), typical   5,507, below zero  8.2%, 10.83 payouts
+  2011-13, full edge, BUSY DAY, trades always                             0.0% of the sessions: average   5,177 (    +0 +-0), typical   3,606, below zero 11.6%, 9.14 payouts
+  2011-13, full edge, BUSY DAY, funded accounts pause above VXN 26.7     12.9% of the sessions: average   6,403 (+1,225 +-75), typical   4,724, below zero  9.6%, 10.77 payouts
+  2011-13, full edge, BUSY DAY, pause at VIX 30 and more                 10.5% of the sessions: average   6,214 (+1,037 +-67), typical   4,593, below zero  9.2%, 10.55 payouts
+  2014-19, full edge, normal plan, trades always                             0.0% of the sessions: average   7,978 (    +0 +-0), typical   6,244, below zero  9.8%, 11.11 payouts
+  2014-19, full edge, normal plan, funded accounts pause above VXN 26.7      5.5% of the sessions: average   8,656 (  +678 +-64), typical   6,965, below zero  9.7%, 11.87 payouts
+  2014-19, full edge, normal plan, pause at VIX 30 and more                  0.6% of the sessions: average   8,018 (   +40 +-10), typical   6,244, below zero  9.8%, 11.15 payouts
+  2014-19, full edge, BUSY DAY, trades always                             0.0% of the sessions: average   6,704 (    +0 +-0), typical   4,781, below zero 11.1%, 10.37 payouts
+  2014-19, full edge, BUSY DAY, funded accounts pause above VXN 26.7      5.5% of the sessions: average   7,541 (  +837 +-68), typical   5,620, below zero 10.1%, 11.43 payouts
+  2014-19, full edge, BUSY DAY, pause at VIX 30 and more                  0.6% of the sessions: average   6,735 (   +31 +-12), typical   4,838, below zero 11.1%, 10.40 payouts
+  Dec 2019 - Nov 2022, full edge, normal plan, trades always                             0.0% of the sessions: average   7,142 (    +0 +-0), typical   6,085, below zero  8.8%, 9.59 payouts
+  Dec 2019 - Nov 2022, full edge, normal plan, funded accounts pause above VXN 26.7     63.1% of the sessions: average   7,101 (   -40 +-146), typical   5,842, below zero 12.6%, 9.90 payouts
+  Dec 2019 - Nov 2022, full edge, normal plan, pause at VIX 30 and more                 17.5% of the sessions: average   8,200 (+1,059 +-106), typical   6,768, below zero  9.1%, 10.84 payouts
+  Dec 2019 - Nov 2022, full edge, BUSY DAY, trades always                             0.0% of the sessions: average   6,202 (    +0 +-0), typical   4,860, below zero  8.4%, 9.02 payouts
+  Dec 2019 - Nov 2022, full edge, BUSY DAY, funded accounts pause above VXN 26.7     63.1% of the sessions: average   6,186 (   -16 +-133), typical   4,798, below zero 16.4%, 9.29 payouts
+  Dec 2019 - Nov 2022, full edge, BUSY DAY, pause at VIX 30 and more                 17.5% of the sessions: average   7,042 (  +840 +-92), typical   5,474, below zero  8.3%, 10.02 payouts
+  Dec 2019 - Nov 2022, a quarter gone, normal plan, trades always                             0.0% of the sessions: average   4,331 (    +0 +-0), typical   3,079, below zero 18.6%, 6.32 payouts
+  Dec 2019 - Nov 2022, a quarter gone, normal plan, funded accounts pause above VXN 26.7     63.1% of the sessions: average   5,188 (  +858 +-122), typical   3,543, below zero 20.6%, 7.61 payouts
+  Dec 2019 - Nov 2022, a quarter gone, normal plan, pause at VIX 30 and more                 17.5% of the sessions: average   5,106 (  +775 +-83), typical   3,544, below zero 17.1%, 7.25 payouts
+  Dec 2019 - Nov 2022, a quarter gone, BUSY DAY, trades always                             0.0% of the sessions: average   4,058 (    +0 +-0), typical   2,851, below zero 15.8%, 6.48 payouts
+  Dec 2019 - Nov 2022, a quarter gone, BUSY DAY, funded accounts pause above VXN 26.7     63.1% of the sessions: average   4,248 (  +190 +-111), typical   2,599, below zero 25.8%, 7.02 payouts
+  Dec 2019 - Nov 2022, a quarter gone, BUSY DAY, pause at VIX 30 and more                 17.5% of the sessions: average   4,866 (  +808 +-70), typical   3,392, below zero 14.8%, 7.44 payouts
+  Dec 2022 - Nov 2026, full edge, normal plan, trades always                             0.0% of the sessions: average   7,912 (    +0 +-0), typical   6,609, below zero  6.8%, 11.34 payouts
+  Dec 2022 - Nov 2026, full edge, normal plan, funded accounts pause above VXN 26.7     14.0% of the sessions: average   8,901 (  +988 +-77), typical   7,586, below zero  6.7%, 12.50 payouts
+  Dec 2022 - Nov 2026, full edge, normal plan, pause at VIX 30 and more                  1.5% of the sessions: average   7,842 (   -70 +-18), typical   6,562, below zero  6.8%, 11.25 payouts
+  Dec 2022 - Nov 2026, full edge, BUSY DAY, trades always                             0.0% of the sessions: average   6,671 (    +0 +-0), typical   5,121, below zero  8.9%, 10.57 payouts
+  Dec 2022 - Nov 2026, full edge, BUSY DAY, funded accounts pause above VXN 26.7     14.0% of the sessions: average   7,212 (  +541 +-77), typical   5,708, below zero  9.2%, 11.30 payouts
+  Dec 2022 - Nov 2026, full edge, BUSY DAY, pause at VIX 30 and more                  1.5% of the sessions: average   6,548 (  -122 +-24), typical   4,939, below zero  9.3%, 10.43 payouts
+  Dec 2022 - Nov 2026, a quarter gone, normal plan, trades always                             0.0% of the sessions: average   5,358 (    +0 +-0), typical   3,937, below zero 11.7%, 8.23 payouts
+  Dec 2022 - Nov 2026, a quarter gone, normal plan, funded accounts pause above VXN 26.7     14.0% of the sessions: average   6,232 (  +874 +-67), typical   4,729, below zero 11.7%, 9.26 payouts
+  Dec 2022 - Nov 2026, a quarter gone, normal plan, pause at VIX 30 and more                  1.5% of the sessions: average   5,304 (   -54 +-15), typical   3,869, below zero 12.0%, 8.16 payouts
+  Dec 2022 - Nov 2026, a quarter gone, BUSY DAY, trades always                             0.0% of the sessions: average   4,607 (    +0 +-0), typical   3,131, below zero 16.2%, 7.82 payouts
+  Dec 2022 - Nov 2026, a quarter gone, BUSY DAY, funded accounts pause above VXN 26.7     14.0% of the sessions: average   5,105 (  +498 +-66), typical   3,434, below zero 15.4%, 8.50 payouts
+  Dec 2022 - Nov 2026, a quarter gone, BUSY DAY, pause at VIX 30 and more                  1.5% of the sessions: average   4,534 (   -73 +-22), typical   3,057, below zero 16.6%, 7.73 payouts
